@@ -1,0 +1,12 @@
+Both processes were explicitly interrupted by this window after the shared coordinator reported resource contention.
+
+1. lake build CriticalEmbedding.Correction.Phase1.InterfaceChecks
+   Tool session exit status: 130.
+   Output: interface-build-interrupted.log
+   No completed InterfaceChecks compilation at this attempt.
+
+2. lake env lean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/FrameGramInverseIdentities.lean
+   Tool session exit status: 130.
+   Captured Lean stdout/stderr: empty.
+
+These interruptions are not proof failures or successful validation receipts. Later serial attempts, if completed, are recorded separately.

@@ -1,0 +1,1019 @@
+{
+  "version": 1,
+  "frozen": false,
+  "window": 8,
+  "namespace": "CriticalEmbedding/Correction/",
+  "baseline_sha": "7c99b985a69323ae05c52f1eee903bcb1fd18e6b",
+  "source": {
+    "repository": "yang-wc25/global-isometric-embedding",
+    "commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
+  },
+  "node_count": 38,
+  "edge_count": 105,
+  "external_predecessors": [
+    "F03",
+    "F04",
+    "I03",
+    "I04",
+    "P03",
+    "P04"
+  ],
+  "external_consumers": [
+    {
+      "node": "L01",
+      "requires": [
+        "Q04.05"
+      ],
+      "note": "One V realizes both complete finite comparison estimates."
+    },
+    {
+      "node": "L03",
+      "requires": [
+        "Q04.06"
+      ],
+      "note": "Exact transfer for the same actual F, comparison Fbar and increment V."
+    }
+  ],
+  "quantifier_contract": "Choose the fixed low coefficient class and finite input ceilings before h. Constants are uniform in the admitted actual comparisons, independent of unscaled incoming high norms, late inverse scales and total site/chart count. Both estimates use one real smooth global V and the original symmetric tensor.",
+  "entry_class_notice": "The geometric class is an explicit predicate on actual first/second forms, local frames and their derivatives. I04/P04 must construct its witness. It is not an unchecked typeclass or a replacement for those proofs.",
+  "acceptance_notice": "Candidate subgraph only. No Q01-Q04 theorem or global theorem is proved by this JSON. General algebra checks are isolated validation examples.",
+  "priority_nodes": [
+    "Q01.01",
+    "Q01.02",
+    "Q01.05h",
+    "Q01.06",
+    "Q02.05",
+    "Q03.05"
+  ],
+  "cycle_audit": "The displayed refinement is acyclic. Finite-depth/sampling exponent feasibility must be proved on formal constants before instantiating them. Uniform finite correction over an explicit geometric class is planned before I04 instantiation. Generic smoothing estimates must be separated from downstream convergence. Q02.01 depends on the separate finite-polynomial branch Q01.05p, without full Schwartz completion or infinite condition (A) on its open angle patch.",
+  "nodes": [
+    {
+      "id": "Q01.01",
+      "source_locations": [
+        {
+          "first": 2511,
+          "last": 2535
+        },
+        {
+          "first": 2575,
+          "last": 2585
+        }
+      ],
+      "source_locator_text": "2511–2535, 2575–2585",
+      "proposed_signature": "`actual_strain (c : Cov) (e : NormalCoeff C) : lin C (μ • J c + EA e) = 2 • symCovDeriv C c - 2 • shapeAdj C e`; `gram_add (V : A) : gram (Fbar + μ • V) - gram Fbar = μ^2 • (lin C V + G (d V) (d V))`",
+      "proof_obligations": "F03/F04, I03/I04. Tangential and normal differentiated pairing identities; check nonzero $\\mu$.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "F03",
+        "F04",
+        "I03",
+        "I04"
+      ],
+      "local_fan_out": 4,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q01.02",
+      "source_locations": [
+        {
+          "first": 2586,
+          "last": 2595
+        }
+      ],
+      "source_locator_text": "2586–2595",
+      "proposed_signature": "`normal_residual (c : Cov) (T : S) : lin C (lift C c (solveNormal C (symCovDeriv C c - (1/2:ℝ) • T))) - T = 2 • projK C (symCovDeriv C c - (1/2:ℝ) • T)`",
+      "proof_obligations": "Q01.01, surjectivity of the normalized shape. `solveNormal` is the inverse of its injective adjoint on its image, preceded by projection. Differentiate the Gram inverse linking all $n$ readings to the stress projection. Uniqueness of the physical normal at fixed image gives chart overlap.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.01",
+        "F04",
+        "I04"
+      ],
+      "local_fan_out": 4,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q01.03",
+      "source_locations": [
+        {
+          "first": 2618,
+          "last": 2641
+        }
+      ],
+      "source_locator_text": "2618–2641",
+      "proposed_signature": "`pure_expand_bound (j : ℕ) : ∃ Cj > 0, ∀ u, p j (rem d u) ≤ Cj * (d/b) * p (j+3) u`",
+      "proof_obligations": "I04, Q01.02. Freeze the sampled center; principal remainder after $d^{-1}$ is bounded by $(d/b)(1+\\vert Y\\vert )^2$. Extend on the buffer. Christoffel contribution carries $d$.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.02",
+        "I04"
+      ],
+      "local_fan_out": 3,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q01.04a",
+      "source_locations": [
+        {
+          "first": 2544,
+          "last": 2553
+        },
+        {
+          "first": 2643,
+          "last": 2647
+        }
+      ],
+      "source_locator_text": "2544–2553, 2643–2647",
+      "proposed_signature": "`whiten (hQ : PosDef Q) : ∃ S, S = posSqrt Q ∧ imag (pullH S H) = 1 ∧ (∀ j, applyH (pullH S H) (S (X j)) = pullCov S (f j))`",
+      "proof_obligations": "P04, I04. Use Y′=SY, X′=SX, f′=S⁻ᵀf, H′=S⁻ᵀHS⁻¹. Transform the Gaussian volume by the constant Jacobian; both S and its inverse are bounded on the compact window.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "P04",
+        "I04"
+      ],
+      "local_fan_out": 4,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.04b",
+      "source_locations": [
+        {
+          "first": 2643,
+          "last": 2658
+        }
+      ],
+      "source_locator_text": "2643–2658",
+      "proposed_signature": "`gaussian_conjugate_rows (hm : 0 < m) (A D : Poly) (j : Fin 2) : leftRow j (T₁ (Cₘ • (B A + conjB D))) = Cₘ • (DX (X j) A - DXadj m (X j) D)`",
+      "proof_obligations": "Q01.04a, Q01.03. The null B column uses HX=f and the conjugate column uses H·conj X−conj f=2i·conj X. Gaussian integration by parts gives DXadj = −DconjX + 2m (conj X·Y). The differential identity also holds on the completed Schwartz domain.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04a",
+        "Q01.03"
+      ],
+      "local_fan_out": 4,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.04c",
+      "source_locations": [
+        {
+          "first": 2656,
+          "last": 2666
+        }
+      ],
+      "source_locator_text": "2656–2666",
+      "proposed_signature": "`ladder_comm (i j : Fin n) (u : Poly) : a i (adag j u) - adag j (a i u) = kronecker i j • u; sameKindComm …`",
+      "proof_obligations": "Q01.04b. On polynomials use ∂ᵢYⱼ−Yⱼ∂ᵢ=δᵢⱼ and aᵢ1=0. Pair creation and annihilation by the weighted L² adjoint identity.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04b"
+      ],
+      "local_fan_out": 5,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.04d",
+      "source_locations": [
+        {
+          "first": 2661,
+          "last": 2669
+        }
+      ],
+      "source_locator_text": "2661–2669",
+      "proposed_signature": "`occupations_orthonormal : Orthonormal ℂ (fun α => hermiteGaussian α); finite_span_degree (k : ℕ) : spanOccIic k = polynomialsOfDegreeLE k`",
+      "proof_obligations": "Q01.04c. Moving annihilators onto the vacuum gives orthogonality and α! normalization. The highest monomial of the raised vacuum is a nonzero multiple of Y^α, so each total-degree cutoff is spanned.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04c"
+      ],
+      "local_fan_out": 6,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.04e",
+      "source_locations": [
+        {
+          "first": 2681,
+          "last": 2689
+        }
+      ],
+      "source_locator_text": "2681–2689",
+      "proposed_signature": "`curl_polynomial (u : Poly) : DX X₁ (-DXadj m X₂ u) - DX X₂ (-DXadj m X₁ u) = (I*m) • (trace Z • u + sumSecondQuantized Z u)`",
+      "proof_obligations": "Q01.04b/.04c, P04. Compute the scalar trace and normal-ordered terms, using Zᵢⱼ=2i(X₁ᵢ conj X₂ⱼ−X₂ᵢ conj X₁ⱼ). Full column rank gives exactly one positive and one negative eigenvalue by congruence.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04b",
+        "Q01.04c",
+        "P04"
+      ],
+      "local_fan_out": 4,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.04f",
+      "source_locations": [
+        {
+          "first": 2661,
+          "last": 2673
+        },
+        {
+          "first": 2687,
+          "last": 2693
+        }
+      ],
+      "source_locator_text": "2661–2673, 2687–2693",
+      "proposed_signature": "`occupation_unitary (U : Unitary n) : ∃ Γ, (∀ k, unitaryOnDegree Γ k) ∧ intertwinesLadders Γ U ∧ (∀ l u, gradeNorm l (Γ u) = gradeNorm l u)`",
+      "proof_obligations": "Q01.04c/.04d, degree-wise extension on the abstract occupation coefficient space. Rotate the creators and the adjoint annihilators with the same vacuum. Their CCRs and adjointness persist, so the rotated degree-k orthonormal family has the same cardinality as its original basis. Degree-wise unitary extension preserves every occupation grade.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04c",
+        "Q01.04d"
+      ],
+      "local_fan_out": 4,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.04g",
+      "source_locations": [
+        {
+          "first": 2681,
+          "last": 2695
+        }
+      ],
+      "source_locator_text": "2681–2695",
+      "proposed_signature": "`curl_occupation_eigen (α : Fin n → ℕ) : secondQuantizedShift Z (rotOcc α) = ((α pos + 1)*λpos + (α neg + 1)*λneg) • rotOcc α`",
+      "proof_obligations": "Q01.04e/.04f. Choose the two nonzero eigenslots and diagonalize the Hermitian matrix of the normal-ordered operator (with its displayed index order); spectator slots have eigenvalue zero. This is the bracket without its im factor.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04e",
+        "Q01.04f"
+      ],
+      "local_fan_out": 4,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.04",
+      "source_locations": [
+        {
+          "first": 2643,
+          "last": 2669
+        },
+        {
+          "first": 2681,
+          "last": 2692
+        }
+      ],
+      "source_locator_text": "2643–2669, 2681–2692",
+      "proposed_signature": "`chirped_two_rows … : row j (T₁ (gauss • (B • A + conjB • D))) = gauss • (DX j A - DXadj j D)`; `curl_diag … (α : Fin n → ℕ) : curl (occ α) = eig α • occ α`",
+      "proof_obligations": "P04, Q01.03. Work at $m>0$, whiten $Q$, use $HX_i=f_i$. Mixed creation/annihilation commutators yield the **shifted** eigenvalue $im((p+1)λ_++(q+1)λ_-)$. Verify this on the finite Hermite span before closure.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04b",
+        "Q01.04d",
+        "Q01.04g"
+      ],
+      "local_fan_out": 1,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q01.05a",
+      "source_locations": [
+        {
+          "first": 2664,
+          "last": 2671
+        }
+      ],
+      "source_locator_text": "2664–2671",
+      "proposed_signature": "`gaussian_poly_dense (hm : 0 < m) : Dense (gaussianPolynomialSubspace m); occupation_parseval …`",
+      "proof_obligations": "Q01.04d, Fourier uniqueness on the finite Gaussian-weighted measure. If u is orthogonal to all polynomials, its Gaussian Laplace transform is entire by Cauchy–Schwarz and Gaussian domination; all Taylor coefficients vanish, hence also its Fourier transform. Density and the finite orthonormal calculation give Parseval.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04d"
+      ],
+      "local_fan_out": 2,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.05b",
+      "source_locations": [
+        {
+          "first": 2669,
+          "last": 2679
+        }
+      ],
+      "source_locator_text": "2669–2679",
+      "proposed_signature": "`physical_to_grade (l : ℝ) (hl : 0 ≤ l) : ∃ j C, 0 < C ∧ ∀ f : PhysSchwartz, gradeNorm l (toOcc f) ≤ C * p j f`",
+      "proof_obligations": "Q01.04a/.04c/.04d and Q01.05a. For integer k ≥ l, conjugate (1+number)^k by the chirped Gaussian multiplier. It is a polynomial-coefficient differential operator on physical functions. Integrate by parts against each Hermite basis vector, then use Parseval and a sufficiently integrable physical weight.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04a",
+        "Q01.04c",
+        "Q01.04d",
+        "Q01.05a"
+      ],
+      "local_fan_out": 1,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.05c",
+      "source_locations": [
+        {
+          "first": 2669,
+          "last": 2679
+        }
+      ],
+      "source_locator_text": "2669–2679",
+      "proposed_signature": "`grade_to_physical (j : ℕ) : ∃ l C, 0 < C ∧ ∀ v : FiniteOccupation, p j (fromOcc v) ≤ C * gradeNorm l v; complete_to_schwartz …`",
+      "proof_obligations": "Q01.04a/.04c/.04d and Q01.05a. A word of s creators or annihilators costs at most s/2 grades by their explicit coefficients. Physical coordinates and derivatives are linear combinations after conjugation, so Euclidean weighted Sobolev bounds give each sup seminorm. Truncation tails tend to zero at each chosen grade, and thus in Schwartz space.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04a",
+        "Q01.04c",
+        "Q01.04d",
+        "Q01.05a"
+      ],
+      "local_fan_out": 1,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.05d",
+      "source_locations": [
+        {
+          "first": 2689,
+          "last": 2699
+        }
+      ],
+      "source_locator_text": "2689–2699",
+      "proposed_signature": "`shifted_divisor_floor (hA : diophantine r ε) (p q : ℕ) : abs λneg * ε / (p+1)^2 ≤ abs ((p+1)*λpos + (q+1)*λneg)`",
+      "proof_obligations": "Q01.04g, ε>0, λpos>0>λneg, r=λpos/abs λneg. Substitute denominator p+1 and integer q+1 into (A). Compactness supplies a window-uniform positive floor on abs λneg.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04g"
+      ],
+      "local_fan_out": 1,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf",
+      "isolated_validation": {
+        "declaration": "CriticalEmbedding.Correction.Phase1.shiftedCurlFloor_of_diophantine",
+        "source": "Phase1/AlgebraChecks.lean",
+        "scope": "Scalar floor and nonvanishing only; physical operator and compact window bounds are separate."
+      }
+    },
+    {
+      "id": "Q01.05e",
+      "source_locations": [
+        {
+          "first": 2681,
+          "last": 2686
+        },
+        {
+          "first": 2693,
+          "last": 2701
+        }
+      ],
+      "source_locator_text": "2681–2686, 2693–2701",
+      "proposed_signature": "`curl_inverse_grade … : ∃ Rc : PairRapidOcc →ₗ[ℂ] RapidOcc, (∀ g, curlOp (Rc g) = DX X₁ (g 1) - DX X₂ (g 0)) ∧ (∀ l g, gradeNorm l (Rc g) ≤ C l * ε⁻¹ * pairGrade (l+5/2) g)`",
+      "proof_obligations": "Q01.04e/.04f/.04g and Q01.05d. Compute the data curl for ordered rows (X₁,g₀),(X₂,g₁); annihilation costs 1/2 grade. Divide every resulting coefficient by its entire nonzero im-weighted shifted eigenvalue, costing two more grades. This is one diagonal linear inverse on rapidly decreasing coefficients.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04e",
+        "Q01.04f",
+        "Q01.04g",
+        "Q01.05d"
+      ],
+      "local_fan_out": 2,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.05f",
+      "source_locations": [
+        {
+          "first": 2698,
+          "last": 2705
+        }
+      ],
+      "source_locator_text": "2698–2705",
+      "proposed_signature": "`corrected_rows_compatible (g : PairRapidOcc) : DX X₁ (corrected g 1) = DX X₂ (corrected g 0); corrected_grade … ≤ C l * ε⁻¹ * pairGrade (l+3) g`",
+      "proof_obligations": "Q01.04e and Q01.05e. Define corrected row i as gᵢ+DXᵢ*Rc g. The chosen curl equality gives compatibility. The creation part costs the additional half grade; absorb the uncorrected term using the bound on ε from (A) at j=1.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04e",
+        "Q01.05e"
+      ],
+      "local_fan_out": 2,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.05g",
+      "source_locations": [
+        {
+          "first": 2701,
+          "last": 2708
+        }
+      ],
+      "source_locator_text": "2701–2708",
+      "proposed_signature": "`compatible_primitive : ∃ T : CompatiblePairRapidOcc →ₗ[ℂ] RapidOcc, (∀ g j, DX (X j) (T g) = g j) ∧ (∀ l g, gradeNorm l (T g) ≤ C l * pairGrade l g)`",
+      "proof_obligations": "Q01.05f, Q01.04f. Make the two independent rows orthonormal by a fixed invertible row operation; rotate occupation coordinates. For α use its first occupied slot j among the two and gⱼ[α−eⱼ]/sqrt(2m αⱼ). Compatibility compares both choices at α−e₁−e₂. The shifted grade ratio is bounded; each input coefficient occurs at most twice. Fix simultaneous vacuum components at zero.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.05f",
+        "Q01.04f"
+      ],
+      "local_fan_out": 1,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.05h",
+      "source_locations": [
+        {
+          "first": 2643,
+          "last": 2655
+        },
+        {
+          "first": 2698,
+          "last": 2711
+        }
+      ],
+      "source_locator_text": "2643–2655, 2698–2711",
+      "proposed_signature": "`assemble_kernel_inverse … : ∃ R : (Fin 2 → PhysSchwartz) →ₗ[ℂ] KernelPhysSchwartz window, (∀ g i, leftRow i (T₁ (R g)) = g i) ∧ (∀ j g, p j (R g) ≤ K j * ε⁻¹ * maxInput (J j) g)`",
+      "proof_obligations": "Q01.04a/.04b, Q01.05b/.05c/.05e/.05f/.05g. First map both physical rows into occupations, solve for D and the corrected primitive A, then return Cₘ(BA+conj B D) to physical coordinates. For m<0 conjugate input and output of the positive-label operator. J and K are fixed before g and ε uniformly on the compact window; emission of negative and positive carriers remains coherent.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04a",
+        "Q01.04b",
+        "Q01.05b",
+        "Q01.05c",
+        "Q01.05e",
+        "Q01.05f",
+        "Q01.05g"
+      ],
+      "local_fan_out": 1,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q01.05",
+      "source_locations": [
+        {
+          "first": 2661,
+          "last": 2679
+        },
+        {
+          "first": 2693,
+          "last": 2711
+        }
+      ],
+      "source_locator_text": "2661–2679, 2693–2711",
+      "proposed_signature": "`pure_two_row_schwartz : ∃ (J : ℕ → ℕ) (K : ℕ → ℝ), (∀ j, 0 < K j) ∧ ∀ window ε, diophantine (ratio window) ε → 0 < ε → ∃ R : (Fin 2 → PhysSchwartz) →ₗ[ℂ] KernelPhysSchwartz window, ∀ g, (∀ i, leftRow i (T₁ (R g)) = g i) ∧ (∀ j, p j (R g) ≤ K j * ε⁻¹ * maxInput (J j) g)`",
+      "proof_obligations": "Q01.04, Gaussian polynomial density, Schwartz/Hermite seminorm equivalence, unitary change of occupation coordinates, compatible gradient primitive. Constants and grade shifts depend on the window bounds and $j$, not $g,h$. Window quantification ranges over the elected bounded family.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.05h"
+      ],
+      "local_fan_out": 1,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q01.06",
+      "source_locations": [
+        {
+          "first": 2713,
+          "last": 2737
+        }
+      ],
+      "source_locator_text": "2713–2737",
+      "proposed_signature": "`pure_return (L k : ℕ) : ∃ R : AnchoredForcing label →ₗ[ℂ] ComplexPosition C, ∀ T, SupportedOn (R T) (fixedCutoff label) ∧ WNorm v k (lin C (R T) - T) ≤ C * (h^(-η) * d/b)^L * inputNorm T + tail T ∧ WNorm v (k+2) (d (R T)) ≤ C * d^(-3:ℤ) * h^(-η) * inputNorm T`",
+      "proof_obligations": "Q01.02/.03/.05. For negative $m$ take conjugates. Successive errors use successively larger **finite** input seminorms. Reconstruct using the original forcing after cutting the covector, with prescribed $O(h^{Nν})$ tail including the cutoff derivatives. Placement costs $d^{-1}h^{-η}$, covector $dh^{-η}$.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.02",
+        "Q01.03",
+        "Q01.05"
+      ],
+      "local_fan_out": 2,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract",
+      "isolated_validation": {
+        "declaration": "CriticalEmbedding.Correction.Phase1.finiteCorrection_identity",
+        "source": "Phase1/AlgebraChecks.lean",
+        "scope": "Finite linear-map algebra only; no graded estimate or localized response is asserted."
+      }
+    },
+    {
+      "id": "Q01.05p",
+      "source_locations": [
+        {
+          "first": 2673,
+          "last": 2706
+        },
+        {
+          "first": 2741,
+          "last": 2776
+        }
+      ],
+      "source_locator_text": "2673–2706, 2741–2776",
+      "proposed_signature": "`finite_poly_two_rows (D : ℕ) (hfloor : ∀ p q : ℕ, p+q ≤ D → 0 < abs (shiftedEig p q)) : ∃ Rpoly : (Fin 2 → PolyLE (D+1)) →ₗ[ℂ] (PolyLE (D+2) × PolyLE D), ∀ g i, DX (X i) (Rpoly g).1 - DXadj m (X i) (Rpoly g).2 = (g i : Poly)`",
+      "proof_obligations": "Q01.04d, Q01.04e, Q01.04f, Q01.04g (finite occupation spaces only). For positive m, the data curl lowers degree from D+1 to D. Its finite spectral inverse preserves this cutoff, so the second unknown has degree at most D. Its creation derivative and the corrected data have degree at most D+1. The compatible primitive for the first unknown has degree at most D+2, by the single-occupation index shift. Returning to the original rows preserves total degree. The operator is complex-linear by the fixed primitive rule. This is a proposed proof leaf.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.04d",
+        "Q01.04e",
+        "Q01.04f",
+        "Q01.04g"
+      ],
+      "local_fan_out": 1,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "analytic_leaf"
+    },
+    {
+      "id": "Q02.01",
+      "source_locations": [
+        {
+          "first": 2428,
+          "last": 2441
+        },
+        {
+          "first": 2741,
+          "last": 2799
+        }
+      ],
+      "source_locator_text": "2428–2441, 2741–2799",
+      "proposed_signature": "`primary_jet (S : ℕ) (U : BufferedOrdinaryPatch C) (cS : ℝ) (hcS : 0 < cS) (hdiv : ∀ z ∈ U.buffer, ∀ p q : ℕ, p+q+2 ≤ 3*S → cS ≤ abs (((p:ℝ)+1)*λpos z + ((q:ℝ)+1)*λneg z)) (mark : Ordinary C) (hmark : mark ∈ U.buffer) : ∃ jet, jet 0 = B ∧ (∀ j ≤ S, degree (jet j) ≤ 3*j) ∧ PrimaryEquationsThrough S jet ∧ PrimarySlowBounds b jet`; `primary_velocity … : PrimaryStrainBound … ∧ LeadingVelocity …`",
+      "proof_obligations": "P04/I04, Q01.01–.04 (finite-degree statements), Q01.05p. At primary level $j\\ge1$, use its cutoff $D=3j-2$: the left forcing has degree $\\le3j-1$ and its first unknown has degree $\\le3j$, as required for 2777. Use these inverses on a ball about a quadratic irrational. Complementary and full coefficients cost $b^{1-j}$ and $b^{-j}$. Differentiate **finite** inverses in the moving parameters. The leading velocity is $-EA(\\mathcal B^t)^+(ξ\\odot B)\\otimes ξ$ times the Gaussian.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "P04",
+        "I04",
+        "Q01.01",
+        "Q01.02",
+        "Q01.03",
+        "Q01.04",
+        "Q01.05p"
+      ],
+      "local_fan_out": 2,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q02.02",
+      "source_locations": [
+        {
+          "first": 2801,
+          "last": 2830
+        }
+      ],
+      "source_locator_text": "2801–2830",
+      "proposed_signature": "`stable_positive_cubature (P : ℕ) (law : BallDensity) : ∃ strata, ∀ nodes ∈ product strata, ∃ ω, (∀ i, 0 < ω i) ∧ exactMoments P nodes ω law`",
+      "proof_obligations": "Positive density on an open set of a bounded domain. Full-row-rank augmented moment evaluation, an interior ball, then right-inverse correction for all small node perturbations.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "F04"
+      ],
+      "local_fan_out": 3,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q02.03",
+      "source_locations": [
+        {
+          "first": 2832,
+          "last": 2851
+        }
+      ],
+      "source_locator_text": "2832–2851",
+      "proposed_signature": "`diophantine_bad_measure … : prob (failureA label) ≤ CP * h^(η-σ)`; `tree_cluster … : diameter (centres tree) ≤ C * d₁ * h^(-ν)`",
+      "proof_obligations": "Q02.01/.02. For each denominator $j$ there are $O(j)$ relevant numerators, each excluding length $2h^ηj^{-3}$; sum $j^{-2}$, then use the ratio coordinate and contracted cross-section. Cluster centers include canceled leaves and enlarged cutoffs.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q02.01",
+        "Q02.02"
+      ],
+      "local_fan_out": 2,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q02.04",
+      "source_locations": [
+        {
+          "first": 2853,
+          "last": 2908
+        }
+      ],
+      "source_locator_text": "2853–2908",
+      "proposed_signature": "`mixed_bad_measure … : prob (badMixed tup) ≤ CP * h^(cStar*η-2*dV*σ)`; `actual_mixed_gap … (hnom : NominalGood tup) : ∀ x ∈ guard tup, c * Δ ≤ abs (det (symbol C x (actualCarrierGradient tup x)))`",
+      "proof_obligations": "P03/P04, I04, Q02.03. At corank two $p=Dp=0$ and $D^2p(u)\\ne0$ by onto Schur derivative. Fix a common full stress frame. Off the controlled angular exception, one radial coefficient is $c_1^{n-2}c_2^2 D^2p(u)[u',u']/2$. Two one-variable interpolations give area $O(h^{η/(4n)})$ off the angular exception. Moving-center drift $O(d_1h^{-ν}/b)$ differs from fixed-phase drift $O(d_1h^{-ν})$; include chart Hessians and a larger guard.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "P03",
+        "P04",
+        "I04",
+        "Q02.03"
+      ],
+      "local_fan_out": 1,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q04.04",
+      "source_locations": [
+        {
+          "first": 3195,
+          "last": 3250
+        }
+      ],
+      "source_locator_text": "3195–3250",
+      "proposed_signature": "`exists_return_parameters … : ∃ S L η β δ ν σ …, Rates … ∧ StrictLLLMargins … ∧ AllTailOrders …`",
+      "proof_obligations": "Fix $Sg_0,Lg_0>4$, then count loss-bearing operations $C_1,C_2$. Choose $η$ small compared with $a,C_1,g_0$; then $β=δ=ν=σ$ small compared with $η,n,d_v,c_*,C_1,C_2$. Only then select both moment degrees, Fourier order and tail weights. The order of choices permits the fine ratio $d_2/d_1=h^β$ to pay the required mean error. This node is a numerical selection lemma on finite positive constants. Producers of the constants belong to Q01–Q03; no cyclic dependency on existence of the selected sample is assumed.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [],
+      "local_fan_out": 2,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q02.05",
+      "source_locations": [
+        {
+          "first": 2910,
+          "last": 2927
+        },
+        {
+          "first": 3195,
+          "last": 3235
+        }
+      ],
+      "source_locator_text": "2910–2927, 3195–3235",
+      "proposed_signature": "`one_sample_both_widths … : ∃ nodes ∈ product strata, (∀ l, conditionA (nodes l)) ∧ (∀ t ∈ requiredMixed, ActualGap nodes t)`",
+      "proof_obligations": "Q02.02–.04. Independence is by distinct labels, including strata sharing a spatial site. Bounds $N_{loc}\\le C_Ph^{-n(β+δ+ν)}$, dependency degree $\\le C_P N_{loc}^{12}$. Group all rational exclusions of one label into one event. Apply the finite local lemma using the explicit strict inequalities at 3230–3231. Both widths and all words through weight four must be fixed before selecting the old neutral target.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q02.02",
+        "Q02.03",
+        "Q02.04",
+        "Q04.04"
+      ],
+      "local_fan_out": 3,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q03.01",
+      "source_locations": [
+        {
+          "first": 2929,
+          "last": 2966
+        }
+      ],
+      "source_locator_text": "2929–2966",
+      "proposed_signature": "`mixed_step … (hgap : GapOnGuard …) : lin C (mixedOneStep C carrier T) = carrier • (T + (2*w) • symCovDeriv C c₀)`; `mixed_return … : ∃ R : GuardedForcing carrier →ₗ[ℂ] ComplexPosition C, ∀ T, error (R T) T ≤ C * (d/Δ)^L * WNorm d (j+L) T ∧ velocity (R T) ≤ C / (w*Δ) * inputNorm T`",
+      "proof_obligations": "Q01.01/.02, Q02.05. $c_0=(2iM(κ))^{-1}ΠT$, $e_0=(\\mathcal B^t)^+(iκ\\odot c_0-T/2)$. All forcing support stays inside a pretested open guard. A differentiated inverse contains $l+1$ inverse factors, but each internal factor is paired with a weighted derivative providing $d/Δ$ or $d/(bΔ)$.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.01",
+        "Q01.02",
+        "Q02.05"
+      ],
+      "local_fan_out": 3,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q03.02",
+      "source_locations": [
+        {
+          "first": 2968,
+          "last": 3034
+        }
+      ],
+      "source_locator_text": "2968–3034",
+      "proposed_signature": "`mean_expansion … (Q k : ℕ) : WNorm d k (Hdisk d t - ∑ a ≤ Q, d^a • Hcoeff a t) ≤ C * (d/ℓ)^(Q+1) * WNorm ℓ (k+Q+1) t`",
+      "proof_obligations": "Q02.01, I04. Real velocity squared splits into the neutral Hermitian term and a genuine double carrier. The exact physical velocity defines the integrand; the leading column includes physical speed squared, $ξ\\otimes ξ/2$, and Gaussian mass $π^{n/2}/\\sqrt{\\det Q}$. Freeze the actual angular law and all scale-dependent data when Taylor expanding the reconstruction and $z=x-dY$. Each chart pushes forward its own center density, including the absolute Jacobian.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q02.01",
+        "I04"
+      ],
+      "local_fan_out": 3,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q03.03",
+      "source_locations": [
+        {
+          "first": 3036,
+          "last": 3058
+        }
+      ],
+      "source_locator_text": "3036–3058",
+      "proposed_signature": "`positive_ker_of_signed_menu … : ∃ q, columns q = 0 ∧ (∀ j, 0 < q j) ∧ UniformBoundsAndSmooth …`; `mean_leading_lift … : Hcoeff 0 t₀ - 2 • shapeAdj C e₀ = T`",
+      "proof_obligations": "Q03.02, P03/P04 signed menus. For columns $v_j$ and margin $c$, $f(u)=\\sum e^{\\langle v_j,u\\rangle}\\ge e^{c\\Vert u\\Vert }$. At the minimizer $f(u_*)\\le f(0)=m$, so $\\Vert u_*\\Vert \\le \\log m/c$. The Hessian is uniformly positive on this ball from the same signed margin and bounded columns. This yields quantitative positive kernel weights by an actual minimization and smooth dependence by the implicit-function theorem.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q03.02",
+        "P03",
+        "P04"
+      ],
+      "local_fan_out": 1,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q03.04",
+      "source_locations": [
+        {
+          "first": 3060,
+          "last": 3079
+        }
+      ],
+      "source_locator_text": "3060–3079",
+      "proposed_signature": "`global_mean_coefficients … : ∃ t e, SmoothSqrt t ∧ (∀ a ≤ Q, coeff a (formalMean t - 2 • shapeAdj C e) = coeff a (constSeries T)) ∧ ScaledBounds ℓ t e`",
+      "proof_obligations": "Q03.02/.03. Form the full tensor $H_a=-\\sum_{j=1}^a\\mathcal H_jt_{a-j}$ **globally** before local projection/lifting. Choose the same sign as at 3057–3058. Beyond the inner support the square root is exactly $\\sqrt C\\,\\zeta_i\\sqrt{q_i}$; on its support the strictly positive floor absorbs the finite higher terms.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q03.02",
+        "Q03.03"
+      ],
+      "local_fan_out": 1,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q03.05",
+      "source_locations": [
+        {
+          "first": 3081,
+          "last": 3099
+        }
+      ],
+      "source_locator_text": "3081–3099",
+      "proposed_signature": "`sampled_mean … (nodes : GoodSample) : WNorm d k (siteMean nodes t - Hdisk d t) ≤ C * (h^((P+1)*σ) + h^(N*δ)) * inputNorm t`",
+      "proof_obligations": "Q02.02/.05, Q03.02/.04. First evaluate observation derivatives at fixed sampled sites, use angular exactness and Gaussian lattice sums. Then apply Poisson/Fourier summation to the smooth integrand on a translated spatial grid. Deterministic estimate simultaneous for **all** admissible $t$; this permits fine intensities to depend on the old sampled graph.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q02.02",
+        "Q02.05",
+        "Q03.02",
+        "Q03.04"
+      ],
+      "local_fan_out": 2,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q04.01",
+      "source_locations": [
+        {
+          "first": 3103,
+          "last": 3127
+        }
+      ],
+      "source_locator_text": "3103–3127",
+      "proposed_signature": "`neutral_projection … (f : FiniteFourierExpr) (hold : ∀ ν ∈ f.support, ∀ i : OldLabel, (ν (.inl i)).natAbs ≤ 4) (hfine : ∀ ν ∈ f.support, ∀ i : FineLabel, (ν (.inr i)).natAbs ≤ 2) : productPhaseAverage 5 3 f = coeff 0 f`; `old_quartic … : E40 = neutral (G (d Y) (d Y) + 2 • G (d X) (d Z))`",
+      "proof_obligations": "Q01.06, Q02.05, Q03.01/.05. Constant phase tags for different labels are independent. Through weight four every old exponent satisfies $\\vert j\\vert \\le4$ and every fine exponent $\\vert j\\vert \\le2$. Positive and conjugate carriers have opposite tags, and their complex-linear responses carry the same tag. Geometric summation in each independent tag selects exact zero.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.06",
+        "Q02.05",
+        "Q03.01",
+        "Q03.05"
+      ],
+      "local_fan_out": 2,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q04.02",
+      "source_locations": [
+        {
+          "first": 3129,
+          "last": 3178
+        }
+      ],
+      "source_locator_text": "3129–3178",
+      "proposed_signature": "`old_neutral_bound … : WNorm d₁ l E40 ≤ Cl * w₁^(-3:ℤ) * h^(-a/32)`",
+      "proof_obligations": "Q04.01 plus weighted versions of Q01.06 and Q03.01. Transport and cancel the whole scalar, including the chirp. Repeatedly allocate unused Schwartz weights using $1+\\vert z-z'\\vert /d\\le C(1+\\vert x-z\\vert /d)(1+\\vert x-z'\\vert /d)$. Neutral old envelope derivatives are on scale $d_1$ even after pure returns. This is needed at arbitrarily large **fixed** grades for the fine mean.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q04.01",
+        "Q01.06",
+        "Q03.01"
+      ],
+      "local_fan_out": 2,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q04.03",
+      "source_locations": [
+        {
+          "first": 3103,
+          "last": 3117
+        },
+        {
+          "first": 3174,
+          "last": 3193
+        }
+      ],
+      "source_locator_text": "3103–3117, 3174–3193",
+      "proposed_signature": "`quartic_balance … : ∀ j ∈ Icc 1 4, coeff j (lin C Vseries + G (d Vseries) (d Vseries) - targetSeries Dbar) = returnedErrors j`",
+      "proof_obligations": "Q04.01/.02, Q03.01/.05. $V=tX+t^2(Y+P)+t^3(Z+R)+t^4U$, $t=\\sqrt h$. Old mean fits $\\bar D$; fine mean fits $-E_{40}/A_0$, with amplitude $\\sqrt{A_0}$ and normal multiplied by $A_0$. Middle fourth-order pairings retain one fine label. Keep the squares/derivatives of both global physical normal positions.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q04.01",
+        "Q04.02",
+        "Q03.01",
+        "Q03.05"
+      ],
+      "local_fan_out": 1,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q04.05",
+      "source_locations": [
+        {
+          "first": 2597,
+          "last": 2614
+        },
+        {
+          "first": 3252,
+          "last": 3276
+        }
+      ],
+      "source_locator_text": "2597–2614, 3252–3276",
+      "proposed_signature": "`finite_return … : ∃ V : A, Smooth V ∧ supNorm V + WNorm v (k+2) (d V) ≤ C * h^(2/5:ℝ) ∧ WNorm v k (h • Dbar - lin C V - G (d V) (d V)) ≤ C * h^(2+1/8:ℝ)`",
+      "proof_obligations": "Q04.02–.04. Four velocities have pre-weight costs $v^{-3(j-1)/2}$. Remaining weight $j=5,6,7,8$ costs $h^{j/2-1/40}v^{-3(j-2)/2}$. All finitely many preceding errors use the same $V$.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q04.02",
+        "Q04.03",
+        "Q04.04"
+      ],
+      "local_fan_out": 0,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    },
+    {
+      "id": "Q04.06",
+      "source_locations": [
+        {
+          "first": 3278,
+          "last": 3288
+        },
+        {
+          "first": 3518,
+          "last": 3540
+        }
+      ],
+      "source_locator_text": "3278–3288, 3518–3540",
+      "proposed_signature": "`actual_transfer … : (μ^2)⁻¹ • (g - gram (F + μ • V)) = h • (D - Dbar) + (h • Dbar - lin C V - G (d V) (d V)) - 2 • G (d (W - S_b W)) (d V)`",
+      "proof_obligations": "Q01.01 and the definitions; independent of the approximation estimates. This exact interface with L03 has both smoothing errors and uses $F$, the actual prior history.",
+      "status": "proposed_not_integrated",
+      "validation": "not_a_proof_receipt",
+      "requires": [
+        "Q01.01"
+      ],
+      "local_fan_out": 0,
+      "owner": 8,
+      "path": "CriticalEmbedding/Correction/",
+      "kind": "intermediate_contract"
+    }
+  ],
+  "topological_order": [
+    "Q01.01",
+    "Q01.04a",
+    "Q02.02",
+    "Q04.04",
+    "Q01.02",
+    "Q04.06",
+    "Q01.03",
+    "Q01.04b",
+    "Q01.04c",
+    "Q01.04d",
+    "Q01.04e",
+    "Q01.04f",
+    "Q01.05a",
+    "Q01.04g",
+    "Q01.05b",
+    "Q01.05c",
+    "Q01.04",
+    "Q01.05d",
+    "Q01.05p",
+    "Q01.05e",
+    "Q02.01",
+    "Q01.05f",
+    "Q02.03",
+    "Q03.02",
+    "Q01.05g",
+    "Q02.04",
+    "Q03.03",
+    "Q01.05h",
+    "Q02.05",
+    "Q03.04",
+    "Q01.05",
+    "Q03.01",
+    "Q03.05",
+    "Q01.06",
+    "Q04.01",
+    "Q04.02",
+    "Q04.03",
+    "Q04.05"
+  ]
+}

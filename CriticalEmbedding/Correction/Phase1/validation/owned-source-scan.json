@@ -1,0 +1,15 @@
+{
+  "scope": "Owned Lean source only; independent of the theorem-level #print axioms reports. No assertion that Theorem 1 exists or is proved.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean",
+      "sha256": "3293396784382196b9bf2be067d0b1bd9ed329f460dba0592b1352e47d74ad4c",
+      "literal_token_hits": []
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean",
+      "sha256": "94e49e031775a38e75c86f976ba7a036419db7bff33c5b50d31d307ab80b3ac0",
+      "literal_token_hits": []
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+COMMAND: LEAN_NUM_THREADS=1 lake env lean -j 1 CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean
+SOURCE_SHA256: 94e49e031775a38e75c86f976ba7a036419db7bff33c5b50d31d307ab80b3ac0
+@GlobalEmbedding.Paper.frame_gram_inverse_identities : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : InnerProductSpace ℝ F] [inst_5 : CompleteSpace F] (A : E →L[ℝ] F),
+  Function.Injective ⇑A →
+    ((ContinuousLinearMap.adjoint A ∘SL A).inverse ∘SL ContinuousLinearMap.adjoint A) ∘SL A =
+        ContinuousLinearMap.id ℝ E ∧
+      A ∘SL (ContinuousLinearMap.adjoint A ∘SL A).inverse ∘SL ContinuousLinearMap.adjoint A = (↑A).range.starProjection
+@GlobalEmbedding.Paper.freeGramRightInverse_spec : ∀ {V : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : InnerProductSpace ℝ E] [inst_5 : CompleteSpace E] (B : V →L[ℝ] E),
+  Function.Injective ⇑B →
+    ContinuousLinearMap.adjoint B ∘SL GlobalEmbedding.Paper.freeGramRightInverse B = ContinuousLinearMap.id ℝ V
+@GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn : ∀ {V : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : InnerProductSpace ℝ E] [inst_5 : CompleteSpace E] {P : Type u_3} {H : Type u_4} {M : Type u_5}
+  [inst_6 : NormedAddCommGroup P] [inst_7 : NormedSpace ℝ P] [inst_8 : TopologicalSpace H] {I : ModelWithCorners ℝ P H}
+  [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace H M] {s : Set M} (B : M → V →L[ℝ] E),
+  ContMDiffOn I 𝓘(ℝ, V →L[ℝ] E) ∞ B s →
+    (∀ x ∈ s, Function.Injective ⇑(B x)) →
+      ContMDiffOn I 𝓘(ℝ, V →L[ℝ] E) ∞ (fun x => GlobalEmbedding.Paper.freeGramRightInverse (B x)) s
+@GlobalEmbedding.Paper.smooth_frame_gram_coefficients : ∀ {X : Type u_1} {H : Type u_2} {B : Type u_3} {E : Type u_4}
+  {F : Type u_5} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ X H} [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace H B] [inst_5 : NormedAddCommGroup E]
+  [inst_6 : InnerProductSpace ℝ E] [inst_7 : FiniteDimensional ℝ E] [inst_8 : NormedAddCommGroup F]
+  [inst_9 : InnerProductSpace ℝ F] [inst_10 : CompleteSpace F] {n : ℕ∞ω} {s : Set B} (A : B → E →L[ℝ] F),
+  ContMDiffOn I 𝓘(ℝ, E →L[ℝ] F) n A s →
+    (∀ x ∈ s, Function.Injective ⇑(A x)) →
+      ContMDiffOn I 𝓘(ℝ, F →L[ℝ] E) n
+        (fun x => (ContinuousLinearMap.adjoint (A x) ∘SL A x).inverse ∘SL ContinuousLinearMap.adjoint (A x)) s
+@GlobalEmbedding.Paper.increments_gram_linearized_metric : ∀ {n N : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen Ω →
+    ∀ (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)),
+      ContDiffOn ℝ ∞ F Ω →
+        (∀ y ∈ Ω, Function.Injective ⇑(fderiv ℝ F y)) →
+          ∀ (u : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
+            (ν : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)),
+            (∀ y ∈ Ω, ν y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+              ∀ x ∈ Ω,
+                DifferentiableAt ℝ u x →
+                  DifferentiableAt ℝ ν x →
+                    ∀ (v w : EuclideanSpace ℝ (Fin n)),
+                      let A := fderiv ℝ F x;
+                      have H := ((fderiv ℝ (fderiv ℝ F) x) v) w;
+                      have Z := fun y => (GlobalEmbedding.Paper.freeGramRightInverse (fderiv ℝ F y)) (u y) + ν y;
+                      HasDerivAt
+                        (fun s =>
+                          ((GlobalEmbedding.Paper.inducedMetric (fun y => F y + s • Z y) x)
+                              ((tangentSpaceCastModel 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm v))
+                            ((tangentSpaceCastModel 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm w))
+                        (inner ℝ ((fderiv ℝ u x) v) w + inner ℝ ((fderiv ℝ u x) w) v -
+                            2 *
+                              inner ℝ
+                                ((ContinuousLinearMap.adjoint A ∘SL A).inverse ((ContinuousLinearMap.adjoint A) H))
+                                (u x) -
+                          2 * inner ℝ ((↑A).rangeᗮ.starProjection H) (ν x))
+                        0
+@GlobalEmbedding.Offline.inducedMetric_add : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {N : ℕ} (F U : M → EuclideanSpace ℝ (Fin N)),
+  ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ F →
+    ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ U →
+      ∀ (x : M),
+        GlobalEmbedding.Paper.inducedMetric (F + U) x =
+          GlobalEmbedding.Paper.inducedMetric F x + GlobalEmbedding.Offline.metricCrossTerm F U x +
+            GlobalEmbedding.Paper.inducedMetric U x
+@GlobalEmbedding.Offline.inducedMetric_actual_update : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {N : ℕ} (G S U : M → EuclideanSpace ℝ (Fin N)),
+  ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ G →
+    ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ S →
+      ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ U →
+        ∀ (x : M),
+          GlobalEmbedding.Paper.inducedMetric (G + U) x - GlobalEmbedding.Paper.inducedMetric G x -
+              (GlobalEmbedding.Paper.inducedMetric (S + U) x - GlobalEmbedding.Paper.inducedMetric S x) =
+            GlobalEmbedding.Offline.metricCrossTerm (G - S) U x
+@SchwartzMap.one_add_le_sup_seminorm_apply : ∀ {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : NormedField 𝕜] [inst_5 : NormedSpace 𝕜 F] [inst_6 : SMulCommClass ℝ 𝕜 F] {m : ℕ × ℕ} {k n : ℕ},
+  k ≤ m.1 →
+    n ≤ m.2 →
+      ∀ (f : SchwartzMap E F) (x : E),
+        (1 + ‖x‖) ^ k * ‖iteratedFDeriv ℝ n (⇑f) x‖ ≤
+          2 ^ m.1 * ((Finset.Iic m).sup fun m => SchwartzMap.seminorm 𝕜 m.1 m.2) f
+@AddChar.expect_eq_ite : ∀ {G : Type u_1} {R : Type u_2} [inst : AddGroup G] [inst_1 : Fintype G] [inst_2 : Semifield R]
+  [inst_3 : CharZero R] (ψ : AddChar G R), (Finset.univ.expect fun a => ψ a) = if ψ = 0 then 1 else 0
+'GlobalEmbedding.Paper.frame_gram_inverse_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.freeGramRightInverse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.smooth_frame_gram_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.increments_gram_linearized_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.inducedMetric_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.inducedMetric_actual_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchwartzMap.one_add_le_sup_seminorm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddChar.expect_eq_ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PROCESS_EXIT=0

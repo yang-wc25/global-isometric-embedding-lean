@@ -1,0 +1,10 @@
+{
+  "nodes": 38,
+  "internal_edges": 86,
+  "external_input_edges": 19,
+  "total_input_edges": 105,
+  "acyclic": true,
+  "blueprint_nodes_match": true,
+  "frozen": false,
+  "notice": "Downstream consumer edges listed separately. Proposed signatures are not proved declarations."
+}

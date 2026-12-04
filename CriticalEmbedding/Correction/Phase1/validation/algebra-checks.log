@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+LEAN_NUM_THREADS=1 lake build CriticalEmbedding.Correction.Phase1.AlgebraChecks
+ℹ [1082/1082] Built CriticalEmbedding.Correction.Phase1.AlgebraChecks (2.1s)
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:66:0: 'CriticalEmbedding.Correction.Phase1.shiftedCurlFloor_of_diophantine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:67:0: 'CriticalEmbedding.Correction.Phase1.finiteCorrection_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1082 jobs).
+lake build exit 0
+3293396784382196b9bf2be067d0b1bd9ed329f460dba0592b1352e47d74ad4c  CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean
