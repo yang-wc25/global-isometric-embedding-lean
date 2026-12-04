@@ -1,4 +1,6 @@
-import MainTheorem
+import GlobalEmbedding.Paper.InducedMetric
+import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 
 /-!
 # Draft interface for the prescribed-metric theorem
@@ -30,10 +32,8 @@ def PrescribedMetricAt (n : ℕ) : Prop :=
         IsEmbedding F ∧
         (∀ x : M, Function.Injective
           (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) F x)) ∧
-        (∀ (x : M) (v w : TangentSpace 𝓘(ℝ, E n) x),
-          inner ℝ (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) F x v)
-            (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) F x w) =
-            (g.inner x).toLinearMap₁₂ v w)
+        GlobalEmbedding.Paper.inducedMetric (I := 𝓘(ℝ, E n)) F =
+          (fun x => (g.inner x).toLinearMap₁₂)
 
 /-- Proof target: the dimension threshold precedes the choice of manifold and metric. -/
 def PrescribedMetricTarget : Prop :=
