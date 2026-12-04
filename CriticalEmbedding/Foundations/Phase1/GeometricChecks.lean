@@ -1,0 +1,32 @@
+import CriticalEmbedding.Foundations.Phase1.BundleSmooth
+import CriticalEmbedding.Foundations.Phase1.KernelBundle
+import CriticalEmbedding.Foundations.Phase1.KernelAtlas
+import CriticalEmbedding.Foundations.Phase1.ProjectionDerivative
+
+/-! Actual dependency checks for the proved geometric leaves; this is not a proof of Theorem 1. -/
+
+#print axioms CriticalEmbedding.Phase1.contMDiffAt_bilinear_bundle_of_chart_evaluations
+#print axioms CriticalEmbedding.Phase1.contMDiffAt_inverse_frame_vector
+#print axioms CriticalEmbedding.Phase1.kernelParametrization_leftInverse
+#print axioms CriticalEmbedding.Phase1.kernelParametrization_chart
+#print axioms CriticalEmbedding.Phase1.exists_local_kernel_chart
+#print axioms CriticalEmbedding.Phase1.exists_local_kernel_frame
+#print axioms CriticalEmbedding.Phase1.exists_local_kernel_total_chart
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart
+#print axioms CriticalEmbedding.Phase1.KernelAtlasModel
+#print axioms CriticalEmbedding.Phase1.kernelAtlasModel_finrank
+#print axioms CriticalEmbedding.Phase1.kernelAtlasChart
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization_isLinear
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization_symm
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart.transition
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart.smooth_transition
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart.transition_apply
+#print axioms CriticalEmbedding.Phase1.kernelVectorPrebundle
+#print axioms CriticalEmbedding.Phase1.kernelVectorPrebundle_isContMDiff
+#print axioms CriticalEmbedding.Phase1.fderiv_projection_apply_of_local_splitting
+#print axioms CriticalEmbedding.Phase1.fderiv_projection_change_of_coordinates
+#print axioms CriticalEmbedding.Phase1.fderiv_row_change_apply_of_mem
+#print axioms CriticalEmbedding.Phase1.adjoint_pairing_fderiv_of_kernel_section
+#print axioms CriticalEmbedding.Phase1.row_gram_right_inverse
+#print axioms CriticalEmbedding.Phase1.fderiv_kernel_starProjection_apply_of_mem

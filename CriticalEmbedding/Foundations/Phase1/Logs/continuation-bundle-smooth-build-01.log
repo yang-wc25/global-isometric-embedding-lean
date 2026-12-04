@@ -1,0 +1,81 @@
+⚠ [2526/2527] Built GlobalEmbedding.Paper.ManifoldFiniteOperatorSmoothness (2.4s)
+warning: src/Foundations/GlobalEmbedding/Paper/ManifoldFiniteOperatorSmoothness.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ManifoldFiniteOperatorSmoothness.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2527/2527] Building CriticalEmbedding.Foundations.Phase1.BundleSmooth (10s)
+warning: CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/17c4b3643eda/repo/CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean -o /workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleSmooth.olean -i /workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleSmooth.ilean -c /workspace/scratch/17c4b3643eda/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/BundleSmooth.c --setup /workspace/scratch/17c4b3643eda/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/BundleSmooth.setup.json --json
+error: CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean:43:4: Application type mismatch: The argument
+  mem_univ x
+has type
+  x ∈ univ
+but is expected to have type
+  x ∈ (trivializationAt ?m.374 ?m.390 x₀).baseSet
+in the application
+  inCoordinates_apply_eq₂ hx hx (mem_univ x)
+error: CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean:51:57: unsolved goals
+EB : Type u_1
+HB : Type u_2
+B : Type u_3
+V : Type u_4
+inst✝¹⁷ : NormedAddCommGroup EB
+inst✝¹⁶ : NormedSpace ℝ EB
+inst✝¹⁵ : TopologicalSpace HB
+IB : ModelWithCorners ℝ EB HB
+inst✝¹⁴ : TopologicalSpace B
+inst✝¹³ : ChartedSpace HB B
+inst✝¹² : NormedAddCommGroup V
+inst✝¹¹ : NormedSpace ℝ V
+inst✝¹⁰ : FiniteDimensional ℝ V
+F : B → Type u_5
+inst✝⁹ : (x : B) → AddCommGroup (F x)
+inst✝⁸ : (x : B) → Module ℝ (F x)
+inst✝⁷ : (x : B) → TopologicalSpace (F x)
+inst✝⁶ : TopologicalSpace (TotalSpace V F)
+inst✝⁵ : ∀ (x : B), IsTopologicalAddGroup (F x)
+inst✝⁴ : ∀ (x : B), ContinuousSMul ℝ (F x)
+inst✝³ : FiberBundle V F
+inst✝² : VectorBundle ℝ V F
+k : ℕ∞ω
+inst✝¹ : ContMDiffVectorBundle k V F IB
+e : Trivialization V TotalSpace.proj
+inst✝ : MemTrivializationAtlas e
+x : B
+hx : x ∈ e.baseSet
+v : V
+y : B
+hy : y ∈ e.baseSet
+⊢ (↑e (↑e.symm (y, v))).2 = ?m.191
+
+EB : Type u_1
+HB : Type u_2
+B : Type u_3
+V : Type u_4
+inst✝¹⁷ : NormedAddCommGroup EB
+inst✝¹⁶ : NormedSpace ℝ EB
+inst✝¹⁵ : TopologicalSpace HB
+IB : ModelWithCorners ℝ EB HB
+inst✝¹⁴ : TopologicalSpace B
+inst✝¹³ : ChartedSpace HB B
+inst✝¹² : NormedAddCommGroup V
+inst✝¹¹ : NormedSpace ℝ V
+inst✝¹⁰ : FiniteDimensional ℝ V
+F : B → Type u_5
+inst✝⁹ : (x : B) → AddCommGroup (F x)
+inst✝⁸ : (x : B) → Module ℝ (F x)
+inst✝⁷ : (x : B) → TopologicalSpace (F x)
+inst✝⁶ : TopologicalSpace (TotalSpace V F)
+inst✝⁵ : ∀ (x : B), IsTopologicalAddGroup (F x)
+inst✝⁴ : ∀ (x : B), ContinuousSMul ℝ (F x)
+inst✝³ : FiberBundle V F
+inst✝² : VectorBundle ℝ V F
+k : ℕ∞ω
+inst✝¹ : ContMDiffVectorBundle k V F IB
+e : Trivialization V TotalSpace.proj
+inst✝ : MemTrivializationAtlas e
+x : B
+hx : x ∈ e.baseSet
+v : V
+⊢ V
+Some required targets logged failures:
+- CriticalEmbedding.Foundations.Phase1.BundleSmooth
+error: build failed

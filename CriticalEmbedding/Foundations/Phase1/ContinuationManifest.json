@@ -1,0 +1,86 @@
+{
+  "base_main": "30676dd7be8eb291d098ab7e43e70dc29ea32e38",
+  "scope": "CriticalEmbedding/Foundations/",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean",
+      "blob": "0df709a7a4eafd556bd3be4495e5b9c7820b1122",
+      "sha256": "70957656673fb4bd38f4479161ad5177614f245be90c37d60b48f5c5392adce3",
+      "bytes": 2619
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelBundle.lean",
+      "blob": "089fca0832145085e4617dcdebb9692f289c364a",
+      "sha256": "24c829a09a8061fc05a8b9b47c5ca20042e70171c6867e7b7365c5be02d30e3d",
+      "bytes": 8078
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean",
+      "blob": "3ffdf6ab22ee760bb98f2c0e4446fccd39aa2aa6",
+      "sha256": "f5e1224d1aa0e9a4e4d11bd87a1558e4d2f870c587511aadafd31031d45de6cd",
+      "bytes": 7776
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean",
+      "blob": "6fe2daf97f5e5dcd6e0c4b00b23a9fbeff2a3a1f",
+      "sha256": "a2f79b96a4b522f824d1c2a80f18a3810b9ce09a8cce5677eb366ab1b1fa0856",
+      "bytes": 7949
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/GeometricChecks.lean",
+      "blob": "7126bc695876f2e4870ba58af8f08a314a76c94d",
+      "sha256": "02b06affd9c558240d53646630baa5420ee5cdc812e5ffaec0619aff2336fe19",
+      "bytes": 2107
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-projection-build-01.log",
+      "blob": "1e7ac40283587ae062c0f21613b1d87430dcb35a",
+      "sha256": "9d2abc15de1aac4beef02da0635ad0dc3033257841c9cf70ee8db922b2660c36",
+      "bytes": 7446
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-build-01.log",
+      "blob": "b04a877f26d997ac9b1809846ba146b3c59a3eae",
+      "sha256": "d8067582e72119a837ba9805ba0d3c58d93b0a1268008dba33ea955380c817f5",
+      "bytes": 11491
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-build-02.log",
+      "blob": "037cb309b3e14cb7733b1a9509746fd642058a82",
+      "sha256": "c04a3b4074b493ddf8cca0107a905f49efef34ae57afa85a7fecfe3bfd0c9e70",
+      "bytes": 6670
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-atlas-build-01.log",
+      "blob": "157a80350cb3b1e65be70e7d2c47103cc54a8f80",
+      "sha256": "3611e2df9bb44003b7be413fc017ac6b6b71f6dbf34f0b658b8ec67647f1ae11",
+      "bytes": 9257
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-bundle-smooth-build-01.log",
+      "blob": "90610aef98b77cb1e1b4c24373aeddeb30eade39",
+      "sha256": "8d66ccd9b185a17ef23674aee8826c19b0a835754756942a2311e1a0de50f141",
+      "bytes": 4817
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-bundle-smooth-build-02.log",
+      "blob": "8a4c3fcbdb9d8200c026656a9ff5a32b23c39ac5",
+      "sha256": "8391d2b6e3a9094a58c22c79f6d343ead605f22e13e33567cc50df27647d427a",
+      "bytes": 2232
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-geometric-checks-01.log",
+      "blob": "aac70f755cc0a189c03a49099fb59fc2e82792f5",
+      "sha256": "078d67d017eaa97cc4178886307d8b29bd3ce67959a86348262de63cf16becab",
+      "bytes": 20002
+    }
+  ],
+  "axiom_checks": 25,
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "first_open_node": "Smooth metric on the actual stress and dual bundles; nontrivial bundle-kernel construction from actual smooth surjective row morphisms.",
+  "full_target_proved": false
+}
