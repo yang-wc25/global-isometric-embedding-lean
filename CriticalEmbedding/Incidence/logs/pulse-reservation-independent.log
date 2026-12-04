@@ -1,0 +1,18 @@
+SOURCE_SHA256: a85a64e5fd320784bb70a277a047d540ec6a1a72538f154bf83fd9d5ec23fd85 
+STDIN_SHA256: 6bd915edb3b571888b0f9981ef62da1ee2eb02e2853cf31a7493661c3e8447b9
+COMMAND: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+LEAN_PATH: /tmp/incidence-pulse-audit-vaohrw06
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT: 0
+COMMAND: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /tmp/incidence-pulse-audit-vaohrw06/CriticalEmbedding/Incidence/PulseReservation.olean CriticalEmbedding/Incidence/PulseReservation.lean
+LEAN_PATH: /tmp/incidence-pulse-audit-vaohrw06
+EXIT: 0
+COMMAND: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 --stdin
+STDIN: CriticalEmbedding/Incidence/logs/pulse-reservation-independent.lean.txt
+LEAN_PATH: /tmp/incidence-pulse-audit-vaohrw06
+'CriticalEmbedding.Incidence.skipPulseName_injective' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Incidence.skipPulseName_ne_pulse' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Incidence.exists_donor_allocation_avoiding_pulse' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Incidence.donorCount_lt_of_quadratic_margin' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Incidence.exists_donor_allocation_of_quadratic_margin' depends on axioms: [propext, Quot.sound]
+EXIT: 0

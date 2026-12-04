@@ -1,0 +1,77 @@
+Independent Incidence cutoff first-jet source and consumer checks.
+Source SHA-256 b8e6044a72e5b9283e70686ca0960d9939e92ac10821d869a77a3795976caa10
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Object output is isolated. External Mathlib and package objects are read-only.
+LEAN_PATH=/workspace/scratch/d549eff33e0c/evidence/boundary-check/objects:/workspace/scratch/d549eff33e0c/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+exit 0
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/d549eff33e0c/evidence/boundary-check/objects/CriticalEmbedding/Incidence/BoundaryConsistency.olean CriticalEmbedding/Incidence/BoundaryConsistency.lean
+
+
+exit 0
+
+Consumer source:
+import CriticalEmbedding.Incidence.BoundaryConsistency
+
+open CriticalEmbedding.Incidence
+
+#check cutoff_mvfderiv_eq_zero
+#print axioms cutoff_mvfderiv_eq_zero
+#check cutoff_rewrite_first_jet_at_zero
+#print axioms cutoff_rewrite_first_jet_at_zero
+#check cutoff_rewrite_first_jet_on_pattern
+#print axioms cutoff_rewrite_first_jet_on_pattern
+#check cutoff_rewrite_first_jet_variation
+#print axioms cutoff_rewrite_first_jet_variation
+#check cutoff_rewrite_realizes_first_variation
+#print axioms cutoff_rewrite_realizes_first_variation
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 Probe.lean
+CriticalEmbedding.Incidence.cutoff_mvfderiv_eq_zero.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
+  [ChartedSpace H M] {ρ : M → ℝ} {x : M} [I.Boundaryless] (hρ : MDiffAt ρ x) (hnonneg : ∀ (y : M), 0 ≤ ρ y)
+  (hx : ρ x = 0) : d% ρ x = 0
+'CriticalEmbedding.Incidence.cutoff_mvfderiv_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.cutoff_rewrite_first_jet_at_zero.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2}
+  {M : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] {φ ρ F : M → ℝ} {x : M} [I.Boundaryless] (hφ : MDiffAt φ x) (hρ : MDiffAt ρ x)
+  (hF : MDiffAt F x) (hnonneg : ∀ (y : M), 0 ≤ ρ y) (hx : ρ x = 0) : (φ + ρ * F) x = φ x ∧ d% (φ + ρ * F) x = d% φ x
+'CriticalEmbedding.Incidence.cutoff_rewrite_first_jet_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Incidence.cutoff_rewrite_first_jet_on_pattern.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  {M : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] {x : M} [I.Boundaryless] {ι : Type u_4} (φ ρ F : ι → M → ℝ) (keep : ι → Prop)
+  [DecidablePred keep] (hφ : ∀ (i : ι), MDiffAt (φ i) x) (hρ : ∀ (i : ι), MDiffAt (ρ i) x)
+  (hF : ∀ (i : ι), MDiffAt (F i) x) (hnonneg : ∀ (i : ι) (y : M), 0 ≤ ρ i y) (homitted : ∀ (i : ι), ¬keep i → ρ i x = 0)
+  (i : ι) :
+  have actual := φ i + ρ i * F i;
+  have test := if keep i then actual else φ i;
+  actual x = test x ∧ d% actual x = d% test x
+'CriticalEmbedding.Incidence.cutoff_rewrite_first_jet_on_pattern' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Incidence.cutoff_rewrite_first_jet_variation.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2}
+  {M : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] {φ ρ F δF : M → ℝ} {x : M} (hφ : MDiffAt φ x) (hρ : MDiffAt ρ x)
+  (hF : MDiffAt F x) (hδ : MDiffAt δF x) (hvalue : δF x = 0) :
+  (φ + ρ * (F + δF)) x = (φ + ρ * F) x ∧ d% (φ + ρ * (F + δF)) x = d% (φ + ρ * F) x + ρ x • d% δF x
+'CriticalEmbedding.Incidence.cutoff_rewrite_first_jet_variation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Incidence.cutoff_rewrite_realizes_first_variation.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  {M : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] {φ ρ F : M → ℝ} {x : M} {A : Type u_4} (variation : A → M → ℝ)
+  (hφ : MDiffAt φ x) (hρ : MDiffAt ρ x) (hF : MDiffAt F x) (hpos : 0 < ρ x)
+  (hfree : ∀ (L : TangentSpace I x →L[ℝ] ℝ), ∃ a, MDiffAt (variation a) x ∧ variation a x = 0 ∧ d% (variation a) x = L)
+  (L : TangentSpace I x →L[ℝ] ℝ) :
+  ∃ a, (φ + ρ * (F + variation a)) x = (φ + ρ * F) x ∧ d% (φ + ρ * (F + variation a)) x = d% (φ + ρ * F) x + L
+'CriticalEmbedding.Incidence.cutoff_rewrite_realizes_first_variation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+exit 0

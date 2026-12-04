@@ -1,0 +1,48 @@
+COMMAND: ['lake', 'build', 'CriticalEmbedding.Incidence.CommonCover']
+⚠ [1720/1733] Replayed CriticalEmbedding.Incidence.IncidenceCover
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1825/1826] Replayed CriticalEmbedding.Incidence.ManifoldSiteCover
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean: imports `Mathlib.Geometry.Manifold.ChartedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean: imports `Mathlib.Topology.Metrizable.Urysohn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean:37:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean:38:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2872/2874] Replayed CriticalEmbedding.Incidence.GoodCopyPartition
+warning: CriticalEmbedding/Incidence/GoodCopyPartition.lean: imports `Mathlib.Geometry.Manifold.PartitionOfUnity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2873/2874] Replayed CriticalEmbedding.Incidence.SiteCutoffs
+warning: CriticalEmbedding/Incidence/SiteCutoffs.lean:44:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2874/2874] Built CriticalEmbedding.Incidence.CommonCover (10s)
+warning: CriticalEmbedding/Incidence/CommonCover.lean:50:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Build completed successfully (2874 jobs).
+
+EXIT: 0
+SECONDS: 13.797

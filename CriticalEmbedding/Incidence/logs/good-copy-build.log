@@ -1,0 +1,7 @@
+COMMAND: ["lake", "build", "CriticalEmbedding.Incidence.GoodCopyPartition"]
+⚠ [2870/2870] Built CriticalEmbedding.Incidence.GoodCopyPartition (2.6s)
+warning: CriticalEmbedding/Incidence/GoodCopyPartition.lean: imports `Mathlib.Geometry.Manifold.PartitionOfUnity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2870 jobs).
+
+EXIT: 0
+SECONDS: 5.299

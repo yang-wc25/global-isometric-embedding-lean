@@ -1,0 +1,147 @@
+Independent Euclidean, fixed-chart and fixed-flag second-jet checks.
+Source SHA-256 ab0b8a6d3f07e3193c95c93bc8718aaf35e52553e753d22f712a882c2a6074e7
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+LEAN_PATH=/workspace/scratch/d549eff33e0c/evidence/flag-check/objects:/workspace/scratch/d549eff33e0c/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+exit 0
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/d549eff33e0c/evidence/flag-check/objects/CriticalEmbedding/Incidence/FlagSecondJets.olean CriticalEmbedding/Incidence/FlagSecondJets.lean
+
+
+exit 0
+
+Consumer source:
+import CriticalEmbedding.Incidence.FlagSecondJets
+
+open CriticalEmbedding.Incidence
+
+#check flagQuadratic
+#check chartFlagVariation
+#check flagQuadratic_contDiff
+#print axioms flagQuadratic_contDiff
+#check flagQuadratic_center
+#print axioms flagQuadratic_center
+#check flagQuadratic_hasFDerivAt
+#print axioms flagQuadratic_hasFDerivAt
+#check flagQuadratic_hasHessian
+#print axioms flagQuadratic_hasHessian
+#check flagQuadratic_germ_twoJet
+#print axioms flagQuadratic_germ_twoJet
+#check flagQuadratic_recenter
+#print axioms flagQuadratic_recenter
+#check chartFlagVariation_contMDiff
+#print axioms chartFlagVariation_contMDiff
+#check chartFlagVariation_tsupport
+#print axioms chartFlagVariation_tsupport
+#check chartFlagVariation_germ
+#print axioms chartFlagVariation_germ
+#check chartFlagVariation_realizes_twoJet
+#print axioms chartFlagVariation_realizes_twoJet
+#check chartFlagVariation_smul
+#print axioms chartFlagVariation_smul
+#check fixedFlagReading_realizes_twoJet
+#print axioms fixedFlagReading_realizes_twoJet
+#check exists_flagChartBump
+#print axioms exists_flagChartBump
+#check flagQuadratic_finiteDimensional
+#print axioms flagQuadratic_finiteDimensional
+#check exists_finite_flagPlateauCover
+#print axioms exists_finite_flagPlateauCover
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 Probe.lean
+CriticalEmbedding.Incidence.flagQuadratic.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] (x : E) (a : ℝ)
+  (L : E →L[ℝ] ℝ) (B : E →L[ℝ] E →L[ℝ] ℝ) (y : E) : ℝ
+CriticalEmbedding.Incidence.chartFlagVariation.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [fdE : FiniteDimensional ℝ E] {H : Type u_2} {M : Type u_3} [TopologicalSpace H] [TopologicalSpace M]
+  {I : ModelWithCorners ℝ E H} [ChartedSpace H M] {c : M} (b : SmoothBumpFunction I c) (a : ℝ) (L : E →L[ℝ] ℝ)
+  (B : E →L[ℝ] E →L[ℝ] ℝ) (y : M) : ℝ
+CriticalEmbedding.Incidence.flagQuadratic_contDiff.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {x : E}
+  {a : ℝ} {L : E →L[ℝ] ℝ} {B : E →L[ℝ] E →L[ℝ] ℝ} : ContDiff ℝ (↑⊤) (flagQuadratic x a L B)
+'CriticalEmbedding.Incidence.flagQuadratic_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.flagQuadratic_center.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {x : E}
+  {a : ℝ} {L : E →L[ℝ] ℝ} {B : E →L[ℝ] E →L[ℝ] ℝ} : flagQuadratic x a L B x = a
+'CriticalEmbedding.Incidence.flagQuadratic_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.flagQuadratic_hasFDerivAt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {x : E} {a : ℝ} {L : E →L[ℝ] ℝ} {B : E →L[ℝ] E →L[ℝ] ℝ} (hsym : ∀ (u v : E), (B u) v = (B v) u) (y : E) :
+  HasFDerivAt (flagQuadratic x a L B) (L + B (y - x)) y
+'CriticalEmbedding.Incidence.flagQuadratic_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.flagQuadratic_hasHessian.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {x : E} {a : ℝ} {L : E →L[ℝ] ℝ} {B : E →L[ℝ] E →L[ℝ] ℝ} (hsym : ∀ (u v : E), (B u) v = (B v) u) (y : E) :
+  HasFDerivAt (fderiv ℝ (flagQuadratic x a L B)) B y
+'CriticalEmbedding.Incidence.flagQuadratic_hasHessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.flagQuadratic_germ_twoJet.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {x : E} {a : ℝ} {L : E →L[ℝ] ℝ} {B : E →L[ℝ] E →L[ℝ] ℝ} {f : E → ℝ} (hsym : ∀ (u v : E), (B u) v = (B v) u)
+  (hgerm : f =ᶠ[nhds x] flagQuadratic x a L B) : f x = a ∧ fderiv ℝ f x = L ∧ fderiv ℝ (fderiv ℝ f) x = B
+'CriticalEmbedding.Incidence.flagQuadratic_germ_twoJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.flagQuadratic_recenter.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {x : E}
+  {a : ℝ} {L : E →L[ℝ] ℝ} {B : E →L[ℝ] E →L[ℝ] ℝ} (hsym : ∀ (u v : E), (B u) v = (B v) u) (o : E) :
+  flagQuadratic o (flagQuadratic x a L B o) (L + B (o - x)) B = flagQuadratic x a L B
+'CriticalEmbedding.Incidence.flagQuadratic_recenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.chartFlagVariation_contMDiff.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {a : ℝ} {L : E →L[ℝ] ℝ} {B : E →L[ℝ] E →L[ℝ] ℝ} [fdE : FiniteDimensional ℝ E] {H : Type u_2}
+  {M : Type u_3} [TopologicalSpace H] [TopologicalSpace M] {I : ModelWithCorners ℝ E H} [ChartedSpace H M] {c : M}
+  [T2Space M] [IsManifold I (↑⊤) M] (b : SmoothBumpFunction I c) :
+  ContMDiff I (modelWithCornersSelf ℝ ℝ) (↑⊤) (chartFlagVariation b a L B)
+'CriticalEmbedding.Incidence.chartFlagVariation_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.chartFlagVariation_tsupport.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {a : ℝ} {L : E →L[ℝ] ℝ} {B : E →L[ℝ] E →L[ℝ] ℝ} [fdE : FiniteDimensional ℝ E] {H : Type u_2}
+  {M : Type u_3} [TopologicalSpace H] [TopologicalSpace M] {I : ModelWithCorners ℝ E H} [ChartedSpace H M] {c : M}
+  (b : SmoothBumpFunction I c) : tsupport (chartFlagVariation b a L B) ⊆ tsupport ↑b
+'CriticalEmbedding.Incidence.chartFlagVariation_tsupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.chartFlagVariation_germ.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {a : ℝ} {L : E →L[ℝ] ℝ} {B : E →L[ℝ] E →L[ℝ] ℝ} [fdE : FiniteDimensional ℝ E] {H : Type u_2}
+  {M : Type u_3} [TopologicalSpace H] [TopologicalSpace M] {I : ModelWithCorners ℝ E H} [ChartedSpace H M] {c z : M}
+  [I.Boundaryless] (b : SmoothBumpFunction I c) (hz : z ∈ (extChartAt I c).source) (hb : ↑b =ᶠ[nhds z] 1) :
+  chartFlagVariation b a L B ∘ ↑(extChartAt I c).symm =ᶠ[nhds (↑(extChartAt I c) z)]
+    flagQuadratic (↑(extChartAt I c) c) a L B
+'CriticalEmbedding.Incidence.chartFlagVariation_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.chartFlagVariation_realizes_twoJet.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [fdE : FiniteDimensional ℝ E] {H : Type u_2} {M : Type u_3} [TopologicalSpace H]
+  [TopologicalSpace M] {I : ModelWithCorners ℝ E H} [ChartedSpace H M] {c z : M} [I.Boundaryless]
+  (b : SmoothBumpFunction I c) (hz : z ∈ (extChartAt I c).source) (hb : ↑b =ᶠ[nhds z] 1) (a : ℝ) (L : E →L[ℝ] ℝ)
+  (B : E →L[ℝ] E →L[ℝ] ℝ) (hsym : ∀ (u v : E), (B u) v = (B v) u) :
+  ∃ a₀ L₀,
+    have f := chartFlagVariation b a₀ L₀ B ∘ ↑(extChartAt I c).symm;
+    have x := ↑(extChartAt I c) z;
+    f x = a ∧ fderiv ℝ f x = L ∧ fderiv ℝ (fderiv ℝ f) x = B
+'CriticalEmbedding.Incidence.chartFlagVariation_realizes_twoJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Incidence.chartFlagVariation_smul.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {a : ℝ} {L : E →L[ℝ] ℝ} {B : E →L[ℝ] E →L[ℝ] ℝ} [fdE : FiniteDimensional ℝ E] {H : Type u_2}
+  {M : Type u_3} [TopologicalSpace H] [TopologicalSpace M] {I : ModelWithCorners ℝ E H} [ChartedSpace H M] {c : M}
+  (b : SmoothBumpFunction I c) (t : ℝ) : chartFlagVariation b (t * a) (t • L) (t • B) = t • chartFlagVariation b a L B
+'CriticalEmbedding.Incidence.chartFlagVariation_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.fixedFlagReading_realizes_twoJet.{u_1, u_2, u_3, u_4} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [fdE : FiniteDimensional ℝ E] {H : Type u_2} {M : Type u_3} [TopologicalSpace H]
+  [TopologicalSpace M] {I : ModelWithCorners ℝ E H} [ChartedSpace H M] {c z : M} [I.Boundaryless]
+  (b : SmoothBumpFunction I c) (hz : z ∈ (extChartAt I c).source) (hb : ↑b =ᶠ[nhds z] 1) {ι : Type u_4} [Fintype ι]
+  [DecidableEq ι] (w : ι → ℝ) (i : ι) (hi : w i ≠ 0) (a : ℝ) (L : E →L[ℝ] ℝ) (B : E →L[ℝ] E →L[ℝ] ℝ)
+  (hsym : ∀ (u v : E), (B u) v = (B v) u) :
+  ∃ a₀ L₀ B₀,
+    have field := fun y => ∑ j, w j * if j = i then chartFlagVariation b a₀ L₀ B₀ y else 0;
+    have f := field ∘ ↑(extChartAt I c).symm;
+    have x := ↑(extChartAt I c) z;
+    f x = a ∧ fderiv ℝ f x = L ∧ fderiv ℝ (fderiv ℝ f) x = B
+'CriticalEmbedding.Incidence.fixedFlagReading_realizes_twoJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Incidence.exists_flagChartBump.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [fdE : FiniteDimensional ℝ E] {H : Type u_2} {M : Type u_3} [TopologicalSpace H] [TopologicalSpace M]
+  {I : ModelWithCorners ℝ E H} [ChartedSpace H M] {c : M} [T2Space M] {U : Set M} (hU : U ∈ nhds c) :
+  ∃ b, tsupport ↑b ⊆ U ∧ ↑b =ᶠ[nhds c] 1
+'CriticalEmbedding.Incidence.exists_flagChartBump' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.flagQuadratic_finiteDimensional.{u_1} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [fdE : FiniteDimensional ℝ E] : Module.Finite ℝ (ℝ × (E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] ℝ))
+'CriticalEmbedding.Incidence.flagQuadratic_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.exists_finite_flagPlateauCover.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [fdE : FiniteDimensional ℝ E] {H : Type u_2} {M : Type u_3} [TopologicalSpace H]
+  [TopologicalSpace M] {I : ModelWithCorners ℝ E H} [ChartedSpace H M] [CompactSpace M] [T2Space M] (U : M → Set M)
+  (hU : ∀ (c : M), U c ∈ nhds c) :
+  ∃ s b, (∀ (c : ↥s), tsupport ↑(b c) ⊆ U ↑c) ∧ ∀ (z : M), ∃ c, z ∈ (extChartAt I ↑c).source ∧ ↑(b c) =ᶠ[nhds z] 1
+'CriticalEmbedding.Incidence.exists_finite_flagPlateauCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit 0

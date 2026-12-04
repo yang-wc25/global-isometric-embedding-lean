@@ -1,0 +1,26 @@
+COMMAND: ['lake', 'build', 'CriticalEmbedding.Incidence.CodeDistance']
+⚠ [1238/1243] Replayed CriticalEmbedding.Incidence.AlgebraTargets
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1239/1243] Built Mathlib.Combinatorics.SimpleGraph.Init (1.1s)
+✔ [1242/1294] Built Mathlib.Combinatorics.SimpleGraph.Basic (4.9s)
+⚠ [1900/1913] Built CriticalEmbedding.Incidence.Interfaces (2.8s)
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.Combinatorics.SimpleGraph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.LinearAlgebra.Matrix.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [1912/1913] Running Mathlib.Tactic.Omega
+error: no such file or directory (error code: 2)
+  file: /workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Tactic/Omega.lean
+✖ [1913/1913] Running CriticalEmbedding.Incidence.CodeDistance
+warning: CriticalEmbedding/Incidence/CodeDistance.lean: imports `Mathlib.LinearAlgebra.Vandermonde` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/CodeDistance.lean: imports `Mathlib.Data.Fintype.EquivFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/CodeDistance.lean: imports `Mathlib.Tactic.Omega` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+error: CriticalEmbedding/Incidence/CodeDistance.lean: bad import 'Mathlib.Tactic.Omega'
+Some required targets logged failures:
+- Mathlib.Tactic.Omega
+- CriticalEmbedding.Incidence.CodeDistance
+error: build failed
+
+EXIT: 1
+SECONDS: 12.157

@@ -1,0 +1,20 @@
+import CriticalEmbedding.Incidence.GoodCopyPartition
+
+open CriticalEmbedding.Incidence Set
+open scoped Manifold
+
+#check exists_common_smooth_copy_partition
+#check copy_strength_on_piece_tsupport
+#check sum_copy_strength_eq
+#print axioms CriticalEmbedding.Incidence.partition_decomposes_supported_coefficient
+#print axioms CriticalEmbedding.Incidence.partition_piece_smooth_supported
+#print axioms CriticalEmbedding.Incidence.exists_common_smooth_copy_partition
+#print axioms CriticalEmbedding.Incidence.copy_strength_on_piece_tsupport
+#print axioms CriticalEmbedding.Incidence.sum_copy_strength_eq
+
+example : ∃ χ : SmoothPartitionOfUnity (Fin 0) 𝓘(ℝ, ℝ) ℝ (∅ : Set ℝ),
+    χ.IsSubordinate (fun _ => (∅ : Set ℝ)) := by
+  obtain ⟨χ, hχ, _⟩ := exists_common_smooth_copy_partition
+    (I := 𝓘(ℝ, ℝ)) (F := ℝ) (s := (∅ : Set ℝ))
+    isClosed_empty (fun _ : Fin 0 => (∅ : Set ℝ)) (fun _ => isOpen_empty) (empty_subset _)
+  exact ⟨χ, hχ⟩

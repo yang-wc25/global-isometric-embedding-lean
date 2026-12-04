@@ -1,0 +1,10 @@
+import CriticalEmbedding.Incidence.ShortNullReduction
+#print axioms CriticalEmbedding.Incidence.Funded.range_le_supportedFirstKernel_of_semidefinite_null
+#print axioms CriticalEmbedding.Incidence.Funded.rank_le_one_of_semidefinite_short_null
+#print axioms CriticalEmbedding.Incidence.Funded.exists_symProduct_of_rank_le_one
+#print axioms CriticalEmbedding.Incidence.Funded.exists_short_factor_of_semidefinite_null
+#print axioms CriticalEmbedding.Incidence.Funded.exists_short_factor_of_null
+#print axioms CriticalEmbedding.Incidence.Funded.supportedFirstKernel_mono
+#print axioms CriticalEmbedding.Incidence.Funded.proportional_of_supported_kernel_union
+#print axioms CriticalEmbedding.Incidence.Funded.exists_shared_factor_of_two_nulls
+#print axioms CriticalEmbedding.Incidence.Funded.exists_shared_factor_for_null_family

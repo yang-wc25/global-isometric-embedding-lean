@@ -1,0 +1,8 @@
+import CriticalEmbedding.Incidence.IncidenceCover
+#print axioms CriticalEmbedding.Incidence.exists_finite_buffered_ball_cover
+#print axioms CriticalEmbedding.Incidence.exists_finite_compact_cores
+#print axioms CriticalEmbedding.Incidence.exists_forbidden_family_radius
+#print axioms CriticalEmbedding.Incidence.exists_common_incidence_thickening
+#print axioms CriticalEmbedding.Incidence.exists_closed_buffers_preserving_intersections
+#print axioms CriticalEmbedding.Incidence.exists_incidence_thickening_preserving_cost
+#print axioms CriticalEmbedding.Incidence.exists_uniform_site_buffers

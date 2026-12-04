@@ -1,0 +1,59 @@
+{
+  "src": "CriticalEmbedding/Incidence/SparseNull.lean",
+  "sha256": "8b2a3b92a78ced4ea5b0569eb20566ed8b3d475ae6d93384109e8bbf2f73d2ab",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "cwd": "/workspace/scratch/d549eff33e0c/repo",
+  "LEAN_PATH": "/workspace/scratch/d549eff33e0c/evidence/short-null-check:/workspace/scratch/d549eff33e0c/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "runs": [
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)\n",
+      "stderr": "",
+      "stdin_file": null
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-o",
+        "/workspace/scratch/d549eff33e0c/evidence/short-null-check/CriticalEmbedding/Incidence/AlgebraTargets.olean",
+        "CriticalEmbedding/Incidence/AlgebraTargets.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "stdin_file": null
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-o",
+        "/workspace/scratch/d549eff33e0c/evidence/short-null-check/CriticalEmbedding/Incidence/SparseNull.olean",
+        "CriticalEmbedding/Incidence/SparseNull.lean"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "stdin_file": null
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "--stdin"
+      ],
+      "exit": 0,
+      "stdout": "'CriticalEmbedding.Incidence.Funded.symProduct_left_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.Incidence.Funded.symProduct_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CriticalEmbedding.Incidence.Funded.congruence_symProduct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CriticalEmbedding.Incidence.Funded.evaluated_symProduct_eq_zero_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.Incidence.Funded.symProduct_zero_column_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.Incidence.Funded.semidefinite_congruence_zero_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.Incidence.Funded.exists_symProduct_of_indefinite_rank_le_two' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.Incidence.Funded.exists_kernel_factor_of_indefinite_null' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+      "stderr": "",
+      "stdin_file": "/workspace/scratch/d549eff33e0c/evidence/short-null-check/axiom-audit.lean.txt"
+    }
+  ]
+}

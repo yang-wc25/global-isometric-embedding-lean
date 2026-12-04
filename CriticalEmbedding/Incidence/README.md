@@ -1,5 +1,11 @@
 # Incidence: first-stage interface and dependency review
 
+**Continuation (2026-12-04):** actual standalone construction proofs now accompany
+this original review. See [Continuation.md](Continuation.md) for the common
+incidence buffers, smooth sites, copy partitions, boundary first jets and
+short-null reductions, their exact remaining inputs, and reproducible checks.
+The original review below is retained as historical phase-one evidence.
+
 Window **3/10** owns only `CriticalEmbedding/Incidence/`. This packet concerns
 G01–G05, with the complete prescribed-metric theorem left unchanged. It does not
 prove G04, construct the final embedding, or discharge the project release gate.

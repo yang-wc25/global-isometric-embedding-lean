@@ -1,0 +1,18 @@
+import CriticalEmbedding.Incidence.PulseReservation
+
+open CriticalEmbedding.Incidence
+
+#print axioms CriticalEmbedding.Incidence.skipPulseName_injective
+#print axioms CriticalEmbedding.Incidence.skipPulseName_ne_pulse
+#print axioms CriticalEmbedding.Incidence.exists_donor_allocation_avoiding_pulse
+#print axioms CriticalEmbedding.Incidence.donorCount_lt_of_quadratic_margin
+#print axioms CriticalEmbedding.Incidence.exists_donor_allocation_of_quadratic_margin
+
+example (pulse : Fin 1) :
+    ∃ f : Fin 0 → Fin 1, Function.Injective f ∧ ∀ i, f i ≠ pulse :=
+  exists_donor_allocation_avoiding_pulse (by decide) pulse
+
+example : (skipPulseName (B := 3) (q := 4) (by decide) 0 0).val = 1 := by decide
+example : (skipPulseName (B := 3) (q := 4) (by decide) 1 0).val = 0 := by decide
+example : (skipPulseName (B := 3) (q := 4) (by decide) 1 1).val = 2 := by decide
+example : (skipPulseName (B := 3) (q := 4) (by decide) 3 2).val = 2 := by decide

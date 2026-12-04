@@ -1,0 +1,32 @@
+COMMAND: ["lake", "build", "CriticalEmbedding.Incidence.ManifoldSiteCover"]
+⚠ [1720/1794] Built CriticalEmbedding.Incidence.IncidenceCover (2.6s)
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [1826/1826] Building CriticalEmbedding.Incidence.ManifoldSiteCover (2.3s)
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean: imports `Mathlib.Geometry.Manifold.ChartedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean: imports `Mathlib.Topology.Metrizable.Urysohn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/d549eff33e0c/repo/CriticalEmbedding/Incidence/ManifoldSiteCover.lean -o /workspace/scratch/d549eff33e0c/repo/.lake/build/lib/lean/CriticalEmbedding/Incidence/ManifoldSiteCover.olean -i /workspace/scratch/d549eff33e0c/repo/.lake/build/lib/lean/CriticalEmbedding/Incidence/ManifoldSiteCover.ilean -c /workspace/scratch/d549eff33e0c/repo/.lake/build/ir/CriticalEmbedding/Incidence/ManifoldSiteCover.c --setup /workspace/scratch/d549eff33e0c/repo/.lake/build/ir/CriticalEmbedding/Incidence/ManifoldSiteCover.setup.json --json
+error: CriticalEmbedding/Incidence/ManifoldSiteCover.lean:35:83: Unknown identifier `H`
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean:35:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean:36:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Some required targets logged failures:
+- CriticalEmbedding.Incidence.ManifoldSiteCover
+error: build failed
+
+EXIT: 1
+SECONDS: 7.131

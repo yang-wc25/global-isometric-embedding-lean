@@ -1,0 +1,33 @@
+CWD: /workspace/scratch/d549eff33e0c/repo
+SHA256: 635df5f4b378e3539c39d8b7b603d14d2e5919270e70b914db51c0d8dbd4b9eb CriticalEmbedding/Incidence/PairPayment.lean
+SHA256: aded0d2c29d61aa79ce98a5464912fcbe89f02ddf2502ef8b49182bdc65b9069 CriticalEmbedding/Incidence/AlgebraLemmas.lean
+SHA256: ca6aedd9242f9f20cf571d6b5b4f3c84dbade093839e31d802a51cb174e1bec6 CriticalEmbedding/Incidence/logs/pair-payment-axioms.lean.txt
+SHA256: dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329 lake-manifest.json
+COMMAND: lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT: 0 ELAPSED_SECONDS: 0.038
+COMMAND: lake build CriticalEmbedding.Incidence.PairPayment
+⚠ [1238/1281] Replayed CriticalEmbedding.Incidence.AlgebraTargets
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1275/1281] Replayed CriticalEmbedding.Incidence.AlgebraLemmas
+warning: CriticalEmbedding/Incidence/AlgebraLemmas.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/AlgebraLemmas.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1281/1281] Built CriticalEmbedding.Incidence.PairPayment (1.9s)
+warning: CriticalEmbedding/Incidence/PairPayment.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/PairPayment.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (1281 jobs).
+EXIT: 0 ELAPSED_SECONDS: 3.9
+COMMAND: lake env lean -j1 --stdin
+STDIN: CriticalEmbedding/Incidence/logs/pair-payment-axioms.lean.txt
+CriticalEmbedding.Incidence.Funded.pair_payment_of_ne_zero.{u_1} {ι : Type u_1} (u v e : ι → ℝ) (a b c d : ℝ)
+  (h : a * c + b * d ≠ 0) :
+  CriticalEmbedding.Incidence.Funded.symProduct u v =
+    (((c * d) • CriticalEmbedding.Incidence.Funded.covectorSquare e -
+          (a * d / (a * c + b * d)) • CriticalEmbedding.Incidence.Funded.covectorSquare fun i => u i - c * e i) -
+        (b * c / (a * c + b * d)) • CriticalEmbedding.Incidence.Funded.covectorSquare fun i => v i - d * e i) +
+      (a * c + b * d)⁻¹ •
+        CriticalEmbedding.Incidence.Funded.symProduct (fun i => a * u i + b * v i) fun i =>
+          d * u i + c * v i - 2 * c * d * e i
+'CriticalEmbedding.Incidence.Funded.pair_payment_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT: 0 ELAPSED_SECONDS: 3.087

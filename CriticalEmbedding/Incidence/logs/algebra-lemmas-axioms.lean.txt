@@ -1,0 +1,10 @@
+import CriticalEmbedding.Incidence.AlgebraLemmas
+
+open CriticalEmbedding.Incidence.Funded
+
+#check (fiveMoment_injective : FiveMomentTarget)
+#check (quintuple_payment : ∀ ι : Type _, QuintuplePaymentTarget ι)
+#check (triple_payment : ∀ ι : Type _, TriplePaymentTarget ι)
+#print axioms CriticalEmbedding.Incidence.Funded.fiveMoment_injective
+#print axioms CriticalEmbedding.Incidence.Funded.quintuple_payment
+#print axioms CriticalEmbedding.Incidence.Funded.triple_payment

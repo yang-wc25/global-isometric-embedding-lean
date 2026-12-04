@@ -1,0 +1,48 @@
+CWD: /workspace/scratch/d549eff33e0c/repo 
+LEAN_PATH: /tmp/incidence-good-copy-na5y9r65:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+SHA256: 7e5f626fb2b467927b16c739a21d122a0441333481ee32335675bb5ffa73bc97 CriticalEmbedding/Incidence/GoodCopyPartition.lean
+SHA256: b44d103f0de7989faac14f8b93834066bb2c233141d724bea9942ac29f5706a7 CriticalEmbedding/Incidence/logs/good-copy-independent.lean.txt
+SHA256: dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329 lake-manifest.json
+COMMAND: lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT: 0 ELAPSED_SECONDS: 0.039
+COMMAND: lean -j1 -o /tmp/incidence-good-copy-na5y9r65/CriticalEmbedding/Incidence/GoodCopyPartition.olean CriticalEmbedding/Incidence/GoodCopyPartition.lean
+EXIT: 0 ELAPSED_SECONDS: 2.984
+COMMAND: lean -j1 --stdin
+STDIN: CriticalEmbedding/Incidence/logs/good-copy-independent.lean.txt
+CriticalEmbedding.Incidence.exists_common_smooth_copy_partition.{u_1, u_2, u_3, u_4, u_5} {ι : Type u_1} {E : Type u_2}
+  {H : Type u_3} {M : Type u_4} {F : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {s : Set M} [Fintype ι] [FiniteDimensional ℝ E] [IsManifold I (↑⊤) M] [T2Space M] [SigmaCompactSpace M]
+  (hs : IsClosed s) (U : ι → Set M) (hU : ∀ (i : ι), IsOpen (U i)) (hcover : s ⊆ ⋃ i, U i) :
+  ∃ χ,
+    χ.IsSubordinate U ∧
+      ∀ (g : M → F),
+        ContMDiff I 𝓘(ℝ, F) (↑⊤) g →
+          Function.support g ⊆ s →
+            (∀ (i : ι), (ContMDiff I 𝓘(ℝ, F) ↑⊤ fun x => (χ i) x • g x) ∧ (tsupport fun x => (χ i) x • g x) ⊆ U i) ∧
+              ∀ (x : M), ∑ i, (χ i) x • g x = g x
+CriticalEmbedding.Incidence.copy_strength_on_piece_tsupport.{u_1, u_2, u_3, u_4, u_5} {ι : Type u_1} {E : Type u_2}
+  {H : Type u_3} {M : Type u_4} {F : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {s : Set M} {U : ι → Set M} (χ : SmoothPartitionOfUnity ι I M s) (hχ : χ.IsSubordinate U) (g : M → F)
+  (strength : ι → M → ℝ) (C : ℝ) (hplateau : ∀ (i : ι), ∀ x ∈ U i, strength i x = C) (i : ι) (x : M) :
+  (x ∈ tsupport fun x => (χ i) x • g x) → strength i x = C
+CriticalEmbedding.Incidence.sum_copy_strength_eq.{u_1, u_2, u_3, u_4, u_5} {ι : Type u_1} {E : Type u_2} {H : Type u_3}
+  {M : Type u_4} {F : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {s : Set M} {U : ι → Set M} [Fintype ι] (χ : SmoothPartitionOfUnity ι I M s) (hχ : χ.IsSubordinate U) (g : M → F)
+  (hg : Function.support g ⊆ s) (strength : ι → M → ℝ) (C : ℝ) (hplateau : ∀ (i : ι), ∀ x ∈ U i, strength i x = C)
+  (x : M) : ∑ i, strength i x • (χ i) x • g x = C • g x
+'CriticalEmbedding.Incidence.partition_decomposes_supported_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.partition_piece_smooth_supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.exists_common_smooth_copy_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.copy_strength_on_piece_tsupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.sum_copy_strength_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT: 0 ELAPSED_SECONDS: 3.332

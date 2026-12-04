@@ -1,0 +1,23 @@
+COMMAND: ["lake", "env", "lean", "-j1", "CriticalEmbedding/Incidence/GoodCopyPartition.lean"]
+CriticalEmbedding/Incidence/GoodCopyPartition.lean:43:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Incidence.partition_piece_smooth_supported`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Incidence/GoodCopyPartition.lean:69:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Incidence.copy_strength_on_piece_tsupport`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Incidence/GoodCopyPartition.lean:92:35: error: Function expected at
+  Finset.smul_sum
+but this term has type
+  ?m.215 • ∑ x ∈ ?m.217, ?m.216 x = ∑ x ∈ ?m.217, ?m.215 • ?m.216 x
+
+Note: Expected a function because this term is being applied to the argument
+  _
+
+EXIT: 1
+SECONDS: 4.336

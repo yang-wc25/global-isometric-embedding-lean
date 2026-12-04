@@ -1,0 +1,5 @@
+COMMAND: ["lake", "env", "lean", "-j1", "CriticalEmbedding/Incidence/GoodCopyPartition.lean"]
+CriticalEmbedding/Incidence/GoodCopyPartition.lean:1:0: error: object file '/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/PartitionOfUnity.olean' of module Mathlib.Geometry.Manifold.PartitionOfUnity does not exist
+
+EXIT: 1
+SECONDS: 1.175

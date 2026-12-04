@@ -1,0 +1,469 @@
+CWD: /workspace/scratch/d549eff33e0c/repo
+SOURCE_SHA256: a85a64e5fd320784bb70a277a047d540ec6a1a72538f154bf83fd9d5ec23fd85 CriticalEmbedding/Incidence/PulseReservation.lean
+SOURCE_SHA256: b723039e4602bc5ea6c5454eb7e9fe764d795704a15d8ea07f039422087e081c CriticalEmbedding/Incidence/IncidenceCover.lean
+SOURCE_SHA256: 7e817bcde8e4270bcbd485d1c6c6241aba11751a0afc21563f4b8d22a209dc09 CriticalEmbedding/Incidence/ManifoldSiteCover.lean
+SOURCE_SHA256: b8e6044a72e5b9283e70686ca0960d9939e92ac10821d869a77a3795976caa10 CriticalEmbedding/Incidence/BoundaryConsistency.lean
+SOURCE_SHA256: 7e5f626fb2b467927b16c739a21d122a0441333481ee32335675bb5ffa73bc97 CriticalEmbedding/Incidence/GoodCopyPartition.lean
+SOURCE_SHA256: aded0d2c29d61aa79ce98a5464912fcbe89f02ddf2502ef8b49182bdc65b9069 CriticalEmbedding/Incidence/AlgebraLemmas.lean
+SOURCE_SHA256: 635df5f4b378e3539c39d8b7b603d14d2e5919270e70b914db51c0d8dbd4b9eb CriticalEmbedding/Incidence/PairPayment.lean
+SOURCE_SHA256: ab0b8a6d3f07e3193c95c93bc8718aaf35e52553e753d22f712a882c2a6074e7 CriticalEmbedding/Incidence/FlagSecondJets.lean
+SOURCE_SHA256: 8b2a3b92a78ced4ea5b0569eb20566ed8b3d475ae6d93384109e8bbf2f73d2ab CriticalEmbedding/Incidence/SparseNull.lean
+SOURCE_SHA256: 08f8a409b1f6de90c4b37b96cd70945c88f5e1093cd11e01c20a7893cb919326 CriticalEmbedding/Incidence/SiteCutoffs.lean
+SOURCE_SHA256: cb63a9023e0d8d08fd4a861d8409ee7a1fd732ccc098506a562a75939088faaf CriticalEmbedding/Incidence/CommonCover.lean
+SOURCE_SHA256: 0ef4c35355455ef141cf775e8bc345e1b1f4e574c41f2c1608c7dc67d05442e8 CriticalEmbedding/Incidence/FiniteJetFamily.lean
+SOURCE_SHA256: 84cc53b5f5fa6cc7961f30df9a5a7f6de8072af08eb40463b99686844beb5997 CriticalEmbedding/Incidence/ShortNullReduction.lean
+SOURCE_SHA256: a6274c35eb0b12bc20e468e74f22b302f54377aae8b58ddd265bf650a2ba697e CriticalEmbedding/Incidence/CodeDistance.lean
+SOURCE_SHA256: 2baea43a3c216a57cff05073f5bd44ad55cbf5a187748a975cb1178a6ace3318 CriticalEmbedding/Incidence/StandaloneAudit.lean
+SOURCE_SHA256: dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329 lake-manifest.json
+SOURCE_SHA256: ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c lean-toolchain
+COMMAND: lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT: 0 ELAPSED_SECONDS: 0.057
+COMMAND: lake --version
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+EXIT: 0 ELAPSED_SECONDS: 0.043
+COMMAND: lake build CriticalEmbedding.Incidence.StandaloneAudit
+⚠ [1721/1812] Replayed CriticalEmbedding.Incidence.IncidenceCover
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1826/2097] Replayed CriticalEmbedding.Incidence.ManifoldSiteCover
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean: imports `Mathlib.Geometry.Manifold.ChartedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean: imports `Mathlib.Topology.Metrizable.Urysohn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean:37:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean:38:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2521/2655] Replayed CriticalEmbedding.Incidence.BoundaryConsistency
+warning: CriticalEmbedding/Incidence/BoundaryConsistency.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/BoundaryConsistency.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2839/2934] Replayed CriticalEmbedding.Incidence.AlgebraTargets
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2840/2934] Replayed CriticalEmbedding.Incidence.AlgebraLemmas
+warning: CriticalEmbedding/Incidence/AlgebraLemmas.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/AlgebraLemmas.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2841/2934] Replayed CriticalEmbedding.Incidence.PairPayment
+warning: CriticalEmbedding/Incidence/PairPayment.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/PairPayment.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2916/3111] Replayed CriticalEmbedding.Incidence.GoodCopyPartition
+warning: CriticalEmbedding/Incidence/GoodCopyPartition.lean: imports `Mathlib.Geometry.Manifold.PartitionOfUnity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2917/3111] Replayed CriticalEmbedding.Incidence.FlagSecondJets
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Geometry.Manifold.BumpFunction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.RingTheory.Finiteness.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3099/3111] Replayed CriticalEmbedding.Incidence.SparseNull
+warning: CriticalEmbedding/Incidence/SparseNull.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/SparseNull.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/SparseNull.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3100/3111] Replayed CriticalEmbedding.Incidence.SiteCutoffs
+warning: CriticalEmbedding/Incidence/SiteCutoffs.lean:44:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3101/3111] Replayed CriticalEmbedding.Incidence.CommonCover
+warning: CriticalEmbedding/Incidence/CommonCover.lean:50:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3102/3111] Replayed CriticalEmbedding.Incidence.FiniteJetFamily
+warning: CriticalEmbedding/Incidence/FiniteJetFamily.lean: imports `Mathlib.Geometry.Manifold.Algebra.Monoid` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FiniteJetFamily.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3105/3111] Replayed CriticalEmbedding.Incidence.Interfaces
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.Combinatorics.SimpleGraph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.LinearAlgebra.Matrix.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3109/3111] Replayed CriticalEmbedding.Incidence.CodeDistance
+warning: CriticalEmbedding/Incidence/CodeDistance.lean: imports `Mathlib.LinearAlgebra.Vandermonde` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/CodeDistance.lean: imports `Mathlib.Data.Fintype.EquivFin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3110/3111] Built CriticalEmbedding.Incidence.ShortNullReduction (4.7s)
+warning: CriticalEmbedding/Incidence/ShortNullReduction.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3111/3111] Built CriticalEmbedding.Incidence.StandaloneAudit (4.0s)
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:32:0: 'CriticalEmbedding.Incidence.skipPulseName_injective' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:33:0: 'CriticalEmbedding.Incidence.skipPulseName_ne_pulse' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:34:0: 'CriticalEmbedding.Incidence.exists_donor_allocation_avoiding_pulse' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:35:0: 'CriticalEmbedding.Incidence.donorCount_lt_of_quadratic_margin' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:36:0: 'CriticalEmbedding.Incidence.exists_donor_allocation_of_quadratic_margin' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:39:0: 'CriticalEmbedding.Incidence.exists_finite_buffered_ball_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:40:0: 'CriticalEmbedding.Incidence.exists_finite_compact_cores' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:41:0: 'CriticalEmbedding.Incidence.exists_forbidden_family_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:42:0: 'CriticalEmbedding.Incidence.exists_common_incidence_thickening' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:43:0: 'CriticalEmbedding.Incidence.exists_closed_buffers_preserving_intersections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:44:0: 'CriticalEmbedding.Incidence.exists_incidence_thickening_preserving_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:45:0: 'CriticalEmbedding.Incidence.exists_uniform_site_buffers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:49:0: '_private.CriticalEmbedding.Incidence.IncidenceCover.0.CriticalEmbedding.Incidence.exists_common_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:55:0: 'CriticalEmbedding.Incidence.exists_material_incidence_buffers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:56:0: 'CriticalEmbedding.Incidence.exists_material_buffers_preserving_all_incidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:59:0: 'CriticalEmbedding.Incidence.cutoff_mvfderiv_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:60:0: 'CriticalEmbedding.Incidence.cutoff_rewrite_first_jet_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:61:0: 'CriticalEmbedding.Incidence.cutoff_rewrite_first_jet_on_pattern' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:62:0: 'CriticalEmbedding.Incidence.cutoff_rewrite_first_jet_variation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:63:0: 'CriticalEmbedding.Incidence.cutoff_rewrite_realizes_first_variation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:66:0: 'CriticalEmbedding.Incidence.partition_decomposes_supported_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:67:0: 'CriticalEmbedding.Incidence.partition_piece_smooth_supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:68:0: 'CriticalEmbedding.Incidence.exists_common_smooth_copy_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:69:0: 'CriticalEmbedding.Incidence.copy_strength_on_piece_tsupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:70:0: 'CriticalEmbedding.Incidence.sum_copy_strength_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:73:0: 'CriticalEmbedding.Incidence.Funded.fiveMoment_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:74:0: 'CriticalEmbedding.Incidence.Funded.quintuple_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:75:0: 'CriticalEmbedding.Incidence.Funded.triple_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:78:0: 'CriticalEmbedding.Incidence.Funded.pair_payment_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:81:0: 'CriticalEmbedding.Incidence.flagQuadratic_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:82:0: 'CriticalEmbedding.Incidence.flagQuadratic_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:83:0: 'CriticalEmbedding.Incidence.flagQuadratic_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:84:0: 'CriticalEmbedding.Incidence.flagQuadratic_hasHessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:85:0: 'CriticalEmbedding.Incidence.flagQuadratic_germ_twoJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:86:0: 'CriticalEmbedding.Incidence.flagQuadratic_recenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:87:0: 'CriticalEmbedding.Incidence.chartFlagVariation_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:88:0: 'CriticalEmbedding.Incidence.chartFlagVariation_tsupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:89:0: 'CriticalEmbedding.Incidence.chartFlagVariation_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:90:0: 'CriticalEmbedding.Incidence.chartFlagVariation_realizes_twoJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:91:0: 'CriticalEmbedding.Incidence.chartFlagVariation_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:92:0: 'CriticalEmbedding.Incidence.fixedFlagReading_realizes_twoJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:93:0: 'CriticalEmbedding.Incidence.exists_flagChartBump' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:94:0: 'CriticalEmbedding.Incidence.flagQuadratic_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:95:0: 'CriticalEmbedding.Incidence.exists_finite_flagPlateauCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:98:0: 'CriticalEmbedding.Incidence.Funded.symProduct_left_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:99:0: 'CriticalEmbedding.Incidence.Funded.symProduct_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:100:0: 'CriticalEmbedding.Incidence.Funded.congruence_symProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:101:0: 'CriticalEmbedding.Incidence.Funded.evaluated_symProduct_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:102:0: 'CriticalEmbedding.Incidence.Funded.symProduct_zero_column_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:103:0: 'CriticalEmbedding.Incidence.Funded.semidefinite_congruence_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:104:0: 'CriticalEmbedding.Incidence.Funded.exists_symProduct_of_indefinite_rank_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:105:0: 'CriticalEmbedding.Incidence.Funded.exists_kernel_factor_of_indefinite_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:108:0: '_private.CriticalEmbedding.Incidence.SparseNull.0.CriticalEmbedding.Incidence.Funded.symProduct_eq_half_outer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:108:0: '_private.CriticalEmbedding.Incidence.SparseNull.0.CriticalEmbedding.Incidence.Funded.right_coord_zero_of_zero_column' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:108:0: '_private.CriticalEmbedding.Incidence.SparseNull.0.CriticalEmbedding.Incidence.Funded.symProduct_add_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:108:0: '_private.CriticalEmbedding.Incidence.SparseNull.0.CriticalEmbedding.Incidence.Funded.covectorSquare_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:114:0: 'CriticalEmbedding.Incidence.exists_smooth_site_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:115:0: 'CriticalEmbedding.Incidence.siteAmplitude_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:116:0: 'CriticalEmbedding.Incidence.site_le_siteAmplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:117:0: 'CriticalEmbedding.Incidence.exists_detectable_siteAmplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:118:0: 'CriticalEmbedding.Incidence.siteAmplitude_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:119:0: 'CriticalEmbedding.Incidence.colored_site_tsupport_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:122:0: 'CriticalEmbedding.Incidence.exists_buffered_common_copy_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:125:0: 'CriticalEmbedding.Incidence.exists_subordinate_finiteJetAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:126:0: 'CriticalEmbedding.Incidence.finiteJetParameters_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:127:0: 'CriticalEmbedding.Incidence.finiteJetField_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:128:0: 'CriticalEmbedding.Incidence.finiteJetField_oneChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:129:0: 'CriticalEmbedding.Incidence.finiteJetField_realizes_twoJets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:130:0: 'CriticalEmbedding.Incidence.mvfderiv_eq_chart_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:131:0: 'CriticalEmbedding.Incidence.finiteJetField_realizes_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:132:0: 'CriticalEmbedding.Incidence.finiteJetField_realizes_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:133:0: 'CriticalEmbedding.Incidence.finiteJetField_positive_rewrite' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:134:0: 'CriticalEmbedding.Incidence.finiteJetField_parameter_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:135:0: 'CriticalEmbedding.Incidence.finiteJetField_firstJet_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:136:0: 'CriticalEmbedding.Incidence.finiteJetField_twoJets_at_every_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:139:0: 'CriticalEmbedding.Incidence.Funded.range_le_supportedFirstKernel_of_semidefinite_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:140:0: 'CriticalEmbedding.Incidence.Funded.rank_le_one_of_semidefinite_short_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:141:0: 'CriticalEmbedding.Incidence.Funded.exists_symProduct_of_rank_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:142:0: 'CriticalEmbedding.Incidence.Funded.exists_short_factor_of_semidefinite_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:143:0: 'CriticalEmbedding.Incidence.Funded.exists_short_factor_of_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:144:0: 'CriticalEmbedding.Incidence.Funded.supportedFirstKernel_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:145:0: 'CriticalEmbedding.Incidence.Funded.proportional_of_supported_kernel_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:146:0: 'CriticalEmbedding.Incidence.Funded.exists_shared_factor_of_two_nulls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:147:0: 'CriticalEmbedding.Incidence.Funded.exists_shared_factor_for_null_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:150:0: '_private.CriticalEmbedding.Incidence.ShortNullReduction.0.CriticalEmbedding.Incidence.Funded.isSymm_of_semidefinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:156:0: 'CriticalEmbedding.Incidence.codeHasDistance_of_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:157:0: 'CriticalEmbedding.Incidence.vandermondeCode_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:158:0: 'CriticalEmbedding.Incidence.exists_constant_distance_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Incidence/StandaloneAudit.lean:159:0: 'CriticalEmbedding.Incidence.exists_thirteen_nonzero_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3111 jobs).
+EXIT: 0 ELAPSED_SECONDS: 11.29
+INDEPENDENT_LEAN_PATH: /tmp/incidence-standalone-audit-9hkct4b1:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+COMMAND: lean -j1 -o /tmp/incidence-standalone-audit-9hkct4b1/CriticalEmbedding/Incidence/ManifoldSiteCover.olean CriticalEmbedding/Incidence/ManifoldSiteCover.lean
+CriticalEmbedding/Incidence/ManifoldSiteCover.lean:37:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Incidence/ManifoldSiteCover.lean:38:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+EXIT: 0 ELAPSED_SECONDS: 3.428
+COMMAND: lean -j1 CriticalEmbedding/Incidence/StandaloneAudit.lean
+'CriticalEmbedding.Incidence.skipPulseName_injective' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Incidence.skipPulseName_ne_pulse' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Incidence.exists_donor_allocation_avoiding_pulse' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Incidence.donorCount_lt_of_quadratic_margin' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Incidence.exists_donor_allocation_of_quadratic_margin' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Incidence.exists_finite_buffered_ball_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.exists_finite_compact_cores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.exists_forbidden_family_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.exists_common_incidence_thickening' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.exists_closed_buffers_preserving_intersections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.exists_incidence_thickening_preserving_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.exists_uniform_site_buffers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.CriticalEmbedding.Incidence.IncidenceCover.0.CriticalEmbedding.Incidence.exists_common_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.exists_material_incidence_buffers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.exists_material_buffers_preserving_all_incidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.cutoff_mvfderiv_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.cutoff_rewrite_first_jet_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.cutoff_rewrite_first_jet_on_pattern' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.cutoff_rewrite_first_jet_variation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.cutoff_rewrite_realizes_first_variation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.partition_decomposes_supported_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.partition_piece_smooth_supported' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.exists_common_smooth_copy_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.copy_strength_on_piece_tsupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.sum_copy_strength_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.fiveMoment_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.quintuple_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.triple_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.pair_payment_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.flagQuadratic_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.flagQuadratic_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.flagQuadratic_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.flagQuadratic_hasHessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.flagQuadratic_germ_twoJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.flagQuadratic_recenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.chartFlagVariation_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.chartFlagVariation_tsupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.chartFlagVariation_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.chartFlagVariation_realizes_twoJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.chartFlagVariation_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.fixedFlagReading_realizes_twoJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.exists_flagChartBump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.flagQuadratic_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.exists_finite_flagPlateauCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.symProduct_left_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.symProduct_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.congruence_symProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.evaluated_symProduct_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.symProduct_zero_column_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.semidefinite_congruence_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.exists_symProduct_of_indefinite_rank_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.exists_kernel_factor_of_indefinite_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.CriticalEmbedding.Incidence.SparseNull.0.CriticalEmbedding.Incidence.Funded.symProduct_eq_half_outer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.CriticalEmbedding.Incidence.SparseNull.0.CriticalEmbedding.Incidence.Funded.right_coord_zero_of_zero_column' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.CriticalEmbedding.Incidence.SparseNull.0.CriticalEmbedding.Incidence.Funded.symProduct_add_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.CriticalEmbedding.Incidence.SparseNull.0.CriticalEmbedding.Incidence.Funded.covectorSquare_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.exists_smooth_site_cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.siteAmplitude_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.site_le_siteAmplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.exists_detectable_siteAmplitude' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.siteAmplitude_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.colored_site_tsupport_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.exists_buffered_common_copy_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.exists_subordinate_finiteJetAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.finiteJetParameters_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.finiteJetField_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.finiteJetField_oneChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.finiteJetField_realizes_twoJets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.mvfderiv_eq_chart_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.finiteJetField_realizes_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.finiteJetField_realizes_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.finiteJetField_positive_rewrite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.finiteJetField_parameter_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.finiteJetField_firstJet_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.finiteJetField_twoJets_at_every_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.range_le_supportedFirstKernel_of_semidefinite_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.rank_le_one_of_semidefinite_short_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.exists_symProduct_of_rank_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.exists_short_factor_of_semidefinite_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.exists_short_factor_of_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.supportedFirstKernel_mono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.proportional_of_supported_kernel_union' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.exists_shared_factor_of_two_nulls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.Funded.exists_shared_factor_for_null_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.CriticalEmbedding.Incidence.ShortNullReduction.0.CriticalEmbedding.Incidence.Funded.isSymm_of_semidefinite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.codeHasDistance_of_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.vandermondeCode_minors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.exists_constant_distance_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.exists_thirteen_nonzero_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT: 0 ELAPSED_SECONDS: 4.493

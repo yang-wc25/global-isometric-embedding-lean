@@ -1,0 +1,4 @@
+import CriticalEmbedding.Incidence.PairPayment
+
+#check CriticalEmbedding.Incidence.Funded.pair_payment_of_ne_zero
+#print axioms CriticalEmbedding.Incidence.Funded.pair_payment_of_ne_zero

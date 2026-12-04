@@ -1,0 +1,4 @@
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "CriticalEmbedding/Incidence/PulseReservation.lean"]
+
+EXIT: 0
+SECONDS: 1.114

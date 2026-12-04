@@ -1,0 +1,30 @@
+SHA256: aded0d2c29d61aa79ce98a5464912fcbe89f02ddf2502ef8b49182bdc65b9069 CriticalEmbedding/Incidence/AlgebraLemmas.lean
+SHA256: 75e3cfc03a022897b78fd7b8bdf4f651a42ec744ed548c66d5b836e9383bc51a CriticalEmbedding/Incidence/AlgebraTargets.lean
+SHA256: f16a8c3bd2c202de1d3a3a4c1ad350664fd4f75cc3c61ed93fa953ef664a8b66 CriticalEmbedding/Incidence/logs/algebra-lemmas-axioms.lean.txt
+SHA256: dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329 lake-manifest.json
+SHA256: ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c lean-toolchain
+CWD: /workspace/scratch/d549eff33e0c/repo
+COMMAND: lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT: 0 ELAPSED_SECONDS: 0.043
+COMMAND: lake --version
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+EXIT: 0 ELAPSED_SECONDS: 0.057
+COMMAND: lake build CriticalEmbedding.Incidence.AlgebraLemmas
+⚠ [1274/1275] Built CriticalEmbedding.Incidence.AlgebraTargets (1.9s)
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1275/1275] Built CriticalEmbedding.Incidence.AlgebraLemmas (2.2s)
+warning: CriticalEmbedding/Incidence/AlgebraLemmas.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/AlgebraLemmas.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (1275 jobs).
+EXIT: 0 ELAPSED_SECONDS: 8.441
+COMMAND: lake env lean -j1 --stdin
+STDIN: CriticalEmbedding/Incidence/logs/algebra-lemmas-axioms.lean.txt
+fiveMoment_injective : FiveMomentTarget
+quintuple_payment : ∀ (ι : Type u_1), QuintuplePaymentTarget ι
+triple_payment : ∀ (ι : Type u_1), TriplePaymentTarget ι
+'CriticalEmbedding.Incidence.Funded.fiveMoment_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.quintuple_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.triple_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT: 0 ELAPSED_SECONDS: 2.384

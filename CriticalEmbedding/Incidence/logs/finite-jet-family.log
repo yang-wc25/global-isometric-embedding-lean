@@ -1,0 +1,168 @@
+Fixed finite scalar family and jet evaluation checks.
+Source SHA-256 0ef4c35355455ef141cf775e8bc345e1b1f4e574c41f2c1608c7dc67d05442e8
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+LEAN_PATH=/workspace/scratch/d549eff33e0c/evidence/family-check/objects:/workspace/scratch/d549eff33e0c/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+FlagSecondJets.lean SHA-256 ab0b8a6d3f07e3193c95c93bc8718aaf35e52553e753d22f712a882c2a6074e7
+BoundaryConsistency.lean SHA-256 b8e6044a72e5b9283e70686ca0960d9939e92ac10821d869a77a3795976caa10
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+exit 0
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/d549eff33e0c/evidence/family-check/objects/CriticalEmbedding/Incidence/FiniteJetFamily.olean CriticalEmbedding/Incidence/FiniteJetFamily.lean
+
+
+exit 0
+
+Consumer source:
+import CriticalEmbedding.Incidence.FiniteJetFamily
+
+open CriticalEmbedding.Incidence
+
+#check FiniteJetAtlas
+#check ScalarJetCoefficients
+#check FiniteJetParameters
+#check finiteJetField
+#check exists_subordinate_finiteJetAtlas
+#print axioms exists_subordinate_finiteJetAtlas
+#check finiteJetParameters_finite
+#print axioms finiteJetParameters_finite
+#check finiteJetField_contMDiff
+#print axioms finiteJetField_contMDiff
+#check finiteJetField_oneChart
+#print axioms finiteJetField_oneChart
+#check finiteJetField_realizes_twoJets
+#print axioms finiteJetField_realizes_twoJets
+#check mvfderiv_eq_chart_first
+#print axioms mvfderiv_eq_chart_first
+#check finiteJetField_realizes_firstJets
+#print axioms finiteJetField_realizes_firstJets
+#check finiteJetField_realizes_flag
+#print axioms finiteJetField_realizes_flag
+#check finiteJetField_positive_rewrite
+#print axioms finiteJetField_positive_rewrite
+#check finiteJetField_parameter_line
+#print axioms finiteJetField_parameter_line
+#check finiteJetField_firstJet_surjective
+#print axioms finiteJetField_firstJet_surjective
+#check finiteJetField_twoJets_at_every_point
+#print axioms finiteJetField_twoJets_at_every_point
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 Probe.lean
+CriticalEmbedding.Incidence.FiniteJetAtlas.{u_1, u_2, u_5} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) (M : Type u_5)
+  [TopologicalSpace M] [ChartedSpace H M] : Type u_5
+CriticalEmbedding.Incidence.ScalarJetCoefficients.{u_5} (E : Type u_5) [NormedAddCommGroup E] [NormedSpace ℝ E] :
+  Type u_5
+CriticalEmbedding.Incidence.FiniteJetParameters.{u_1, u_2, u_3, u_5} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] (A : FiniteJetAtlas I M) (ι : Type u_5) :
+  Type (max (max u_3 u_5) u_1)
+CriticalEmbedding.Incidence.finiteJetField.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type u_3}
+  [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} (A : FiniteJetAtlas I M) (p : FiniteJetParameters A ι) (i : ι)
+  (z : M) : ℝ
+CriticalEmbedding.Incidence.exists_subordinate_finiteJetAtlas.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] [CompactSpace M] [T2Space M] (U : M → Set M)
+  (hU : ∀ (c : M), U c ∈ nhds c) : ∃ A, ∀ (c : ↥A.centers), tsupport ↑(A.bump c) ⊆ U ↑c
+'CriticalEmbedding.Incidence.exists_subordinate_finiteJetAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Incidence.finiteJetParameters_finite.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} (A : FiniteJetAtlas I M) [Fintype ι] :
+  Module.Finite ℝ (FiniteJetParameters A ι)
+'CriticalEmbedding.Incidence.finiteJetParameters_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.finiteJetField_contMDiff.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} (A : FiniteJetAtlas I M) [T2Space M]
+  [IsManifold I (↑⊤) M] (p : FiniteJetParameters A ι) (i : ι) :
+  ContMDiff I (modelWithCornersSelf ℝ ℝ) (↑⊤) (finiteJetField A p i)
+'CriticalEmbedding.Incidence.finiteJetField_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.finiteJetField_oneChart.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} (A : FiniteJetAtlas I M) (c : ↥A.centers)
+  (q : ι → ScalarJetCoefficients E) :
+  ∃ p, ∀ (i : ι), finiteJetField A p i = chartFlagVariation (A.bump c) (q i).1 (q i).2.1 (q i).2.2
+'CriticalEmbedding.Incidence.finiteJetField_oneChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.finiteJetField_realizes_twoJets.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} (A : FiniteJetAtlas I M) [I.Boundaryless]
+  {z : M} (c : ↥A.centers) (hz : z ∈ (extChartAt I ↑c).source) (hb : ↑(A.bump c) =ᶠ[nhds z] 1) (a : ι → ℝ)
+  (L : ι → E →L[ℝ] ℝ) (B : ι → E →L[ℝ] E →L[ℝ] ℝ) (hsym : ∀ (i : ι) (u v : E), ((B i) u) v = ((B i) v) u) :
+  ∃ p,
+    ∀ (i : ι),
+      have f := finiteJetField A p i ∘ ↑(extChartAt I ↑c).symm;
+      have x := ↑(extChartAt I ↑c) z;
+      f x = a i ∧ fderiv ℝ f x = L i ∧ fderiv ℝ (fderiv ℝ f) x = B i
+'CriticalEmbedding.Incidence.finiteJetField_realizes_twoJets' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.mvfderiv_eq_chart_first.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type u_3} [TopologicalSpace M]
+  [ChartedSpace H M] [I.Boundaryless] [IsManifold I 1 M] {c z : M} (hz : z ∈ (extChartAt I c).source) {f : M → ℝ}
+  (hf : MDiffAt f z) : d% f z = fderiv ℝ (f ∘ ↑(extChartAt I c).symm) (↑(extChartAt I c) z) ∘SL d% ↑(extChartAt I c) z
+'CriticalEmbedding.Incidence.mvfderiv_eq_chart_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.finiteJetField_realizes_firstJets.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} (A : FiniteJetAtlas I M) [I.Boundaryless]
+  [IsManifold I (↑⊤) M] [T2Space M] (z : M) (a : ι → ℝ) (J : ι → TangentSpace I z →L[ℝ] ℝ) :
+  ∃ p, ∀ (i : ι), finiteJetField A p i z = a i ∧ d% (finiteJetField A p i) z = J i
+'CriticalEmbedding.Incidence.finiteJetField_realizes_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Incidence.finiteJetField_realizes_flag.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} (A : FiniteJetAtlas I M) [I.Boundaryless]
+  [Fintype ι] [DecidableEq ι] (w : ι → ℝ) (i : ι) (hi : w i ≠ 0) (z : M) :
+  ∃ c,
+    z ∈ (extChartAt I ↑c).source ∧
+      ∀ (a : ℝ) (L : E →L[ℝ] ℝ) (B : E →L[ℝ] E →L[ℝ] ℝ),
+        (∀ (u v : E), (B u) v = (B v) u) →
+          ∃ p,
+            have f := (fun y => ∑ j, w j * finiteJetField A p j y) ∘ ↑(extChartAt I ↑c).symm;
+            have x := ↑(extChartAt I ↑c) z;
+            f x = a ∧ fderiv ℝ f x = L ∧ fderiv ℝ (fderiv ℝ f) x = B
+'CriticalEmbedding.Incidence.finiteJetField_realizes_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.finiteJetField_positive_rewrite.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} (A : FiniteJetAtlas I M) [I.Boundaryless]
+  [IsManifold I (↑⊤) M] [T2Space M] {z : M} (φ F : ι → M → ℝ) (ρ : M → ℝ) (hφ : ∀ (i : ι), MDiffAt (φ i) z)
+  (hF : ∀ (i : ι), MDiffAt (F i) z) (hρ : MDiffAt ρ z) (hpos : 0 < ρ z) (J : ι → TangentSpace I z →L[ℝ] ℝ) :
+  ∃ p,
+    ∀ (i : ι),
+      (φ i + ρ * (F i + finiteJetField A p i)) z = (φ i + ρ * F i) z ∧
+        d% (φ i + ρ * (F i + finiteJetField A p i)) z = d% (φ i + ρ * F i) z + J i
+'CriticalEmbedding.Incidence.finiteJetField_positive_rewrite' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.finiteJetField_parameter_line.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} (A : FiniteJetAtlas I M)
+  (p q : FiniteJetParameters A ι) (t : ℝ) (i : ι) :
+  finiteJetField A (p + t • q) i = finiteJetField A p i + t • finiteJetField A q i
+'CriticalEmbedding.Incidence.finiteJetField_parameter_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.finiteJetField_firstJet_surjective.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} (A : FiniteJetAtlas I M) [I.Boundaryless]
+  [IsManifold I (↑⊤) M] [T2Space M] (z : M) :
+  Function.Surjective fun p i => (finiteJetField A p i z, d% (finiteJetField A p i) z)
+'CriticalEmbedding.Incidence.finiteJetField_firstJet_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Incidence.finiteJetField_twoJets_at_every_point.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} (A : FiniteJetAtlas I M) [I.Boundaryless]
+  (z : M) :
+  ∃ c,
+    z ∈ (extChartAt I ↑c).source ∧
+      ∀ (a : ι → ℝ) (L : ι → E →L[ℝ] ℝ) (B : ι → E →L[ℝ] E →L[ℝ] ℝ),
+        (∀ (i : ι) (u v : E), ((B i) u) v = ((B i) v) u) →
+          ∃ p,
+            ∀ (i : ι),
+              have f := finiteJetField A p i ∘ ↑(extChartAt I ↑c).symm;
+              have x := ↑(extChartAt I ↑c) z;
+              f x = a i ∧ fderiv ℝ f x = L i ∧ fderiv ℝ (fderiv ℝ f) x = B i
+'CriticalEmbedding.Incidence.finiteJetField_twoJets_at_every_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+exit 0
