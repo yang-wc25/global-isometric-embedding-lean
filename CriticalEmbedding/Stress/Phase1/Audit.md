@@ -127,3 +127,20 @@ The verified `compactPositiveFloor` proof specializes `IsCompact.exists_forall_l
 **Collision test for the closed-projection interface.** Take `P = [0,1]`, `K = [−1,1]` and `s(a,z) = z²−a`. The full root incidence is closed in `P × K`. Parameters with **two distinct roots** form `(0,1]`, which is not closed in `P`. The pair of roots coalesces at the nonsimple root `z=0` over `a=0`. Removing the diagonal from the pair of marking factors loses compactness in this example. In line 1513 the argument with normalized secants is therefore indispensable for closedness of the *union* with nonsimple-root parameters. Compact projection applies to the already closed, full incidence or to the closed incidence after restriction to `H′`.
 
 The release check must name an actual proved theorem with the full quantifiers and a single smooth Euclidean embedding. Running `#print axioms` on a proposition-valued definition, reporting zero lexical matches, or building a conditional lemma with unchecked premises cannot establish that result.
+
+## Independent publication audit
+
+The independent reviewer inspected the actual published commit
+`03a4ae9d9160d9e47416e9fc4813452f474171df` and its sole parent
+`3afe2d784193f840f0797db830a23dc56455ca81`. Two complete, untruncated Git trees
+differed by exactly 42 additions under `CriticalEmbedding/Stress/`, with zero
+modifications and zero deletions elsewhere. The branch pointed to the Stress
+commit when inspected. The reviewer directly fetched the five Lean files and
+the README at the exact commit, checked their tree blob identities, and matched
+the five existing successful source receipts. The published Lean sources had no
+`sorry`, `admit`, custom `axiom`, `unsafe`, `opaque`, or `sorryAx` occurrence.
+The eighteen local axiom queries and fourteen imported declaration queries
+retained precisely the scope described above. The README did not claim a
+freeze, S01–S04, or Theorem 1. This additional review did not run a compiler;
+the lead's eight actual published-source rebuilds are separately recorded in
+`Verification/postpublication-03a4.json` and its full-output companion log.

@@ -44,6 +44,29 @@ mathematical statements of the other files, then matched the final serial
 receipts against their source hashes. The additional source review is not
 represented as a second independent execution of every Lean check.
 
+## Published-source readback and rebuild
+
+The first Stress publication is commit
+`03a4ae9d9160d9e47416e9fc4813452f474171df`, parent
+`3afe2d784193f840f0797db830a23dc56455ca81`. The branch update used that parent as
+`expected_sha` and `force=false`. All 42 published files were fetched back from
+the exact commit; each full byte string and Git blob SHA matched the checked
+source. Only Stress paths were added, and no existing path was changed or deleted.
+
+`postpublication-03a4.json` preserves the per-file readback identities and all
+eight subsequent command results; `postpublication-03a4.log` preserves their
+compiler output. The default `lake build`, direct public-entry elaboration,
+five separate source compilations with `-j 1 -DwarningAsError=true`, and the
+explicit five-target Lake build all exited 0. The direct source compilations
+again printed eighteen local axiom queries, all within the standard three
+axioms, and fourteen imported declaration types. The public entry remains a
+proposition definition; no axiom query for a proved global theorem is possible
+until that proof exists.
+
+The independent reviewer also compared the parent and publication Git trees
+and directly read the five published Lean files and README. This additional
+publication audit was read-only; the eight rebuilds were executed by the lead.
+
 ## Earlier attempts
 
 The lowercase initial receipts preserve the startup environment without

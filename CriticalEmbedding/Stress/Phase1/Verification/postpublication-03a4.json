@@ -1,0 +1,298 @@
+{
+  "checked_at_utc": "2026-12-04T15:47:25.297715+00:00",
+  "published_sha": "03a4ae9d9160d9e47416e9fc4813452f474171df",
+  "parent_sha": "3afe2d784193f840f0797db830a23dc56455ca81",
+  "readback_files": [
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Audit.md",
+      "git_blob_sha": "4bdc28caadf744df65468667fbacc4e25a2522f2"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean",
+      "git_blob_sha": "0609f7640b9ae3c3f5f68325ab1e90210f26ec87"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/DimensionChecks.lean",
+      "git_blob_sha": "108f720921f3d525aac032f652fcc0f255020cfc"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/FiberInterface.lean",
+      "git_blob_sha": "3d5f18f043b17903762e10abdd2882c350bb062c"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Interfaces.lean.md",
+      "git_blob_sha": "d0ca71c1b3d36a6f53eb2e8a4972d820c1289cb1"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/LinearAlgebraChecks.lean",
+      "git_blob_sha": "c13617b7be8526489b16b33fa7953a238a340813"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Nodes.json",
+      "git_blob_sha": "d5a1065aeac0a89b67ac111b1df1e7703557d179"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Proofs.md",
+      "git_blob_sha": "774b5b020a0dc5447ac80ddbcde883258722814b"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Reuse.md",
+      "git_blob_sha": "dbed04f3c89e0e23855383c592e72be4c15ae2ae"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/TopologyChecks.lean",
+      "git_blob_sha": "7f95a54d77b5ffcca499d926bcbb31920327236e"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/DeclarationsProbe.json",
+      "git_blob_sha": "38aa2461b01ce603da95509cbd4af86456caee5b"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/DeclarationsProbe.log",
+      "git_blob_sha": "1458b4f1ed29cbec7cb35c0a5daf90a5afe255db"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/DimensionChecks.json",
+      "git_blob_sha": "e1c4df9fc41970829de2984e37097b955aec845e"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/DimensionChecks.log",
+      "git_blob_sha": "2a23cdb5f7d0834c37a2d4794587ce21b3e2c809"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/FiberInterface.json",
+      "git_blob_sha": "496f057674e6db2f6e990326e365e2f7b1a7e889"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/FiberInterface.log",
+      "git_blob_sha": "e06f19c17f815fb5c00eea8d2157835ed8ada68c"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/LinearAlgebraChecks.json",
+      "git_blob_sha": "82561cd44605dee3465af90088d06c08f35d5929"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/LinearAlgebraChecks.log",
+      "git_blob_sha": "64ca6ce884704bb48d2d5c96129a23583c647215"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/README.md",
+      "git_blob_sha": "7e1b905ec523bca63a0fdfaf01e0047f7689e3ef"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/TopologyChecks.json",
+      "git_blob_sha": "7c8e7855dd334205af320544916fa43803698ea1"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/TopologyChecks.log",
+      "git_blob_sha": "516757a326fef00449dc309ffa07386baf315874"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/blueprint-structure.json",
+      "git_blob_sha": "d9adf0d54c5ca1589ed1a760f9b81ae5524093d3"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/dimension-checks.json",
+      "git_blob_sha": "de54dd3115e52f68e66f958c33ad703c8372f1ce"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/dimension-checks.log",
+      "git_blob_sha": "2a23cdb5f7d0834c37a2d4794587ce21b3e2c809"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/independent-dimensions.log",
+      "git_blob_sha": "4bcb904ea08869e173a80043dd2cb3821ff7861d"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/lake-build-with-runtime.json",
+      "git_blob_sha": "63010b5dc2c551f25a0c08afab0aa7e68478a8be"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/lake-build-with-runtime.log",
+      "git_blob_sha": "27a0bcff874fab7225e1d3e93672dc075ea3a97b"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/lake-build.json",
+      "git_blob_sha": "2928624209c13fc1fd62c6ff58404c725b667963"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/linear-algebra-initial.json",
+      "git_blob_sha": "76327cb14f1f5ec29f81d8609fe514bd636a4686"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/prepublish-default.log",
+      "git_blob_sha": "315fbef3f4e3289a99b5fd3bbf8d44c03987e539"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/prepublish-main-sync.json",
+      "git_blob_sha": "5587b2f2430c4c836e8fb75e3858e8ac6208dfb7"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/prepublish-stress.log",
+      "git_blob_sha": "1502743b07010e3cc56540fa8e451b7717bb1a75"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/stress-lake-build.json",
+      "git_blob_sha": "f4e2f51d13c27b98a5326894676b672cb2b347e8"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/stress-lake-build.log",
+      "git_blob_sha": "3bd4285a2304b699d672402af04d414da11bd9f1"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/target-elaboration.json",
+      "git_blob_sha": "3528b0482403ac225a586c2f18da05a54730ae8c"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/target-with-shared-runtime.json",
+      "git_blob_sha": "83f8724ecd2387418661ea5397e66bce1196ece3"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/target-with-shared-runtime.log",
+      "git_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/toolchain-version.json",
+      "git_blob_sha": "c9894eca2486e77c5b987cff2b9d078fde867be9"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/topology-initial-interrupted.json",
+      "git_blob_sha": "8f1238b73fe7a84592fd8cd0ab5f52ff24474cbb"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/upstream-ci.json",
+      "git_blob_sha": "60c8c58dffaa2b0550c0506159cf6be9c7ce0843"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/verify.py",
+      "git_blob_sha": "03af5353e8f437efae6ef7ebf43fbc22ba57f0f1"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/README.md",
+      "git_blob_sha": "2d35cf65035182e69ed16890fe788372002a85ea"
+    }
+  ],
+  "all_readback_bytes_match": true,
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "runs": [
+    {
+      "name": "lake-build",
+      "argv": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 4.39,
+      "output": "⚠ [2565/2608] Replayed GlobalEmbedding.Paper.InducedMetric\nwarning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\n⚠ [2606/2608] Replayed CriticalEmbedding.Foundations.Target\nwarning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nBuild completed successfully (2608 jobs).\n"
+    },
+    {
+      "name": "public-entry",
+      "argv": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.928,
+      "output": ""
+    },
+    {
+      "name": "DimensionChecks",
+      "argv": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Stress/Phase1/DimensionChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 5.262,
+      "output": "'CriticalEmbedding.Stress.Phase1.stressDimensionBounds_of_forty_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.Stress.Phase1.secondMarkMargin_of_sixty_le' depends on axioms: [propext, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.relativeDeletionRange' depends on axioms: [propext, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.ambientDeletionRange' depends on axioms: [propext, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.stableCancellationDimension' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "name": "LinearAlgebraChecks",
+      "argv": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Stress/Phase1/LinearAlgebraChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 5.122,
+      "output": "'CriticalEmbedding.Stress.Phase1.tangent_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.skewGenerator_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.skewGenerator_at' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.skewGenerator_antisymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.unique_mark_tangent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.incidence_normal_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "name": "TopologyChecks",
+      "argv": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Stress/Phase1/TopologyChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.49,
+      "output": "'CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.Stress.Phase1.compactMarkedConditionOpen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.compactMarkedEvaluationOpen' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.compactPositiveFloor' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "name": "FiberInterface",
+      "argv": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Stress/Phase1/FiberInterface.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 3.527,
+      "output": "'CriticalEmbedding.Stress.Phase1.restrictedRow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.compression_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.mem_signedKernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "name": "DeclarationsProbe",
+      "argv": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.706,
+      "output": "LinearMap.ker.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]\n  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂} (f : M →ₛₗ[τ₁₂] M₂) :\n  Submodule R M\nLinearMap.domRestrict.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5} [Semiring R]\n  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂} (f : M →ₛₗ[σ₁₂] M₂)\n  (p : Submodule R M) : ↥p →ₛₗ[σ₁₂] M₂\nLinearMap.domRestrict_apply.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5}\n  [Semiring R] [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂}\n  (f : M →ₛₗ[σ₁₂] M₂) (p : Submodule R M) (x : ↥p) : (f.domRestrict p) x = f ↑x\nLinearMap.smulRight.{u_1, u_3, u_4, u_5} {R : Type u_1} {S : Type u_3} {M : Type u_4} {M₁ : Type u_5} [Semiring R]\n  [AddCommMonoid M] [AddCommMonoid M₁] [Module R M] [Module R M₁] [Semiring S] [Module R S] [Module S M]\n  [IsScalarTower R S M] (f : M₁ →ₗ[R] S) (x : M) : M₁ →ₗ[R] M\nLinearMap.smulRight_apply.{u_1, u_3, u_4, u_5} {R : Type u_1} {S : Type u_3} {M : Type u_4} {M₁ : Type u_5} [Semiring R]\n  [AddCommMonoid M] [AddCommMonoid M₁] [Module R M] [Module R M₁] [Semiring S] [Module R S] [Module S M]\n  [IsScalarTower R S M] (f : M₁ →ₗ[R] S) (x : M) (c : M₁) : (f.smulRight x) c = f c • x\nLinearMap.range_eq_top.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]\n  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂}\n  [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂} : f.range = ⊤ ↔ Function.Surjective ⇑f\nLinearMap.finrank_range_add_finrank_ker.{u, v, v'} {K : Type u} {V : Type v} [Ring K] [HasRankNullity.{v, u} K]\n  [StrongRankCondition K] [AddCommGroup V] [Module K V] {V₂ : Type v'} [AddCommGroup V₂] [Module K V₂]\n  [Module.Finite K V] (f : V →ₗ[K] V₂) : Module.finrank K ↥f.range + Module.finrank K ↥f.ker = Module.finrank K V\nLinearMap.toContinuousLinearMap.{u, v, x} {𝕜 : Type u} [hnorm : NontriviallyNormedField 𝕜] {E : Type v} [AddCommGroup E]\n  [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] {F' : Type x} [AddCommGroup F']\n  [Module 𝕜 F'] [TopologicalSpace F'] [IsTopologicalAddGroup F'] [ContinuousSMul 𝕜 F'] [CompleteSpace 𝕜] [T2Space E]\n  [FiniteDimensional 𝕜 E] : (E →ₗ[𝕜] F') ≃ₗ[𝕜] E →L[𝕜] F'\nEuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :\n  EuclideanSpace 𝕜 ι\nEuclideanSpace.basisFun.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] [Fintype ι] :\n  OrthonormalBasis ι 𝕜 (EuclideanSpace 𝕜 ι)\nReal.Angle.sin (θ : Real.Angle) : ℝ\nReal.Angle.cos (θ : Real.Angle) : ℝ\ncontMDiffAt_hom_bundle.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11} {𝕜 : Type u_1} {B : Type u_2}\n  {F₁ : Type u_3} {F₂ : Type u_4} {M : Type u_5} {n : WithTop ℕ∞} {E₁ : B → Type u_6} {E₂ : B → Type u_7}\n  [NontriviallyNormedField 𝕜] [(x : B) → AddCommGroup (E₁ x)] [(x : B) → Module 𝕜 (E₁ x)] [NormedAddCommGroup F₁]\n  [NormedSpace 𝕜 F₁] [TopologicalSpace (Bundle.TotalSpace F₁ E₁)] [(x : B) → TopologicalSpace (E₁ x)]\n  [(x : B) → AddCommGroup (E₂ x)] [(x : B) → Module 𝕜 (E₂ x)] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]\n  [TopologicalSpace (Bundle.TotalSpace F₂ E₂)] [(x : B) → TopologicalSpace (E₂ x)] {EB : Type u_8}\n  [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type u_9} [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB}\n  [TopologicalSpace B] [ChartedSpace HB B] {EM : Type u_10} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] {HM : Type u_11}\n  [TopologicalSpace HM] {IM : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M] [FiberBundle F₁ E₁]\n  [VectorBundle 𝕜 F₁ E₁] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂] [∀ (x : B), IsTopologicalAddGroup (E₂ x)]\n  [∀ (x : B), ContinuousSMul 𝕜 (E₂ x)] (f : M → Bundle.TotalSpace (F₁ →L[𝕜] F₂) fun b => E₁ b →L[𝕜] E₂ b) {x₀ : M} :\n  ContMDiffAt IM (IB.prod (modelWithCornersSelf 𝕜 (F₁ →L[𝕜] F₂))) n f x₀ ↔\n    ContMDiffAt IM IB n (fun x => (f x).proj) x₀ ∧\n      ContMDiffAt IM (modelWithCornersSelf 𝕜 (F₁ →L[𝕜] F₂)) n\n        (fun x => ContinuousLinearMap.inCoordinates F₁ E₁ F₂ E₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd)\n        x₀\nContMDiff.clm_bundle_apply.{u_1, u_2, u_3, u_4, u_6, u_7, u_8, u_10, u_11, u_12, u_13} {𝕜 : Type u_1} {B : Type u_2}\n  {F₁ : Type u_3} {F₂ : Type u_4} {M : Type u_6} [NontriviallyNormedField 𝕜] {n : WithTop ℕ∞} {E₁ : B → Type u_7}\n  [(x : B) → AddCommGroup (E₁ x)] [(x : B) → Module 𝕜 (E₁ x)] [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]\n  [TopologicalSpace (Bundle.TotalSpace F₁ E₁)] [(x : B) → TopologicalSpace (E₁ x)] {E₂ : B → Type u_8}\n  [(x : B) → AddCommGroup (E₂ x)] [(x : B) → Module 𝕜 (E₂ x)] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]\n  [TopologicalSpace (Bundle.TotalSpace F₂ E₂)] [(x : B) → TopologicalSpace (E₂ x)] {EB : Type u_10}\n  [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type u_11} [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB}\n  [TopologicalSpace B] [ChartedSpace HB B] {EM : Type u_12} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] {HM : Type u_13}\n  [TopologicalSpace HM] {IM : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M] [FiberBundle F₁ E₁]\n  [VectorBundle 𝕜 F₁ E₁] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂] {b : M → B} {v : (x : M) → E₁ (b x)}\n  [∀ (x : B), IsTopologicalAddGroup (E₂ x)] [∀ (x : B), ContinuousSMul 𝕜 (E₂ x)] {ϕ : (x : M) → E₁ (b x) →L[𝕜] E₂ (b x)}\n  (hϕ : ContMDiff IM (IB.prod (modelWithCornersSelf 𝕜 (F₁ →L[𝕜] F₂))) n fun m => ⟨b m, ϕ m⟩)\n  (hv : ContMDiff IM (IB.prod (modelWithCornersSelf 𝕜 F₁)) n fun m => ⟨b m, v m⟩) :\n  ContMDiff IM (IB.prod (modelWithCornersSelf 𝕜 F₂)) n fun m => ⟨b m, (ϕ m) (v m)⟩\n"
+    },
+    {
+      "name": "stress-targets",
+      "argv": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.Stress.Phase1.DimensionChecks",
+        "CriticalEmbedding.Stress.Phase1.LinearAlgebraChecks",
+        "CriticalEmbedding.Stress.Phase1.TopologyChecks",
+        "CriticalEmbedding.Stress.Phase1.FiberInterface",
+        "CriticalEmbedding.Stress.Phase1.DeclarationsProbe"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 1.948,
+      "output": "ℹ [1/272] Replayed CriticalEmbedding.Stress.Phase1.DimensionChecks\ninfo: CriticalEmbedding/Stress/Phase1/DimensionChecks.lean:67:0: 'CriticalEmbedding.Stress.Phase1.stressDimensionBounds_of_forty_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/DimensionChecks.lean:68:0: 'CriticalEmbedding.Stress.Phase1.secondMarkMargin_of_sixty_le' depends on axioms: [propext, Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/DimensionChecks.lean:69:0: 'CriticalEmbedding.Stress.Phase1.relativeDeletionRange' depends on axioms: [propext, Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/DimensionChecks.lean:70:0: 'CriticalEmbedding.Stress.Phase1.ambientDeletionRange' depends on axioms: [propext, Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/DimensionChecks.lean:71:0: 'CriticalEmbedding.Stress.Phase1.stableCancellationDimension' depends on axioms: [propext, Quot.sound]\n⚠ [2017/2019] Replayed CriticalEmbedding.Stress.Phase1.LinearAlgebraChecks\nwarning: CriticalEmbedding/Stress/Phase1/LinearAlgebraChecks.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/LinearAlgebraChecks.lean: imports `Mathlib.LinearAlgebra.Isomorphisms` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/LinearAlgebraChecks.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: CriticalEmbedding/Stress/Phase1/LinearAlgebraChecks.lean:83:0: 'CriticalEmbedding.Stress.Phase1.tangent_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/LinearAlgebraChecks.lean:84:0: 'CriticalEmbedding.Stress.Phase1.skewGenerator_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/LinearAlgebraChecks.lean:85:0: 'CriticalEmbedding.Stress.Phase1.skewGenerator_at' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/LinearAlgebraChecks.lean:86:0: 'CriticalEmbedding.Stress.Phase1.skewGenerator_antisymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/LinearAlgebraChecks.lean:87:0: 'CriticalEmbedding.Stress.Phase1.unique_mark_tangent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/LinearAlgebraChecks.lean:88:0: 'CriticalEmbedding.Stress.Phase1.incidence_normal_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [2029/2251] Replayed CriticalEmbedding.Stress.Phase1.TopologyChecks\nwarning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:61:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:62:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedConditionOpen' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:63:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedEvaluationOpen' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:64:0: 'CriticalEmbedding.Stress.Phase1.compactPositiveFloor' depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [2488/2594] Replayed CriticalEmbedding.Stress.Phase1.FiberInterface\nwarning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Algebra.Module.LinearMap.End` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Algebra.Module.Submodule.Ker` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: CriticalEmbedding/Stress/Phase1/FiberInterface.lean:60:0: 'CriticalEmbedding.Stress.Phase1.restrictedRow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/FiberInterface.lean:61:0: 'CriticalEmbedding.Stress.Phase1.compression_apply' depends on axioms: [propext, Classical.choice, Quot.sound]\ninfo: CriticalEmbedding/Stress/Phase1/FiberInterface.lean:62:0: 'CriticalEmbedding.Stress.Phase1.mem_signedKernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n⚠ [2594/2594] Replayed CriticalEmbedding.Stress.Phase1.DeclarationsProbe\nwarning: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean: imports `Mathlib.Algebra.Module.LinearMap.End` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean: imports `Mathlib.Algebra.Module.Submodule.Ker` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean: imports `Mathlib.Algebra.Module.Submodule.Range` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\nwarning: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:12:0: LinearMap.ker.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]\n  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂} (f : M →ₛₗ[τ₁₂] M₂) :\n  Submodule R M\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:13:0: LinearMap.domRestrict.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5} [Semiring R]\n  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂} (f : M →ₛₗ[σ₁₂] M₂)\n  (p : Submodule R M) : ↥p →ₛₗ[σ₁₂] M₂\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:14:0: LinearMap.domRestrict_apply.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5}\n  [Semiring R] [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂}\n  (f : M →ₛₗ[σ₁₂] M₂) (p : Submodule R M) (x : ↥p) : (f.domRestrict p) x = f ↑x\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:15:0: LinearMap.smulRight.{u_1, u_3, u_4, u_5} {R : Type u_1} {S : Type u_3} {M : Type u_4} {M₁ : Type u_5} [Semiring R]\n  [AddCommMonoid M] [AddCommMonoid M₁] [Module R M] [Module R M₁] [Semiring S] [Module R S] [Module S M]\n  [IsScalarTower R S M] (f : M₁ →ₗ[R] S) (x : M) : M₁ →ₗ[R] M\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:16:0: LinearMap.smulRight_apply.{u_1, u_3, u_4, u_5} {R : Type u_1} {S : Type u_3} {M : Type u_4} {M₁ : Type u_5} [Semiring R]\n  [AddCommMonoid M] [AddCommMonoid M₁] [Module R M] [Module R M₁] [Semiring S] [Module R S] [Module S M]\n  [IsScalarTower R S M] (f : M₁ →ₗ[R] S) (x : M) (c : M₁) : (f.smulRight x) c = f c • x\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:17:0: LinearMap.range_eq_top.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]\n  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂}\n  [RingHomSurjective τ₁₂] {f : M →ₛₗ[τ₁₂] M₂} : f.range = ⊤ ↔ Function.Surjective ⇑f\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:18:0: LinearMap.finrank_range_add_finrank_ker.{u, v, v'} {K : Type u} {V : Type v} [Ring K] [HasRankNullity.{v, u} K]\n  [StrongRankCondition K] [AddCommGroup V] [Module K V] {V₂ : Type v'} [AddCommGroup V₂] [Module K V₂]\n  [Module.Finite K V] (f : V →ₗ[K] V₂) : Module.finrank K ↥f.range + Module.finrank K ↥f.ker = Module.finrank K V\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:19:0: LinearMap.toContinuousLinearMap.{u, v, x} {𝕜 : Type u} [hnorm : NontriviallyNormedField 𝕜] {E : Type v} [AddCommGroup E]\n  [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] {F' : Type x} [AddCommGroup F']\n  [Module 𝕜 F'] [TopologicalSpace F'] [IsTopologicalAddGroup F'] [ContinuousSMul 𝕜 F'] [CompleteSpace 𝕜] [T2Space E]\n  [FiniteDimensional 𝕜 E] : (E →ₗ[𝕜] F') ≃ₗ[𝕜] E →L[𝕜] F'\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:20:0: EuclideanSpace.single.{u_1, u_3} {ι : Type u_1} {𝕜 : Type u_3} [RCLike 𝕜] [DecidableEq ι] (i : ι) (a : 𝕜) :\n  EuclideanSpace 𝕜 ι\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:21:0: EuclideanSpace.basisFun.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] [Fintype ι] :\n  OrthonormalBasis ι 𝕜 (EuclideanSpace 𝕜 ι)\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:22:0: Real.Angle.sin (θ : Real.Angle) : ℝ\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:23:0: Real.Angle.cos (θ : Real.Angle) : ℝ\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:24:0: contMDiffAt_hom_bundle.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10, u_11} {𝕜 : Type u_1} {B : Type u_2}\n  {F₁ : Type u_3} {F₂ : Type u_4} {M : Type u_5} {n : WithTop ℕ∞} {E₁ : B → Type u_6} {E₂ : B → Type u_7}\n  [NontriviallyNormedField 𝕜] [(x : B) → AddCommGroup (E₁ x)] [(x : B) → Module 𝕜 (E₁ x)] [NormedAddCommGroup F₁]\n  [NormedSpace 𝕜 F₁] [TopologicalSpace (Bundle.TotalSpace F₁ E₁)] [(x : B) → TopologicalSpace (E₁ x)]\n  [(x : B) → AddCommGroup (E₂ x)] [(x : B) → Module 𝕜 (E₂ x)] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]\n  [TopologicalSpace (Bundle.TotalSpace F₂ E₂)] [(x : B) → TopologicalSpace (E₂ x)] {EB : Type u_8}\n  [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type u_9} [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB}\n  [TopologicalSpace B] [ChartedSpace HB B] {EM : Type u_10} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] {HM : Type u_11}\n  [TopologicalSpace HM] {IM : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M] [FiberBundle F₁ E₁]\n  [VectorBundle 𝕜 F₁ E₁] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂] [∀ (x : B), IsTopologicalAddGroup (E₂ x)]\n  [∀ (x : B), ContinuousSMul 𝕜 (E₂ x)] (f : M → Bundle.TotalSpace (F₁ →L[𝕜] F₂) fun b => E₁ b →L[𝕜] E₂ b) {x₀ : M} :\n  ContMDiffAt IM (IB.prod (modelWithCornersSelf 𝕜 (F₁ →L[𝕜] F₂))) n f x₀ ↔\n    ContMDiffAt IM IB n (fun x => (f x).proj) x₀ ∧\n      ContMDiffAt IM (modelWithCornersSelf 𝕜 (F₁ →L[𝕜] F₂)) n\n        (fun x => ContinuousLinearMap.inCoordinates F₁ E₁ F₂ E₂ (f x₀).proj (f x).proj (f x₀).proj (f x).proj (f x).snd)\n        x₀\ninfo: CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean:25:0: ContMDiff.clm_bundle_apply.{u_1, u_2, u_3, u_4, u_6, u_7, u_8, u_10, u_11, u_12, u_13} {𝕜 : Type u_1} {B : Type u_2}\n  {F₁ : Type u_3} {F₂ : Type u_4} {M : Type u_6} [NontriviallyNormedField 𝕜] {n : WithTop ℕ∞} {E₁ : B → Type u_7}\n  [(x : B) → AddCommGroup (E₁ x)] [(x : B) → Module 𝕜 (E₁ x)] [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]\n  [TopologicalSpace (Bundle.TotalSpace F₁ E₁)] [(x : B) → TopologicalSpace (E₁ x)] {E₂ : B → Type u_8}\n  [(x : B) → AddCommGroup (E₂ x)] [(x : B) → Module 𝕜 (E₂ x)] [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]\n  [TopologicalSpace (Bundle.TotalSpace F₂ E₂)] [(x : B) → TopologicalSpace (E₂ x)] {EB : Type u_10}\n  [NormedAddCommGroup EB] [NormedSpace 𝕜 EB] {HB : Type u_11} [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB}\n  [TopologicalSpace B] [ChartedSpace HB B] {EM : Type u_12} [NormedAddCommGroup EM] [NormedSpace 𝕜 EM] {HM : Type u_13}\n  [TopologicalSpace HM] {IM : ModelWithCorners 𝕜 EM HM} [TopologicalSpace M] [ChartedSpace HM M] [FiberBundle F₁ E₁]\n  [VectorBundle 𝕜 F₁ E₁] [FiberBundle F₂ E₂] [VectorBundle 𝕜 F₂ E₂] {b : M → B} {v : (x : M) → E₁ (b x)}\n  [∀ (x : B), IsTopologicalAddGroup (E₂ x)] [∀ (x : B), ContinuousSMul 𝕜 (E₂ x)] {ϕ : (x : M) → E₁ (b x) →L[𝕜] E₂ (b x)}\n  (hϕ : ContMDiff IM (IB.prod (modelWithCornersSelf 𝕜 (F₁ →L[𝕜] F₂))) n fun m => ⟨b m, ϕ m⟩)\n  (hv : ContMDiff IM (IB.prod (modelWithCornersSelf 𝕜 F₁)) n fun m => ⟨b m, v m⟩) :\n  ContMDiff IM (IB.prod (modelWithCornersSelf 𝕜 F₂)) n fun m => ⟨b m, (ϕ m) (v m)⟩\nBuild completed successfully (2594 jobs).\n"
+    }
+  ],
+  "scope": "The default entry elaborates the target proposition. The five explicit isolated Stress sources prove eighteen local formulas/theorems and check fourteen imported names. S01-S04 and Theorem 1 are not proved.",
+  "local_axiom_queries": 18,
+  "forbidden_axiom_in_current_compile": false
+}
