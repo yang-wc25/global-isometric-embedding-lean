@@ -1,0 +1,601 @@
+{
+  "window": 1,
+  "scope": "CriticalEmbedding/Foundations/",
+  "phase": 1,
+  "frozen": false,
+  "base_sha": "9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed",
+  "paper_sha": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "tex_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "nodes": [
+    {
+      "id": "F01.target",
+      "title": "Quantifier order and universes",
+      "tex_lines": [
+        22,
+        22
+      ],
+      "requires": [],
+      "lean_declaration": "CriticalEmbedding.PrescribedMetricTarget",
+      "status": "definition only",
+      "premises": [
+        "absolute n0 before n, M and g",
+        "same existential F",
+        "no orientation, connectedness or global frame"
+      ]
+    },
+    {
+      "id": "F01.tails",
+      "title": "Common threshold for verified finite tails",
+      "tex_lines": [
+        37,
+        37,
+        3720,
+        3720
+      ],
+      "requires": [],
+      "lean_declaration": "CriticalEmbedding.Phase1.common_dimension_tail",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "each member already has a natural tail"
+      ]
+    },
+    {
+      "id": "F01.counts",
+      "title": "Same exact ambient dimension",
+      "tex_lines": [
+        35,
+        35,
+        48,
+        50
+      ],
+      "requires": [],
+      "lean_declaration": "CriticalEmbedding.Phase1.dimension_split",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "2 ≤ n"
+      ]
+    },
+    {
+      "id": "F01.height",
+      "title": "Elementary height-coordinate budget",
+      "tex_lines": [
+        48,
+        50,
+        60,
+        69
+      ],
+      "requires": [
+        "F01.counts"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.vertical_height_room",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "7 ≤ n; not the global threshold"
+      ]
+    },
+    {
+      "id": "F02.metric",
+      "title": "Given smooth positive tangent metric",
+      "tex_lines": [
+        22,
+        25
+      ],
+      "requires": [
+        "F01.target"
+      ],
+      "lean_declaration": "Bundle.ContMDiffRiemannianMetric",
+      "status": "upstream interface",
+      "premises": [
+        "full Euclidean chart model",
+        "smooth manifold"
+      ]
+    },
+    {
+      "id": "F02.countable",
+      "title": "Second countability of closed source",
+      "tex_lines": [
+        51,
+        52,
+        85,
+        89
+      ],
+      "requires": [
+        "F02.metric"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.second_countable_source",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "compact charted source"
+      ]
+    },
+    {
+      "id": "F02.components",
+      "title": "Finitely many connected components",
+      "tex_lines": [
+        51,
+        52,
+        3701,
+        3711
+      ],
+      "requires": [
+        "F02.metric"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.finite_components",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "compact charted source; empty permitted"
+      ]
+    },
+    {
+      "id": "F03.gram",
+      "title": "Actual differential pullback",
+      "tex_lines": [
+        25,
+        25
+      ],
+      "requires": [
+        "F02.metric"
+      ],
+      "lean_declaration": "GlobalEmbedding.Paper.inducedMetric",
+      "status": "checked upstream definition",
+      "premises": [
+        "no immersion premise in definition"
+      ]
+    },
+    {
+      "id": "F03.readout",
+      "title": "Euclidean-valued differential readout",
+      "tex_lines": [
+        25,
+        25
+      ],
+      "requires": [
+        "F03.gram"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.inducedMetric_eq_inner_mvfderiv",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": []
+    },
+    {
+      "id": "F03.expansion",
+      "title": "Both mixed terms and quadratic remainder",
+      "tex_lines": [
+        2575,
+        2586,
+        3678,
+        3685
+      ],
+      "requires": [
+        "F03.readout"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.inducedMetric_add_apply",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "actual P and U differentiable at x"
+      ]
+    },
+    {
+      "id": "F03.limit",
+      "title": "Physical derivative and original residual limit",
+      "tex_lines": [
+        3670,
+        3676
+      ],
+      "requires": [
+        "F03.readout"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.prescribed_metric_of_derivative_limit",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "physical derivatives converge to those of same F",
+        "original g-residual tends to zero on all tangent pairs"
+      ]
+    },
+    {
+      "id": "F03.immersion",
+      "title": "Positive Gram implies differential injective",
+      "tex_lines": [
+        25,
+        25,
+        3673,
+        3676
+      ],
+      "requires": [
+        "F03.gram",
+        "F02.metric"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.mfderiv_injective_of_prescribed_metric",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "actual inducedMetric F equals supplied g"
+      ]
+    },
+    {
+      "id": "F03.embedding",
+      "title": "Compact smooth injective map assembly",
+      "tex_lines": [
+        3673,
+        3676,
+        3711,
+        3715
+      ],
+      "requires": [
+        "F03.immersion"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.embedding_and_injective_mfderiv_of_prescribed_metric",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "compact source",
+        "same F smooth and globally injective",
+        "actual Gram equality"
+      ]
+    },
+    {
+      "id": "F03.empty",
+      "title": "Full empty-source witness",
+      "tex_lines": [
+        51,
+        51,
+        3711,
+        3711
+      ],
+      "requires": [
+        "F03.gram"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.empty_witness",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "IsEmpty M; every g and every n"
+      ]
+    },
+    {
+      "id": "F03.smooth_embedding",
+      "title": "Bridge to standard immersion-chart definition",
+      "tex_lines": [
+        22,
+        22
+      ],
+      "requires": [
+        "F03.immersion",
+        "F03.embedding"
+      ],
+      "lean_declaration": "JanetCartan.isSmoothEmbedding_of_injective_mfderiv",
+      "status": "independently compiled upstream; not a target dependency",
+      "premises": [
+        "finite-dimensional real vector target",
+        "same F: ContMDiff, IsEmbedding, injective mfderiv"
+      ]
+    },
+    {
+      "id": "F04.dimension",
+      "title": "Dimension of actual symmetric-square quotient",
+      "tex_lines": [
+        29,
+        35
+      ],
+      "requires": [],
+      "lean_declaration": "GlobalEmbedding.Paper.symmetricSquare_finrank",
+      "status": "checked upstream theorem",
+      "premises": [
+        "finite-dimensional real module"
+      ]
+    },
+    {
+      "id": "F04.kernel_rank",
+      "title": "Dimension of actual full-rank row kernel",
+      "tex_lines": [
+        29,
+        35,
+        772,
+        775,
+        2523,
+        2527
+      ],
+      "requires": [
+        "F04.dimension",
+        "F01.counts"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.stress_kernel_finrank",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "surjective actual B",
+        "finrank V=n and finrank Y=r"
+      ]
+    },
+    {
+      "id": "F04.variance",
+      "title": "Covariant form transport",
+      "tex_lines": [
+        25,
+        25
+      ],
+      "requires": [],
+      "lean_declaration": "CriticalEmbedding.Phase1.symmetric_congr",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "tangent linear equivalence; symmetric form"
+      ]
+    },
+    {
+      "id": "F04.contraction",
+      "title": "Intrinsic stress-strain pairing naturality",
+      "tex_lines": [
+        25,
+        25
+      ],
+      "requires": [],
+      "lean_declaration": "CriticalEmbedding.Phase1.symmetric_contraction_natural",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "actual symmetric-square transport and covariant pullback"
+      ]
+    },
+    {
+      "id": "F04.endomorphism",
+      "title": "Fiber endomorphism conjugation",
+      "tex_lines": [
+        25,
+        25,
+        1939,
+        1939,
+        2514,
+        2519
+      ],
+      "requires": [
+        "F04.variance"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.endomorphism_after_transport",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "linear coordinate equivalence; no orthogonality assertion"
+      ]
+    },
+    {
+      "id": "F04.tensor_field",
+      "title": "Smooth symmetric field in existing Hom bundle",
+      "tex_lines": [
+        25,
+        25
+      ],
+      "requires": [
+        "F02.metric"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.IsSmoothSymmetricTensor",
+      "status": "definition elaborated; interface not frozen",
+      "premises": [
+        "specified tangent bundle and its genuine Hom-bundle topology"
+      ]
+    },
+    {
+      "id": "F04.given_metric",
+      "title": "Supplied g inhabits the tensor-field interface",
+      "tex_lines": [
+        22,
+        25
+      ],
+      "requires": [
+        "F04.tensor_field"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.givenMetric_isSmoothSymmetricTensor",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "original independent g"
+      ]
+    },
+    {
+      "id": "F04.pairing",
+      "title": "Actual g pairing of smooth sections",
+      "tex_lines": [
+        25,
+        25
+      ],
+      "requires": [
+        "F02.metric"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.metric_pairing_contMDiff",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "both actual tangent sections are smooth; metric instance comes from g"
+      ]
+    },
+    {
+      "id": "F04.smooth_transition",
+      "title": "Smooth fixed-model symmetric-square transition",
+      "tex_lines": [
+        25,
+        25,
+        1939,
+        1939
+      ],
+      "requires": [
+        "F04.contraction"
+      ],
+      "lean_declaration": "GlobalEmbedding.Paper.smooth_symmetric_square_transport",
+      "status": "source inspected; extra build canceled during host contention",
+      "premises": [
+        "finite-dimensional real Hilbert models; not a global frame"
+      ]
+    },
+    {
+      "id": "F04.kernel_chart",
+      "title": "Smooth local actual kernel charts",
+      "tex_lines": [
+        29,
+        35,
+        2514,
+        2528
+      ],
+      "requires": [
+        "F04.kernel_rank"
+      ],
+      "lean_declaration": "GlobalEmbedding.Paper.supportedKernelBlockGraph_contDiffAt",
+      "status": "source inspected; extra build canceled during host contention",
+      "premises": [
+        "smooth operator family with chosen invertible block"
+      ]
+    },
+    {
+      "id": "F04.projection",
+      "title": "Orthogonal projection transports with metric",
+      "tex_lines": [
+        25,
+        25,
+        1939,
+        1956
+      ],
+      "requires": [
+        "F04.variance",
+        "F04.endomorphism"
+      ],
+      "lean_declaration": "Submodule.starProjection_map_apply",
+      "status": "checked upstream theorem",
+      "premises": [
+        "coordinate equivalence is an isometry for the transported inner products"
+      ]
+    },
+    {
+      "id": "F04.bundle",
+      "title": "Install actual symmetric tensor and stress bundles",
+      "tex_lines": [
+        25,
+        25
+      ],
+      "requires": [
+        "F04.smooth_transition",
+        "F04.contraction",
+        "F02.metric"
+      ],
+      "lean_declaration": null,
+      "status": "open construction before public interface freeze",
+      "premises": [
+        "atlas cocycle and overlap compatibility",
+        "actual transported smooth fiber metric"
+      ]
+    },
+    {
+      "id": "F04.projector_smooth",
+      "title": "Global smooth family of orthogonal kernel projections",
+      "tex_lines": [
+        25,
+        25,
+        1939,
+        1956,
+        2514,
+        2528
+      ],
+      "requires": [
+        "F04.bundle",
+        "F04.kernel_chart",
+        "F04.projection"
+      ],
+      "lean_declaration": null,
+      "status": "open construction",
+      "premises": [
+        "constant-rank actual rows",
+        "compatible local Gram matrices and orthonormalization"
+      ]
+    },
+    {
+      "id": "F04.norms",
+      "title": "Buffered chart derivative-order comparisons",
+      "tex_lines": [
+        44,
+        46,
+        2511,
+        2519,
+        3149,
+        3149
+      ],
+      "requires": [
+        "F04.bundle",
+        "F04.projector_smooth"
+      ],
+      "lean_declaration": null,
+      "status": "open analytic interface",
+      "premises": [
+        "finite buffered atlas",
+        "fixed derivative order and positive material scale",
+        "constants may depend on M,g,atlas and order"
+      ]
+    },
+    {
+      "id": "F05.local",
+      "title": "Exact local comparison and reuse boundary",
+      "tex_lines": [
+        27,
+        27
+      ],
+      "requires": [
+        "F01.target",
+        "F03.smooth_embedding"
+      ],
+      "lean_declaration": "JanetCartan.exists_local_isometric_embedding",
+      "status": "source comparison; full closure not rebuilt",
+      "premises": [
+        "5 ≤ finrank; given point; shrinking open neighborhood"
+      ]
+    },
+    {
+      "id": "F05.parallelizable",
+      "title": "Exact parallelizable +1 comparison",
+      "tex_lines": [
+        22,
+        27
+      ],
+      "requires": [
+        "F01.target"
+      ],
+      "lean_declaration": "GlobalEmbedding.small_image_isometric_embedding",
+      "status": "historical full build and axiom log; not new endpoint",
+      "premises": [
+        "compact Hausdorff boundaryless smooth source",
+        "n≥3",
+        "explicit IsParallelizable hypothesis",
+        "independently given smooth positive metric",
+        "r : ℝ and 0 < r",
+        "output includes PhaseRegular and range F in ball 0 r",
+        "target criticalDim n+1"
+      ]
+    }
+  ],
+  "cross_group_consumers": {
+    "F01.tails": [
+      "E01"
+    ],
+    "F01.counts": [
+      "R04",
+      "G01",
+      "I01"
+    ],
+    "F02.metric": [
+      "R01",
+      "I02",
+      "L05"
+    ],
+    "F03.expansion": [
+      "Q04",
+      "L03"
+    ],
+    "F03.limit": [
+      "L05",
+      "E02"
+    ],
+    "F03.embedding": [
+      "L05",
+      "E02"
+    ],
+    "F04.bundle": [
+      "R01",
+      "C01",
+      "S01",
+      "P01",
+      "I03",
+      "Q01"
+    ],
+    "F04.norms": [
+      "I03",
+      "Q04",
+      "L01"
+    ]
+  }
+}

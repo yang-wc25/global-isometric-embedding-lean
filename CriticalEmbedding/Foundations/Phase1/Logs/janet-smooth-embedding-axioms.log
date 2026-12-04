@@ -1,0 +1,3 @@
+'JanetCartan.exists_smooth_inverse_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JanetCartan.isImmersion_of_injective_mfderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JanetCartan.isSmoothEmbedding_of_injective_mfderiv' depends on axioms: [propext, Classical.choice, Quot.sound]

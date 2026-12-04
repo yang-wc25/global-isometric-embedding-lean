@@ -1,0 +1,18 @@
+⚠ [2566/2605] Built GlobalEmbedding.Paper.SymmetricSquare (3.9s)
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3138/3144] Built GlobalEmbedding.Paper.SymmetricBilinearRelations (3.3s)
+⚠ [3139/3144] Built GlobalEmbedding.Paper.SupportedRankSymmetricSquareSplitting (7.5s)
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankSymmetricSquareSplitting.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Associator` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankSymmetricSquareSplitting.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3140/3144] Built GlobalEmbedding.Paper.SymmetricBilinearDescend (2.3s)
+✔ [3141/3144] Built GlobalEmbedding.Paper.SymmetricSquareLinearMap (3.7s)
+✔ [3142/3144] Built GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation (1.9s)
+⚠ [3143/3144] Built GlobalEmbedding.Paper.SymmetricSquareFinrank (7.7s)
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.RingTheory.TensorProduct.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3144/3144] Built GlobalEmbedding.Paper.SymmetricBilinearDescendUnique (1.9s)
+Build completed successfully (3144 jobs).
