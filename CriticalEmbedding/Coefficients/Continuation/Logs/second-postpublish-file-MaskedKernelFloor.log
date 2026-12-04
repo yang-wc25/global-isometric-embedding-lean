@@ -1,0 +1,30 @@
+CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:56:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:69:6: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:68:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [C, CriticalEmbedding.Stress.namedScoreOperator_norm_sq, ContinuousLinearMap.smul_apply,
+    smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'CriticalEmbedding.Coefficients.Continuation.enoughNonzeroMasks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.maskedSquareSum_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.compactMaskedKernelFloor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

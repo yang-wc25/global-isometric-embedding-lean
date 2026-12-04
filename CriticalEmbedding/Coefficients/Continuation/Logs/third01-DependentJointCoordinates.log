@@ -1,0 +1,42 @@
+ℹ [1881/2074] Replayed CriticalEmbedding.Coefficients.Continuation.CommonElection
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:97:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonInPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:98:0: 'CriticalEmbedding.Coefficients.Continuation.existsAvoidingCountableNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:99:0: 'CriticalEmbedding.Coefficients.Continuation.aeCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:100:0: 'CriticalEmbedding.Coefficients.Continuation.aeNumericalRawDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:101:0: 'CriticalEmbedding.Coefficients.Continuation.existsRawWithCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:102:0: 'CriticalEmbedding.Coefficients.Continuation.commonElectionAtNumerical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2597/2599] Replayed CriticalEmbedding.Coefficients.Continuation.DependentCommonElection
+info: CriticalEmbedding/Coefficients/Continuation/DependentCommonElection.lean:51:0: 'CriticalEmbedding.Coefficients.Continuation.aeDependentMenuSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/DependentCommonElection.lean:52:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonOldForDependentMenus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2598/2599] Building CriticalEmbedding.Coefficients.Continuation.JointCoordinateElection (1.8s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/JointCoordinateElection.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/JointCoordinateElection.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/JointCoordinateElection.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/JointCoordinateElection.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/JointCoordinateElection.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/JointCoordinateElection.lean:26:9: failed to elaborate eliminator, expected type is not available
+info: CriticalEmbedding/Coefficients/Continuation/JointCoordinateElection.lean:63:0: 'CriticalEmbedding.Coefficients.Continuation.jointParameterCoordinates_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/JointCoordinateElection.lean:64:0: 'CriticalEmbedding.Coefficients.Continuation.measurePreserving_jointParameterCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/JointCoordinateElection.lean:65:0: 'CriticalEmbedding.Coefficients.Continuation.jointCoordinateRawDetectorElection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.JointCoordinateElection
+error: build failed

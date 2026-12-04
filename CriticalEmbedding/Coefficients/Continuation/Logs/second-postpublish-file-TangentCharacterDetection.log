@@ -1,0 +1,6 @@
+'CriticalEmbedding.Coefficients.Continuation.realTangentRowDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.integralRowsSeparateAnglesAndTangentsInOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

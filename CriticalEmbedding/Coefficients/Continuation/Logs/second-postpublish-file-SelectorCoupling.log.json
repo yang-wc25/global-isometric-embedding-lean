@@ -1,0 +1,16 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "CriticalEmbedding/Coefficients/Continuation/SelectorCoupling.lean"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "started_utc": "2026-12-04T21:43:29.422954+00:00",
+  "finished_utc": "2026-12-04T21:43:35.673815+00:00",
+  "exit_code": 0,
+  "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-SelectorCoupling.log",
+  "bytes": 1176
+}

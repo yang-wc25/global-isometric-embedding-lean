@@ -1,0 +1,13 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.Coefficients.Continuation.DependentJointCoordinates"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "started_utc": "2026-12-04T21:45:36.014610+00:00",
+  "finished_utc": "2026-12-04T21:45:39.746643+00:00",
+  "exit_code": 1,
+  "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/third01-DependentJointCoordinates.log",
+  "bytes": 4570
+}

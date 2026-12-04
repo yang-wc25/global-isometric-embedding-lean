@@ -1,0 +1,12 @@
+ℹ [1891/1892] Replayed CriticalEmbedding.Coefficients.Continuation.RectangularPivot
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:85:0: 'CriticalEmbedding.Coefficients.Continuation.reconstructRectangularAtPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.rectangularRankIffSchurZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [1892/1892] Built CriticalEmbedding.Coefficients.Continuation.RectangularMinorCover (1.9s)
+info: CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean:46:0: 'CriticalEmbedding.Coefficients.Continuation.existsInvertibleRectangularPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1892 jobs).

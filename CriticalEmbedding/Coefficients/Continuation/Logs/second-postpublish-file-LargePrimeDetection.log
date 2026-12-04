@@ -1,0 +1,12 @@
+'CriticalEmbedding.Coefficients.Continuation.uniformRowsZeroOnSubset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.existsUniformArrayFewZeroRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.secondBatchUnionBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.existsLargePrimeResidueArray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "CriticalEmbedding/Coefficients/Continuation/PreselectedSelectorPlateau.lean"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "started_utc": "2026-12-04T21:42:47.145682+00:00",
+  "finished_utc": "2026-12-04T21:42:58.382144+00:00",
+  "exit_code": 0,
+  "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-PreselectedSelectorPlateau.log",
+  "bytes": 147
+}

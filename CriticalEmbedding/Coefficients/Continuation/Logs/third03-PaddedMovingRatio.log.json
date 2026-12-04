@@ -1,0 +1,13 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.Coefficients.Continuation.PaddedMovingRatio"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "started_utc": "2026-12-04T21:47:56.381788+00:00",
+  "finished_utc": "2026-12-04T21:48:05.442825+00:00",
+  "exit_code": 1,
+  "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/third03-PaddedMovingRatio.log",
+  "bytes": 9700
+}

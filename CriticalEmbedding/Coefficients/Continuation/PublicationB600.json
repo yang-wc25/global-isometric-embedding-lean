@@ -1,0 +1,793 @@
+{
+  "commit": "b600df275dbe66f9e226c9624fccff4a675da652",
+  "parent": "a622548cff0adda5733df925d97b6291a23ecfad",
+  "tree": "54d18c0a348a9910d4bdb244aaca605975fd02b2",
+  "expected_sha": "a622548cff0adda5733df925d97b6291a23ecfad",
+  "force": false,
+  "response": {
+    "success": true
+  },
+  "readback_verified_files": 259,
+  "readback_all_text_and_blob_sha_equal": true,
+  "proof_modules": 45,
+  "queried_theorems": 128,
+  "queried_constructions": 1,
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:37:27.928360+00:00",
+      "finished_utc": "2026-12-04T21:37:45.304918+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-AffineGlobalJetFamily.log",
+      "bytes": 1035
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:37:45.340000+00:00",
+      "finished_utc": "2026-12-04T21:37:51.319724+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-AncillaryIncidenceNull.log",
+      "bytes": 140
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/AncillaryVerticalRank.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:37:51.357820+00:00",
+      "finished_utc": "2026-12-04T21:37:56.527637+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-AncillaryVerticalRank.log",
+      "bytes": 308
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/ChartScalarJet.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:37:56.561608+00:00",
+      "finished_utc": "2026-12-04T21:38:05.762922+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-ChartScalarJet.log",
+      "bytes": 1036
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/ChartSprayIncidence.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:38:05.810378+00:00",
+      "finished_utc": "2026-12-04T21:38:15.180223+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-ChartSprayIncidence.log",
+      "bytes": 141
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/CommonNumericalElection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:38:15.209254+00:00",
+      "finished_utc": "2026-12-04T21:38:20.202910+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-CommonNumericalElection.log",
+      "bytes": 270
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:38:20.236655+00:00",
+      "finished_utc": "2026-12-04T21:38:23.120301+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-CountableCutoffLibrary.log",
+      "bytes": 1458
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/DependentCommonElection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:38:23.158775+00:00",
+      "finished_utc": "2026-12-04T21:38:26.802136+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-DependentCommonElection.log",
+      "bytes": 271
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:38:26.842753+00:00",
+      "finished_utc": "2026-12-04T21:38:30.612473+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-DetectorConcentration.log",
+      "bytes": 276
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:38:30.641569+00:00",
+      "finished_utc": "2026-12-04T21:38:34.670693+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-FiniteFieldDetection.log",
+      "bytes": 920
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:38:34.710296+00:00",
+      "finished_utc": "2026-12-04T21:38:37.602985+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-FullSparkDensity.log",
+      "bytes": 387
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:38:37.632584+00:00",
+      "finished_utc": "2026-12-04T21:38:43.998852+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-GlobalJetAtlasChartRank.log",
+      "bytes": 146
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:38:44.036101+00:00",
+      "finished_utc": "2026-12-04T21:39:00.869926+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-GlobalJetAtlasCharts.log",
+      "bytes": 669
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:39:00.924768+00:00",
+      "finished_utc": "2026-12-04T21:39:50.068946+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-GlobalJetAtlasParameter.log",
+      "bytes": 811
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/GlobalJetIncidence.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:39:50.113740+00:00",
+      "finished_utc": "2026-12-04T21:41:11.336245+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-GlobalJetIncidence.log",
+      "bytes": 272
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:41:11.387950+00:00",
+      "finished_utc": "2026-12-04T21:41:26.973684+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-LargePrimeDetection.log",
+      "bytes": 534
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/ManifoldSmallCoupling.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:41:27.008329+00:00",
+      "finished_utc": "2026-12-04T21:41:43.318304+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-ManifoldSmallCoupling.log",
+      "bytes": 274
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:41:43.353151+00:00",
+      "finished_utc": "2026-12-04T21:41:48.753083+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-MaskedKernelFloor.log",
+      "bytes": 1592
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:41:48.783077+00:00",
+      "finished_utc": "2026-12-04T21:41:52.741920+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-MasterTemplateElection.log",
+      "bytes": 2009
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/MaterialCharacterDualImage.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:41:52.772723+00:00",
+      "finished_utc": "2026-12-04T21:41:57.024425+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-MaterialCharacterDualImage.log",
+      "bytes": 407
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/MaterialCharacterSpan.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:41:57.056565+00:00",
+      "finished_utc": "2026-12-04T21:42:04.693246+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-MaterialCharacterSpan.log",
+      "bytes": 1032
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/MaterialPlaneTransport.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:42:04.729235+00:00",
+      "finished_utc": "2026-12-04T21:42:12.660199+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-MaterialPlaneTransport.log",
+      "bytes": 543
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:42:12.688853+00:00",
+      "finished_utc": "2026-12-04T21:42:20.095959+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-MovingImageCounterexample.log",
+      "bytes": 3192
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:42:20.435694+00:00",
+      "finished_utc": "2026-12-04T21:42:34.519059+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-PhysicalCharacterReadings.log",
+      "bytes": 1481
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:42:34.553138+00:00",
+      "finished_utc": "2026-12-04T21:42:47.098830+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-PreselectedCopyPartition.log",
+      "bytes": 1462
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/PreselectedSelectorPlateau.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:42:47.145682+00:00",
+      "finished_utc": "2026-12-04T21:42:58.382144+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-PreselectedSelectorPlateau.log",
+      "bytes": 147
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/PreselectedSiteCutoffs.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:42:58.415513+00:00",
+      "finished_utc": "2026-12-04T21:43:08.727272+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-PreselectedSiteCutoffs.log",
+      "bytes": 1076
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:43:08.771841+00:00",
+      "finished_utc": "2026-12-04T21:43:15.908831+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-PrimeDetectionTransfer.log",
+      "bytes": 814
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:43:15.939299+00:00",
+      "finished_utc": "2026-12-04T21:43:20.697705+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-PrimeMinorDetection.log",
+      "bytes": 528
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:43:20.729129+00:00",
+      "finished_utc": "2026-12-04T21:43:23.426876+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-PrimeResidueFullSpark.log",
+      "bytes": 135
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:43:23.465131+00:00",
+      "finished_utc": "2026-12-04T21:43:29.388053+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-RestoredDirectedShifts.log",
+      "bytes": 679
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/SelectorCoupling.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:43:29.422954+00:00",
+      "finished_utc": "2026-12-04T21:43:35.673815+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-SelectorCoupling.log",
+      "bytes": 1176
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/SelectorJetElection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:43:35.710538+00:00",
+      "finished_utc": "2026-12-04T21:43:40.963957+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-SelectorJetElection.log",
+      "bytes": 152
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/SelectorPlateau.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:43:40.995276+00:00",
+      "finished_utc": "2026-12-04T21:43:45.771556+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-SelectorPlateau.log",
+      "bytes": 417
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:43:45.810232+00:00",
+      "finished_utc": "2026-12-04T21:43:49.471053+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-ShiftHyperplaneElection.log",
+      "bytes": 424
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/SiteAmplitudeCoupling.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:43:49.508443+00:00",
+      "finished_utc": "2026-12-04T21:43:53.985388+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-SiteAmplitudeCoupling.log",
+      "bytes": 418
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:43:54.013773+00:00",
+      "finished_utc": "2026-12-04T21:43:58.645351+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-SmallPrimeBudget.log",
+      "bytes": 136
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:43:58.685952+00:00",
+      "finished_utc": "2026-12-04T21:44:02.507003+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-SmallPrimeDetection.log",
+      "bytes": 267
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/SmoothSelectorAvailability.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:44:02.547659+00:00",
+      "finished_utc": "2026-12-04T21:44:06.480154+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-SmoothSelectorAvailability.log",
+      "bytes": 134
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:44:06.513904+00:00",
+      "finished_utc": "2026-12-04T21:44:10.213246+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-TangentCharacterDetection.log",
+      "bytes": 282
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:44:10.245475+00:00",
+      "finished_utc": "2026-12-04T21:44:13.081618+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-TorsionCharacterDetection.log",
+      "bytes": 816
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:44:13.121612+00:00",
+      "finished_utc": "2026-12-04T21:44:16.171410+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-TorusCharacterDetection.log",
+      "bytes": 672
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:44:16.202431+00:00",
+      "finished_utc": "2026-12-04T21:44:19.619921+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-TwoBatchIntegerElection.log",
+      "bytes": 2648
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:44:19.650750+00:00",
+      "finished_utc": "2026-12-04T21:44:22.761277+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-VariableLengthMenus.log",
+      "bytes": 653
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:44:22.802308+00:00",
+      "finished_utc": "2026-12-04T21:44:26.252800+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-VerticalFiberCodimension.log",
+      "bytes": 298
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/SecondAll.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:44:26.283661+00:00",
+      "finished_utc": "2026-12-04T21:44:29.709334+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-SecondAll.log",
+      "bytes": 0
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/SecondAxioms.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:44:29.747058+00:00",
+      "finished_utc": "2026-12-04T21:44:33.791234+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-SecondAxioms.log",
+      "bytes": 17722
+    },
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T21:44:33.819311+00:00",
+      "finished_utc": "2026-12-04T21:44:38.848204+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-default-build.log",
+      "bytes": 1859
+    }
+  ],
+  "main_theorem_proved": false,
+  "status": "completed",
+  "source_and_axiom_audit": {
+    "source_files": 47,
+    "source_hashes_match": true,
+    "forbidden_proof_tokens": 0,
+    "printed_declarations": 129,
+    "printed_theorems": 128,
+    "printed_constructions": 1,
+    "only_standard_axioms": true
+  },
+  "finished_utc": "2026-12-04T21:44:38.938429+00:00"
+}

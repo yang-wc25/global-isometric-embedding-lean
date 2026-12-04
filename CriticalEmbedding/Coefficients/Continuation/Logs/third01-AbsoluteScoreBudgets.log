@@ -1,0 +1,27 @@
+ℹ [1979/1980] Replayed CriticalEmbedding.Coefficients.Continuation.SmallPrimeBudget
+info: CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean:74:0: 'CriticalEmbedding.Coefficients.Continuation.smallPrimeMeanAndUnionBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [1980/1980] Built CriticalEmbedding.Coefficients.Continuation.AbsoluteScoreBudgets (2.2s)
+warning: CriticalEmbedding/Coefficients/Continuation/AbsoluteScoreBudgets.lean:23:40: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CriticalEmbedding/Coefficients/Continuation/AbsoluteScoreBudgets.lean:36:40: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+info: CriticalEmbedding/Coefficients/Continuation/AbsoluteScoreBudgets.lean:54:0: 'CriticalEmbedding.Coefficients.Continuation.maskBudget_of_squared' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/AbsoluteScoreBudgets.lean:55:0: 'CriticalEmbedding.Coefficients.Continuation.fixedScoreListBudget' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/AbsoluteScoreBudgets.lean:56:0: 'CriticalEmbedding.Coefficients.Continuation.distinguishingScoreDimension' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/AbsoluteScoreBudgets.lean:57:0: 'CriticalEmbedding.Coefficients.Continuation.varyingScoreListBudget' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/AbsoluteScoreBudgets.lean:58:0: 'CriticalEmbedding.Coefficients.Continuation.absoluteScoreBudgetTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1980 jobs).

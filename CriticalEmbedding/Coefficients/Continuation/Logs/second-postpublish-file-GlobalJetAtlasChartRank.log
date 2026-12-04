@@ -1,0 +1,3 @@
+'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasChartJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

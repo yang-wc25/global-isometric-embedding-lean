@@ -1,0 +1,16 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "CriticalEmbedding/Coefficients/Continuation/SecondAll.lean"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "started_utc": "2026-12-04T21:44:26.283661+00:00",
+  "finished_utc": "2026-12-04T21:44:29.709334+00:00",
+  "exit_code": 0,
+  "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-postpublish-file-SecondAll.log",
+  "bytes": 0
+}

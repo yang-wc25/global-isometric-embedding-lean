@@ -1,0 +1,118 @@
+⚠ [2416/2510] Replayed CriticalEmbedding.Coefficients.Checks.CompactKernelGap
+warning: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean: imports `Mathlib.Analysis.InnerProductSpace.Continuous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean:67:0: 'CriticalEmbedding.Coefficients.Phase1Check.compactKernelGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2420/2510] Replayed CriticalEmbedding.Stress.Phase1.TopologyChecks
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:61:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:62:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedConditionOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:63:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedEvaluationOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:64:0: 'CriticalEmbedding.Stress.Phase1.compactPositiveFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2421/2510] Replayed CriticalEmbedding.Stress.KernelPersistence
+warning: CriticalEmbedding/Stress/KernelPersistence.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelPersistence.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelPersistence.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelPersistence.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/KernelPersistence.lean:117:0: 'CriticalEmbedding.Stress.kernel_unit_floor_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/KernelPersistence.lean:118:0: 'CriticalEmbedding.Stress.kernel_norm_floor_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/KernelPersistence.lean:119:0: 'CriticalEmbedding.Stress.exists_kernel_floor_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2422/2510] Replayed CriticalEmbedding.Stress.KernelPersistenceLocal
+info: CriticalEmbedding/Stress/KernelPersistenceLocal.lean:57:0: 'CriticalEmbedding.Stress.exists_kernel_floor_interval_of_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2489/2510] Replayed CriticalEmbedding.Stress.NamedRowEstimates
+warning: CriticalEmbedding/Stress/NamedRowEstimates.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/NamedRowEstimates.lean: imports `Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/NamedRowEstimates.lean:119:0: 'CriticalEmbedding.Stress.namedScoreOperator_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NamedRowEstimates.lean:120:0: 'CriticalEmbedding.Stress.continuous_namedScoreOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NamedRowEstimates.lean:121:0: 'CriticalEmbedding.Stress.continuousOn_namedScoreOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NamedRowEstimates.lean:122:0: 'CriticalEmbedding.Stress.named_row_floors_persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NamedRowEstimates.lean:123:0: 'CriticalEmbedding.Stress.exists_named_row_floor_interval_of_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2505/2510] Built CriticalEmbedding.Stress.SphereEvaluation (3.0s)
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.LinearAlgebra.Dimension.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.LinearAlgebra.LinearIndependent.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.LinearAlgebra.Basis.VectorSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.LinearAlgebra.StdBasis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:212:0: 'CriticalEmbedding.Stress.exists_tensor_sum_of_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:213:0: 'CriticalEmbedding.Stress.exists_compression_tangent_of_gram_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:214:0: 'CriticalEmbedding.Stress.coefficient_readings_on_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:215:0: 'CriticalEmbedding.Stress.coefficientRadial_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:216:0: 'CriticalEmbedding.Stress.exists_nonzero_on_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:217:0: 'CriticalEmbedding.Stress.exists_tangent_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:218:0: 'CriticalEmbedding.Stress.exists_tangent_evaluations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:219:0: 'CriticalEmbedding.Stress.exists_fourColumn_double_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2506/2510] Replayed CriticalEmbedding.Coefficients.Continuation.MaskedKernelFloor
+warning: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:56:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:69:6: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:68:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [C, CriticalEmbedding.Stress.namedScoreOperator_norm_sq, ContinuousLinearMap.smul_apply,
+    smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:77:0: 'CriticalEmbedding.Coefficients.Continuation.enoughNonzeroMasks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:78:0: 'CriticalEmbedding.Coefficients.Continuation.maskedSquareSum_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:79:0: 'CriticalEmbedding.Coefficients.Continuation.compactMaskedKernelFloor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2507/2510] Built CriticalEmbedding.Stress.NamedRowDetection (2.2s)
+warning: CriticalEmbedding/Stress/NamedRowDetection.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/NamedRowDetection.lean:59:0: 'CriticalEmbedding.Stress.full_row_floor_of_sublist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NamedRowDetection.lean:60:0: 'CriticalEmbedding.Stress.full_row_floor_of_named_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NamedRowDetection.lean:61:0: 'CriticalEmbedding.Stress.exists_compression_tangent_of_named_list_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2508/2510] Replayed CriticalEmbedding.Coefficients.Continuation.AllMaskedListFloors
+info: CriticalEmbedding/Coefficients/Continuation/AllMaskedListFloors.lean:79:0: 'CriticalEmbedding.Coefficients.Continuation.finitePositiveLowerBounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/AllMaskedListFloors.lean:80:0: 'CriticalEmbedding.Coefficients.Continuation.compactAllMaskedListFloors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/AllMaskedListFloors.lean:81:0: 'CriticalEmbedding.Coefficients.Continuation.squareSumFloor_on_active' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2509/2510] Built CriticalEmbedding.Stress.SecondMarkRowRank (2.2s)
+warning: CriticalEmbedding/Stress/SecondMarkRowRank.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/SecondMarkRowRank.lean:95:0: 'CriticalEmbedding.Stress.markedRowSpan_finrank_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SecondMarkRowRank.lean:96:0: 'CriticalEmbedding.Stress.finrank_le_markedRowSpan_add_missing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/SecondMarkRowRank.lean:97:0: 'CriticalEmbedding.Stress.markedRowSpan_eq_top_of_gram_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SecondMarkRowRank.lean:98:0: 'CriticalEmbedding.Stress.second_mark_rank_of_named_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2510/2510] Built CriticalEmbedding.Coefficients.Continuation.CompletedMaskedScores (2.6s)
+info: CriticalEmbedding/Coefficients/Continuation/CompletedMaskedScores.lean:89:0: 'CriticalEmbedding.Coefficients.Continuation.completedListFloorOfNamedGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CompletedMaskedScores.lean:90:0: 'CriticalEmbedding.Coefficients.Continuation.compactCompletedMaskedScores' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2510 jobs).

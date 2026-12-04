@@ -1,0 +1,508 @@
+{
+  "head": "336b96cd972065344bd28ab7cf20fd240abd9b0c",
+  "verified_and_applied_files": 125,
+  "all_blob_hashes_match": true,
+  "utc": "2026-12-04T21:50:20.529121+00:00",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/ContinuationThirdAxioms.lean",
+      "sha": "6bf318586e43fe35da7bf697a87fe13c4b0c606b"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/compile_continuation.py",
+      "sha": "f0d3d9ce076b0d2d7f5f34b8fa54d2abcef83b45"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/ContinuationThird.md",
+      "sha": "e27e642fd8a665139de76d382b7483b99a50d2c6"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/ContinuationThirdManifest.json",
+      "sha": "3c3421859446843a29fb525c16b5ebf4bf0cadbe"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/FullTensorTransfer.lean",
+      "sha": "8e3948813920238129d75514601ac3668da771b4"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/HighGradeTransfer.lean",
+      "sha": "de1ba7caf99a1fd130c7ad7fb5124cf69c8e3681"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/actual-finite-exit-1.log",
+      "sha": "d69988a142d9d861d5e356e4e056407c4bfd2469"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/actual-pair-01.log",
+      "sha": "67fb7ec81a9a5dda31f527323745523235f53025"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/assembled-source-table-01.log",
+      "sha": "8fe4de2b16649c1c883085eb910a74531302eee1"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/atlas-taylor-windows-01.log",
+      "sha": "0e142b41e5081eefc438ccae9a9232c6e07b101c"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/atlas-taylor-windows-02.log",
+      "sha": "480e54a57699033dbe5e2e3619012c99c514be74"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/block-schedule-3.log",
+      "sha": "60b67b4bc133fc15f80a8f1cee5f9b33e5d86767"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-tensor-error-01.log",
+      "sha": "2ff547f3b88e9bc95e1e010110b6c551fb3ce5bb"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-tensor-error-02.log",
+      "sha": "67fea56fb8c1402852d79964327c16952d0e3af1"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-tensor-error-03.log",
+      "sha": "32cbbd2c9d28f186d67d61b521e41aa6ea32877e"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-tensor-error-04.log",
+      "sha": "b997c4ba3e57814161ecfe00c70c5aac4865507a"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-tensor-error-05.log",
+      "sha": "8cb5763c6a5b25ba1ec34ca6df90c5c99e4ec103"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-tensor-error-final-r1.log",
+      "sha": "97935412dd1092fe172f6425e3d0ea62d9fd4f28"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/continuation-third-joint-01.log",
+      "sha": "8d246066de71501b41ac5e20b7afb00485017d33"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/coupled-moments-01.log",
+      "sha": "a34b18a99325ca6b54acd653141b6288456c6689"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/coupled-moments-02.log",
+      "sha": "4a36700495fbf577e3aae007baf5cd01961f2935"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/coupled-moments-03.log",
+      "sha": "70871d52c4932046b6ee0951415ee819d0a1de61"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/coupled-moments-final.log",
+      "sha": "c0cd0601cc5b7d0f09b492808acd117011cfd939"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/finite-prefix-budget-1.log",
+      "sha": "8c980a9471c2a8d6a47c1e7a58513aceeed21366"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/finite-prefix-budget-2.log",
+      "sha": "120b9e5edf4923bccf1e1de6bf45010db1f42227"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/full-tensor-transfer-03.log",
+      "sha": "054a3cca0bfb20a8eac71f16ea6184352d455164"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/full-tensor-transfer-04.log",
+      "sha": "2d61321d78bb53c3eb03d62f730e5bce53dde6a1"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/full-tensor-transfer-05.log",
+      "sha": "c8952f991a25a7f347a2b22d6054c0e782a860e1"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/full-tensor-transfer-06.log",
+      "sha": "74f9ee0c3c3271b55d122f1049765cde90062637"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/full-tensor-transfer-07.log",
+      "sha": "1faa14480086e264d3aafe6a56033e876472f7e7"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/high-grade-scalar-precheck-01.log",
+      "sha": "5eb0ade9f15b48b217c2b0ee149e53350754c46e"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/maximal-quant-and-w-1.log",
+      "sha": "6213edf9e03b98375a810a40c8797848639224fc"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/maximal-quant-and-w-2.log",
+      "sha": "5613fe1aa7b4fcc6bcf4041a5c592e8af6930f89"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/maximal-tensor-error-01.log",
+      "sha": "6a49728e9b37b5666ab36192bc0ca3cdf5e81abb"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/maximal-tensor-error-final.log",
+      "sha": "9b1c006ef8e0d185926bc152e65c0840f86bca7f"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/maximal-tensor-smoothing-1.log",
+      "sha": "66379acdea2eec8d1549c17cbd6039d8e34e61d5"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/maximal-tensor-smoothing-2.log",
+      "sha": "d5a18f5b1f2135e28f4c7b15d76709a16e7ca203"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/maximal-tensor-smoothing-3.log",
+      "sha": "219d3858eb06397e4859f32820e203e20505d836"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/maximal-tensor-smoothing-4.log",
+      "sha": "18a620763bbdc77c6fd532c110e1dcf368615b25"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/maximal-tensor-symmetry-1.log",
+      "sha": "f8419721c20912f5de718466754c6c90a9c4ae22"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/maximal-tensor-symmetry-2.log",
+      "sha": "2200d545cb692e0872466fe4b471173819a2fb7d"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/maximal-unique-instances.log",
+      "sha": "73707b39f82079af0386d08872cecebda7399193"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/metric-history-1.log",
+      "sha": "d1e7ddc267f8355a58db7543155cc922ef15cf07"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/metric-history-2.log",
+      "sha": "9ff1d0db2eb3d4810e879e4f362558fd45ce3f52"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/metric-history-finite-3.log",
+      "sha": "be85bea5cf8d9f4ee148a43686a0a4ea9f634ffb"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/metric-history-full-02.log",
+      "sha": "e306bb9f64a349ea68ff8aa17719250e586df0ec"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/metric-history-full-03.log",
+      "sha": "438185ead9607c42c75d891b1d870a23a1439650"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/metric-history-full-restored-01.log",
+      "sha": "4131d07a3ad1a7e9d77dd6fa4880fa6dbf0b0bab"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/native-chart-transitions-2.log",
+      "sha": "7ad9b4f30a19a307742d6312e2a0a20a14c1c80d"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/native-chart-transitions-3.log",
+      "sha": "6649ae28db0036fc8e08bab1560c9c7fc24e6a7d"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/native-grid-overlap-1.log",
+      "sha": "0987673d2e85d5b95baaf26706edee01f30540fb"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/native-grid-overlap-2.log",
+      "sha": "6066466983cf1031e176834e0427a4dfe9e673fb"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/pair-gain-budgets-01.log",
+      "sha": "ba0671fd3d9fe03b52380bb35d36597e99cb786e"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/pair-history-high-grade-02.log",
+      "sha": "01a4d939136107fe65c2ac4b85e590d0c0d6f052"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/pair-history-high-grade-03.log",
+      "sha": "fffc7b4315f450e5a14182bdcc4778fb2eafa6eb"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/physical-transport-01.log",
+      "sha": "129bd16aae3422c0ed721e99f9b7cbbe659932d6"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/physical-transport-02.log",
+      "sha": "50820a542a02876c47981b6e18d9759db290f4ba"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/physical-transport-03.log",
+      "sha": "520f078d492394039769db855df2b588bd8861a1"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/physical-transport-04.log",
+      "sha": "68caa820a71ac5fdf2c502a1fa6affd58b6ff705"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/published-11a446c4-all-files.log",
+      "sha": "3ff33758fabd03c4cf5632aa182f52f00f8b7396"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/published-11a446c4-lake-build.log",
+      "sha": "53eeba2dc5d90c8afa7894083f6e38356cdacbfb"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/published-11a446c4-readback.json",
+      "sha": "df1825aab0f044bbe1e18d6f1e318f34c74b6713"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/published-11a446c4-validation.json",
+      "sha": "775db004e348e7a28a0724adac67ae23864d1ebf"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/root-moments-transfer-02.log",
+      "sha": "579aabee4bf0ec92ebf5a02292a6e43d1ca361b5"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/session-refresh-recovery.json",
+      "sha": "0b8902c87571b3cd28d9ce92eebdbf72faee71b9"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/smoothing-kernel-all-axioms.log",
+      "sha": "d58d5a118af8d9f32cc1bd72b83de1fa116ebd70"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/smoothing-scaling-convolution-final.log",
+      "sha": "2bbb29e12cb2d6c87372fbf5b262b78671102737"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-section-coordinates-01.log",
+      "sha": "24d85a91b15dff31ca239d1953949e1b1aa6a68d"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/third-90140c44-lake-build.log",
+      "sha": "2bac470051494a2c55f555328b5395f7d400d2a8"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/third-a622548c-lake-build.log",
+      "sha": "c839d3a9d93305f966cedce9e2af45a888b2a82b"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/third-b600df27-lake-build.log",
+      "sha": "b95a98dd3e6331e6fe63e788b00aefd59ba7d2ff"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/uniform-moment-costs-01.log",
+      "sha": "0f68353f0ba8db663ad15e4f3cb4f63361f3675e"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/MetricHistory.lean",
+      "sha": "311100a2e3021c8ebcb1cbd6e1f3a6c248f1da2a"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/PairGainBudgets.lean",
+      "sha": "064abf38437d7174434497a0817255e189928dc2"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/SmoothedCorrectionPair.lean",
+      "sha": "c6046fe4a4f0b64e70541ba6ffda770836745764"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/AtlasTaylorWindows.lean",
+      "sha": "a6ac92c280b0270fbf1dfe6ff488f1e89dfb4115"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartDisplacementGain.lean",
+      "sha": "01f6391f426e2a2c4fed452bba8e67600131df8d"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorApproximation.lean",
+      "sha": "56b997c6efc1717a26531fa7fd27cacd53d486ce"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/CoupledMoments.lean",
+      "sha": "4760918ebdaf05406a89e72555b06a9322e856d3"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/DisplacementMoments.lean",
+      "sha": "613cd58d033c4d6e676fb84c55caeda34f785fd4"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorApproximation.lean",
+      "sha": "60f16817466d6d143b28d938214be81b377d3f6b"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorBounds.lean",
+      "sha": "09026e199c804d9350c9967bb8556193a2a89628"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean",
+      "sha": "c67d06a92f3728d06d1613159273949768d9e8d2"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSymmetry.lean",
+      "sha": "a610bd5f8f146952ed76486c83d3d19514862ec4"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/NativeChartTransitions.lean",
+      "sha": "ab4e4c2e93a09819e4383beb0ae1e8f5ea9ddc39"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/NativeGridOverlap.lean",
+      "sha": "1f2c03eb034a24653b1cc560b96ed7a60e96d698"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.lean",
+      "sha": "b3f27c7fc5e586db3098567edfd5a4d9116b2d3d"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/TensorFieldPairings.lean",
+      "sha": "14d4fea5d62da03b675a8a13264380ab06115f85"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/TensorSectionCoordinates.lean",
+      "sha": "0429be53b146e1faaf28bc7da19857605591e9b8"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/UniformMomentCosts.lean",
+      "sha": "617b3534916d0a48b599f5f860b1ab23d887ae0a"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/AUDIT.md",
+      "sha": "91b7c78be6be9c6bb777878c67a24fbc44f606ce"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/CONTINUATION_NEXT.md",
+      "sha": "1077ef99e31bb7f55c1d75573ee1d5d2595d432b"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ChartBudgetClass.lean",
+      "sha": "34620739563fa77e993bee50541e2cdc7fcfe00c"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ChartBuffer.lean",
+      "sha": "13581b5da125a407fff9d3c7b424f7300937a64e"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ChartTransport.lean",
+      "sha": "48f1657046ce9889c43da92efde354f6e1943caf"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ContinuationChecks.lean",
+      "sha": "ba8b0f18f911e4729469c5e21a9d6aa565b9b6fe"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/FiniteAtlasHeightBudget.lean",
+      "sha": "d50956aed5bbee851f224b4b77dfb7a3bb2ae5c0"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/HistorySplice.lean",
+      "sha": "a25202bd2a421d4e78aa224a6e9fe01b863cd60e"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/IntrinsicChartBudget.lean",
+      "sha": "fb714e6d1492fff06c391cce5b0696d380f6eb9d"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/NativeHeightBudget.lean",
+      "sha": "ac8614bd70cf391017a6b48b1d807cdce77e10c2"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/NativeSeriesEndpoint.lean",
+      "sha": "06cef14677c2d5c757b8a0ac833d7de01b5dad2a"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/README.md",
+      "sha": "049d26b69dba839a9344d0e05d593837799176f7"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ScheduledNativeSeries.lean",
+      "sha": "9706e3914b57c2cdec0ab8585cd8465ed23996be"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ScheduledSeries.lean",
+      "sha": "cc6e5e12459de0ef6a0c84f9bfc92f0c41be92fa"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/SmallCorrectionFamily.lean",
+      "sha": "1dc106761df1c12a13b48f7dd55bd1e11f59380b"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-chart-budget-class.log",
+      "sha": "3a60f9c36584a6ae43ffc13cf8b28234035a5f2e"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-chart-buffer.log",
+      "sha": "a3d4d03b56a177810abe4499c9f06a81cf29529a"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-chart-transport.log",
+      "sha": "edcb5d4af5b3030a7172a433f64d6ca67977432a"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-finite-atlas-height-budget-interrupted.log",
+      "sha": "97f94627510ea6e3f17abed6750152f7815c773f"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-finite-atlas-height-budget.log",
+      "sha": "70a3d8ad2cca3faa780ad1c3818fbc8994319e0f"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-history-splice.log",
+      "sha": "bdf214a8ac1c79390e54c6d6c111e80c27f59acc"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-intrinsic-chart-budget.log",
+      "sha": "2c76f4e1a2a55fafd52262add87b2c9e2e24a4ca"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-native-height-budget.log",
+      "sha": "999fa95a2de7815315033d6efb91b519763c0343"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-native-series-endpoint.log",
+      "sha": "7d944b36721d2f8de28349c6496bc66b2f23d873"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-next-build-receipt.json",
+      "sha": "b87da4448ea8f47bd5c6a6503d92a9de06501fa8"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-next-build.log",
+      "sha": "1ea0715a2b874f1415954bcda5bdf5503116b2d9"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-next-manifest.json",
+      "sha": "2b33810b2f6a4e4ec11c30ffb4431e8ebc972f77"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-postpublication-build.log",
+      "sha": "cf7e7e3af960ccf0c0251d9165468b82571fdf8f"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-postpublication-receipt.json",
+      "sha": "e391f1321a41727f0b2196e2aea5623fc11ed7f2"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-published-readback.json",
+      "sha": "63f5d24c34191ac4290f7ec5c2e277319f4ee511"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-runtime-interruption.json",
+      "sha": "56e76cc2bc073ca04cdf645e112acffff96252ae"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-scheduled-native-series.log",
+      "sha": "e21ae73e353ab1237726f0d23985344297085e56"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-scheduled-series.log",
+      "sha": "c7c834b2fb2dd6ebcbbf018bb7e6309d47294787"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-small-correction-family.log",
+      "sha": "6f0843edfc0ddc66200b3d1e2732e0b6148ffa50"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/verify_continuation_next.py",
+      "sha": "4c1c98688bdf41df43fd371c73017d6363c98ec8"
+    }
+  ]
+}

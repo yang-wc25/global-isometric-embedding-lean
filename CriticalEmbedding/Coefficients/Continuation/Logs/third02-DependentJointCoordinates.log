@@ -1,0 +1,44 @@
+ℹ [1881/1986] Replayed CriticalEmbedding.Coefficients.Continuation.CommonElection
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:97:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonInPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:98:0: 'CriticalEmbedding.Coefficients.Continuation.existsAvoidingCountableNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:99:0: 'CriticalEmbedding.Coefficients.Continuation.aeCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:100:0: 'CriticalEmbedding.Coefficients.Continuation.aeNumericalRawDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:101:0: 'CriticalEmbedding.Coefficients.Continuation.existsRawWithCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:102:0: 'CriticalEmbedding.Coefficients.Continuation.commonElectionAtNumerical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2597/2599] Replayed CriticalEmbedding.Coefficients.Continuation.DependentCommonElection
+info: CriticalEmbedding/Coefficients/Continuation/DependentCommonElection.lean:51:0: 'CriticalEmbedding.Coefficients.Continuation.aeDependentMenuSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/DependentCommonElection.lean:52:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonOldForDependentMenus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2598/2599] Built CriticalEmbedding.Coefficients.Continuation.JointCoordinateElection (1.9s)
+info: CriticalEmbedding/Coefficients/Continuation/JointCoordinateElection.lean:63:0: 'CriticalEmbedding.Coefficients.Continuation.jointParameterCoordinates_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/JointCoordinateElection.lean:64:0: 'CriticalEmbedding.Coefficients.Continuation.measurePreserving_jointParameterCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/JointCoordinateElection.lean:65:0: 'CriticalEmbedding.Coefficients.Continuation.jointCoordinateRawDetectorElection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2599/2599] Built CriticalEmbedding.Coefficients.Continuation.DependentJointCoordinates (2.2s)
+info: CriticalEmbedding/Coefficients/Continuation/DependentJointCoordinates.lean:56:0: 'CriticalEmbedding.Coefficients.Continuation.aeDependentJointCoordinateSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/DependentJointCoordinates.lean:57:0: 'CriticalEmbedding.Coefficients.Continuation.dependentJointCoordinateElection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2599 jobs).

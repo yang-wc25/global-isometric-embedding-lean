@@ -1,0 +1,9 @@
+'CriticalEmbedding.Coefficients.Continuation.sum_siteAmplitude_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.selectorCoupling_groupedByColorReceiver' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.selectorCoupling_groupedByReceiver' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

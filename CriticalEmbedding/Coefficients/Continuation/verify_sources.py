@@ -55,6 +55,8 @@ if len(sys.argv) > 2:
     log = Path(sys.argv[2]).read_text()
     found = {name: [a.strip() for a in axioms.split(',') if a.strip()]
              for name, axioms in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", log)}
+    found.update({name: [] for name in re.findall(
+        r"'([^']+)' does not depend on any axioms", log)})
     allowed = {'propext', 'Classical.choice', 'Quot.sound'}
     for name in snapshot['declarations']:
         assert name in found, name

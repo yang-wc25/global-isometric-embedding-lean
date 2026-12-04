@@ -1,0 +1,6 @@
+'CriticalEmbedding.Coefficients.Continuation.globalAtlasCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.globalAtlasIncidenceProjectionNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

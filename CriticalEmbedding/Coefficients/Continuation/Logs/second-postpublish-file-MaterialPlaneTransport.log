@@ -1,0 +1,12 @@
+'CriticalEmbedding.Coefficients.Continuation.materialGramCongruence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.materialGramCongruenceIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.orthogonalFixedGramEquationIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.existsAmbientMaterialPlaneIsometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

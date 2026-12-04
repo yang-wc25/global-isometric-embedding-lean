@@ -1,0 +1,6 @@
+'CriticalEmbedding.Coefficients.Continuation.aeDependentMenuSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.existsCommonOldForDependentMenus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

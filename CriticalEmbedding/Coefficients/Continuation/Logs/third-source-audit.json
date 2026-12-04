@@ -1,0 +1,17 @@
+{
+  "source_files": 25,
+  "source_hashes_match": true,
+  "forbidden_proof_tokens": 0,
+  "printed_declarations": 73,
+  "printed_theorems": 73,
+  "printed_constructions": 0,
+  "only_standard_axioms": true,
+  "command": [
+    "python",
+    "CriticalEmbedding/Coefficients/Continuation/verify_sources.py",
+    "CriticalEmbedding/Coefficients/Continuation/Validation3.json",
+    "CriticalEmbedding/Coefficients/Continuation/Logs/third-prepublish-axioms.log"
+  ],
+  "exit_code": 0,
+  "checked_utc": "2026-12-04T21:55:26.894987+00:00"
+}

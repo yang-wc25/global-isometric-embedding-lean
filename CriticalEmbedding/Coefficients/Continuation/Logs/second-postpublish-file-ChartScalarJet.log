@@ -1,0 +1,18 @@
+CriticalEmbedding/Coefficients/Continuation/ChartScalarJet.lean:27:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.Continuation.chartNamedScalarJets_apply`:
+  [Fintype N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.Coefficients.Continuation.chartNamedScalarJets_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.contDiffOn_chartNamedScalarJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_chartNamedScalarJets_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.chartNamedScalarJets_lift_preserving_mark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

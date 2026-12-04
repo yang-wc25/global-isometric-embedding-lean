@@ -1,0 +1,103 @@
+⚠ [2183/2185] Replayed CriticalEmbedding.Coefficients.Continuation.MovingImageCounterexample
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:59:90: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:68:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:59:90: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:68:66: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:85:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:85:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:93:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:93:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:123:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [v, imageWeights]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:128:8: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [v, formWeights]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:143:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.matrixFamilyContinuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:144:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.movingImageRanks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:145:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.strictNinetyPercentAtEveryParameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:146:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.arbitrarilySmallPositiveEigenvalue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:147:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.noUniformPositiveEigenvalueFloor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2184/2185] Built CriticalEmbedding.Coefficients.Continuation.MovingBilinearCompression (1.6s)
+info: CriticalEmbedding/Coefficients/Continuation/MovingBilinearCompression.lean:60:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.actualBilinearPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingBilinearCompression.lean:61:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.actualBilinearPullbackRanks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingBilinearCompression.lean:62:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.varyingCompressionCounterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2185/2185] Building CriticalEmbedding.Coefficients.Continuation.MovingRatioNonopen (1.4s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/MovingRatioNonopen.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/MovingRatioNonopen.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/MovingRatioNonopen.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/MovingRatioNonopen.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/MovingRatioNonopen.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/MovingRatioNonopen.lean:60:14: unexpected identifier; expected ']'
+error: CriticalEmbedding/Coefficients/Continuation/MovingRatioNonopen.lean:54:84: unsolved goals
+U : Set ℝ
+hU : U ∈ 𝓝 0
+δ : ℝ
+hδ : δ > 0
+hball : Metric.ball 0 δ ⊆ U
+t : ℝ := min (δ / 2) (1 / 2)
+ht : 0 < t
+htδ : t < δ
+htU : t ∈ U
+⊢ ∃ t ∈ U,
+    0 < t ∧
+      ∃ s ∈ Icc 0 1,
+        ¬9 * Module.finrank ℝ ↥(currentImage s) < 10 * ((imageMatrix s)ᵀ * formMatrix (s - t) * imageMatrix s).rank
+info: CriticalEmbedding/Coefficients/Continuation/MovingRatioNonopen.lean:77:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.mixedBilinearPullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingRatioNonopen.lean:78:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.shiftedFormFamilyContinuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingRatioNonopen.lean:79:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.baselinePreservesMovingRatio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingRatioNonopen.lean:80:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.ratioFailureInEveryNeighborhood' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingRatioNonopen.lean:81:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.movingRatioNotNeighborhood' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.MovingRatioNonopen
+error: build failed

@@ -1,0 +1,1045 @@
+{
+  "commit": "b600df275dbe66f9e226c9624fccff4a675da652",
+  "readback_verified_utc": "2026-12-04T21:37:27.559948+00:00",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean",
+      "sha": "d7084685f34e275f2b420ab9b7d16e5aad1feedc"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean",
+      "sha": "f14064543b49acddf286bbadcc618947b8d1e773"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/AncillaryVerticalRank.lean",
+      "sha": "373b1610572e4dc8d97eb441293ee12c70c178dc"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ChartScalarJet.lean",
+      "sha": "a918bbac51d8436a5059352ee906ac07abf89f90"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ChartSprayIncidence.lean",
+      "sha": "da7265fd1da20b2ea6e4a75339d417b747ce9662"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/CommonNumericalElection.lean",
+      "sha": "96336fab3d17cac216b4a51202dea94411fd9870"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean",
+      "sha": "e412025ea838674331812ce101a77116a6b33e15"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/DependentCommonElection.lean",
+      "sha": "e904fa81c53c1af77fbcb5b51db15dfae02167f1"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean",
+      "sha": "ba980c78c2f51585e59ad0c839901268db62ec5a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean",
+      "sha": "26bf1e528a770023a896f1edf8d4fc029d9644dc"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean",
+      "sha": "5d699871dc2d7baa290758eccdd5b0eac7f77dc9"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.lean",
+      "sha": "d8adac9c930d4b454de7bf6cfa04674153351ff9"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean",
+      "sha": "bb42381ecbe35acfe0f79d866e5422993f7c1989"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean",
+      "sha": "85284379fe7e11be4367371bbf07f0143c868634"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetIncidence.lean",
+      "sha": "e47e126c9501b423f1c539622de6f65139a522c0"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.lean",
+      "sha": "dcfd536ac1f05753dbc96ae2d88861bf7bb2c55b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/cache-subgaussian.log",
+      "sha": "5777964dba7f9d2e83cc6e7a58c7daded6a106a5"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/cache-subgaussian.log.json",
+      "sha": "f3fc91ebf21d6a977c2f2923172030f2e868dedc"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-All.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-All.log.json",
+      "sha": "9ca00549fd2c85b3262ee4bbec132d561c2446ed"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-Axioms.log",
+      "sha": "65f0e389cb3fb21a96eb6311fa263ee541bffd6d"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-Axioms.log.json",
+      "sha": "5c87e65c25a6b88c6e4529e98fdb616505e56c4f"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-CommonElection.log",
+      "sha": "89699cbec41182df4a7cb02a84b3ee666fbab89d"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-CommonElection.log.json",
+      "sha": "c3337c47dfb1860639682baecbb817143149bb8e"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-CompactChartBuffers.log",
+      "sha": "cbcd3d0671df15971ee2a3358edf304a3f3664f4"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-CompactChartBuffers.log.json",
+      "sha": "aaf50cc223d000924c1e924c41e124564f352f87"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-CouplingJetStability.log",
+      "sha": "a76e2b30f2e7eab9d0b650c0499c36732d8e6c24"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-CouplingJetStability.log.json",
+      "sha": "044228b7a199cc9c22cb94386ccaed726faa98b7"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-DetectorCode.log",
+      "sha": "d62e758d6590cbba6874afd27867cbb1d606d33f"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-DetectorCode.log.json",
+      "sha": "d8bec5516db16d3b8453769d01c8d4d9b0f4c6ab"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-DetectorHostCover.log",
+      "sha": "b43a44875860527c6f47ebcbbe48d651a8d627b4"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-DetectorHostCover.log.json",
+      "sha": "9c3450ae60c9042b8ca2a5129cb4038f39440598"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteAvailability.log",
+      "sha": "6cc507acacd73014c626cdec0aebdbba047434e0"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteAvailability.log.json",
+      "sha": "2f55de0f5b55870a16e2f9cddc8580157218eb66"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteJetStability.log",
+      "sha": "632c71e26b2bd3425ff9c7f20c28878cb1b8b39a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteJetStability.log.json",
+      "sha": "9ab8d3477ab1778b68387044830512dabb90ea99"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteOrderBounds.log",
+      "sha": "9fba66006ea5d201659dd3e6196d640cfee68df7"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteOrderBounds.log.json",
+      "sha": "2b0affca4043295243482b5e5daf5a1e72cafea9"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteResidueCRT.log",
+      "sha": "a4fded44f3bc3a762e43c934152bcc86ab1b3e4a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteResidueCRT.log.json",
+      "sha": "5bc1b79ea439262e21db3345335f37a46691fd5a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ManifoldFiniteOrder.log",
+      "sha": "92d86ba6101db050fb132412d18d54f574037326"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ManifoldFiniteOrder.log.json",
+      "sha": "faf2badee567847d6d2ae1a9426c0b0c0b5f83e0"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ManifoldFiniteStability.log",
+      "sha": "6cf575976b196636e758d22beaf08f720c33b817"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ManifoldFiniteStability.log.json",
+      "sha": "39ed02fa40b2545f0880f72c9f781e6b6284b7dd"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-NullChartProjection.log",
+      "sha": "9fc29303a48a452ac423bd499c029c015e446c3e"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-NullChartProjection.log.json",
+      "sha": "ec7cab78d8264e0e5d5f3cba56f3a0567d52fdec"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-NumericalRescaling.log",
+      "sha": "ea785a8897600bf6ac1a9515b6eff2eb096a2bf7"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-NumericalRescaling.log.json",
+      "sha": "481fb457b05a03209233a2c40a17016fdc56fe22"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ResidueLattice.log",
+      "sha": "6a468148c0d9123d28b500be156b0b9673c7360f"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ResidueLattice.log.json",
+      "sha": "2d8efe0e9f86a52257f0104e3801c271e85b66ac"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ScalarJetParameter.log",
+      "sha": "ae1205623340807a75e4aa7a8668cb824658ab10"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ScalarJetParameter.log.json",
+      "sha": "5cbceb2e4b1f0c075613d4ea514b33e04a83ab54"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ScalarJetSpray.log",
+      "sha": "d94ea32d5cd78b7d1b3268c1f6115c0738a9de9c"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ScalarJetSpray.log.json",
+      "sha": "c6bba9f0d5f89244e025c5465bc9f949f5363570"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-SmallCouplingInverse.log",
+      "sha": "c3444e55911405fa7e26100b0a03f021b12629ad"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-SmallCouplingInverse.log.json",
+      "sha": "589ad5f5ec506e41beb6384b8c4d45381a29bb14"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-SmallCouplingRate.log",
+      "sha": "d6d489090aeca28be01c8fd79d44bfd3c0973ea6"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-SmallCouplingRate.log.json",
+      "sha": "7c42ef9ec0733225c5f74f01496bd929eb3ca670"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ZeroCutoff.log",
+      "sha": "0d5d8673b463c4b606019599eeff0b99b7a40a18"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ZeroCutoff.log.json",
+      "sha": "717e04f26e6e7b8c5c8fe1df2107a7edb1814a56"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-main-build.log",
+      "sha": "73ad1082b0503e2519e589b45ae66bc5acd0ad5d"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-main-build.log.json",
+      "sha": "0433a654bb412fc02c60726098a9db77e5e8e636"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-main-entry.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-main-entry.log.json",
+      "sha": "bdfa69d67f187620c45869dd6752c77e47700e76"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-readback.json",
+      "sha": "c4366fc89904d833d7e0b24168caa3d8908ea446"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second-a622-prepublish-axioms.log",
+      "sha": "6bb1387db68e5ef5ea9ebc8939f226878f5b8fca"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second-a622-prepublish-axioms.log.json",
+      "sha": "8f6039d04ec84da808212ef918174efba7b38f21"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second-a622-prepublish-build.log",
+      "sha": "246eeb0ef7500129d672e1e4bf97afff4ce4792c"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second-a622-prepublish-build.log.json",
+      "sha": "296d7e5a965f2d16650d3d90ee843c58e2448177"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second-a622-source-audit.json",
+      "sha": "4dda334c74a6e9e197c482c437c52215e11c58ce"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second-prepublish-axioms.log",
+      "sha": "6bb1387db68e5ef5ea9ebc8939f226878f5b8fca"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second-prepublish-axioms.log.json",
+      "sha": "2881498cf45e2d910786c433f7a92259233f41cb"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second-prepublish-build.log",
+      "sha": "b3a1b335f7611fb82480ca0602edc5a5698149e4"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second-prepublish-build.log.json",
+      "sha": "e2ebe2d56bd0644877ac8d984291525d2230ee38"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second-prepublish-main-build.log",
+      "sha": "edf47cd0eb65184b406252158a766c3a3bf512be"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second-prepublish-main-build.log.json",
+      "sha": "113df1651b6a0cbd82a501d89055556c02bcdfdb"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-AncillaryVerticalRank.log",
+      "sha": "1ef0eabe69caa45b71c58748647fac57ea75d7ec"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-AncillaryVerticalRank.log.json",
+      "sha": "93800cd68ee80ae25863af72cea9c9ad2ea4a00a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-ChartSprayIncidence.log",
+      "sha": "9752e2ef90d93aad92424eff381f661e19e765da"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-ChartSprayIncidence.log.json",
+      "sha": "1565cf1c87dfb8fd5c1f1fc9dd8e8b9cab6db0ec"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-CountableCutoffLibrary.log",
+      "sha": "444dae2ac5d2f587e687cf2ada27c9d93813b012"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-CountableCutoffLibrary.log.json",
+      "sha": "cdafd1b9df9f643a95302a820534add029870d4e"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-FiniteFieldDetection.log",
+      "sha": "dc86515afa32030a658a43a7b0ff66d4845ca1b2"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-FiniteFieldDetection.log.json",
+      "sha": "f13f20f78ea4726bf3fee52235d52b3a830181eb"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-LargePrimeDetection.log",
+      "sha": "1c485e6c993395ca1b0064a747be3932af81b020"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-LargePrimeDetection.log.json",
+      "sha": "2a247a294355c0492c37641d6da21581a302fd53"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-PrimeMinorDetection.log",
+      "sha": "cb7539fb26b1246ec3908a18e40dd5e638e9c293"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-PrimeMinorDetection.log.json",
+      "sha": "e505078e2480db254502d0c3cb3a46b6bf01456a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-SelectorCoupling.log",
+      "sha": "f772c787d0a58e0d25353a34e5bcb055b359b958"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-SelectorCoupling.log.json",
+      "sha": "82bb8dfe5bc92d51a8c5c0a3a245a155bfbe94a7"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-SmallPrimeBudget.log",
+      "sha": "ac1b66458c48d39503bad981423865e0c082ccf6"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second01-SmallPrimeBudget.log.json",
+      "sha": "1161a257b2bc2dc0e3947e193fd49d25146448a3"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-AncillaryVerticalRank.log",
+      "sha": "b50e99b23220c0d67a7c8b01a5e4d2c6c29b1c8e"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-AncillaryVerticalRank.log.json",
+      "sha": "17fb17e3e18c9cc316a286708094fd28d4dce6c5"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-ChartSprayIncidence.log",
+      "sha": "7f410b2ddf2fe253b3e1d304b33b458c1f1d6185"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-ChartSprayIncidence.log.json",
+      "sha": "4cf045ac904def4c9463c0cfd6803580e27981f5"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-DetectorConcentration.log",
+      "sha": "2df0d9c4aedcb94a801b6db799b4f7dccdb93c50"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-DetectorConcentration.log.json",
+      "sha": "382b9cdff098f2fc304d8412ce6cdfe4d0589b9f"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-FiniteFieldDetection.log",
+      "sha": "8d8f858b8d0898f7364584b26087a079c41f057e"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-FiniteFieldDetection.log.json",
+      "sha": "0601d2ffab4af16b2b81fda3ff1fde504765c57a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-FullSparkDensity.log",
+      "sha": "35285a692b73c3a1a8bbcbb107e3c899725e81cb"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-FullSparkDensity.log.json",
+      "sha": "fadaa4c6ff3622acfa31eb99634e0ae851fc6f1b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-LargePrimeDetection.log",
+      "sha": "dffb36eb47c5490609539978e0e04e98dfdb77d2"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-LargePrimeDetection.log.json",
+      "sha": "f102f85829c97c5492ebe7a30ffcdae15f3a8590"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-PreselectedSiteCutoffs.log",
+      "sha": "b0680a37118429154d52b2aa15cf419a3d515dd9"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-PreselectedSiteCutoffs.log.json",
+      "sha": "1273907cd9b9fca41f9704cbd2381999f4e2d61c"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-SelectorJetElection.log",
+      "sha": "8c1b31d4dcaf7d1cf631f25cc8dbe269f95f5b23"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-SelectorJetElection.log.json",
+      "sha": "b75087b897e5f936968e5c488ee1ff643e94cf83"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-SiteAmplitudeCoupling.log",
+      "sha": "1539fc5a000b3eba2f06afe512739675305b4882"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-SiteAmplitudeCoupling.log.json",
+      "sha": "7b36c5c8c2a09d2d33413b38b1bdc8113874217e"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-SmallPrimeDetection.log",
+      "sha": "06238e0d036783ec790527b0b8eda1427a4626d5"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second02-SmallPrimeDetection.log.json",
+      "sha": "b0f30f05caeb8f88713209de09deeefd92f065bd"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-ChartSprayIncidence.log",
+      "sha": "975299bb8c83f5f8743d4e390530bd8caed0a431"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-ChartSprayIncidence.log.json",
+      "sha": "bca19185ab1ee51df0ca122beb476beb8f8f08be"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-DetectorConcentration.log",
+      "sha": "a5c469a2dd2588e10fd237cb79b78daaa028512a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-DetectorConcentration.log.json",
+      "sha": "c9c2da908830444170518c866e3de211cebe9a05"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-LargePrimeDetection.log",
+      "sha": "2879dba34e851bb630dea45dc55a7d1039172aef"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-LargePrimeDetection.log.json",
+      "sha": "782050029be0caefc7d4687f7f5a6ded4dc4390b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-PreselectedCopyPartition.log",
+      "sha": "72f3aa0d43936be6f7a62795dcc941631406d555"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-PreselectedCopyPartition.log.json",
+      "sha": "034ea5e4c15a61f1568d05cd1d45ce55a9a91d7a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-PreselectedSiteCutoffs.log",
+      "sha": "701c66e0c37b9f7068dfd7e277bbf9cc48fcfa0d"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-PreselectedSiteCutoffs.log.json",
+      "sha": "eba0efbecb915803dfe2951a7ab28dfacc3da73a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-PrimeDetectionTransfer.log",
+      "sha": "87acbb9b2bb39e42643234d839a33ab5f5dbb998"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-PrimeDetectionTransfer.log.json",
+      "sha": "c1a1043cb3aa6e7e2f34913c81b19963296fd539"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-PrimeResidueFullSpark.log",
+      "sha": "71353ba7b8edb3730e8456a291ab667580440508"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-PrimeResidueFullSpark.log.json",
+      "sha": "97d14e6c12a7d7dbf54854f4db494d1ebc423d8a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-SmallPrimeDetection.log",
+      "sha": "6e33a1d216d43249f68c751ffa2c611f890cdd6a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second03-SmallPrimeDetection.log.json",
+      "sha": "4599922a7054df67189ddfd86f34193e6cae585a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second04-PreselectedCopyPartition.log",
+      "sha": "22769d0794946435e19fc35fba67a91643df920a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second04-PreselectedCopyPartition.log.json",
+      "sha": "9fcfd4fa7e0fb6b007d44bf3996c5bb95d7a2af1"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second04-PrimeDetectionTransfer.log",
+      "sha": "4cb5c965beffd28e31c007b642ea674c156757e9"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second04-PrimeDetectionTransfer.log.json",
+      "sha": "fbbbe2e5adfa12dc5e1ed4e4c23ea1b825cf6c6c"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second04-SelectorPlateau.log",
+      "sha": "9fdb8ec534e23d71ee5e0c0d727acc8a13310a35"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second04-SelectorPlateau.log.json",
+      "sha": "09064ca7f0263c6b7270fa2a19c252eb0c7ef500"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second04-SmallPrimeDetection.log",
+      "sha": "74d9e568cc3a36af673bb2449f08a64e20c64a9d"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second04-SmallPrimeDetection.log.json",
+      "sha": "49942d8b58a1d1d098c11b77e53350363402011b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second04-VariableLengthMenus.log",
+      "sha": "e86cefbfb1a8e8d25e32e18ee913d5b6b3bcf754"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second04-VariableLengthMenus.log.json",
+      "sha": "db6c47b164eca0f520c2117668c1e4ae13371c3f"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second05-GlobalJetAtlasParameter.log",
+      "sha": "0706a3578dbd1273a8603fb29580cb1c92c7ccc5"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second05-GlobalJetAtlasParameter.log.json",
+      "sha": "32ff1f553a8e1756345ea32b008a6a1274364d2a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second05-PreselectedCopyPartition.log",
+      "sha": "fbec4d522b06c8da133ed4a4cecc8115784018e3"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second05-PreselectedCopyPartition.log.json",
+      "sha": "9be05af4976335890d09cb215487d1f0ac630618"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second05-SelectorPlateau.log",
+      "sha": "08a78af688e85b5709aa8f1c9d36903e6135331c"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second05-SelectorPlateau.log.json",
+      "sha": "62e7c6ca018951a4e2dedcd0a244ba5de619845b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second05-TorsionCharacterDetection.log",
+      "sha": "e1dcdfc0a7cb5dba7fda3e6c3b83093a93de8519"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second05-TorsionCharacterDetection.log.json",
+      "sha": "8af25116b7bfa3b8efee0fc0af05bc80e3b47b0b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second05-TwoBatchIntegerElection.log",
+      "sha": "b5bf82c5fb0d91eb8c91ffd380731e2c06d7444b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second05-TwoBatchIntegerElection.log.json",
+      "sha": "8e17fd93f4701abef58bfec23fef0e4a3816fcfa"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second05-VariableLengthMenus.log",
+      "sha": "61c199a5a9c273192bf2f81078d417f9bcaeb014"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second05-VariableLengthMenus.log.json",
+      "sha": "3311fd0a721ee375da39ff1a7c36a5796261801b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second06-GlobalJetAtlasCharts.log",
+      "sha": "b629191cc98bd9aa0b01071879d2ab9b07a672ae"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second06-GlobalJetAtlasCharts.log.json",
+      "sha": "7efbac5fc327fde29367afd0f8ffa4fdd0226345"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second06-PreselectedSelectorPlateau.log",
+      "sha": "7cb392189760d73c655e44b3c57420738e848e6e"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second06-PreselectedSelectorPlateau.log.json",
+      "sha": "0dc3791423a2d09e7d4f02929f258220ce66dca7"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second06-TorusCharacterDetection.log",
+      "sha": "81e2419126975d339ac23d1930f4e0e9934fe163"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second06-TorusCharacterDetection.log.json",
+      "sha": "4e7d0e9e815e73951b2d052b22baa559feb5e345"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second06-TwoBatchIntegerElection.log",
+      "sha": "90d68ed379952706ab5c68d18d7b1d00831554d2"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second06-TwoBatchIntegerElection.log.json",
+      "sha": "5bdd67f0c84cde1f2dfc92756cde267a53cb150c"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second07-GlobalJetAtlasChartRank.log",
+      "sha": "09daec4594e6ecbc694856543459c0a87f388e8d"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second07-GlobalJetAtlasChartRank.log.json",
+      "sha": "55b93044d336aa5a6d13a8012c252e6114bff961"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second07-TangentCharacterDetection.log",
+      "sha": "2c811ed482723ac5503c3d86cf632657182b5d37"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second07-TangentCharacterDetection.log.json",
+      "sha": "109c0af6a6fb7652e3f976bc0c354405a1696127"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second08-GlobalJetAtlasChartRank.log",
+      "sha": "fca42975f7beb61c2393351e94f46e19d63a1528"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second08-GlobalJetAtlasChartRank.log.json",
+      "sha": "2b816e54ef37b082f7462ee4e36395535a28153c"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second08-MasterTemplateElection.log",
+      "sha": "d7db266a5de5b5bbb8ec09a93ed567e46b27f4f5"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second08-MasterTemplateElection.log.json",
+      "sha": "959d8561ae02cbb1469516d42961ab9bc16c3ddd"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second08-ShiftHyperplaneElection.log",
+      "sha": "c6ebddde88fd5d5984fcf5b916844c73935d4699"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second08-ShiftHyperplaneElection.log.json",
+      "sha": "6d18a70244347af923c238dd42924a4f8ca0626f"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second08-TangentCharacterDetection.log",
+      "sha": "bd24b337714d76e64b6a9af130d90ace61aa9765"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second08-TangentCharacterDetection.log.json",
+      "sha": "c4c39436efec5f460a5b73a925f0c1529e33dba4"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second09-DependentCommonElection.log",
+      "sha": "55cb29354da9cfb4d61f3071645f67803ef8a322"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second09-DependentCommonElection.log.json",
+      "sha": "69f09bdbbe770f72c3707380a2d90c3c09dd6785"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second09-GlobalJetAtlasChartRank.log",
+      "sha": "d9f596ebcee97b096adbba3c58eec2ce0b594686"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second09-GlobalJetAtlasChartRank.log.json",
+      "sha": "aa843dce9d53b57232c9334283eff08cce0cc6f7"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second09-MasterTemplateElection.log",
+      "sha": "d2d3eecaab5fdbb75b05a4a4677f52e8ca0edcb1"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second09-MasterTemplateElection.log.json",
+      "sha": "2e006bbb9f884f3eff2fc8eb565ba9ed375377d8"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second10-GlobalJetIncidence.log",
+      "sha": "a033a58d510586551eb5ca1bb550c929fbd60bb5"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second10-GlobalJetIncidence.log.json",
+      "sha": "bd405de1c83ec6dc76713293578791a7091db781"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second10-PhysicalCharacterReadings.log",
+      "sha": "eecc0b4cb6e2e13ed0a664f210a5ca4b3300ffbb"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second10-PhysicalCharacterReadings.log.json",
+      "sha": "b23929737309086f8356ce54bac11098d4c79b95"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second11-CommonNumericalElection.log",
+      "sha": "0592058341b2c7e10534d775ef7738eba6b5b750"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second11-MaterialCharacterSpan.log",
+      "sha": "36db039037d44709e32db3c8a19bf08e99871f8f"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second11-MaterialCharacterSpan.log.json",
+      "sha": "7845e315bec70528c4a7e61e16d839be951beaa2"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second11-session-interruption.json",
+      "sha": "4df49d14aeb0facc57dc48d1a503212e0de9f356"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-CommonNumericalElection.log",
+      "sha": "36c829a8015a1ab4fb15065b8bb5f90d84b23c58"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-CommonNumericalElection.log.json",
+      "sha": "5e9e2d27343af15ccb688ab02b7a070a4a5f5803"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-GlobalJetIncidence.log",
+      "sha": "d4c3d148cdfab1125cc27594e0ab4dbc672a60c9"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-GlobalJetIncidence.log.json",
+      "sha": "f33aecbdfca01b1e011e403b8047cae5a51f46cf"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-MaskedKernelFloor.log",
+      "sha": "69384f93314a9d44ea76dc0aa747a5dc3d9e5f30"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-MaskedKernelFloor.log.json",
+      "sha": "1ae87adfdbbb0c42d21fb142011628f14624edc5"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-MaterialCharacterDualImage.log",
+      "sha": "64d4caed5015ce926a6ed9386bae5fe7c032b457"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-MaterialCharacterDualImage.log.json",
+      "sha": "aedb7a65e59af9ea92e679d4e3aa2376cfb52672"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-MaterialPlaneTransport.log",
+      "sha": "de95fcf916e6a4a0febbdbdb9601e8a05576e3e1"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-MaterialPlaneTransport.log.json",
+      "sha": "589f5a0193ddebc01f512d4671c86f658ecaba47"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-MovingImageCounterexample.log",
+      "sha": "9c80447ed11845acf220637317626c9a8015be31"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-MovingImageCounterexample.log.json",
+      "sha": "8e9c32bce205ce168cf75e9ac0cb8cb439770bde"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-RestoredDirectedShifts.log",
+      "sha": "1f7add5242d09308a87fd7d2c3492a7c27c8602b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-RestoredDirectedShifts.log.json",
+      "sha": "2c9f8298379e29d9981254ccf38bd98f3f5ca9de"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-SmoothSelectorAvailability.log",
+      "sha": "278940513d1a9df641c7bdc721e242d0763b75fe"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second12-SmoothSelectorAvailability.log.json",
+      "sha": "d2766a55182817e513191f82791e26a532007360"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second13-MaskedKernelFloor.log",
+      "sha": "276a9a19944d83885aa69960363f1e50a5e3b67c"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second13-MaskedKernelFloor.log.json",
+      "sha": "2f0b3b09fd362aa5801e16ab28e96b79a9679779"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second13-MaterialCharacterDualImage.log",
+      "sha": "a500d6a6460747614cdc7e812d51efb05fe468f4"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second13-MaterialCharacterDualImage.log.json",
+      "sha": "60f4776934ae59e01583329541bfa864271a7b6a"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second13-MovingImageCounterexample.log",
+      "sha": "18c2bb7d4ef5f4a5870172263d4e5f41bb9f270e"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second13-MovingImageCounterexample.log.json",
+      "sha": "8e0f9aac24558b13d34cb59de38fc3f1f8043dcf"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second13-RestoredDirectedShifts.log",
+      "sha": "2e0c0ddbe4f077abe8900522c626d2943ad2e189"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second13-RestoredDirectedShifts.log.json",
+      "sha": "e1be18ac7cbb7ca7f8caa5309477c73a5fc4bb15"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second14-AffineGlobalJetFamily.log",
+      "sha": "28205a5394b0571f2627e0e745e336c1ad53ea21"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second14-AffineGlobalJetFamily.log.json",
+      "sha": "3aef7e18742732d6ac0924b5e8757b36e7a71fe2"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second14-MaterialCharacterDualImage.log",
+      "sha": "ae2aa7ffc505ea84d1d25ed965faf80823d69f9d"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second14-MaterialCharacterDualImage.log.json",
+      "sha": "87fc68412263955bc0dd0e943e1397a4557af78b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second14-MovingImageCounterexample.log",
+      "sha": "63bdf594939e75d45ccfc256c620a9bd8ebadf0b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second14-MovingImageCounterexample.log.json",
+      "sha": "723839b07245764dd172944c52b8ec317a308540"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second15-MaterialCharacterDualImage.log",
+      "sha": "a2b863fb5486e83bc5fb7eb4e3a2800aac5bcb43"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second15-MaterialCharacterDualImage.log.json",
+      "sha": "1752d4bb340c1728345cd6a8e6e6d1074a24fa17"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second15-MovingImageCounterexample.log",
+      "sha": "e5d147152f8a127c5bca2aa6ae42fc8558bff4c8"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/second15-MovingImageCounterexample.log.json",
+      "sha": "dffd2baeb816a7a6e66aaee6031e3a853882d8c4"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/synced-84fb-main.json",
+      "sha": "c3df5b9b3f05bfae95838eeaccf169e9983734f2"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/synced-90140-main.json",
+      "sha": "c775fa488e3b44fdab98c1679626e4c3e79aeb0e"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Logs/synced-a622-main.json",
+      "sha": "e8d5a8f5f495ae3b5d0ca6cbae35821a3063eadd"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ManifoldSmallCoupling.lean",
+      "sha": "d783eaa643779e643407935c338666db26e92d23"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean",
+      "sha": "ac474f5792a88061c27ac71509b131bfd1c7d482"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean",
+      "sha": "3afeb88250a1530d97c1443b812674e28dddb345"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MaterialCharacterDualImage.lean",
+      "sha": "6c2cb224f962e2c41154d4a0a8e948769c2cc8d5"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MaterialCharacterSpan.lean",
+      "sha": "fec3a22dd41e1bfe8d78bbd0ee719b3486f2675f"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MaterialPlaneTransport.lean",
+      "sha": "517ab4bd1f9eb3a0baeaa620d0d2dcee3cf812a4"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean",
+      "sha": "767c3f3fcf27ded099711220d2becc0639a72bf0"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/NumericalElectionReview.md",
+      "sha": "f76a53bcd913e31134aa8d5f093c70436191b242"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean",
+      "sha": "78d455a77596b52515fb2fa95d6d67ffddec5591"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean",
+      "sha": "8bd29347be6065900e47fee5bcbb536f96e8a262"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PreselectedSelectorPlateau.lean",
+      "sha": "12cfa49a04fd018d2856b4ba2b4dc784286a122e"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PreselectedSiteCutoffs.lean",
+      "sha": "b55ec2315d1a2fb723bba06595515ebf50e8ff8f"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean",
+      "sha": "6c967724a2278bd79db9b2cd3b1909a5d5a4cb93"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean",
+      "sha": "661e34d9cf50110d77d9ff6c1fc9fbd8524fe322"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.lean",
+      "sha": "9d04dd928a3bb3d004f22f3c391cd4951b85d4b4"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Publication0577.json",
+      "sha": "5c969fab642e979cfa4abbf621cab05bff21e3b7"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean",
+      "sha": "568b71c414e6d2e501ea5b4272c15ae8b0831cc2"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SecondAll.lean",
+      "sha": "61017fa7113cc9720842848c3ada34643a2ee14f"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SecondAudit.md",
+      "sha": "fff85a0a112da72eb37cc988f7a0ee22c1a1d31f"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SecondAxioms.lean",
+      "sha": "4fb1b66ca5d99046dade2c77b4e044e534ad6bc5"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SecondBlueprint.md",
+      "sha": "2cff48d0fef88b888c364a579a2b355f35efd432"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SecondReview.md",
+      "sha": "4bcc0785be6a0864abf7933625bb077c570dd983"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SelectorCoupling.lean",
+      "sha": "860446da84f2784efa8fa583cad4c84cdcc2b7be"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SelectorJetElection.lean",
+      "sha": "c9cf2913a481aa0dad4e0ff44122e144e1cd3ce4"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SelectorPlateau.lean",
+      "sha": "89585ce627374df7798dc66af344b1af59477f95"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean",
+      "sha": "af674c7c1467a606be63329631c36e67cf167aee"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SiteAmplitudeCoupling.lean",
+      "sha": "bb84a49fc8b443196f4195a079092a885fcb3e4b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean",
+      "sha": "06e1605e82a2086144f6d13a21ab4dd33ef4a574"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean",
+      "sha": "1300703bf19ed74b0406bb8f3d33be2cc60c01e9"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SmoothSelectorAvailability.lean",
+      "sha": "b5c1bc365e445ea1ead6e1ffa19bfdeaedb85e4b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.lean",
+      "sha": "52d2736e5a15625cbdc23bf2e3d6fb83d0bcb21c"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean",
+      "sha": "236cfc9cebf5c7de2e2d6a5dfa8a5da607c37711"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean",
+      "sha": "5878faa81cd9da043623e47fc944d9b26c510e73"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean",
+      "sha": "491191b34b246c7c1245f380a6369b26dc47acf4"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/Validation2.json",
+      "sha": "7379b568282d506cee535a273cbe8451ea56621c"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.lean",
+      "sha": "c64ddffa1558caa1b818f21e21c93b3562ae2783"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.lean",
+      "sha": "d221da6c8b960bb58312680cf2c2abf6a108e21b"
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/verify_sources.py",
+      "sha": "d31d85e73d58d8510e31d8fb934b8b542b4d44ab"
+    }
+  ],
+  "verified_files": 259,
+  "all_text_and_blob_sha_equal": true,
+  "all_local_files_replaced_with_remote_readback": true
+}

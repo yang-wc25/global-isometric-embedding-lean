@@ -1,0 +1,58 @@
+ℹ [1890/1977] Built CriticalEmbedding.Coefficients.Continuation.RectangularPivot (2.0s)
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:85:0: 'CriticalEmbedding.Coefficients.Continuation.reconstructRectangularAtPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.rectangularRankIffSchurZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2405/2405] Building CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal (2.6s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:70:46: Application type mismatch: The argument
+  1
+has type
+  ℝ
+but is expected to have type
+  ?m.219 i
+in the application
+  Pi.single i 1
+error: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:73:4: Type mismatch: After simplification, term
+  ContDiffOn.mul hinv hadj
+ has type
+  @ContDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (RectPivotData r m n × RectBlock m n)
+    Prod.normedAddCommGroup Prod.normedSpace ℝ NonUnitalNormedRing.toNormedAddCommGroup (NormedAlgebra.toNormedSpace ℝ)
+    ∞ (fun x => (fun x => (A x).det)⁻¹ x * (A x).adjugate i j) U
+but is expected to have type
+  @ContDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (RectPivotData r m n × RectBlock m n)
+    Prod.normedAddCommGroup Prod.normedSpace ℝ Real.normedAddCommGroup NormedField.toNormedSpace ∞
+    (fun z => (A z).det⁻¹ * (A z).adjugate i j) U
+error: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:111:93: unsolved goals
+r m n : ℕ
+z : RectPivotData r m n × RectBlock m n
+hz : z ∈ rectangularPivotOpen r m n
+hs : Function.Surjective ⇑(fderiv ℝ rectangularNormal z)
+⊢ Module.finrank ℝ (Fin m → Fin n → ℝ) = m * n
+warning: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:116:19: This simp argument is unused:
+  Module.finrank_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [RectBlock]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:118:0: 'CriticalEmbedding.Coefficients.Continuation.isOpen_rectangularPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:119:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_rectangularNormal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:120:0: 'CriticalEmbedding.Coefficients.Continuation.fderiv_rectangularNormal_vertical' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:121:0: 'CriticalEmbedding.Coefficients.Continuation.rectangularNormalChartSpec' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal
+error: build failed
