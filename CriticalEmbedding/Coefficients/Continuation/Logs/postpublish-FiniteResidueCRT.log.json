@@ -1,0 +1,16 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "started_utc": "2026-12-04T20:26:37.131008+00:00",
+  "finished_utc": "2026-12-04T20:26:42.433512+00:00",
+  "exit_code": 0,
+  "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteResidueCRT.log",
+  "bytes": 414
+}

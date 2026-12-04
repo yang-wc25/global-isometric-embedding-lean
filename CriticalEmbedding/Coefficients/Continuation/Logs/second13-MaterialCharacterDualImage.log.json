@@ -1,0 +1,13 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.Coefficients.Continuation.MaterialCharacterDualImage"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "started_utc": "2026-12-04T21:21:10.914365+00:00",
+  "finished_utc": "2026-12-04T21:21:19.401460+00:00",
+  "exit_code": 1,
+  "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second13-MaterialCharacterDualImage.log",
+  "bytes": 19283
+}

@@ -1,0 +1,14 @@
+ℹ [2483/2483] Built CriticalEmbedding.Coefficients.Continuation.MaterialPlaneTransport (2.6s)
+info: CriticalEmbedding/Coefficients/Continuation/MaterialPlaneTransport.lean:87:0: 'CriticalEmbedding.Coefficients.Continuation.materialGramCongruence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MaterialPlaneTransport.lean:88:0: 'CriticalEmbedding.Coefficients.Continuation.materialGramCongruenceIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MaterialPlaneTransport.lean:89:0: 'CriticalEmbedding.Coefficients.Continuation.orthogonalFixedGramEquationIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MaterialPlaneTransport.lean:90:0: 'CriticalEmbedding.Coefficients.Continuation.existsAmbientMaterialPlaneIsometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2483 jobs).

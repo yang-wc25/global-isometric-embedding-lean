@@ -1,0 +1,110 @@
+⚠ [2870/2876] Replayed CriticalEmbedding.Coefficients.Continuation.CountableCutoffLibrary
+warning: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:63:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:64:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:105:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:117:0: 'CriticalEmbedding.Coefficients.Continuation.existsCountableSmoothCutoffLibrary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:118:0: 'CriticalEmbedding.Coefficients.Continuation.existsCountableNamedMaskLayouts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2871/2876] Replayed CriticalEmbedding.Incidence.IncidenceCover
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2872/2876] Replayed CriticalEmbedding.Incidence.ManifoldSiteCover
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean: imports `Mathlib.Geometry.Manifold.ChartedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean: imports `Mathlib.Topology.Metrizable.Urysohn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean:37:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean:38:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2873/2876] Replayed CriticalEmbedding.Incidence.GoodCopyPartition
+warning: CriticalEmbedding/Incidence/GoodCopyPartition.lean: imports `Mathlib.Geometry.Manifold.PartitionOfUnity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2874/2876] Replayed CriticalEmbedding.Incidence.SiteCutoffs
+warning: CriticalEmbedding/Incidence/SiteCutoffs.lean:44:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2875/2876] Replayed CriticalEmbedding.Coefficients.Continuation.PreselectedSiteCutoffs
+warning: CriticalEmbedding/Coefficients/Continuation/PreselectedSiteCutoffs.lean:33:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/PreselectedSiteCutoffs.lean:34:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/PreselectedSiteCutoffs.lean:93:0: 'CriticalEmbedding.Coefficients.Continuation.existsPreselectedIncidenceSiteCutoffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PreselectedSiteCutoffs.lean:94:0: 'CriticalEmbedding.Coefficients.Continuation.existsPreselectedDetectableColoredSites' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2876/2876] Building CriticalEmbedding.Coefficients.Continuation.VariableLengthMenus (10s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.setup.json --json
+warning: CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.lean:17:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.lean:19:48: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+info: CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.lean:73:0: 'CriticalEmbedding.Coefficients.Continuation.countableTaggedMenus' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.lean:74:0: 'CriticalEmbedding.Coefficients.Continuation.existsVariableLengthSiteMenu' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.VariableLengthMenus
+error: build failed

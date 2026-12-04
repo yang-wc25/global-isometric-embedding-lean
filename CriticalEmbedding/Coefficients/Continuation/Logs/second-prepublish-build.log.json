@@ -1,0 +1,14 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding",
+    "CriticalEmbedding.Coefficients.Continuation.SecondAll"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "started_utc": "2026-12-04T21:27:51.073686+00:00",
+  "finished_utc": "2026-12-04T21:28:15.703413+00:00",
+  "exit_code": 0,
+  "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second-prepublish-build.log",
+  "bytes": 88702
+}

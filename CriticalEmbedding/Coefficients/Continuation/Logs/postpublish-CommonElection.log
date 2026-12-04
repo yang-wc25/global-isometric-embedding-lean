@@ -1,0 +1,18 @@
+'CriticalEmbedding.Coefficients.Continuation.existsCommonInPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.existsAvoidingCountableNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.aeCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.aeNumericalRawDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.existsRawWithCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.commonElectionAtNumerical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

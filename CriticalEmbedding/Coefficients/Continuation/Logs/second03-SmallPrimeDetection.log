@@ -1,0 +1,128 @@
+ℹ [3249/3254] Replayed CriticalEmbedding.Coefficients.Continuation.SmallPrimeBudget
+info: CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean:74:0: 'CriticalEmbedding.Coefficients.Continuation.smallPrimeMeanAndUnionBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3252/3254] Replayed CriticalEmbedding.Coefficients.Continuation.DetectorConcentration
+info: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:83:0: 'CriticalEmbedding.Coefficients.Continuation.boundedIndependentLowerTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:84:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonIndependentDetections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3253/3254] Built CriticalEmbedding.Coefficients.Continuation.FiniteFieldDetection (5.2s)
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.rowReadoutSurjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:111:0: 'CriticalEmbedding.Coefficients.Continuation.rowReadoutFiberCard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:112:0: 'CriticalEmbedding.Coefficients.Continuation.uniformDotReadoutReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:113:0: 'CriticalEmbedding.Coefficients.Continuation.rowDetectionIndicator_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:114:0: 'CriticalEmbedding.Coefficients.Continuation.uniformRowDetectionMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:115:0: 'CriticalEmbedding.Coefficients.Continuation.iIndepUniformRowDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:116:0: 'CriticalEmbedding.Coefficients.Continuation.zmodUniformArrayDetectionMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [3254/3254] Building CriticalEmbedding.Coefficients.Continuation.SmallPrimeDetection (2.8s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:21:8: failed to synthesize instance of type class
+  DecidablePred fun i => A i ⬝ᵥ v ≠ 0
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:21:73: unsolved goals
+I : Type u_1
+J : Type u_2
+K : Type u_3
+inst✝² : Fintype I
+inst✝¹ : Fintype J
+inst✝ : Field K
+v : I → K
+A : J → I → K
+⊢ ↑{x | ¬A x ⬝ᵥ v = 0}.card = sorry ()
+error: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:40:53: unsolved goals
+m n : ℕ
+inst✝ : Fact (Nat.Prime m)
+hn : 0 < n
+hm : m ≤ 100
+T : Type := { v // v ≠ 0 }
+Ω : Type := Fin (4 * n) → Fin (n / 20) → ZMod m
+μ : Measure Ω := Measure.pi fun x => uniformOn univ
+X : T → Fin (4 * n) → Ω → ℝ := fun v i A => rowDetectionIndicator (↑v) (A i)
+b : ℝ := 4 * ↑n * (1 - 1 / ↑m)
+v : T
+⊢ (∑ x, ∫ (A : Ω), rowDetectionIndicator (↑v) (A x) ∂Measure.pi fun x => uniformOn univ) = 4 * ↑n * (1 - 1 / ↑m)
+warning: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:41:21: This simp argument is unused:
+  zmodUniformArrayDetectionMean v.val v.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [X, μ, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_mul,
+    Nat.cast_ofNat, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:42:6: This simp argument is unused:
+  Finset.sum_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [X, μ, zmodUniformArrayDetectionMean v.val v.property, Finset.card_univ, Fintype.card_fin,
+    nsmul_eq_mul, Nat.cast_mul, Nat.cast_ofNat, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:42:24: This simp argument is unused:
+  Finset.card_univ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [X, μ, zmodUniformArrayDetectionMean v.val v.property, Finset.sum_const, Fintype.card_fin,
+    nsmul_eq_mul, Nat.cast_mul, Nat.cast_ofNat, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:42:42: This simp argument is unused:
+  Fintype.card_fin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [X, μ, zmodUniformArrayDetectionMean v.val v.property, Finset.sum_const, Finset.card_univ,
+    nsmul_eq_mul, Nat.cast_mul, Nat.cast_ofNat, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:42:60: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [X, μ, zmodUniformArrayDetectionMean v.val v.property, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, Nat.cast_mul, Nat.cast_ofNat, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:43:6: This simp argument is unused:
+  Nat.cast_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [X, μ, zmodUniformArrayDetectionMean v.val v.property, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul, Nat.cast_ofNat, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:43:20: This simp argument is unused:
+  Nat.cast_ofNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [X, μ, zmodUniformArrayDetectionMean v.val v.property, Finset.sum_const, Finset.card_univ,
+    Fintype.card_fin, nsmul_eq_mul, Nat.cast_mul, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:69:0: 'CriticalEmbedding.Coefficients.Continuation.rowDetectionSum_eq_card' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:70:0: 'CriticalEmbedding.Coefficients.Continuation.existsSmallPrimeResidueArray' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.SmallPrimeDetection
+error: build failed

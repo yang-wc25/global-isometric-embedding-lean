@@ -1,0 +1,131 @@
+ℹ [2860/2875] Replayed CriticalEmbedding.Coefficients.Continuation.VerticalFiberCodimension
+info: CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.lean:56:0: 'CriticalEmbedding.Coefficients.Continuation.verticalRank_of_tangentFiberCodimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.lean:57:0: 'CriticalEmbedding.Coefficients.Continuation.finrank_pullback_of_tangentFiberCodimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2865/2886] Replayed CriticalEmbedding.Incidence.FlagSecondJets
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Geometry.Manifold.BumpFunction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.RingTheory.Finiteness.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2867/2886] Replayed CriticalEmbedding.Incidence.BoundaryConsistency
+warning: CriticalEmbedding/Incidence/BoundaryConsistency.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/BoundaryConsistency.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2868/2886] Replayed CriticalEmbedding.Incidence.FiniteJetFamily
+warning: CriticalEmbedding/Incidence/FiniteJetFamily.lean: imports `Mathlib.Geometry.Manifold.Algebra.Monoid` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FiniteJetFamily.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2869/2886] Replayed CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasParameter
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:63:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:124:0: 'CriticalEmbedding.Coefficients.Continuation.exists_linear_globalAtlasJetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:125:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasJetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:126:0: 'CriticalEmbedding.Coefficients.Continuation.existsGlobalSubmersiveJetAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2870/2886] Replayed CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasCharts
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:25:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:85:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2873/2886] Replayed GlobalEmbedding.Paper.RegularLevelLocalGraph
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2880/2894] Building CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasChartRank (115s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.lean:62:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun q => Q q) q
+in the target expression
+  B (Q q i) = t i
+
+E : Type u_1
+H : Type u_2
+M : Type u_3
+N : Type u_4
+inst✝⁹ : NormedAddCommGroup E
+inst✝⁸ : NormedSpace ℝ E
+inst✝⁷ : FiniteDimensional ℝ E
+inst✝⁶ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁵ : I.Boundaryless
+inst✝⁴ : TopologicalSpace M
+inst✝³ : ChartedSpace H M
+inst✝² : Fintype N
+inst✝¹ : T2Space M
+inst✝ : IsManifold I ∞ M
+A : FiniteJetAtlas I M
+c z : M
+hz : z ∈ (extChartAt I c).source
+p : FiniteJetParameters A N
+e : PartialEquiv M E := extChartAt I c
+D : TangentSpace I z ≃L[ℝ] TangentSpace 𝓘(ℝ, E) (↑(extChartAt I c) z)
+hD : ↑D = mfderiv% ↑(extChartAt I c) z
+T : TangentSpace I z ≃L[ℝ] E := D.trans (NormedSpace.fromTangentSpace (↑e z))
+hT : ↑T = d% ↑e z
+Q : FiniteJetParameters A N →L[ℝ] N → ℝ × (TangentSpace I z →L[ℝ] ℝ)
+hQ : globalAtlasJetAt A z = fun p => Q p
+B : ℝ × (TangentSpace I z →L[ℝ] ℝ) →L[ℝ] ℝ × (E →L[ℝ] ℝ) :=
+  (ContinuousLinearMap.fst ℝ ℝ (TangentSpace I z →L[ℝ] ℝ)).prod
+    (ContinuousLinearMap.precomp ℝ ↑T.symm ∘SL ContinuousLinearMap.snd ℝ ℝ (TangentSpace I z →L[ℝ] ℝ))
+R : FiniteJetParameters A N →L[ℝ] N → ℝ × (E →L[ℝ] ℝ) :=
+  ContinuousLinearMap.pi fun i => B ∘SL ContinuousLinearMap.proj i ∘SL Q
+hlookup : (fun q => globalAtlasChartJets A ↑e.symm (q, ↑e z)) = fun q => R q
+hsur : Function.Surjective fun q => Q q
+t : N → ℝ × (E →L[ℝ] ℝ)
+q : FiniteJetParameters A N
+hq : (fun q => Q q) q = fun i => ((t i).1, (t i).2 ∘SL ↑T)
+i : N
+⊢ B (Q q i) = t i
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.lean:69:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasChartJets' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+⚠ [2889/2894] Replayed GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2891/2894] Replayed GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean:37:0: 'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2892/2894] Replayed GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean:78:0: 'GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2893/2894] Replayed CriticalEmbedding.Coefficients.Continuation.AncillaryIncidenceNull
+info: CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean:66:0: 'CriticalEmbedding.Coefficients.Continuation.ancillaryIncidenceProjectionNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasChartRank
+error: build failed

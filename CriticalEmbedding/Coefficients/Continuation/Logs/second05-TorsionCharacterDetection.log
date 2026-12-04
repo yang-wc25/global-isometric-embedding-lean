@@ -1,0 +1,40 @@
+✖ [1743/1743] Building CriticalEmbedding.Coefficients.Continuation.TorsionCharacterDetection (3.3s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:71:4: Type mismatch: After simplification, term
+  Eq.symm hmap
+ has type
+  @Eq (I → AddCircle T) θ fun j => 0
+but is expected to have type
+  @Eq (I → AddCircle T) θ 0
+warning: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:91:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:93:42: Unknown identifier `addOrderOf_nsmul_addOrderOf_div`
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:108:0: 'CriticalEmbedding.Coefficients.Continuation.integerRowCharacter_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:109:0: 'CriticalEmbedding.Coefficients.Continuation.residueCircleMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.residueCircleMap_surjective_on_torsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:111:0: 'CriticalEmbedding.Coefficients.Continuation.residueCircleMap_dot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:112:0: 'CriticalEmbedding.Coefficients.Continuation.primeTorsionCharacterDetection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:113:0: 'CriticalEmbedding.Coefficients.Continuation.finiteOrderCharacterDetection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.TorsionCharacterDetection
+error: build failed

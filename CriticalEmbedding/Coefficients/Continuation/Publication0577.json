@@ -1,0 +1,833 @@
+{
+  "source_commit": "0577312e4abd5a7891a4d02c24dfb2584d6b885b",
+  "parent": "5905863e4965a1c71124fc7900d1d6e15b833a0a",
+  "ref_update_expected_sha": "5905863e4965a1c71124fc7900d1d6e15b833a0a",
+  "force": false,
+  "actual_remote_readback": {
+    "commit": "0577312e4abd5a7891a4d02c24dfb2584d6b885b",
+    "files": [
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/CommonElection.lean",
+        "sha": "f7abb1e736bd2a037a94d7d34d7b351272c02352"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/CompactChartBuffers.lean",
+        "sha": "5c882dabd683fe0da1865fec1d29f837fe5989b6"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean",
+        "sha": "c949b3b5751db91c6466bc736e93b17bf7afe6ee"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/DetectorCode.lean",
+        "sha": "ce584a6e20ccec65ef42b16ff3a8930634c490cc"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/DetectorHostCover.lean",
+        "sha": "9a24c98ef6d88e1756b0edd6bea844d949688b77"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean",
+        "sha": "4d03d8c6e06c2244af1d4bff87ccd4256c92e906"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/FiniteJetStability.lean",
+        "sha": "254425f603894362167d558184e45c0d5a8be12c"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean",
+        "sha": "c00c4b368584ea830e576200b14650a90347e683"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean",
+        "sha": "606636ca5ac8d486bb471c13d1f050353f72f93f"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ManifoldFiniteOrder.lean",
+        "sha": "c90d45deded4e0336948c20f39d96ca9c529aeaf"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ManifoldFiniteStability.lean",
+        "sha": "86f148200c490e98860c8987fb42b6fa81a0470a"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/NullChartProjection.lean",
+        "sha": "6449e9b81149e755c92e1bb20fb074857a4987e7"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean",
+        "sha": "bfc1c160c7496f9f5b616e276ec8de8100a92dd1"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean",
+        "sha": "bf85d9a7f72b9648ffaa324bc445f66ba50d6f34"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.lean",
+        "sha": "28d12d7c799df41d7bd624e57cb6ab8a41c3626f"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean",
+        "sha": "bd16ad3b11d25052527231f225706e8398559684"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/SmallCouplingInverse.lean",
+        "sha": "9098c06e7c7a41cc8268b2b1dd30fb659158f2ff"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/SmallCouplingRate.lean",
+        "sha": "73ae9ab5bad63c7871cfb230a710d79d523a510b"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ZeroCutoff.lean",
+        "sha": "f1f0795dc208002338e106244829961c92f544ef"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/All.lean",
+        "sha": "e625f6419dbe21c6dbd451c9617e73b3f358c141"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Axioms.lean",
+        "sha": "c427120fc2ca4fc4de0a27f794f1b59d674cbe73"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/README.md",
+        "sha": "3882b843fc59488b35f4650837910f810c496fef"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Audit.md",
+        "sha": "4a8ae97f9bff1f77c5bf04e5a8a26498f0114d3a"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/ReviewContinuation.md",
+        "sha": "c0c6ab1b805ee505ffac4876c493822e12eed19f"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/verify_sources.py",
+        "sha": "ecfe5855d9011f7dc7f7368cdc776b622936378e"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/common-election-first.log",
+        "sha": "c4c46f883636bee273f4b5d7c8cef831325664d1"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/common-election-first.log.json",
+        "sha": "5ab1e2b66b7213da95296ebcc7052b9f742081f1"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/coupling-jet-first.log",
+        "sha": "32d9d33da283683eb9a0bfeff168271b53ccb6bb"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/coupling-jet-first.log.json",
+        "sha": "5b0fe64a48e7d16089f7c54ff86cab33363c6739"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/coupling-jet-second.log",
+        "sha": "f48e2afa29885d1c9539053d97d696bdb544cd5b"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/coupling-jet-second.log.json",
+        "sha": "0e5093253a5e38fcc3cc9d57f4c6ed55f620f090"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/detector-first.log",
+        "sha": "38bcf3c56489b69ceb7977950e9dc865abe50bd8"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/detector-first.log.json",
+        "sha": "8119c73b8715ca1311da9168b5a376b7107b9d8d"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/finite-availability-first.log",
+        "sha": "fbe8acd28ea22105619bee344eb12fcc814d2428"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/finite-availability-first.log.json",
+        "sha": "2938e17ee826311704fe48c1b212e52a878f19ab"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/finite-jet-first.log",
+        "sha": "89466a42381670b21b7da6adbdb1f2a2ebe35c79"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/finite-jet-first.log.json",
+        "sha": "0c6265199214be18e6b8bcdbb46a72aa52bb891f"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/finite-jet-second.log",
+        "sha": "2fc0c2fc06a97d2e400f7d550fd6a2a1ef908689"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/finite-jet-second.log.json",
+        "sha": "77aa16e4b7756719ed2b0448273a744756ad4e5b"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/finite-order-first.log",
+        "sha": "0946cdcf3657f2852dd791bc5a42297c8a8cce4d"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/finite-order-first.log.json",
+        "sha": "93fb91c4de2fc2a8ad6319a7768181d5f47f7108"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/manifold-finite-first.log",
+        "sha": "b88e58e4b07ff96658fbdba43217bf83a8073a7f"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/manifold-finite-first.log.json",
+        "sha": "19d9b10d054af899359a56eb4fea41728493be0c"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/null-chart-first.log",
+        "sha": "34d59d5371ae0482e13a7d81bad841b278789d58"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/null-chart-first.log.json",
+        "sha": "11209b0997bca36ac52c436fd665e6ccd66661c0"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/prepublish-all.log",
+        "sha": "f9398e27f7b8b746b7c482a214d38ae9126d2fc0"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/prepublish-all.log.json",
+        "sha": "e36edb5ebae6cdaedc3e218a23e39ea476f7e0a9"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/rate-first.log",
+        "sha": "08d9367841a71519125f2b19945752fce0eda5b9"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/rate-first.log.json",
+        "sha": "ca764d49df06749814a4c6becc710cd6ee5d9dd8"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/rescaling-first.log",
+        "sha": "f5e391219c96c954760a84c878f04211c7099969"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/rescaling-first.log.json",
+        "sha": "12492f7b6dcaefbc181ce65442f79e77ddc11e37"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/scalar-jet-first.log",
+        "sha": "24991640a265b9c198e31f7d44b1c6c4a24077e2"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/scalar-jet-first.log.json",
+        "sha": "154844612e5fe546f1eff489e7f5978763eaa421"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/scalar-jet-second.log",
+        "sha": "814abb6910f5ca714ef2191c4b10e87cc6fc0b73"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/scalar-jet-second.log.json",
+        "sha": "74821f76238b959c16bc999877bdf66a32ecfe9d"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/scalar-jet-third.log",
+        "sha": "45fe171fe323d8108bd956bcff0e7e0cdf54843f"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/scalar-jet-third.log.json",
+        "sha": "7ee808a020aec0dbac7e4e6fa9c993ff464ac7aa"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence1-CompactChartBuffers.log",
+        "sha": "ecdaca86158f6fc12e7361c5943c5ab2a2bf3000"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence1-CompactChartBuffers.log.json",
+        "sha": "787ba57ffb719f6dc7b5682ee9094fd7686e34ba"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence1-CouplingJetStability.log",
+        "sha": "dbcafad6ea657fce1a8d7f9d66245cca32eb7404"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence1-CouplingJetStability.log.json",
+        "sha": "a3dd34e8f017e7673268b71b94e20fefcd526c0d"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence1-DetectorCode.log",
+        "sha": "82efa47acecbe5ab718aa78553f98547c377afd9"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence1-DetectorCode.log.json",
+        "sha": "1823914088df29f138ade8a03bd2787c690c8ef5"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence1-ManifoldFiniteStability.log",
+        "sha": "b327059855ad0c574978962b2d86e36eb5d26b30"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence1-ManifoldFiniteStability.log.json",
+        "sha": "8b535bd95fc56b3113ca08f35ecc40883b112e6e"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence1-ResidueLattice.log",
+        "sha": "01e3de104fbd4b354467b7734b56bdcaa8f46053"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence1-ResidueLattice.log.json",
+        "sha": "aa5a443796123faf5e5a09f1dbd70fdf7384c22d"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence2-DetectorHostCover.log",
+        "sha": "c6bd59db1ce5bc40483a5cd71f25a0918d7fdf2e"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence2-DetectorHostCover.log.json",
+        "sha": "e23463c464ab521d487dcaf377b2fbc02f6682f8"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence2-ManifoldFiniteStability.log",
+        "sha": "04f176d062f6c11de2a5ea1954d85c93e0bce104"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence2-ManifoldFiniteStability.log.json",
+        "sha": "6c32f12245c55d1a24d83504b75a4c51449442e2"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence2-NumericalRescaling.log",
+        "sha": "cf4c0e0b1c5f88fbe09b43c6dc76ee392f4e80e2"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence2-NumericalRescaling.log.json",
+        "sha": "fb600ccbd1810d34107b742ecb955bf1154862f1"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence2-ScalarJetParameter.log",
+        "sha": "c21a833fe1049bfc7ca79b6a2cf7782774056959"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence2-ScalarJetParameter.log.json",
+        "sha": "2b7f3f8358e3ca0b462529e1507c108705ab2dde"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence3-FiniteResidueCRT.log",
+        "sha": "fc2fda31d122678e0659703516f4cd907040f235"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence3-FiniteResidueCRT.log.json",
+        "sha": "ae2b6b04d6bc1ff274c31bfe8ba59a51a1bf8e15"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence3-ManifoldFiniteStability.log",
+        "sha": "b699cfd05f0410dc1d0e72ec62983d0c01465ba6"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence3-ManifoldFiniteStability.log.json",
+        "sha": "7167ce5e5b46b0678abbff88c67aac5e08ab7f06"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence3-ZeroCutoff.log",
+        "sha": "b7be58973e768183d3733dd3a60ea769a9033178"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence3-ZeroCutoff.log.json",
+        "sha": "7c2130dceabdbbdc790b04be3ea18e9b288e1690"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence4-DetectorHostCover.log",
+        "sha": "72e0cdfb5bc6aa41e360253deafa51b85719bed8"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence4-DetectorHostCover.log.json",
+        "sha": "c7f44c94caf3093715a6d66e51b68dbd99f705b7"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence4-ScalarJetParameter.log",
+        "sha": "4b1c4ebaf708612d91e51c2535a1da1e533bf06a"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/sequence4-ScalarJetParameter.log.json",
+        "sha": "bac3f1f21ad25c9b653a176a073b468df04ec7f4"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/small-coupling-first.log",
+        "sha": "6a9cb06d966510607d32ffe6a84b47ad8ee7d37b"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/small-coupling-first.log.json",
+        "sha": "8252c3ad7e1a2d61fab2a977cffac94099415a6f"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/synced-algebra-build.log",
+        "sha": "480ec52f9c3d86527e26fd8b0cc9ba5a9b97ba07"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/synced-algebra-build.log.json",
+        "sha": "34a0b7c264b09df915c845bdbc5407b0c698607b"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/synced-axioms.log",
+        "sha": "65f0e389cb3fb21a96eb6311fa263ee541bffd6d"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/synced-axioms.log.json",
+        "sha": "e22080b8bf5031002cb84b6ec81458bc7f3fdf03"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/synced-continuation-build.log",
+        "sha": "59e2c2dfcc258c70bf24a018142669c5fca8ef28"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/synced-continuation-build.log.json",
+        "sha": "bf9edcea2bbae3bbcb9777a83e7c4040c55852eb"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/synced-main-build.log",
+        "sha": "0191cedbe30cc4c1d06651e3312c05aaf46a20fa"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/synced-main-build.log.json",
+        "sha": "cb6e99d3a49a701d539ac9e9482e0fc7f4366b30"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/zero-cutoff-second.log",
+        "sha": "348d3003ef17711784175e1a0092384fcc4b12ce"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/zero-cutoff-second.log.json",
+        "sha": "0d758fefee7d7de3edef9f4370f121657e046ce9"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Validation.json",
+        "sha": "0f9d100d8f33622be60c96c9717bb99dbece040a"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/lease5905863-build.log",
+        "sha": "2369cdf3f6ace3c1b1de7f03cf6f6fd8396e0613"
+      },
+      {
+        "path": "CriticalEmbedding/Coefficients/Continuation/Logs/lease5905863-build.log.json",
+        "sha": "8e0dd8b6df8ce8a5216031bec3f0d4e5bd2777fa"
+      }
+    ],
+    "all_exact": true
+  },
+  "actual_commands": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/All.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:29:07.869963+00:00",
+      "finished_utc": "2026-12-04T20:29:13.242844+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-All.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-All.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/Axioms.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:29:13.282803+00:00",
+      "finished_utc": "2026-12-04T20:29:19.033985+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-Axioms.log",
+      "bytes": 9042,
+      "sha256": "f9c904e0ce5380d1b6b0c91724acf8c58da39e4a3030c01dc437455670958c9e",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-Axioms.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/CommonElection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:25:42.861568+00:00",
+      "finished_utc": "2026-12-04T20:25:47.096187+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-CommonElection.log",
+      "bytes": 811,
+      "sha256": "926ccfe30613d510a846f1e44270b18a39c211d6328ef7390ace8ca8365018dc",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-CommonElection.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/CompactChartBuffers.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:25:47.181351+00:00",
+      "finished_utc": "2026-12-04T20:25:52.577108+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-CompactChartBuffers.log",
+      "bytes": 421,
+      "sha256": "7c46c205f381e72b97ba3f4ceef6133fc26160b22618dc103980f2ad07d85757",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-CompactChartBuffers.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:25:52.666809+00:00",
+      "finished_utc": "2026-12-04T20:26:04.018823+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-CouplingJetStability.log",
+      "bytes": 563,
+      "sha256": "c4b85a138e1870d86c193e77f3c95cc743d49f28a2851ae8686fe3f8558985ed",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-CouplingJetStability.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/DetectorCode.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:26:04.053662+00:00",
+      "finished_utc": "2026-12-04T20:26:10.074667+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-DetectorCode.log",
+      "bytes": 958,
+      "sha256": "b7749dc97541b58695a45830d150aa9cae03c5437831b5de664d63344df369c7",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-DetectorCode.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/DetectorHostCover.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:26:10.107727+00:00",
+      "finished_utc": "2026-12-04T20:26:15.462021+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-DetectorHostCover.log",
+      "bytes": 283,
+      "sha256": "c7a2b4b5b64d24745e1a5dbd45453f8a46386f9dbbf752ec6d3bdabae6bd9b86",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-DetectorHostCover.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:26:15.502602+00:00",
+      "finished_utc": "2026-12-04T20:26:21.806641+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteAvailability.log",
+      "bytes": 811,
+      "sha256": "b1a10ea6032653437bc8dd0fbe58083db4f182757e73a44a82d0a717ca7d3a12",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteAvailability.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/FiniteJetStability.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:26:21.836548+00:00",
+      "finished_utc": "2026-12-04T20:26:27.786360+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteJetStability.log",
+      "bytes": 274,
+      "sha256": "5b2000dece5c165989b3c85786c4a5414ccf20390657429b78749b7fbb3c4f53",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteJetStability.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:26:27.836505+00:00",
+      "finished_utc": "2026-12-04T20:26:37.088889+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteOrderBounds.log",
+      "bytes": 1106,
+      "sha256": "2f3be6d40ae1dc4fe6aa92d635980a5e5ba6ee07568aa62ae0b49a417fbef274",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteOrderBounds.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:26:37.131008+00:00",
+      "finished_utc": "2026-12-04T20:26:42.433512+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteResidueCRT.log",
+      "bytes": 414,
+      "sha256": "4a63a30e48d54f11cb067de00abdad22d481f3fada61d9a76d8f0cfeb9392e02",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-FiniteResidueCRT.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/ManifoldFiniteOrder.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:26:42.469026+00:00",
+      "finished_utc": "2026-12-04T20:26:52.072667+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ManifoldFiniteOrder.log",
+      "bytes": 559,
+      "sha256": "acbb3ee497aa2a50581ff7a9ec05dd347efdd4587f94db1abd22b680337fd85c",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ManifoldFiniteOrder.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/ManifoldFiniteStability.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:26:52.108496+00:00",
+      "finished_utc": "2026-12-04T20:27:22.390083+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ManifoldFiniteStability.log",
+      "bytes": 285,
+      "sha256": "fc5a6f6638969b09c55133df65a2092bb61b997309bb149421d86570bf8b8eec",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ManifoldFiniteStability.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/NullChartProjection.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:27:22.434745+00:00",
+      "finished_utc": "2026-12-04T20:27:32.451917+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-NullChartProjection.log",
+      "bytes": 426,
+      "sha256": "3fec07e356f077ec233ba065f681bb1d085d575b84764d9ebe34799f32f29231",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-NullChartProjection.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:27:32.488930+00:00",
+      "finished_utc": "2026-12-04T20:27:41.323262+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-NumericalRescaling.log",
+      "bytes": 1703,
+      "sha256": "9a9707da83487972b3af0055c4dc9a9e5f2c00607cde0f99f14a0ef0836ae7de",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-NumericalRescaling.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:27:41.376658+00:00",
+      "finished_utc": "2026-12-04T20:27:51.825606+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ResidueLattice.log",
+      "bytes": 529,
+      "sha256": "3f6459e87287dc599553a9dfcaa4e30a98b7e52cb488a010a1d3fa3658a18710",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ResidueLattice.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:27:51.865212+00:00",
+      "finished_utc": "2026-12-04T20:28:15.595013+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ScalarJetParameter.log",
+      "bytes": 142,
+      "sha256": "3a77726a018f82d6a907352d07e84030287ff87a3a31e43d00433398b96990a4",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ScalarJetParameter.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:28:15.642350+00:00",
+      "finished_utc": "2026-12-04T20:28:38.484594+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ScalarJetSpray.log",
+      "bytes": 405,
+      "sha256": "e36d2980bae383ee1d175d3368b0e0fff32efff955951f1d014da6112e44669e",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ScalarJetSpray.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/SmallCouplingInverse.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:28:38.530811+00:00",
+      "finished_utc": "2026-12-04T20:28:53.081410+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-SmallCouplingInverse.log",
+      "bytes": 407,
+      "sha256": "d6e2ba12590d704d10fd37349a857d57f7e6bfd7799a0f9db96292b5fcdbcdf7",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-SmallCouplingInverse.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/SmallCouplingRate.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:28:53.130223+00:00",
+      "finished_utc": "2026-12-04T20:29:02.192824+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-SmallCouplingRate.log",
+      "bytes": 138,
+      "sha256": "124c64d6db04591603058083b3ac562a8e072aa73af5e472be3ddc8e7447fb15",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-SmallCouplingRate.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/ZeroCutoff.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:29:02.237434+00:00",
+      "finished_utc": "2026-12-04T20:29:07.835662+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ZeroCutoff.log",
+      "bytes": 269,
+      "sha256": "c950c4792b8a2892b2c7005563d0859ece2a89c6db77682d88987065b80b2ac9",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-ZeroCutoff.log"
+    },
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:30:30.255766+00:00",
+      "finished_utc": "2026-12-04T20:30:51.568584+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-main-build.log",
+      "bytes": 1859,
+      "sha256": "f860c7059e70bea5ff94024b7ab8f548321a8e13e55a399965ddc8983e1a35c4",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-main-build.log"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:30:51.614359+00:00",
+      "finished_utc": "2026-12-04T20:31:10.507339+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-main-entry.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "repository_log": "CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-main-entry.log"
+    }
+  ],
+  "verification": {
+    "source_files": 19,
+    "source_hashes_match": true,
+    "forbidden_proof_tokens": 0,
+    "printed_theorems": 66,
+    "only_standard_axioms": true
+  },
+  "main_theorem_proved": false,
+  "note": "23 commands: 21 owned Lean source files individually compiled after byte-for-byte remote readback, lake build, and direct main entry. Public entry still only states the target proposition. No Theorem 1 proof is claimed."
+}

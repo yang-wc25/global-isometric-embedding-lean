@@ -1,0 +1,1085 @@
+⚠ [2564/2572] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2620] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2695/2706] Replayed CriticalEmbedding.Coefficients.Continuation.CommonElection
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:97:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonInPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:98:0: 'CriticalEmbedding.Coefficients.Continuation.existsAvoidingCountableNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:99:0: 'CriticalEmbedding.Coefficients.Continuation.aeCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:100:0: 'CriticalEmbedding.Coefficients.Continuation.aeNumericalRawDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:101:0: 'CriticalEmbedding.Coefficients.Continuation.existsRawWithCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:102:0: 'CriticalEmbedding.Coefficients.Continuation.commonElectionAtNumerical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2697/2706] Replayed CriticalEmbedding.Coefficients.Continuation.CompactChartBuffers
+info: CriticalEmbedding/Coefficients/Continuation/CompactChartBuffers.lean:59:0: 'CriticalEmbedding.Coefficients.Continuation.existsFiniteBufferedRefinement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CompactChartBuffers.lean:60:0: 'CriticalEmbedding.Coefficients.Continuation.existsFiniteBufferedMaterialCharts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CompactChartBuffers.lean:61:0: 'CriticalEmbedding.Coefficients.Continuation.existsCoveringCompactChartBuffers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2698/2706] Replayed CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:163:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:164:0: 'CriticalEmbedding.Coefficients.Continuation.compactIteratedFDerivBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:165:0: 'CriticalEmbedding.Coefficients.Continuation.compactParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:166:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartPullbackFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:167:0: 'CriticalEmbedding.Coefficients.Continuation.spatialIteratedFDerivOnChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:168:0: 'CriticalEmbedding.Coefficients.Continuation.continuousOn_spatialIteratedFDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:169:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrdersOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:170:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2699/2706] Replayed CriticalEmbedding.Stress.Phase1.TopologyChecks
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:61:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:62:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedConditionOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:63:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedEvaluationOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:64:0: 'CriticalEmbedding.Stress.Phase1.compactPositiveFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2700/2706] Replayed CriticalEmbedding.Coefficients.Continuation.FiniteAvailability
+warning: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean: imports `Mathlib.MeasureTheory.Measure.OpenPos` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:147:0: 'CriticalEmbedding.Coefficients.Continuation.finiteWindowNeighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:148:0: 'CriticalEmbedding.Coefficients.Continuation.finiteWindowNeighborhoodOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:149:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartParameterNeighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:150:0: 'CriticalEmbedding.Coefficients.Continuation.finiteOrderAvailability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:151:0: 'CriticalEmbedding.Coefficients.Continuation.finiteOrderAvailabilityOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:152:0: 'CriticalEmbedding.Coefficients.Continuation.electWithFiniteOrderAvailability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2701/2706] Replayed CriticalEmbedding.Coefficients.Continuation.FiniteJetStability
+warning: CriticalEmbedding/Coefficients/Continuation/FiniteJetStability.lean: imports `Mathlib.Topology.UniformSpace.HeineCantor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Coefficients/Continuation/FiniteJetStability.lean:72:0: 'CriticalEmbedding.Coefficients.Continuation.compactParameterJetsStable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteJetStability.lean:73:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterJetsStable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2702/2706] Replayed CriticalEmbedding.Coefficients.Continuation.SmallCouplingInverse
+info: CriticalEmbedding/Coefficients/Continuation/SmallCouplingInverse.lean:113:0: 'CriticalEmbedding.Coefficients.Continuation.smallCouplingInverseOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/SmallCouplingInverse.lean:114:0: 'CriticalEmbedding.Coefficients.Continuation.smallCouplingMeasuredSolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/SmallCouplingInverse.lean:115:0: 'CriticalEmbedding.Coefficients.Continuation.smallCouplingInverseFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2703/2706] Replayed CriticalEmbedding.Coefficients.Continuation.CouplingJetStability
+info: CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean:123:0: 'CriticalEmbedding.Coefficients.Continuation.smallCouplingInverseJetLimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean:124:0: 'CriticalEmbedding.Coefficients.Continuation.smallCouplingMeasuredJetLimit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean:125:0: 'CriticalEmbedding.Coefficients.Continuation.existsPositiveCouplingWithFiniteJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean:126:0: 'CriticalEmbedding.Coefficients.Continuation.existsPositiveCouplingWithFiniteJetsOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2744/2748] Replayed GlobalEmbedding.Paper.RegularLevelLocalGraph
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2762/2794] Replayed GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean:37:0: 'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2763/2794] Replayed GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean:78:0: 'GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2764/2794] Replayed GlobalEmbedding.Paper.AvoidanceManifoldChartRank
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean:74:0: 'GlobalEmbedding.Paper.avoidance_manifold_chart_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2765/2794] Replayed GlobalEmbedding.Paper.AvoidanceManifoldLocalNull
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldLocalNull.lean:68:0: 'GlobalEmbedding.Paper.avoidance_manifold_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2766/2794] Replayed GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2767/2794] Replayed GlobalEmbedding.Targets.FiniteParameterAvoidance
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean:201:0: 'GlobalEmbedding.Paper.finite_parameter_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean:202:0: 'GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2768/2794] Replayed CriticalEmbedding.Coefficients.Continuation.DetectorCode
+warning: CriticalEmbedding/Coefficients/Continuation/DetectorCode.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/DetectorCode.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/DetectorCode.lean: imports `Mathlib.Logic.Equiv.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/DetectorCode.lean:51:10: This simp argument is unused:
+  ← mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hi]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/Continuation/DetectorCode.lean:119:0: 'CriticalEmbedding.Coefficients.Continuation.contMDiff_detectorCodeEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/DetectorCode.lean:120:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_mfderiv_detectorCodeEquation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/DetectorCode.lean:121:0: 'CriticalEmbedding.Coefficients.Continuation.detectorCodeBadParametersNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2769/2794] Replayed CriticalEmbedding.Coefficients.Continuation.DetectorHostCover
+info: CriticalEmbedding/Coefficients/Continuation/DetectorHostCover.lean:64:0: 'CriticalEmbedding.Coefficients.Continuation.simultaneousDetectorZerosNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/DetectorHostCover.lean:65:0: 'CriticalEmbedding.Coefficients.Continuation.commonCodeOnCountablyManyDetectorHosts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2770/2794] Replayed CriticalEmbedding.Coefficients.Continuation.ResidueLattice
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:116:0: 'CriticalEmbedding.Coefficients.Continuation.residueRoundCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:117:0: 'CriticalEmbedding.Coefficients.Continuation.residueRoundNormError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:118:0: 'CriticalEmbedding.Coefficients.Continuation.residueLatticeAtAllLargeScales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:119:0: 'CriticalEmbedding.Coefficients.Continuation.residueLatticeInOpenCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2772/2794] Replayed CriticalEmbedding.Coefficients.Continuation.FiniteResidueCRT
+info: CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean:81:0: 'CriticalEmbedding.Coefficients.Continuation.finiteCoprimeResidueLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean:82:0: 'CriticalEmbedding.Coefficients.Continuation.finiteCoprimeResiduesAtAllLargeScales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean:83:0: 'CriticalEmbedding.Coefficients.Continuation.finitePrimeResiduesInOpenCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2773/2794] Replayed CriticalEmbedding.Coefficients.Continuation.ManifoldFiniteOrder
+info: CriticalEmbedding/Coefficients/Continuation/ManifoldFiniteOrder.lean:125:0: 'CriticalEmbedding.Coefficients.Continuation.compactAtlasParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ManifoldFiniteOrder.lean:126:0: 'CriticalEmbedding.Coefficients.Continuation.compactManifoldChartFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ManifoldFiniteOrder.lean:127:0: 'CriticalEmbedding.Coefficients.Continuation.existsOpenJointChartDomain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ManifoldFiniteOrder.lean:128:0: 'CriticalEmbedding.Coefficients.Continuation.compactManifoldParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2774/2794] Replayed CriticalEmbedding.Coefficients.Continuation.ManifoldFiniteStability
+info: CriticalEmbedding/Coefficients/Continuation/ManifoldFiniteStability.lean:102:0: 'CriticalEmbedding.Coefficients.Continuation.compactManifoldParameterJetsStable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ManifoldFiniteStability.lean:103:0: 'CriticalEmbedding.Coefficients.Continuation.globalBufferedFiniteJetAvailability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2775/2794] Replayed CriticalEmbedding.Coefficients.Continuation.NullChartProjection
+info: CriticalEmbedding/Coefficients/Continuation/NullChartProjection.lean:54:0: 'CriticalEmbedding.Coefficients.Continuation.lowerDimensionalChartImageNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NullChartProjection.lean:55:0: 'CriticalEmbedding.Coefficients.Continuation.nullOfCountableLowerDimensionalChartCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NullChartProjection.lean:56:0: 'CriticalEmbedding.Coefficients.Continuation.existsAvoidingChartCoveredTests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2790/2794] Replayed CriticalEmbedding.Coefficients.Continuation.ScalarJetSpray
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:90:0: 'CriticalEmbedding.Coefficients.Continuation.existsAffineScalarJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:91:0: 'CriticalEmbedding.Coefficients.Continuation.surjectiveNamedAffineScalarJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:92:0: 'CriticalEmbedding.Coefficients.Continuation.existsPositiveCutoffScalarJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2791/2837] Replayed CriticalEmbedding.Coefficients.Continuation.NumericalRescaling
+warning: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:43:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.Continuation.gramAfterNumericalRescaling`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:78:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.Continuation.rescaleSamplingRank`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:91:0: 'CriticalEmbedding.Coefficients.Continuation.gramAfterNumericalRescaling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:92:0: 'CriticalEmbedding.Coefficients.Continuation.rescaleFormEntryZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:93:0: 'CriticalEmbedding.Coefficients.Continuation.rescaleFormSymmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:94:0: 'CriticalEmbedding.Coefficients.Continuation.rescaleFormRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:95:0: 'CriticalEmbedding.Coefficients.Continuation.rescaleSamplingRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:96:0: 'CriticalEmbedding.Coefficients.Continuation.numericalRescalingFixedGramIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2792/2837] Replayed CriticalEmbedding.Coefficients.Continuation.ScalarJetParameter
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.lean:62:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_namedAffineJetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2793/2837] Replayed CriticalEmbedding.Coefficients.Continuation.SmallCouplingRate
+info: CriticalEmbedding/Coefficients/Continuation/SmallCouplingRate.lean:59:0: 'CriticalEmbedding.Coefficients.Continuation.smallCouplingInverseLinearRate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2794/2837] Replayed CriticalEmbedding.Coefficients.Continuation.ZeroCutoff
+info: CriticalEmbedding/Coefficients/Continuation/ZeroCutoff.lean:54:0: 'CriticalEmbedding.Coefficients.Continuation.mfderiv_nonnegativeCutoff_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ZeroCutoff.lean:55:0: 'CriticalEmbedding.Coefficients.Continuation.zeroCutoffProductJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2939/2984] Replayed CriticalEmbedding.Incidence.FlagSecondJets
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Geometry.Manifold.BumpFunction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.RingTheory.Finiteness.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2940/2984] Replayed CriticalEmbedding.Incidence.BoundaryConsistency
+warning: CriticalEmbedding/Incidence/BoundaryConsistency.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/BoundaryConsistency.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2941/2984] Replayed CriticalEmbedding.Incidence.FiniteJetFamily
+warning: CriticalEmbedding/Incidence/FiniteJetFamily.lean: imports `Mathlib.Geometry.Manifold.Algebra.Monoid` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FiniteJetFamily.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2942/2984] Replayed CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasParameter
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:63:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:124:0: 'CriticalEmbedding.Coefficients.Continuation.exists_linear_globalAtlasJetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:125:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasJetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:126:0: 'CriticalEmbedding.Coefficients.Continuation.existsGlobalSubmersiveJetAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2943/2984] Replayed CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasCharts
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:25:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:85:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2944/2984] Replayed CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasChartRank
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.lean:70:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasChartJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2947/2984] Replayed CriticalEmbedding.Incidence.JointJetFamily
+warning: CriticalEmbedding/Incidence/JointJetFamily.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/JointJetFamily.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2948/2984] Replayed CriticalEmbedding.Coefficients.Continuation.AffineGlobalJetFamily
+warning: CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean:36:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.Continuation.affineGlobalChartJets_eq_add`:
+  [Fintype N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean:84:0: 'CriticalEmbedding.Coefficients.Continuation.affineGlobalField_joint_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean:85:0: 'CriticalEmbedding.Coefficients.Continuation.affineGlobalChartJets_eq_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_affineGlobalChartJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean:87:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_affineGlobalChartJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2949/2984] Replayed CriticalEmbedding.Coefficients.Continuation.VerticalFiberCodimension
+info: CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.lean:56:0: 'CriticalEmbedding.Coefficients.Continuation.verticalRank_of_tangentFiberCodimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.lean:57:0: 'CriticalEmbedding.Coefficients.Continuation.finrank_pullback_of_tangentFiberCodimension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2950/2984] Replayed CriticalEmbedding.Coefficients.Continuation.AncillaryIncidenceNull
+info: CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean:66:0: 'CriticalEmbedding.Coefficients.Continuation.ancillaryIncidenceProjectionNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2951/2984] Replayed CriticalEmbedding.Coefficients.Continuation.AncillaryVerticalRank
+info: CriticalEmbedding/Coefficients/Continuation/AncillaryVerticalRank.lean:65:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_of_ancillaryFixedJetLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/AncillaryVerticalRank.lean:66:0: 'CriticalEmbedding.Coefficients.Continuation.finrank_jointIncidence_of_ancillaryFixedParameters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2952/2984] Replayed CriticalEmbedding.Coefficients.Continuation.ChartScalarJet
+warning: CriticalEmbedding/Coefficients/Continuation/ChartScalarJet.lean:27:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.Continuation.chartNamedScalarJets_apply`:
+  [Fintype N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/Coefficients/Continuation/ChartScalarJet.lean:111:0: 'CriticalEmbedding.Coefficients.Continuation.chartNamedScalarJets_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ChartScalarJet.lean:112:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_chartNamedScalarJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ChartScalarJet.lean:113:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_chartNamedScalarJets_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ChartScalarJet.lean:114:0: 'CriticalEmbedding.Coefficients.Continuation.chartNamedScalarJets_lift_preserving_mark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2953/2984] Replayed CriticalEmbedding.Coefficients.Continuation.ChartSprayIncidence
+info: CriticalEmbedding/Coefficients/Continuation/ChartSprayIncidence.lean:89:0: 'CriticalEmbedding.Coefficients.Continuation.chartSprayIncidenceProjectionNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2955/2984] Replayed CriticalEmbedding.Coefficients.Continuation.TorsionCharacterDetection
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:109:0: 'CriticalEmbedding.Coefficients.Continuation.integerRowCharacter_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.residueCircleMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:111:0: 'CriticalEmbedding.Coefficients.Continuation.residueCircleMap_surjective_on_torsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:112:0: 'CriticalEmbedding.Coefficients.Continuation.residueCircleMap_dot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:113:0: 'CriticalEmbedding.Coefficients.Continuation.primeTorsionCharacterDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:114:0: 'CriticalEmbedding.Coefficients.Continuation.finiteOrderCharacterDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2956/2984] Replayed CriticalEmbedding.Coefficients.Continuation.TorusCharacterDetection
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:106:0: 'CriticalEmbedding.Coefficients.Continuation.integerRowCharacter_matrix_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:107:0: 'CriticalEmbedding.Coefficients.Continuation.integerMinorAnnihilates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:108:0: 'CriticalEmbedding.Coefficients.Continuation.existsBinaryNullVectorOfFewRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:109:0: 'CriticalEmbedding.Coefficients.Continuation.circleCharacterDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.torusCharacterSeparation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3374/3404] Replayed CriticalEmbedding.Coefficients.Continuation.DetectorConcentration
+info: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:83:0: 'CriticalEmbedding.Coefficients.Continuation.boundedIndependentLowerTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:84:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonIndependentDetections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3375/3404] Replayed CriticalEmbedding.Coefficients.Continuation.FiniteFieldDetection
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.rowReadoutSurjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:111:0: 'CriticalEmbedding.Coefficients.Continuation.rowReadoutFiberCard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:112:0: 'CriticalEmbedding.Coefficients.Continuation.uniformDotReadoutReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:113:0: 'CriticalEmbedding.Coefficients.Continuation.rowDetectionIndicator_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:114:0: 'CriticalEmbedding.Coefficients.Continuation.uniformRowDetectionMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:115:0: 'CriticalEmbedding.Coefficients.Continuation.iIndepUniformRowDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:116:0: 'CriticalEmbedding.Coefficients.Continuation.zmodUniformArrayDetectionMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3376/3404] Replayed CriticalEmbedding.Coefficients.Continuation.SmallPrimeBudget
+info: CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean:74:0: 'CriticalEmbedding.Coefficients.Continuation.smallPrimeMeanAndUnionBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3377/3404] Replayed CriticalEmbedding.Coefficients.Continuation.SmallPrimeDetection
+info: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:72:0: 'CriticalEmbedding.Coefficients.Continuation.rowDetectionSum_eq_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:73:0: 'CriticalEmbedding.Coefficients.Continuation.existsSmallPrimeResidueArray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3378/3404] Replayed CriticalEmbedding.Coefficients.Continuation.LargePrimeDetection
+info: CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.lean:117:0: 'CriticalEmbedding.Coefficients.Continuation.uniformRowsZeroOnSubset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.lean:118:0: 'CriticalEmbedding.Coefficients.Continuation.existsUniformArrayFewZeroRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.lean:119:0: 'CriticalEmbedding.Coefficients.Continuation.secondBatchUnionBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.lean:120:0: 'CriticalEmbedding.Coefficients.Continuation.existsLargePrimeResidueArray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3379/3404] Replayed CriticalEmbedding.Coefficients.Continuation.FullSparkDensity
+info: CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean:72:0: 'CriticalEmbedding.Coefficients.Continuation.isOpenNonzeroRowMinor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean:73:0: 'CriticalEmbedding.Coefficients.Continuation.denseNonzeroRowMinor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean:74:0: 'CriticalEmbedding.Coefficients.Continuation.fullSparkRowsOpenDense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3380/3404] Replayed CriticalEmbedding.Coefficients.Continuation.PrimeResidueFullSpark
+info: CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.lean:50:0: 'CriticalEmbedding.Coefficients.Continuation.primeResidueFullSparkInOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3381/3404] Replayed CriticalEmbedding.Coefficients.Continuation.PrimeMinorDetection
+info: CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean:68:0: 'CriticalEmbedding.Coefficients.Continuation.fewZeroRowsOfFullSpark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean:69:0: 'CriticalEmbedding.Coefficients.Continuation.rowMinorProduct_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean:70:0: 'CriticalEmbedding.Coefficients.Continuation.fewZeroRowsAwayFromMinorProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean:71:0: 'CriticalEmbedding.Coefficients.Continuation.rowMinorPrimeFactors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3382/3404] Replayed CriticalEmbedding.Coefficients.Continuation.PrimeDetectionTransfer
+warning: CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean:66:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean:77:0: 'CriticalEmbedding.Coefficients.Continuation.detectionCard_le_of_rowEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean:78:0: 'CriticalEmbedding.Coefficients.Continuation.firstBatchDetectsAwayFromMinorProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean:79:0: 'CriticalEmbedding.Coefficients.Continuation.allPrimeDetectionOfTwoBatches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3383/3404] Replayed CriticalEmbedding.Coefficients.Continuation.TwoBatchIntegerElection
+warning: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:86:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:121:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:149:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:164:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:146:15: This simp argument is unused:
+  Matrix.submatrix_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id_eq, hnormeq, div_eq_mul_inv, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:146:39: This simp argument is unused:
+  id_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.submatrix_apply, hnormeq, div_eq_mul_inv, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:175:0: 'CriticalEmbedding.Coefficients.Continuation.detectionCard_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:176:0: 'CriticalEmbedding.Coefficients.Continuation.integerFullSparkOfScaledRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:177:0: 'CriticalEmbedding.Coefficients.Continuation.integralRowsInOpenDetectEveryPrime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3384/3404] Replayed CriticalEmbedding.Coefficients.Continuation.TangentCharacterDetection
+info: CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.lean:61:0: 'CriticalEmbedding.Coefficients.Continuation.realTangentRowDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.lean:62:0: 'CriticalEmbedding.Coefficients.Continuation.integralRowsSeparateAnglesAndTangentsInOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3385/3404] Replayed CriticalEmbedding.Incidence.AlgebraTargets
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3387/3404] Replayed CriticalEmbedding.Coefficients.Continuation.MasterTemplateElection
+warning: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean: imports `Mathlib.LinearAlgebra.Matrix.Integer` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:55:2: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:55:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:71:2: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:71:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:177:0: 'CriticalEmbedding.Coefficients.Continuation.commonMasterScalesInOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:178:0: 'CriticalEmbedding.Coefficients.Continuation.commonScalePublicSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:179:0: 'CriticalEmbedding.Coefficients.Continuation.commonScaleQuintupleFirst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:180:0: 'CriticalEmbedding.Coefficients.Continuation.commonScaleTripleFirsts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:181:0: 'CriticalEmbedding.Coefficients.Continuation.commonScaleFundedSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:182:0: 'CriticalEmbedding.Coefficients.Continuation.commonRationalTemplateDenominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:183:0: 'CriticalEmbedding.Coefficients.Continuation.electIntegralMasterTemplatesInOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:184:0: 'CriticalEmbedding.Coefficients.Continuation.electMasterTemplatesInJointOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3388/3404] Replayed CriticalEmbedding.Coefficients.Continuation.ShiftHyperplaneElection
+info: CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean:75:0: 'CriticalEmbedding.Coefficients.Continuation.nonzeroLinearFormOpenDense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean:76:0: 'CriticalEmbedding.Coefficients.Continuation.existsAvoidingFiniteLinearZeros' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean:77:0: 'CriticalEmbedding.Coefficients.Continuation.existsDirectedShiftsWithNonzeroDenominators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3389/3404] Replayed CriticalEmbedding.Coefficients.Continuation.CommonNumericalElection
+info: CriticalEmbedding/Coefficients/Continuation/CommonNumericalElection.lean:109:0: 'CriticalEmbedding.Coefficients.Continuation.commonNumericalElection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonNumericalElection.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionDirected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3399/3404] Replayed CriticalEmbedding.Coefficients.Continuation.CountableCutoffLibrary
+warning: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:63:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:64:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:105:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:117:0: 'CriticalEmbedding.Coefficients.Continuation.existsCountableSmoothCutoffLibrary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:118:0: 'CriticalEmbedding.Coefficients.Continuation.existsCountableNamedMaskLayouts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3400/3404] Replayed CriticalEmbedding.Coefficients.Continuation.DependentCommonElection
+info: CriticalEmbedding/Coefficients/Continuation/DependentCommonElection.lean:51:0: 'CriticalEmbedding.Coefficients.Continuation.aeDependentMenuSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/DependentCommonElection.lean:52:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonOldForDependentMenus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3401/3404] Replayed CriticalEmbedding.Coefficients.Continuation.GlobalJetIncidence
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetIncidence.lean:95:0: 'CriticalEmbedding.Coefficients.Continuation.globalAtlasCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetIncidence.lean:96:0: 'CriticalEmbedding.Coefficients.Continuation.globalAtlasIncidenceProjectionNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3402/3404] Replayed CriticalEmbedding.Coefficients.Continuation.ManifoldSmallCoupling
+info: CriticalEmbedding/Coefficients/Continuation/ManifoldSmallCoupling.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.manifoldSmallCouplingOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ManifoldSmallCoupling.lean:87:0: 'CriticalEmbedding.Coefficients.Continuation.globalMeasuredFiniteJetAvailability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3404/3428] Replayed CriticalEmbedding.Coefficients.Checks.CompactKernelGap
+warning: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean: imports `Mathlib.Analysis.InnerProductSpace.Continuous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean:67:0: 'CriticalEmbedding.Coefficients.Phase1Check.compactKernelGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3405/3428] Replayed CriticalEmbedding.Stress.KernelPersistence
+warning: CriticalEmbedding/Stress/KernelPersistence.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelPersistence.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelPersistence.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelPersistence.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/KernelPersistence.lean:117:0: 'CriticalEmbedding.Stress.kernel_unit_floor_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/KernelPersistence.lean:118:0: 'CriticalEmbedding.Stress.kernel_norm_floor_persists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/KernelPersistence.lean:119:0: 'CriticalEmbedding.Stress.exists_kernel_floor_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3406/3428] Replayed CriticalEmbedding.Stress.KernelPersistenceLocal
+info: CriticalEmbedding/Stress/KernelPersistenceLocal.lean:57:0: 'CriticalEmbedding.Stress.exists_kernel_floor_interval_of_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3407/3428] Replayed CriticalEmbedding.Stress.NamedRowEstimates
+warning: CriticalEmbedding/Stress/NamedRowEstimates.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/NamedRowEstimates.lean: imports `Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/NamedRowEstimates.lean:119:0: 'CriticalEmbedding.Stress.namedScoreOperator_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NamedRowEstimates.lean:120:0: 'CriticalEmbedding.Stress.continuous_namedScoreOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NamedRowEstimates.lean:121:0: 'CriticalEmbedding.Stress.continuousOn_namedScoreOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NamedRowEstimates.lean:122:0: 'CriticalEmbedding.Stress.named_row_floors_persist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NamedRowEstimates.lean:123:0: 'CriticalEmbedding.Stress.exists_named_row_floor_interval_of_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3408/3428] Replayed CriticalEmbedding.Coefficients.Continuation.MaskedKernelFloor
+warning: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:56:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:69:6: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:68:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [C, CriticalEmbedding.Stress.namedScoreOperator_norm_sq, ContinuousLinearMap.smul_apply,
+    smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:77:0: 'CriticalEmbedding.Coefficients.Continuation.enoughNonzeroMasks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:78:0: 'CriticalEmbedding.Coefficients.Continuation.maskedSquareSum_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean:79:0: 'CriticalEmbedding.Coefficients.Continuation.compactMaskedKernelFloor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3409/3428] Replayed CriticalEmbedding.Coefficients.Continuation.PhysicalCharacterReadings
+warning: CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean:38:35: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean:38:35: This simp argument is unused:
+  ContinuousLinearMap.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [integerRowCLM, dotProduct, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean:109:0: 'CriticalEmbedding.Coefficients.Continuation.physicalIntegerCharacter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.mfderiv_physicalCharacterLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean:111:0: 'CriticalEmbedding.Coefficients.Continuation.mfderiv_integerSlowReading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean:112:0: 'CriticalEmbedding.Coefficients.Continuation.physicalReadingsSeparatePhases' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean:113:0: 'CriticalEmbedding.Coefficients.Continuation.physicalReadingsDetectMaterialDirection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3410/3428] Replayed CriticalEmbedding.Coefficients.Continuation.MaterialCharacterSpan
+warning: CriticalEmbedding/Coefficients/Continuation/MaterialCharacterSpan.lean:71:42: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/Coefficients/Continuation/MaterialCharacterSpan.lean:71:42: This simp argument is unused:
+  ContinuousLinearMap.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [C, d, dotProduct, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/Continuation/MaterialCharacterSpan.lean:80:0: 'CriticalEmbedding.Coefficients.Continuation.spanRowsOfDetNeZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MaterialCharacterSpan.lean:81:0: 'CriticalEmbedding.Coefficients.Continuation.materialCharacterSpan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3411/3428] Replayed CriticalEmbedding.Coefficients.Continuation.MaterialCharacterDualImage
+info: CriticalEmbedding/Coefficients/Continuation/MaterialCharacterDualImage.lean:72:0: 'CriticalEmbedding.Coefficients.Continuation.coordinateCovectorSpanIsDualImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MaterialCharacterDualImage.lean:73:0: 'CriticalEmbedding.Coefficients.Continuation.materialCharacterDualImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MaterialCharacterDualImage.lean:74:0: 'CriticalEmbedding.Coefficients.Continuation.materialCharacterFinrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3412/3428] Replayed CriticalEmbedding.Coefficients.Continuation.MaterialPlaneTransport
+info: CriticalEmbedding/Coefficients/Continuation/MaterialPlaneTransport.lean:87:0: 'CriticalEmbedding.Coefficients.Continuation.materialGramCongruence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MaterialPlaneTransport.lean:88:0: 'CriticalEmbedding.Coefficients.Continuation.materialGramCongruenceIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MaterialPlaneTransport.lean:89:0: 'CriticalEmbedding.Coefficients.Continuation.orthogonalFixedGramEquationIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MaterialPlaneTransport.lean:90:0: 'CriticalEmbedding.Coefficients.Continuation.existsAmbientMaterialPlaneIsometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3413/3428] Replayed CriticalEmbedding.Coefficients.Continuation.MovingImageCounterexample
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:59:90: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:68:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:59:90: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:68:66: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:85:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:85:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:93:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:93:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:123:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [v, imageWeights]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:128:8: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [v, formWeights]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:143:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.matrixFamilyContinuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:144:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.movingImageRanks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:145:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.strictNinetyPercentAtEveryParameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:146:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.arbitrarilySmallPositiveEigenvalue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:147:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.noUniformPositiveEigenvalueFloor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3414/3428] Replayed CriticalEmbedding.Incidence.GoodCopyPartition
+warning: CriticalEmbedding/Incidence/GoodCopyPartition.lean: imports `Mathlib.Geometry.Manifold.PartitionOfUnity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3415/3428] Replayed CriticalEmbedding.Coefficients.Continuation.PreselectedCopyPartition
+warning: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean: imports `Mathlib.Topology.ShrinkingLemma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean:75:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean:76:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean:78:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean:129:0: 'CriticalEmbedding.Coefficients.Continuation.normalizedCopyMask_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean:130:0: 'CriticalEmbedding.Coefficients.Continuation.existsPreselectedNormalizedCopyPartitions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3416/3428] Replayed CriticalEmbedding.Incidence.IncidenceCover
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3417/3428] Replayed CriticalEmbedding.Incidence.ManifoldSiteCover
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean: imports `Mathlib.Geometry.Manifold.ChartedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean: imports `Mathlib.Topology.Metrizable.Urysohn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean:37:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean:38:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3418/3428] Replayed CriticalEmbedding.Incidence.SiteCutoffs
+warning: CriticalEmbedding/Incidence/SiteCutoffs.lean:44:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3419/3428] Replayed CriticalEmbedding.Coefficients.Continuation.PreselectedSiteCutoffs
+warning: CriticalEmbedding/Coefficients/Continuation/PreselectedSiteCutoffs.lean:33:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/PreselectedSiteCutoffs.lean:34:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/PreselectedSiteCutoffs.lean:93:0: 'CriticalEmbedding.Coefficients.Continuation.existsPreselectedIncidenceSiteCutoffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PreselectedSiteCutoffs.lean:94:0: 'CriticalEmbedding.Coefficients.Continuation.existsPreselectedDetectableColoredSites' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3420/3428] Replayed CriticalEmbedding.Coefficients.Continuation.SelectorCoupling
+warning: CriticalEmbedding/Coefficients/Continuation/SelectorCoupling.lean:27:29: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/Coefficients/Continuation/SelectorCoupling.lean:27:29: This simp argument is unused:
+  ContinuousLinearMap.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [selectorCouplingMap, Finset.sum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/Continuation/SelectorCoupling.lean:67:0: 'CriticalEmbedding.Coefficients.Continuation.selectorCouplingMap_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/SelectorCoupling.lean:68:0: 'CriticalEmbedding.Coefficients.Continuation.contMDiffOn_selectorCoupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/SelectorCoupling.lean:69:0: 'CriticalEmbedding.Coefficients.Continuation.selectorMeasuringSystemOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3421/3428] Replayed CriticalEmbedding.Coefficients.Continuation.SiteAmplitudeCoupling
+info: CriticalEmbedding/Coefficients/Continuation/SiteAmplitudeCoupling.lean:54:0: 'CriticalEmbedding.Coefficients.Continuation.sum_siteAmplitude_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/SiteAmplitudeCoupling.lean:55:0: 'CriticalEmbedding.Coefficients.Continuation.selectorCoupling_groupedByColorReceiver' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/SiteAmplitudeCoupling.lean:56:0: 'CriticalEmbedding.Coefficients.Continuation.selectorCoupling_groupedByReceiver' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3422/3428] Replayed CriticalEmbedding.Coefficients.Continuation.SelectorPlateau
+info: CriticalEmbedding/Coefficients/Continuation/SelectorPlateau.lean:84:0: 'CriticalEmbedding.Coefficients.Continuation.selectorColorReading_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/SelectorPlateau.lean:85:0: 'CriticalEmbedding.Coefficients.Continuation.actualSelectorPlateau_mfderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/SelectorPlateau.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.actualSelectorPlateau_chartJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3423/3428] Replayed CriticalEmbedding.Coefficients.Continuation.PreselectedSelectorPlateau
+info: CriticalEmbedding/Coefficients/Continuation/PreselectedSelectorPlateau.lean:58:0: 'CriticalEmbedding.Coefficients.Continuation.existsPreselectedActualSelectorPlateaus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3424/3428] Replayed CriticalEmbedding.Coefficients.Continuation.RestoredDirectedShifts
+warning: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean: imports `Mathlib.Topology.Algebra.Module.Equiv.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean:130:0: 'CriticalEmbedding.Coefficients.Continuation.oldBatchScale_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean:131:0: 'CriticalEmbedding.Coefficients.Continuation.directedShiftScaleEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean:132:0: 'CriticalEmbedding.Coefficients.Continuation.restoredDirectedReading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean:133:0: 'CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionRestored' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean:134:0: 'CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionRestoredDirected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3425/3428] Replayed CriticalEmbedding.Coefficients.Continuation.SelectorJetElection
+info: CriticalEmbedding/Coefficients/Continuation/SelectorJetElection.lean:70:0: 'CriticalEmbedding.Coefficients.Continuation.existsPositiveSelectorCouplingWithGlobalJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3426/3428] Replayed CriticalEmbedding.Coefficients.Continuation.SmoothSelectorAvailability
+info: CriticalEmbedding/Coefficients/Continuation/SmoothSelectorAvailability.lean:78:0: 'CriticalEmbedding.Coefficients.Continuation.smoothSelectorAvailability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3427/3428] Replayed CriticalEmbedding.Coefficients.Continuation.VariableLengthMenus
+warning: CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.lean:17:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.lean:76:0: 'CriticalEmbedding.Coefficients.Continuation.countableTaggedMenus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.lean:77:0: 'CriticalEmbedding.Coefficients.Continuation.existsVariableLengthSiteMenu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3428 jobs).

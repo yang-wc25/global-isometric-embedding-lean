@@ -1,0 +1,311 @@
+ℹ [1742/1905] Replayed CriticalEmbedding.Coefficients.Continuation.TorsionCharacterDetection
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:109:0: 'CriticalEmbedding.Coefficients.Continuation.integerRowCharacter_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.residueCircleMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:111:0: 'CriticalEmbedding.Coefficients.Continuation.residueCircleMap_surjective_on_torsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:112:0: 'CriticalEmbedding.Coefficients.Continuation.residueCircleMap_dot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:113:0: 'CriticalEmbedding.Coefficients.Continuation.primeTorsionCharacterDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:114:0: 'CriticalEmbedding.Coefficients.Continuation.finiteOrderCharacterDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2121/2122] Replayed CriticalEmbedding.Coefficients.Continuation.TorusCharacterDetection
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:106:0: 'CriticalEmbedding.Coefficients.Continuation.integerRowCharacter_matrix_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:107:0: 'CriticalEmbedding.Coefficients.Continuation.integerMinorAnnihilates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:108:0: 'CriticalEmbedding.Coefficients.Continuation.existsBinaryNullVectorOfFewRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:109:0: 'CriticalEmbedding.Coefficients.Continuation.circleCharacterDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.torusCharacterSeparation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3253/3272] Replayed CriticalEmbedding.Coefficients.Continuation.DetectorConcentration
+info: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:83:0: 'CriticalEmbedding.Coefficients.Continuation.boundedIndependentLowerTail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:84:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonIndependentDetections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3254/3272] Replayed CriticalEmbedding.Coefficients.Continuation.FiniteFieldDetection
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.rowReadoutSurjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:111:0: 'CriticalEmbedding.Coefficients.Continuation.rowReadoutFiberCard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:112:0: 'CriticalEmbedding.Coefficients.Continuation.uniformDotReadoutReal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:113:0: 'CriticalEmbedding.Coefficients.Continuation.rowDetectionIndicator_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:114:0: 'CriticalEmbedding.Coefficients.Continuation.uniformRowDetectionMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:115:0: 'CriticalEmbedding.Coefficients.Continuation.iIndepUniformRowDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:116:0: 'CriticalEmbedding.Coefficients.Continuation.zmodUniformArrayDetectionMean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3255/3272] Replayed CriticalEmbedding.Coefficients.Continuation.SmallPrimeBudget
+info: CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean:74:0: 'CriticalEmbedding.Coefficients.Continuation.smallPrimeMeanAndUnionBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3256/3272] Replayed CriticalEmbedding.Coefficients.Continuation.SmallPrimeDetection
+info: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:72:0: 'CriticalEmbedding.Coefficients.Continuation.rowDetectionSum_eq_card' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean:73:0: 'CriticalEmbedding.Coefficients.Continuation.existsSmallPrimeResidueArray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3257/3272] Replayed CriticalEmbedding.Coefficients.Continuation.LargePrimeDetection
+info: CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.lean:117:0: 'CriticalEmbedding.Coefficients.Continuation.uniformRowsZeroOnSubset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.lean:118:0: 'CriticalEmbedding.Coefficients.Continuation.existsUniformArrayFewZeroRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.lean:119:0: 'CriticalEmbedding.Coefficients.Continuation.secondBatchUnionBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.lean:120:0: 'CriticalEmbedding.Coefficients.Continuation.existsLargePrimeResidueArray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3258/3272] Replayed CriticalEmbedding.Coefficients.Continuation.ResidueLattice
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:116:0: 'CriticalEmbedding.Coefficients.Continuation.residueRoundCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:117:0: 'CriticalEmbedding.Coefficients.Continuation.residueRoundNormError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:118:0: 'CriticalEmbedding.Coefficients.Continuation.residueLatticeAtAllLargeScales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:119:0: 'CriticalEmbedding.Coefficients.Continuation.residueLatticeInOpenCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3260/3272] Replayed CriticalEmbedding.Coefficients.Continuation.FiniteResidueCRT
+info: CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean:81:0: 'CriticalEmbedding.Coefficients.Continuation.finiteCoprimeResidueLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean:82:0: 'CriticalEmbedding.Coefficients.Continuation.finiteCoprimeResiduesAtAllLargeScales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean:83:0: 'CriticalEmbedding.Coefficients.Continuation.finitePrimeResiduesInOpenCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3261/3272] Replayed CriticalEmbedding.Coefficients.Continuation.FullSparkDensity
+info: CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean:72:0: 'CriticalEmbedding.Coefficients.Continuation.isOpenNonzeroRowMinor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean:73:0: 'CriticalEmbedding.Coefficients.Continuation.denseNonzeroRowMinor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean:74:0: 'CriticalEmbedding.Coefficients.Continuation.fullSparkRowsOpenDense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3262/3272] Replayed CriticalEmbedding.Coefficients.Continuation.PrimeResidueFullSpark
+info: CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.lean:50:0: 'CriticalEmbedding.Coefficients.Continuation.primeResidueFullSparkInOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3263/3272] Replayed CriticalEmbedding.Coefficients.Continuation.PrimeMinorDetection
+info: CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean:68:0: 'CriticalEmbedding.Coefficients.Continuation.fewZeroRowsOfFullSpark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean:69:0: 'CriticalEmbedding.Coefficients.Continuation.rowMinorProduct_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean:70:0: 'CriticalEmbedding.Coefficients.Continuation.fewZeroRowsAwayFromMinorProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean:71:0: 'CriticalEmbedding.Coefficients.Continuation.rowMinorPrimeFactors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3264/3272] Replayed CriticalEmbedding.Coefficients.Continuation.PrimeDetectionTransfer
+warning: CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean:66:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean:77:0: 'CriticalEmbedding.Coefficients.Continuation.detectionCard_le_of_rowEmbedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean:78:0: 'CriticalEmbedding.Coefficients.Continuation.firstBatchDetectsAwayFromMinorProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean:79:0: 'CriticalEmbedding.Coefficients.Continuation.allPrimeDetectionOfTwoBatches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3265/3272] Replayed CriticalEmbedding.Coefficients.Continuation.TwoBatchIntegerElection
+warning: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:86:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:121:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:149:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:164:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:146:15: This simp argument is unused:
+  Matrix.submatrix_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [id_eq, hnormeq, div_eq_mul_inv, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:146:39: This simp argument is unused:
+  id_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.submatrix_apply, hnormeq, div_eq_mul_inv, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:175:0: 'CriticalEmbedding.Coefficients.Continuation.detectionCard_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:176:0: 'CriticalEmbedding.Coefficients.Continuation.integerFullSparkOfScaledRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean:177:0: 'CriticalEmbedding.Coefficients.Continuation.integralRowsInOpenDetectEveryPrime' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3266/3272] Replayed CriticalEmbedding.Coefficients.Continuation.TangentCharacterDetection
+info: CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.lean:61:0: 'CriticalEmbedding.Coefficients.Continuation.realTangentRowDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.lean:62:0: 'CriticalEmbedding.Coefficients.Continuation.integralRowsSeparateAnglesAndTangentsInOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3267/3272] Replayed CriticalEmbedding.Incidence.AlgebraTargets
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3269/3272] Replayed CriticalEmbedding.Coefficients.Continuation.MasterTemplateElection
+warning: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean: imports `Mathlib.LinearAlgebra.Matrix.Integer` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:55:2: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:55:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:71:2: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:71:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:177:0: 'CriticalEmbedding.Coefficients.Continuation.commonMasterScalesInOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:178:0: 'CriticalEmbedding.Coefficients.Continuation.commonScalePublicSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:179:0: 'CriticalEmbedding.Coefficients.Continuation.commonScaleQuintupleFirst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:180:0: 'CriticalEmbedding.Coefficients.Continuation.commonScaleTripleFirsts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:181:0: 'CriticalEmbedding.Coefficients.Continuation.commonScaleFundedSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:182:0: 'CriticalEmbedding.Coefficients.Continuation.commonRationalTemplateDenominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:183:0: 'CriticalEmbedding.Coefficients.Continuation.electIntegralMasterTemplatesInOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean:184:0: 'CriticalEmbedding.Coefficients.Continuation.electMasterTemplatesInJointOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3270/3272] Replayed CriticalEmbedding.Coefficients.Continuation.ShiftHyperplaneElection
+info: CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean:75:0: 'CriticalEmbedding.Coefficients.Continuation.nonzeroLinearFormOpenDense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean:76:0: 'CriticalEmbedding.Coefficients.Continuation.existsAvoidingFiniteLinearZeros' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean:77:0: 'CriticalEmbedding.Coefficients.Continuation.existsDirectedShiftsWithNonzeroDenominators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [3271/3272] Replayed CriticalEmbedding.Coefficients.Continuation.CommonNumericalElection
+info: CriticalEmbedding/Coefficients/Continuation/CommonNumericalElection.lean:109:0: 'CriticalEmbedding.Coefficients.Continuation.commonNumericalElection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonNumericalElection.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionDirected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [3272/3272] Building CriticalEmbedding.Coefficients.Continuation.RestoredDirectedShifts (4.6s)
+warning: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean: imports `Mathlib.Topology.Algebra.Module.Equiv.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean:20:13: mod_cast has type
+  (0 : ℕ) < N₁
+but is expected to have type
+  (0 : ℝ) < oldBatchScale N₁ N₂ (Sum.inl val✝)
+error: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean:21:13: mod_cast has type
+  (0 : ℕ) < N₂
+but is expected to have type
+  (0 : ℝ) < oldBatchScale N₁ N₂ (Sum.inr val✝)
+info: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean:126:0: 'CriticalEmbedding.Coefficients.Continuation.oldBatchScale_pos' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean:127:0: 'CriticalEmbedding.Coefficients.Continuation.directedShiftScaleEquiv_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean:128:0: 'CriticalEmbedding.Coefficients.Continuation.restoredDirectedReading' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean:129:0: 'CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionRestored' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean:130:0: 'CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionRestoredDirected' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.RestoredDirectedShifts
+error: build failed

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.Coefficients.Continuation.MovingImageCounterexample"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "started_utc": "2026-12-04T21:16:25.706972+00:00",
+  "finished_utc": "2026-12-04T21:16:29.288584+00:00",
+  "exit_code": 1,
+  "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second12-MovingImageCounterexample.log",
+  "bytes": 4563
+}

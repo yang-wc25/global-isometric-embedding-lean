@@ -1,0 +1,15 @@
+{
+  "command": [
+    "lake",
+    "env",
+    ".lake/build/bin/cache",
+    "get",
+    "Mathlib.Probability.Moments.SubGaussian"
+  ],
+  "cwd": "/workspace/scratch/17c4b3643eda/vendor/mathlib",
+  "started_utc": "2026-12-04T20:33:35.972903+00:00",
+  "finished_utc": "2026-12-04T20:34:00.817888+00:00",
+  "exit_code": 0,
+  "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/cache-subgaussian.log",
+  "bytes": 732
+}

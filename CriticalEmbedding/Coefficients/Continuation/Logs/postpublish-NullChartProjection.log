@@ -1,0 +1,9 @@
+'CriticalEmbedding.Coefficients.Continuation.lowerDimensionalChartImageNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.nullOfCountableLowerDimensionalChartCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.existsAvoidingChartCoveredTests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

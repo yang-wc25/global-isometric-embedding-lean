@@ -1,0 +1,74 @@
+✖ [2183/2183] Building CriticalEmbedding.Coefficients.Continuation.MovingImageCounterexample (2.3s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:58:4: unsolved goals
+case neg
+i : Fin 20
+hi : ¬↑i < 19
+⊢ Continuous fun a => a
+error: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:66:4: unsolved goals
+case pos
+i : Fin 20
+hi : ¬↑i < 18
+hi' : ↑i < 19
+⊢ Continuous fun a => a
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:59:90: This simp argument is unused:
+  continuous_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [imageMatrix, imageWeights, hi, continuous_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:68:66: This simp argument is unused:
+  continuous_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [formMatrix, formWeights, hi, hi', continuous_const]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:85:8: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:85:19: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:93:8: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:93:19: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:123:4: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [v, imageWeights]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:128:8: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [v, formWeights]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:148:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.matrixFamilyContinuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:149:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.movingImageRanks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:150:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.strictNinetyPercentAtEveryParameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:151:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.arbitrarilySmallPositiveEigenvalue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean:152:0: 'CriticalEmbedding.Coefficients.Continuation.MovingImage.noUniformPositiveReadingFloor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.MovingImageCounterexample
+error: build failed

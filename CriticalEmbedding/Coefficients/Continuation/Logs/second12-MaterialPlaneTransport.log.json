@@ -1,0 +1,13 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.Coefficients.Continuation.MaterialPlaneTransport"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "started_utc": "2026-12-04T21:15:54.771238+00:00",
+  "finished_utc": "2026-12-04T21:16:01.061899+00:00",
+  "exit_code": 0,
+  "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second12-MaterialPlaneTransport.log",
+  "bytes": 1017
+}

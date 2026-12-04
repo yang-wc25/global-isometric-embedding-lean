@@ -1,0 +1,19 @@
+{
+  "session": 77105,
+  "observed_utc": "2026-12-04T21:13:34.396404+00:00",
+  "observation": "Command session inventory None; write_stdin returned Unknown process id 77105.",
+  "completed": [
+    {
+      "target": "MaterialCharacterSpan",
+      "exit_code": 1,
+      "log": "second11-MaterialCharacterSpan.log"
+    }
+  ],
+  "without_completion_receipt": [
+    "CommonNumericalElection"
+  ],
+  "not_started": [
+    "GlobalJetIncidence"
+  ],
+  "no_success_claim_for_interrupted_target": true
+}

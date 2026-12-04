@@ -59,6 +59,8 @@ if len(sys.argv) > 2:
     for name in snapshot['declarations']:
         assert name in found, name
         assert set(found[name]) <= allowed, (name, found[name])
-    receipt.update({'printed_theorems': len(snapshot['declarations']),
+    receipt.update({'printed_declarations': len(snapshot['declarations']),
+                    'printed_theorems': len(snapshot.get('theorems', snapshot['declarations'])),
+                    'printed_constructions': len(snapshot.get('constructions', [])),
                     'only_standard_axioms': True})
 print(json.dumps(receipt, indent=2))

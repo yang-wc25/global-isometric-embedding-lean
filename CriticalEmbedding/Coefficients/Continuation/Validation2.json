@@ -1,0 +1,1072 @@
+{
+  "base": "a622548cff0adda5733df925d97b6291a23ecfad",
+  "paper_sha": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "lean": "4.35.0",
+  "mathlib_sha": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "globalEmbedding_sha": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "proof_modules": 45,
+  "files": [
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/AffineGlobalJetFamily.lean",
+      "blob_sha": "d7084685f34e275f2b420ab9b7d16e5aad1feedc",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.affineGlobalField_joint_contMDiff",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.affineGlobalChartJets_eq_add",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.contDiffOn_affineGlobalChartJets",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_affineGlobalChartJets",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/AncillaryIncidenceNull.lean",
+      "blob_sha": "f14064543b49acddf286bbadcc618947b8d1e773",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.ancillaryIncidenceProjectionNull",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/AncillaryVerticalRank.lean",
+      "blob_sha": "373b1610572e4dc8d97eb441293ee12c70c178dc",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_of_ancillaryFixedJetLift",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.finrank_jointIncidence_of_ancillaryFixedParameters",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ChartScalarJet.lean",
+      "blob_sha": "a918bbac51d8436a5059352ee906ac07abf89f90",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.chartNamedScalarJets_apply",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.contDiffOn_chartNamedScalarJets",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_chartNamedScalarJets_fixed",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.chartNamedScalarJets_lift_preserving_mark",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ChartSprayIncidence.lean",
+      "blob_sha": "da7265fd1da20b2ea6e4a75339d417b747ce9662",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.chartSprayIncidenceProjectionNull",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/CommonNumericalElection.lean",
+      "blob_sha": "96336fab3d17cac216b4a51202dea94411fd9870",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.commonNumericalElection",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionDirected",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean",
+      "blob_sha": "e412025ea838674331812ce101a77116a6b33e15",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsCountableSmoothCutoffLibrary",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsCountableNamedMaskLayouts",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/DependentCommonElection.lean",
+      "blob_sha": "e904fa81c53c1af77fbcb5b51db15dfae02167f1",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.aeDependentMenuSections",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsCommonOldForDependentMenus",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean",
+      "blob_sha": "ba980c78c2f51585e59ad0c839901268db62ec5a",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.boundedIndependentLowerTail",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsCommonIndependentDetections",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean",
+      "blob_sha": "26bf1e528a770023a896f1edf8d4fc029d9644dc",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.rowReadoutSurjective",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.rowReadoutFiberCard",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.uniformDotReadoutReal",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.rowDetectionIndicator_apply",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.uniformRowDetectionMean",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.iIndepUniformRowDetection",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.zmodUniformArrayDetectionMean",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean",
+      "blob_sha": "5d699871dc2d7baa290758eccdd5b0eac7f77dc9",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.isOpenNonzeroRowMinor",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.denseNonzeroRowMinor",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.fullSparkRowsOpenDense",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasChartRank.lean",
+      "blob_sha": "d8adac9c930d4b454de7bf6cfa04674153351ff9",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasChartJets",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean",
+      "blob_sha": "bb42381ecbe35acfe0f79d866e5422993f7c1989",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartField",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartJets",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean",
+      "blob_sha": "85284379fe7e11be4367371bbf07f0143c868634",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.exists_linear_globalAtlasJetAt",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasJetAt",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsGlobalSubmersiveJetAtlas",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/GlobalJetIncidence.lean",
+      "blob_sha": "e47e126c9501b423f1c539622de6f65139a522c0",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.globalAtlasCoordinates",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.globalAtlasIncidenceProjectionNull",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.lean",
+      "blob_sha": "dcfd536ac1f05753dbc96ae2d88861bf7bb2c55b",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.uniformRowsZeroOnSubset",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsUniformArrayFewZeroRows",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.secondBatchUnionBudget",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsLargePrimeResidueArray",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ManifoldSmallCoupling.lean",
+      "blob_sha": "d783eaa643779e643407935c338666db26e92d23",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.manifoldSmallCouplingOn",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.globalMeasuredFiniteJetAvailability",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MaskedKernelFloor.lean",
+      "blob_sha": "ac474f5792a88061c27ac71509b131bfd1c7d482",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.enoughNonzeroMasks",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.maskedSquareSum_pos",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.compactMaskedKernelFloor",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean",
+      "blob_sha": "3afeb88250a1530d97c1443b812674e28dddb345",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.commonMasterScalesInOpen",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.commonScalePublicSum",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.commonScaleQuintupleFirst",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.commonScaleTripleFirsts",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.commonScaleFundedSquare",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.commonRationalTemplateDenominator",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.electIntegralMasterTemplatesInOpen",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.electMasterTemplatesInJointOpen",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MaterialCharacterDualImage.lean",
+      "blob_sha": "6c2cb224f962e2c41154d4a0a8e948769c2cc8d5",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.coordinateCovectorSpanIsDualImage",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.materialCharacterDualImage",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.materialCharacterFinrank",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MaterialCharacterSpan.lean",
+      "blob_sha": "fec3a22dd41e1bfe8d78bbd0ee719b3486f2675f",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.spanRowsOfDetNeZero",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.materialCharacterSpan",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MaterialPlaneTransport.lean",
+      "blob_sha": "517ab4bd1f9eb3a0baeaa620d0d2dcee3cf812a4",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.materialGramCongruence",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.materialGramCongruenceIff",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.orthogonalFixedGramEquationIff",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsAmbientMaterialPlaneIsometry",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/MovingImageCounterexample.lean",
+      "blob_sha": "767c3f3fcf27ded099711220d2becc0639a72bf0",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.MovingImage.matrixFamilyContinuous",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.MovingImage.movingImageRanks",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.MovingImage.strictNinetyPercentAtEveryParameter",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.MovingImage.arbitrarilySmallPositiveEigenvalue",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.MovingImage.noUniformPositiveEigenvalueFloor",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean",
+      "blob_sha": "78d455a77596b52515fb2fa95d6d67ffddec5591",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.physicalIntegerCharacter",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.mfderiv_physicalCharacterLift",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.mfderiv_integerSlowReading",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.physicalReadingsSeparatePhases",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.physicalReadingsDetectMaterialDirection",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean",
+      "blob_sha": "8bd29347be6065900e47fee5bcbb536f96e8a262",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.normalizedCopyMask_spec",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsPreselectedNormalizedCopyPartitions",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PreselectedSelectorPlateau.lean",
+      "blob_sha": "12cfa49a04fd018d2856b4ba2b4dc784286a122e",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsPreselectedActualSelectorPlateaus",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PreselectedSiteCutoffs.lean",
+      "blob_sha": "b55ec2315d1a2fb723bba06595515ebf50e8ff8f",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsPreselectedIncidenceSiteCutoffs",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsPreselectedDetectableColoredSites",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean",
+      "blob_sha": "6c967724a2278bd79db9b2cd3b1909a5d5a4cb93",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.detectionCard_le_of_rowEmbedding",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.firstBatchDetectsAwayFromMinorProduct",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.allPrimeDetectionOfTwoBatches",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean",
+      "blob_sha": "661e34d9cf50110d77d9ff6c1fc9fbd8524fe322",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.fewZeroRowsOfFullSpark",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.rowMinorProduct_ne_zero",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.fewZeroRowsAwayFromMinorProduct",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.rowMinorPrimeFactors",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.lean",
+      "blob_sha": "9d04dd928a3bb3d004f22f3c391cd4951b85d4b4",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.primeResidueFullSparkInOpen",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/RestoredDirectedShifts.lean",
+      "blob_sha": "568b71c414e6d2e501ea5b4272c15ae8b0831cc2",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.oldBatchScale_pos",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.directedShiftScaleEquiv_apply",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.restoredDirectedReading",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionRestored",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionRestoredDirected",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SelectorCoupling.lean",
+      "blob_sha": "860446da84f2784efa8fa583cad4c84cdcc2b7be",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.selectorCouplingMap_apply",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.contMDiffOn_selectorCoupling",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.selectorMeasuringSystemOn",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SelectorJetElection.lean",
+      "blob_sha": "c9cf2913a481aa0dad4e0ff44122e144e1cd3ce4",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsPositiveSelectorCouplingWithGlobalJets",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SelectorPlateau.lean",
+      "blob_sha": "89585ce627374df7798dc66af344b1af59477f95",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.selectorColorReading_eventuallyEq",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.actualSelectorPlateau_mfderiv",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.actualSelectorPlateau_chartJets",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ShiftHyperplaneElection.lean",
+      "blob_sha": "af674c7c1467a606be63329631c36e67cf167aee",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.nonzeroLinearFormOpenDense",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsAvoidingFiniteLinearZeros",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsDirectedShiftsWithNonzeroDenominators",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SiteAmplitudeCoupling.lean",
+      "blob_sha": "bb84a49fc8b443196f4195a079092a885fcb3e4b",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.sum_siteAmplitude_mul",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.selectorCoupling_groupedByColorReceiver",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.selectorCoupling_groupedByReceiver",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean",
+      "blob_sha": "06e1605e82a2086144f6d13a21ab4dd33ef4a574",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.smallPrimeMeanAndUnionBudget",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean",
+      "blob_sha": "1300703bf19ed74b0406bb8f3d33be2cc60c01e9",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.rowDetectionSum_eq_card",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsSmallPrimeResidueArray",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SmoothSelectorAvailability.lean",
+      "blob_sha": "b5c1bc365e445ea1ead6e1ffa19bfdeaedb85e4b",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.smoothSelectorAvailability",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.lean",
+      "blob_sha": "52d2736e5a15625cbdc23bf2e3d6fb83d0bcb21c",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.realTangentRowDetection",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.integralRowsSeparateAnglesAndTangentsInOpen",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean",
+      "blob_sha": "236cfc9cebf5c7de2e2d6a5dfa8a5da607c37711",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.integerRowCharacter_apply",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.residueCircleMap_injective",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.residueCircleMap_surjective_on_torsion",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.residueCircleMap_dot",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.primeTorsionCharacterDetection",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.finiteOrderCharacterDetection",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean",
+      "blob_sha": "5878faa81cd9da043623e47fc944d9b26c510e73",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.integerRowCharacter_matrix_mul",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.integerMinorAnnihilates",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsBinaryNullVectorOfFewRows",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.circleCharacterDetection",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.torusCharacterSeparation",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean",
+      "blob_sha": "491191b34b246c7c1245f380a6369b26dc47acf4",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.detectionCard_reindex",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.integerFullSparkOfScaledRows",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.integralRowsInOpenDetectEveryPrime",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/VariableLengthMenus.lean",
+      "blob_sha": "c64ddffa1558caa1b818f21e21c93b3562ae2783",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.countableTaggedMenus",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.existsVariableLengthSiteMenu",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/VerticalFiberCodimension.lean",
+      "blob_sha": "d221da6c8b960bb58312680cf2c2abf6a108e21b",
+      "queries": [
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.verticalRank_of_tangentFiberCodimension",
+          "kind": "theorem"
+        },
+        {
+          "name": "CriticalEmbedding.Coefficients.Continuation.finrank_pullback_of_tangentFiberCodimension",
+          "kind": "theorem"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SecondAll.lean",
+      "blob_sha": "61017fa7113cc9720842848c3ada34643a2ee14f",
+      "queries": []
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SecondAxioms.lean",
+      "blob_sha": "4fb1b66ca5d99046dade2c77b4e044e534ad6bc5",
+      "queries": []
+    }
+  ],
+  "declarations": [
+    "CriticalEmbedding.Coefficients.Continuation.affineGlobalField_joint_contMDiff",
+    "CriticalEmbedding.Coefficients.Continuation.affineGlobalChartJets_eq_add",
+    "CriticalEmbedding.Coefficients.Continuation.contDiffOn_affineGlobalChartJets",
+    "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_affineGlobalChartJets",
+    "CriticalEmbedding.Coefficients.Continuation.ancillaryIncidenceProjectionNull",
+    "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_of_ancillaryFixedJetLift",
+    "CriticalEmbedding.Coefficients.Continuation.finrank_jointIncidence_of_ancillaryFixedParameters",
+    "CriticalEmbedding.Coefficients.Continuation.chartNamedScalarJets_apply",
+    "CriticalEmbedding.Coefficients.Continuation.contDiffOn_chartNamedScalarJets",
+    "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_chartNamedScalarJets_fixed",
+    "CriticalEmbedding.Coefficients.Continuation.chartNamedScalarJets_lift_preserving_mark",
+    "CriticalEmbedding.Coefficients.Continuation.chartSprayIncidenceProjectionNull",
+    "CriticalEmbedding.Coefficients.Continuation.commonNumericalElection",
+    "CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionDirected",
+    "CriticalEmbedding.Coefficients.Continuation.existsCountableSmoothCutoffLibrary",
+    "CriticalEmbedding.Coefficients.Continuation.existsCountableNamedMaskLayouts",
+    "CriticalEmbedding.Coefficients.Continuation.aeDependentMenuSections",
+    "CriticalEmbedding.Coefficients.Continuation.existsCommonOldForDependentMenus",
+    "CriticalEmbedding.Coefficients.Continuation.boundedIndependentLowerTail",
+    "CriticalEmbedding.Coefficients.Continuation.existsCommonIndependentDetections",
+    "CriticalEmbedding.Coefficients.Continuation.rowReadoutSurjective",
+    "CriticalEmbedding.Coefficients.Continuation.rowReadoutFiberCard",
+    "CriticalEmbedding.Coefficients.Continuation.uniformDotReadoutReal",
+    "CriticalEmbedding.Coefficients.Continuation.rowDetectionIndicator_apply",
+    "CriticalEmbedding.Coefficients.Continuation.uniformRowDetectionMean",
+    "CriticalEmbedding.Coefficients.Continuation.iIndepUniformRowDetection",
+    "CriticalEmbedding.Coefficients.Continuation.zmodUniformArrayDetectionMean",
+    "CriticalEmbedding.Coefficients.Continuation.isOpenNonzeroRowMinor",
+    "CriticalEmbedding.Coefficients.Continuation.denseNonzeroRowMinor",
+    "CriticalEmbedding.Coefficients.Continuation.fullSparkRowsOpenDense",
+    "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasChartJets",
+    "CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartField",
+    "CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartJets",
+    "CriticalEmbedding.Coefficients.Continuation.exists_linear_globalAtlasJetAt",
+    "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasJetAt",
+    "CriticalEmbedding.Coefficients.Continuation.existsGlobalSubmersiveJetAtlas",
+    "CriticalEmbedding.Coefficients.Continuation.globalAtlasCoordinates",
+    "CriticalEmbedding.Coefficients.Continuation.globalAtlasIncidenceProjectionNull",
+    "CriticalEmbedding.Coefficients.Continuation.uniformRowsZeroOnSubset",
+    "CriticalEmbedding.Coefficients.Continuation.existsUniformArrayFewZeroRows",
+    "CriticalEmbedding.Coefficients.Continuation.secondBatchUnionBudget",
+    "CriticalEmbedding.Coefficients.Continuation.existsLargePrimeResidueArray",
+    "CriticalEmbedding.Coefficients.Continuation.manifoldSmallCouplingOn",
+    "CriticalEmbedding.Coefficients.Continuation.globalMeasuredFiniteJetAvailability",
+    "CriticalEmbedding.Coefficients.Continuation.enoughNonzeroMasks",
+    "CriticalEmbedding.Coefficients.Continuation.maskedSquareSum_pos",
+    "CriticalEmbedding.Coefficients.Continuation.compactMaskedKernelFloor",
+    "CriticalEmbedding.Coefficients.Continuation.commonMasterScalesInOpen",
+    "CriticalEmbedding.Coefficients.Continuation.commonScalePublicSum",
+    "CriticalEmbedding.Coefficients.Continuation.commonScaleQuintupleFirst",
+    "CriticalEmbedding.Coefficients.Continuation.commonScaleTripleFirsts",
+    "CriticalEmbedding.Coefficients.Continuation.commonScaleFundedSquare",
+    "CriticalEmbedding.Coefficients.Continuation.commonRationalTemplateDenominator",
+    "CriticalEmbedding.Coefficients.Continuation.electIntegralMasterTemplatesInOpen",
+    "CriticalEmbedding.Coefficients.Continuation.electMasterTemplatesInJointOpen",
+    "CriticalEmbedding.Coefficients.Continuation.coordinateCovectorSpanIsDualImage",
+    "CriticalEmbedding.Coefficients.Continuation.materialCharacterDualImage",
+    "CriticalEmbedding.Coefficients.Continuation.materialCharacterFinrank",
+    "CriticalEmbedding.Coefficients.Continuation.spanRowsOfDetNeZero",
+    "CriticalEmbedding.Coefficients.Continuation.materialCharacterSpan",
+    "CriticalEmbedding.Coefficients.Continuation.materialGramCongruence",
+    "CriticalEmbedding.Coefficients.Continuation.materialGramCongruenceIff",
+    "CriticalEmbedding.Coefficients.Continuation.orthogonalFixedGramEquationIff",
+    "CriticalEmbedding.Coefficients.Continuation.existsAmbientMaterialPlaneIsometry",
+    "CriticalEmbedding.Coefficients.Continuation.MovingImage.matrixFamilyContinuous",
+    "CriticalEmbedding.Coefficients.Continuation.MovingImage.movingImageRanks",
+    "CriticalEmbedding.Coefficients.Continuation.MovingImage.strictNinetyPercentAtEveryParameter",
+    "CriticalEmbedding.Coefficients.Continuation.MovingImage.arbitrarilySmallPositiveEigenvalue",
+    "CriticalEmbedding.Coefficients.Continuation.MovingImage.noUniformPositiveEigenvalueFloor",
+    "CriticalEmbedding.Coefficients.Continuation.physicalIntegerCharacter",
+    "CriticalEmbedding.Coefficients.Continuation.mfderiv_physicalCharacterLift",
+    "CriticalEmbedding.Coefficients.Continuation.mfderiv_integerSlowReading",
+    "CriticalEmbedding.Coefficients.Continuation.physicalReadingsSeparatePhases",
+    "CriticalEmbedding.Coefficients.Continuation.physicalReadingsDetectMaterialDirection",
+    "CriticalEmbedding.Coefficients.Continuation.normalizedCopyMask_spec",
+    "CriticalEmbedding.Coefficients.Continuation.existsPreselectedNormalizedCopyPartitions",
+    "CriticalEmbedding.Coefficients.Continuation.existsPreselectedActualSelectorPlateaus",
+    "CriticalEmbedding.Coefficients.Continuation.existsPreselectedIncidenceSiteCutoffs",
+    "CriticalEmbedding.Coefficients.Continuation.existsPreselectedDetectableColoredSites",
+    "CriticalEmbedding.Coefficients.Continuation.detectionCard_le_of_rowEmbedding",
+    "CriticalEmbedding.Coefficients.Continuation.firstBatchDetectsAwayFromMinorProduct",
+    "CriticalEmbedding.Coefficients.Continuation.allPrimeDetectionOfTwoBatches",
+    "CriticalEmbedding.Coefficients.Continuation.fewZeroRowsOfFullSpark",
+    "CriticalEmbedding.Coefficients.Continuation.rowMinorProduct_ne_zero",
+    "CriticalEmbedding.Coefficients.Continuation.fewZeroRowsAwayFromMinorProduct",
+    "CriticalEmbedding.Coefficients.Continuation.rowMinorPrimeFactors",
+    "CriticalEmbedding.Coefficients.Continuation.primeResidueFullSparkInOpen",
+    "CriticalEmbedding.Coefficients.Continuation.oldBatchScale_pos",
+    "CriticalEmbedding.Coefficients.Continuation.directedShiftScaleEquiv_apply",
+    "CriticalEmbedding.Coefficients.Continuation.restoredDirectedReading",
+    "CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionRestored",
+    "CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionRestoredDirected",
+    "CriticalEmbedding.Coefficients.Continuation.selectorCouplingMap_apply",
+    "CriticalEmbedding.Coefficients.Continuation.contMDiffOn_selectorCoupling",
+    "CriticalEmbedding.Coefficients.Continuation.selectorMeasuringSystemOn",
+    "CriticalEmbedding.Coefficients.Continuation.existsPositiveSelectorCouplingWithGlobalJets",
+    "CriticalEmbedding.Coefficients.Continuation.selectorColorReading_eventuallyEq",
+    "CriticalEmbedding.Coefficients.Continuation.actualSelectorPlateau_mfderiv",
+    "CriticalEmbedding.Coefficients.Continuation.actualSelectorPlateau_chartJets",
+    "CriticalEmbedding.Coefficients.Continuation.nonzeroLinearFormOpenDense",
+    "CriticalEmbedding.Coefficients.Continuation.existsAvoidingFiniteLinearZeros",
+    "CriticalEmbedding.Coefficients.Continuation.existsDirectedShiftsWithNonzeroDenominators",
+    "CriticalEmbedding.Coefficients.Continuation.sum_siteAmplitude_mul",
+    "CriticalEmbedding.Coefficients.Continuation.selectorCoupling_groupedByColorReceiver",
+    "CriticalEmbedding.Coefficients.Continuation.selectorCoupling_groupedByReceiver",
+    "CriticalEmbedding.Coefficients.Continuation.smallPrimeMeanAndUnionBudget",
+    "CriticalEmbedding.Coefficients.Continuation.rowDetectionSum_eq_card",
+    "CriticalEmbedding.Coefficients.Continuation.existsSmallPrimeResidueArray",
+    "CriticalEmbedding.Coefficients.Continuation.smoothSelectorAvailability",
+    "CriticalEmbedding.Coefficients.Continuation.realTangentRowDetection",
+    "CriticalEmbedding.Coefficients.Continuation.integralRowsSeparateAnglesAndTangentsInOpen",
+    "CriticalEmbedding.Coefficients.Continuation.integerRowCharacter_apply",
+    "CriticalEmbedding.Coefficients.Continuation.residueCircleMap_injective",
+    "CriticalEmbedding.Coefficients.Continuation.residueCircleMap_surjective_on_torsion",
+    "CriticalEmbedding.Coefficients.Continuation.residueCircleMap_dot",
+    "CriticalEmbedding.Coefficients.Continuation.primeTorsionCharacterDetection",
+    "CriticalEmbedding.Coefficients.Continuation.finiteOrderCharacterDetection",
+    "CriticalEmbedding.Coefficients.Continuation.integerRowCharacter_matrix_mul",
+    "CriticalEmbedding.Coefficients.Continuation.integerMinorAnnihilates",
+    "CriticalEmbedding.Coefficients.Continuation.existsBinaryNullVectorOfFewRows",
+    "CriticalEmbedding.Coefficients.Continuation.circleCharacterDetection",
+    "CriticalEmbedding.Coefficients.Continuation.torusCharacterSeparation",
+    "CriticalEmbedding.Coefficients.Continuation.detectionCard_reindex",
+    "CriticalEmbedding.Coefficients.Continuation.integerFullSparkOfScaledRows",
+    "CriticalEmbedding.Coefficients.Continuation.integralRowsInOpenDetectEveryPrime",
+    "CriticalEmbedding.Coefficients.Continuation.countableTaggedMenus",
+    "CriticalEmbedding.Coefficients.Continuation.existsVariableLengthSiteMenu",
+    "CriticalEmbedding.Coefficients.Continuation.verticalRank_of_tangentFiberCodimension",
+    "CriticalEmbedding.Coefficients.Continuation.finrank_pullback_of_tangentFiberCodimension"
+  ],
+  "theorems": [
+    "CriticalEmbedding.Coefficients.Continuation.affineGlobalField_joint_contMDiff",
+    "CriticalEmbedding.Coefficients.Continuation.affineGlobalChartJets_eq_add",
+    "CriticalEmbedding.Coefficients.Continuation.contDiffOn_affineGlobalChartJets",
+    "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_affineGlobalChartJets",
+    "CriticalEmbedding.Coefficients.Continuation.ancillaryIncidenceProjectionNull",
+    "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_of_ancillaryFixedJetLift",
+    "CriticalEmbedding.Coefficients.Continuation.finrank_jointIncidence_of_ancillaryFixedParameters",
+    "CriticalEmbedding.Coefficients.Continuation.chartNamedScalarJets_apply",
+    "CriticalEmbedding.Coefficients.Continuation.contDiffOn_chartNamedScalarJets",
+    "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_chartNamedScalarJets_fixed",
+    "CriticalEmbedding.Coefficients.Continuation.chartNamedScalarJets_lift_preserving_mark",
+    "CriticalEmbedding.Coefficients.Continuation.chartSprayIncidenceProjectionNull",
+    "CriticalEmbedding.Coefficients.Continuation.commonNumericalElection",
+    "CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionDirected",
+    "CriticalEmbedding.Coefficients.Continuation.existsCountableSmoothCutoffLibrary",
+    "CriticalEmbedding.Coefficients.Continuation.existsCountableNamedMaskLayouts",
+    "CriticalEmbedding.Coefficients.Continuation.aeDependentMenuSections",
+    "CriticalEmbedding.Coefficients.Continuation.existsCommonOldForDependentMenus",
+    "CriticalEmbedding.Coefficients.Continuation.boundedIndependentLowerTail",
+    "CriticalEmbedding.Coefficients.Continuation.existsCommonIndependentDetections",
+    "CriticalEmbedding.Coefficients.Continuation.rowReadoutSurjective",
+    "CriticalEmbedding.Coefficients.Continuation.rowReadoutFiberCard",
+    "CriticalEmbedding.Coefficients.Continuation.uniformDotReadoutReal",
+    "CriticalEmbedding.Coefficients.Continuation.rowDetectionIndicator_apply",
+    "CriticalEmbedding.Coefficients.Continuation.uniformRowDetectionMean",
+    "CriticalEmbedding.Coefficients.Continuation.iIndepUniformRowDetection",
+    "CriticalEmbedding.Coefficients.Continuation.zmodUniformArrayDetectionMean",
+    "CriticalEmbedding.Coefficients.Continuation.isOpenNonzeroRowMinor",
+    "CriticalEmbedding.Coefficients.Continuation.denseNonzeroRowMinor",
+    "CriticalEmbedding.Coefficients.Continuation.fullSparkRowsOpenDense",
+    "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasChartJets",
+    "CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartField",
+    "CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartJets",
+    "CriticalEmbedding.Coefficients.Continuation.exists_linear_globalAtlasJetAt",
+    "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasJetAt",
+    "CriticalEmbedding.Coefficients.Continuation.existsGlobalSubmersiveJetAtlas",
+    "CriticalEmbedding.Coefficients.Continuation.globalAtlasIncidenceProjectionNull",
+    "CriticalEmbedding.Coefficients.Continuation.uniformRowsZeroOnSubset",
+    "CriticalEmbedding.Coefficients.Continuation.existsUniformArrayFewZeroRows",
+    "CriticalEmbedding.Coefficients.Continuation.secondBatchUnionBudget",
+    "CriticalEmbedding.Coefficients.Continuation.existsLargePrimeResidueArray",
+    "CriticalEmbedding.Coefficients.Continuation.manifoldSmallCouplingOn",
+    "CriticalEmbedding.Coefficients.Continuation.globalMeasuredFiniteJetAvailability",
+    "CriticalEmbedding.Coefficients.Continuation.enoughNonzeroMasks",
+    "CriticalEmbedding.Coefficients.Continuation.maskedSquareSum_pos",
+    "CriticalEmbedding.Coefficients.Continuation.compactMaskedKernelFloor",
+    "CriticalEmbedding.Coefficients.Continuation.commonMasterScalesInOpen",
+    "CriticalEmbedding.Coefficients.Continuation.commonScalePublicSum",
+    "CriticalEmbedding.Coefficients.Continuation.commonScaleQuintupleFirst",
+    "CriticalEmbedding.Coefficients.Continuation.commonScaleTripleFirsts",
+    "CriticalEmbedding.Coefficients.Continuation.commonScaleFundedSquare",
+    "CriticalEmbedding.Coefficients.Continuation.commonRationalTemplateDenominator",
+    "CriticalEmbedding.Coefficients.Continuation.electIntegralMasterTemplatesInOpen",
+    "CriticalEmbedding.Coefficients.Continuation.electMasterTemplatesInJointOpen",
+    "CriticalEmbedding.Coefficients.Continuation.coordinateCovectorSpanIsDualImage",
+    "CriticalEmbedding.Coefficients.Continuation.materialCharacterDualImage",
+    "CriticalEmbedding.Coefficients.Continuation.materialCharacterFinrank",
+    "CriticalEmbedding.Coefficients.Continuation.spanRowsOfDetNeZero",
+    "CriticalEmbedding.Coefficients.Continuation.materialCharacterSpan",
+    "CriticalEmbedding.Coefficients.Continuation.materialGramCongruence",
+    "CriticalEmbedding.Coefficients.Continuation.materialGramCongruenceIff",
+    "CriticalEmbedding.Coefficients.Continuation.orthogonalFixedGramEquationIff",
+    "CriticalEmbedding.Coefficients.Continuation.existsAmbientMaterialPlaneIsometry",
+    "CriticalEmbedding.Coefficients.Continuation.MovingImage.matrixFamilyContinuous",
+    "CriticalEmbedding.Coefficients.Continuation.MovingImage.movingImageRanks",
+    "CriticalEmbedding.Coefficients.Continuation.MovingImage.strictNinetyPercentAtEveryParameter",
+    "CriticalEmbedding.Coefficients.Continuation.MovingImage.arbitrarilySmallPositiveEigenvalue",
+    "CriticalEmbedding.Coefficients.Continuation.MovingImage.noUniformPositiveEigenvalueFloor",
+    "CriticalEmbedding.Coefficients.Continuation.physicalIntegerCharacter",
+    "CriticalEmbedding.Coefficients.Continuation.mfderiv_physicalCharacterLift",
+    "CriticalEmbedding.Coefficients.Continuation.mfderiv_integerSlowReading",
+    "CriticalEmbedding.Coefficients.Continuation.physicalReadingsSeparatePhases",
+    "CriticalEmbedding.Coefficients.Continuation.physicalReadingsDetectMaterialDirection",
+    "CriticalEmbedding.Coefficients.Continuation.normalizedCopyMask_spec",
+    "CriticalEmbedding.Coefficients.Continuation.existsPreselectedNormalizedCopyPartitions",
+    "CriticalEmbedding.Coefficients.Continuation.existsPreselectedActualSelectorPlateaus",
+    "CriticalEmbedding.Coefficients.Continuation.existsPreselectedIncidenceSiteCutoffs",
+    "CriticalEmbedding.Coefficients.Continuation.existsPreselectedDetectableColoredSites",
+    "CriticalEmbedding.Coefficients.Continuation.detectionCard_le_of_rowEmbedding",
+    "CriticalEmbedding.Coefficients.Continuation.firstBatchDetectsAwayFromMinorProduct",
+    "CriticalEmbedding.Coefficients.Continuation.allPrimeDetectionOfTwoBatches",
+    "CriticalEmbedding.Coefficients.Continuation.fewZeroRowsOfFullSpark",
+    "CriticalEmbedding.Coefficients.Continuation.rowMinorProduct_ne_zero",
+    "CriticalEmbedding.Coefficients.Continuation.fewZeroRowsAwayFromMinorProduct",
+    "CriticalEmbedding.Coefficients.Continuation.rowMinorPrimeFactors",
+    "CriticalEmbedding.Coefficients.Continuation.primeResidueFullSparkInOpen",
+    "CriticalEmbedding.Coefficients.Continuation.oldBatchScale_pos",
+    "CriticalEmbedding.Coefficients.Continuation.directedShiftScaleEquiv_apply",
+    "CriticalEmbedding.Coefficients.Continuation.restoredDirectedReading",
+    "CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionRestored",
+    "CriticalEmbedding.Coefficients.Continuation.commonNumericalElectionRestoredDirected",
+    "CriticalEmbedding.Coefficients.Continuation.selectorCouplingMap_apply",
+    "CriticalEmbedding.Coefficients.Continuation.contMDiffOn_selectorCoupling",
+    "CriticalEmbedding.Coefficients.Continuation.selectorMeasuringSystemOn",
+    "CriticalEmbedding.Coefficients.Continuation.existsPositiveSelectorCouplingWithGlobalJets",
+    "CriticalEmbedding.Coefficients.Continuation.selectorColorReading_eventuallyEq",
+    "CriticalEmbedding.Coefficients.Continuation.actualSelectorPlateau_mfderiv",
+    "CriticalEmbedding.Coefficients.Continuation.actualSelectorPlateau_chartJets",
+    "CriticalEmbedding.Coefficients.Continuation.nonzeroLinearFormOpenDense",
+    "CriticalEmbedding.Coefficients.Continuation.existsAvoidingFiniteLinearZeros",
+    "CriticalEmbedding.Coefficients.Continuation.existsDirectedShiftsWithNonzeroDenominators",
+    "CriticalEmbedding.Coefficients.Continuation.sum_siteAmplitude_mul",
+    "CriticalEmbedding.Coefficients.Continuation.selectorCoupling_groupedByColorReceiver",
+    "CriticalEmbedding.Coefficients.Continuation.selectorCoupling_groupedByReceiver",
+    "CriticalEmbedding.Coefficients.Continuation.smallPrimeMeanAndUnionBudget",
+    "CriticalEmbedding.Coefficients.Continuation.rowDetectionSum_eq_card",
+    "CriticalEmbedding.Coefficients.Continuation.existsSmallPrimeResidueArray",
+    "CriticalEmbedding.Coefficients.Continuation.smoothSelectorAvailability",
+    "CriticalEmbedding.Coefficients.Continuation.realTangentRowDetection",
+    "CriticalEmbedding.Coefficients.Continuation.integralRowsSeparateAnglesAndTangentsInOpen",
+    "CriticalEmbedding.Coefficients.Continuation.integerRowCharacter_apply",
+    "CriticalEmbedding.Coefficients.Continuation.residueCircleMap_injective",
+    "CriticalEmbedding.Coefficients.Continuation.residueCircleMap_surjective_on_torsion",
+    "CriticalEmbedding.Coefficients.Continuation.residueCircleMap_dot",
+    "CriticalEmbedding.Coefficients.Continuation.primeTorsionCharacterDetection",
+    "CriticalEmbedding.Coefficients.Continuation.finiteOrderCharacterDetection",
+    "CriticalEmbedding.Coefficients.Continuation.integerRowCharacter_matrix_mul",
+    "CriticalEmbedding.Coefficients.Continuation.integerMinorAnnihilates",
+    "CriticalEmbedding.Coefficients.Continuation.existsBinaryNullVectorOfFewRows",
+    "CriticalEmbedding.Coefficients.Continuation.circleCharacterDetection",
+    "CriticalEmbedding.Coefficients.Continuation.torusCharacterSeparation",
+    "CriticalEmbedding.Coefficients.Continuation.detectionCard_reindex",
+    "CriticalEmbedding.Coefficients.Continuation.integerFullSparkOfScaledRows",
+    "CriticalEmbedding.Coefficients.Continuation.integralRowsInOpenDetectEveryPrime",
+    "CriticalEmbedding.Coefficients.Continuation.countableTaggedMenus",
+    "CriticalEmbedding.Coefficients.Continuation.existsVariableLengthSiteMenu",
+    "CriticalEmbedding.Coefficients.Continuation.verticalRank_of_tangentFiberCodimension",
+    "CriticalEmbedding.Coefficients.Continuation.finrank_pullback_of_tangentFiberCodimension"
+  ],
+  "constructions": [
+    "CriticalEmbedding.Coefficients.Continuation.globalAtlasCoordinates"
+  ],
+  "main_theorem_proved": false,
+  "public_entry_modified": false
+}

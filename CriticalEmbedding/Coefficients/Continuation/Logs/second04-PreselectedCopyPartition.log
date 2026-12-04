@@ -1,0 +1,82 @@
+⚠ [2870/2872] Replayed CriticalEmbedding.Coefficients.Continuation.CountableCutoffLibrary
+warning: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:63:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:64:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:105:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:117:0: 'CriticalEmbedding.Coefficients.Continuation.existsCountableSmoothCutoffLibrary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CountableCutoffLibrary.lean:118:0: 'CriticalEmbedding.Coefficients.Continuation.existsCountableNamedMaskLayouts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2871/2872] Replayed CriticalEmbedding.Incidence.GoodCopyPartition
+warning: CriticalEmbedding/Incidence/GoodCopyPartition.lean: imports `Mathlib.Geometry.Manifold.PartitionOfUnity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2872/2872] Building CriticalEmbedding.Coefficients.Continuation.PreselectedCopyPartition (3.7s)
+warning: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean: imports `Mathlib.Topology.ShrinkingLemma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.setup.json --json
+warning: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean:75:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean:76:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean:78:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean:115:10: Type mismatch: After simplification, term
+  interior_subset (hnear hx)
+ has type
+  x ∈ {y | ∑ i, χ z i y = 1}
+but is expected to have type
+  ∑ i, ⟨χ z i, ⋯⟩ x = 1
+error: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean:117:35: Type mismatch: After simplification, term
+  h.right.right.left x
+ has type
+  @LE.le ℝ Real.instLE (∑ i, normalizedCopyMask (fun i => ↑((↑z).1 i)) (↑(↑z).2) i x) 1
+but is expected to have type
+  @LE.le ℝ Real.instLE (∑ i, ⟨χ z i, ⋯⟩ x) 1
+info: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean:123:0: 'CriticalEmbedding.Coefficients.Continuation.normalizedCopyMask_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PreselectedCopyPartition.lean:124:0: 'CriticalEmbedding.Coefficients.Continuation.existsPreselectedNormalizedCopyPartitions' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.PreselectedCopyPartition
+error: build failed

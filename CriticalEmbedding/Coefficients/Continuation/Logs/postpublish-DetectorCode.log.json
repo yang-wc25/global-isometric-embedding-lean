@@ -1,0 +1,16 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "CriticalEmbedding/Coefficients/Continuation/DetectorCode.lean"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "started_utc": "2026-12-04T20:26:04.053662+00:00",
+  "finished_utc": "2026-12-04T20:26:10.074667+00:00",
+  "exit_code": 0,
+  "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/postpublish-DetectorCode.log",
+  "bytes": 958
+}

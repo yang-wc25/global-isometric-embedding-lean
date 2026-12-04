@@ -1,0 +1,13 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.Coefficients.Continuation.ChartSprayIncidence"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "started_utc": "2026-12-04T20:36:22.779992+00:00",
+  "finished_utc": "2026-12-04T20:36:34.818367+00:00",
+  "exit_code": 1,
+  "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/second02-ChartSprayIncidence.log",
+  "bytes": 9259
+}

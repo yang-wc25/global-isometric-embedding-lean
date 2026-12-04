@@ -1,0 +1,104 @@
+⚠ [2861/2868] Replayed CriticalEmbedding.Incidence.FlagSecondJets
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Geometry.Manifold.BumpFunction` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.RingTheory.Finiteness.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FlagSecondJets.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2864/2868] Replayed CriticalEmbedding.Incidence.BoundaryConsistency
+warning: CriticalEmbedding/Incidence/BoundaryConsistency.lean: imports `Mathlib.Analysis.Calculus.LocalExtr.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/BoundaryConsistency.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2865/2868] Replayed CriticalEmbedding.Incidence.FiniteJetFamily
+warning: CriticalEmbedding/Incidence/FiniteJetFamily.lean: imports `Mathlib.Geometry.Manifold.Algebra.Monoid` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/FiniteJetFamily.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2866/2868] Built CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasParameter (20s)
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:63:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:124:0: 'CriticalEmbedding.Coefficients.Continuation.exists_linear_globalAtlasJetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:125:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_globalAtlasJetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasParameter.lean:126:0: 'CriticalEmbedding.Coefficients.Continuation.existsGlobalSubmersiveJetAtlas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2867/2868] Building CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasCharts (17s)
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.setup.json --json
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:25:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:47:34: unsolved goals
+E : Type u_1
+H : Type u_2
+M : Type u_3
+N : Type u_4
+X : Type u_5
+inst✝¹⁰ : NormedAddCommGroup E
+inst✝⁹ : NormedSpace ℝ E
+inst✝⁸ : FiniteDimensional ℝ E
+inst✝⁷ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁶ : TopologicalSpace M
+inst✝⁵ : ChartedSpace H M
+inst✝⁴ : Fintype N
+inst✝³ : T2Space M
+inst✝² : IsManifold I ∞ M
+inst✝¹ : NormedAddCommGroup X
+inst✝ : NormedSpace ℝ X
+A : FiniteJetAtlas I M
+base : X → M
+U : Set X
+hb : ContMDiffOn 𝓘(ℝ, X) I ∞ base U
+i : N
+P : Type (max (max u_3 u_4) u_1) := FiniteJetParameters A N
+this : Module.Finite ℝ P := finiteJetParameters_finite A
+b : Module.Basis (Fin (Module.finrank ℝ P)) ℝ P := Module.finBasis ℝ P
+c : Fin (Module.finrank ℝ P) → P →L[ℝ] ℝ := fun k => LinearMap.toContinuousLinearMap (b.coord k)
+S : Set (P × X) := univ ×ˢ U
+hs : ContDiffOn ℝ ∞ (fun z => ∑ k, (c k) z.1 * finiteJetField A (b k) i (base z.2)) S
+z : P × X
+a✝ : z ∈ S
+Q : FiniteJetParameters A N →L[ℝ] N → ℝ × (TangentSpace I (base z.2) →L[ℝ] ℝ)
+hQ : globalAtlasJetAt A (base z.2) = fun p => Q p
+L : P →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ (TangentSpace I (base z.2) →L[ℝ] ℝ) ∘SL ContinuousLinearMap.proj i ∘SL Q
+heval : ∀ (p : P), finiteJetField A p i (base z.2) = L p
+⊢ L z.1 = ∑ x, (b.repr z.1) x * L (b x)
+warning: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:47:72: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [c, Module.Basis.coord_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:73:21: Application type mismatch: The argument
+  HasFDerivAt.fderiv (HasFDerivAt.comp z.2 ?m.391 (hasFDerivAt_prodMk_right z.1 z.2))
+has type
+  fderiv ℝ (?m.389 ∘ fun f => (z.1, f)) z.2 = ?m.390 ∘SL ContinuousLinearMap.inr ℝ P X
+but is expected to have type
+  (globalAtlasChartJets A base z i).2 = (f z, (⇑(ContinuousLinearMap.precomp ℝ j) ∘ fun z => fderiv ℝ f z) z).2
+in the application
+  Prod.ext rfl (HasFDerivAt.fderiv (HasFDerivAt.comp z.2 ?m.391 (hasFDerivAt_prodMk_right z.1 z.2)))
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:75:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartField' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/GlobalJetAtlasCharts.lean:76:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_globalAtlasChartJets' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.GlobalJetAtlasCharts
+error: build failed

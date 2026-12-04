@@ -1,0 +1,63 @@
+✖ [2718/2719] Building CriticalEmbedding.Coefficients.Continuation.FiniteFieldDetection (3.5s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:56:4: Type mismatch: After simplification, term
+  rowReadoutFiberCard v hv s t
+ has type
+  @Eq ℕ (Fintype.card { x // x ⬝ᵥ v = s }) (Fintype.card { x // x ⬝ᵥ v = t })
+but is expected to have type
+  @Eq ℕ (Fintype.card ↑(fiber s)) (Fintype.card ↑(fiber t))
+error: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:52:34: unsolved goals
+I : Type u_1
+K : Type u_2
+inst✝⁴ : Fintype I
+inst✝³ : Field K
+inst✝² : Fintype K
+inst✝¹ : MeasurableSpace K
+inst✝ : MeasurableSingletonClass K
+v : I → K
+hv : v ≠ 0
+t : K
+fiber : K → Set (I → K) := fun y => {x | x ⬝ᵥ v = y}
+heq : ∀ (s : K), Fintype.card ↑(fiber s) = Fintype.card ↑(fiber t)
+htotal : Fintype.card (I → K) = Fintype.card K * Fintype.card ↑(fiber t)
+w : I → K
+hw : (fun x => x ⬝ᵥ v) w = t
+hne : Nonempty ↑(fiber t)
+hc : ↑(Fintype.card ↑(fiber t)) ≠ 0
+hq : ↑(Fintype.card K) ≠ 0
+⊢ ↑(Fintype.card ↑(fiber t)) * ↑(Fintype.card K) = (↑(Fintype.card K) * ↑(Fintype.card ↑(fiber t))).toReal
+warning: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:78:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.Continuation.rowDetectionIndicator_apply`:
+  [Fintype K]
+  [MeasurableSpace K]
+  [MeasurableSingletonClass K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype K] [MeasurableSpace K] [MeasurableSingletonClass K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:106:0: 'CriticalEmbedding.Coefficients.Continuation.rowReadoutSurjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:107:0: 'CriticalEmbedding.Coefficients.Continuation.rowReadoutFiberCard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:108:0: 'CriticalEmbedding.Coefficients.Continuation.uniformDotReadoutReal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:109:0: 'CriticalEmbedding.Coefficients.Continuation.rowDetectionIndicator_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.uniformRowDetectionMean' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:111:0: 'CriticalEmbedding.Coefficients.Continuation.iIndepUniformRowDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean:112:0: 'CriticalEmbedding.Coefficients.Continuation.zmodUniformArrayDetectionMean' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.FiniteFieldDetection
+error: build failed

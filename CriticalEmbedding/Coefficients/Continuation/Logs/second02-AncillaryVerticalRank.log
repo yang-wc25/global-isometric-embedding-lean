@@ -1,0 +1,8 @@
+ℹ [2102/2102] Built CriticalEmbedding.Coefficients.Continuation.AncillaryVerticalRank (3.5s)
+info: CriticalEmbedding/Coefficients/Continuation/AncillaryVerticalRank.lean:65:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_of_ancillaryFixedJetLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/AncillaryVerticalRank.lean:66:0: 'CriticalEmbedding.Coefficients.Continuation.finrank_jointIncidence_of_ancillaryFixedParameters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2102 jobs).

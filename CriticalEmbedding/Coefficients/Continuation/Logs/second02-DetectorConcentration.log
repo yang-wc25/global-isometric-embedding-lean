@@ -1,0 +1,80 @@
+✖ [3250/3250] Building CriticalEmbedding.Coefficients.Continuation.DetectorConcentration (5.9s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:30:54: failed to synthesize instance of type class
+  LE Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:30:56: failed to synthesize instance of type class
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:36:4: unsolved goals
+case e'_4
+Ω : Type u_1
+I : Type u_2
+inst✝² : MeasurableSpace Ω
+inst✝¹ : Fintype I
+μ : Measure Ω
+inst✝ : IsProbabilityMeasure μ
+X : I → Ω → ℝ
+hind : iIndepFun X μ
+hmeas : ∀ (i : I), AEMeasurable (X i) μ
+hbounded : ∀ (i : I), ∀ᵐ (ω : Ω) ∂μ, X i ω ∈ Icc 0 1
+τ : ℝ
+hτ : 0 ≤ τ
+Y : I → Ω → ℝ := fun i ω => ∫ (a : Ω), X i a ∂μ - X i ω
+hYind : iIndepFun Y μ
+i : I
+h : HasSubgaussianMGF (-fun ω => X i ω - ∫ (x : Ω), X i x ∂μ) ((‖1 - 0‖₊ / 2) ^ 2) μ
+⊢ sorry () = 1 / 4
+error: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:46:47: failed to synthesize instance of type class
+  LE Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:46:49: failed to synthesize instance of type class
+  OfNat Type 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+info: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:50:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:26:56: unsolved goals
+Ω : Type u_1
+I : Type u_2
+inst✝² : MeasurableSpace Ω
+inst✝¹ : Fintype I
+μ : Measure Ω
+inst✝ : IsProbabilityMeasure μ
+X : I → Ω → ℝ
+hind : iIndepFun X μ
+hmeas : ∀ (i : I), AEMeasurable (X i) μ
+hbounded : ∀ (i : I), ∀ᵐ (ω : Ω) ∂μ, X i ω ∈ Icc 0 1
+τ : ℝ
+hτ : 0 ≤ τ
+Y : I → Ω → ℝ := fun i ω => ∫ (a : Ω), X i a ∂μ - X i ω
+hYind : iIndepFun Y μ
+hYG : ∀ (i : I), HasSubgaussianMGF (Y i) sorry μ
+hsum : ∀ (ω : Ω), ∑ i, Y i ω = ∑ i, ∫ (a : Ω), X i a ∂μ - ∑ i, X i ω
+hset : {ω | ∑ i, X i ω ≤ ∑ i, ∫ (a : Ω), X i a ∂μ - τ} = {ω | τ ≤ ∑ i, Y i ω}
+H : μ.real {ω | τ ≤ ∑ i, Y i ω} ≤ Real.exp (-τ ^ 2 / (2 * ↑(∑ i, sorry)))
+⊢ -(τ ^ 2 * (↑(Fintype.card I))⁻¹ * 2) = τ ^ 2 * (↑(Fintype.card I))⁻¹ * (↑(sorry ()))⁻¹ * (-1 / 2)
+info: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:83:0: 'CriticalEmbedding.Coefficients.Continuation.boundedIndependentLowerTail' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean:84:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonIndependentDetections' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.DetectorConcentration
+error: build failed

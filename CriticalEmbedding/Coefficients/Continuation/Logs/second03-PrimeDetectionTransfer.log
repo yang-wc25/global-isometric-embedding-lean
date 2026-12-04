@@ -1,0 +1,22 @@
+✖ [1786/1796] Running Mathlib.Tactic.Omega
+error: no such file or directory (error code: 2)
+  file: /workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Tactic/Omega.lean
+✖ [1787/1796] Running CriticalEmbedding.Coefficients.Continuation.PrimeDetectionTransfer
+error: CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean: bad import 'Mathlib.Tactic.Omega'
+ℹ [1796/1796] Replayed CriticalEmbedding.Coefficients.Continuation.PrimeMinorDetection
+info: CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean:68:0: 'CriticalEmbedding.Coefficients.Continuation.fewZeroRowsOfFullSpark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean:69:0: 'CriticalEmbedding.Coefficients.Continuation.rowMinorProduct_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean:70:0: 'CriticalEmbedding.Coefficients.Continuation.fewZeroRowsAwayFromMinorProduct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean:71:0: 'CriticalEmbedding.Coefficients.Continuation.rowMinorPrimeFactors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- Mathlib.Tactic.Omega
+- CriticalEmbedding.Coefficients.Continuation.PrimeDetectionTransfer
+error: build failed

@@ -1,0 +1,40 @@
+✖ [1979/1979] Building CriticalEmbedding.Coefficients.Continuation.SmallPrimeBudget (3.8s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean:27:43: Type mismatch: After simplification, term
+  Real.add_one_le_exp 1
+ has type
+  1 + 1 ≤ Real.exp 1
+but is expected to have type
+  2 ≤ Real.exp 1
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instAdd ↦ 2
+  Real.instLE ↦ 2
+error: CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean:52:10: linarith failed to find a contradiction
+m n : ℕ
+hm : Nat.Prime m
+hsmall : m ≤ 100
+hn : 0 < n
+d : ℝ := 4 * ↑n * (1 - 1 / ↑m) - ↑(7 * n / 5)
+hnR : 0 < ↑n
+hL : ↑(7 * n / 5) * 5 ≤ 7 * ↑n
+hp : ↑(n / 20) * 20 ≤ ↑n
+hpN : ↑(n / 20) * 20 * ↑n ≤ ↑n * ↑n
+hmass₂ : 2 ≤ Real.exp 1
+hm₂ : 2 ≤ ↑m
+hhalf : 1 / 2 ≤ 1 - 1 / ↑m
+hd : 3 * ↑n / 5 ≤ d
+c : ℝ
+hc : ↑m ≤ Real.exp c
+hbill : ↑(n / 20) * c * (2 * ↑n) < d ^ 2
+hh : ↑(n / 20) * c < d ^ 2 / (2 * ↑n)
+a✝ : 0 ≤ ↑(n / 20) * c + -d ^ 2 / (2 * ↑n)
+⊢ False
+failed
+info: CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean:73:0: 'CriticalEmbedding.Coefficients.Continuation.smallPrimeMeanAndUnionBudget' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.SmallPrimeBudget
+error: build failed

@@ -1,0 +1,6 @@
+'CriticalEmbedding.Coefficients.Continuation.simultaneousDetectorZerosNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.commonCodeOnCountablyManyDetectorHosts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
