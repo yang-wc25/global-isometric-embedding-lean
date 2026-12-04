@@ -1,0 +1,113 @@
+{
+  "source_commit": "3afe2d784193f840f0797db830a23dc56455ca81",
+  "parent": "7c99b985a69323ae05c52f1eee903bcb1fd18e6b",
+  "method": "Authenticated GitHub fetch_file at immutable source commit; complete content and Git blob compared with submitted files.",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean",
+      "git_blob": "8133d106ce8082dc4baf8ecd696983fc1487371c",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/BUILD_STATUS.md",
+      "git_blob": "80b3fee5f950d81b3e848d459b755cd69ec78781",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/dependencies.json",
+      "git_blob": "0b260b407407f0dee5cd0556826e0abbe64f4458",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/INDEPENDENT_AUDIT.md",
+      "git_blob": "2c30bcf3f8eb21f8f374163e5270255ffe888df9",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean",
+      "git_blob": "74df34ea56c3af911e74a726a8a879e7b31f7557",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/PROOF_BLUEPRINT.md",
+      "git_blob": "12f9677ec780d23e620e59c831c14c4c28dcc5e1",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/REUSE_AUDIT.md",
+      "git_blob": "4ab9548fdc58636126b18b89ab06c1a86eb210d0",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/algebra-checks.log",
+      "git_blob": "bae89bd564df7ef4302c51800d7266b2288419b3",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/baseline-lake-build.log",
+      "git_blob": "cde0b9d235a06cbb35b1e0cd2c9011ef25915f48",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/baseline-source-blobs.json",
+      "git_blob": "eb86c62a0389cb50b5f1315feb863025f831c582",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/dag-check.json",
+      "git_blob": "42a381ec3d5599571cc233ddee6d2e59a4c640c6",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/interface-build-interrupted.log",
+      "git_blob": "439b46dc3cafc52b992423cb5347da6b0877a11a",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/interface-build-serial-first.log",
+      "git_blob": "c90fbd0a4c4422877c96974d98a53c1f7fb8d3e7",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/interface-build-serial.log",
+      "git_blob": "97e66c482ab493c20cb0381cc5a6a77e38f0a258",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/interrupted-builds.txt",
+      "git_blob": "0533b8fd9141e372651969304c3937967601aced",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/owned-source-scan.json",
+      "git_blob": "696bc445ef4381e424bfee486acad3ba292c78b2",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/prepublication-lake-build.log",
+      "git_blob": "8a688288efbcd726254f2703b9c790d622db5014",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/root-algebra-check.log",
+      "git_blob": "ccc70c8abf7e325a7c6ce55a6799b5aa249468d2",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/root-interface-check.log",
+      "git_blob": "b4b41fa7ec0246b9a006ec775e925601b4c0546b",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/synchronized-main-build.log",
+      "git_blob": "07337b12e205ffc3ec95a0148068181e98ba2d9d",
+      "content_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/README.md",
+      "git_blob": "c44e2fc5fd05a94a40155d5998e26faa18f3187e",
+      "content_identical": true
+    }
+  ],
+  "outside_owned_path_changes": 0
+}

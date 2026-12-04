@@ -83,3 +83,9 @@ Read-only source inspection used target revision `349ac48fa159f454cdab696d10c332
 * At `mathlib@56a005855ea17e0b0958f73ec801ae140b0a1679`, inspect `SchwartzMap`, its seminorms, `SchwartzMap.one_add_le_sup_seminorm_apply`, and the univariate Hermite polynomial recurrences. The inspected sources supply pieces for norm comparison and polynomial algebra. The search located no matching multivariate Gaussian occupation-space right inverse. A source-name search cannot certify a library-wide nonexistence result.
 
 This audit ran source and Git object checks only. It supplies no Lean compilation or `#print axioms` receipt. A future axiom check must target proof terms for Q01–Q04 and the proved public statement on the accepted dependency graph.
+
+## Final finite-parameter interface check
+
+The separate finite-polynomial leaf Q01.05p now explicitly binds `m > 0`. Its degree cutoff is consistent with the primary transport: for row data of degree at most D+1 the curl has degree at most D, the second unknown has degree at most D, and the compatible first primitive has degree at most D+2. At level j, D=3j-2 gives the required 3j degree. The bound p+q+2 <= 3S is precisely the finite set in TeX 2746.
+
+The contract also needs one parameter-smooth family before taking material and angular derivatives (2748, 2779–2782). The final blueprint places the existential jet family before all marks, and interprets its smoothness and derivative bounds on that same family. A proposed finite-dimensional bridge takes the two-row operator L(z) on fixed polynomial coefficient spaces and fixed inner products and forms L(z)* (L(z)L(z)*)^-1. This is a route to the needed smooth choice after surjectivity has been proved, not an existing proof of Q01.05p or the infinite Schwartz solver. The refinement has 38 nodes, 86 internal predecessor edges and 19 external input edges; all node IDs agree with the blueprint and the displayed order is acyclic.

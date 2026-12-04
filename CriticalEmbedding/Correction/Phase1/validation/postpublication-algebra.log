@@ -1,0 +1,11 @@
+PUBLISHED_SOURCE_COMMIT: 3afe2d784193f840f0797db830a23dc56455ca81
+COMMAND: LEAN_NUM_THREADS=1 lake env lean -j 1 CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean
+SOURCE_SHA256: 3293396784382196b9bf2be067d0b1bd9ed329f460dba0592b1352e47d74ad4c
+'CriticalEmbedding.Correction.Phase1.shiftedCurlFloor_of_diophantine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.finiteCorrection_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

@@ -92,3 +92,13 @@ import Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality
 #check AddChar.expect_eq_ite
 LEAN
 ```
+
+## Installation handoff at the newly synchronized main
+
+Source-only verification at `ad2fb41de8064a1d616b522da573d1b0b495a679` read `CriticalEmbedding/Installation/Bridges.lean`, `IdentityAudit.lean`, and `MetricAudit.lean`. No independent compilation of these files was performed by this group, and they are not imported by the checked Correction modules. Their proposed public adoption remains subject to the common freeze.
+
+- `CriticalEmbedding.Installation.originalResidual`, Bridges.lean:37–43, defines the same unnormalized tensor `(g.inner x).toLinearMap₁₂ - GlobalEmbedding.Paper.inducedMetric F x` for `F` in the exact critical dimension. It is compatible in sign and actual-map argument with the left side of Q04.06; it is a definition, not a correction theorem.
+- `CriticalEmbedding.Installation.MetricAudit.weighted_original_residual`, MetricAudit.lean:56–74, retains the finite history after hypotheses `scale i = terminal * weight i` and each actual scalar Gram/debit/error equality. Its unweighted precursors are `finite_metric_balance` and `original_residual`. To apply these statements to tensors one must first supply the genuine equalities at the same x, v, w.
+- `CriticalEmbedding.Installation.IdentityAudit.terminalIdentity`, IdentityAudit.lean:61–70, is a field-algebra result for a scalar stage sample, horizontal plus height Gram, and the terminal scale. It does not produce a manifold derivative or an actual metric identity from a symbolic stage record.
+
+The first still-required bridge is the same increment at F and Fbar: actual smooth maps, mu nonzero, `F - Fbar = mu * (W - S_b W)`, and `h D = originalResidual / mu^2` must be combined with the checked export `inducedMetric_actual_update`. This yields the negative cross term in TeX 3285. None of the three Installation files supplies that mfderiv/scaling bridge. The shared definition can avoid duplicate residual conventions without introducing a new hypothesis on the manifold.

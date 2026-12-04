@@ -15,6 +15,7 @@ The source is `global-isometric-embedding@60a95780c6dbbfca98a43b67b6837965cf17ff
 | [InterfaceChecks.lean](Phase1/InterfaceChecks.lean) | Candidate symmetric tensor and actual residual definitions, plus checks of existing proved declarations. It states no finite-return theorem. |
 | [AlgebraChecks.lean](Phase1/AlgebraChecks.lean) | Two isolated Phase 1 kernel checks: the shifted spectral floor and the exact finite algebraic residual. These do not construct the analytic inverse. |
 | [BUILD_STATUS.md](Phase1/BUILD_STATUS.md) | Exact commands, source versions and outcomes. Successful checks, interrupted attempts and unproved obligations are distinguished. |
+| [PUBLICATION_RECEIPT.md](Phase1/PUBLICATION_RECEIPT.md) | Immutable source commit, all-file readback and actual postpublication compilation/axiom logs. |
 
 ## Two checked algebraic leaves
 

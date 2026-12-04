@@ -574,8 +574,8 @@
         }
       ],
       "source_locator_text": "2673–2706, 2741–2776",
-      "proposed_signature": "`finite_poly_two_rows (D : ℕ) (hfloor : ∀ p q : ℕ, p+q ≤ D → 0 < abs (shiftedEig p q)) : ∃ Rpoly : (Fin 2 → PolyLE (D+1)) →ₗ[ℂ] (PolyLE (D+2) × PolyLE D), ∀ g i, DX (X i) (Rpoly g).1 - DXadj m (X i) (Rpoly g).2 = (g i : Poly)`",
-      "proof_obligations": "Q01.04d, Q01.04e, Q01.04f, Q01.04g (finite occupation spaces only). For positive m, the data curl lowers degree from D+1 to D. Its finite spectral inverse preserves this cutoff, so the second unknown has degree at most D. Its creation derivative and the corrected data have degree at most D+1. The compatible primitive for the first unknown has degree at most D+2, by the single-occupation index shift. Returning to the original rows preserves total degree. The operator is complex-linear by the fixed primitive rule. This is a proposed proof leaf.",
+      "proposed_signature": "`finite_poly_two_rows (D : ℕ) (m : ℝ) (hm : 0 < m) (hfloor : ∀ p q : ℕ, p+q ≤ D → 0 < abs (shiftedEig p q)) : ∃ Rpoly : (Fin 2 → PolyLE (D+1)) →ₗ[ℂ] (PolyLE (D+2) × PolyLE D), ∀ g i, DX (X i) (Rpoly g).1 - DXadj m (X i) (Rpoly g).2 = (g i : Poly)`",
+      "proof_obligations": "Q01.04d, Q01.04e, Q01.04f, Q01.04g (finite occupation spaces only). For positive m, the data curl lowers degree from D+1 to D. Its finite spectral inverse preserves this cutoff, so the second unknown has degree at most D. Its creation derivative and the corrected data have degree at most D+1. The compatible primitive for the first unknown has degree at most D+2, by the single-occupation index shift. Returning to the original rows preserves total degree. The operator is complex-linear by the fixed primitive rule. Smooth dependence for a family uses the right inverse in fixed coefficient bases below. This proposed leaf remains open.",
       "status": "proposed_not_integrated",
       "validation": "not_a_proof_receipt",
       "requires": [
@@ -587,7 +587,8 @@
       "local_fan_out": 1,
       "owner": 8,
       "path": "CriticalEmbedding/Correction/",
-      "kind": "analytic_leaf"
+      "kind": "analytic_leaf",
+      "smooth_family_contract": "For a smooth family L(z) of surjective two-row maps between the fixed polynomial coefficient spaces, use fixed inner products and R(z)=L(z)* (L(z)L(z)*)^-1. The chosen right inverse is smooth in all material and angle parameters. Establish the finite parameter-derivative bounds on the buffered patch; pointwise existence alone is insufficient."
     },
     {
       "id": "Q02.01",
@@ -602,7 +603,7 @@
         }
       ],
       "source_locator_text": "2428–2441, 2741–2799",
-      "proposed_signature": "`primary_jet (S : ℕ) (U : BufferedOrdinaryPatch C) (cS : ℝ) (hcS : 0 < cS) (hdiv : ∀ z ∈ U.buffer, ∀ p q : ℕ, p+q+2 ≤ 3*S → cS ≤ abs (((p:ℝ)+1)*λpos z + ((q:ℝ)+1)*λneg z)) (mark : Ordinary C) (hmark : mark ∈ U.buffer) : ∃ jet, jet 0 = B ∧ (∀ j ≤ S, degree (jet j) ≤ 3*j) ∧ PrimaryEquationsThrough S jet ∧ PrimarySlowBounds b jet`; `primary_velocity … : PrimaryStrainBound … ∧ LeadingVelocity …`",
+      "proposed_signature": "`primary_jet (S : ℕ) (U : BufferedOrdinaryPatch C) (cS : ℝ) (hcS : 0 < cS) (hdiv : ∀ z ∈ U.buffer, ∀ p q : ℕ, p+q+2 ≤ 3*S → cS ≤ abs (((p:ℝ)+1)*λpos z + ((q:ℝ)+1)*λneg z)) : ∃ jet : Ordinary C → Fin (S+1) → CoeffVectorPoly, SmoothOnCoefficients U.buffer jet ∧ (∀ mark ∈ U.buffer, jet mark 0 = B mark ∧ (∀ j, degree (jet mark j) ≤ 3*j.val) ∧ PrimaryEquationsThrough S mark (jet mark)) ∧ PrimarySlowBounds b U.buffer jet`; `primary_velocity … : PrimaryStrainBound … ∧ LeadingVelocity …`",
       "proof_obligations": "P04/I04, Q01.01–.04 (finite-degree statements), Q01.05p. At primary level $j\\ge1$, use its cutoff $D=3j-2$: the left forcing has degree $\\le3j-1$ and its first unknown has degree $\\le3j$, as required for 2777. Use these inverses on a ball about a quadratic irrational. Complementary and full coefficients cost $b^{1-j}$ and $b^{-j}$. Differentiate **finite** inverses in the moving parameters. The leading velocity is $-EA(\\mathcal B^t)^+(ξ\\odot B)\\otimes ξ$ times the Gaussian.",
       "status": "proposed_not_integrated",
       "validation": "not_a_proof_receipt",
