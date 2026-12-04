@@ -1,0 +1,25 @@
+✔ [1723/1727] Built Mathlib.Data.Nat.ChineseRemainder (1.4s)
+ℹ [1726/1757] Built CriticalEmbedding.Coefficients.Continuation.ResidueLattice (2.0s)
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:116:0: 'CriticalEmbedding.Coefficients.Continuation.residueRoundCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:117:0: 'CriticalEmbedding.Coefficients.Continuation.residueRoundNormError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:118:0: 'CriticalEmbedding.Coefficients.Continuation.residueLatticeAtAllLargeScales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:119:0: 'CriticalEmbedding.Coefficients.Continuation.residueLatticeInOpenCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [1757/1757] Built CriticalEmbedding.Coefficients.Continuation.FiniteResidueCRT (2.4s)
+info: CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean:81:0: 'CriticalEmbedding.Coefficients.Continuation.finiteCoprimeResidueLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean:82:0: 'CriticalEmbedding.Coefficients.Continuation.finiteCoprimeResiduesAtAllLargeScales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean:83:0: 'CriticalEmbedding.Coefficients.Continuation.finitePrimeResiduesInOpenCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1757 jobs).

@@ -1,0 +1,397 @@
+ℹ [2080/2116] Replayed CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:163:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:164:0: 'CriticalEmbedding.Coefficients.Continuation.compactIteratedFDerivBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:165:0: 'CriticalEmbedding.Coefficients.Continuation.compactParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:166:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartPullbackFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:167:0: 'CriticalEmbedding.Coefficients.Continuation.spatialIteratedFDerivOnChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:168:0: 'CriticalEmbedding.Coefficients.Continuation.continuousOn_spatialIteratedFDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:169:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrdersOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:170:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2204/2233] Replayed CriticalEmbedding.Coefficients.Continuation.CommonElection
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:97:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonInPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:98:0: 'CriticalEmbedding.Coefficients.Continuation.existsAvoidingCountableNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:99:0: 'CriticalEmbedding.Coefficients.Continuation.aeCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:100:0: 'CriticalEmbedding.Coefficients.Continuation.aeNumericalRawDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:101:0: 'CriticalEmbedding.Coefficients.Continuation.existsRawWithCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:102:0: 'CriticalEmbedding.Coefficients.Continuation.commonElectionAtNumerical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2205/2233] Replayed CriticalEmbedding.Stress.Phase1.TopologyChecks
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:61:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:62:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedConditionOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:63:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedEvaluationOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:64:0: 'CriticalEmbedding.Stress.Phase1.compactPositiveFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2557/2560] Replayed CriticalEmbedding.Coefficients.Continuation.FiniteAvailability
+warning: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean: imports `Mathlib.MeasureTheory.Measure.OpenPos` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:114:0: 'CriticalEmbedding.Coefficients.Continuation.finiteWindowNeighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:115:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartParameterNeighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:116:0: 'CriticalEmbedding.Coefficients.Continuation.finiteOrderAvailability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:117:0: 'CriticalEmbedding.Coefficients.Continuation.electWithFiniteOrderAvailability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2558/2560] Built CriticalEmbedding.Coefficients.Continuation.SmallCouplingInverse (3.5s)
+info: CriticalEmbedding/Coefficients/Continuation/SmallCouplingInverse.lean:113:0: 'CriticalEmbedding.Coefficients.Continuation.smallCouplingInverseOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/SmallCouplingInverse.lean:114:0: 'CriticalEmbedding.Coefficients.Continuation.smallCouplingMeasuredSolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/SmallCouplingInverse.lean:115:0: 'CriticalEmbedding.Coefficients.Continuation.smallCouplingInverseFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2559/2560] Built CriticalEmbedding.Coefficients.Continuation.FiniteJetStability (2.9s)
+warning: CriticalEmbedding/Coefficients/Continuation/FiniteJetStability.lean: imports `Mathlib.Topology.UniformSpace.HeineCantor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/FiniteJetStability.lean:44:16: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: CriticalEmbedding/Coefficients/Continuation/FiniteJetStability.lean:25:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.Continuation.compactParameterJetsStable`:
+  [NormedSpace ℝ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/Coefficients/Continuation/FiniteJetStability.lean:71:0: 'CriticalEmbedding.Coefficients.Continuation.compactParameterJetsStable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteJetStability.lean:72:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterJetsStable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2560/2560] Building CriticalEmbedding.Coefficients.Continuation.CouplingJetStability (4.0s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean:36:32: linarith failed to find a contradiction
+X : Type u_1
+E : Type u_2
+inst✝⁴ : NormedAddCommGroup X
+inst✝³ : NormedSpace ℝ X
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+r : ℕ
+L : X → E →L[ℝ] E
+U K : Set X
+hU : IsOpen U
+hK : IsCompact K
+hKU : K ⊆ U
+hL : ContDiffOn ℝ (↑r) L U
+η : ℝ
+hη : 0 < η
+a : ℝ
+ha : 0 < a
+Ω : Set (ℝ × X)
+hΩ : IsOpen Ω
+hsub : Icc (-a) a ×ˢ K ⊆ Ω
+left✝ : Ω ⊆ Prod.snd ⁻¹' U
+hu :
+  ∀ z ∈ Ω,
+    IsUnit (couplingOperator L z) ∧
+      couplingOperator L z * couplingInverse L z = 1 ∧ couplingInverse L z * couplingOperator L z = 1
+hinv : ContDiffOn ℝ (↑r) (couplingInverse L) Ω
+hzero : ∀ (_i : Unit), ∀ x ∈ K, (0, x) ∈ Ω
+b : ℝ
+hb : 0 < b
+hjet :
+  ∀ p ∈ closedBall 0 b,
+    ∀ (i : Unit),
+      ∀ k ≤ r,
+        ∀ x ∈ K,
+          ‖iteratedFDeriv ℝ k (fun y => couplingInverse L (p, y)) x -
+                iteratedFDeriv ℝ k (fun y => couplingInverse L (0, y)) x‖ <
+            η
+hid : (fun y => couplingInverse L (0, y)) = fun x => 1
+ε : ℝ
+hε : ε ∈ Icc (-min a b) (min a b)
+x : X
+hx : x ∈ K
+a✝ : (ε, x).1 < -a
+⊢ False
+failed
+error: CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean:41:16: linarith failed to find a contradiction
+X : Type u_1
+E : Type u_2
+inst✝⁴ : NormedAddCommGroup X
+inst✝³ : NormedSpace ℝ X
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+r : ℕ
+L : X → E →L[ℝ] E
+U K : Set X
+hU : IsOpen U
+hK : IsCompact K
+hKU : K ⊆ U
+hL : ContDiffOn ℝ (↑r) L U
+η : ℝ
+hη : 0 < η
+a : ℝ
+ha : 0 < a
+Ω : Set (ℝ × X)
+hΩ : IsOpen Ω
+hsub : Icc (-a) a ×ˢ K ⊆ Ω
+left✝ : Ω ⊆ Prod.snd ⁻¹' U
+hu :
+  ∀ z ∈ Ω,
+    IsUnit (couplingOperator L z) ∧
+      couplingOperator L z * couplingInverse L z = 1 ∧ couplingInverse L z * couplingOperator L z = 1
+hinv : ContDiffOn ℝ (↑r) (couplingInverse L) Ω
+hzero : ∀ (_i : Unit), ∀ x ∈ K, (0, x) ∈ Ω
+b : ℝ
+hb : 0 < b
+hjet :
+  ∀ p ∈ closedBall 0 b,
+    ∀ (i : Unit),
+      ∀ k ≤ r,
+        ∀ x ∈ K,
+          ‖iteratedFDeriv ℝ k (fun y => couplingInverse L (p, y)) x -
+                iteratedFDeriv ℝ k (fun y => couplingInverse L (0, y)) x‖ <
+            η
+hid : (fun y => couplingInverse L (0, y)) = fun x => 1
+j : ℕ
+hj : j ≤ r
+ε : ℝ
+hε : ε ∈ Icc (-min a b) (min a b)
+x : X
+hx : x ∈ K
+a✝ : ε < -b
+⊢ False
+failed
+error: CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean:67:35: linarith failed to find a contradiction
+X : Type u_1
+E : Type u_2
+inst✝⁴ : NormedAddCommGroup X
+inst✝³ : NormedSpace ℝ X
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+r : ℕ
+L : X → E →L[ℝ] E
+b : X → E
+U K : Set X
+hU : IsOpen U
+hK : IsCompact K
+hKU : K ⊆ U
+hL : ContDiffOn ℝ (↑r) L U
+hb : ContDiffOn ℝ (↑r) b U
+η : ℝ
+hη : 0 < η
+a : ℝ
+ha : 0 < a
+Ω : Set (ℝ × X)
+hΩ : IsOpen Ω
+hsub : Icc (-a) a ×ˢ K ⊆ Ω
+hsol : ContDiffOn ℝ (↑r) (fun z => (couplingInverse L z) (b z.2)) Ω
+hsolve : ∀ z ∈ Ω, (couplingOperator L z) ((couplingInverse L z) (b z.2)) = b z.2
+hzero : ∀ (_i : Unit), ∀ x ∈ K, (0, x) ∈ Ω
+c : ℝ
+hc : 0 < c
+hjet :
+  ∀ p ∈ closedBall 0 c,
+    ∀ (i : Unit),
+      ∀ k ≤ r,
+        ∀ x ∈ K,
+          ‖iteratedFDeriv ℝ k (fun y => (couplingInverse L (p, y)) (b (p, y).2)) x -
+                iteratedFDeriv ℝ k (fun y => (couplingInverse L (0, y)) (b (0, y).2)) x‖ <
+            η
+hid : (fun y => (couplingInverse L (0, y)) (b y)) = b
+ε : ℝ
+hε : ε ∈ Icc (-min a c) (min a c)
+x : X
+hx : x ∈ K
+a✝ : (ε, x).1 < -a
+⊢ False
+failed
+error: CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean:72:16: linarith failed to find a contradiction
+X : Type u_1
+E : Type u_2
+inst✝⁴ : NormedAddCommGroup X
+inst✝³ : NormedSpace ℝ X
+inst✝² : NormedAddCommGroup E
+inst✝¹ : NormedSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+r : ℕ
+L : X → E →L[ℝ] E
+b : X → E
+U K : Set X
+hU : IsOpen U
+hK : IsCompact K
+hKU : K ⊆ U
+hL : ContDiffOn ℝ (↑r) L U
+hb : ContDiffOn ℝ (↑r) b U
+η : ℝ
+hη : 0 < η
+a : ℝ
+ha : 0 < a
+Ω : Set (ℝ × X)
+hΩ : IsOpen Ω
+hsub : Icc (-a) a ×ˢ K ⊆ Ω
+hsol : ContDiffOn ℝ (↑r) (fun z => (couplingInverse L z) (b z.2)) Ω
+hsolve : ∀ z ∈ Ω, (couplingOperator L z) ((couplingInverse L z) (b z.2)) = b z.2
+hzero : ∀ (_i : Unit), ∀ x ∈ K, (0, x) ∈ Ω
+c : ℝ
+hc : 0 < c
+hjet :
+  ∀ p ∈ closedBall 0 c,
+    ∀ (i : Unit),
+      ∀ k ≤ r,
+        ∀ x ∈ K,
+          ‖iteratedFDeriv ℝ k (fun y => (couplingInverse L (p, y)) (b (p, y).2)) x -
+                iteratedFDeriv ℝ k (fun y => (couplingInverse L (0, y)) (b (0, y).2)) x‖ <
+            η
+hid : (fun y => (couplingInverse L (0, y)) (b y)) = b
+j : ℕ
+hj : j ≤ r
+ε : ℝ
+hε : ε ∈ Icc (-min a c) (min a c)
+x : X
+hx : x ∈ K
+a✝ : ε < -c
+⊢ False
+failed
+error: CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean:96:20: linarith failed to find a contradiction
+case left
+X : Type u_1
+E : Type u_2
+inst✝⁸ : NormedAddCommGroup X
+inst✝⁷ : NormedSpace ℝ X
+inst✝⁶ : NormedAddCommGroup E
+inst✝⁵ : NormedSpace ℝ E
+inst✝⁴ : FiniteDimensional ℝ E
+J : Type u_3
+W : Type u_4
+T : Type u_5
+inst✝³ : Finite J
+inst✝² : TopologicalSpace W
+inst✝¹ : CompactSpace W
+inst✝ : TopologicalSpace T
+r : ℕ
+L : X → E →L[ℝ] E
+b : X → E
+U K : Set X
+hU : IsOpen U
+hK : IsCompact K
+hKU : K ⊆ U
+hL : ContDiffOn ℝ (↑r) L U
+hb : ContDiffOn ℝ (↑r) b U
+evaluation : J → ℝ × W → T
+window : J → Set T
+heval : ∀ (j : J), Continuous (evaluation j)
+hwindow : ∀ (j : J), IsOpen (window j)
+hstrict : ∀ (j : J) (w : W), evaluation j (0, w) ∈ window j
+η : ℝ
+hη : 0 < η
+a : ℝ
+ha : 0 < a
+hsolve : ∀ ε ∈ Icc (-a) a, ∀ x ∈ K, (couplingOperator L (ε, x)) ((couplingInverse L (ε, x)) (b x)) = b x
+hjet :
+  ∀ j ≤ r,
+    ∀ ε ∈ Icc (-a) a,
+      ∀ x ∈ K, ‖iteratedFDeriv ℝ j (fun y => (couplingInverse L (ε, y)) (b y)) x - iteratedFDeriv ℝ j b x‖ < η
+c : ℝ
+hc : 0 < c
+hwin : ∀ p ∈ closedBall 0 c, ∀ (j : J) (w : W), evaluation j (p, w) ∈ window j
+ε : ℝ := min a c / 2
+hε : 0 < ε
+a✝ : min a c / 2 < -a
+⊢ False
+failed
+error: CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean:100:20: linarith failed to find a contradiction
+case left
+X : Type u_1
+E : Type u_2
+inst✝⁸ : NormedAddCommGroup X
+inst✝⁷ : NormedSpace ℝ X
+inst✝⁶ : NormedAddCommGroup E
+inst✝⁵ : NormedSpace ℝ E
+inst✝⁴ : FiniteDimensional ℝ E
+J : Type u_3
+W : Type u_4
+T : Type u_5
+inst✝³ : Finite J
+inst✝² : TopologicalSpace W
+inst✝¹ : CompactSpace W
+inst✝ : TopologicalSpace T
+r : ℕ
+L : X → E →L[ℝ] E
+b : X → E
+U K : Set X
+hU : IsOpen U
+hK : IsCompact K
+hKU : K ⊆ U
+hL : ContDiffOn ℝ (↑r) L U
+hb : ContDiffOn ℝ (↑r) b U
+evaluation : J → ℝ × W → T
+window : J → Set T
+heval : ∀ (j : J), Continuous (evaluation j)
+hwindow : ∀ (j : J), IsOpen (window j)
+hstrict : ∀ (j : J) (w : W), evaluation j (0, w) ∈ window j
+η : ℝ
+hη : 0 < η
+a : ℝ
+ha : 0 < a
+hsolve : ∀ ε ∈ Icc (-a) a, ∀ x ∈ K, (couplingOperator L (ε, x)) ((couplingInverse L (ε, x)) (b x)) = b x
+hjet :
+  ∀ j ≤ r,
+    ∀ ε ∈ Icc (-a) a,
+      ∀ x ∈ K, ‖iteratedFDeriv ℝ j (fun y => (couplingInverse L (ε, y)) (b y)) x - iteratedFDeriv ℝ j b x‖ < η
+c : ℝ
+hc : 0 < c
+hwin : ∀ p ∈ closedBall 0 c, ∀ (j : J) (w : W), evaluation j (p, w) ∈ window j
+ε : ℝ := min a c / 2
+hε : 0 < ε
+hεa : ε ∈ Icc (-a) a
+a✝ : min a c / 2 < -c
+⊢ False
+failed
+info: CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean:103:0: 'CriticalEmbedding.Coefficients.Continuation.smallCouplingInverseJetLimit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean:104:0: 'CriticalEmbedding.Coefficients.Continuation.smallCouplingMeasuredJetLimit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean:105:0: 'CriticalEmbedding.Coefficients.Continuation.existsPositiveCouplingWithFiniteJets' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.CouplingJetStability
+error: build failed

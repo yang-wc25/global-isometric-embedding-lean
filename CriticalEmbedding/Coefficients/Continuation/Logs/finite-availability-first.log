@@ -1,0 +1,87 @@
+ℹ [2080/2084] Built CriticalEmbedding.Coefficients.Continuation.FiniteOrderBounds (2.3s)
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:163:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:164:0: 'CriticalEmbedding.Coefficients.Continuation.compactIteratedFDerivBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:165:0: 'CriticalEmbedding.Coefficients.Continuation.compactParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:166:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartPullbackFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:167:0: 'CriticalEmbedding.Coefficients.Continuation.spatialIteratedFDerivOnChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:168:0: 'CriticalEmbedding.Coefficients.Continuation.continuousOn_spatialIteratedFDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:169:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrdersOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean:170:0: 'CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2204/2339] Replayed CriticalEmbedding.Coefficients.Continuation.CommonElection
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:97:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonInPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:98:0: 'CriticalEmbedding.Coefficients.Continuation.existsAvoidingCountableNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:99:0: 'CriticalEmbedding.Coefficients.Continuation.aeCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:100:0: 'CriticalEmbedding.Coefficients.Continuation.aeNumericalRawDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:101:0: 'CriticalEmbedding.Coefficients.Continuation.existsRawWithCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:102:0: 'CriticalEmbedding.Coefficients.Continuation.commonElectionAtNumerical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2205/2339] Built CriticalEmbedding.Stress.Phase1.TopologyChecks (1.9s)
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:61:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:62:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedConditionOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:63:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedEvaluationOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:64:0: 'CriticalEmbedding.Stress.Phase1.compactPositiveFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2557/2557] Building CriticalEmbedding.Coefficients.Continuation.FiniteAvailability (2.3s)
+warning: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean: imports `Mathlib.MeasureTheory.Measure.OpenPos` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.setup.json --json
+warning: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:31:16: `Set.setOf_forall` has been deprecated: Use `Set.ofPred_forall` instead
+
+Hint: Replace the deprecated name:
+  s̵e̵t̵O̵f̵_̵f̵o̵r̵a̵l̵l̵o̲f̲P̲r̲e̲d̲_̲f̲o̲r̲a̲l̲l̲
+warning: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:46:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:93:21: invalid binder annotation, type is not a class instance
+  ?m.11
+
+Note: Use the command `set_option checkBinderAnnotations false` to disable the check
+info: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:114:0: 'CriticalEmbedding.Coefficients.Continuation.finiteWindowNeighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:115:0: 'CriticalEmbedding.Coefficients.Continuation.compactChartParameterNeighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:116:0: 'CriticalEmbedding.Coefficients.Continuation.finiteOrderAvailability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+error: CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean:117:14: Unknown constant `electWithFiniteOrderAvailability`
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.FiniteAvailability
+error: build failed

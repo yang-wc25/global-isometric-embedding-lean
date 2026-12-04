@@ -1,0 +1,37 @@
+✖ [2489/2489] Building CriticalEmbedding.Coefficients.Continuation.ScalarJetSpray (2.5s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:49:2: Type mismatch: After simplification, term
+  HasMFDerivAt.add hconst hL
+ has type
+  @HasMFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝⁷ inst✝⁶ H inst✝⁵ I M inst✝⁴ inst✝³ ℝ
+    Real.normedAddCommGroup NormedField.toNormedSpace ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ) ℝ
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (chartedSpaceSelf ℝ) ((fun x => c) + fun y => L (b y)) x α
+but is expected to have type
+  @HasMFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝⁷ inst✝⁶ H inst✝⁵ I M inst✝⁴ inst✝³ ℝ
+    Real.normedAddCommGroup NormedField.toNormedSpace ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ) ℝ
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (chartedSpaceSelf ℝ) (fun y => c + L (b y)) x α
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instAdd ↦ 1
+error: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:57:56: Type mismatch
+  fun j => ((θ j).1 + (θ j).2 (b x), mfderiv I 𝓘(ℝ, ℝ) (fun y => (θ j).1 + (θ j).2 (b y)) x)
+has type
+  (j : J) → ℝ × (TangentSpace I x →L[ℝ] TangentSpace 𝓘(ℝ, ℝ) ((θ j).1 + (θ j).2 (b x)))
+but is expected to have type
+  ?m.62
+error: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:84:4: failed to synthesize instance of type class
+  HAdd (TangentSpace I x →L[ℝ] ℝ) (TangentSpace I x →L[ℝ] TangentSpace 𝓘(ℝ, ℝ) (ρ x)) ?m.391
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:88:0: 'CriticalEmbedding.Coefficients.Continuation.existsAffineScalarJet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:89:14: Unknown constant `surjectiveNamedAffineScalarJets`
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:90:0: 'CriticalEmbedding.Coefficients.Continuation.existsPositiveCutoffScalarJet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.ScalarJetSpray
+error: build failed

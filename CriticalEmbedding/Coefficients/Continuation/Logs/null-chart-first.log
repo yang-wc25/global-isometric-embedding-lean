@@ -1,0 +1,41 @@
+ℹ [1881/1956] Replayed CriticalEmbedding.Coefficients.Continuation.CommonElection
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:97:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonInPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:98:0: 'CriticalEmbedding.Coefficients.Continuation.existsAvoidingCountableNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:99:0: 'CriticalEmbedding.Coefficients.Continuation.aeCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:100:0: 'CriticalEmbedding.Coefficients.Continuation.aeNumericalRawDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:101:0: 'CriticalEmbedding.Coefficients.Continuation.existsRawWithCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:102:0: 'CriticalEmbedding.Coefficients.Continuation.commonElectionAtNumerical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2372/2377] Built Mathlib.LinearAlgebra.AffineSpace.Simplex.Centroid (4.4s)
+✔ [2375/2381] Built Mathlib.LinearAlgebra.AffineSpace.Dimension (3.6s)
+✔ [2379/2381] Built Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional (3.0s)
+✔ [2380/2493] Built Mathlib.Analysis.Convex.Between (7.5s)
+✔ [2669/2675] Built Mathlib.Analysis.Convex.NNReal (1.8s)
+✔ [2673/2679] Built Mathlib.Topology.MetricSpace.MetricSeparated (2.0s)
+✔ [2674/2679] Built Mathlib.Topology.MetricSpace.Holder (4.6s)
+✔ [2675/2679] Built Mathlib.Analysis.Normed.Affine.AddTorsorBases (3.8s)
+✔ [2676/2679] Built Mathlib.MeasureTheory.Measure.Hausdorff (6.6s)
+✔ [2677/2679] Built Mathlib.Analysis.Convex.Intrinsic (6.5s)
+✔ [2678/2679] Built Mathlib.Topology.MetricSpace.HausdorffDimension (6.0s)
+ℹ [2679/2679] Built CriticalEmbedding.Coefficients.Continuation.NullChartProjection (2.7s)
+info: CriticalEmbedding/Coefficients/Continuation/NullChartProjection.lean:54:0: 'CriticalEmbedding.Coefficients.Continuation.lowerDimensionalChartImageNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NullChartProjection.lean:55:0: 'CriticalEmbedding.Coefficients.Continuation.nullOfCountableLowerDimensionalChartCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NullChartProjection.lean:56:0: 'CriticalEmbedding.Coefficients.Continuation.existsAvoidingChartCoveredTests' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2679 jobs).

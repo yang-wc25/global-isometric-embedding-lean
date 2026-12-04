@@ -1,0 +1,64 @@
+ℹ [2489/2490] Replayed CriticalEmbedding.Coefficients.Continuation.ScalarJetSpray
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:90:0: 'CriticalEmbedding.Coefficients.Continuation.existsAffineScalarJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:91:0: 'CriticalEmbedding.Coefficients.Continuation.surjectiveNamedAffineScalarJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:92:0: 'CriticalEmbedding.Coefficients.Continuation.existsPositiveCutoffScalarJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2490/2490] Building CriticalEmbedding.Coefficients.Continuation.ScalarJetParameter (4.7s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.lean:46:7: failed to synthesize instance of type class
+  NormedAddCommGroup (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.lean:50:6: Tactic `rfl` failed: The left-hand side
+  (namedAffineJetAt b x s j).1
+is not definitionally equal to the right-hand side
+  (Q s j).1
+
+case fst
+E : Type u_1
+H : Type u_2
+M : Type u_3
+V : Type u_4
+J : Type u_5
+inst✝⁸ : NormedAddCommGroup E
+inst✝⁷ : NormedSpace ℝ E
+inst✝⁶ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝⁵ : TopologicalSpace M
+inst✝⁴ : ChartedSpace H M
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace ℝ V
+inst✝¹ : Fintype J
+inst✝ : FiniteDimensional ℝ V
+b : M → V
+x : M
+hb : ContMDiff I 𝓘(ℝ, V) ∞ b
+hinj : Function.Injective ⇑(mfderiv I 𝓘(ℝ, V) b x)
+θ : J → ℝ × (V →L[ℝ] ℝ)
+D : TangentSpace I x →L[ℝ] V := ⋯
+hd : HasMFDerivAt I 𝓘(ℝ, V) b x D
+Q : (J → ℝ × (V →L[ℝ] ℝ)) →L[ℝ] J → ℝ × (TangentSpace I x →L[ℝ] ℝ) := ⋯
+s : J → ℝ × (V →L[ℝ] ℝ)
+j : J
+⊢ (namedAffineJetAt b x s j).1 = (Q s j).1
+error: CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.lean:54:6: Type mismatch
+  HasMFDerivAt.mfderiv (HasMFDerivAt.comp x (HasFDerivAt.hasMFDerivAt haff) hd)
+has type
+  mfderiv I 𝓘(ℝ, ℝ) ((fun v => c + L v) ∘ b) x = L ∘SL D
+but is expected to have type
+  (namedAffineJetAt b x s j).2 = (Q s j).2
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instAdd ↦ 8
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.lean:60:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_namedAffineJetAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.ScalarJetParameter
+error: build failed

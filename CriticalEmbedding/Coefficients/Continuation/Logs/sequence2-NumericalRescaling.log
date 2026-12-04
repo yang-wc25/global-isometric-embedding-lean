@@ -1,0 +1,30 @@
+⚠ [1890/1890] Built CriticalEmbedding.Coefficients.Continuation.NumericalRescaling (2.1s)
+warning: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:43:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.Continuation.gramAfterNumericalRescaling`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:78:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Coefficients.Continuation.rescaleSamplingRank`:
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:91:0: 'CriticalEmbedding.Coefficients.Continuation.gramAfterNumericalRescaling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:92:0: 'CriticalEmbedding.Coefficients.Continuation.rescaleFormEntryZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:93:0: 'CriticalEmbedding.Coefficients.Continuation.rescaleFormSymmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:94:0: 'CriticalEmbedding.Coefficients.Continuation.rescaleFormRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:95:0: 'CriticalEmbedding.Coefficients.Continuation.rescaleSamplingRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean:96:0: 'CriticalEmbedding.Coefficients.Continuation.numericalRescalingFixedGramIff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1890 jobs).

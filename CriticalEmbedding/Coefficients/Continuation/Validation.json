@@ -1,0 +1,342 @@
+{
+  "base": "5905863e4965a1c71124fc7900d1d6e15b833a0a",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/CommonElection.lean",
+      "blob_sha": "f7abb1e736bd2a037a94d7d34d7b351272c02352",
+      "public_theorems": [
+        "existsCommonInPositive",
+        "existsAvoidingCountableNull",
+        "aeCommonDetectorSections",
+        "aeNumericalRawDetectorSections",
+        "existsRawWithCommonDetectorSections",
+        "commonElectionAtNumerical"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/CompactChartBuffers.lean",
+      "blob_sha": "5c882dabd683fe0da1865fec1d29f837fe5989b6",
+      "public_theorems": [
+        "existsFiniteBufferedRefinement",
+        "existsFiniteBufferedMaterialCharts",
+        "existsCoveringCompactChartBuffers"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/CouplingJetStability.lean",
+      "blob_sha": "c949b3b5751db91c6466bc736e93b17bf7afe6ee",
+      "public_theorems": [
+        "smallCouplingInverseJetLimit",
+        "smallCouplingMeasuredJetLimit",
+        "existsPositiveCouplingWithFiniteJets",
+        "existsPositiveCouplingWithFiniteJetsOn"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/DetectorCode.lean",
+      "blob_sha": "ce584a6e20ccec65ef42b16ff3a8930634c490cc",
+      "public_theorems": [
+        "contMDiff_detectorCodeEquation",
+        "surjective_mfderiv_detectorCodeEquation",
+        "detectorCodeBadParametersNull"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/DetectorHostCover.lean",
+      "blob_sha": "9a24c98ef6d88e1756b0edd6bea844d949688b77",
+      "public_theorems": [
+        "simultaneousDetectorZerosNull",
+        "commonCodeOnCountablyManyDetectorHosts"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/FiniteAvailability.lean",
+      "blob_sha": "4d03d8c6e06c2244af1d4bff87ccd4256c92e906",
+      "public_theorems": [
+        "finiteWindowNeighborhood",
+        "finiteWindowNeighborhoodOn",
+        "compactChartParameterNeighborhood",
+        "finiteOrderAvailability",
+        "finiteOrderAvailabilityOn",
+        "electWithFiniteOrderAvailability"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/FiniteJetStability.lean",
+      "blob_sha": "254425f603894362167d558184e45c0d5a8be12c",
+      "public_theorems": [
+        "compactParameterJetsStable",
+        "compactSmoothParameterJetsStable"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/FiniteOrderBounds.lean",
+      "blob_sha": "c00c4b368584ea830e576200b14650a90347e683",
+      "public_theorems": [
+        "compactChartFiniteOrders",
+        "compactIteratedFDerivBound",
+        "compactParameterFiniteOrders",
+        "compactChartPullbackFiniteOrders",
+        "spatialIteratedFDerivOnChart",
+        "continuousOn_spatialIteratedFDeriv",
+        "compactSmoothParameterFiniteOrdersOn",
+        "compactSmoothParameterFiniteOrders"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean",
+      "blob_sha": "606636ca5ac8d486bb471c13d1f050353f72f93f",
+      "public_theorems": [
+        "finiteCoprimeResidueLift",
+        "finiteCoprimeResiduesAtAllLargeScales",
+        "finitePrimeResiduesInOpenCone"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ManifoldFiniteOrder.lean",
+      "blob_sha": "c90d45deded4e0336948c20f39d96ca9c529aeaf",
+      "public_theorems": [
+        "compactAtlasParameterFiniteOrders",
+        "compactManifoldChartFiniteOrders",
+        "existsOpenJointChartDomain",
+        "compactManifoldParameterFiniteOrders"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ManifoldFiniteStability.lean",
+      "blob_sha": "86f148200c490e98860c8987fb42b6fa81a0470a",
+      "public_theorems": [
+        "compactManifoldParameterJetsStable",
+        "globalBufferedFiniteJetAvailability"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/NullChartProjection.lean",
+      "blob_sha": "6449e9b81149e755c92e1bb20fb074857a4987e7",
+      "public_theorems": [
+        "lowerDimensionalChartImageNull",
+        "nullOfCountableLowerDimensionalChartCover",
+        "existsAvoidingChartCoveredTests"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/NumericalRescaling.lean",
+      "blob_sha": "bfc1c160c7496f9f5b616e276ec8de8100a92dd1",
+      "public_theorems": [
+        "gramAfterNumericalRescaling",
+        "rescaleFormEntryZero",
+        "rescaleFormSymmetric",
+        "rescaleFormRank",
+        "rescaleSamplingRank",
+        "numericalRescalingFixedGramIff"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean",
+      "blob_sha": "bf85d9a7f72b9648ffaa324bc445f66ba50d6f34",
+      "public_theorems": [
+        "residueRoundCoordinate",
+        "residueRoundNormError",
+        "residueLatticeAtAllLargeScales",
+        "residueLatticeInOpenCone"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.lean",
+      "blob_sha": "28d12d7c799df41d7bd624e57cb6ab8a41c3626f",
+      "public_theorems": [
+        "surjective_fderiv_namedAffineJetAt"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean",
+      "blob_sha": "bd16ad3b11d25052527231f225706e8398559684",
+      "public_theorems": [
+        "existsAffineScalarJet",
+        "surjectiveNamedAffineScalarJets",
+        "existsPositiveCutoffScalarJet"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SmallCouplingInverse.lean",
+      "blob_sha": "9098c06e7c7a41cc8268b2b1dd30fb659158f2ff",
+      "public_theorems": [
+        "smallCouplingInverseOn",
+        "smallCouplingMeasuredSolution",
+        "smallCouplingInverseFiniteOrders"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/SmallCouplingRate.lean",
+      "blob_sha": "73ae9ab5bad63c7871cfb230a710d79d523a510b",
+      "public_theorems": [
+        "smallCouplingInverseLinearRate"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Continuation/ZeroCutoff.lean",
+      "blob_sha": "f1f0795dc208002338e106244829961c92f544ef",
+      "public_theorems": [
+        "mfderiv_nonnegativeCutoff_at_zero",
+        "zeroCutoffProductJet"
+      ]
+    }
+  ],
+  "declarations": [
+    "CriticalEmbedding.Coefficients.Continuation.existsCommonInPositive",
+    "CriticalEmbedding.Coefficients.Continuation.existsAvoidingCountableNull",
+    "CriticalEmbedding.Coefficients.Continuation.aeCommonDetectorSections",
+    "CriticalEmbedding.Coefficients.Continuation.aeNumericalRawDetectorSections",
+    "CriticalEmbedding.Coefficients.Continuation.existsRawWithCommonDetectorSections",
+    "CriticalEmbedding.Coefficients.Continuation.commonElectionAtNumerical",
+    "CriticalEmbedding.Coefficients.Continuation.existsFiniteBufferedRefinement",
+    "CriticalEmbedding.Coefficients.Continuation.existsFiniteBufferedMaterialCharts",
+    "CriticalEmbedding.Coefficients.Continuation.existsCoveringCompactChartBuffers",
+    "CriticalEmbedding.Coefficients.Continuation.smallCouplingInverseJetLimit",
+    "CriticalEmbedding.Coefficients.Continuation.smallCouplingMeasuredJetLimit",
+    "CriticalEmbedding.Coefficients.Continuation.existsPositiveCouplingWithFiniteJets",
+    "CriticalEmbedding.Coefficients.Continuation.existsPositiveCouplingWithFiniteJetsOn",
+    "CriticalEmbedding.Coefficients.Continuation.contMDiff_detectorCodeEquation",
+    "CriticalEmbedding.Coefficients.Continuation.surjective_mfderiv_detectorCodeEquation",
+    "CriticalEmbedding.Coefficients.Continuation.detectorCodeBadParametersNull",
+    "CriticalEmbedding.Coefficients.Continuation.simultaneousDetectorZerosNull",
+    "CriticalEmbedding.Coefficients.Continuation.commonCodeOnCountablyManyDetectorHosts",
+    "CriticalEmbedding.Coefficients.Continuation.finiteWindowNeighborhood",
+    "CriticalEmbedding.Coefficients.Continuation.finiteWindowNeighborhoodOn",
+    "CriticalEmbedding.Coefficients.Continuation.compactChartParameterNeighborhood",
+    "CriticalEmbedding.Coefficients.Continuation.finiteOrderAvailability",
+    "CriticalEmbedding.Coefficients.Continuation.finiteOrderAvailabilityOn",
+    "CriticalEmbedding.Coefficients.Continuation.electWithFiniteOrderAvailability",
+    "CriticalEmbedding.Coefficients.Continuation.compactParameterJetsStable",
+    "CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterJetsStable",
+    "CriticalEmbedding.Coefficients.Continuation.compactChartFiniteOrders",
+    "CriticalEmbedding.Coefficients.Continuation.compactIteratedFDerivBound",
+    "CriticalEmbedding.Coefficients.Continuation.compactParameterFiniteOrders",
+    "CriticalEmbedding.Coefficients.Continuation.compactChartPullbackFiniteOrders",
+    "CriticalEmbedding.Coefficients.Continuation.spatialIteratedFDerivOnChart",
+    "CriticalEmbedding.Coefficients.Continuation.continuousOn_spatialIteratedFDeriv",
+    "CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrdersOn",
+    "CriticalEmbedding.Coefficients.Continuation.compactSmoothParameterFiniteOrders",
+    "CriticalEmbedding.Coefficients.Continuation.finiteCoprimeResidueLift",
+    "CriticalEmbedding.Coefficients.Continuation.finiteCoprimeResiduesAtAllLargeScales",
+    "CriticalEmbedding.Coefficients.Continuation.finitePrimeResiduesInOpenCone",
+    "CriticalEmbedding.Coefficients.Continuation.compactAtlasParameterFiniteOrders",
+    "CriticalEmbedding.Coefficients.Continuation.compactManifoldChartFiniteOrders",
+    "CriticalEmbedding.Coefficients.Continuation.existsOpenJointChartDomain",
+    "CriticalEmbedding.Coefficients.Continuation.compactManifoldParameterFiniteOrders",
+    "CriticalEmbedding.Coefficients.Continuation.compactManifoldParameterJetsStable",
+    "CriticalEmbedding.Coefficients.Continuation.globalBufferedFiniteJetAvailability",
+    "CriticalEmbedding.Coefficients.Continuation.lowerDimensionalChartImageNull",
+    "CriticalEmbedding.Coefficients.Continuation.nullOfCountableLowerDimensionalChartCover",
+    "CriticalEmbedding.Coefficients.Continuation.existsAvoidingChartCoveredTests",
+    "CriticalEmbedding.Coefficients.Continuation.gramAfterNumericalRescaling",
+    "CriticalEmbedding.Coefficients.Continuation.rescaleFormEntryZero",
+    "CriticalEmbedding.Coefficients.Continuation.rescaleFormSymmetric",
+    "CriticalEmbedding.Coefficients.Continuation.rescaleFormRank",
+    "CriticalEmbedding.Coefficients.Continuation.rescaleSamplingRank",
+    "CriticalEmbedding.Coefficients.Continuation.numericalRescalingFixedGramIff",
+    "CriticalEmbedding.Coefficients.Continuation.residueRoundCoordinate",
+    "CriticalEmbedding.Coefficients.Continuation.residueRoundNormError",
+    "CriticalEmbedding.Coefficients.Continuation.residueLatticeAtAllLargeScales",
+    "CriticalEmbedding.Coefficients.Continuation.residueLatticeInOpenCone",
+    "CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_namedAffineJetAt",
+    "CriticalEmbedding.Coefficients.Continuation.existsAffineScalarJet",
+    "CriticalEmbedding.Coefficients.Continuation.surjectiveNamedAffineScalarJets",
+    "CriticalEmbedding.Coefficients.Continuation.existsPositiveCutoffScalarJet",
+    "CriticalEmbedding.Coefficients.Continuation.smallCouplingInverseOn",
+    "CriticalEmbedding.Coefficients.Continuation.smallCouplingMeasuredSolution",
+    "CriticalEmbedding.Coefficients.Continuation.smallCouplingInverseFiniteOrders",
+    "CriticalEmbedding.Coefficients.Continuation.smallCouplingInverseLinearRate",
+    "CriticalEmbedding.Coefficients.Continuation.mfderiv_nonnegativeCutoff_at_zero",
+    "CriticalEmbedding.Coefficients.Continuation.zeroCutoffProductJet"
+  ],
+  "stage": "isolated continuation, public DAG remains unfrozen",
+  "main_theorem_proved": false,
+  "pinned_lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "globalEmbedding_commit": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "manifest_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+  "validation": [
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:20:46.828703+00:00",
+      "finished_utc": "2026-12-04T20:21:10.377565+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/synced-main-build.log",
+      "bytes": 1909
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Coefficients.Checks.All"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:21:32.594420+00:00",
+      "finished_utc": "2026-12-04T20:22:29.421219+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/synced-algebra-build.log",
+      "bytes": 21208
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Coefficients.Continuation.All"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:22:29.468540+00:00",
+      "finished_utc": "2026-12-04T20:22:37.184672+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/synced-continuation-build.log",
+      "bytes": 27177
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Continuation/Axioms.lean"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:22:37.224878+00:00",
+      "finished_utc": "2026-12-04T20:22:40.669275+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/synced-axioms.log",
+      "bytes": 9042
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding",
+        "CriticalEmbedding.Coefficients.Continuation.All"
+      ],
+      "cwd": "/workspace/scratch/bd408fec0173/repo",
+      "started_utc": "2026-12-04T20:24:14.553672+00:00",
+      "finished_utc": "2026-12-04T20:24:22.024721+00:00",
+      "exit_code": 0,
+      "log": "/workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/Logs/lease5905863-build.log",
+      "bytes": 28994
+    }
+  ],
+  "source_scan": {
+    "files": 19,
+    "forbidden_proof_tokens": 0
+  },
+  "axiom_scan": {
+    "theorems": 66,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

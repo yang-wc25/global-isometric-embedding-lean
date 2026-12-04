@@ -1,0 +1,15 @@
+ℹ [2489/2490] Replayed CriticalEmbedding.Coefficients.Continuation.ScalarJetSpray
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:90:0: 'CriticalEmbedding.Coefficients.Continuation.existsAffineScalarJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:91:0: 'CriticalEmbedding.Coefficients.Continuation.surjectiveNamedAffineScalarJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetSpray.lean:92:0: 'CriticalEmbedding.Coefficients.Continuation.existsPositiveCutoffScalarJet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2490/2490] Built CriticalEmbedding.Coefficients.Continuation.ScalarJetParameter (3.7s)
+info: CriticalEmbedding/Coefficients/Continuation/ScalarJetParameter.lean:62:0: 'CriticalEmbedding.Coefficients.Continuation.surjective_fderiv_namedAffineJetAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2490 jobs).

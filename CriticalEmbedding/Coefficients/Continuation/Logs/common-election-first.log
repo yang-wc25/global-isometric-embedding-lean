@@ -1,0 +1,65 @@
+✔ [1260/1272] Built Mathlib.MeasureTheory.OuterMeasure.Defs (1.3s)
+✔ [1565/1569] Built Mathlib.Data.Finset.Update (1.5s)
+✔ [1566/1569] Built Mathlib.MeasureTheory.OuterMeasure.Basic (2.3s)
+✔ [1567/1569] Built Mathlib.Data.Prod.TProd (1.3s)
+✔ [1568/1579] Built Mathlib.MeasureTheory.OuterMeasure.AE (2.9s)
+✔ [1574/1579] Built Mathlib.MeasureTheory.MeasurableSpace.Defs (2.1s)
+✔ [1575/1579] Built Mathlib.GroupTheory.GroupAction.IterateAct (792ms)
+✔ [1576/1579] Built Mathlib.MeasureTheory.MeasurableSpace.Basic (1.9s)
+✔ [1577/1580] Built Mathlib.MeasureTheory.MeasurableSpace.Instances (1.2s)
+✔ [1578/1663] Built Mathlib.MeasureTheory.MeasurableSpace.Constructions (3.1s)
+✔ [1723/1733] Built Mathlib.MeasureTheory.OuterMeasure.Operations (1.0s)
+✔ [1725/1733] Built Mathlib.Order.SetDissipate (898ms)
+✔ [1727/1733] Built Mathlib.MeasureTheory.PiSystem (1.9s)
+✔ [1728/1733] Built Mathlib.MeasureTheory.OuterMeasure.OfFunction (2.1s)
+✔ [1729/1734] Built Mathlib.MeasureTheory.OuterMeasure.Caratheodory (1.7s)
+✔ [1730/1737] Built Mathlib.MeasureTheory.OuterMeasure.Induced (2.2s)
+✔ [1732/1737] Built Mathlib.MeasureTheory.Measure.MeasureSpaceDef (2.5s)
+✔ [1734/1740] Built Mathlib.MeasureTheory.Measure.Doubling (2.3s)
+✔ [1740/1744] Built Mathlib.Data.Set.MemPartition (1.5s)
+✔ [1741/1744] Built Mathlib.MeasureTheory.MeasurableSpace.Embedding (4.6s)
+✔ [1742/1744] Built Mathlib.Order.Filter.CountableSeparatingOn (1.5s)
+✔ [1743/1751] Built Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated (2.7s)
+✔ [1744/1753] Built Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable (937ms)
+✔ [1745/1755] Built Mathlib.MeasureTheory.Measure.AEDisjoint (1.8s)
+✔ [1746/1755] Built Mathlib.MeasureTheory.Measure.NullMeasurable (2.5s)
+✔ [1747/1755] Built Mathlib.MeasureTheory.Measure.Basic (2.1s)
+✔ [1748/1758] Built Mathlib.MeasureTheory.Measure.OuterMeasure (1.4s)
+✔ [1749/1758] Built Mathlib.MeasureTheory.Measure.Module (2.3s)
+✔ [1750/1758] Built Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated (1.4s)
+✔ [1751/1758] Built Mathlib.MeasureTheory.Measure.Dirac.Def (1.5s)
+✔ [1752/1766] Built Mathlib.MeasureTheory.Measure.CompleteLattice (2.4s)
+✔ [1753/1766] Built Mathlib.MeasureTheory.Measure.Filter (1.8s)
+✔ [1754/1766] Built Mathlib.MeasureTheory.Measure.Sum (2.1s)
+✔ [1755/1769] Built Mathlib.MeasureTheory.Measure.Map (2.0s)
+✔ [1757/1769] Built Mathlib.MeasureTheory.Measure.Comap (1.7s)
+✔ [1758/1769] Built Mathlib.MeasureTheory.Measure.AbsolutelyContinuous (1.6s)
+✔ [1759/1769] Built Mathlib.MeasureTheory.Measure.Continuity (1.8s)
+✔ [1760/1769] Built Mathlib.Topology.Separation.GDelta (1.2s)
+✔ [1761/1769] Built Mathlib.MeasureTheory.Measure.Restrict (4.4s)
+✔ [1762/1770] Built Mathlib.Topology.GDelta.MetrizableSpace (857ms)
+✔ [1763/1770] Built Mathlib.MeasureTheory.Measure.Typeclasses.Finite (3.4s)
+✔ [1765/1771] Built Mathlib.MeasureTheory.Measure.Typeclasses.SFinite (2.9s)
+✔ [1766/1771] Built Mathlib.MeasureTheory.Measure.Trim (1.6s)
+✔ [1768/1777] Built Mathlib.MeasureTheory.Measure.AEMeasurable (3.1s)
+✔ [1770/1777] Built Mathlib.MeasureTheory.Group.Arithmetic (5.4s)
+ℹ [1882/1882] Built CriticalEmbedding.Coefficients.Continuation.CommonElection (2.0s)
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:97:0: 'CriticalEmbedding.Coefficients.Continuation.existsCommonInPositive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:98:0: 'CriticalEmbedding.Coefficients.Continuation.existsAvoidingCountableNull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:99:0: 'CriticalEmbedding.Coefficients.Continuation.aeCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:100:0: 'CriticalEmbedding.Coefficients.Continuation.aeNumericalRawDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:101:0: 'CriticalEmbedding.Coefficients.Continuation.existsRawWithCommonDetectorSections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/CommonElection.lean:102:0: 'CriticalEmbedding.Coefficients.Continuation.commonElectionAtNumerical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1882 jobs).

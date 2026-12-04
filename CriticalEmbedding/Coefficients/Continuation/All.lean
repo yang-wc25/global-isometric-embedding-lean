@@ -1,0 +1,14 @@
+import CriticalEmbedding.Coefficients.Continuation.CommonElection
+import CriticalEmbedding.Coefficients.Continuation.CompactChartBuffers
+import CriticalEmbedding.Coefficients.Continuation.CouplingJetStability
+import CriticalEmbedding.Coefficients.Continuation.DetectorHostCover
+import CriticalEmbedding.Coefficients.Continuation.FiniteResidueCRT
+import CriticalEmbedding.Coefficients.Continuation.ManifoldFiniteStability
+import CriticalEmbedding.Coefficients.Continuation.NullChartProjection
+import CriticalEmbedding.Coefficients.Continuation.NumericalRescaling
+import CriticalEmbedding.Coefficients.Continuation.ScalarJetParameter
+import CriticalEmbedding.Coefficients.Continuation.SmallCouplingRate
+import CriticalEmbedding.Coefficients.Continuation.ZeroCutoff
+
+/-! Isolated continuation checks. This module is not a proof of the prescribed-metric
+endpoint and is not imported by the shared public theorem entry point. -/

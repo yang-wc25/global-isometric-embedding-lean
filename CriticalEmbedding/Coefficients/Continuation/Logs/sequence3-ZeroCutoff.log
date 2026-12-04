@@ -1,0 +1,18 @@
+✖ [2488/2488] Building CriticalEmbedding.Coefficients.Continuation.ZeroCutoff (3.8s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Continuation/ZeroCutoff.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ZeroCutoff.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ZeroCutoff.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/ZeroCutoff.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/ZeroCutoff.setup.json --json
+error: CriticalEmbedding/Coefficients/Continuation/ZeroCutoff.lean:47:34: Type mismatch: After simplification, term
+  hp
+ has type
+  @Eq (TangentSpace I x →L[ℝ] TangentSpace 𝓘(ℝ, ℝ) (ρ x * f x)) (mfderiv I 𝓘(ℝ, ℝ) (fun y => ρ y * f y) x) 0
+but is expected to have type
+  @Eq (TangentSpace I x →L[ℝ] TangentSpace 𝓘(ℝ, ℝ) (ρ x * f x)) (mfderiv I 𝓘(ℝ, ℝ) (fun y => ρ y * f y) x) 0
+info: CriticalEmbedding/Coefficients/Continuation/ZeroCutoff.lean:49:0: 'CriticalEmbedding.Coefficients.Continuation.mfderiv_nonnegativeCutoff_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ZeroCutoff.lean:50:0: 'CriticalEmbedding.Coefficients.Continuation.zeroCutoffProductJet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Continuation.ZeroCutoff
+error: build failed
