@@ -1,0 +1,170 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SOURCE_SHA256=89916602766d9e2d7fc693b1599eb08c8f3aea2f8392953fc7b427648c5c6d2e /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.olean", "CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean"]
+'CriticalEmbedding.Convergence.Smoothing.exists_finite_chart_buffers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.exists_buffer_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.exists_chart_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=3.958
+SOURCE_SHA256=4f23e8cabb5114d06d6d88fd579a288597434fae0bf48d92635c32be6144a49b /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartBounds.olean", "CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean"]
+CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:29:2: error: 'change' tactic failed, pattern
+  ‖∫ (t : E), kernel t • cutoffCoordinateInput e θ u (↑e x - t) ∂μ‖ ≤ ?m.85
+is not definitionally equal to target
+  ‖chartConvolution μ kernel e θ u x‖ ≤ (∫ (t : E), |kernel t| ∂μ) * C
+CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:54:9: error: Invalid simp theorem `chartSmoothing`: Expected a definition with an exposed body
+CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:54:2: error: Type mismatch: After simplification, term
+  hball
+ has type
+  ‖∑ᶠ (i : ι), (π i) x • chartConvolution μ kernel (e i) (θ i) u x‖ ≤ (∫ (t : E), |kernel t| ∂μ) * C
+but is expected to have type
+  ‖chartSmoothing μ kernel π e θ u x‖ ≤ (∫ (t : E), |kernel t| ∂μ) * C
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  chartSmoothing ↦ 2
+  Real.instLE ↦ 2
+CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:77:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but
+  chartSmoothing ?μ ?kernel ?π ?e ?θ ?u ?x
+is a value of type
+  ?m.98
+CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:115:24: error(lean.unknownIdentifier): Unknown identifier `exact`
+CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:115:33: error(lean.unknownIdentifier): Unknown identifier `k`
+CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:113:20: error: Type mismatch: After simplification, term
+  hC k (LE.le.trans hk (Nat.sub_le n a))
+ has type
+  ‖iteratedFDeriv ℝ k g (T x)‖ ≤ C
+but is expected to have type
+  ‖iteratedFDerivWithin ℝ k g univ (T x)‖ ≤ C
+CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:114:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedFDerivWithin ?m.369 k ?m.378 U x
+in the target expression
+  ?m.351 k h1 hk
+
+E : Type u_1
+F : Type u_2
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : NormedSpace ℝ F
+inst✝ : MeasurableSpace E
+U : Set E
+hU : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U
+x : E
+hx : x ∈ U
+p : E → ℝ
+T : E → E
+g : E → F
+hp : ContDiffOn ℝ ∞ p U
+hT : ContDiffOn ℝ ∞ T U
+hg : ContDiff ℝ ∞ g
+n : ℕ
+P C D : ℝ
+hP : ∀ a ≤ n, ‖iteratedFDeriv ℝ a p x‖ ≤ P
+hC : ∀ k ≤ n, ‖iteratedFDeriv ℝ k g (T x)‖ ≤ C
+hD : ∀ (k : ℕ), 1 ≤ k → k ≤ n → ‖iteratedFDeriv ℝ k T x‖ ≤ D ^ k
+hcomp : ContDiffOn ℝ ∞ (g ∘ T) U
+a : ℕ
+ha : a ∈ Finset.range (n + 1)
+han : a ≤ n
+hpa : ‖iteratedFDerivWithin ℝ a p U x‖ ≤ P
+k : ℕ
+h1 : ∀ (k : ℕ), 1 ≤ k → k ≤ n → ‖iteratedFDeriv ℝ k T x‖ ≤ D ^ k
+hk : ?m.350 k h1
+⊢ ?m.351 k h1 hk
+CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:153:14: error: don't know how to synthesize implicit argument `x`
+  @ContMDiff.contMDiffAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝⁷ inst✝⁶ E
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, E) M inst✝³ inst✝² F inst✝⁵ inst✝⁴ F
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, F) F PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (chartedSpaceSelf F) (fun x => (π i) x • chartConvolution μ kernel (e i) (θ i) u x) ?m.555 ∞
+    (chartConvolution_term_contMDiff μ hK π he hπ hθ hc hs hu i)
+context:
+E : Type u_1
+F : Type u_2
+M : Type u_3
+ι : Type u_4
+inst✝⁷ : NormedAddCommGroup E
+inst✝⁶ : NormedSpace ℝ E
+inst✝⁵ : NormedAddCommGroup F
+inst✝⁴ : NormedSpace ℝ F
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace E M
+inst✝¹ : MeasurableSpace E
+inst✝ : BorelSpace E
+μ : Measure E
+kernel : E → ℝ
+hK : LocallyIntegrable kernel μ
+π : SmoothPartitionOfUnity ι 𝓘(ℝ, E) M
+e : ι → OpenPartialHomeomorph M E
+he : ∀ (i : ι), e i ∈ maximalAtlas 𝓘(ℝ, E) ∞ M
+hπ : π.IsSubordinate fun i => (e i).source
+θ : ι → E → ℝ
+hθ : ∀ (i : ι), ContDiff ℝ ∞ (θ i)
+hc : ∀ (i : ι), HasCompactSupport (θ i)
+hs : ∀ (i : ι), tsupport (θ i) ⊆ (e i).target
+u : M → F
+hu : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, F) ∞ u
+d : OpenPartialHomeomorph M E
+hd : d ∈ maximalAtlas 𝓘(ℝ, E) ∞ M
+z : E
+hz : z ∈ d.target
+n : ℕ
+P C D : ℝ
+hP : ∀ i ∈ π.fintsupport (↑d.symm z), ∀ a ≤ n, ‖iteratedFDeriv ℝ a (⇑(π i) ∘ ↑d.symm) z‖ ≤ P
+hD : ∀ i ∈ π.fintsupport (↑d.symm z), ∀ (k : ℕ), 1 ≤ k → k ≤ n → ‖iteratedFDeriv ℝ k (↑(e i) ∘ ↑d.symm) z‖ ≤ D ^ k
+hC :
+  ∀ i ∈ π.fintsupport (↑d.symm z),
+    ∀ k ≤ n,
+      ‖iteratedFDeriv ℝ k (kernel ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] cutoffCoordinateInput (e i) (θ i) u)
+            (↑(e i) (↑d.symm z))‖ ≤
+        C
+active : Finset ι := ⋯
+piece : ι → E → F := ⋯
+hgerm : chartSmoothing μ kernel π e θ u ∘ ↑d.symm =ᶠ[𝓝 z] fun w => ∑ i ∈ active, piece i w
+i : ι
+⊢ M
+CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:153:9: error: failed to infer `have` declaration type
+CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean:174:2: error: Type mismatch
+  partition_transition_jet_le hU hzU hp ht hg n (hP i hi) (hC i hi) (hD i hi)
+has type
+  ‖iteratedFDeriv ℝ n
+        (fun z =>
+          (⇑(π i) ∘ ↑d.symm) z •
+            (kernel ⋆[ContinuousLinearMap.lsmul ℝ ℝ, μ] cutoffCoordinateInput (e i) (θ i) u) ((↑(e i) ∘ ↑d.symm) z))
+        z‖ ≤
+    ∑ a ∈ Finset.range (n + 1), ↑(n.choose a) * P * (↑(n - a).factorial * C * D ^ (n - a))
+but is expected to have type
+  ‖iteratedFDeriv ℝ n (piece i) z‖ ≤
+    ∑ a ∈ Finset.range (n + 1), ↑(n.choose a) * P * (↑(n - a).factorial * C * D ^ (n - a))
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instLE ↦ 2
+  chartConvolution ↦ 12
+'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_observed_jet_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_norm_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_eventuallyEq_activeSum' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.partition_transition_jet_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=3.853

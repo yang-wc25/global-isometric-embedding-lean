@@ -1,0 +1,105 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentCoefficients eaee7588979bc220ea7a1d222d7d0d3e9e993fc03225e3900537cc08d02655c7
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentKernel db461d36a732e77bfd314892fca5e079bd193fdf4bc3b8a8b5f23426542c90e8
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentKernelExistence 7d4bf3bbbf5dcad289df58c45754411e9b7ac32cd81063a73c777224e5fc8698
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.TaylorAlongLine ac7e9fa9e2ead3162ee767396be68a534ff562c11554dedd8a489de03e22394e
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.SignedSmoothing 84065f27bcac91ec4d65f879f299237e1b06fd239961387a4fbc824651703cc0
+SOURCE_SHA256=72b33a8cbdf58f46c90f78ebde8d846f53dbb384914c1c2a1547bad32faa6e97 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.olean", "CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean"]
+CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:47:9: error: Application type mismatch: The argument
+  τ
+has type
+  @ContinuousLinearEquiv ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) (RingHom.id ℝ) ⋯ ⋯ (E →L[ℝ] E →L[ℝ] ℝ)
+    ContinuousLinearMap.topologicalSpace ContinuousLinearMap.addCommMonoid (E →L[ℝ] E →L[ℝ] ℝ)
+    ContinuousLinearMap.topologicalSpace ContinuousLinearMap.addCommMonoid ContinuousLinearMap.module
+    ContinuousLinearMap.module
+but is expected to have type
+  @ContinuousLinearEquiv ?m.180 ?m.180 Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ?m.180)
+    (RingHom.id ?m.180) ⋯ ⋯ (E →L[ℝ] E →L[ℝ] ℝ) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ContinuousLinearMap.toNormedAddCommGroup.toAddCommMonoid ?m.189 PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    NormedAddCommGroup.toAddCommGroup.toAddCommMonoid NormedSpace.toModule NormedSpace.toModule
+in the application
+  ContinuousLinearEquiv.integral_comp_comm τ
+CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:74:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (RingHom.id ℝ) (((ContinuousLinearMap.toLinearMap₁₂ (T (x - b • y))) ?x) ?y)
+in the target expression
+  K y * ((T (x - b • y)) v) w = K y * ((T (x - b • y)) w) v
+
+case neg
+E : Type u_1
+V : Type u_2
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : NormedAddCommGroup V
+inst✝¹ : NormedSpace ℝ V
+inst✝ : MeasurableSpace E
+μ : Measure E
+K : E → ℝ
+b : ℝ
+T : E → V →L[ℝ] V →L[ℝ] ℝ
+x : E
+hT : ∀ (y : E), K y ≠ 0 → (ContinuousLinearMap.toLinearMap₁₂ (T (x - b • y))).IsSymm
+y : E
+hy : ¬K y = 0
+v w : V
+⊢ K y * ((T (x - b • y)) v) w = K y * ((T (x - b • y)) w) v
+CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:93:13: error: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:93:44: error: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:97:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (RingHom.id ℝ) (((ContinuousLinearMap.toLinearMap₁₂ (T i)) ?x) ?y)
+in the target expression
+  weight i * ((T i) ((A i) v)) ((A i) w) = weight i * ((T i) ((A i) w)) ((A i) v)
+
+E : Type u_1
+V : Type u_2
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : NormedAddCommGroup V
+inst✝¹ : NormedSpace ℝ V
+inst✝ : MeasurableSpace E
+ι : Type u_3
+s : Finset ι
+weight : ι → ℝ
+A : ι → V →L[ℝ] E
+T : ι → E →L[ℝ] E →L[ℝ] ℝ
+hT : ∀ i ∈ s, (ContinuousLinearMap.toLinearMap₁₂ (T i)).IsSymm
+v w : V
+i : ι
+hi : i ∈ s
+⊢ weight i * ((T i) ((A i) v)) ((A i) w) = weight i * ((T i) ((A i) w)) ((A i) v)
+'CriticalEmbedding.Convergence.Smoothing.bilinear_isSymm_iff_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.bilinearComp_isSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.integral_bilinear_flip' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.integral_bilinear_isSymm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.signedSmoothing_isSymm_on_support' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.signedSmoothing_isSymm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.weighted_chart_pullback_isSymm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=9.786

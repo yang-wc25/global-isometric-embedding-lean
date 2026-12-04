@@ -1,0 +1,70 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SOURCE_SHA256=eaee7588979bc220ea7a1d222d7d0d3e9e993fc03225e3900537cc08d02655c7 /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentCoefficients.olean", "GlobalEmbedding/Offline/MomentCoefficients.lean"]
+
+EXIT_STATUS=0 ELAPSED_SECONDS=5.653
+SOURCE_SHA256=db461d36a732e77bfd314892fca5e079bd193fdf4bc3b8a8b5f23426542c90e8 /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentKernel.olean", "GlobalEmbedding/Offline/MomentKernel.lean"]
+
+EXIT_STATUS=0 ELAPSED_SECONDS=5.775
+SOURCE_SHA256=7d4bf3bbbf5dcad289df58c45754411e9b7ac32cd81063a73c777224e5fc8698 /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/MomentKernelExistence.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentKernelExistence.olean", "GlobalEmbedding/Offline/MomentKernelExistence.lean"]
+
+EXIT_STATUS=0 ELAPSED_SECONDS=4.205
+SOURCE_SHA256=ac7e9fa9e2ead3162ee767396be68a534ff562c11554dedd8a489de03e22394e /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/TaylorAlongLine.olean", "GlobalEmbedding/Offline/TaylorAlongLine.lean"]
+
+EXIT_STATUS=0 ELAPSED_SECONDS=4.925
+SOURCE_SHA256=84065f27bcac91ec4d65f879f299237e1b06fd239961387a4fbc824651703cc0 /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/SignedSmoothing.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/SignedSmoothing.olean", "GlobalEmbedding/Offline/SignedSmoothing.lean"]
+
+EXIT_STATUS=0 ELAPSED_SECONDS=6.433
+SOURCE_SHA256=f33d095124eb3e17060740850f490e445aa1e4eb9a22d69d2f385bee1e5eb8b1 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.olean", "CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean"]
+CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:45:9: error: Application type mismatch: The argument
+  (ContinuousLinearMap.flipₗᵢ ℝ E E ℝ).toLinearIsometry
+has type
+  @LinearIsometry ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ) (E →L[ℝ] E →L[ℝ] ℝ)
+    (E →L[ℝ] E →L[ℝ] ℝ) ContinuousLinearMap.toSeminormedAddCommGroup ContinuousLinearMap.toSeminormedAddCommGroup
+    ContinuousLinearMap.module ContinuousLinearMap.module
+but is expected to have type
+  @LinearIsometry ?m.120 ?m.120 Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ?m.120)
+    (E →L[ℝ] E →L[ℝ] ℝ) ?m.131 NormedAddCommGroup.toSeminormedAddCommGroup NormedAddCommGroup.toSeminormedAddCommGroup
+    NormedSpace.toModule NormedSpace.toModule
+in the application
+  LinearIsometry.integral_comp_comm (ContinuousLinearMap.flipₗᵢ ℝ E E ℝ).toLinearIsometry
+CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:70:20: error(lean.invalidField): Invalid field `smul`: The environment does not contain `LinearMap.IsSymm.smul`, so it is not possible to project the field `smul` from an expression
+  hT y hy
+of type
+  (ContinuousLinearMap.toLinearMap₁₂ (T (x - b • y))).IsSymm
+CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:87:2: error: 'change' tactic failed, pattern
+  ∑ i ∈ s, weight i * ((T i) ((A i) v)) ((A i) w) = ∑ i ∈ s, weight i * ((T i) ((A i) w)) ((A i) v)
+is not definitionally equal to target
+  (RingHom.id ℝ) (((ContinuousLinearMap.toLinearMap₁₂ (∑ i ∈ s, weight i • (T i).bilinearComp (A i) (A i))) v) w) =
+    ((ContinuousLinearMap.toLinearMap₁₂ (∑ i ∈ s, weight i • (T i).bilinearComp (A i) (A i))) w) v
+'CriticalEmbedding.Convergence.Smoothing.bilinear_isSymm_iff_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.bilinearComp_isSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.integral_bilinear_flip' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.integral_bilinear_isSymm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.signedSmoothing_isSymm_on_support' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.signedSmoothing_isSymm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.weighted_chart_pullback_isSymm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=10.733

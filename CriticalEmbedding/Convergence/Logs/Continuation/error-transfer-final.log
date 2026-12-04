@@ -1,0 +1,55 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.FrameGramInvertible
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectionGramFormula
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.FrameGramInverseIdentities
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SmoothFrameGramCoefficients
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.FreeGramRightInverse
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.InducedMetric
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricSquare
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricBilinearRelations
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricBilinearDescend
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricBilinearDescendUnique
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SecondFormSymmetricQuotient
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalSpace
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.CenteredNormalHessian
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralChartContDiff
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralMaximalChartRangeNeighborhood
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectionTangent
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectionGeneralChartDerivative
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.ProjectedHessianChain
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectedGeneralMaximalChart
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralChartTangentTransport
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.TangentSectionExtensionGeneral
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralTangentCoordinates
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralChartRangeNeighborhood
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralChartPushforward
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralTangentTrivialization
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralPushedFieldCoordinates
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralTangentCenteredValue
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.ProjectedPushforwardDerivative
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectedCovariantHessianGeneral
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SecondFormChartInvarianceGeneral
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.CenteredNormalHessianSymmetry
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.TrueSecondForm
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.TrueSecondFormEvaluation
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.TrueSecondFormConnection
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.IncrementsGramLinearizedMetric
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricSquareLinearMap
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GoodCovector
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.PhaseRegular
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Offline.ImmersionRescaling
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Offline.RepairMetricIdentity
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Correction.Phase1.InterfaceChecks 94e49e031775a38e75c86f976ba7a036419db7bff33c5b50d31d307ab80b3ac0
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Correction.Phase1.TransferChecks 5d741efd513b2cc985ae99f8833d68aa21bc7cd237f13a2aba6a4b36fbeaea00
+SOURCE_SHA256=3693f63aae477df0d5aaf00d5fc9793f25195b6ba8e80038f84108d8b799b8c0 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/ErrorTransfer.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/ErrorTransfer.olean", "CriticalEmbedding/Convergence/ErrorTransfer.lean"]
+'CriticalEmbedding.Convergence.metricCrossTerm_apply_abs_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.actual_metric_transfer_apply_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.installed_map_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=4.899

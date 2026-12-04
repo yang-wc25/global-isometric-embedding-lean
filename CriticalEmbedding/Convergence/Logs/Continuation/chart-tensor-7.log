@@ -1,0 +1,94 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Smoothing.ChartSmoothing 6fb4aa30f8d5b02b8f0e667d5bbf871868fd9ca224c470ab7a1fdc6aa5cef0e5
+SOURCE_SHA256=5b0b714d2d88506858678ac5281aa3a812e6c95c5e72d013e96934d77ebbc964 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.olean", "CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean"]
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:94:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (tangentBundleCore 𝓘(ℝ, E) M).coordChange (achart E x) (achart E c) x ∘SL
+    (tangentBundleCore 𝓘(ℝ, E) M).coordChange (achart E d) (achart E x) x
+in the target expression
+  (tangentBundleCore 𝓘(ℝ, E) M).coordChange (achart E x) (achart E c) x ∘SL
+      (tangentBundleCore 𝓘(ℝ, E) M).coordChange (achart E d) (achart E x) x =
+    fderiv ℝ (↑(chartAt E c) ∘ ↑(chartAt E d).symm) (↑(chartAt E d) x)
+
+E : Type u_1
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+M : Type u_2
+inst✝² : TopologicalSpace M
+inst✝¹ : ChartedSpace E M
+inst✝ : IsManifold 𝓘(ℝ, E) ∞ M
+c d x : M
+hc : x ∈ (chartAt E c).source
+hd : x ∈ (chartAt E d).source
+h :
+  (tangentBundleCore 𝓘(ℝ, E) M).coordChange (achart E x) (achart E c) x ∘SL
+      (tangentBundleCore 𝓘(ℝ, E) M).coordChange (achart E d) (achart E x) x =
+    (tangentBundleCore 𝓘(ℝ, E) M).coordChange (achart E d) (achart E c) x
+⊢ (tangentBundleCore 𝓘(ℝ, E) M).coordChange (achart E x) (achart E c) x ∘SL
+      (tangentBundleCore 𝓘(ℝ, E) M).coordChange (achart E d) (achart E x) x =
+    fderiv ℝ (↑(chartAt E c) ∘ ↑(chartAt E d).symm) (↑(chartAt E d) x)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (tangentBundleCore 𝓘(ℝ, E) M).coordChange (achart E x) (achart E c) x
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ) E
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace inst✝⁴.toAddCommMonoid E
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace inst✝⁴.toAddCommMonoid inst✝³.toModule inst✝³.toModule
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, E) x) (instTopologicalSpaceTangentSpace 𝓘(ℝ, E) x)
+      (instAddCommGroupTangentSpace 𝓘(ℝ, E) x).toAddCommMonoid E PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      inst✝⁴.toAddCommMonoid (instModuleTangentSpace 𝓘(ℝ, E) x) inst✝³.toModule
+  in the application
+    ((tangentBundleCore 𝓘(ℝ, E) M).coordChange (achart E x) (achart E c) x).comp
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:111:5: error: Type mismatch
+  this
+has type
+  x ∈ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) d).baseSet
+of sort `Prop` but is expected to have type
+  Trivialization ?m.284 TotalSpace.proj
+of sort
+  Type (max (max ?u.132 ?u.131) ?u.132 ?u.130)
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:106:75: error: unsolved goals
+E : Type u_1
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+M : Type u_2
+inst✝² : TopologicalSpace M
+inst✝¹ : ChartedSpace E M
+inst✝ : IsManifold 𝓘(ℝ, E) ∞ M
+c d x : M
+hc : x ∈ (chartAt E c).source
+hd : x ∈ (chartAt E d).source
+B : ChartForm E
+v w : E
+⊢ (B
+        ((Trivialization.continuousLinearMapAt ℝ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) c) x)
+          ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) d).symm x v)))
+      ((Trivialization.continuousLinearMapAt ℝ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) c) x)
+        ((trivializationAt E (TangentSpace 𝓘(ℝ, E)) d).symm x w)) =
+    (B
+        ((Trivialization.continuousLinearMapAt ℝ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) c) x)
+          ((Trivialization.symmL ℝ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) d) x) v)))
+      ((Trivialization.continuousLinearMapAt ℝ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) c) x)
+        ((Trivialization.symmL ℝ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) d) x) w))
+'CriticalEmbedding.Convergence.Smoothing.tangentChartChange_eq_fderiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.formToChart_fromOtherChart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.formToChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.formFromChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.tensorCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=21.901

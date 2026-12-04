@@ -3,7 +3,7 @@
   "scope": "CriticalEmbedding/Convergence/",
   "phase": 1,
   "frozen": false,
-  "main_inspected": "9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed",
+  "main_inspected": "0577312e4abd5a7891a4d02c24dfb2584d6b885b",
   "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
   "paper_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
   "nodes": [
@@ -18,7 +18,7 @@
         "I02",
         "I03"
       ],
-      "output_and_status": "Identify the reference Gram and original physical metric in each native chart. Transport tensor components and compare the weighted norms. Open.",
+      "output_and_status": "PhysicalTransport.native_originalResidual_apply proves the actual given-g native s^-2 pullback identity in a true maximalAtlas chart, using the same F and derivative. Uniform physical-atlas bounds and installed reference producer remain open.",
       "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
       "local_fanout": 3
     },
@@ -45,7 +45,7 @@
         "F04",
         "I03"
       ],
-      "output_and_status": "One actual smooth compact kernel with mass one, all moments through M+2 zero, absolute integral ≤1+2⁻ᴹ and fixed-order derivative integrability is proved in Checks/UniformMomentKernel.lean. Material-atlas assembly, symmetry, uniform low operator bounds and high derivative estimates remain open.",
+      "output_and_status": "Actual same-kernel low/high convolution and Taylor estimates, ambient global C3 from explicit atlas prices, and the actual globally smooth symmetric covariant tensor operator with integrable local inputs are proved. Uniform quantitative tensor transport and geometric I03 prices remain open.",
       "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
       "local_fanout": 2,
       "proved_scalar_declaration": "CriticalEmbedding.Convergence.Checks.exists_uniform_moment_kernel"
@@ -58,7 +58,7 @@
       "external_dependencies": [
         "Q04"
       ],
-      "output_and_status": "Width gap, contraction, positive exponents, increasing grades and grade domination for the placement estimate. Four numerical comparisons checked. General real-power, ceiling, and floor arguments open.",
+      "output_and_status": "Actual a_r, carried incoming exponent, real-power width identity, four strict margins, grade domination, amplitude decay and cofinal floor grade are proved in Scales.lean. Quantitative placement application still uses the actual Q04 correction.",
       "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
       "local_fanout": 6
     },
@@ -90,7 +90,7 @@
         "F03",
         "F04"
       ],
-      "output_and_status": "Reuse GlobalEmbedding.Offline.inducedMetric_actual_update on the actual, comparison, and increment maps. Recover the normalized defect using F04 coordinate transport and the definitions. The normalization adapter remains open.",
+      "output_and_status": "The normalized actual metric transfer is proved by #8 TransferChecks; ErrorTransfer.lean bounds its exact cross term in a genuine observing tangent frame without adding a global tangent norm. Full high-order weighted transfer remains open.",
       "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
       "local_fanout": 2
     },
@@ -106,7 +106,7 @@
         "F04",
         "I03"
       ],
-      "output_and_status": "Weighted localized Taylor estimates for the tensor and differentiated displacement, including the case i=M and partition derivatives. Open.",
+      "output_and_status": "The same actual smoothingKernel has homogeneous/vector moments and Taylor cancellation. Approximation/UnifiedEstimates/BufferedApproximation prove differentiated actual-input discrepancies with powers M-i and M+2-i, including i=M, and remove the outer cutoff on the actual buffer. Observed chart partition/tensor-transition weighted assembly remains open.",
       "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
       "local_fanout": 2
     },
@@ -134,7 +134,7 @@
         "L03/propagate"
       ],
       "external_dependencies": [],
-      "output_and_status": "Sum the placement bounds over any finite prefix of a block. Across blocks the total from zero is at most ρ/4. The finite-prefix inequality for every q>1 is checked. Choosing the actual threshold, instantiating movement, and proving low-radius legality remain open.",
+      "output_and_status": "Finite-prefix geometric quotas, a sufficiently small positive entry threshold for each positive quota, and summability of same-sequence scheduled controls are proved. Their actual geometric placement and low-radius legality must still be instantiated.",
       "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
       "local_fanout": 5
     },
@@ -201,7 +201,7 @@
         "L03/propagate"
       ],
       "external_dependencies": [],
-      "output_and_status": "Reach the first successful triple test after at least one actual operation. Preserve the entire endpoint as the next start. Finite control checked. Instantiating its two premises with physical states remains open.",
+      "output_and_status": "Finite-prefix continuation plus true high positive-power estimates force a common finite first successful triple test at each attained start, proved in BlockSchedule.lean. The actual geometric producer of those analytic estimates remains open.",
       "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
       "local_fanout": 1
     },
@@ -216,7 +216,7 @@
         "L01/native"
       ],
       "external_dependencies": [],
-      "output_and_status": "Concatenate the nonempty finite blocks. Common control summability from finite blocks and summable quotas is checked. Instantiating the actual blocks and bounding the physical chart derivatives remain open.",
+      "output_and_status": "BlockSchedule.exists_scheduled_history constructs one globally indexed state sequence from actual finite exits, proves every step/legal boundary and cofinal grades. summable_scheduled_control proves its scalar control summable from entry bounds and quotas. Actual physical maps and buffered all-order estimates still need the geometric operation producer.",
       "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
       "local_fanout": 1
     },
@@ -330,6 +330,12 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "manifold_operator_bound_proved": false
-  }
+    "manifold_operator_bound_proved": false,
+    "ambient_manifold_C3_with_explicit_atlas_prices_proved": true,
+    "smooth_symmetric_actual_tensor_operator_proved": true,
+    "uniform_tensor_C3_proved": false
+  },
+  "continuation": "Continuation.md",
+  "continuation_manifest": "ContinuationManifest.json",
+  "proved_continuation_manifest": "ContinuationManifest.json"
 }

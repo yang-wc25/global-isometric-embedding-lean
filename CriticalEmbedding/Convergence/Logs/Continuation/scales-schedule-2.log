@@ -1,0 +1,156 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Checks.ScaleMargins 3176eb659becc858b969e177d547dac2ac6987d3b5b47c698be8c194f344985d
+SOURCE_SHA256=a262c8addad5a1c6f277dc26021de3923ff9a8b19e3bb28534aaf0d13c096b15 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Scales.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Scales.olean", "CriticalEmbedding/Convergence/Scales.lean"]
+'CriticalEmbedding.Convergence.previousExponentBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.carryWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.operation_scale_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.observedGrade_le_nextOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.tendsto_amplitude_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.tendsto_observedGrade_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=3.572
+SOURCE_SHA256=ef55adca9672b6b78f6920dd423876b9e17dbac3260ffb2867577da6eca0688a /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Checks/BlockControl.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Checks/BlockControl.olean", "CriticalEmbedding/Convergence/Checks/BlockControl.lean"]
+'CriticalEmbedding.Convergence.Checks.finiteFirstExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Checks.rationalMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=1.301
+SOURCE_SHA256=eacedad7eb809e5caf93128f3c46a4ec9b6bbe8eebeac2b5c3bef2db76a86727 /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/FiniteWait.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/FiniteWait.olean", "GlobalEmbedding/Offline/FiniteWait.lean"]
+'GlobalEmbedding.Offline.finite_wait_eventually_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.finite_wait_eventually_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.finite_wait_eventually_lt_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.finite_wait_common_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.finite_wait_stage_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=2.688
+SOURCE_SHA256=2d92fa5d7aaae591e25434c2f29e58a8f56a458774ddd92724c2cc42d237a4cb /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/IterationScales.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/IterationScales.olean", "GlobalEmbedding/Offline/IterationScales.lean"]
+'GlobalEmbedding.Offline.iterationScale_power_le_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.summable_iterationScale_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.tsum_iterationScale_power_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.tsum_iterationScale_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.probe_tail_power_budgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=3.090
+SOURCE_SHA256=ff67175ca6f964de86ad6c5416ad5d19d84af2b61bda2407b0f0516265db3d11 /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/RepairSequenceScales.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairSequenceScales.olean", "GlobalEmbedding/Offline/RepairSequenceScales.lean"]
+'GlobalEmbedding.Offline.finite_wait_eventually_le_of_eventual_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.tendsto_repair_fixed_stage_coefficient_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.repair_fixed_stage_finite_wait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.repair_fixed_stage_common_wait' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.repair_defect_scale_le_tenth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.summable_repair_defect_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.tendsto_repair_defect_scale_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.eventually_repair_positive_power_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=2.345
+SOURCE_SHA256=a15d9b8ba55a0f47161a364fabf5def9fc82546bf6e331dcb7d2e76a64fd10e9 /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/FiniteBlockSchedule.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/FiniteBlockSchedule.olean", "GlobalEmbedding/Offline/FiniteBlockSchedule.lean"]
+'GlobalEmbedding.Offline.stageIndex_entered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.stageIndex_before_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.stageIndex_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.stageIndex_at_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.stageIndex_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.stageIndex_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.tendsto_stageIndex_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.repairStage_ge_ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.repairStage_zero' depends on axioms: [propext, Quot.sound]
+'GlobalEmbedding.Offline.repairStage_at_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.tendsto_repairStage_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.repairStage_next_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.tendsto_scheduled_repair_defect_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=2.530
+SOURCE_SHA256=8a3573203f7e90a8c8018a2efce8a647a81ebc5b3a2a434af6e26bedd78cd959 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/BlockSchedule.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/BlockSchedule.olean", "CriticalEmbedding/Convergence/BlockSchedule.lean"]
+CriticalEmbedding/Convergence/BlockSchedule.lean:50:21: error: unexpected token 'prefix'; expected rcasesPat
+CriticalEmbedding/Convergence/BlockSchedule.lean:50:28: error: unexpected token ','; expected ':'
+CriticalEmbedding/Convergence/BlockSchedule.lean:52:52: error: unexpected token 'let'; expected ':'
+CriticalEmbedding/Convergence/BlockSchedule.lean:70:37: error: unexpected identifier; expected ':'
+CriticalEmbedding/Convergence/BlockSchedule.lean:115:4: error: Type mismatch
+  (b r).first
+has type
+  (b r).value 0 = ↑(starts r)
+but is expected to have type
+  (b (stageIndex e (e r))).value 0 = ↑(starts r)
+CriticalEmbedding/Convergence/BlockSchedule.lean:120:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  state (e ?r)
+in the target expression
+  state (e (r + 1)) = (b r).value (b r).length
+
+case inl
+S : Type u
+step : ℕ → S → S → Prop
+test admit : ℕ → S → Prop
+start : S
+hstart : admit 0 start
+advance :
+  ∀ (r : ℕ) (start : S), admit r start → ∀ {n : ℕ} {x : S}, Continuing (step r) (test r) start n x → ∃ y, step r x y
+forced :
+  ∀ (r : ℕ) (start : S),
+    admit r start → ∃ N, ∀ {x y : S}, Continuing (step r) (test r) start N x → step r x y → test r y
+next :
+  ∀ (r : ℕ) (start : S),
+    admit r start →
+      ∀ {n : ℕ} {x y : S}, Continuing (step r) (test r) start n x → step r x y → test r y → admit (r + 1) y
+blocks : ∀ (r : ℕ) (x : S), admit r x → ∃ b, admit (r + 1) (b.value b.length)
+pick : (r : ℕ) → (x : { x // admit r x }) → ExitSegment (step r) (test r) ↑x := fun r x => Classical.choose ⋯
+hpick : ∀ (r : ℕ) (x : { x // admit r x }), admit (r + 1) ((pick r x).value (pick r x).length)
+starts : (r : ℕ) → { x // admit r x } :=
+  fun t => Nat.rec ⟨start, hstart⟩ (fun r x => ⟨(pick r x).value (pick r x).length, ⋯⟩) t
+b : (r : ℕ) → ExitSegment (step r) (test r) ↑(starts r) := fun r => pick r (starts r)
+join : ∀ (r : ℕ), ↑(starts (r + 1)) = (b r).value (b r).length
+e : ℕ → ℕ := fun t => Nat.rec 0 (fun r j => j + (b r).length) t
+ez : e 0 = 0
+es : ∀ (r : ℕ), e (r + 1) = e r + (b r).length
+em : StrictMono e
+state : ℕ → S := fun j => (b (stageIndex e j)).value (j - e (stageIndex e j))
+atStart : ∀ (r : ℕ), state (e r) = ↑(starts r)
+r : ℕ
+hi : (b r).length ≤ (b r).length
+⊢ state (e (r + 1)) = (b r).value (b r).length
+CriticalEmbedding/Convergence/BlockSchedule.lean:121:4: error: unsolved goals
+case inr
+S : Type u
+step : ℕ → S → S → Prop
+test admit : ℕ → S → Prop
+start : S
+hstart : admit 0 start
+advance :
+  ∀ (r : ℕ) (start : S), admit r start → ∀ {n : ℕ} {x : S}, Continuing (step r) (test r) start n x → ∃ y, step r x y
+forced :
+  ∀ (r : ℕ) (start : S),
+    admit r start → ∃ N, ∀ {x y : S}, Continuing (step r) (test r) start N x → step r x y → test r y
+next :
+  ∀ (r : ℕ) (start : S),
+    admit r start →
+      ∀ {n : ℕ} {x y : S}, Continuing (step r) (test r) start n x → step r x y → test r y → admit (r + 1) y
+blocks : ∀ (r : ℕ) (x : S), admit r x → ∃ b, admit (r + 1) (b.value b.length)
+pick : (r : ℕ) → (x : { x // admit r x }) → ExitSegment (step r) (test r) ↑x := fun r x => Classical.choose ⋯
+hpick : ∀ (r : ℕ) (x : { x // admit r x }), admit (r + 1) ((pick r x).value (pick r x).length)
+starts : (r : ℕ) → { x // admit r x } :=
+  fun t => Nat.rec ⟨start, hstart⟩ (fun r x => ⟨(pick r x).value (pick r x).length, ⋯⟩) t
+b : (r : ℕ) → ExitSegment (step r) (test r) ↑(starts r) := fun r => pick r (starts r)
+join : ∀ (r : ℕ), ↑(starts (r + 1)) = (b r).value (b r).length
+e : ℕ → ℕ := fun t => Nat.rec 0 (fun r j => j + (b r).length) t
+ez : e 0 = 0
+es : ∀ (r : ℕ), e (r + 1) = e r + (b r).length
+em : StrictMono e
+state : ℕ → S := fun j => (b (stageIndex e j)).value (j - e (stageIndex e j))
+atStart : ∀ (r : ℕ), state (e r) = ↑(starts r)
+r i : ℕ
+hi : i ≤ (b r).length
+hlt : i < (b r).length
+hidx : stageIndex e (e r + i) = r
+⊢ (b (stageIndex e (e r + i))).value i = (b r).value i
+'CriticalEmbedding.Convergence.exists_exitSegment' depends on axioms: [sorryAx]
+'CriticalEmbedding.Convergence.exists_scheduled_history' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=2.641

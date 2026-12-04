@@ -1,0 +1,93 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SOURCE_SHA256=d1b43b7a0d70e56aa448b4e43e89df1f9806fc545f619af7f4faa9c79aad1625 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.olean", "CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean"]
+'CriticalEmbedding.Convergence.Smoothing.exists_finite_chart_buffers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.exists_buffer_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.exists_chart_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=3.316
+SOURCE_SHA256=031c051a8fc5c2500184721d72b55582ee569fb036222e20c7951a35c016ea61 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartBounds.olean", "CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean"]
+'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_observed_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_eventuallyEq_activeSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.partition_transition_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=5.159
+SOURCE_SHA256=b9a1787a9d0f85f0a57eb43f8fd11baf0c05e200012baecf3a12a7d378cb816a /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.olean", "CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean"]
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:61:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑?m.73 ⟨?m.75, ?y⟩).2
+in the target expression
+  (↑(formTriv E c) ⟨x, formFromChart E c x B⟩).2 = B
+
+E : Type u_1
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+M : Type u_2
+inst✝² : TopologicalSpace M
+inst✝¹ : ChartedSpace E M
+inst✝ : IsManifold 𝓘(ℝ, E) ∞ M
+c x : M
+hx : x ∈ (chartAt E c).source
+B : ChartForm E
+⊢ (↑(formTriv E c) ⟨x, formFromChart E c x B⟩).2 = B
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:75:24: error: Application type mismatch: The argument
+  ℝ
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  ?m.279 ∈ e.baseSet
+of sort `Prop` in the application
+  Trivialization.symmL_apply e ℝ
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:88:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Convergence.Smoothing.tensorCoordinateInput_contDiff`:
+  [MeasurableSpace E]
+  [BorelSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace E] [BorelSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:106:28: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsBoundedSMul ℝ (ChartForm E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:110:5: error: unexpected token 'π'; expected '_' or identifier
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:127:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (ChartForm E →L[ℝ] ChartForm E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:114:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:138:34: error: unexpected token 'π'; expected '_' or identifier
+'CriticalEmbedding.Convergence.Smoothing.formToChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.formFromChart_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.tensorCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean:156:14: error(lean.unknownIdentifier): Unknown constant `chartTensorSmoothing_contMDiff`
+EXIT_STATUS=1 ELAPSED_SECONDS=30.611

@@ -1,0 +1,98 @@
+{
+  "repository": "yang-wc25/global-embedding-lean",
+  "head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "license": "No blanket license found; user-owned original source, per prior reuse audit.",
+  "actual_build_logs": "Logs/Continuation/",
+  "sources": [
+    {
+      "module": "GlobalEmbedding.Offline.MomentCoefficients",
+      "path": "src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean",
+      "git_blob": "b842e5d2ba968c5c8c5f0f4e4ef81667f8aca54f",
+      "sha256": "eaee7588979bc220ea7a1d222d7d0d3e9e993fc03225e3900537cc08d02655c7"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.MomentKernel",
+      "path": "src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean",
+      "git_blob": "241438d4ae1923a84c2420952f9640d0973c51d6",
+      "sha256": "db461d36a732e77bfd314892fca5e079bd193fdf4bc3b8a8b5f23426542c90e8"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.MomentKernelExistence",
+      "path": "src/Foundations/GlobalEmbedding/Offline/MomentKernelExistence.lean",
+      "git_blob": "25ad1cf7862c8d2f87aa126fe0d0d4580676ab26",
+      "sha256": "7d4bf3bbbf5dcad289df58c45754411e9b7ac32cd81063a73c777224e5fc8698"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.TaylorAlongLine",
+      "path": "src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean",
+      "git_blob": "a13419280b739291081d41fdb9da871755be3496",
+      "sha256": "ac7e9fa9e2ead3162ee767396be68a534ff562c11554dedd8a489de03e22394e"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.SignedSmoothing",
+      "path": "src/Foundations/GlobalEmbedding/Offline/SignedSmoothing.lean",
+      "git_blob": "3e00e8294d4f860b56c2756f01f0fdc43eb6ddae",
+      "sha256": "84065f27bcac91ec4d65f879f299237e1b06fd239961387a4fbc824651703cc0"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.KernelDerivativeGain",
+      "path": "src/Foundations/GlobalEmbedding/Offline/KernelDerivativeGain.lean",
+      "git_blob": "db81bc6e932973c90afc8781964a39ad32c0aaeb",
+      "sha256": "7909d4731177c68c5532f71aa3267fd749884a808d3ac3e85c3e3afd92a16c36"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.CompactParametricIntegral",
+      "path": "src/Foundations/GlobalEmbedding/Offline/CompactParametricIntegral.lean",
+      "git_blob": "4a5b086b5cfff54cd4a49f2414a4d9f824abde3f",
+      "sha256": "42132f9f76a02644d6a7635154110f7386a341109452c341703ca93659838712"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.LocalSmoothingDerivatives",
+      "path": "src/Foundations/GlobalEmbedding/Offline/LocalSmoothingDerivatives.lean",
+      "git_blob": "b2f9995f907cc9f82bdf79f9d0f11dc60e62a7ca",
+      "sha256": "d27918e62d7505cceff9b8e4c19da7864f8b13546f7846b100279a11cf0b10c5"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.IteratedJetNorms",
+      "path": "src/Foundations/GlobalEmbedding/Offline/IteratedJetNorms.lean",
+      "git_blob": "d4ed753e46264187f7d0e43f821cc0c77403a6b4",
+      "sha256": "57d90b4c264eeedf21e79a0e5ef59ab7ee4a5a1fee700ac6089d0858878ba72d"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.LocalKernelGain",
+      "path": "src/Foundations/GlobalEmbedding/Offline/LocalKernelGain.lean",
+      "git_blob": "abd142489413d8310f3a10ac52e2b50c6182cfc5",
+      "sha256": "a0b1130e142482c736638e9af95d7b470e010d9f0b4a3565d82d3804dd9b19f2"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.FiniteBlockSchedule",
+      "path": "src/Foundations/GlobalEmbedding/Offline/FiniteBlockSchedule.lean",
+      "git_blob": "4f4649243f111c631241a4db50ec022db7807555",
+      "sha256": "a15d9b8ba55a0f47161a364fabf5def9fc82546bf6e331dcb7d2e76a64fd10e9"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.FiniteWait",
+      "path": "src/Foundations/GlobalEmbedding/Offline/FiniteWait.lean",
+      "git_blob": "6c892499d8ace0723ffcc2afa4b72286b5581b15",
+      "sha256": "eacedad7eb809e5caf93128f3c46a4ec9b6bbe8eebeac2b5c3bef2db76a86727"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.IterationScales",
+      "path": "src/Foundations/GlobalEmbedding/Offline/IterationScales.lean",
+      "git_blob": "7ce92f516b416899c1b3e81b203d2516f7ef3881",
+      "sha256": "2d92fa5d7aaae591e25434c2f29e58a8f56a458774ddd92724c2cc42d237a4cb"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.RepairSequenceScales",
+      "path": "src/Foundations/GlobalEmbedding/Offline/RepairSequenceScales.lean",
+      "git_blob": "f4e689733ce8b3d0dfcedadba9b1773fbb269b98",
+      "sha256": "ff67175ca6f964de86ad6c5416ad5d19d84af2b61bda2407b0f0516265db3d11"
+    },
+    {
+      "module": "GlobalEmbedding.Offline.RepairMetricIdentity",
+      "path": "src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean",
+      "git_blob": "77e2516134c64d0caa5f6d6f1cc7d3d30081c84d",
+      "sha256": "c36f83b3b07afa2ac3a676206494d1c68cc3470e164b923c39d83ca6e0b71a5b"
+    }
+  ]
+}

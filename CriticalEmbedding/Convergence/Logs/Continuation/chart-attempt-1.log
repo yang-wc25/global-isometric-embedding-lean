@@ -1,0 +1,64 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SOURCE_SHA256=aa184dc8c34e86db9419e7463c343aa7b29556da183b118660c347e983d542cd /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.olean", "CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean"]
+CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:33:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_tsupport_subset`:
+  [NormedSpace ℝ E]
+  [ChartedSpace E M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [ChartedSpace E M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:38:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_hasCompactSupport`:
+  [NormedSpace ℝ E]
+  [ChartedSpace E M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [ChartedSpace E M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:56:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_on_plateau`:
+  [NormedSpace ℝ E]
+  [ChartedSpace E M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] [ChartedSpace E M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:74:78: error: Application type mismatch: The argument
+  ∞
+has type
+  ℕ∞ω
+but is expected to have type
+  ℕ∞
+in the application
+  @exists_contDiff_support_eq_eq_one_iff ?m.115 ?m.116 ?m.117 ?m.118 ∞
+CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:152:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Convergence.Smoothing.exists_chart_partition`:
+  [MeasurableSpace E]
+  [BorelSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace E] [BorelSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean:171:20: error: typeclass instance problem is stuck
+  IsManifold 𝓘(ℝ, ?m.125) ∞ M
+
+Note: Lean will not try to resolve this typeclass instance problem because the third, fourth, fifth, sixth, seventh, eighth, and 12th type arguments to `IsManifold` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+'CriticalEmbedding.Convergence.Smoothing.exists_finite_chart_buffers' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.exists_buffer_cutoff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.exists_chart_partition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=3.662

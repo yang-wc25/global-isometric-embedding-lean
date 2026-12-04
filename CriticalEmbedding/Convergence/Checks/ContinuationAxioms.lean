@@ -1,0 +1,145 @@
+import CriticalEmbedding.Convergence.Scales
+import CriticalEmbedding.Convergence.BlockSchedule
+import CriticalEmbedding.Convergence.ErrorTransfer
+import CriticalEmbedding.Convergence.Smoothing.KernelScaling
+import CriticalEmbedding.Convergence.Smoothing.ConvolutionBounds
+import CriticalEmbedding.Convergence.Smoothing.TensorSymmetry
+import CriticalEmbedding.Convergence.Smoothing.MomentCancellation
+import CriticalEmbedding.Convergence.Smoothing.Approximation
+import CriticalEmbedding.Convergence.Smoothing.UnifiedEstimates
+import CriticalEmbedding.Convergence.Smoothing.BufferedApproximation
+import CriticalEmbedding.Convergence.Smoothing.ChartSmoothing
+import CriticalEmbedding.Convergence.Smoothing.ChartBounds
+import CriticalEmbedding.Convergence.Smoothing.PhysicalTransport
+import CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing
+import CriticalEmbedding.Convergence.Smoothing.ChartTensorSymmetry
+
+/-! Axiom closure of the actual continuation declarations in this batch. -/
+
+#print axioms CriticalEmbedding.Convergence.blockExponent
+#print axioms CriticalEmbedding.Convergence.blockExponent_pos
+#print axioms CriticalEmbedding.Convergence.blockExponent_zero
+#print axioms CriticalEmbedding.Convergence.blockExponent_succ
+#print axioms CriticalEmbedding.Convergence.blockExponent_le
+#print axioms CriticalEmbedding.Convergence.previousExponentBound
+#print axioms CriticalEmbedding.Convergence.carryWidth
+#print axioms CriticalEmbedding.Convergence.incomingExponent
+#print axioms CriticalEmbedding.Convergence.initial_width
+#print axioms CriticalEmbedding.Convergence.incoming_width_succ
+#print axioms CriticalEmbedding.Convergence.incomingExponent_bound
+#print axioms CriticalEmbedding.Convergence.operation_scale_margins
+#print axioms CriticalEmbedding.Convergence.observedGrade_le_nextOutput
+#print axioms CriticalEmbedding.Convergence.amplitude_closed_form
+#print axioms CriticalEmbedding.Convergence.tendsto_amplitude_zero
+#print axioms CriticalEmbedding.Convergence.tendsto_blockExponent_zero
+#print axioms CriticalEmbedding.Convergence.tendsto_observedGrade_atTop
+#print axioms CriticalEmbedding.Convergence.ExitSegment
+#print axioms CriticalEmbedding.Convergence.exists_exitSegment
+#print axioms CriticalEmbedding.Convergence.passesNextGrade
+#print axioms CriticalEmbedding.Convergence.forced_exit_of_high_estimates
+#print axioms CriticalEmbedding.Convergence.exists_block_budget_threshold
+#print axioms CriticalEmbedding.Convergence.exists_scheduled_history
+#print axioms CriticalEmbedding.Convergence.summable_scheduled_control
+#print axioms CriticalEmbedding.Convergence.actualAmbientDerivative
+#print axioms CriticalEmbedding.Convergence.metricCrossTerm_apply_abs_le
+#print axioms CriticalEmbedding.Convergence.actual_metric_transfer_apply_abs_le
+#print axioms CriticalEmbedding.Convergence.installed_map_difference
+#print axioms CriticalEmbedding.Convergence.Smoothing.inverse_smul_mem_tsupport_of_scaled
+#print axioms CriticalEmbedding.Convergence.Smoothing.scaledKernel_tsupport_ball
+#print axioms CriticalEmbedding.Convergence.Smoothing.scaledKernel_integral_abs
+#print axioms CriticalEmbedding.Convergence.Smoothing.exists_kernel_for_all_widths
+#print axioms CriticalEmbedding.Convergence.Smoothing.physicalIncrement_jet_norm
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativeConvolution
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativeConvolution_eq_signedSmoothing
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativeConvolution_affine_transport
+#print axioms CriticalEmbedding.Convergence.Smoothing.sampled_integrable
+#print axioms CriticalEmbedding.Convergence.Smoothing.sampled_integral_norm_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativeConvolution_value_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativeConvolution_contDiffOn
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativeConvolution_iteratedFDeriv_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativeConvolution_low_jet_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativeConvolution_shifted_gain
+#print axioms CriticalEmbedding.Convergence.Smoothing.exists_uniform_C3_convolution_kernel
+#print axioms CriticalEmbedding.Convergence.Smoothing.bilinear_isSymm_iff_flip
+#print axioms CriticalEmbedding.Convergence.Smoothing.bilinearComp_isSymm
+#print axioms CriticalEmbedding.Convergence.Smoothing.integral_bilinear_flip
+#print axioms CriticalEmbedding.Convergence.Smoothing.integral_bilinear_isSymm
+#print axioms CriticalEmbedding.Convergence.Smoothing.signedSmoothing_isSymm_on_support
+#print axioms CriticalEmbedding.Convergence.Smoothing.signedSmoothing_isSymm
+#print axioms CriticalEmbedding.Convergence.Smoothing.weighted_chart_pullback_isSymm
+#print axioms CriticalEmbedding.Convergence.Smoothing.exists_uniform_homogeneous_kernel
+#print axioms CriticalEmbedding.Convergence.Smoothing.smoothingKernel
+#print axioms CriticalEmbedding.Convergence.Smoothing.smoothingKernel_spec
+#print axioms CriticalEmbedding.Convergence.Smoothing.kernel_vector_moment
+#print axioms CriticalEmbedding.Convergence.Smoothing.kernel_frechetTaylor_integral
+#print axioms CriticalEmbedding.Convergence.Smoothing.kernel_smoothing_error_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.kernel_radial_moment_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativeConvolution_jet_error_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativeConvolution_jet_error_le_L1
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativeConvolution_jet_error_direct
+#print axioms CriticalEmbedding.Convergence.Smoothing.smoothingKernel_L1_le_two
+#print axioms CriticalEmbedding.Convergence.Smoothing.smoothingKernel_low_jet_bound
+#print axioms CriticalEmbedding.Convergence.Smoothing.smoothingKernel_high_jet_bound
+#print axioms CriticalEmbedding.Convergence.Smoothing.smoothingKernel_jet_error_bound
+#print axioms CriticalEmbedding.Convergence.Smoothing.smoothingKernel_tensor_error
+#print axioms CriticalEmbedding.Convergence.Smoothing.smoothingKernel_displacement_error
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativeConvolution_cutoff_eq
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativeConvolution_cutoff_jet_eq
+#print axioms CriticalEmbedding.Convergence.Smoothing.buffered_tensor_error
+#print axioms CriticalEmbedding.Convergence.Smoothing.buffered_displacement_error
+#print axioms CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput
+#print axioms CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_tsupport_subset
+#print axioms CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_hasCompactSupport
+#print axioms CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_contDiff
+#print axioms CriticalEmbedding.Convergence.Smoothing.cutoffCoordinateInput_on_plateau
+#print axioms CriticalEmbedding.Convergence.Smoothing.exists_buffer_cutoff
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartConvolution
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartSmoothing
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartSmoothing_eq_sum
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartConvolution_term_tsupport_subset
+#print axioms CriticalEmbedding.Convergence.Smoothing.modelConvolution_contDiff
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartConvolution_contMDiffAt
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartConvolution_term_contMDiff
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartSmoothing_contMDiff
+#print axioms CriticalEmbedding.Convergence.Smoothing.exists_chart_partition
+#print axioms CriticalEmbedding.Convergence.Smoothing.exists_finite_chart_buffers
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartConvolution_norm_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartSmoothing_norm_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartSmoothing_sub_input
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartSmoothing_eventuallyEq_activeSum
+#print axioms CriticalEmbedding.Convergence.Smoothing.partition_transition_jet_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartSmoothing_observed_jet_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartSmoothing_native_jet_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.atlasC3Cost
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartSmoothing_native_C3_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.nativePosition_fderiv
+#print axioms CriticalEmbedding.Convergence.Smoothing.normalized_covariant_pullback_apply
+#print axioms CriticalEmbedding.Convergence.Smoothing.fderiv_chart_repr_apply
+#print axioms CriticalEmbedding.Convergence.Smoothing.native_originalResidual_apply
+#print axioms CriticalEmbedding.Convergence.Smoothing.directional_jet_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.gramPair_jet_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.crossGram_jet_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.weighted_crossGram_jet_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.metricCrossTerm_chart_jet_le
+#print axioms CriticalEmbedding.Convergence.Smoothing.ChartForm
+#print axioms CriticalEmbedding.Convergence.Smoothing.TangentForm
+#print axioms CriticalEmbedding.Convergence.Smoothing.formTriv
+#print axioms CriticalEmbedding.Convergence.Smoothing.formToChart
+#print axioms CriticalEmbedding.Convergence.Smoothing.formFromChart
+#print axioms CriticalEmbedding.Convergence.Smoothing.formToChart_apply
+#print axioms CriticalEmbedding.Convergence.Smoothing.formToChart_fromChart
+#print axioms CriticalEmbedding.Convergence.Smoothing.formFromChart_apply
+#print axioms CriticalEmbedding.Convergence.Smoothing.tangentChartChange_eq_fderiv
+#print axioms CriticalEmbedding.Convergence.Smoothing.formToChart_fromOtherChart
+#print axioms CriticalEmbedding.Convergence.Smoothing.tensorCoordinateInput
+#print axioms CriticalEmbedding.Convergence.Smoothing.tensorCoordinateInput_contDiff
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartTensorTerm
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing
+#print axioms CriticalEmbedding.Convergence.Smoothing.formFromChart_contMDiffOn
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartTensorTerm_contMDiffOn
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_contMDiff
+#print axioms CriticalEmbedding.Convergence.Smoothing.tensorCoordinateInput_isSymm
+#print axioms CriticalEmbedding.Convergence.Smoothing.coordinateConvolutionIntegrable
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartTensor_integrable
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartTensorTerm_isSymm
+#print axioms CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_smooth_symm

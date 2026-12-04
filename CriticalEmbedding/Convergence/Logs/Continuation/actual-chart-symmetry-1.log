@@ -1,0 +1,45 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Smoothing.ChartSmoothing 6fb4aa30f8d5b02b8f0e667d5bbf871868fd9ca224c470ab7a1fdc6aa5cef0e5
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing 8c9f93f66f899657d235a8bbe9618be94571b5a7bba09c922c6cb9c26b509ff0
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentCoefficients eaee7588979bc220ea7a1d222d7d0d3e9e993fc03225e3900537cc08d02655c7
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentKernel db461d36a732e77bfd314892fca5e079bd193fdf4bc3b8a8b5f23426542c90e8
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentKernelExistence 7d4bf3bbbf5dcad289df58c45754411e9b7ac32cd81063a73c777224e5fc8698
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.TaylorAlongLine ac7e9fa9e2ead3162ee767396be68a534ff562c11554dedd8a489de03e22394e
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.SignedSmoothing 84065f27bcac91ec4d65f879f299237e1b06fd239961387a4fbc824651703cc0
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Smoothing.TensorSymmetry d14580ad741c99f679dafac58c6b0228c549911ae3277254e61042bdfa8fc673
+SOURCE_SHA256=5bbbfbca5da7ff58e030a679737f6473e669704a568bdd4879ec415c13b2a6ac /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/ChartTensorSymmetry.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartTensorSymmetry.olean", "CriticalEmbedding/Convergence/Smoothing/ChartTensorSymmetry.lean"]
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSymmetry.lean:31:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.Convergence.Smoothing.ChartTensorSymmetry.0.CriticalEmbedding.Convergence.Smoothing.modelConvolution_integrable`:
+  [NormedSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSymmetry.lean:44:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContinuousENorm (ChartForm E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSymmetry.lean:37:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSymmetry.lean:81:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContinuousENorm (ChartForm E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/Smoothing/ChartTensorSymmetry.lean:71:8: error: (kernel) unknown constant 'CriticalEmbedding.Convergence.Smoothing.chartTensor_integrable'
+'CriticalEmbedding.Convergence.Smoothing.tensorCoordinateInput_isSymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartTensor_integrable' does not depend on any axioms
+'CriticalEmbedding.Convergence.Smoothing.chartTensorTerm_isSymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_smooth_symm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ chartTensorSmoothing_smooth_symm]
+EXIT_STATUS=1 ELAPSED_SECONDS=23.757

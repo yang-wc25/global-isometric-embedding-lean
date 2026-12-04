@@ -1,0 +1,31 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SOURCE_SHA256=3176eb659becc858b969e177d547dac2ac6987d3b5b47c698be8c194f344985d /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Checks/ScaleMargins.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Checks/ScaleMargins.olean", "CriticalEmbedding/Convergence/Checks/ScaleMargins.lean"]
+'CriticalEmbedding.Convergence.Checks.blockScaleMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=3.257
+SOURCE_SHA256=68047fba2fe53441bb98d3c1d1958eca875234272e336063b28c9442ccdb0d6a /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Scales.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Scales.olean", "CriticalEmbedding/Convergence/Scales.lean"]
+CriticalEmbedding/Convergence/Scales.lean:39:42: error(lean.unknownIdentifier): Unknown identifier `p`
+CriticalEmbedding/Convergence/Scales.lean:127:2: error: Type mismatch: After simplification, term
+  Tendsto.const_mul (1 / 32768) hp
+ has type
+  @Tendsto ℕ ℝ (fun x => 1 / 32768 * (129 / 130) ^ x) atTop (𝓝 0)
+but is expected to have type
+  @Tendsto ℕ ℝ blockExponent atTop (𝓝 0)
+'CriticalEmbedding.Convergence.previousExponentBound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.carryWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.operation_scale_margins' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.observedGrade_le_nextOutput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.tendsto_amplitude_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.tendsto_observedGrade_atTop' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=3.284

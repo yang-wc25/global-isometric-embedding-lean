@@ -1,0 +1,35 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentCoefficients eaee7588979bc220ea7a1d222d7d0d3e9e993fc03225e3900537cc08d02655c7
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentKernel db461d36a732e77bfd314892fca5e079bd193fdf4bc3b8a8b5f23426542c90e8
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentKernelExistence 7d4bf3bbbf5dcad289df58c45754411e9b7ac32cd81063a73c777224e5fc8698
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.TaylorAlongLine ac7e9fa9e2ead3162ee767396be68a534ff562c11554dedd8a489de03e22394e
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.SignedSmoothing 84065f27bcac91ec4d65f879f299237e1b06fd239961387a4fbc824651703cc0
+SOURCE_SHA256=7cb6e5bc05f185197247016201b06bb7715f70ebe783987b14a6e9e14260a5a3 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.olean", "CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean"]
+CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean:85:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Convergence.Smoothing.weighted_chart_pullback_isSymm`:
+  [MeasurableSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.Convergence.Smoothing.bilinear_isSymm_iff_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.bilinearComp_isSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.integral_bilinear_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.integral_bilinear_isSymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.signedSmoothing_isSymm_on_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.signedSmoothing_isSymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.weighted_chart_pullback_isSymm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=8.400

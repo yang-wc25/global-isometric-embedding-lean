@@ -1,0 +1,314 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentCoefficients eaee7588979bc220ea7a1d222d7d0d3e9e993fc03225e3900537cc08d02655c7
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Checks.NearUnitMoments 19004a88483a68bba19c5b397be0bdd835dfce58a55ed69f1f7efe480c600305
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentKernel db461d36a732e77bfd314892fca5e079bd193fdf4bc3b8a8b5f23426542c90e8
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Checks.WeightedKernel e01fde30e42391c9c89d16ccd9b0ff406c98703efe531f29d3d09c25cee1642d
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentKernelExistence 7d4bf3bbbf5dcad289df58c45754411e9b7ac32cd81063a73c777224e5fc8698
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Checks.UniformMomentKernel 3b84f8e0c2ae8dc3908827bca2efc5ecae1eeaee7e4ad3efce6a0b9e00803d5e
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.TaylorAlongLine ac7e9fa9e2ead3162ee767396be68a534ff562c11554dedd8a489de03e22394e
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.SignedSmoothing 84065f27bcac91ec4d65f879f299237e1b06fd239961387a4fbc824651703cc0
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Smoothing.MomentCancellation 4437dd1bbc7c40daa481b5cdee3a7d0d1372105f3e38b234b248cdbc2c443956
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Smoothing.KernelScaling 002f2c0acb7d73026d195a61d82ac6b59ca38c21c71299a203f7b31f08d9cbc0
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.KernelDerivativeGain 7909d4731177c68c5532f71aa3267fd749884a808d3ac3e85c3e3afd92a16c36
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.CompactParametricIntegral 42132f9f76a02644d6a7635154110f7386a341109452c341703ca93659838712
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.LocalSmoothingDerivatives d27918e62d7505cceff9b8e4c19da7864f8b13546f7846b100279a11cf0b10c5
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.IteratedJetNorms 57d90b4c264eeedf21e79a0e5ef59ab7ee4a5a1fee700ac6089d0858878ba72d
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.LocalKernelGain a0b1130e142482c736638e9af95d7b470e010d9f0b4a3565d82d3804dd9b19f2
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Smoothing.ConvolutionBounds d24f1e329237b501cb075d8b1675e625c8d1c9a47fab1785c1c5201f4743545c
+SOURCE_SHA256=59915d1772a73c00cbea73238ef384f6907b52644dd1b81472f2698bc8c30cce /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/Approximation.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/Approximation.olean", "CriticalEmbedding/Convergence/Smoothing/Approximation.lean"]
+'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_jet_error_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_jet_error_le_L1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.nativeConvolution_jet_error_direct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=4.604
+SOURCE_SHA256=4727d3da7f9f0331fb05709d41eb29c224a9c98b7a3bf7c223aded02047b9ffd /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.olean", "CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.lean"]
+'CriticalEmbedding.Convergence.Smoothing.smoothingKernel_L1_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.smoothingKernel_low_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.smoothingKernel_high_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.smoothingKernel_jet_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.smoothingKernel_tensor_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.smoothingKernel_displacement_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=4.824
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.FrameGramInvertible
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectionGramFormula
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.FrameGramInverseIdentities
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SmoothFrameGramCoefficients
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.FreeGramRightInverse
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.InducedMetric
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricSquare
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricBilinearRelations
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricBilinearDescend
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricBilinearDescendUnique
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SecondFormSymmetricQuotient
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalSpace
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.CenteredNormalHessian
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralChartContDiff
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralMaximalChartRangeNeighborhood
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectionTangent
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectionGeneralChartDerivative
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.ProjectedHessianChain
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectedGeneralMaximalChart
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralChartTangentTransport
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.TangentSectionExtensionGeneral
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralTangentCoordinates
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralChartRangeNeighborhood
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralChartPushforward
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralTangentTrivialization
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralPushedFieldCoordinates
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralTangentCenteredValue
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.ProjectedPushforwardDerivative
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectedCovariantHessianGeneral
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SecondFormChartInvarianceGeneral
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.CenteredNormalHessianSymmetry
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.TrueSecondForm
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.TrueSecondFormEvaluation
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.TrueSecondFormConnection
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.IncrementsGramLinearizedMetric
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricSquareLinearMap
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GoodCovector
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.PhaseRegular
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Offline.ImmersionRescaling
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Offline.RepairMetricIdentity
+SOURCE_SHA256=94e49e031775a38e75c86f976ba7a036419db7bff33c5b50d31d307ab80b3ac0 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Correction/Phase1/InterfaceChecks.olean", "CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean"]
+@GlobalEmbedding.Paper.frame_gram_inverse_identities : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : InnerProductSpace ℝ F] [inst_5 : CompleteSpace F] (A : E →L[ℝ] F),
+  Function.Injective ⇑A →
+    ((ContinuousLinearMap.adjoint A ∘SL A).inverse ∘SL ContinuousLinearMap.adjoint A) ∘SL A =
+        ContinuousLinearMap.id ℝ E ∧
+      A ∘SL (ContinuousLinearMap.adjoint A ∘SL A).inverse ∘SL ContinuousLinearMap.adjoint A = (↑A).range.starProjection
+@GlobalEmbedding.Paper.freeGramRightInverse_spec : ∀ {V : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : InnerProductSpace ℝ E] [inst_5 : CompleteSpace E] (B : V →L[ℝ] E),
+  Function.Injective ⇑B →
+    ContinuousLinearMap.adjoint B ∘SL GlobalEmbedding.Paper.freeGramRightInverse B = ContinuousLinearMap.id ℝ V
+@GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn : ∀ {V : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : InnerProductSpace ℝ E] [inst_5 : CompleteSpace E] {P : Type u_3} {H : Type u_4} {M : Type u_5}
+  [inst_6 : NormedAddCommGroup P] [inst_7 : NormedSpace ℝ P] [inst_8 : TopologicalSpace H] {I : ModelWithCorners ℝ P H}
+  [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace H M] {s : Set M} (B : M → V →L[ℝ] E),
+  ContMDiffOn I 𝓘(ℝ, V →L[ℝ] E) ∞ B s →
+    (∀ x ∈ s, Function.Injective ⇑(B x)) →
+      ContMDiffOn I 𝓘(ℝ, V →L[ℝ] E) ∞ (fun x => GlobalEmbedding.Paper.freeGramRightInverse (B x)) s
+@GlobalEmbedding.Paper.smooth_frame_gram_coefficients : ∀ {X : Type u_1} {H : Type u_2} {B : Type u_3} {E : Type u_4}
+  {F : Type u_5} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ X H} [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace H B] [inst_5 : NormedAddCommGroup E]
+  [inst_6 : InnerProductSpace ℝ E] [inst_7 : FiniteDimensional ℝ E] [inst_8 : NormedAddCommGroup F]
+  [inst_9 : InnerProductSpace ℝ F] [inst_10 : CompleteSpace F] {n : ℕ∞ω} {s : Set B} (A : B → E →L[ℝ] F),
+  ContMDiffOn I 𝓘(ℝ, E →L[ℝ] F) n A s →
+    (∀ x ∈ s, Function.Injective ⇑(A x)) →
+      ContMDiffOn I 𝓘(ℝ, F →L[ℝ] E) n
+        (fun x => (ContinuousLinearMap.adjoint (A x) ∘SL A x).inverse ∘SL ContinuousLinearMap.adjoint (A x)) s
+@GlobalEmbedding.Paper.increments_gram_linearized_metric : ∀ {n N : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen Ω →
+    ∀ (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)),
+      ContDiffOn ℝ ∞ F Ω →
+        (∀ y ∈ Ω, Function.Injective ⇑(fderiv ℝ F y)) →
+          ∀ (u : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
+            (ν : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)),
+            (∀ y ∈ Ω, ν y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+              ∀ x ∈ Ω,
+                DifferentiableAt ℝ u x →
+                  DifferentiableAt ℝ ν x →
+                    ∀ (v w : EuclideanSpace ℝ (Fin n)),
+                      let A := fderiv ℝ F x;
+                      have H := ((fderiv ℝ (fderiv ℝ F) x) v) w;
+                      have Z := fun y => (GlobalEmbedding.Paper.freeGramRightInverse (fderiv ℝ F y)) (u y) + ν y;
+                      HasDerivAt
+                        (fun s =>
+                          ((GlobalEmbedding.Paper.inducedMetric (fun y => F y + s • Z y) x)
+                              ((tangentSpaceCastModel 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm v))
+                            ((tangentSpaceCastModel 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm w))
+                        (inner ℝ ((fderiv ℝ u x) v) w + inner ℝ ((fderiv ℝ u x) w) v -
+                            2 *
+                              inner ℝ
+                                ((ContinuousLinearMap.adjoint A ∘SL A).inverse ((ContinuousLinearMap.adjoint A) H))
+                                (u x) -
+                          2 * inner ℝ ((↑A).rangeᗮ.starProjection H) (ν x))
+                        0
+@GlobalEmbedding.Offline.inducedMetric_add : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {N : ℕ} (F U : M → EuclideanSpace ℝ (Fin N)),
+  ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ F →
+    ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ U →
+      ∀ (x : M),
+        GlobalEmbedding.Paper.inducedMetric (F + U) x =
+          GlobalEmbedding.Paper.inducedMetric F x + GlobalEmbedding.Offline.metricCrossTerm F U x +
+            GlobalEmbedding.Paper.inducedMetric U x
+@GlobalEmbedding.Offline.inducedMetric_actual_update : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {N : ℕ} (G S U : M → EuclideanSpace ℝ (Fin N)),
+  ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ G →
+    ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ S →
+      ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ U →
+        ∀ (x : M),
+          GlobalEmbedding.Paper.inducedMetric (G + U) x - GlobalEmbedding.Paper.inducedMetric G x -
+              (GlobalEmbedding.Paper.inducedMetric (S + U) x - GlobalEmbedding.Paper.inducedMetric S x) =
+            GlobalEmbedding.Offline.metricCrossTerm (G - S) U x
+@SchwartzMap.one_add_le_sup_seminorm_apply : ∀ {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : NormedField 𝕜] [inst_5 : NormedSpace 𝕜 F] [inst_6 : SMulCommClass ℝ 𝕜 F] {m : ℕ × ℕ} {k n : ℕ},
+  k ≤ m.1 →
+    n ≤ m.2 →
+      ∀ (f : SchwartzMap E F) (x : E),
+        (1 + ‖x‖) ^ k * ‖iteratedFDeriv ℝ n (⇑f) x‖ ≤
+          2 ^ m.1 * ((Finset.Iic m).sup fun m => SchwartzMap.seminorm 𝕜 m.1 m.2) f
+@AddChar.expect_eq_ite : ∀ {G : Type u_1} {R : Type u_2} [inst : AddGroup G] [inst_1 : Fintype G] [inst_2 : Semifield R]
+  [inst_3 : CharZero R] (ψ : AddChar G R), (Finset.univ.expect fun a => ψ a) = if ψ = 0 then 1 else 0
+'GlobalEmbedding.Paper.frame_gram_inverse_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.freeGramRightInverse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.smooth_frame_gram_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.increments_gram_linearized_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.inducedMetric_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.inducedMetric_actual_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchwartzMap.one_add_le_sup_seminorm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AddChar.expect_eq_ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=3.223
+SOURCE_SHA256=5d741efd513b2cc985ae99f8833d68aa21bc7cd237f13a2aba6a4b36fbeaea00 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Correction/Phase1/TransferChecks.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Correction/Phase1/TransferChecks.olean", "CriticalEmbedding/Correction/Phase1/TransferChecks.lean"]
+'CriticalEmbedding.Correction.Phase1.normalized_actual_metric_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.actual_metric_transfer_comparisonResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=4.409
+SOURCE_SHA256=6155323df0b529552fc288a1ce959b7c7be823a5eedd6de5052bcd7f29e1d6c6 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/ErrorTransfer.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/ErrorTransfer.olean", "CriticalEmbedding/Convergence/ErrorTransfer.lean"]
+CriticalEmbedding/Convergence/ErrorTransfer.lean:34:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] EuclideanSpace ℝ (Fin N))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:35:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] EuclideanSpace ℝ (Fin N))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:35:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:35:55: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:39:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SeminormedAddCommGroup (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:40:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SeminormedAddCommGroup (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:41:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SeminormedAddCommGroup (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:42:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SeminormedAddCommGroup (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:47:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] EuclideanSpace ℝ (Fin N))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:47:15: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:47:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] EuclideanSpace ℝ (Fin N))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:47:29: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:47:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] EuclideanSpace ℝ (Fin N))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:47:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:47:51: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] EuclideanSpace ℝ (Fin N))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:47:57: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:48:57: error: failed to prove positivity/nonnegativity/nonzeroness
+CriticalEmbedding/Convergence/ErrorTransfer.lean:49:48: error: failed to prove positivity/nonnegativity/nonzeroness
+CriticalEmbedding/Convergence/ErrorTransfer.lean:69:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] EuclideanSpace ℝ (Fin N))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:70:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] EuclideanSpace ℝ (Fin N))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:70:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:70:55: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Convergence/ErrorTransfer.lean:77:51: error: Type mismatch
+  abs_sub_le ?m.403 ?m.404
+has type
+  ∀ (c : ?m.399), |?m.403 - c| ≤ |?m.403 - ?m.404| + |?m.404 - c|
+but is expected to have type
+  ?m.346 ≤
+    |h * ((↑D x - ↑Dbar x) v) w + ((comparisonResidual h μ Dbar Fbar V x) v) w| + |((metricCrossTerm Werr V x) v) w|
+CriticalEmbedding/Convergence/ErrorTransfer.lean:81:6: error: Type mismatch
+  add_le_add_right (abs_add_le ?m.472 ?m.473) ?m.474
+has type
+  ?m.474 + |?m.472 + ?m.473| ≤ ?m.474 + (|?m.472| + |?m.473|)
+but is expected to have type
+  |h * ((↑D x - ↑Dbar x) v) w + ((comparisonResidual h μ Dbar Fbar V x) v) w| + |((metricCrossTerm Werr V x) v) w| ≤
+    |h * ((↑D x - ↑Dbar x) v) w| + |((comparisonResidual h μ Dbar Fbar V x) v) w| + |((metricCrossTerm Werr V x) v) w|
+CriticalEmbedding/Convergence/ErrorTransfer.lean:89:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Convergence.installed_map_difference`:
+  [TopologicalSpace M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.Convergence.metricCrossTerm_apply_abs_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.actual_metric_transfer_apply_abs_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.installed_map_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=4.782
