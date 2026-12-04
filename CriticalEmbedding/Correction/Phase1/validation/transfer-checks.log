@@ -1,0 +1,108 @@
+UTC 2026-12-04T15:56:25Z
+leanprover/lean4:v4.35.0
+8da8bfe939a334ff20addd3e97811b3a9c16e505f9d06f01b587b04ec78212f9  CriticalEmbedding/Correction/Phase1/TransferChecks.lean
+COMMAND: LEAN_NUM_THREADS=1 lake env lean -j 1 CriticalEmbedding/Correction/Phase1/TransferChecks.lean
+CriticalEmbedding/Correction/Phase1/TransferChecks.lean:69:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  @HSub.hSub ?m.383 ?m.383 ?m.383 (@instHSub ?m.383 AddGroup.toSubNegMonoid.toSub) ?m.385 ?m.386 = ?m.387
+in the target expression
+  @HSub.hSub (LinearMap.BilinForm ℝ (TangentSpace I x)) (LinearMap.BilinForm ℝ (TangentSpace I x))
+      (LinearMap.BilinForm ℝ (TangentSpace I x))
+      (@instHSub (LinearMap.BilinForm ℝ (TangentSpace I x)) LinearMap.instSub)
+      (inducedMetric (F + μ • V) x - inducedMetric F x) (inducedMetric (Fbar + μ • V) x - inducedMetric Fbar x) =
+    metricCrossTerm (F - Fbar) (μ • V) x
+
+E : Type uE
+H : Type uH
+M : Type uM
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace H M
+N : ℕ
+F Fbar Werr V : M → EuclideanSpace ℝ (Fin N)
+hF : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ F
+hFbar : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ Fbar
+hWerr : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ Werr
+hV : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ V
+μ : ℝ
+hμ : μ ≠ 0
+hdiff : F - Fbar = μ • Werr
+x : M
+g : LinearMap.BilinForm ℝ (TangentSpace I x)
+hU : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ (μ • V)
+update :
+  inducedMetric (F + μ • V) x - inducedMetric F x - (inducedMetric (Fbar + μ • V) x - inducedMetric Fbar x) =
+    metricCrossTerm (F - Fbar) (μ • V) x
+hcross : metricCrossTerm Fbar (μ • V) x = μ • metricCrossTerm Fbar V x
+hcrossErr : metricCrossTerm (μ • Werr) (μ • V) x = μ ^ 2 • metricCrossTerm Werr V x
+⊢ (μ ^ 2)⁻¹ • (g - inducedMetric (F + μ • V) x) =
+    (μ ^ 2)⁻¹ • (g - inducedMetric F x) - μ⁻¹ • metricCrossTerm Fbar V x - inducedMetric V x - metricCrossTerm Werr V x
+CriticalEmbedding/Correction/Phase1/TransferChecks.lean:97:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?r • (?x - ?y)
+in the target expression
+  h • ↑D x - μ⁻¹ • metricCrossTerm Fbar V x - inducedMetric V x - metricCrossTerm Werr V x =
+    h • (↑D x - ↑Dbar x) + (h • ↑Dbar x - μ⁻¹ • metricCrossTerm Fbar V x - inducedMetric V x) - metricCrossTerm Werr V x
+
+E : Type uE
+H : Type uH
+M : Type uM
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace H M
+N : ℕ
+F Fbar Werr V : M → EuclideanSpace ℝ (Fin N)
+hF : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ F
+hFbar : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ Fbar
+hWerr : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ Werr
+hV : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ V
+h μ : ℝ
+hμ : μ ≠ 0
+hdiff : F - Fbar = μ • Werr
+x : M
+g : LinearMap.BilinForm ℝ (TangentSpace I x)
+D Dbar : SymmetricTensorSection
+hdef : (μ ^ 2)⁻¹ • (g - inducedMetric F x) = h • ↑D x
+⊢ h • ↑D x - μ⁻¹ • metricCrossTerm Fbar V x - inducedMetric V x - metricCrossTerm Werr V x =
+    h • (↑D x - ↑Dbar x) + (h • ↑Dbar x - μ⁻¹ • metricCrossTerm Fbar V x - inducedMetric V x) - metricCrossTerm Werr V x
+'CriticalEmbedding.Correction.Phase1.normalized_actual_metric_transfer' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.actual_metric_transfer_comparisonResidual' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+UTC 2026-12-04T15:56:55Z
+leanprover/lean4:v4.35.0
+295dd24d5e4a80888ac8a06b9fa8cb114b4440d09a9cb6d4ffd7dc2fdb0549bf  CriticalEmbedding/Correction/Phase1/TransferChecks.lean
+COMMAND: LEAN_NUM_THREADS=1 lake env lean -j 1 CriticalEmbedding/Correction/Phase1/TransferChecks.lean
+CriticalEmbedding/Correction/Phase1/TransferChecks.lean:81:18: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/Correction/Phase1/TransferChecks.lean:81:18: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'CriticalEmbedding.Correction.Phase1.normalized_actual_metric_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.actual_metric_transfer_comparisonResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+UTC 2026-12-04T15:57:23Z
+leanprover/lean4:v4.35.0
+5d741efd513b2cc985ae99f8833d68aa21bc7cd237f13a2aba6a4b36fbeaea00  CriticalEmbedding/Correction/Phase1/TransferChecks.lean
+COMMAND: LEAN_NUM_THREADS=1 lake env lean -j 1 CriticalEmbedding/Correction/Phase1/TransferChecks.lean
+'CriticalEmbedding.Correction.Phase1.normalized_actual_metric_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.actual_metric_transfer_comparisonResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0

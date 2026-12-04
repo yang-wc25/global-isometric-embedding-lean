@@ -1,0 +1,10 @@
+SOURCE_SHA256: 5d741efd513b2cc985ae99f8833d68aa21bc7cd237f13a2aba6a4b36fbeaea00
+COMMAND: LEAN_NUM_THREADS=1 lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/TransferChecks.lean
+'CriticalEmbedding.Correction.Phase1.normalized_actual_metric_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.actual_metric_transfer_comparisonResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

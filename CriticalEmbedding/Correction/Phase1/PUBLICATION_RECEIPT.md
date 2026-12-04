@@ -46,3 +46,11 @@ The reviewed subgraph has 22 intermediate nodes and 16 analytic leaves, with 86 
 ## Remaining release gate
 
 `COORDINATION.md` still requires coordinator approval before shared Phase 2 integration, and the root `dag.json` is still unfrozen. Required producers include the actual geometric input class and the two-row physical-Schwartz inverse, followed by simultaneous sampling, the global mean and the same-displacement finite estimate. The root target continues to quantify an absolute dimension threshold before the arbitrary closed manifold and independently prescribed metric. No parallelizable, orientable, connected, local or extra-dimension substitute has been accepted here.
+
+## Subsequent coordinator-requested transfer check
+
+After the receipt commit `597f92354a6b87351ebf1dbcca299c3e05ab342f`, the coordinator requested concrete same-map and scale alignment. The independent final verification of that receipt is now also retained at [final-receipt-597f9235.log](validation/final-receipt-597f9235.log); all four commands exited 0.
+
+The follow-on `TransferChecks.lean` supplies two additional whole-tensor transfer proofs, with the exact final source hash and chronological build results in [BUILD_STATUS.md](BUILD_STATUS.md), [transfer-checks.log](validation/transfer-checks.log) and [transfer-independent.log](validation/transfer-independent.log). Both earlier Lean files remain unchanged. This extension is Phase 1 interface verification and does not freeze the public graph or prove the finite solver. Its publication/readback and final recompilation are reported in Issue #1 alongside the immutable commit.
+
+The actual-transfer extension was synchronized with main `5d1613e973d518390a12ff9bbf1e6f24a8d3ff58`: 138 newly changed files were fetched and verified before materialization. The default build then exited 0; see [transfer-parent-5d1613e9.log](validation/transfer-parent-5d1613e9.log). The explicit TransferChecks target independently built successfully (3194 jobs), and the strict direct Lean recheck also exited 0.

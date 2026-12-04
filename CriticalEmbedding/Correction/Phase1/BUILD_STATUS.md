@@ -1,6 +1,6 @@
 # Correction validation status
 
-This file records Phase 1 checks. It is not a certificate for Q01–Q04 or Theorem 1.
+This file records Phase 1 checks. It is not a certificate for Q01–Q04 or Theorem 1. The current owned public proof count is four: two algebraic leaves and two exact metric-transfer identities; InterfaceChecks separately queries nine existing theorems.
 
 ## Fixed sources
 
@@ -26,6 +26,14 @@ Private main was materialized through authenticated GitHub reads at exact SHAs. 
 | Independent `LEAN_NUM_THREADS=1 lake env lean -j 1 CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean` | Exit 0; independently rechecked both proof terms, each with only the three standard axioms. | [root-algebra-check.log](validation/root-algebra-check.log) |
 | `LEAN_NUM_THREADS=1 lake build` after the owned checks were added | Exit 0; 2608 jobs. The unchanged default entry still imports only the target definition; the separate explicit checks above cover the owned Lean modules. | [prepublication-lake-build.log](validation/prepublication-lake-build.log) |
 | `LEAN_NUM_THREADS=1 lake build` after synchronizing main `7c99b985a69323ae05c52f1eee903bcb1fd18e6b` | Exit 0; 2608 jobs. The newly published Foundations and Convergence source files were synchronized exactly; the default import closure remains unchanged. | [synchronized-main-build.log](validation/synchronized-main-build.log) |
+
+## Additional actual-transfer interface proof
+
+`TransferChecks.lean` adds two actual proofs: `normalized_actual_metric_transfer` and `actual_metric_transfer_comparisonResidual`. The final agent run of `LEAN_NUM_THREADS=1 lake env lean -j 1 CriticalEmbedding/Correction/Phase1/TransferChecks.lean` exited 0 without warnings, at SHA-256 `5d741efd513b2cc985ae99f8833d68aa21bc7cd237f13a2aba6a4b36fbeaea00`. Both theorem-level axiom lists are exactly the standard three. The independent run enables `-DwarningAsError=true`; its completed result is in [transfer-independent.log](validation/transfer-independent.log).
+
+[transfer-checks.log](validation/transfer-checks.log) preserves all attempts in order: the first source elaboration failed because algebraic rewrites did not match the bilinear-form operation instances; pointwise extensional evaluation fixed it. The compiler's axiom reports after that failed elaboration contained its error placeholder and are not accepted proofs. The second run passed with a linter warning, then the final source passed without warnings. Only the final source and the independent successful check certify these two identities. No placeholder, admission or custom axiom appears in the source.
+
+The explicit Lake target build is retained in [transfer-lake-build.log](validation/transfer-lake-build.log). These statements close the native whole-tensor algebraic transfer under the explicit input map relation and incoming actual defect definition. They do not prove physical coordinate transport, smoothing bounds, Q04 existence or Theorem 1.
 
 The isolated checks do not contain a proof of the Gaussian-space right inverse, simultaneous site choice, global mean, full finite return or the global theorem. `#print axioms` on the proposition definition would not certify any of these statements and was not used as such. Publication readback and recompilation are recorded in [PUBLICATION_RECEIPT.md](PUBLICATION_RECEIPT.md), including all four successful commands after publication. No test result for the two algebraic lemmas is being promoted to a proof of Q01 or Q04.
 

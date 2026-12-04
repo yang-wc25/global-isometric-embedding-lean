@@ -1,5 +1,5 @@
 {
-  "scope": "Owned Lean source only; independent of the theorem-level #print axioms reports. No assertion that Theorem 1 exists or is proved.",
+  "scope": "Owned Lean source only; theorem-level transitive checks are recorded separately. Theorem 1 is not proved.",
   "files": [
     {
       "path": "CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean",
@@ -9,6 +9,11 @@
     {
       "path": "CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean",
       "sha256": "94e49e031775a38e75c86f976ba7a036419db7bff33c5b50d31d307ab80b3ac0",
+      "literal_token_hits": []
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/TransferChecks.lean",
+      "sha256": "5d741efd513b2cc985ae99f8833d68aa21bc7cd237f13a2aba6a4b36fbeaea00",
       "literal_token_hits": []
     }
   ]

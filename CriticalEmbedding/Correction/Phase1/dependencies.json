@@ -974,7 +974,22 @@
       "local_fan_out": 0,
       "owner": 8,
       "path": "CriticalEmbedding/Correction/",
-      "kind": "intermediate_contract"
+      "kind": "intermediate_contract",
+      "isolated_validation": {
+        "file": "CriticalEmbedding/Correction/Phase1/TransferChecks.lean",
+        "declarations": [
+          "CriticalEmbedding.Correction.Phase1.normalized_actual_metric_transfer",
+          "CriticalEmbedding.Correction.Phase1.actual_metric_transfer_comparisonResidual"
+        ],
+        "source_sha256": "5d741efd513b2cc985ae99f8833d68aa21bc7cd237f13a2aba6a4b36fbeaea00",
+        "scope": "Actual mfderiv-based full bilinear-form equality for the same increment, explicit old map relation, nonzero scale and original incoming defect. Native algebraic transfer only.",
+        "remaining": [
+          "actual installed comparison and smoothing producers",
+          "physical/native source-coordinate and metric transport",
+          "same-displacement finite-return estimates"
+        ],
+        "status": "kernel_checked_isolated_interface_not_shared_integration"
+      }
     }
   ],
   "topological_order": [

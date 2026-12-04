@@ -14,6 +14,7 @@ The source is `global-isometric-embedding@60a95780c6dbbfca98a43b67b6837965cf17ff
 | [INDEPENDENT_AUDIT.md](Phase1/INDEPENDENT_AUDIT.md) | Independent checks of geometry, Gaussian domains, support, signs, sampling, uniform constants, smooth square roots and the same actual map. |
 | [InterfaceChecks.lean](Phase1/InterfaceChecks.lean) | Candidate symmetric tensor and actual residual definitions, plus checks of existing proved declarations. It states no finite-return theorem. |
 | [AlgebraChecks.lean](Phase1/AlgebraChecks.lean) | Two isolated Phase 1 kernel checks: the shifted spectral floor and the exact finite algebraic residual. These do not construct the analytic inverse. |
+| [TransferChecks.lean](Phase1/TransferChecks.lean) | Two checked whole-tensor identities for the same actual increment and the original normalized metric defect. Physical chart transport and the finite solver remain separate. |
 | [BUILD_STATUS.md](Phase1/BUILD_STATUS.md) | Exact commands, source versions and outcomes. Successful checks, interrupted attempts and unproved obligations are distinguished. |
 | [PUBLICATION_RECEIPT.md](Phase1/PUBLICATION_RECEIPT.md) | Immutable source commit, all-file readback and actual postpublication compilation/axiom logs. |
 
@@ -35,6 +36,21 @@ For linear maps `P : V → W` and `R : W → V`, set `E = 1 - P ∘ R` and `R_L 
 \]
 
 for every natural `L`, including zero. It uses the existing noncommutative geometric-sum identity. It assumes no norm, completeness or infinite convergence. Applying it to Q01 still requires the actual operator, finite input-grade losses, cutoffs and normal reconstruction.
+
+## Checked actual metric transfer
+
+`normalized_actual_metric_transfer` and `actual_metric_transfer_comparisonResidual` use the actual manifold `inducedMetric`. For smooth maps F, Fbar, Werr and V with `F - Fbar = μ • Werr` and nonzero μ, the same update `F + μ • V` satisfies
+
+\[
+\mu^{-2}(g-\gamma(F+\mu V))
+=\mu^{-2}(g-\gamma(F))
+ -\mu^{-1}\operatorname{Cross}(\bar F,V)
+ -\gamma(V)-\operatorname{Cross}(W_{\rm err},V).
+\]
+
+Here `Cross` is the full sum of the two mixed inner products, hence twice the symmetrized contraction. Identifying the incoming actual defect as `h D` rewrites the right side as `h (D-Dbar) + comparisonResidual h μ Dbar Fbar V - Cross(Werr,V)`. The equality is of the entire tangent-space bilinear form at every point; no updated metric or error estimate is a premise. Taking Werr = W - S_b W gives the algebraic identity of TeX 3278–3288.
+
+Both public proof terms have only the three standard Lean axioms. These are identities for the normalized maps; applying the paper's analytic bounds still requires the actual physical/native transport. The physical position increment is s μ V. The source-coordinate pullback and the rescaled given metric must accompany that conversion. This proof neither constructs the Q04 displacement nor proves its estimates.
 
 ## Boundaries to freeze
 
