@@ -1,0 +1,6 @@
+'CriticalEmbedding.Stress.Phase1.tangent_preimage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.Phase1.skewGenerator_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.Phase1.skewGenerator_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.Phase1.skewGenerator_antisymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.Phase1.unique_mark_tangent_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.Phase1.incidence_normal_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]

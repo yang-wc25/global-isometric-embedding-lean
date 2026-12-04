@@ -1,0 +1,149 @@
+{
+  "checked_at_utc": "2026-12-04T15:38:40.370706+00:00",
+  "file": "CriticalEmbedding/Stress/Phase1/Nodes.json",
+  "sha256": "dca2a71a7b8cb928f732dbd749743389bc4d2cf704694e65b6e27e031cbf76e4",
+  "node_count": 29,
+  "missing_dependencies": [],
+  "acyclic": true,
+  "topological_order": [
+    "Inputs",
+    "Harmonics",
+    "SphereRestriction",
+    "SphereHeights",
+    "RowCompletion",
+    "TensorSum",
+    "SkewLift",
+    "KernelGraph",
+    "IncidenceNormal",
+    "Dimensions",
+    "Incidence",
+    "LowRank",
+    "MarkedPairs",
+    "MarkDerivative",
+    "BadCover",
+    "Deletion",
+    "Equator",
+    "EmbeddedDiscriminant",
+    "TwistedThom",
+    "FixedPointComparison",
+    "Cancellation",
+    "ReferenceEpi",
+    "FourierEndpoint",
+    "RankThreeEndpoint",
+    "EnlargedEndpoint",
+    "LiftedPaths",
+    "OpenSection",
+    "TrueSection",
+    "MarkVariations"
+  ],
+  "internal_dependents": {
+    "Inputs": [
+      "Cancellation",
+      "FixedPointComparison",
+      "Incidence",
+      "MarkDerivative",
+      "MarkedPairs",
+      "RankThreeEndpoint",
+      "ReferenceEpi",
+      "TrueSection"
+    ],
+    "Harmonics": [
+      "Incidence",
+      "MarkDerivative",
+      "MarkedPairs"
+    ],
+    "SphereRestriction": [
+      "MarkDerivative",
+      "MarkVariations"
+    ],
+    "SphereHeights": [
+      "Incidence",
+      "MarkedPairs"
+    ],
+    "RowCompletion": [
+      "MarkedPairs"
+    ],
+    "TensorSum": [
+      "MarkVariations"
+    ],
+    "SkewLift": [
+      "MarkVariations"
+    ],
+    "KernelGraph": [
+      "MarkVariations"
+    ],
+    "IncidenceNormal": [
+      "EmbeddedDiscriminant"
+    ],
+    "Dimensions": [
+      "BadCover",
+      "Cancellation",
+      "FixedPointComparison",
+      "Incidence",
+      "RankThreeEndpoint",
+      "ReferenceEpi"
+    ],
+    "Incidence": [
+      "EmbeddedDiscriminant",
+      "Equator",
+      "LowRank",
+      "MarkDerivative",
+      "MarkedPairs"
+    ],
+    "LowRank": [
+      "BadCover"
+    ],
+    "MarkedPairs": [
+      "BadCover",
+      "MarkDerivative"
+    ],
+    "MarkDerivative": [
+      "BadCover"
+    ],
+    "BadCover": [
+      "EmbeddedDiscriminant",
+      "FixedPointComparison"
+    ],
+    "Deletion": [
+      "FixedPointComparison"
+    ],
+    "Equator": [
+      "FixedPointComparison"
+    ],
+    "EmbeddedDiscriminant": [
+      "TwistedThom"
+    ],
+    "TwistedThom": [
+      "FixedPointComparison"
+    ],
+    "FixedPointComparison": [
+      "LiftedPaths"
+    ],
+    "Cancellation": [
+      "FourierEndpoint"
+    ],
+    "ReferenceEpi": [
+      "FourierEndpoint"
+    ],
+    "FourierEndpoint": [
+      "EnlargedEndpoint"
+    ],
+    "RankThreeEndpoint": [
+      "EnlargedEndpoint"
+    ],
+    "EnlargedEndpoint": [
+      "LiftedPaths"
+    ],
+    "LiftedPaths": [
+      "TrueSection"
+    ],
+    "OpenSection": [
+      "TrueSection"
+    ],
+    "TrueSection": [
+      "MarkVariations"
+    ],
+    "MarkVariations": []
+  },
+  "scope": "Structural consistency of the proposed local DAG only; no mathematical theorem is proved by this validation."
+}

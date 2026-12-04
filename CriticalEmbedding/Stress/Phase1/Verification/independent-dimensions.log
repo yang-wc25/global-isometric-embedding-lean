@@ -1,0 +1,22 @@
+Independent Stress arithmetic verification on the phase-one source.
+Manuscript commit 60a95780c6dbbfca98a43b67b6837965cf17ff1d.
+Target working directory /workspace/scratch/dbd4c92da167/repo.
+No Lake configuration, Mathlib, candidate interface, main theorem or full build is exercised.
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+
+$ git hash-object CriticalEmbedding/Stress/Phase1/DimensionChecks.lean
+108f720921f3d525aac032f652fcc0f255020cfc
+exit 0
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean CriticalEmbedding/Stress/Phase1/DimensionChecks.lean
+'CriticalEmbedding.Stress.Phase1.stressDimensionBounds_of_forty_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.Phase1.secondMarkMargin_of_sixty_le' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Stress.Phase1.relativeDeletionRange' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Stress.Phase1.ambientDeletionRange' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Stress.Phase1.stableCancellationDimension' depends on axioms: [propext, Quot.sound]
+exit 0

@@ -1,0 +1,23 @@
+{
+  "upstream_repository": "yang-wc25/global-embedding-lean",
+  "upstream_sha": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "run_url": "https://github.com/yang-wc25/global-embedding-lean/actions/runs/41445467545",
+  "run_id": 41445467545,
+  "job_id": 125277361726,
+  "run_conclusion": "success",
+  "commands": [
+    "lake build --fail-fast",
+    "lake env lean MainTheorem.lean"
+  ],
+  "scope": "Historical upstream build only. This does not verify the current target repository or Stress drafts.",
+  "excerpts": [
+    "2026-11-02T12:32:19.1057089Z Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "2026-11-02T12:33:39.6484532Z ##[group]Run lake build --fail-fast",
+    "2026-11-02T12:33:39.6485201Z \u001b[36;1mlake build --fail-fast\u001b[0m",
+    "2026-11-02T12:33:39.6485586Z \u001b[36;1mlake env lean MainTheorem.lean\u001b[0m",
+    "2026-11-02T17:54:10.5401685Z \u2139 [7841/7846] Built MainTheorem (3.4s)",
+    "2026-11-02T17:54:10.5402525Z info: MainTheorem.lean:50:0: 'GlobalEmbedding.small_image_isometric_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-02T17:54:18.4536090Z Build completed successfully (7846 jobs).",
+    "2026-11-02T17:54:25.6266883Z 'GlobalEmbedding.small_image_isometric_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

@@ -1,0 +1,640 @@
+{
+  "title": "Stress phase-one refinement, not a frozen public interface",
+  "baseline_read": "349ac48fa159f454cdab696d10c332cbfcc2e09e",
+  "source_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "tex_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "source_path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+  "path": "CriticalEmbedding/Stress/Phase1/",
+  "root_graph_revision_proposal": {
+    "input_edges": [
+      "F04",
+      "R04",
+      "G04",
+      "C03",
+      "C05"
+    ],
+    "output": "S01",
+    "local_topology": "Inputs → S02 → S03; Inputs → S04a; S03 and S04a → S04b → S01 output",
+    "proposed_consumers": {
+      "P01": "TrueSection and MarkVariations, plus independent C04/C05 pencil data",
+      "I01": "TrueSection, energy prescription and openness combined with later P01–P04 election",
+      "I02": "Realization on the same moving family at TeX 1971ff"
+    }
+  },
+  "lean_signature_policy": "The displayed Unicode signatures are typed mathematical interfaces. No infrastructure assumed from a shared freeze. Separate finite-dimensional Lean interface sketches are in Proofs.md.",
+  "arithmetic_check": "CriticalEmbedding/Stress/Phase1/DimensionChecks.lean",
+  "upstream": {
+    "up:F04": "Contravariant stresses, smooth Euclidean bundle projections, adjoints and finite-dimensional fiber interfaces, TeX 25",
+    "up:R04": "Euclidean rank-(n−1) residual bundle and reserved splitting, TeX 310–339",
+    "up:C03": "Genuine integral characters and derivative/two-angle detection, TeX 1139–1196",
+    "up:C05": "Any named k-list of actual masked squares spans on the moving held kernel, with quantitative floors after coupling, TeX 1433–1476.",
+    "up:G04": "All q actual held rows have full rank through all marks, TeX 743–779"
+  },
+  "nodes": [
+    {
+      "id": "Inputs",
+      "packet": "S01-input",
+      "tex_lines": [
+        1481,
+        1487
+      ],
+      "dependencies": [
+        "up:F04",
+        "up:R04",
+        "up:G04",
+        "up:C03",
+        "up:C05"
+      ],
+      "candidate_signature": "MovingData M Y Z V H W E t b R: smooth rank-q trivial-target held epi with W=ker H, universal k-list span of actual masked rows, all nonzero real directions k-detected, all distinct torus angles ell-separated, positive smooth radii.",
+      "proof_obligation": "Use actual fibers and original character; keep desired rank-three, surjectivity and global section *out* of input.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 8,
+      "verified_fragments": [
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.Phase1.restrictedRow_apply"
+          ],
+          "receipt": "Verification/FiberInterface.json",
+          "scope": "Definition and evaluation of an arbitrary supplied row on the actual held kernel. No smooth subbundle, all-mark submersion or named-list bound is proved."
+        }
+      ]
+    },
+    {
+      "id": "Harmonics",
+      "packet": "S01-input",
+      "tex_lines": [
+        1487,
+        1487
+      ],
+      "dependencies": [],
+      "candidate_signature": "∀ B ∈ GL₄(ℝ), ∀ t, independent (B m(t), B m′(t)); ∀ t ≠ t′ on the circle, independent (B m(t), B m(t′)).",
+      "proof_obligation": "First pair rules out derivative dependence; its antipodal minus sign conflicts with the unchanged second pair.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 3,
+      "verified_fragments": []
+    },
+    {
+      "id": "SphereRestriction",
+      "packet": "S02",
+      "tex_lines": [
+        1504,
+        1510
+      ],
+      "dependencies": [],
+      "candidate_signature": "∀ A:D→ₗE, S≤D, A|Sᗮ≠0 → ∃ linear right inverse to (A⊥⊂Hom_HS(D,E)) → Hom(S,E); rank A>dim S suffices.",
+      "proof_obligation": "Extend by zero on Sᗮ and correct radial defect using A∘pr(Sᗮ).",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 2,
+      "verified_fragments": [
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.Phase1.tangent_preimage"
+          ],
+          "receipt": "Verification/LinearAlgebraChecks.json",
+          "scope": "If a surjective linear evaluation T has b in its kernel with nonzero radial pairing, then each target has a lift perpendicular to a. Producing this witness from matrix rank ≥3, unrestricted evaluation, and a linear right inverse still require proof."
+        }
+      ]
+    },
+    {
+      "id": "SphereHeights",
+      "packet": "S02",
+      "tex_lines": [
+        1504,
+        1509
+      ],
+      "dependencies": [],
+      "candidate_signature": "Independent Riesz tensors u₁,…,uⱼ and A∉span(uₐ) → Surjective (A⊥ → ℝʲ, H ↦ (⟨H,uₐ⟩)ₐ).",
+      "proof_obligation": "Annihilator of the tangent is span(A). Two simple tensors span only rank ≤2 matrices.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 2,
+      "verified_fragments": []
+    },
+    {
+      "id": "RowCompletion",
+      "packet": "S02",
+      "tex_lines": [
+        1509,
+        1509
+      ],
+      "dependencies": [],
+      "candidate_signature": "∀ J⊂I, |J|=ell ≤k ≤|I| → (∀ K⊂I, |K|=k → span(t K)=W*) → dim span(t J)+k ≥ dim(W)+ell.",
+      "proof_obligation": "Complete the nominated rows at the second mark to k. Use additive arithmetic for Nat dimensions.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "TensorSum",
+      "packet": "S01-output",
+      "tex_lines": [
+        1561,
+        1561
+      ],
+      "dependencies": [],
+      "candidate_signature": "span(t I)=W* → Surjective ((I→E) → Hom(W,E), v ↦ ∑ᵢ vᵢ⊗tᵢ).",
+      "proof_obligation": "Choose a basis from the rows and express each output coordinate of an arbitrary target map in it.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "SkewLift",
+      "packet": "S01-output",
+      "tex_lines": [
+        1561,
+        1561
+      ],
+      "dependencies": [],
+      "candidate_signature": "A≠0 → ⟨H,A⟩=0 → ∃ T:End(Hom_HS(D,E)), T*=-T ∧ TA=H.",
+      "proof_obligation": "Use the rank-two skew operator on the vectorized coefficient space; local cutoff times skew operator exponentiates.",
+      "status": "single-fiber-algebra-compiled",
+      "internal_fanout": 1,
+      "verified_fragments": [
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.Phase1.skewGenerator_apply",
+            "CriticalEmbedding.Stress.Phase1.skewGenerator_at",
+            "CriticalEmbedding.Stress.Phase1.skewGenerator_antisymmetric"
+          ],
+          "receipt": "Verification/LinearAlgebraChecks.json",
+          "scope": "The explicit linear generator evaluates to the requested tangent at a nonzero coefficient and is skew under the inner product. These give the single-fiber algebraic SkewLift. Bundle trivializations, smooth cutoffs and exponentiation are separate."
+        }
+      ]
+    },
+    {
+      "id": "KernelGraph",
+      "packet": "S01-output",
+      "tex_lines": [
+        1561,
+        1561
+      ],
+      "dependencies": [],
+      "candidate_signature": "Surjective C:W→ₗE → d(ker)C : Hom(W,E) ↠ Hom(ker C,(ker C)⊥), H ↦ −(C|(ker C)⊥)⁻¹ ∘ H|ker C.",
+      "proof_obligation": "Write the kernel of C+H in the graph chart and differentiate the invertible block.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "IncidenceNormal",
+      "packet": "S03",
+      "tex_lines": [
+        1531,
+        1531
+      ],
+      "dependencies": [],
+      "candidate_signature": "P:A→ₗD onto, Q:B→ₗD injective → pr₁(ker(P+Q))=P⁻¹(range Q) ∧ A/P⁻¹(range Q) ≃ₗ D/range Q; natural for a slice on which P remains onto.",
+      "proof_obligation": "First isomorphism theorem applied to the quotient composed with P.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": [
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.Phase1.unique_mark_tangent_iff",
+            "CriticalEmbedding.Stress.Phase1.incidence_normal_quotient"
+          ],
+          "receipt": "Verification/LinearAlgebraChecks.json",
+          "scope": "Under injectivity of Q, unique solution of Pa+Qb=0 is equivalent to Pa∈range Q. Under surjectivity of P, the quotient A/comap_P(range Q) is linearly isomorphic to D/range Q and carries [a] to [Pa]. Actual tangent spaces, slice transversality and normal bundles still require proof."
+        }
+      ]
+    },
+    {
+      "id": "Dimensions",
+      "packet": "S02",
+      "tex_lines": [
+        1499,
+        1520
+      ],
+      "dependencies": [
+        "up:C03",
+        "up:C05"
+      ],
+      "candidate_signature": "n≥40, p=n/20, k=(31n+9)/10, ell=7n/5 (Nat division) → 4n-1≥k, r₀=(2n−1+ell)−k, c=n+1−p, e=min(b₀,2c,n+1+r₀−2p,2c+1)>n+5; w>dim Z, b₀>dim Y.",
+      "proof_obligation": "Treat r₀ as signed or add before Nat subtraction; see DimensionChecks.lean for the phase-1 arithmetic check; only this packet has this threshold.",
+      "status": "five-arithmetic-lemmas-compiled",
+      "internal_fanout": 6,
+      "verified_fragments": [
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.Phase1.stressDimensionBounds_of_forty_le",
+            "CriticalEmbedding.Stress.Phase1.secondMarkMargin_of_sixty_le",
+            "CriticalEmbedding.Stress.Phase1.relativeDeletionRange",
+            "CriticalEmbedding.Stress.Phase1.ambientDeletionRange",
+            "CriticalEmbedding.Stress.Phase1.stableCancellationDimension"
+          ],
+          "receipt": "Verification/DimensionChecks.json",
+          "scope": "Five arithmetic statements. n≥40 gives the packet bounds, n≥60 the stronger 2p+8 second-mark bound, j+1 satisfies the deletion bounds under their hypotheses, and n≥4 gives w>dim Z. No geometric codimension, cancellation, or homology theorem follows from these declarations alone."
+        }
+      ]
+    },
+    {
+      "id": "Incidence",
+      "packet": "S02",
+      "tex_lines": [
+        1497,
+        1505
+      ],
+      "dependencies": [
+        "Inputs",
+        "Harmonics",
+        "SphereHeights",
+        "Dimensions"
+      ],
+      "candidate_signature": "∀ y U, H=P or P×U. On all-nonpolar zeros of s∈L*⊗W*, J is a smooth codim-w submanifold in H×B, and every one-coefficient projection J→sphereᵢ is submersive.",
+      "proof_obligation": "Even after fixing one coefficient there are k other rows. Differentiate a bundle section in a local trivialization at its zero.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 5,
+      "verified_fragments": []
+    },
+    {
+      "id": "LowRank",
+      "packet": "S02",
+      "tex_lines": [
+        1504,
+        1506
+      ],
+      "dependencies": [
+        "Incidence"
+      ],
+      "candidate_signature": "codim_H(D_low)≥b₀ and codim_J(pr⁻¹ D_low)≥b₀ in the sense of countable smooth image covers; b₀=2(h−2).",
+      "proof_obligation": "Schur strata for j=1,2; positive radius excludes zero; pull back via the one-coefficient submersions.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "MarkedPairs",
+      "packet": "S02",
+      "tex_lines": [
+        1506,
+        1509
+      ],
+      "dependencies": [
+        "Inputs",
+        "Harmonics",
+        "SphereHeights",
+        "RowCompletion",
+        "Incidence"
+      ],
+      "candidate_signature": "On rank≥3 parameters, double-root witnesses with distinct lines have ambient parameter-image codim ≥2c; common line and distinct angles give ≥n+1+r₀−2p. Retaining first mark gives ambient-in-J bound reduced by c.",
+      "proof_obligation": "Each pair of left lines or of distinguishing angles contributes two independent heights. Only complete at second fiber.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 2,
+      "verified_fragments": []
+    },
+    {
+      "id": "MarkDerivative",
+      "packet": "S02",
+      "tex_lines": [
+        1510,
+        1510
+      ],
+      "dependencies": [
+        "Inputs",
+        "Harmonics",
+        "SphereRestriction",
+        "Incidence",
+        "MarkedPairs"
+      ],
+      "candidate_signature": "Noninjective d_zs at rank≥3 roots: pure-line tangent is covered by MarkedPairs; witnesses with nonzero torus component have ambient parameter-image codim ≥2c+1.",
+      "proof_obligation": "Fix all value vectors while varying angle derivative vectors at k detected labels; graph, row, left-line, polynomial derivative terms then stay fixed.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "BadCover",
+      "packet": "S02",
+      "tex_lines": [
+        1513,
+        1520
+      ],
+      "dependencies": [
+        "LowRank",
+        "MarkedPairs",
+        "MarkDerivative",
+        "Dimensions"
+      ],
+      "candidate_signature": "T closed in H, codim-cover_H(T)≥e and codim-cover_J(pr⁻¹ T)≥min(b₀,e−c).",
+      "proof_obligation": "Coalescing marks give a limiting derivative kernel. Choose countably many local independent minors before projecting ambient or first-mark-retaining charts.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 2,
+      "verified_fragments": [
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed"
+          ],
+          "receipt": "Verification/TopologyChecks.json",
+          "scope": "Projection along a compact mark space is closed for a previously closed incidence set. Collision limits and countable smooth covers are still required."
+        }
+      ]
+    },
+    {
+      "id": "Deletion",
+      "packet": "S02/S03",
+      "tex_lines": [
+        1522,
+        1522
+      ],
+      "dependencies": [],
+      "candidate_signature": "For Z closed in an N-manifold, covered by countably many smooth images of domains dim≤N−b, Hⱼ(X∖Z;ℒ)≅Hⱼ(X;ℒ) for j+1<b. For b>2 use paths/relative disks to preserve π₀ and π₁.",
+      "proof_obligation": "Construct face-compatible perturbations relative to a closed-good collar and parallel-transport local coefficients. Low-dimensional null-image estimates alone do not implement compatibility.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "Equator",
+      "packet": "S03",
+      "tex_lines": [
+        1525,
+        1529
+      ],
+      "dependencies": [
+        "Incidence"
+      ],
+      "candidate_signature": "For fixed y and any U, both nonpolar incidences retract over B onto the same equator with u=0 and all scalar heights zero; ℒ is pulled back from B.",
+      "proof_obligation": "Scale each signed height and u simultaneously before deleting T. Reversing the chosen unit on the left line reverses both signed height and Riesz unit.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "EmbeddedDiscriminant",
+      "packet": "S03",
+      "tex_lines": [
+        1531,
+        1531
+      ],
+      "dependencies": [
+        "Incidence",
+        "BadCover",
+        "IncidenceNormal"
+      ],
+      "candidate_signature": "In H′=H∖T, J′ projects diffeomorphically onto closed codim-c Δ, H′∖Δ=G; normal ν≃D/im(d_zs). The small slice pulls back Δ and is transverse with the same normal quotient.",
+      "proof_obligation": "Every remaining root has rank≥3, unique mark, injective derivative. Use compactness of B for properness and coefficient submersivity for transversality.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": [
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed"
+          ],
+          "receipt": "Verification/TopologyChecks.json",
+          "scope": "Generic closedness of the projection of a closed subset along compact marks. Closedness of the actual incidence, the proper smooth embedding and its normal bundle are outstanding."
+        }
+      ]
+    },
+    {
+      "id": "TwistedThom",
+      "packet": "S03",
+      "tex_lines": [
+        1533,
+        1533
+      ],
+      "dependencies": [
+        "EmbeddedDiscriminant"
+      ],
+      "candidate_signature": "Hⱼ(H′,G;ℤ)≅Hⱼ₋c(J′;or(det D⊗det TB*)); comparison commutes with small→large.",
+      "proof_obligation": "Use ordinary singular homology, disk/sphere excision, orientation-local-system gluing and transverse normal naturality, including noncompact enlarged ambient.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "FixedPointComparison",
+      "packet": "S03",
+      "tex_lines": [
+        1535,
+        1535
+      ],
+      "dependencies": [
+        "Inputs",
+        "BadCover",
+        "Deletion",
+        "Equator",
+        "TwistedThom",
+        "Dimensions"
+      ],
+      "candidate_signature": "∀ y,U,g_e∈G_large(y,U), the space of paths ending at g_e and starting in the included G_small(y) is nonempty and n-connected.",
+      "proof_obligation": "Local homology compares J′ through n+2−c; pair groups through n+2; good spaces through n+1. Both good spaces simply connected. Mapping-cylinder exact sequence, relative Hurewicz induction and homotopy-fiber sequence.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "Cancellation",
+      "packet": "S04a",
+      "tex_lines": [
+        1537,
+        1546
+      ],
+      "dependencies": [
+        "Inputs",
+        "Dimensions"
+      ],
+      "candidate_signature": "W ≃smooth π*W₀₀ over Z for a fixed pulse and angle, with W₀₀+ℝ^q and W+ℝ^q identified via V.",
+      "proof_obligation": "Polarize the stable isomorphism, extend homotopy of last units over relative CW cells using w>dim Z, rotate close units, cancel q times, smooth in the invertible locus.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "ReferenceEpi",
+      "packet": "S04a",
+      "tex_lines": [
+        1546,
+        1546
+      ],
+      "dependencies": [
+        "Inputs",
+        "Dimensions"
+      ],
+      "candidate_signature": "∃ smooth F:W₀₀→E, ∀ x, Surjective(Fₓ).",
+      "proof_obligation": "Fiber-spanning finite map spray; lowest deficient rank stratum has codimension w−h+1>n.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "FourierEndpoint",
+      "packet": "S04a",
+      "tex_lines": [
+        1548,
+        1548
+      ],
+      "dependencies": [
+        "Cancellation",
+        "ReferenceEpi"
+      ],
+      "candidate_signature": "∃ common Fourier cutoff d and smooth section U_y of the corresponding polynomial bundle, ∀ z, lowerBound((U_y|W_z)*)>a for some a>0.",
+      "proof_obligation": "Extend by orthogonal projection at actual z. Product Fejér approximation uniformly preserves half the floor. Every integral for fixed y lies in Hom(Vₓ,Eₓ).",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": [
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.Phase1.compactPositiveFloor"
+          ],
+          "receipt": "Verification/TopologyChecks.json",
+          "scope": "A supplied strictly positive continuous real function on a compact base has a uniform positive floor, including when empty. Construction of an onto bundle map, continuity of the actual co-norm and Fourier approximation remain."
+        }
+      ]
+    },
+    {
+      "id": "RankThreeEndpoint",
+      "packet": "S04a",
+      "tex_lines": [
+        1548,
+        1548
+      ],
+      "dependencies": [
+        "Inputs",
+        "Dimensions"
+      ],
+      "candidate_signature": "∃ smooth Aᵉ_i:Y→Hom(ℝ⁴,Eₓ), ∀ y i, ‖Aᵉ_i(y)‖=R_i(y) and rank≥3.",
+      "proof_obligation": "Spray on both strata of Y including the boundary; rank zero codim 4h, lowest positive bad codim b₀>n+1. Normalize.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "EnlargedEndpoint",
+      "packet": "S04a",
+      "tex_lines": [
+        1548,
+        1548
+      ],
+      "dependencies": [
+        "FourierEndpoint",
+        "RankThreeEndpoint"
+      ],
+      "candidate_signature": "∃ common finite Fourier degree, smooth (Aᵉ,uᵉ) over Y, (Aᵉ_y,uᵉ_y)∈G_large(y) for all y.",
+      "proof_obligation": "Scale the Fourier polynomial to dominate the uniform norm of the true endpoint term.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "LiftedPaths",
+      "packet": "S04b",
+      "tex_lines": [
+        1550,
+        1555
+      ],
+      "dependencies": [
+        "EnlargedEndpoint",
+        "FixedPointComparison"
+      ],
+      "candidate_signature": "∃ fixed Banach path space X and open O⊂Y×X, ∀ y, O_y retracts onto paths G_small(y)→gᵉ_y inside G_large(y); thus each O_y nonempty and n-connected.",
+      "proof_obligation": "Isometrically embed bundles via squared partition weights, normalize projected paths and interpolate to canonical lifts while preserving each positive ray.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": [
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.Phase1.compactMarkedConditionOpen",
+            "CriticalEmbedding.Stress.Phase1.compactMarkedEvaluationOpen"
+          ],
+          "receipt": "Verification/TopologyChecks.json",
+          "scope": "Universal satisfaction of an open condition over compact marks is open, including pullback by a continuous evaluation. Actual path-space continuity, canonical lifts and the fiber retraction remain."
+        }
+      ]
+    },
+    {
+      "id": "OpenSection",
+      "packet": "S04b",
+      "tex_lines": [
+        1557,
+        1557
+      ],
+      "dependencies": [],
+      "candidate_signature": "For compact triangulable dim-d Y and O open in Y×X, nonempty (d−1)-connected O_y for all y → ∃ continuous f:Y→X, ∀y, (y,f y)∈O.",
+      "proof_obligation": "Cone old colored-core complexes in a fixed good fiber, extend to small neighborhoods by compactness, then use barycentric closed stars and compatibility.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": []
+    },
+    {
+      "id": "TrueSection",
+      "packet": "S01-output",
+      "tex_lines": [
+        1559,
+        1559
+      ],
+      "dependencies": [
+        "Inputs",
+        "LiftedPaths",
+        "OpenSection"
+      ],
+      "candidate_signature": "∃ smooth sections A_i on Y, ∀ y i, ‖A_i‖=R_i and σ₃(A_i)≥δ>0, ∀ z u∈Eₓ, ‖(C_A(z))*u‖≥δ‖u‖.",
+      "proof_obligation": "Select paths with d=n+1, extract t=0 where u=0, approximate continuous coefficients by smooth sections on the closed pulse interval and renormalize. The empty case uses its unique sections.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 1,
+      "verified_fragments": [
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.Phase1.compression_apply",
+            "CriticalEmbedding.Stress.Phase1.mem_signedKernel_iff"
+          ],
+          "receipt": "Verification/FiberInterface.json",
+          "scope": "Pointwise formulas on the actual kernel for arbitrary supplied coefficients, including membership in the residual kernel. No election, surjectivity or smoothness follows."
+        },
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.Phase1.compactPositiveFloor"
+          ],
+          "receipt": "Verification/TopologyChecks.json",
+          "scope": "Positive continuous scalar functions on compact bases have a common positive lower bound after taking one scalar function per compact family. Existence of actual sections and continuity/positivity of their margins remain."
+        }
+      ]
+    },
+    {
+      "id": "MarkVariations",
+      "packet": "S01-output",
+      "tex_lines": [
+        1561,
+        1561
+      ],
+      "dependencies": [
+        "TrueSection",
+        "SphereRestriction",
+        "TensorSum",
+        "SkewLift",
+        "KernelGraph"
+      ],
+      "candidate_signature": "Finite-dimensional supported skew family of slow sections, each staying on its prescribed spheres, with rank≥3 and a uniform onto floor nearby; at each individual mark the parameter derivative surjects onto Hom(W_z,Eₓ), then onto Hom(ker C_z,(ker C_z)⊥).",
+      "proof_obligation": "Cover the compact slow base by bumps equal to one on smaller patches. A single global parameter family supplies all tangents at each mark; no multi-angle independent elections.",
+      "status": "mathematical-proof-blueprint",
+      "internal_fanout": 0,
+      "verified_fragments": []
+    }
+  ],
+  "public_lean_declarations_verified": [],
+  "first_conditional_geometric_bridge": {
+    "after": [
+      "Inputs",
+      "Harmonics",
+      "SphereHeights",
+      "Dimensions"
+    ],
+    "at": "Incidence",
+    "tex_lines": [
+      1497,
+      1504
+    ],
+    "description": "Construct the nonpolar transverse zero incidence inside H×B and identify the coefficient derivative on the actual moving W. This is an outstanding formalization, not a logical disproof of the manuscript."
+  },
+  "verification": {
+    "json_syntax": "python3 -m json.tool CriticalEmbedding/Stress/Phase1/Nodes.json",
+    "isolated_lean": "The isolated modules listed in fragment receipts were compiled with lean -j 1 on the recorded read-only cache. The mapping does not establish S01, a public theorem or the global theorem."
+  },
+  "main_for_checked_fragments": "9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed",
+  "fragment_scope": "A fragment names a declaration independently checked on the listed base, with its exact file receipt. The high-level candidate signatures in this graph are mathematical schemata. Internal fanout counts immediate downstream nodes. Public_lean_declarations_verified concerns shared/public integration only.",
+  "isolated_checked_fragment_receipts": {
+    "DimensionChecks": "Verification/DimensionChecks.json",
+    "LinearAlgebraChecks": "Verification/LinearAlgebraChecks.json",
+    "TopologyChecks": "Verification/TopologyChecks.json",
+    "FiberInterface": "Verification/FiberInterface.json"
+  }
+}

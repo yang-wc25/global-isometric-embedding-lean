@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2026-12-04T15:22:07.738365+00:00",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+    "CriticalEmbedding/Stress/Phase1/DimensionChecks.lean"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "source_base_sha": "9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed",
+  "file_sha256": "ba6a15f5591f95867ee541bb90960e586d50e0099d4bbcd7953725997522c757",
+  "exit_status": 0,
+  "scope": "Five arithmetic blueprint checks only; not the epimorphism, not the main theorem, and not lake build.",
+  "output": "'CriticalEmbedding.Stress.Phase1.stressDimensionBounds_of_forty_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.Stress.Phase1.secondMarkMargin_of_sixty_le' depends on axioms: [propext, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.relativeDeletionRange' depends on axioms: [propext, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.ambientDeletionRange' depends on axioms: [propext, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.stableCancellationDimension' depends on axioms: [propext, Quot.sound]\n"
+}

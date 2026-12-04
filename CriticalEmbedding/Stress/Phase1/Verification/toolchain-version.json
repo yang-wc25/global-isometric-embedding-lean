@@ -1,0 +1,9 @@
+{
+  "checked_at_utc": "2026-12-04T15:18:43.256532+00:00",
+  "command": "lean --version",
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "baseline_sha": "349ac48fa159f454cdab696d10c332cbfcc2e09e",
+  "exit_status": 127,
+  "output": "bash: line 1: lean: command not found\n",
+  "meaning": "No Lean elaboration or kernel check occurred; executable not found."
+}

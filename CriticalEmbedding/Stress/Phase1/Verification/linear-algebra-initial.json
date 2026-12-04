@@ -1,0 +1,42 @@
+{
+  "phase": "isolated checks before serial verification",
+  "file": "CriticalEmbedding/Stress/Phase1/LinearAlgebraChecks.lean",
+  "current_git_blob": "c13617b7be8526489b16b33fa7953a238a340813",
+  "lean_binary": "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+  "LEAN_PATH_source": "Colon-separated sorted existing */.lake/build/lib/lean directories under /workspace/scratch/17c4b3643eda/repo/.lake/packages.",
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "attempts": [
+    {
+      "input": "earlier revision with five theorem declarations",
+      "options": [],
+      "lean_exit_status": 1,
+      "result": "tangent_preimage, skewGenerator_apply and skewGenerator_antisymmetric each printed only propext, Classical.choice, Quot.sound. skewGenerator_at had one simplification goal left. unique_mark_tangent_iff failed to rewrite the unexpanded predicate. This run failed."
+    },
+    {
+      "input": "current blob",
+      "options": [],
+      "process_exit_status": 130,
+      "result": "Stopped on coordinator request after returning no diagnostics during shared resource contention. No compiler result."
+    },
+    {
+      "input": "current blob",
+      "options": [
+        "-j",
+        "1",
+        "-DmaxHeartbeats=65000"
+      ],
+      "driver_status": "Python TimeoutExpired at 60 seconds",
+      "driver_exit_status": 1,
+      "result": "No compiler result. This lower-timeout attempt took place before the coordinator switched to serial verification."
+    }
+  ],
+  "current_declarations": [
+    "tangent_preimage",
+    "skewGenerator_apply",
+    "skewGenerator_at",
+    "skewGenerator_antisymmetric",
+    "unique_mark_tangent_iff",
+    "incidence_normal_quotient"
+  ],
+  "interpretation": "The serial verification receipt for the exact source supersedes these historical development attempts when available. None of these attempts certifies a whole-file pass or a Grassmannian differential statement."
+}

@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-12-04T15:33:55.057434+00:00",
+  "source_base_sha": "9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed",
+  "file": "CriticalEmbedding/Stress/Phase1/DimensionChecks.lean",
+  "file_sha256": "3322affeea4421b019959a771343f743e0d250eb0d511dc3b49592ea22d7f96b",
+  "file_git_blob_sha": "108f720921f3d525aac032f652fcc0f255020cfc",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j",
+    "1",
+    "CriticalEmbedding/Stress/Phase1/DimensionChecks.lean"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "LEAN_PATH": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "LEAN_NUM_THREADS": "1",
+  "exit_status": 0,
+  "timed_out": false,
+  "elapsed_seconds": 2.831,
+  "output": "'CriticalEmbedding.Stress.Phase1.stressDimensionBounds_of_forty_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'CriticalEmbedding.Stress.Phase1.secondMarkMargin_of_sixty_le' depends on axioms: [propext, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.relativeDeletionRange' depends on axioms: [propext, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.ambientDeletionRange' depends on axioms: [propext, Quot.sound]\n'CriticalEmbedding.Stress.Phase1.stableCancellationDimension' depends on axioms: [propext, Quot.sound]\n",
+  "scope": "Phase-one isolated check only. This is not the global theorem or a whole-project Lake build."
+}

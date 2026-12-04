@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2026-12-04T15:35:54.751060+00:00",
+  "source_base_sha": "9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "exit_status": 0,
+  "elapsed_seconds": 11.974,
+  "scope": "Default Lake target at this source snapshot. It builds the proposition-valued entry, not a proof of the main theorem. The isolated Stress modules are not imported by this entry and have separate checks."
+}
