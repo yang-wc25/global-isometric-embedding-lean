@@ -1,0 +1,7 @@
+$ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+$ lean CriticalEmbedding/Convergence/Checks/BlockControl.lean
+'CriticalEmbedding.Convergence.Checks.finiteFirstExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Checks.rationalMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+ef55adca9672b6b78f6920dd423876b9e17dbac3260ffb2867577da6eca0688a  CriticalEmbedding/Convergence/Checks/BlockControl.lean

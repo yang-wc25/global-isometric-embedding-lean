@@ -1,0 +1,289 @@
+{
+  "window": 9,
+  "scope": "CriticalEmbedding/Convergence/",
+  "phase": 1,
+  "frozen": false,
+  "main_inspected": "9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed",
+  "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "paper_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "nodes": [
+    {
+      "id": "L01/native",
+      "tex_lines": "3302–3331, 2291–2306",
+      "requires_text": "F03, F04, I02, I03",
+      "local_dependencies": [],
+      "external_dependencies": [
+        "F03",
+        "F04",
+        "I02",
+        "I03"
+      ],
+      "output_and_status": "Identify the reference Gram and original physical metric in each native chart. Transport tensor components and compare the weighted norms. Open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 3
+    },
+    {
+      "id": "L01/polar",
+      "tex_lines": "3378–3422, 2351–2425, 2443–2477",
+      "requires_text": "I03, I04, F04",
+      "local_dependencies": [],
+      "external_dependencies": [
+        "F04",
+        "I03",
+        "I04"
+      ],
+      "output_and_status": "Uniform, frame-equivariant low neighborhood for both true and smoothed maps from absolute raw jets, shape margins and the anchored polar. Open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 2
+    },
+    {
+      "id": "L01/kernel",
+      "tex_lines": "3424–3455",
+      "requires_text": "F04, I03",
+      "local_dependencies": [],
+      "external_dependencies": [
+        "F04",
+        "I03"
+      ],
+      "output_and_status": "Signed compactly supported moment kernel at each elected finite order. Finite L¹ correction norm and linear moment cancellation checked. Smooth bumps, Gram inversion, dilation identities, atlas assembly and high derivative estimates remain open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 2
+    },
+    {
+      "id": "L02/scales",
+      "tex_lines": "3474–3497, 3195–3201, 3222–3249",
+      "requires_text": "elementary arithmetic, Q04's order of parameter election",
+      "local_dependencies": [],
+      "external_dependencies": [
+        "Q04"
+      ],
+      "output_and_status": "Width gap, contraction, positive exponents, increasing grades and grade domination for the placement estimate. Four numerical comparisons checked. General real-power, ceiling, and floor arguments open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 6
+    },
+    {
+      "id": "L01/return",
+      "tex_lines": "3353–3375, 3499–3516",
+      "requires_text": "L01/polar, L02/scales, L01/kernel, I04, Q04",
+      "local_dependencies": [
+        "L01/polar",
+        "L02/scales",
+        "L01/kernel"
+      ],
+      "external_dependencies": [
+        "I04",
+        "Q04"
+      ],
+      "output_and_status": "Uniformly over candidate references in the prescribed class and standardized tables, get one smooth global displacement with simultaneous velocity and complete tensor residual bounds at output order M(r+1). Open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 3
+    },
+    {
+      "id": "L03/identity",
+      "tex_lines": "3520–3540, 2575–2586, 3278–3288",
+      "requires_text": "F03, F04, L01/native",
+      "local_dependencies": [
+        "L01/native"
+      ],
+      "external_dependencies": [
+        "F03",
+        "F04"
+      ],
+      "output_and_status": "Reuse GlobalEmbedding.Offline.inducedMetric_actual_update on the actual, comparison, and increment maps. Recover the normalized defect using F04 coordinate transport and the definitions. The normalization adapter remains open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 2
+    },
+    {
+      "id": "L03/moments",
+      "tex_lines": "3542–3561",
+      "requires_text": "L01/kernel, L02/scales, F04, I03",
+      "local_dependencies": [
+        "L01/kernel",
+        "L02/scales"
+      ],
+      "external_dependencies": [
+        "F04",
+        "I03"
+      ],
+      "output_and_status": "Weighted localized Taylor estimates for the tensor and differentiated displacement, including the case i=M and partition derivatives. Open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 2
+    },
+    {
+      "id": "L03/propagate",
+      "tex_lines": "3563–3587",
+      "requires_text": "L03/identity, L03/moments, L01/return, L02/scales",
+      "local_dependencies": [
+        "L03/identity",
+        "L03/moments",
+        "L01/return",
+        "L02/scales"
+      ],
+      "external_dependencies": [],
+      "output_and_status": "Propagate the same grade and bound the actual placement at grade K(r). Exclude the cumulative low budget from this single-step conclusion. Open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 5
+    },
+    {
+      "id": "L02/quota",
+      "tex_lines": "3636–3646",
+      "requires_text": "L02/scales, L03/propagate",
+      "local_dependencies": [
+        "L02/scales",
+        "L03/propagate"
+      ],
+      "external_dependencies": [],
+      "output_and_status": "Sum the placement bounds over any finite prefix of a block. Across blocks the total from zero is at most ρ/4. The finite-prefix inequality for every q>1 is checked. Choosing the actual threshold, instantiating movement, and proving low-radius legality remain open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 5
+    },
+    {
+      "id": "L01/entry",
+      "tex_lines": "3333–3351, 3457–3470, 3499–3516",
+      "requires_text": "L01/native, L01/polar, L03/propagate, L02/quota, I02–I04, R01/R03",
+      "local_dependencies": [
+        "L01/native",
+        "L01/polar",
+        "L03/propagate",
+        "L02/quota"
+      ],
+      "external_dependencies": [
+        "I02",
+        "I03",
+        "I04",
+        "R01",
+        "R03"
+      ],
+      "output_and_status": "Price the first threshold on the admissible coefficient class, then obtain the first actual reference with its original defect and height reserves. Price each later block on that fixed reference. Open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 2
+    },
+    {
+      "id": "L02/prolong",
+      "tex_lines": "3591–3614",
+      "requires_text": "L01/entry, L03/propagate, L02/quota, L01/return",
+      "local_dependencies": [
+        "L01/entry",
+        "L03/propagate",
+        "L02/quota",
+        "L01/return"
+      ],
+      "external_dependencies": [],
+      "output_and_status": "On every legal finite prolongation from one smooth start, bound through grade m the scaled high derivatives of W and the *unnormalized* error H. Uniform over path length and admissible choices. Open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 1
+    },
+    {
+      "id": "L02/boost",
+      "tex_lines": "3616–3634",
+      "requires_text": "L02/prolong, L03/identity, L03/moments, L01/return, L02/scales",
+      "local_dependencies": [
+        "L02/prolong",
+        "L03/identity",
+        "L03/moments",
+        "L01/return",
+        "L02/scales"
+      ],
+      "external_dependencies": [],
+      "output_and_status": "Grade m outgoing error bound with exponent q+1/64 and high position estimate. The constant may use this block's fixed starting jets. Open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 1
+    },
+    {
+      "id": "L02/exit",
+      "tex_lines": "3646–3660",
+      "requires_text": "L02/boost, L02/quota, L01/entry, L03/propagate",
+      "local_dependencies": [
+        "L02/boost",
+        "L02/quota",
+        "L01/entry",
+        "L03/propagate"
+      ],
+      "external_dependencies": [],
+      "output_and_status": "Reach the first successful triple test after at least one actual operation. Preserve the entire endpoint as the next start. Finite control checked. Instantiating its two premises with physical states remains open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 1
+    },
+    {
+      "id": "L04/blocks",
+      "tex_lines": "3653–3670",
+      "requires_text": "L02/exit, L02/quota, L02/scales, L01/native",
+      "local_dependencies": [
+        "L02/exit",
+        "L02/quota",
+        "L02/scales",
+        "L01/native"
+      ],
+      "external_dependencies": [],
+      "output_and_status": "Concatenate the nonempty finite blocks. Common control summability from finite blocks and summable quotas is checked. Instantiating the actual blocks and bounding the physical chart derivatives remain open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 1
+    },
+    {
+      "id": "L04/limit",
+      "tex_lines": "3670–3673",
+      "requires_text": "L04/blocks, F02, I03",
+      "local_dependencies": [
+        "L04/blocks"
+      ],
+      "external_dependencies": [
+        "F02",
+        "I03"
+      ],
+      "output_and_status": "Sum the physical increments at each point. On each smaller chart identify the derivatives of this same map at all finite orders. Open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 2
+    },
+    {
+      "id": "L05/metric",
+      "tex_lines": "3673–3686",
+      "requires_text": "L04/limit, L03/propagate, F02, F03",
+      "local_dependencies": [
+        "L04/limit",
+        "L03/propagate"
+      ],
+      "external_dependencies": [
+        "F02",
+        "F03"
+      ],
+      "output_and_status": "Original metric residual tends to zero. Limits of paired differentials yield equality of the global bilinear forms. Positivity gives injectivity of each differential. The optional double-series identity is a consequence, not an extra premise. Open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 1
+    },
+    {
+      "id": "L05/embedding",
+      "tex_lines": "3688–3715",
+      "requires_text": "L04/limit, L05/metric, L02/quota, R01, R03, I02, F03",
+      "local_dependencies": [
+        "L04/limit",
+        "L05/metric",
+        "L02/quota"
+      ],
+      "external_dependencies": [
+        "F03",
+        "I02",
+        "R01",
+        "R03"
+      ],
+      "output_and_status": "Use the originally reserved height projection, both chord and intercomponent bounds, and compact-to-Hausdorff topology to prove embedding of the same limit. Differential injectivity comes from L05/metric. The empty domain is immediate. Open.",
+      "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
+      "local_fanout": 0
+    }
+  ],
+  "proved_isolated_checks": {
+    "BlockControl.lean": [
+      "finiteFirstExit",
+      "rationalMargins"
+    ],
+    "ScaleMargins.lean": [
+      "blockScaleMargins"
+    ],
+    "BlockBudget.lean": [
+      "finite_prefix_quota",
+      "summable_of_block_quotas",
+      "signed_correction_norm",
+      "corrected_moments"
+    ]
+  },
+  "proved_global_theorem": false
+}
