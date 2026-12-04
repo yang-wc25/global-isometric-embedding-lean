@@ -1,0 +1,142 @@
+{
+  "parent_synchronized": "df343ac9b44a6fa1f4fa945135abcc748b3e87dc",
+  "scope": "CriticalEmbedding/Foundations/",
+  "status": "isolated proved leaves; full Theorem 1 not proved",
+  "public_interfaces_frozen": false,
+  "lean_version": "4.35.0",
+  "compiler_sha": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_sha": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "global_embedding_sha": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "sources": [
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/StressMetric.lean",
+      "git_blob": "d8fdd18890d0381fc4a3fd78653589f21ecd34f5"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/StressGeometry.lean",
+      "git_blob": "d2c47cc804b6688f8d80b9d0b84da35eb8d77dab"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/StressDual.lean",
+      "git_blob": "3bc043276267470378c82f6100fc81d3e279ae49"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleKernel.lean",
+      "git_blob": "8121bd6efc93bd4792d780f1e83d896056bf4631"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean",
+      "git_blob": "5f56cf24f8ada56eb8c2d46603af099b4c4d8a27"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/StressKernelChecks.lean",
+      "git_blob": "0a33b8f64f3075488702b64dec8d53ac4527c8df"
+    }
+  ],
+  "logs": [
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-geometry-build-04.log",
+      "bytes": 8469,
+      "sha256": "b76dba664dc13b35bec4d36f64895f31588aee2ba7f902707cf8742352761f69"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-dual-build-01.log",
+      "bytes": 8542,
+      "sha256": "8d49ee7df8d5293c2681197662af409aa592e4538c58fba8bf0a0a98db3d2df1"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-bundle-kernel-build-04.log",
+      "bytes": 14463,
+      "sha256": "3709186cd79bd206317909bf298f5f945944ade4ff1fd8f6e543e3f68461fb64"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-projection-geometry-build-03.log",
+      "bytes": 9959,
+      "sha256": "59b047de600c3a9a0a61d066f600b4d2a9a8bf23b03597310ba818b757ab6b0e"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-kernel-checks-01.log",
+      "bytes": 38228,
+      "sha256": "7a3e0f7c9d6c5cf5b102c99592f284f416cca977b2a5c156a27a9808389d8813"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-publish1-post.log",
+      "bytes": 9550,
+      "sha256": "c35c1134a9d6f3bc58ec5e7ee594aa7b9ceea1eaf31cc24e717930f1abf1fe2b"
+    }
+  ],
+  "axiom_checks": {
+    "names": [
+      "CriticalEmbedding.Phase1.stressMetricForm",
+      "CriticalEmbedding.Phase1.stressMetricForm_symm",
+      "CriticalEmbedding.Phase1.stressMetricForm_pos",
+      "CriticalEmbedding.Phase1.stressMetricForm_product",
+      "CriticalEmbedding.Phase1.stressMetricCLM",
+      "CriticalEmbedding.Phase1.stressMetricCLM_apply",
+      "CriticalEmbedding.Phase1.stressMetricForm_isVonNBounded",
+      "CriticalEmbedding.Phase1.stressMetricForm_nondegenerate",
+      "CriticalEmbedding.Phase1.stressMetricRiesz",
+      "CriticalEmbedding.Phase1.stressMetricRiesz_apply",
+      "CriticalEmbedding.Phase1.stressDualMetricForm",
+      "CriticalEmbedding.Phase1.stressDualMetricForm_riesz",
+      "CriticalEmbedding.Phase1.stressDualMetricForm_pos",
+      "CriticalEmbedding.Phase1.stressMetricFlat",
+      "CriticalEmbedding.Phase1.stressMetricFlat_toContinuousLinearMap",
+      "CriticalEmbedding.Phase1.stressDualMetricCLM",
+      "CriticalEmbedding.Phase1.stressDualMetricCLM_apply",
+      "CriticalEmbedding.Phase1.dualMetricInCoordinates",
+      "CriticalEmbedding.Phase1.dualMetricInCoordinates_change",
+      "CriticalEmbedding.Phase1.contMDiff_bundle_inverse",
+      "CriticalEmbedding.Phase1.contMDiffAt_dualPairing_of_sharp",
+      "CriticalEmbedding.Phase1.stressDualMetricCLM_eq_dualMetricInCoordinates",
+      "CriticalEmbedding.Phase1.stressDualMetricCLM_flat",
+      "CriticalEmbedding.Phase1.contMDiffOn_stressMetricForm_product",
+      "CriticalEmbedding.Phase1.contMDiff_stressMetricForm_product",
+      "CriticalEmbedding.Phase1.stressBundleCore_trivializationAt_symmL_product",
+      "CriticalEmbedding.Phase1.contMDiff_stressMetricCLM",
+      "CriticalEmbedding.Phase1.stressRiemannianMetric",
+      "CriticalEmbedding.Phase1.stressRiemannianMetric_inner",
+      "CriticalEmbedding.Phase1.contMDiff_stressMetricFlat",
+      "CriticalEmbedding.Phase1.contMDiff_stressMetricSharp",
+      "CriticalEmbedding.Phase1.stressDualRiemannianMetric",
+      "CriticalEmbedding.Phase1.stressDualRiemannianMetric_inner_flat",
+      "CriticalEmbedding.Phase1.bundleRow_map_ker",
+      "CriticalEmbedding.Phase1.bundleRowKernelEquiv",
+      "CriticalEmbedding.Phase1.bundleRowDomain",
+      "CriticalEmbedding.Phase1.bundleRowInChart",
+      "CriticalEmbedding.Phase1.bundleRowInChart_apply",
+      "CriticalEmbedding.Phase1.bundleRowInChart_contMDiffOn",
+      "CriticalEmbedding.Phase1.bundleKernelInChart",
+      "CriticalEmbedding.Phase1.BundleKernelChart",
+      "CriticalEmbedding.Phase1.bundleKernelChart",
+      "CriticalEmbedding.Phase1.BundleKernelChart.transition",
+      "CriticalEmbedding.Phase1.BundleKernelChart.smooth_transition",
+      "CriticalEmbedding.Phase1.BundleKernelChart.transition_apply",
+      "CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization",
+      "CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization_isLinear",
+      "CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization_symm",
+      "CriticalEmbedding.Phase1.BundleKernelChart.transition_pretrivialization",
+      "CriticalEmbedding.Phase1.bundleKernelPrebundle",
+      "CriticalEmbedding.Phase1.bundleKernelPrebundle_isContMDiff",
+      "CriticalEmbedding.Phase1.existsUnique_kernel_section_row_coefficient",
+      "CriticalEmbedding.Phase1.phase_hessian_change_of_coordinates",
+      "CriticalEmbedding.Phase1.contractionKernelCovectorEval_symmetric",
+      "CriticalEmbedding.Phase1.stress_reading_change_of_coordinates"
+    ],
+    "count": 55,
+    "all_present_in_actual_log": true,
+    "allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "independent_review": true
+  },
+  "open_nodes": [
+    "smooth inclusion of actual kernel",
+    "restriction of actual metric to kernel",
+    "metric-weighted stress projection with transported metric",
+    "actual normal bundle and normal-valued true second form",
+    "paper selected row surjectivity and quantitative global bounds"
+  ]
+}

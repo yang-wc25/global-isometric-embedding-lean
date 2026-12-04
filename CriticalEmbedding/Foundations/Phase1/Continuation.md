@@ -83,3 +83,49 @@ closed manifold (including empty, disconnected and nonorientable cases),
 independently prescribed metric, one physical embedding and exact critical
 target dimension are unchanged. Continued work proceeds beyond this checkpoint;
 it does not wait for a public import freeze before proving isolated leaves.
+
+## Continuation 2: the stress metric and nontrivial kernel construction
+
+The first open metric node above has now been closed in actual Lean proofs.
+`StressMetric` defines the form induced by the independently supplied tangent
+metric, proves positivity and boundedness in the original core topology, and
+constructs its actual Riesz equivalence. `StressGeometry` proves the whole
+bilinear Hom section smooth by actual inverse charts and quotient/tensor
+induction, constructs `stressRiemannianMetric g`, and proves that both Riesz
+`flat` and its inverse `sharp` are smooth Hom-bundle sections.
+`StressDual` constructs `stressDualRiemannianMetric g` without an additional
+smoothness premise, and identifies its values on Riesz images with the same
+primal metric. These are genuine smooth metrics, not propositions naming
+metrics or assumptions that such metrics exist.
+
+`BundleKernel` now constructs the actual dependent kernel prebundle of a
+smooth, fiberwise surjective Hom section between possibly nontrivial bundles.
+Its local coordinate row is `d_i ∘ L ∘ s_i⁻¹`; on overlaps its transition
+explicitly uses the source bundle coordinate change. Thus this construction
+closes the earlier limitation to a family on fixed source and target spaces.
+It does not prove that the paper's selected geometric row is surjective.
+
+`ProjectionGeometry` additionally proves the complete second-derivative
+coordinate formula for the phase and the matching extra Hessian term for a
+true contravariant symmetric-square stress. The stress identity uses the actual
+symmetric-square coordinate map and its contraction naturality. The covector
+null condition is imposed only at the marked point.
+
+The relevant successful build logs are `continuation-stress-geometry-build-04.log`
+(2883 jobs, including the separately built StressMetric),
+`continuation-stress-dual-build-01.log` (2884),
+`continuation-bundle-kernel-build-04.log` (2612), and
+`continuation-projection-geometry-build-03.log` (2600).
+`StressKernelChecks.lean` explicitly prints the axioms of all 55 public
+declarations in these five modules. The actual build completed successfully (2905 jobs), and all 55 named declarations were independently matched against its log and use only `propext`, `Classical.choice`, and `Quot.sound`. The log includes replayed earlier checks; the 55 count refers precisely to the new requested names. `Continuation2Manifest.json` records source blobs and raw-log hashes.
+
+The next precise Foundations nodes are the smooth inclusion of the actual
+kernel subbundle, restriction of the same stress metric to that kernel, and
+the smooth metric-weighted projection in the actual bundle coordinates.
+The formula being implemented in fixed coordinates is
+`P = id - H⁻¹ B* (B H⁻¹ B*)⁻¹ B`, where `B*` is the strong-dual transpose
+and `H` is the same Riesz map. Its coordinate changes must transport `H`
+as a metric, rather than assume that ordinary atlas maps are isometries.
+The ambient-valued actual true second form is also being bridged to the
+nontrivial stress core. All are isolated Foundations leaves; concrete row
+rank, installation, finite return and full convergence remain global dependencies.

@@ -1,0 +1,63 @@
+import CriticalEmbedding.Foundations.Phase1.StressMetric
+import CriticalEmbedding.Foundations.Phase1.StressGeometry
+import CriticalEmbedding.Foundations.Phase1.StressDual
+import CriticalEmbedding.Foundations.Phase1.BundleKernel
+import CriticalEmbedding.Foundations.Phase1.ProjectionGeometry
+
+/-! Complete public-declaration axiom audit for the actual stress metrics and nontrivial bundle kernel construction. -/
+
+#print axioms CriticalEmbedding.Phase1.stressMetricForm
+#print axioms CriticalEmbedding.Phase1.stressMetricForm_symm
+#print axioms CriticalEmbedding.Phase1.stressMetricForm_pos
+#print axioms CriticalEmbedding.Phase1.stressMetricForm_product
+#print axioms CriticalEmbedding.Phase1.stressMetricCLM
+#print axioms CriticalEmbedding.Phase1.stressMetricCLM_apply
+#print axioms CriticalEmbedding.Phase1.stressMetricForm_isVonNBounded
+#print axioms CriticalEmbedding.Phase1.stressMetricForm_nondegenerate
+#print axioms CriticalEmbedding.Phase1.stressMetricRiesz
+#print axioms CriticalEmbedding.Phase1.stressMetricRiesz_apply
+#print axioms CriticalEmbedding.Phase1.stressDualMetricForm
+#print axioms CriticalEmbedding.Phase1.stressDualMetricForm_riesz
+#print axioms CriticalEmbedding.Phase1.stressDualMetricForm_pos
+#print axioms CriticalEmbedding.Phase1.stressMetricFlat
+#print axioms CriticalEmbedding.Phase1.stressMetricFlat_toContinuousLinearMap
+#print axioms CriticalEmbedding.Phase1.stressDualMetricCLM
+#print axioms CriticalEmbedding.Phase1.stressDualMetricCLM_apply
+#print axioms CriticalEmbedding.Phase1.dualMetricInCoordinates
+#print axioms CriticalEmbedding.Phase1.dualMetricInCoordinates_change
+#print axioms CriticalEmbedding.Phase1.contMDiff_bundle_inverse
+#print axioms CriticalEmbedding.Phase1.contMDiffAt_dualPairing_of_sharp
+#print axioms CriticalEmbedding.Phase1.stressDualMetricCLM_eq_dualMetricInCoordinates
+#print axioms CriticalEmbedding.Phase1.stressDualMetricCLM_flat
+#print axioms CriticalEmbedding.Phase1.contMDiffOn_stressMetricForm_product
+#print axioms CriticalEmbedding.Phase1.contMDiff_stressMetricForm_product
+#print axioms CriticalEmbedding.Phase1.stressBundleCore_trivializationAt_symmL_product
+#print axioms CriticalEmbedding.Phase1.contMDiff_stressMetricCLM
+#print axioms CriticalEmbedding.Phase1.stressRiemannianMetric
+#print axioms CriticalEmbedding.Phase1.stressRiemannianMetric_inner
+#print axioms CriticalEmbedding.Phase1.contMDiff_stressMetricFlat
+#print axioms CriticalEmbedding.Phase1.contMDiff_stressMetricSharp
+#print axioms CriticalEmbedding.Phase1.stressDualRiemannianMetric
+#print axioms CriticalEmbedding.Phase1.stressDualRiemannianMetric_inner_flat
+#print axioms CriticalEmbedding.Phase1.bundleRow_map_ker
+#print axioms CriticalEmbedding.Phase1.bundleRowKernelEquiv
+#print axioms CriticalEmbedding.Phase1.bundleRowDomain
+#print axioms CriticalEmbedding.Phase1.bundleRowInChart
+#print axioms CriticalEmbedding.Phase1.bundleRowInChart_apply
+#print axioms CriticalEmbedding.Phase1.bundleRowInChart_contMDiffOn
+#print axioms CriticalEmbedding.Phase1.bundleKernelInChart
+#print axioms CriticalEmbedding.Phase1.BundleKernelChart
+#print axioms CriticalEmbedding.Phase1.bundleKernelChart
+#print axioms CriticalEmbedding.Phase1.BundleKernelChart.transition
+#print axioms CriticalEmbedding.Phase1.BundleKernelChart.smooth_transition
+#print axioms CriticalEmbedding.Phase1.BundleKernelChart.transition_apply
+#print axioms CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization
+#print axioms CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization_isLinear
+#print axioms CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization_symm
+#print axioms CriticalEmbedding.Phase1.BundleKernelChart.transition_pretrivialization
+#print axioms CriticalEmbedding.Phase1.bundleKernelPrebundle
+#print axioms CriticalEmbedding.Phase1.bundleKernelPrebundle_isContMDiff
+#print axioms CriticalEmbedding.Phase1.existsUnique_kernel_section_row_coefficient
+#print axioms CriticalEmbedding.Phase1.phase_hessian_change_of_coordinates
+#print axioms CriticalEmbedding.Phase1.contractionKernelCovectorEval_symmetric
+#print axioms CriticalEmbedding.Phase1.stress_reading_change_of_coordinates

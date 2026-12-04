@@ -1,0 +1,120 @@
+COMMAND ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean"]
+CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean:27:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.contMDiffAt_bilinear_bundle_of_chart_evaluations`:
+  [∀ (x : B), IsTopologicalAddGroup (F x)]
+  [∀ (x : B), ContinuousSMul ℝ (F x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (x : B), IsTopologicalAddGroup (F x)] [∀ (x : B), ContinuousSMul ℝ (F x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean:46:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.contMDiffAt_inverse_frame_vector`:
+  [FiniteDimensional ℝ V]
+  [∀ (x : B), IsTopologicalAddGroup (F x)]
+  [∀ (x : B), ContinuousSMul ℝ (F x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  V] [∀ (x : B), IsTopologicalAddGroup (F x)] [∀ (x : B), ContinuousSMul ℝ (F x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+EXIT 0
+COMMAND ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/KernelBundle.lean"]
+EXIT 0
+COMMAND ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean"]
+CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:97:16: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:104:16: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:112:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization_isLinear`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:119:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:115:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization_symm`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:126:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.smooth_transition`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+EXIT 0
+COMMAND ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean"]
+CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean:53:35: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean:109:43: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+EXIT 0
+COMMAND ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/GeometricChecks.lean"]
+'CriticalEmbedding.Phase1.contMDiffAt_bilinear_bundle_of_chart_evaluations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.contMDiffAt_inverse_frame_vector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.kernelParametrization_leftInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.kernelParametrization_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.exists_local_kernel_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.exists_local_kernel_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.exists_local_kernel_total_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.kernelAtlasModel_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.kernelAtlasChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization_isLinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart.smooth_transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart.transition_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.kernelVectorPrebundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.kernelVectorPrebundle_isContMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.fderiv_projection_apply_of_local_splitting' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.fderiv_projection_change_of_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.fderiv_row_change_apply_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.adjoint_pairing_fderiv_of_kernel_section' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.row_gram_right_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.fderiv_kernel_starProjection_apply_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0
+COMMAND ["lake", "build"]
+⚠ [2565/2608] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2608] Built CriticalEmbedding.Foundations.Target (4.1s)
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2607/2608] Built CriticalEmbedding (3.0s)
+Build completed successfully (2608 jobs).
+EXIT 0
