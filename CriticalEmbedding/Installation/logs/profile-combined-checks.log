@@ -1,0 +1,475 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.ProfileChecks"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:09:59.128757+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/ProfileChecks.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ProfileChecks.lean"]
+'CriticalEmbedding.Installation.TerminalFourierData.install_eq_of_preserved_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterPhase_eq_integerRead' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_master_character' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_residual_character' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.installed_residualEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterPhase_material_covector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualPhase_material_covector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterVelocity_eq_site_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_master_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterMean_allPairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterMean_of_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterMean_of_axis_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualVelocity_eq_primitive_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_residual_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualMean_allPairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualMean_of_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.family_eq_terminal_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualGram_isometric_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualGram_nativeChartPolar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.harmonicOrder' does not depend on any axioms
+'CriticalEmbedding.Installation.TerminalFourierData.harmonicRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physicalReading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.install' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterSine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.activeMasterLabels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualFactor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualCos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualSin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.install_smooth_of_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.family_apply_eq_meanValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.meanValue_eq_of_preserved_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_initialGraph_for_terminal_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.SmoothInputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.RowSeparation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.meanValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.PreservesEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.oldRows_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.oldRow_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.oldRow_pair_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.signedHarmonic_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.oldHarmonics_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.extendRegister_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.normalizedTriple_elected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.rowSeparation_of_normalized_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.with_common_election' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.OldLabel' does not depend on any axioms
+'CriticalEmbedding.Installation.ElectedHarmonics.Register' does not depend on any axioms
+'CriticalEmbedding.Installation.ElectedHarmonics.extendRegister' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.withElectedRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.normalizedTriple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.exists_half_period_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.row_haar_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.torusPolynomial_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.physical_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.family_eq_terminal_integrals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.measurableAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.borelAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.compactAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.AngularTorus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.torusHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.haarInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.haarProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.torusPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleRowJets.pairedRow_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleRowJets.oldStrain_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleRowJets.oldStrain_weightedJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleRowJets.pairedRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleRowJets.oldStrain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleJets.previous_width_positiveJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleJets.velocity_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleJets.exists_uniform_purchasedError_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleJets.positiveJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleJets.purchasedError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleTensor.metricError_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleTensor.metricError_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleTensor.norm_jet_of_unit_slots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleTensor.exists_uniform_metricError_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleTensor.metricError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativePhysicalCircleJets.exists_uniform_physical_circle_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativePhysicalCircleJets.physical_metricError_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleAcceleration.hessian_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleAcceleration.circle_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleAcceleration.nativePhase_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleAcceleration.native_angularSlow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleAcceleration.hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleAcceleration.angularSlow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleAccelerationCost.radial_hessian_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleLeakage.circle_tangential_leakage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleLeakage.oldTangential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleShapeStep.nativePosition_tangential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleShapeStep.physical_shape_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleShapeStep.physical_radial_shape_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_secondDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.periodMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.periodMean_sub_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.centered_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.centered_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.centered_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.speedSquare_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.speedSquare_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.speedSquare_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.tangentProfile_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.tangentProfile_derivative_payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.tangentProfile_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.tangentProfile_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.tangentProfile_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.leading_gram_payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.speedSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseCompanion.tangentProfile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseParameter.periodMean_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseParameter.periodicPrimitive_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseParameter.periodicPrimitive_joint_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseParameter.twicePrimitive_joint_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseEnergy.speedSquare_joint_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseEnergy.energy_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseEnergy.tangentProfile_joint_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseEnergy.tangentProfile_contMDiff_at_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseEnergy.twicePrimitive_contMDiff_at_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseTransport.periodMean_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseTransport.unitPrimitive_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseTransport.periodicPrimitive_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseTransport.twicePrimitive_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseTransport.speedSquare_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseTransport.energy_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseTransport.tangentProfile_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseTransport.velocity_pair_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseTransport.native_polar_preserves_pulse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseDebit.withPulseEnergy_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseDebit.withPulseEnergy_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseDebit.terminal_install_commutes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseDebit.smoothInputs_from_joint_pulse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseDebit.pulse_leading_payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseDebit.withPulseEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseWindows.profile_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseWindows.profile_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindows.profile_half_period' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindows.profile_mean_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindows.disjoint_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindows.exists_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseWindows.square_mean_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseWindows.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_of_no_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_of_active_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowAcceleration.only_held_point_on_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowAcceleration.misses_nonpositive_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_mean_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.ProfileChecks", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ProfileChecks.lean", "source_blob": "76766f6c4c0c7e86eb366b99e52ba472d63e0c8b", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/ProfileChecks.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ProfileChecks.lean"], "exit": 0, "seconds": 3.272}

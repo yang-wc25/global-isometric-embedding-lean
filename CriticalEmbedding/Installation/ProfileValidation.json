@@ -1,0 +1,750 @@
+{
+  "source_base": "63b9bea3214627f7e748c430a89ce6a1db8ee07d",
+  "paper_sha": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "theorem1_proved": false,
+  "public_entry_modified": false,
+  "proof_sources": [
+    {
+      "path": "CriticalEmbedding/Installation/FourPartMean.lean",
+      "module": "CriticalEmbedding.Installation.FourPartMean",
+      "source_blob": "14b4fc735c03d6ac3cafd7620d9a7babedc42eea",
+      "source_sha256": "a82c204e6b57c41205ca55159d36af2ef6f2040a71149a2270cf9edb1d3aac7b",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.TerminalFourierData.install_eq_of_preserved_energy",
+        "CriticalEmbedding.Installation.TerminalFourierData.masterPhase_eq_integerRead",
+        "CriticalEmbedding.Installation.TerminalFourierData.physical_master_character",
+        "CriticalEmbedding.Installation.TerminalFourierData.physical_residual_character",
+        "CriticalEmbedding.Installation.TerminalFourierData.installed_residualEnergy",
+        "CriticalEmbedding.Installation.TerminalFourierData.masterPhase_material_covector",
+        "CriticalEmbedding.Installation.TerminalFourierData.residualPhase_material_covector",
+        "CriticalEmbedding.Installation.TerminalFourierData.masterVelocity_eq_site_sum",
+        "CriticalEmbedding.Installation.TerminalFourierData.physical_master_gram",
+        "CriticalEmbedding.Installation.TerminalFourierData.masterMean_allPairs",
+        "CriticalEmbedding.Installation.TerminalFourierData.masterMean_of_separated",
+        "CriticalEmbedding.Installation.TerminalFourierData.masterMean_of_axis_separation",
+        "CriticalEmbedding.Installation.TerminalFourierData.residualVelocity_eq_primitive_sum",
+        "CriticalEmbedding.Installation.TerminalFourierData.physical_residual_gram",
+        "CriticalEmbedding.Installation.TerminalFourierData.residualMean_allPairs",
+        "CriticalEmbedding.Installation.TerminalFourierData.residualMean_of_separated",
+        "CriticalEmbedding.Installation.TerminalFourierData.family_eq_terminal_means",
+        "CriticalEmbedding.Installation.TerminalFourierData.residualGram_isometric_transport",
+        "CriticalEmbedding.Installation.TerminalFourierData.residualGram_nativeChartPolar"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.TerminalFourierData",
+        "CriticalEmbedding.Installation.TerminalFourierData.masterRow",
+        "CriticalEmbedding.Installation.TerminalFourierData.harmonicOrder",
+        "CriticalEmbedding.Installation.TerminalFourierData.harmonicRow",
+        "CriticalEmbedding.Installation.TerminalFourierData.read",
+        "CriticalEmbedding.Installation.TerminalFourierData.physicalReading",
+        "CriticalEmbedding.Installation.TerminalFourierData.install",
+        "CriticalEmbedding.Installation.TerminalFourierData.masterSine",
+        "CriticalEmbedding.Installation.TerminalFourierData.masterGram",
+        "CriticalEmbedding.Installation.TerminalFourierData.activeMasterLabels",
+        "CriticalEmbedding.Installation.TerminalFourierData.residualFactor",
+        "CriticalEmbedding.Installation.TerminalFourierData.residualCos",
+        "CriticalEmbedding.Installation.TerminalFourierData.residualSin",
+        "CriticalEmbedding.Installation.TerminalFourierData.residualGram"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData",
+          "kind": "structure"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.masterRow",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.harmonicOrder",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.harmonicRow",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.read",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.physicalReading",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.install",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.masterSine",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.masterGram",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.activeMasterLabels",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.residualFactor",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.residualCos",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.residualSin",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.residualGram",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/FourPartMeanInitialGraph.lean",
+      "module": "CriticalEmbedding.Installation.FourPartMeanInitialGraph",
+      "source_blob": "5ff9fa813fd934be3fff972ce2a4b04b5a383748",
+      "source_sha256": "3ed1c2ef79a4959ded57f4b0352000d522a875db20c158b90f70649377fe2c45",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.TerminalFourierData.install_smooth_of_inputs",
+        "CriticalEmbedding.Installation.TerminalFourierData.family_apply_eq_meanValue",
+        "CriticalEmbedding.Installation.TerminalFourierData.meanValue_eq_of_preserved_energy",
+        "CriticalEmbedding.Installation.exists_initialGraph_for_terminal_means"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.TerminalFourierData.SmoothInputs",
+        "CriticalEmbedding.Installation.TerminalFourierData.RowSeparation",
+        "CriticalEmbedding.Installation.TerminalFourierData.meanValue",
+        "CriticalEmbedding.Installation.TerminalFourierData.PreservesEnergy"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.SmoothInputs",
+          "kind": "structure"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.RowSeparation",
+          "kind": "structure"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.meanValue",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalFourierData.PreservesEnergy",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ElectedHarmonics.lean",
+      "module": "CriticalEmbedding.Installation.ElectedHarmonics",
+      "source_blob": "3e5d06f1a23907ce38bc565e22a6b7b8c1d6b0fd",
+      "source_sha256": "a6453de6c7b87974685bd27fd8d6297ac76c43a68bbff896866fd3bc38b1414c",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.ElectedHarmonics.oldRows_independent",
+        "CriticalEmbedding.Installation.ElectedHarmonics.oldRow_ne_zero",
+        "CriticalEmbedding.Installation.ElectedHarmonics.oldRow_pair_independent",
+        "CriticalEmbedding.Installation.ElectedHarmonics.signedHarmonic_injective",
+        "CriticalEmbedding.Installation.ElectedHarmonics.oldHarmonics_separated",
+        "CriticalEmbedding.Installation.ElectedHarmonics.extendRegister_apply",
+        "CriticalEmbedding.Installation.ElectedHarmonics.normalizedTriple_elected",
+        "CriticalEmbedding.Installation.ElectedHarmonics.rowSeparation_of_normalized_window",
+        "CriticalEmbedding.Installation.ElectedHarmonics.with_common_election"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.ElectedHarmonics.OldLabel",
+        "CriticalEmbedding.Installation.ElectedHarmonics.Register",
+        "CriticalEmbedding.Installation.ElectedHarmonics.extendRegister",
+        "CriticalEmbedding.Installation.ElectedHarmonics.withElectedRows",
+        "CriticalEmbedding.Installation.ElectedHarmonics.normalizedTriple"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.ElectedHarmonics.OldLabel",
+          "kind": "abbrev"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.ElectedHarmonics.Register",
+          "kind": "abbrev"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.ElectedHarmonics.extendRegister",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.ElectedHarmonics.withElectedRows",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.ElectedHarmonics.normalizedTriple",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/TerminalHaar.lean",
+      "module": "CriticalEmbedding.Installation.TerminalHaar",
+      "source_blob": "e5f8c8674834888656696da5876c71860205e9c5",
+      "source_sha256": "6261035f43e02afe92bb2d5262c541e1a8a9a69b63497ef995b5e8e3eb0d7674",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.TerminalHaar.exists_half_period_shift",
+        "CriticalEmbedding.Installation.TerminalHaar.row_haar_means",
+        "CriticalEmbedding.Installation.TerminalHaar.torusPolynomial_integral",
+        "CriticalEmbedding.Installation.TerminalHaar.physical_realization",
+        "CriticalEmbedding.Installation.TerminalHaar.family_eq_terminal_integrals"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.TerminalHaar.measurableAngle",
+        "CriticalEmbedding.Installation.TerminalHaar.borelAngle",
+        "CriticalEmbedding.Installation.TerminalHaar.compactAngle",
+        "CriticalEmbedding.Installation.TerminalHaar.AngularTorus",
+        "CriticalEmbedding.Installation.TerminalHaar.torusHaar",
+        "CriticalEmbedding.Installation.TerminalHaar.haarInvariant",
+        "CriticalEmbedding.Installation.TerminalHaar.haarProbability",
+        "CriticalEmbedding.Installation.TerminalHaar.torusPolynomial"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.TerminalHaar.measurableAngle",
+          "kind": "instance"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalHaar.borelAngle",
+          "kind": "instance"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalHaar.compactAngle",
+          "kind": "instance"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalHaar.AngularTorus",
+          "kind": "abbrev"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalHaar.torusHaar",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalHaar.haarInvariant",
+          "kind": "instance"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalHaar.haarProbability",
+          "kind": "instance"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.TerminalHaar.torusPolynomial",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleRowJets.lean",
+      "module": "CriticalEmbedding.Installation.NativeCircleRowJets",
+      "source_blob": "bc861bcc98984581db94a247cec1ea49aa149402",
+      "source_sha256": "a8d1dd401a4a775932f8c1340a3906bcf371ee049d50ced28b38b1e6ffb1e4d2",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.NativeCircleRowJets.pairedRow_contDiffOn",
+        "CriticalEmbedding.Installation.NativeCircleRowJets.oldStrain_eq",
+        "CriticalEmbedding.Installation.NativeCircleRowJets.oldStrain_weightedJets"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.NativeCircleRowJets.pairedRow",
+        "CriticalEmbedding.Installation.NativeCircleRowJets.oldStrain"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.NativeCircleRowJets.pairedRow",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.NativeCircleRowJets.oldStrain",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleJets.lean",
+      "module": "CriticalEmbedding.Installation.NativeCircleJets",
+      "source_blob": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+      "source_sha256": "7a6ea750e65163aae1b2a8cf3e85fed7b1e9dc327b24d0251331815991f17f65",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.NativeCircleJets.previous_width_positiveJets",
+        "CriticalEmbedding.Installation.NativeCircleJets.velocity_jet_bounds",
+        "CriticalEmbedding.Installation.NativeCircleJets.exists_uniform_purchasedError_jet_bound"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.NativeCircleJets.positiveJets",
+        "CriticalEmbedding.Installation.NativeCircleJets.purchasedError"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.NativeCircleJets.positiveJets",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.NativeCircleJets.purchasedError",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleTensor.lean",
+      "module": "CriticalEmbedding.Installation.NativeCircleTensor",
+      "source_blob": "03ca5344b957f4e5020dc15469576db74f39078f",
+      "source_sha256": "4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.NativeCircleTensor.metricError_apply",
+        "CriticalEmbedding.Installation.NativeCircleTensor.metricError_contDiffOn",
+        "CriticalEmbedding.Installation.NativeCircleTensor.norm_jet_of_unit_slots",
+        "CriticalEmbedding.Installation.NativeCircleTensor.exists_uniform_metricError_jet_bound"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.NativeCircleTensor.metricError"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.NativeCircleTensor.metricError",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativePhysicalCircleJets.lean",
+      "module": "CriticalEmbedding.Installation.NativePhysicalCircleJets",
+      "source_blob": "82ba7fbd6b9f6fbac8192f5f896f69d8c359354c",
+      "source_sha256": "618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.NativePhysicalCircleJets.exists_uniform_physical_circle_jet_bound",
+        "CriticalEmbedding.Installation.NativePhysicalCircleJets.physical_metricError_apply"
+      ],
+      "public_data_declarations": [],
+      "data_kinds": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleAcceleration.lean",
+      "module": "CriticalEmbedding.Installation.NativeCircleAcceleration",
+      "source_blob": "41869d679da87dfe183982f17dfcdff414c671da",
+      "source_sha256": "f947e264e9b6ce51ff86e61a766fef47c9ecde00822eb7b17b8440e8a6484a36",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.NativeCircleAcceleration.hessian_smul",
+        "CriticalEmbedding.Installation.NativeCircleAcceleration.circle_hessian",
+        "CriticalEmbedding.Installation.NativeCircleAcceleration.nativePhase_hessian",
+        "CriticalEmbedding.Installation.NativeCircleAcceleration.native_angularSlow"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.NativeCircleAcceleration.hessian",
+        "CriticalEmbedding.Installation.NativeCircleAcceleration.angularSlow"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.NativeCircleAcceleration.hessian",
+          "kind": "abbrev"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.NativeCircleAcceleration.angularSlow",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean",
+      "module": "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+      "source_blob": "8a4ba57cd9b41e8d2efd0a6e53901122bbe854af",
+      "source_sha256": "d6b1112104e90a394e7510d439987d18d1f779fabe9a35f035e7cea1a03f8711",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.NativeCircleAccelerationCost.radial_hessian_error"
+      ],
+      "public_data_declarations": [],
+      "data_kinds": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleLeakage.lean",
+      "module": "CriticalEmbedding.Installation.NativeCircleLeakage",
+      "source_blob": "d5b5d89c014033119ac67f8ad1321e4276f11e4f",
+      "source_sha256": "9b4233e0a7a15eeee07fd658b10543bf17be9cda1c4f2289d351028a350b489d",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.NativeCircleLeakage.circle_tangential_leakage"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.NativeCircleLeakage.oldTangential"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.NativeCircleLeakage.oldTangential",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleShapeStep.lean",
+      "module": "CriticalEmbedding.Installation.NativeCircleShapeStep",
+      "source_blob": "92683201e83458e096dbd1f784c6096a1f3b2172",
+      "source_sha256": "504b58d78e1c8c85c3b3bb714737284289fa120945cce46ec2204a82b93618ad",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.NativeCircleShapeStep.nativePosition_tangential",
+        "CriticalEmbedding.Installation.NativeCircleShapeStep.physical_shape_step",
+        "CriticalEmbedding.Installation.NativeCircleShapeStep.physical_radial_shape_step"
+      ],
+      "public_data_declarations": [],
+      "data_kinds": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulsePrimitive.lean",
+      "module": "CriticalEmbedding.Installation.PulsePrimitive",
+      "source_blob": "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6",
+      "source_sha256": "6844bd9bdfca8bec018779bacc974485d6e2e46ec4ac6fd0ed2bb6bd0ec4c694",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive_hasDerivAt",
+        "CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive_periodic",
+        "CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive_average_zero",
+        "CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive_contDiff",
+        "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_hasDerivAt",
+        "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_periodic",
+        "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_continuous",
+        "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_contDiff",
+        "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_average_zero",
+        "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_eq_integral",
+        "CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_hasDerivAt",
+        "CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_secondDeriv",
+        "CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_periodic",
+        "CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_average_zero",
+        "CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_contDiff"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.PulsePrimitive.periodMean",
+        "CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive",
+        "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive",
+        "CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.PulsePrimitive.periodMean",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseCompanion.lean",
+      "module": "CriticalEmbedding.Installation.PulseCompanion",
+      "source_blob": "91edbd4f450183fa3d1cff72a6c47206887fa63e",
+      "source_sha256": "5d259c4ad45e733394e1122171ffd6e4c3ea8b859c8515e491457997f2f78bea",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.PulseCompanion.periodMean_sub_const",
+        "CriticalEmbedding.Installation.PulseCompanion.centered_average_zero",
+        "CriticalEmbedding.Installation.PulseCompanion.centered_periodic",
+        "CriticalEmbedding.Installation.PulseCompanion.centered_contDiff",
+        "CriticalEmbedding.Installation.PulseCompanion.speedSquare_continuous",
+        "CriticalEmbedding.Installation.PulseCompanion.speedSquare_periodic",
+        "CriticalEmbedding.Installation.PulseCompanion.speedSquare_contDiff",
+        "CriticalEmbedding.Installation.PulseCompanion.energy_nonneg",
+        "CriticalEmbedding.Installation.PulseCompanion.tangentProfile_hasDerivAt",
+        "CriticalEmbedding.Installation.PulseCompanion.tangentProfile_derivative_payment",
+        "CriticalEmbedding.Installation.PulseCompanion.tangentProfile_contDiff",
+        "CriticalEmbedding.Installation.PulseCompanion.tangentProfile_periodic",
+        "CriticalEmbedding.Installation.PulseCompanion.tangentProfile_average_zero",
+        "CriticalEmbedding.Installation.PulseCompanion.leading_gram_payment"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.PulseCompanion.centered",
+        "CriticalEmbedding.Installation.PulseCompanion.speedSquare",
+        "CriticalEmbedding.Installation.PulseCompanion.energy",
+        "CriticalEmbedding.Installation.PulseCompanion.tangentProfile"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.PulseCompanion.centered",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.PulseCompanion.speedSquare",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.PulseCompanion.energy",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.PulseCompanion.tangentProfile",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseParameter.lean",
+      "module": "CriticalEmbedding.Installation.PulseParameter",
+      "source_blob": "cf48766d578bcfdcfde70b5f5153d97a7b455d6a",
+      "source_sha256": "f014ce9bf92549f62a5d47eabef8c8d1f1a3f69c6241c1b37de0870d98c66094",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.PulseParameter.periodMean_contMDiff",
+        "CriticalEmbedding.Installation.PulseParameter.periodicPrimitive_contMDiff",
+        "CriticalEmbedding.Installation.PulseParameter.periodicPrimitive_joint_contMDiff",
+        "CriticalEmbedding.Installation.PulseParameter.twicePrimitive_joint_contMDiff"
+      ],
+      "public_data_declarations": [],
+      "data_kinds": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseEnergy.lean",
+      "module": "CriticalEmbedding.Installation.PulseEnergy",
+      "source_blob": "2353c3ba12b41ca0cf7bd1d2727d2464885ba331",
+      "source_sha256": "036a166f684a84f3f84b7c91601b48b3aa86ac5e5dd128afbad6555eefc8fc23",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.PulseEnergy.speedSquare_joint_contMDiff",
+        "CriticalEmbedding.Installation.PulseEnergy.energy_contMDiff",
+        "CriticalEmbedding.Installation.PulseEnergy.tangentProfile_joint_contMDiff",
+        "CriticalEmbedding.Installation.PulseEnergy.tangentProfile_contMDiff_at_phase",
+        "CriticalEmbedding.Installation.PulseEnergy.twicePrimitive_contMDiff_at_phase"
+      ],
+      "public_data_declarations": [],
+      "data_kinds": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseTransport.lean",
+      "module": "CriticalEmbedding.Installation.PulseTransport",
+      "source_blob": "c48a2e7eaa685e6b72eb8c06b37b77725e53a38f",
+      "source_sha256": "70c6687ae9c1b14a9252351c3f453ec42f29505f9575205d725a469bd02cccee",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.PulseTransport.periodMean_isometry",
+        "CriticalEmbedding.Installation.PulseTransport.unitPrimitive_isometry",
+        "CriticalEmbedding.Installation.PulseTransport.periodicPrimitive_isometry",
+        "CriticalEmbedding.Installation.PulseTransport.twicePrimitive_isometry",
+        "CriticalEmbedding.Installation.PulseTransport.speedSquare_isometry",
+        "CriticalEmbedding.Installation.PulseTransport.energy_isometry",
+        "CriticalEmbedding.Installation.PulseTransport.tangentProfile_isometry",
+        "CriticalEmbedding.Installation.PulseTransport.velocity_pair_isometry"
+      ],
+      "public_data_declarations": [],
+      "data_kinds": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseNativeTransport.lean",
+      "module": "CriticalEmbedding.Installation.PulseNativeTransport",
+      "source_blob": "9b3ce8636e5d39c419ffa0c76bf3b528ed17b12c",
+      "source_sha256": "abd070cf034c8db5ec7f4e1db8718a1e106053badf9dfb4b31b27abf67ffdf77",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.PulseTransport.native_polar_preserves_pulse"
+      ],
+      "public_data_declarations": [],
+      "data_kinds": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseDebit.lean",
+      "module": "CriticalEmbedding.Installation.PulseDebit",
+      "source_blob": "7a3049bd5d1bc8a7e6a45783dca9e98f3413df4b",
+      "source_sha256": "07f70674f2bf4fea82d3bfb59010c0c53ab2344f4a72024a39ac4186ec3e92b8",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.PulseDebit.withPulseEnergy_apply",
+        "CriticalEmbedding.Installation.PulseDebit.withPulseEnergy_isometry",
+        "CriticalEmbedding.Installation.PulseDebit.terminal_install_commutes",
+        "CriticalEmbedding.Installation.PulseDebit.smoothInputs_from_joint_pulse",
+        "CriticalEmbedding.Installation.PulseDebit.pulse_leading_payment"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.PulseDebit.withPulseEnergy"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.PulseDebit.withPulseEnergy",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseWindows.lean",
+      "module": "CriticalEmbedding.Installation.PulseWindows",
+      "source_blob": "f367f417869a19e34a6f4e27afdb49b935a1e060",
+      "source_sha256": "577c28d2f5c85c0d99b3b9cc4090c7e08c919716c767d0ea67b32b71c4201f9f",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.PulseWindows.profile_smooth",
+        "CriticalEmbedding.Installation.PulseWindows.profile_periodic",
+        "CriticalEmbedding.Installation.PulseWindows.profile_half_period",
+        "CriticalEmbedding.Installation.PulseWindows.profile_mean_zero",
+        "CriticalEmbedding.Installation.PulseWindows.disjoint_tsupport",
+        "CriticalEmbedding.Installation.PulseWindows.exists_positive",
+        "CriticalEmbedding.Installation.PulseWindows.square_mean_pos"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.PulseWindows.profile"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.PulseWindows.profile",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseWindowAcceleration.lean",
+      "module": "CriticalEmbedding.Installation.PulseWindowAcceleration",
+      "source_blob": "17351a4b468225ef10b1841b366aa1c580bb6aa4",
+      "source_sha256": "a3fda9cc4050fd13709b691e4d4fcaedc2daac16f79bc7b96f1822528dfe6e77",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_smooth",
+        "CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_periodic",
+        "CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_of_no_window",
+        "CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_of_active_window",
+        "CriticalEmbedding.Installation.PulseWindowAcceleration.only_held_point_on_axis",
+        "CriticalEmbedding.Installation.PulseWindowAcceleration.misses_nonpositive_axis",
+        "CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_mean_zero"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/MasterSeparationWindow.lean",
+      "module": "CriticalEmbedding.Installation.MasterSeparationWindow",
+      "source_blob": "ba80a3f1b61470e85c72603b03e7a45d9b1f2c82",
+      "source_sha256": "c72b0c79fe8e3468182cb5ddf0f903e93e9d3cbea535fc53f652838543f4acaa",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.MasterSeparationWindow.register_disjoint",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.exists_distinguishing_direction",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.wall_ne_zero",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.active_iff",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.normalizedTriple_registerCoordinate",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.normalized_separation",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.same_owner_of_code",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.public_slot_injective",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.exists_good_window",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.elect_separated_rows"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.MasterSeparationWindow.Width",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.register",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.registerCoordinate",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.Raw",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.slot",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.reading",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.Triple",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.Wall",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.wall",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.axisModes",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.ElementarySlot",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.firstSlot",
+        "CriticalEmbedding.Installation.MasterSeparationWindow.secondSlot"
+      ],
+      "data_kinds": [
+        {
+          "name": "CriticalEmbedding.Installation.MasterSeparationWindow.Width",
+          "kind": "abbrev"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.MasterSeparationWindow.register",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.MasterSeparationWindow.registerCoordinate",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.MasterSeparationWindow.Raw",
+          "kind": "abbrev"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.MasterSeparationWindow.slot",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.MasterSeparationWindow.reading",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.MasterSeparationWindow.Triple",
+          "kind": "abbrev"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.MasterSeparationWindow.Wall",
+          "kind": "abbrev"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.MasterSeparationWindow.wall",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.MasterSeparationWindow.axisModes",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.MasterSeparationWindow.ElementarySlot",
+          "kind": "abbrev"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.MasterSeparationWindow.firstSlot",
+          "kind": "def"
+        },
+        {
+          "name": "CriticalEmbedding.Installation.MasterSeparationWindow.secondSlot",
+          "kind": "def"
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseWindowReserve.lean",
+      "module": "CriticalEmbedding.Installation.PulseWindowReserve",
+      "source_blob": "69567f8baed516e6e2fb717ab35be70148c4f66d",
+      "source_sha256": "49a6e50065cba09be8462ddfbf6a506b968458dc4d9b66383692109ac9a828e4",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.PulseWindowReserve.abs_profile_le_one",
+        "CriticalEmbedding.Installation.PulseWindowReserve.normalized_rotation_floor",
+        "CriticalEmbedding.Installation.PulseWindowReserve.exists_uniform_reserves"
+      ],
+      "public_data_declarations": [],
+      "data_kinds": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ProfileChecks.lean",
+      "module": "CriticalEmbedding.Installation.ProfileChecks",
+      "source_blob": "bd66f34847d64c1b373372ec451df70db480bc74",
+      "source_sha256": "3d7756a5fe783863d5640b3a300891e3e6f902c48de3ee54737feb8d6943aeb1",
+      "public_theorems": [],
+      "public_data_declarations": [],
+      "data_kinds": []
+    }
+  ],
+  "theorem_count": 137,
+  "data_query_count": 63,
+  "validation_status": "All 26 full prepublication commands passed: explicit Lake target, 24 strict source recompilations, default Lake target. All 200 queries have only standard axioms. Full Theorem 1 remains open.",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "prepublication": {
+    "receipt": "logs/profile-prepublication-validation.json",
+    "raw_log": "logs/profile-prepublication.log",
+    "raw_log_sha256": "77982249be6e77f7037ae9a7ba96541b875d75e68a02f8e9bff82e3e313bf814",
+    "commands": 26,
+    "strict_sources": 24,
+    "explicit_lake_jobs": 4122,
+    "default_lake_jobs": 2608,
+    "all_exit_zero": true
+  },
+  "previous_packet_postpublication": "logs/preparation-postpublication-validation.json",
+  "axiom_audit": "logs/profile-combined-axiom-audit.json",
+  "prohibited_source_marker_count": 0
+}

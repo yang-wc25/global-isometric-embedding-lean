@@ -1,0 +1,122 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseWindowReserve"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:08:18.044717+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowReserve.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean:23:65: error: not a positivity goal
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean:25:2: error: Type mismatch
+  abs_sub_le_of_le_of_le (expNegInvGlue.nonneg ?m.53) (hb ?m.53) (expNegInvGlue.nonneg ?m.55) (hb ?m.55)
+has type
+  |expNegInvGlue ?m.53 - expNegInvGlue ?m.55| ≤ 1 - 0
+but is expected to have type
+  |expNegInvGlue
+          (1 -
+            (CriticalEmbedding.Installation.PulseWindows.scale✝ m * Real.sin θ -
+                CriticalEmbedding.Installation.PulseWindows.center✝ i) ^
+              2) -
+        expNegInvGlue
+          (1 -
+            (CriticalEmbedding.Installation.PulseWindows.scale✝ m * Real.sin θ +
+                CriticalEmbedding.Installation.PulseWindows.center✝ i) ^
+              2)| ≤
+    1
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean:57:30: error: unsolved goals
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : InnerProductSpace ℝ V
+p v : V
+hp : inner ℝ p p = 1
+hv : inner ℝ v v = 1
+hperp : inner ℝ p v = 0
+C d z w : ℝ
+hd : 0 ≤ d
+hdC : d ≤ C
+hz : |z| ≤ 1
+hw : |w| ≤ 1
+K : V := p + w • ((-d * z ^ 2) • p + z • v)
+hpn : ‖p‖ = 1
+hvn : ‖v‖ = 1
+hrev : inner ℝ v p = 0
+hz2 : |z| ^ 2 ≤ 1
+hdz : |d * z| ≤ C
+t : ℝ
+ht : t ≤ 0
+q : V := K - t • p
+hpq : |1 - t - d * z * (w * z)| ≤ ‖q‖
+⊢ |z| = |z| * ‖v‖ ^ 2 ∨ w = 0
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean:59:73: error: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [q, K, inner_sub_left, inner_add_left, real_inner_smul_left, hperp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean:85:32: error: not a positivity goal
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean:90:35: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ℝ p K
+in the target expression
+  c ^ 2 ≤ ‖K‖ ^ 2 + 2 * (‖K‖ * inner ℝ K p) + ‖K‖ ^ 2
+
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : InnerProductSpace ℝ V
+p K : V
+hp : ‖p‖ = 1
+c B : ℝ
+hc : 0 < c
+hB : 0 < B
+hgap : ∀ t ≤ 0, c ≤ ‖K - t • p‖
+hbound : ‖K‖ ≤ B
+hn : 0 < ‖K‖
+hdist : c ≤ ‖K - -‖K‖ • p‖
+hd : c ^ 2 ≤ ‖K‖ ^ 2 + 2 * (‖K‖ * inner ℝ K p) + ‖K‖ ^ 2
+⊢ c ^ 2 / (2 * B ^ 2) ≤ 1 + inner ℝ p K / ‖K‖
+'CriticalEmbedding.Installation.PulseWindowReserve.abs_profile_le_one' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowReserve.normalized_rotation_floor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowReserve.exists_uniform_reserves' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseWindowReserve", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean", "source_blob": "dfd85092c74d87b80d1bd73ea1984850a2dec827", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowReserve.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean"], "exit": 1, "seconds": 4.005}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseWindowReserve"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:09:17.331459+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowReserve.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean:96:8: error(lean.unknownIdentifier): Unknown identifier `le_add_iff_sub_le`
+'CriticalEmbedding.Installation.PulseWindowReserve.abs_profile_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowReserve.normalized_rotation_floor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowReserve.exists_uniform_reserves' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseWindowReserve", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean", "source_blob": "08af3d47c9793b1f7d45f26fb3d488c737523f60", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowReserve.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean"], "exit": 1, "seconds": 3.937}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseWindowReserve"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:09:37.249425+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowReserve.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean"]
+'CriticalEmbedding.Installation.PulseWindowReserve.abs_profile_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowReserve.normalized_rotation_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowReserve.exists_uniform_reserves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseWindowReserve", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean", "source_blob": "69567f8baed516e6e2fb717ab35be70148c4f66d", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowReserve.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowReserve.lean"], "exit": 0, "seconds": 4.747}

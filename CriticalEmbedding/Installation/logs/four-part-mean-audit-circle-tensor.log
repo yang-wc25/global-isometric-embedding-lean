@@ -1,0 +1,295 @@
+2026-12-04 22:47:45.344724+00:00 waiting
+2026-12-04 22:50:48.065194+00:00 acquired
+producer source sha256 4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.NativeCircleTensor
+set_option autoImplicit false
+noncomputable section
+open Manifold
+open scoped ContDiff InnerProductSpace
+namespace CriticalEmbedding.Installation.NativeCircleTensorAudit
+open NativeCircleTensor NativeCircleStage NativeCircleJets NativeCircleRowJets DonorGramJets NormalStrain Reference
+local notation "X" => EuclideanSpace ℝ (Fin 2)
+
+private theorem gram (P : X → X) (x v w : X) :
+    coordinateGram P x v w = inner ℝ (fderiv ℝ P x v) (fderiv ℝ P x w) :=
+  (gramOperator_pair P x v w).symm.trans ((fderiv ℝ P x).adjoint_inner_right _ _)
+
+theorem slow_amplitude_cross (a : X →L[ℝ] ℝ) (e p x v w : X) (μ : ℝ) :
+    metricError (fun _ : X => (0:X)) a (fun _ => 0) (fun _ => e) (fun _ => p) μ x v w =
+    μ^2 * (a v*a w) * inner ℝ e e := by
+  have hZ : (fun _ : X => (0:X)) + circlePosition a (fun _ => 0) (fun _ => e) (fun _ => p) μ =
+      ((-μ) • a.smulRight e : X →L[ℝ] X) := by
+    funext y
+    simp [circlePosition,primitiveCircle, mul_smul]
+  rw [metricError_apply,purchasedError,hZ,gram,gram]
+  simp only [ContinuousLinearMap.fderiv, fderiv_const, ContinuousLinearMap.zero_apply,
+    ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smul_apply, real_inner_smul_left,
+    real_inner_smul_right, inner_zero_left, mul_zero, sub_zero]
+  ring
+
+def b₀ : X := PiLp.single 2 (0 : Fin 2) (1:ℝ)
+def b₁ : X := PiLp.single 2 (1 : Fin 2) (1:ℝ)
+def α : X →L[ℝ] ℝ := PiLp.proj (p := 2) 0 + PiLp.proj (p := 2) 1
+
+theorem different_input_axes (μ : ℝ) :
+    metricError (fun _ : X => (0:X)) α (fun _ => 0) (fun _ => b₀) (fun _ => b₁) μ 0 b₀ b₁ = μ^2 := by
+  rw [slow_amplitude_cross]
+  have h₀ : α b₀ = 1 := by norm_num [α,b₀,add_apply,PiLp.proj,PiLp.single_apply]
+  have h₁ : α b₁ = 1 := by norm_num [α,b₁,add_apply,PiLp.proj,PiLp.single_apply]
+  have hunit : inner ℝ b₀ b₀ = 1 := by simp [b₀, EuclideanSpace.inner_single_left]
+  rw [h₀,h₁,hunit]
+  ring
+
+#print axioms slow_amplitude_cross
+#print axioms different_input_axes
+end CriticalEmbedding.Installation.NativeCircleTensorAudit
+<stdin>:22:55: error: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+<stdin>:23:41: error: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+<stdin>:16:37: error: unsolved goals
+a : X →L[ℝ] ℝ
+e p x v w : X
+μ : ℝ
+hZ : (fun x => 0) + circlePosition (⇑a) (fun x => 0) (fun x => e) (fun x => p) μ = ⇑(-μ • a.smulRight e)
+⊢ μ ^ 2 * a w * a v * ⟪e, e⟫_ℝ - μ ^ 2 * a x ^ 2 * (fderiv ℝ (fun x => 0) x) v * (fderiv ℝ (fun x => 0) x) w -
+      ⟪(fderiv ℝ (fun x => 0) x) v, (fderiv ℝ (fun x => 0) x) w⟫_ℝ =
+    μ ^ 2 * a w * a v * ⟪e, e⟫_ℝ
+<stdin>:22:41: error: This simp argument is unused:
+  fderiv_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.fderiv, ContinuousLinearMap.zero_apply, ContinuousLinearMap.smulRight_apply,
+    ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right, inner_zero_left, mul_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:22:55: error: This simp argument is unused:
+  ContinuousLinearMap.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.fderiv, fderiv_const, ContinuousLinearMap.smulRight_apply,
+    ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right, inner_zero_left, mul_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:24:27: error: This simp argument is unused:
+  inner_zero_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.fderiv, fderiv_const, ContinuousLinearMap.zero_apply,
+    ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right,
+    mul_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:24:44: error: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.fderiv, fderiv_const, ContinuousLinearMap.zero_apply,
+    ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right,
+    inner_zero_left, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:24:54: error: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.fderiv, fderiv_const, ContinuousLinearMap.zero_apply,
+    ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.smul_apply, real_inner_smul_left, real_inner_smul_right,
+    inner_zero_left, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:29:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (i : ?m.17) → NormedAddCommGroup (0 i)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:29:44: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (i : ?m.27) → NormedAddCommGroup (1 i)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:34:24: error: unsolved goals
+μ : ℝ
+⊢ (sorry ()) (PiLp.single 2 0 1) + (sorry ()) (PiLp.single 2 0 1) = 1
+<stdin>:35:24: error: unsolved goals
+μ : ℝ
+h₀ : α b₀ = 1
+⊢ (sorry ()) (PiLp.single 2 1 1) + (sorry ()) (PiLp.single 2 1 1) = 1
+<stdin>:34:37: error: declaration uses `sorry`
+<stdin>:36:49: error: This simp argument is unused:
+  EuclideanSpace.inner_single_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [b₀]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Installation.NativeCircleTensorAudit.slow_amplitude_cross' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleTensorAudit.different_input_axes' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 22:51:22.568371+00:00 waiting
+2026-12-04 22:51:48.800319+00:00 acquired
+producer source sha256 4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.NativeCircleTensor
+set_option autoImplicit false
+noncomputable section
+open Manifold
+open scoped ContDiff InnerProductSpace
+namespace CriticalEmbedding.Installation.NativeCircleTensorAudit
+open NativeCircleTensor NativeCircleStage NativeCircleJets NativeCircleRowJets DonorGramJets NormalStrain Reference
+local notation "X" => EuclideanSpace ℝ (Fin 2)
+
+private theorem gram (P : X → X) (x v w : X) :
+    coordinateGram P x v w = inner ℝ (fderiv ℝ P x v) (fderiv ℝ P x w) :=
+  (gramOperator_pair P x v w).symm.trans ((fderiv ℝ P x).adjoint_inner_right _ _)
+
+theorem slow_amplitude_cross (a : X →L[ℝ] ℝ) (e p x v w : X) (μ : ℝ) :
+    metricError (fun _ : X => (0:X)) a (fun _ => 0) (fun _ => e) (fun _ => p) μ x v w =
+    μ^2 * (a v*a w) * inner ℝ e e := by
+  have hZ : (fun _ : X => (0:X)) + circlePosition a (fun _ => 0) (fun _ => e) (fun _ => p) μ =
+      ((-μ) • a.smulRight e : X →L[ℝ] X) := by
+    funext y
+    simp [circlePosition,primitiveCircle, mul_smul]
+  rw [metricError_apply,purchasedError,hZ,gram,gram]
+  simp [fderiv_fun_const, real_inner_smul_left, real_inner_smul_right]
+  ring
+
+def b₀ : X := PiLp.single 2 (0 : Fin 2) (1:ℝ)
+def b₁ : X := PiLp.single 2 (1 : Fin 2) (1:ℝ)
+def α : X →L[ℝ] ℝ := EuclideanSpace.proj 0 + EuclideanSpace.proj 1
+
+theorem different_input_axes (μ : ℝ) :
+    metricError (fun _ : X => (0:X)) α (fun _ => 0) (fun _ => b₀) (fun _ => b₁) μ 0 b₀ b₁ = μ^2 := by
+  rw [slow_amplitude_cross]
+  have h₀ : α b₀ = 1 := by norm_num [α,b₀,PiLp.single_apply]
+  have h₁ : α b₁ = 1 := by norm_num [α,b₁,PiLp.single_apply]
+  have hunit : inner ℝ b₀ b₀ = 1 := by simp [b₀]
+  rw [h₀,h₁,hunit]
+  ring
+
+#print axioms slow_amplitude_cross
+#print axioms different_input_axes
+end CriticalEmbedding.Installation.NativeCircleTensorAudit
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+<stdin>:16:37: error: unsolved goals
+a : X →L[ℝ] ℝ
+e p x v w : X
+μ : ℝ
+hZ : (fun x => 0) + circlePosition (⇑a) (fun x => 0) (fun x => e) (fun x => p) μ = ⇑(-μ • a.smulRight e)
+⊢ ⟪(fderiv ℝ (-(μ • ⇑(a.smulRight e))) x) v, (fderiv ℝ (-(μ • ⇑(a.smulRight e))) x) w⟫_ℝ = μ ^ 2 * a v * a w * ‖e‖ ^ 2
+<stdin>:22:26: error: This simp argument is unused:
+  real_inner_smul_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fderiv_fun_const, real_inner_smul_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:22:48: error: This simp argument is unused:
+  real_inner_smul_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [fderiv_fun_const, real_inner_smul_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Installation.NativeCircleTensorAudit.slow_amplitude_cross' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleTensorAudit.different_input_axes' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 22:52:30.389456+00:00 waiting
+2026-12-04 22:52:30.389571+00:00 acquired
+producer source sha256 4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.NativeCircleTensor
+set_option autoImplicit false
+noncomputable section
+open Manifold
+open scoped ContDiff InnerProductSpace
+namespace CriticalEmbedding.Installation.NativeCircleTensorAudit
+open NativeCircleTensor NativeCircleStage NativeCircleJets NativeCircleRowJets DonorGramJets NormalStrain Reference
+local notation "X" => EuclideanSpace ℝ (Fin 2)
+
+private theorem gram (P : X → X) (x v w : X) :
+    coordinateGram P x v w = inner ℝ (fderiv ℝ P x v) (fderiv ℝ P x w) :=
+  (gramOperator_pair P x v w).symm.trans ((fderiv ℝ P x).adjoint_inner_right _ _)
+
+theorem slow_amplitude_cross (a : X →L[ℝ] ℝ) (e p x v w : X) (μ : ℝ) :
+    metricError (fun _ : X => (0:X)) a (fun _ => 0) (fun _ => e) (fun _ => p) μ x v w =
+    μ^2 * (a v*a w) * inner ℝ e e := by
+  have hZ : (fun _ : X => (0:X)) + circlePosition a (fun _ => 0) (fun _ => e) (fun _ => p) μ =
+      ((-μ) • a.smulRight e : X →L[ℝ] X) := by
+    funext y
+    simp [circlePosition,primitiveCircle, mul_smul]
+  rw [metricError_apply,purchasedError,hZ,gram,gram]
+  rw [ContinuousLinearMap.fderiv]
+  simp [fderiv_fun_const]
+  ring
+
+def b₀ : X := PiLp.single 2 (0 : Fin 2) (1:ℝ)
+def b₁ : X := PiLp.single 2 (1 : Fin 2) (1:ℝ)
+def α : X →L[ℝ] ℝ := EuclideanSpace.proj 0 + EuclideanSpace.proj 1
+
+theorem different_input_axes (μ : ℝ) :
+    metricError (fun _ : X => (0:X)) α (fun _ => 0) (fun _ => b₀) (fun _ => b₁) μ 0 b₀ b₁ = μ^2 := by
+  rw [slow_amplitude_cross]
+  have h₀ : α b₀ = 1 := by norm_num [α,b₀,PiLp.single_apply]
+  have h₁ : α b₁ = 1 := by norm_num [α,b₁,PiLp.single_apply]
+  have hunit : inner ℝ b₀ b₀ = 1 := by simp [b₀]
+  rw [h₀,h₁,hunit]
+  ring
+
+#print axioms slow_amplitude_cross
+#print axioms different_input_axes
+end CriticalEmbedding.Installation.NativeCircleTensorAudit
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+<stdin>:16:37: error: unsolved goals
+a : X →L[ℝ] ℝ
+e p x v w : X
+μ : ℝ
+hZ : (fun x => 0) + circlePosition (⇑a) (fun x => 0) (fun x => e) (fun x => p) μ = ⇑(-μ • a.smulRight e)
+⊢ ⟪μ • a v • e, μ • a w • e⟫_ℝ = μ ^ 2 * a v * a w * ‖e‖ ^ 2
+'CriticalEmbedding.Installation.NativeCircleTensorAudit.slow_amplitude_cross' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleTensorAudit.different_input_axes' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1

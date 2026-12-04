@@ -1,0 +1,156 @@
+2026-12-04 22:55:11.519418+00:00 waiting
+2026-12-04 22:55:11.562309+00:00 acquired
+producer source sha256 6261035f43e02afe92bb2d5262c541e1a8a9a69b63497ef995b5e8e3eb0d7674
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.TerminalHaar
+set_option autoImplicit false
+noncomputable section
+open Manifold MeasureTheory Set
+open scoped BigOperators InnerProductSpace CriticalEmbedding.Installation.TerminalHaar
+open CriticalEmbedding.Coefficients.Continuation
+namespace CriticalEmbedding.Installation.HaarConsumer
+open TerminalHaar SlowDebit TerminalFourierData
+
+theorem empty_angular_menu_is_probability :
+    (∫ t : AngularTorus (Fin 0), (integerRowCharacter (0 : Fin 0 → ℤ) t).cos ∂torusHaar (Fin 0)) = 1 :=
+  by simpa using (row_haar_means (0 : Fin 0 → ℤ)).1
+
+theorem duplicate_frequency_Haar (a b c d : ℝ) :
+    let k := fun _ : Unit => (1:ℤ)
+    (∫ t : AngularTorus Unit, torusPolynomial (trigGramCoefficients Finset.univ (fun _ : Fin 2 => k)
+      (fun _ => (0:ℝ)) ![a,b] (fun _ => (0:ℝ)) ![c,d]) t ∂torusHaar Unit) = (a+b)*(c+d)/2 := by
+  classical
+  intro k
+  rw [torusPolynomial_integral, formalTrigMean_gram]
+  have hneq : k+k ≠ 0 := by
+    intro h
+    have e := congrFun h ()
+    norm_num [k] at e
+  norm_num [Fin.sum_univ_two,Real.inner_apply,hneq]
+  ring
+
+variable {P R L O I S M : Type*} [Fintype P] {V : M → Type*}
+variable [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
+variable {n : ℕ} [TopologicalSpace M] [ChartedSpace (E n) M]
+set_option maxHeartbeats 800000 in
+theorem one_polynomial_for_material_pair_and_angular_mean [DecidableEq (P → ℤ)]
+    (T : TerminalFourierData P R L M V) (D : FourPartData O R I L S M)
+    (A : ℝ) (x : M) (v w : TangentSpace 𝓘(ℝ,E n) x) :
+    let vel (s : ℝ) (d : TangentSpace 𝓘(ℝ,E n) x) := ∑ j ∈ D.residual,
+      T.residualFactor D A j x d • deriv
+        (harmonicPrimitive Finset.univ harmonicOrder (T.cosAccel j x) (T.sinAccel j x))
+        ((T.install D).residualPhase j x / s)
+    let pairs := D.residual ×ˢ (Finset.univ : Finset (Fin 2))
+    let C := T.residualCos D A x
+    let S := T.residualSin D A x
+    ∃ p : ((P → ℤ) →₀ ℝ) × ((P → ℤ) →₀ ℝ),
+      (∀ s : ℝ, torusPolynomial p (physicalTorusPhase T.slow s x) = ⟪vel s v,vel s w⟫_ℝ) ∧
+      (∫ t : AngularTorus P, torusPolynomial p t ∂torusHaar P) = ∑ l ∈ pairs, ∑ q ∈ pairs,
+          ((if T.harmonicRow l = T.harmonicRow q then
+            (⟪C v l,C w q⟫_ℝ + ⟪S v l,S w q⟫_ℝ)/2 else 0) +
+           (if T.harmonicRow l + T.harmonicRow q = 0 then
+            (⟪C v l,C w q⟫_ℝ - ⟪S v l,S w q⟫_ℝ)/2 else 0)) := by
+  intro vel pairs C S
+  refine ⟨T.residualGram D A x v w,?_,?_⟩
+  · intro s
+    rw [physical_realization]
+    exact T.physical_residual_gram D A s x v w
+  · rw [torusPolynomial_integral]
+    exact T.residualMean_allPairs D A x v w
+
+#print axioms empty_angular_menu_is_probability
+#print axioms duplicate_frequency_Haar
+#print axioms one_polynomial_for_material_pair_and_angular_mean
+end CriticalEmbedding.Installation.HaarConsumer
+<stdin>:12:5: error: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'CriticalEmbedding.Installation.HaarConsumer.empty_angular_menu_is_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.HaarConsumer.duplicate_frequency_Haar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.HaarConsumer.one_polynomial_for_material_pair_and_angular_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 22:55:26.140999+00:00 waiting
+2026-12-04 22:55:26.141171+00:00 acquired
+producer source sha256 6261035f43e02afe92bb2d5262c541e1a8a9a69b63497ef995b5e8e3eb0d7674
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.TerminalHaar
+set_option autoImplicit false
+noncomputable section
+open Manifold MeasureTheory Set
+open scoped BigOperators InnerProductSpace CriticalEmbedding.Installation.TerminalHaar
+open CriticalEmbedding.Coefficients.Continuation
+namespace CriticalEmbedding.Installation.HaarConsumer
+open TerminalHaar SlowDebit TerminalFourierData
+
+theorem empty_angular_menu_is_probability :
+    (∫ t : AngularTorus (Fin 0), (integerRowCharacter (0 : Fin 0 → ℤ) t).cos ∂torusHaar (Fin 0)) = 1 :=
+  by simp
+
+theorem duplicate_frequency_Haar (a b c d : ℝ) :
+    let k := fun _ : Unit => (1:ℤ)
+    (∫ t : AngularTorus Unit, torusPolynomial (trigGramCoefficients Finset.univ (fun _ : Fin 2 => k)
+      (fun _ => (0:ℝ)) ![a,b] (fun _ => (0:ℝ)) ![c,d]) t ∂torusHaar Unit) = (a+b)*(c+d)/2 := by
+  classical
+  intro k
+  rw [torusPolynomial_integral, formalTrigMean_gram]
+  have hneq : k+k ≠ 0 := by
+    intro h
+    have e := congrFun h ()
+    norm_num [k] at e
+  norm_num [Fin.sum_univ_two,Real.inner_apply,hneq]
+  ring
+
+variable {P R L O I S M : Type*} [Fintype P] {V : M → Type*}
+variable [∀ x, NormedAddCommGroup (V x)] [∀ x, InnerProductSpace ℝ (V x)]
+variable {n : ℕ} [TopologicalSpace M] [ChartedSpace (E n) M]
+set_option maxHeartbeats 800000 in
+theorem one_polynomial_for_material_pair_and_angular_mean [DecidableEq (P → ℤ)]
+    (T : TerminalFourierData P R L M V) (D : FourPartData O R I L S M)
+    (A : ℝ) (x : M) (v w : TangentSpace 𝓘(ℝ,E n) x) :
+    let vel (s : ℝ) (d : TangentSpace 𝓘(ℝ,E n) x) := ∑ j ∈ D.residual,
+      T.residualFactor D A j x d • deriv
+        (harmonicPrimitive Finset.univ harmonicOrder (T.cosAccel j x) (T.sinAccel j x))
+        ((T.install D).residualPhase j x / s)
+    let pairs := D.residual ×ˢ (Finset.univ : Finset (Fin 2))
+    let C := T.residualCos D A x
+    let S := T.residualSin D A x
+    ∃ p : ((P → ℤ) →₀ ℝ) × ((P → ℤ) →₀ ℝ),
+      (∀ s : ℝ, torusPolynomial p (physicalTorusPhase T.slow s x) = ⟪vel s v,vel s w⟫_ℝ) ∧
+      (∫ t : AngularTorus P, torusPolynomial p t ∂torusHaar P) = ∑ l ∈ pairs, ∑ q ∈ pairs,
+          ((if T.harmonicRow l = T.harmonicRow q then
+            (⟪C v l,C w q⟫_ℝ + ⟪S v l,S w q⟫_ℝ)/2 else 0) +
+           (if T.harmonicRow l + T.harmonicRow q = 0 then
+            (⟪C v l,C w q⟫_ℝ - ⟪S v l,S w q⟫_ℝ)/2 else 0)) := by
+  intro vel pairs C S
+  refine ⟨T.residualGram D A x v w,?_,?_⟩
+  · intro s
+    rw [physical_realization]
+    exact T.physical_residual_gram D A s x v w
+  · rw [torusPolynomial_integral]
+    exact T.residualMean_allPairs D A x v w
+
+#print axioms empty_angular_menu_is_probability
+#print axioms duplicate_frequency_Haar
+#print axioms one_polynomial_for_material_pair_and_angular_mean
+end CriticalEmbedding.Installation.HaarConsumer
+'CriticalEmbedding.Installation.HaarConsumer.empty_angular_menu_is_probability' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.HaarConsumer.duplicate_frequency_Haar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.HaarConsumer.one_polynomial_for_material_pair_and_angular_mean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 0

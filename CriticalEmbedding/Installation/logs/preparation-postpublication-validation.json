@@ -1,0 +1,135 @@
+{
+  "utc": "2026-12-04T22:51:32.311520+00:00",
+  "published_commit": "63b9bea3214627f7e748c430a89ce6a1db8ee07d",
+  "parent": "f4df7a0906e9ad65e3eaf9b00fa2869b379adcef",
+  "theorem1_proved": false,
+  "all_remote_files_readback": 113,
+  "commands": 20,
+  "all_commands_exit_zero": true,
+  "strict_sources": 18,
+  "published_source_blobs_match": true,
+  "public_theorems": 87,
+  "data_declarations": 30,
+  "all_117_queries_standard_axioms_only": true,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "build_completions": [
+    "Build completed successfully (4095 jobs).",
+    "Build completed successfully (2608 jobs)."
+  ],
+  "raw_log": "preparation-postpublication.log",
+  "raw_log_sha256": "07103c5413d7415e66546ff7e092fd602b7ddae5c478fe1921dd7d271373afc7",
+  "records": [
+    {
+      "path": "CriticalEmbedding/Installation/InitialShapeRadius.lean",
+      "published_blob": "cf0ceb413ae3766f8d357873b901fb4c843efab4",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/InitialShapeScale.lean",
+      "published_blob": "893c7eaf82152981a154dbb63793e9bba96dc542",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/InitialPositionScale.lean",
+      "published_blob": "ee46166ed3d42d736b680da4b8d1ccd3bdd13de5",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialShape.lean",
+      "published_blob": "dce9ef00c7079e7fe7c5714504fb27e07d73b263",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/TangentLift.lean",
+      "published_blob": "432ad3fee4c30cb785c4eb317ce86c9f479ec823",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/TangentGramJets.lean",
+      "published_blob": "0b53b4d01287aa2f1bde45799a3d97511addf4a3",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/TangentPrimitive.lean",
+      "published_blob": "feb7ca3ae510fea9316c65e2463a248034b3bc3d",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/TangentProfileBudget.lean",
+      "published_blob": "75ffe4ac0d871e8872c637825c54df84a9f222fe",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/InitialTangentBounds.lean",
+      "published_blob": "b4ead73ad3edd092a0891a678d5e557e4792688a",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeTangentConnection.lean",
+      "published_blob": "0ed5a2ce764793b252a3a63f2a09837cc3845b9c",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativePhaseJets.lean",
+      "published_blob": "f9d7c0c2965e8ea583ce806c849d056e0f6725d0",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCharacterJets.lean",
+      "published_blob": "2237e6f3386ad5fef26cfabfcb8cf46b57fe66c7",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/SlowDebit.lean",
+      "published_blob": "442cd24ae26c79927dac616b8b83a515131a8836",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/FourPartDebit.lean",
+      "published_blob": "1c69197df2c0994a5b2553be667e91df597126ec",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/FourPartInitialGraph.lean",
+      "published_blob": "e8613ee59e010fd82a709213d5e3b01413633d81",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/FourierMeanDebit.lean",
+      "published_blob": "9fd1edcd504823fe47f61255fdf2e71530e31ff2",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleStage.lean",
+      "published_blob": "b0ef5197cb7910858e6496ec9b3528f13ef20ed7",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PreparationChecks.lean",
+      "published_blob": "c34f92dc4d559ade7c91e99d305001f50b1e2a2c",
+      "exit": 0,
+      "unchanged": true
+    }
+  ]
+}

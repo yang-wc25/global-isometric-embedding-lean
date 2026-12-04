@@ -1,0 +1,135 @@
+2026-12-04 23:08:40.558554+00:00 waiting
+2026-12-04 23:08:40.558639+00:00 acquired
+producer source sha256 a3fda9cc4050fd13709b691e4d4fcaedc2daac16f79bc7b96f1822528dfe6e77
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseWindowAcceleration
+import CriticalEmbedding.Installation.PulseCompanion
+set_option autoImplicit false
+noncomputable section
+open Set
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.Installation.PulseWindowsConsumer
+open PulseWindows PulseWindowAcceleration PulseCompanion PulsePrimitive
+
+theorem every_finite_label_type (I : Type*) [Fintype I] :
+    ∃ f : I → ℝ → ℝ, (∀ i, ContDiff ℝ ∞ (f i) ∧ Function.Periodic (f i) (2*Real.pi) ∧
+      periodMean (2*Real.pi) (f i) = 0 ∧ 0 < periodMean (2*Real.pi) (fun θ => f i θ ^ 2)) ∧
+      ∀ i j, i ≠ j → Disjoint (tsupport (f i)) (tsupport (f j)) := by
+  classical
+  let e := Fintype.equivFin I
+  exact ⟨fun i => profile (e i), fun i =>
+    ⟨profile_smooth _, profile_periodic _,profile_mean_zero _, square_mean_pos _⟩,
+    fun i j h => disjoint_tsupport (fun he => h (e.injective he))⟩
+
+local notation "X" => EuclideanSpace ℝ (Fin 2)
+def p : X := PiLp.single 2 (0:Fin 2) (1:ℝ)
+def q : X := PiLp.single 2 (1:Fin 2) (1:ℝ)
+def weight : Fin 2 → ℝ := ![1/3,2/3]
+def weak : Fin 2 → X := ![q,-q]
+def K : ℝ → X := acceleration p weight weak
+
+theorem both_locals_same_actual_primitive :
+    periodMean (2*Real.pi) K = 0 ∧
+    (∀ θ t : ℝ, t ≤ 0 → K θ ≠ t • p) ∧
+    (∀ θ : ℝ, HasDerivAt (deriv (twicePrimitive (2*Real.pi) K)) (K θ) θ) ∧
+    ∀ a μ θ : ℝ, inner ℝ ((μ*a*2) • deriv (twicePrimitive (2*Real.pi) K) θ)
+      ((μ*a*(-3)) • deriv (twicePrimitive (2*Real.pi) K) θ) +
+      (2*μ^2*deriv (tangentProfile (2*Real.pi) K a) θ)*2*(-3) = -6*μ^2*a^2*energy (2*Real.pi) K := by
+  have hT : 2*Real.pi ≠ 0 := by positivity
+  have hsum : ∑ i, weight i = 1 := by norm_num [weight,Fin.sum_univ_two]
+  have hp : inner ℝ p p = 1 := by simp [p]
+  have hv : ∀ i, weight i ≠ 0 → inner ℝ p (weak i) = 0 ∧ inner ℝ (weak i) (weak i) = 1 := by
+    intro i _
+    fin_cases i <;> simp [p,q,weak,EuclideanSpace.inner_single_left,PiLp.single_apply]
+  have hmean := acceleration_mean_zero p weight weak hsum
+  have hper := acceleration_periodic p weight weak
+  have hcont := (acceleration_smooth p weight weak).continuous
+  refine ⟨hmean,fun θ t ht => misses_nonpositive_axis p weight weak hp hv θ t ht,
+    twicePrimitive_secondDeriv (2*Real.pi) hT K hcont hper hmean,?_⟩
+  intro a μ θ
+  rw [(twicePrimitive_hasDerivAt (2*Real.pi) hT K hcont hper hmean θ).deriv,
+    leading_gram_payment (2*Real.pi) hT K hcont hper a μ θ 2 (-3)]
+  ring
+
+#print axioms every_finite_label_type
+#print axioms both_locals_same_actual_primitive
+end CriticalEmbedding.Installation.PulseWindowsConsumer
+<stdin>:39:68: error: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [p, q, weak, EuclideanSpace.inner_single_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Installation.PulseWindowsConsumer.every_finite_label_type' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowsConsumer.both_locals_same_actual_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 23:09:04.890604+00:00 waiting
+2026-12-04 23:09:04.890765+00:00 acquired
+producer source sha256 a3fda9cc4050fd13709b691e4d4fcaedc2daac16f79bc7b96f1822528dfe6e77
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseWindowAcceleration
+import CriticalEmbedding.Installation.PulseCompanion
+set_option autoImplicit false
+noncomputable section
+open Set
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.Installation.PulseWindowsConsumer
+open PulseWindows PulseWindowAcceleration PulseCompanion PulsePrimitive
+
+theorem every_finite_label_type (I : Type*) [Fintype I] :
+    ∃ f : I → ℝ → ℝ, (∀ i, ContDiff ℝ ∞ (f i) ∧ Function.Periodic (f i) (2*Real.pi) ∧
+      periodMean (2*Real.pi) (f i) = 0 ∧ 0 < periodMean (2*Real.pi) (fun θ => f i θ ^ 2)) ∧
+      ∀ i j, i ≠ j → Disjoint (tsupport (f i)) (tsupport (f j)) := by
+  classical
+  let e := Fintype.equivFin I
+  exact ⟨fun i => profile (e i), fun i =>
+    ⟨profile_smooth _, profile_periodic _,profile_mean_zero _, square_mean_pos _⟩,
+    fun i j h => disjoint_tsupport (fun he => h (e.injective he))⟩
+
+local notation "X" => EuclideanSpace ℝ (Fin 2)
+def p : X := PiLp.single 2 (0:Fin 2) (1:ℝ)
+def q : X := PiLp.single 2 (1:Fin 2) (1:ℝ)
+def weight : Fin 2 → ℝ := ![1/3,2/3]
+def weak : Fin 2 → X := ![q,-q]
+def K : ℝ → X := acceleration p weight weak
+
+theorem both_locals_same_actual_primitive :
+    periodMean (2*Real.pi) K = 0 ∧
+    (∀ θ t : ℝ, t ≤ 0 → K θ ≠ t • p) ∧
+    (∀ θ : ℝ, HasDerivAt (deriv (twicePrimitive (2*Real.pi) K)) (K θ) θ) ∧
+    ∀ a μ θ : ℝ, inner ℝ ((μ*a*2) • deriv (twicePrimitive (2*Real.pi) K) θ)
+      ((μ*a*(-3)) • deriv (twicePrimitive (2*Real.pi) K) θ) +
+      (2*μ^2*deriv (tangentProfile (2*Real.pi) K a) θ)*2*(-3) = -6*μ^2*a^2*energy (2*Real.pi) K := by
+  have hT : 2*Real.pi ≠ 0 := by positivity
+  have hsum : ∑ i, weight i = 1 := by norm_num [weight,Fin.sum_univ_two]
+  have hp : inner ℝ p p = 1 := by simp [p]
+  have hv : ∀ i, weight i ≠ 0 → inner ℝ p (weak i) = 0 ∧ inner ℝ (weak i) (weak i) = 1 := by
+    intro i _
+    fin_cases i <;> simp [p,q,weak,EuclideanSpace.inner_single_left]
+  have hmean := acceleration_mean_zero p weight weak hsum
+  have hper := acceleration_periodic p weight weak
+  have hcont := (acceleration_smooth p weight weak).continuous
+  refine ⟨hmean,fun θ t ht => misses_nonpositive_axis p weight weak hp hv θ t ht,
+    twicePrimitive_secondDeriv (2*Real.pi) hT K hcont hper hmean,?_⟩
+  intro a μ θ
+  rw [(twicePrimitive_hasDerivAt (2*Real.pi) hT K hcont hper hmean θ).deriv,
+    leading_gram_payment (2*Real.pi) hT K hcont hper a μ θ 2 (-3)]
+  ring
+
+#print axioms every_finite_label_type
+#print axioms both_locals_same_actual_primitive
+end CriticalEmbedding.Installation.PulseWindowsConsumer
+'CriticalEmbedding.Installation.PulseWindowsConsumer.every_finite_label_type' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowsConsumer.both_locals_same_actual_primitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 0

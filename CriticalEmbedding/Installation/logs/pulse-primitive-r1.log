@@ -1,0 +1,117 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulsePrimitive"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:51:14.638287+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean"]
+'GlobalEmbedding.Paper.orbitDeriv_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.orbitMap_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LEAN_END {"module": "GlobalEmbedding.Paper.PlanarPeriodOneCalculus", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean", "source_blob": "ef444c23c2e14e1f494275484d7ae4242920489c", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean"], "exit": 0, "seconds": 3.147}
+
+LEAN_BEGIN 2026-12-04T22:51:17.787999+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean"]
+'GlobalEmbedding.Paper.contDiffOn_compact_parameter_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LEAN_END {"module": "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean", "source_blob": "00041e55b5f1b47e4ccc1b8c05efe9d97ec3ab8c", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean"], "exit": 0, "seconds": 3.727}
+
+LEAN_BEGIN 2026-12-04T22:51:21.515986+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean"]
+'GlobalEmbedding.Paper.contMDiff_compact_parameter_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LEAN_END {"module": "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean", "source_blob": "f328f16487e368f9fe1883da33227a01cb7d9db1", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean"], "exit": 0, "seconds": 3.074}
+
+LEAN_BEGIN 2026-12-04T22:51:24.590677+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/PlanarOrbitPrimitive.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean"]
+'GlobalEmbedding.Paper.planarOrbitPrimitive_orbitDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.planarOrbitPrimitive_average_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.planarOrbitPrimitive_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.planarPeriodicPrimitive_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LEAN_END {"module": "GlobalEmbedding.Paper.PlanarOrbitPrimitive", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean", "source_blob": "33efc7eb21f4481a24f93f6de1bc74cc7984af56", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/PlanarOrbitPrimitive.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean"], "exit": 0, "seconds": 3.441}
+
+LEAN_BEGIN 2026-12-04T22:51:28.031929+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulsePrimitive.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitive.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitive.lean:36:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.Installation.PulsePrimitive.0.CriticalEmbedding.Installation.PulsePrimitive.normalized_periodic`:
+  [NormedAddCommGroup V]
+  [NormedSpace ℝ V]
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitive.lean:46:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive_periodic`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitive.lean:64:30: error: Application type mismatch: The argument
+  ContDiff.contMDiff hf
+has type
+  ContMDiff.{0, 0, 0, 0, u_1, u_1, u_1} 𝓘(ℝ, ℝ) 𝓘(ℝ, V) ∞ f
+but is expected to have type
+  ContMDiff.{0, 0, 0, 0, 0, 0, 0} 𝓘(ℝ, ℝ) 𝓘(ℝ, ?m.147) ∞ ?m.162
+in the application
+  GlobalEmbedding.Paper.planarOrbitPrimitive_contMDiff (fun t y => t + y) hR ?m.162 (ContDiff.contMDiff hf)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitive.lean:75:2: error: Type mismatch: After simplification, term
+  hs
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField V inst✝².toAddCommGroup inst✝¹.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (T • (unitPrimitive fun t => f (T * t)) ∘ fun x => x / T)
+    (f θ - T⁻¹ • ∫ (x : ℝ) in 0..T, f x) θ
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField V inst✝².toAddCommGroup inst✝¹.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (periodicPrimitive T f) (f θ - T⁻¹ • ∫ (x : ℝ) in 0..T, f x) θ
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitive.lean:101:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (t : ℝ) in 0..1, unitPrimitive (f ∘ ((fun x => T) * id)) t
+in the target expression
+  T • ∫ (x : ℝ) in 0..1, unitPrimitive (fun t => f (T * t)) x = 0
+
+V : Type u_1
+inst✝² : NormedAddCommGroup V
+inst✝¹ : NormedSpace ℝ V
+inst✝ : CompleteSpace V
+T : ℝ
+hT : T ≠ 0
+f : ℝ → V
+hf : Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] f
+hp : Function.Periodic f T
+hm : periodMean T f = 0
+hc : ∀ (t : ℝ), T * t / T = t
+⊢ T • ∫ (x : ℝ) in 0..1, unitPrimitive (fun t => f (T * t)) x = 0
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitive.lean:114:2: error: No goals to be solved
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitive.lean:106:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_eq_integral`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_hasDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_average_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_contDiff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_hasDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_secondDeriv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_average_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_contDiff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulsePrimitive", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitive.lean", "source_blob": "ff93eff1a016079b80df32b265498337f24c4509", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulsePrimitive.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitive.lean"], "exit": 1, "seconds": 3.27}

@@ -1,0 +1,154 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 504b58d78e1c8c85c3b3bb714737284289fa120945cce46ec2204a82b93618ad /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleShapeStep.lean
+SHA256 74ccf1b77acec099eb0fd6192949822deb30a39caac5e48553f9857cfa889cbf /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-shape-step-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-shape-step-consumer.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-shape-step-consumer.lean:47:4: error: Type mismatch
+  LE.le.trans (mul_le_mul_of_nonneg_left hp (abs_nonneg (k u)))
+    (LE.le.trans (Eq.le (mul_one |k u|))
+      (LE.le.trans (ContinuousLinearMap.le_opNorm k u)
+        (Eq.mp (congrArg (LE.le (‖k‖ * ‖u‖)) (one_mul ‖u‖)) (mul_le_mul_of_nonneg_right hk (norm_nonneg u)))))
+has type
+  |k u| * ‖p‖ ≤ ‖u‖
+but is expected to have type
+  ‖k u • p‖ ≤ ‖u‖
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-shape-step-consumer.lean:25:103: error: unsolved goals
+case e'_2
+F : D →ₗᵢ[ℝ] V
+k : D →L[ℝ] ℝ
+e p : V
+v : D
+hkv : k v = 1
+hk : ‖k‖ ≤ 1
+he : ‖e‖ = 1
+hp : ‖p‖ ≤ 1
+hne : e ∈ firstJetNormal F.toContinuousLinearMap
+hnp : p ∈ firstJetNormal F.toContinuousLinearMap
+P : D → V := ⇑F.toContinuousLinearMap
+Z : D → V := circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 24)
+K : Submodule ℝ V := firstJetNormal (fderiv ℝ P 0)
+N : Submodule ℝ V := firstJetNormal (fderiv ℝ (P + Z) 0)
+B : V := (1 / 24) • e
+hBe : B ≠ 0
+s : { r // 0 < r } := ⟨1 / 2, ⋯⟩
+native : nativePosition P 0 s = P
+hflat : fderiv ℝ P = fun x => F.toContinuousLinearMap
+kflat : fderiv ℝ ⇑k = fun x => k
+hx : ∀ y ∈ Set.univ, 0 + ↑s • y ∈ Set.univ
+vel : ‖fderiv ℝ (circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) 1) 0‖ ≤ 1
+price :
+  (∀ (u : D), 1 * ‖u‖ ≤ ‖(fderiv ℝ P (0 + ↑s • 0)) u‖) →
+    ‖fderiv ℝ (circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) 1) 0‖ ≤ 1 →
+      1 / 12 * ↑s * 1 ≤ 1 / 6 →
+        1 * ‖oldTangential P (0 + ↑s • 0) v v‖ ≤ 0 →
+          0 ∈ firstJetNormal (fderiv ℝ P 0) →
+            e ∈ firstJetNormal (fderiv ℝ P 0) →
+              p ∈ firstJetNormal (fderiv ℝ P 0) →
+                ‖oldProjected P 0 v v - 0‖ ≤ 1 / 12 * ↑s * 0 →
+                  ‖0‖ ≤ 1 / 12 * ↑s * 0 →
+                    |1| ≤ 1 →
+                      ‖e‖ ≤ 1 →
+                        ‖p‖ ≤ 1 →
+                          (∀ u ∈ {v, v}, |(fderiv ℝ (fun x => 1) 0) u| ≤ ↑s / 1 * 1) →
+                            (∀ u ∈ {v, v}, ‖(fderiv ℝ (fun x => e) 0) u‖ ≤ ↑s / 1 * 1) →
+                              (∀ u ∈ {v, v}, ‖(fderiv ℝ (fun x => p) 0) u‖ ≤ ↑s / 1 * 1) →
+                                |hessian (fun x => 1) 0 v v| ≤ ↑s / 1 * 1 →
+                                  ‖hessian (fun x => e) 0 v v‖ ≤ ↑s / 1 * 1 →
+                                    ‖hessian (fun x => p) 0 v v‖ ≤ ↑s / 1 * 1 →
+                                      (∀ u ∈ {v, v}, |(fderiv ℝ (⇑k) 0) u| ≤ 1) →
+                                        |hessian (⇑k) 0 v v| ≤ ↑s / 1 * 1 →
+                                          ∃ (hclose :
+                                            ‖(firstJetNormal
+                                                      (fderiv ℝ
+                                                        (P +
+                                                          circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p)
+                                                            (1 / 12 * ↑s))
+                                                        0)).starProjection -
+                                                  (firstJetNormal (fderiv ℝ P 0)).starProjection‖ <
+                                              1)
+                                            (hmem :
+                                            0 +
+                                                (1 / 12 * ↑s * 1 * (fderiv ℝ (⇑k) 0) v * (fderiv ℝ (⇑k) 0) v) •
+                                                  primitiveCircle (k 0) e p ∈
+                                              firstJetNormal (fderiv ℝ P 0)),
+                                            ‖oldProjected
+                                                      (P +
+                                                        circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p)
+                                                          (1 / 12 * ↑s))
+                                                      0 v v -
+                                                    ↑((actualNormalPolarEquiv
+                                                          (firstJetNormal
+                                                            (fderiv ℝ
+                                                              (P +
+                                                                circlePosition (fun x => 1) (⇑k) (fun x => e)
+                                                                  (fun x => p) (1 / 12 * ↑s))
+                                                              0))
+                                                          (firstJetNormal (fderiv ℝ P 0)) hclose)
+                                                        ⟨0 +
+                                                            (1 / 12 * ↑s * 1 * (fderiv ℝ (⇑k) 0) v *
+                                                                (fderiv ℝ (⇑k) 0) v) •
+                                                              primitiveCircle (k 0) e p,
+                                                          hmem⟩)‖ /
+                                                (1 / 12 * ↑s) ≤
+                                              3 / 1 * 1 * 0 * (↑s / 1) + 0 + (10 * 1 ^ 3 + 8 * 1 ^ 2) * (↑s / 1) +
+                                                4 / 1 * 1 * (0 + 2 * 1 ^ 4) * (1 / 12 * ↑s)
+out :
+  ∃ (hclose :
+    ‖(firstJetNormal
+              (fderiv ℝ (P + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 12 * ↑s))
+                0)).starProjection -
+          (firstJetNormal (fderiv ℝ P 0)).starProjection‖ <
+      1)
+    (hmem :
+    0 + (1 / 12 * ↑s * 1 * (fderiv ℝ (⇑k) 0) v * (fderiv ℝ (⇑k) 0) v) • primitiveCircle (k 0) e p ∈
+      firstJetNormal (fderiv ℝ P 0)),
+    ‖oldProjected (P + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 12 * ↑s)) 0 v v -
+            ↑((actualNormalPolarEquiv
+                  (firstJetNormal
+                    (fderiv ℝ (P + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 12 * ↑s)) 0))
+                  (firstJetNormal (fderiv ℝ P 0)) hclose)
+                ⟨0 + (1 / 12 * ↑s * 1 * (fderiv ℝ (⇑k) 0) v * (fderiv ℝ (⇑k) 0) v) • primitiveCircle (k 0) e p,
+                  hmem⟩)‖ /
+        (1 / 12 * ↑s) ≤
+      3 / 1 * 1 * 0 * (↑s / 1) + 0 + (10 * 1 ^ 3 + 8 * 1 ^ 2) * (↑s / 1) + 4 / 1 * 1 * (0 + 2 * 1 ^ 4) * (1 / 12 * ↑s)
+he✝ :
+  ‖N.starProjection - K.starProjection‖ < 1 ↔
+    ‖(firstJetNormal
+              (fderiv ℝ (P + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 12 * ↑s))
+                0)).starProjection -
+          (firstJetNormal (fderiv ℝ P 0)).starProjection‖ <
+      1
+⊢ (fun hclose =>
+      (1 / 24) • e ∈ firstJetNormal (fderiv ℝ (⇑F) 0) ∧
+        ‖oldProjected (⇑F + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 24)) 0 v v -
+                (1 / 24) •
+                  (actualAmbientPolar
+                      (firstJetNormal
+                          (fderiv ℝ (⇑F + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 24))
+                            0)).starProjection
+                      (firstJetNormal (fderiv ℝ (⇑F) 0)).starProjection)
+                    e‖ /
+            (1 / 24) ≤
+          28 / 3) ≍
+    fun hclose =>
+    (1 / 24) • e ∈ firstJetNormal (fderiv ℝ (⇑F) 0) ∧
+      ‖oldProjected (⇑F + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 24)) 0 v v -
+              (1 / 24) •
+                (actualAmbientPolar
+                    (firstJetNormal
+                        (fderiv ℝ (⇑F + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 24))
+                          0)).starProjection
+                    (firstJetNormal (fderiv ℝ (⇑F) 0)).starProjection)
+                  e‖ /
+          (1 / 24) ≤
+        28 / 3
+'CriticalEmbedding.Installation.NativeCircleShapeStep.nativePosition_tangential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleShapeStep.physical_shape_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleShapeStep.physical_radial_shape_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 1

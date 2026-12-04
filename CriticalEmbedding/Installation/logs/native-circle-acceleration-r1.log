@@ -1,0 +1,117 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativeCircleAcceleration"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:54:35.509478+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleAcceleration.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean:49:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fun y => ?m.280 y • ?m.291 y) y
+in the target expression
+  (fderiv ℝ (fun z => a z • E z) y) w = a y • (fderiv ℝ E y) w + (fderiv ℝ a y) w • E y
+
+n : ℕ
+G : Type u_1
+inst✝¹ : NormedAddCommGroup G
+inst✝ : NormedSpace ℝ G
+a : D → ℝ
+E : D → G
+O : Set D
+hO : IsOpen O
+ha : ContDiffOn ℝ 2 a O
+hE : ContDiffOn ℝ 2 E O
+x v w : D
+hx : x ∈ O
+hd :
+  ∀ {Y : Type u_2} [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] {f : D → Y},
+    ContDiffOn ℝ 2 f O → ∀ {y : D}, y ∈ O → DifferentiableAt ℝ f y
+hsa : DifferentiableAt ℝ (fderiv ℝ a) x
+hsE : DifferentiableAt ℝ (fderiv ℝ E) x
+y : D
+hy : y ∈ O
+⊢ (fderiv ℝ (fun z => a z • E z) y) w = a y • (fderiv ℝ E y) w + (fderiv ℝ a y) w • E y
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean:51:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  hessian (a • E) x v w
+in the target expression
+  hessian (fun y => a y • E y) x v w =
+    hessian a x v w • E x + (fderiv ℝ a x) w • (fderiv ℝ E x) v + (fderiv ℝ a x) v • (fderiv ℝ E x) w +
+      a x • hessian E x v w
+
+n : ℕ
+G : Type u_1
+inst✝¹ : NormedAddCommGroup G
+inst✝ : NormedSpace ℝ G
+a : D → ℝ
+E : D → G
+O : Set D
+hO : IsOpen O
+ha : ContDiffOn ℝ 2 a O
+hE : ContDiffOn ℝ 2 E O
+x v w : D
+hx : x ∈ O
+hd :
+  ∀ {Y : Type u_2} [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] {f : D → Y},
+    ContDiffOn ℝ 2 f O → ∀ {y : D}, y ∈ O → DifferentiableAt ℝ f y
+hsa : DifferentiableAt ℝ (fderiv ℝ a) x
+hsE : DifferentiableAt ℝ (fderiv ℝ E) x
+hnear : (fun y => (fderiv ℝ (fun z => a z • E z) y) w) =ᶠ[𝓝 x] fun y => a y • (fderiv ℝ E y) w + (fderiv ℝ a y) w • E y
+⊢ hessian (fun y => a y • E y) x v w =
+    hessian a x v w • E x + (fderiv ℝ a x) w • (fderiv ℝ E x) v + (fderiv ℝ a x) v • (fderiv ℝ E x) w +
+      a x • hessian E x v w
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean:34:0: error: AddConstAsyncResult.commitConst: constant has level params [u_1, u_2] but expected [u_1]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean:74:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fun y => (dq ∘ θ) y * (fderiv ℝ θ y) w) x
+in the target expression
+  (fderiv ℝ (fun y => dq (θ y) * (fderiv ℝ θ y) w) x) v =
+    -(q (θ x) * (fderiv ℝ θ x) v * (fderiv ℝ θ x) w) + dq (θ x) * hessian θ x v w
+
+n : ℕ
+θ : D → ℝ
+q dq : ℝ → ℝ
+O : Set D
+hO : IsOpen O
+hθ : ContDiffOn ℝ 2 θ O
+hq : ContDiff ℝ 2 q
+h1 : ∀ (z : ℝ), HasDerivAt q (dq z) z
+h2 : ∀ (z : ℝ), HasDerivAt dq (-q z) z
+x v w : D
+hx : x ∈ O
+g : ∀ y ∈ O, DifferentiableAt ℝ θ y
+hd : DifferentiableAt ℝ (fderiv ℝ θ) x
+hnear : (fun y => (fderiv ℝ (q ∘ θ) y) w) =ᶠ[𝓝 x] fun y => dq (θ y) * (fderiv ℝ θ y) w
+hdd : HasFDerivAt (dq ∘ θ) (-q (θ x) • fderiv ℝ θ x) x
+⊢ (fderiv ℝ (fun y => dq (θ y) * (fderiv ℝ θ y) w) x) v =
+    -(q (θ x) * (fderiv ℝ θ x) v * (fderiv ℝ θ x) w) + dq (θ x) * hessian θ x v w
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean:100:13: error: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean:90:16: error: (kernel) unknown constant 'CriticalEmbedding.Installation.NativeCircleAcceleration.hessian_smul'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean:133:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fun y => ?c • (fderiv ℝ f + fderiv ℝ g) y) x
+in the target expression
+  ((fderiv ℝ (fun y => -μ • (fderiv ℝ f y + fderiv ℝ g y)) x) v) w = -μ • (hessian f x v w + hessian g x v w)
+
+n N : ℕ
+a θ : D → ℝ
+e p : D → V
+μ : ℝ
+O : Set D
+hO : IsOpen O
+ha : ContDiffOn ℝ 2 a O
+hθ : ContDiffOn ℝ 2 θ O
+he : ContDiffOn ℝ 2 e O
+hp : ContDiffOn ℝ 2 p O
+x v w : D
+hx : x ∈ O
+E : D → V := fun y => a y • e y
+Q : D → V := fun y => a y • p y
+f : D → V := fun y => Real.cos (θ y) • E y
+g : D → V := fun y => Real.sin (θ y) • Q y
+hf : ContDiffOn ℝ 2 f O
+hg : ContDiffOn ℝ 2 g O
+heq : circlePosition a θ e p μ = -μ • (f + g)
+hn : fderiv ℝ (circlePosition a θ e p μ) =ᶠ[𝓝 x] fun y => -μ • (fderiv ℝ f y + fderiv ℝ g y)
+⊢ ((fderiv ℝ (fun y => -μ • (fderiv ℝ f y + fderiv ℝ g y)) x) v) w = -μ • (hessian f x v w + hessian g x v w)
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeCircleAcceleration", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean", "source_blob": "34be7a23c5a3ecbffc2b004c0b5a5d23882dc92d", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleAcceleration.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean"], "exit": 1, "seconds": 6.624}

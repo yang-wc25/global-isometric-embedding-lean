@@ -1,0 +1,14 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean
+SHA256 93de1a91e10d1629b4e55eb4206d4eb205548f1d554600f58c21b78caf54f639 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-jets-diagnostic2.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-jets-diagnostic2.lean"]
+private theorem CriticalEmbedding.Installation.NativeCircleJets.trivialTest : True :=
+trivial
+private theorem CriticalEmbedding.Installation.NativeCircleJets.genericPrice : ∀ {n : ℕ} (J : ℕ) (O S : Set D)
+  (f : D → ℝ) (a b : ℝ), Budget J O S f a → a ≤ b → Budget J O S f b :=
+fun {n} J O S f a b h hab =>
+  ⟨h.left, ⟨LE.le.trans h.right.left hab, fun j hj x hx => LE.le.trans (h.right.right j hj x hx) hab⟩⟩
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-jets-diagnostic2.lean:34:6: error: unexpected token 'prefix'; expected 'axioms', 'eqns', 'equations', 'sig', 'sorries', 'tactic', identifier or string literal
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-jets-diagnostic2.lean:34:13: error: unexpected identifier; expected ':'
+exit 1

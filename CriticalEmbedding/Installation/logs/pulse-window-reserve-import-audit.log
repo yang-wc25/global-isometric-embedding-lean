@@ -1,0 +1,98 @@
+2026-12-04 23:10:09.376630+00:00 waiting
+2026-12-04 23:10:09.376700+00:00 acquired
+producer source sha256 49a6e50065cba09be8462ddfbf6a506b968458dc4d9b66383692109ac9a828e4
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseWindowReserve
+set_option autoImplicit false
+noncomputable section
+open Set
+open scoped BigOperators ContDiff
+namespace CriticalEmbedding.Installation.PulseWindowReserveConsumer
+open PulsePrimitive PulseWindows PulseWindowAcceleration PulseWindowReserve
+local notation "X" => EuclideanSpace ℝ (Fin 2)
+def p : X := PiLp.single 2 (0:Fin 2) (1:ℝ)
+def q : X := PiLp.single 2 (1:Fin 2) (1:ℝ)
+def weak : Fin 2 → X := ![q,-q]
+def weight (λ₀ : ℝ) : Fin 2 → ℝ := ![λ₀,1-λ₀]
+
+theorem one_reserve_for_all_mixture_weights :
+    ∃ c > (0:ℝ), ∃ B > (0:ℝ), ∃ η > (0:ℝ), ∀ λ₀ : ℝ, 0 ≤ λ₀ → λ₀ ≤ 1 →
+      let K := acceleration p (weight λ₀) weak
+      periodMean (2*Real.pi) K = 0 ∧ ∀ θ : ℝ,
+        c ≤ ‖K θ‖ ∧ ‖K θ‖ ≤ B ∧ (∀ t ≤ (0:ℝ), c ≤ ‖K θ-t • p‖) ∧
+        η ≤ 1+inner ℝ p (K θ)/‖K θ‖ := by
+  obtain ⟨c,hc,B,hB,η,hη,hr⟩ := exists_uniform_reserves 2
+  refine ⟨c,hc,B,hB,η,hη,?_⟩
+  intro λ₀ h₀ h₁ K
+  have hs : ∑ i, weight λ₀ i = 1 := by simp [weight,Fin.sum_univ_two]
+  have hw : ∀ i, |weight λ₀ i| ≤ 1 := by
+    intro i
+    fin_cases i
+    · simpa [weight,abs_of_nonneg h₀] using h₁
+    · have hnon : 0 ≤ 1-λ₀ := by linarith
+      simpa [weight,abs_of_nonneg hnon] using (show 1-λ₀ ≤ 1 by linarith)
+  have hv : ∀ i, weight λ₀ i ≠ 0 → inner ℝ p (weak i) = 0 ∧ inner ℝ (weak i) (weak i) = 1 := by
+    intro i _
+    fin_cases i <;> simp [p,q,weak,EuclideanSpace.inner_single_left]
+  have hp : inner ℝ p p = 1 := by simp [p]
+  refine ⟨acceleration_mean_zero p (weight λ₀) weak hs,?_⟩
+  intro θ
+  obtain ⟨hg,hupper,hden⟩ := hr X p (weight λ₀) weak hp hw hv θ
+  exact ⟨by simpa [K] using hg 0 le_rfl,hupper,hg,hden⟩
+
+#print axioms one_reserve_for_all_mixture_weights
+end CriticalEmbedding.Installation.PulseWindowReserveConsumer
+<stdin>:12:12: error: unexpected token 'λ'; expected '_' or identifier
+<stdin>:15:44: error: unexpected token 'λ'; expected '(', '[', '_', '{', '⦃' or identifier
+<stdin>:39:14: error(lean.unknownIdentifier): Unknown constant `one_reserve_for_all_mixture_weights`
+
+independent-consumer EXIT 1
+2026-12-04 23:10:25.702766+00:00 waiting
+2026-12-04 23:10:25.702830+00:00 acquired
+producer source sha256 49a6e50065cba09be8462ddfbf6a506b968458dc4d9b66383692109ac9a828e4
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseWindowReserve
+set_option autoImplicit false
+noncomputable section
+open Set
+open scoped BigOperators ContDiff
+namespace CriticalEmbedding.Installation.PulseWindowReserveConsumer
+open PulsePrimitive PulseWindows PulseWindowAcceleration PulseWindowReserve
+local notation "X" => EuclideanSpace ℝ (Fin 2)
+def p : X := PiLp.single 2 (0:Fin 2) (1:ℝ)
+def q : X := PiLp.single 2 (1:Fin 2) (1:ℝ)
+def weak : Fin 2 → X := ![q,-q]
+def weight (s : ℝ) : Fin 2 → ℝ := ![s,1-s]
+
+theorem one_reserve_for_all_mixture_weights :
+    ∃ c > (0:ℝ), ∃ B > (0:ℝ), ∃ η > (0:ℝ), ∀ s : ℝ, 0 ≤ s → s ≤ 1 →
+      let K := acceleration p (weight s) weak
+      periodMean (2*Real.pi) K = 0 ∧ ∀ θ : ℝ,
+        c ≤ ‖K θ‖ ∧ ‖K θ‖ ≤ B ∧ (∀ t ≤ (0:ℝ), c ≤ ‖K θ-t • p‖) ∧
+        η ≤ 1+inner ℝ p (K θ)/‖K θ‖ := by
+  obtain ⟨c,hc,B,hB,η,hη,hr⟩ := exists_uniform_reserves 2
+  refine ⟨c,hc,B,hB,η,hη,?_⟩
+  intro s h₀ h₁ K
+  have hs : ∑ i, weight s i = 1 := by simp [weight,Fin.sum_univ_two]
+  have hw : ∀ i, |weight s i| ≤ 1 := by
+    intro i
+    fin_cases i
+    · simpa [weight,abs_of_nonneg h₀] using h₁
+    · have hnon : 0 ≤ 1-s := by linarith
+      simpa [weight,abs_of_nonneg hnon] using (show 1-s ≤ 1 by linarith)
+  have hv : ∀ i, weight s i ≠ 0 → inner ℝ p (weak i) = 0 ∧ inner ℝ (weak i) (weak i) = 1 := by
+    intro i _
+    fin_cases i <;> simp [p,q,weak,EuclideanSpace.inner_single_left]
+  have hp : inner ℝ p p = 1 := by simp [p]
+  refine ⟨acceleration_mean_zero p (weight s) weak hs,?_⟩
+  intro θ
+  obtain ⟨hg,hupper,hden⟩ := hr X p (weight s) weak hp hw hv θ
+  exact ⟨by simpa [K] using hg 0 le_rfl,hupper,hg,hden⟩
+
+#print axioms one_reserve_for_all_mixture_weights
+end CriticalEmbedding.Installation.PulseWindowReserveConsumer
+'CriticalEmbedding.Installation.PulseWindowReserveConsumer.one_reserve_for_all_mixture_weights' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 0

@@ -1,0 +1,136 @@
+2026-12-04 22:56:47.994444+00:00 waiting
+2026-12-04 22:56:50.888814+00:00 acquired
+producer source sha256 4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.NativeCircleTensor
+import CriticalEmbedding.Reference.GraphSeed
+set_option autoImplicit false
+noncomputable section
+open Manifold
+open scoped ContDiff InnerProductSpace
+namespace CriticalEmbedding.Installation.NativeCircleTensorAudit
+open NativeCircleTensor NativeCircleStage NativeCircleJets NativeCircleRowJets DonorGramJets NormalStrain Reference
+local notation "X" => EuclideanSpace ℝ (Fin 2)
+
+private theorem gram (P : X → X) (x v w : X) :
+    coordinateGram P x v w = inner ℝ (fderiv ℝ P x v) (fderiv ℝ P x w) :=
+  (gramOperator_pair P x v w).symm.trans ((fderiv ℝ P x).adjoint_inner_right _ _)
+
+theorem slow_amplitude_cross (a : X →L[ℝ] ℝ) (e p x v w : X) (μ : ℝ) :
+    metricError (fun _ : X => (0:X)) a (fun _ => 0) (fun _ => e) (fun _ => p) μ x v w =
+    μ^2 * (a v*a w) * inner ℝ e e := by
+  have hZ : (fun _ : X => (0:X)) + circlePosition a (fun _ => 0) (fun _ => e) (fun _ => p) μ =
+      ((-μ) • a.smulRight e : X →L[ℝ] X) := by
+    funext y
+    simp [circlePosition,primitiveCircle, mul_smul]
+  rw [metricError_apply,purchasedError,hZ,gram,gram]
+  rw [ContinuousLinearMap.fderiv]
+  simp [fderiv_fun_const]
+  simp only [real_inner_smul_left, real_inner_smul_right, real_inner_self_eq_norm_sq]
+  ring
+
+def b₀ : X := PiLp.single 2 (0 : Fin 2) (1:ℝ)
+def b₁ : X := PiLp.single 2 (1 : Fin 2) (1:ℝ)
+def α : X →L[ℝ] ℝ := EuclideanSpace.proj 0 + EuclideanSpace.proj 1
+
+theorem different_input_axes (μ : ℝ) :
+    metricError (fun _ : X => (0:X)) α (fun _ => 0) (fun _ => b₀) (fun _ => b₁) μ 0 b₀ b₁ = μ^2 := by
+  rw [slow_amplitude_cross]
+  have h₀ : α b₀ = 1 := by norm_num [α,b₀,PiLp.single_apply]
+  have h₁ : α b₁ = 1 := by norm_num [α,b₁,PiLp.single_apply]
+  have hunit : inner ℝ b₀ b₀ = 1 := by simp [b₀]
+  rw [h₀,h₁,hunit]
+  ring
+
+
+def rot (q : X →L[ℝ] ℝ) (u v : X) (y : X) : X :=
+   Real.cos (q y) • u + Real.sin (q y) • v
+
+theorem rotation_mixed_charge (L B : X →L[ℝ] ℝ) (u v w z : X) (μ : ℝ) :
+    metricError (fun _ : X => (0:X)) (fun _ => 1) L (rot B u v) (rot B v (-u)) μ 0 w z =
+    μ^2 * (((L w+B w)*(L z+B z))*inner ℝ v v - L w*L z) := by
+  have hrot : (fun _ : X => (0:X)) + circlePosition (fun _ => 1) L (rot B u v) (rot B v (-u)) μ =
+      fun y => (-μ) • rot (L+B) u v y := by
+    funext y
+    simp only [Pi.add_apply, zero_add, circlePosition,mul_one,primitiveCircle,rot,add_apply,Real.cos_add,Real.sin_add]
+    module
+  have hd : HasFDerivAt (fun y => (-μ) • rot (L+B) u v y) ((-μ) • ((L+B).smulRight v)) 0 := by
+    let k := L+B
+    have hrot0 : HasFDerivAt (rot k u v) (k.smulRight v) 0 := by
+      have h := ((k.hasFDerivAt (x:=0)).cos.smul_const u).add ((k.hasFDerivAt (x:=0)).sin.smul_const v)
+      change HasFDerivAt (rot k u v) _ 0 at h
+      simpa using h
+    exact hrot0.const_smul (-μ)
+  rw [metricError_apply,purchasedError,hrot,gram,gram,hd.fderiv,L.fderiv]
+  simp [fderiv_fun_const]
+  simp only [real_inner_smul_left, real_inner_smul_right, real_inner_self_eq_norm_sq]
+  ring
+
+theorem pure_ordered_cross_at_axes (μ : ℝ) :
+    let L : X →L[ℝ] ℝ := EuclideanSpace.proj (0:Fin 2)
+    let B : X →L[ℝ] ℝ := EuclideanSpace.proj (1:Fin 2)
+    metricError (fun _ : X => (0:X)) (fun _ => 1) L (rot B b₀ b₁) (rot B b₁ (-b₀)) μ 0 b₀ b₁ = μ^2 ∧
+    metricError (fun _ : X => (0:X)) (fun _ => 1) L (rot B b₀ b₁) (rot B b₁ (-b₀)) μ 0 b₁ b₀ = μ^2 := by
+  intro L B
+  rw [rotation_mixed_charge,rotation_mixed_charge]
+  norm_num [L,B,b₀,b₁,PiLp.single_apply]
+
+private theorem gram4 (P : X → E 4) (x v w : X) :
+    coordinateGram P x v w = inner ℝ (fderiv ℝ P x v) (fderiv ℝ P x w) :=
+  (gramOperator_pair P x v w).symm.trans ((fderiv ℝ P x).adjoint_inner_right _ _)
+
+theorem nondegenerate_horizontal_lift (a θ : X → ℝ) (e p : X → X) (μ : ℝ) (x v w : X)
+    (hz : DifferentiableAt ℝ (circlePosition a θ e p μ) x) :
+    metricError (graphLeft 2 2) a θ ((graphRight 2 2) ∘ e) ((graphRight 2 2) ∘ p) μ x v w =
+      metricError (fun _ : X => (0:X)) a θ e p μ x v w := by
+  let Z := circlePosition a θ e p μ
+  let F (y : X) := graphConcat 2 2 (y,Z y)
+  have hcircle : circlePosition a θ ((graphRight 2 2) ∘ e) ((graphRight 2 2) ∘ p) μ =
+       (graphRight 2 2) ∘ Z := by
+    funext y
+    simp [Z,circlePosition,primitiveCircle]
+  have hf : (⇑(graphLeft 2 2) + circlePosition a θ ((graphRight 2 2) ∘ e) ((graphRight 2 2) ∘ p) μ) = F := by
+    rw [hcircle]
+    funext y
+    change graphConcat 2 2 (y,0) + graphConcat 2 2 (0,Z y) = graphConcat 2 2 (y,Z y)
+    rw [← map_add]
+    simp
+  let d := (ContinuousLinearMap.id ℝ X).prod (fderiv ℝ Z x)
+  have hF : HasFDerivAt F ((graphConcat 2 2).toContinuousLinearMap.comp d) x :=
+    (graphConcat 2 2).toContinuousLinearMap.hasFDerivAt.comp x ((hasFDerivAt_id x).prodMk hz.hasFDerivAt)
+  have hl : fderiv ℝ (graphLeft 2 2) x = (graphLeft 2 2).toContinuousLinearMap :=
+    (graphLeft 2 2).toContinuousLinearMap.fderiv
+  rw [metricError_apply,metricError_apply,purchasedError,purchasedError,hf,gram4,gram4,gram,gram,hF.fderiv,hl]
+  have hzero : (fun _ : X => (0:X)) + circlePosition a θ e p μ = Z := by funext y; simp [Z]
+  rw [hzero]
+  simp only [ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe, d,
+    ContinuousLinearMap.prod_apply, ContinuousLinearMap.id_apply, graphConcat_inner,
+    LinearIsometry.coe_toContinuousLinearMap, LinearIsometry.inner_map_map, fderiv_fun_const, Pi.zero_apply,
+    zero_apply, inner_zero_left]
+  ring
+
+theorem immersed_plane_rotating_cross (μ : ℝ) :
+    let L : X →L[ℝ] ℝ := EuclideanSpace.proj (0:Fin 2)
+    let B : X →L[ℝ] ℝ := EuclideanSpace.proj (1:Fin 2)
+    Function.Injective (fderiv ℝ (graphLeft 2 2) (0:X)) ∧
+    metricError (graphLeft 2 2) (fun _ => 1) L ((graphRight 2 2) ∘ rot B b₀ b₁)
+      ((graphRight 2 2) ∘ rot B b₁ (-b₀)) μ 0 b₀ b₁ = μ^2 := by
+  intro L B
+  have ha : DifferentiableAt ℝ (circlePosition (fun _ => 1) L (rot B b₀ b₁) (rot B b₁ (-b₀)) μ) 0 := by
+    apply circlePosition_differentiableAt <;> simp only [rot] <;> fun_prop
+  constructor
+  · change Function.Injective (fderiv ℝ (graphLeft 2 2).toContinuousLinearMap (0:X))
+    rw [ContinuousLinearMap.fderiv]
+    exact (graphLeft 2 2).injective
+  · rw [nondegenerate_horizontal_lift _ _ _ _ _ _ _ _ ha]
+    exact (pure_ordered_cross_at_axes μ).1
+#print axioms nondegenerate_horizontal_lift
+#print axioms immersed_plane_rotating_cross
+#print axioms rotation_mixed_charge
+#print axioms pure_ordered_cross_at_axes
+#print axioms slow_amplitude_cross
+#print axioms different_input_axes
+end CriticalEmbedding.Installation.NativeCircleTensorAudit
+<stdin>:1:0: error: object file '/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/GraphSeed.olean' of module CriticalEmbedding.Reference.GraphSeed does not exist
+
+independent-consumer EXIT 1

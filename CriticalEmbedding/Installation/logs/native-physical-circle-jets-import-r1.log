@@ -1,0 +1,24 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePhysicalCircleJets.lean
+SHA256 14aeadec0a8f987d4d77ae0b7bbd838d87afb3283590e7f314b476b745797288 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-circle-jets-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-circle-jets-consumer.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-circle-jets-consumer.lean:64:2: error: Type mismatch: After simplification, term
+  z.right
+ has type
+  @WeightedJetBound D (D →L[ℝ] D →L[ℝ] ℝ) (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ)
+    ContinuousLinearMap.toNormedAddCommGroup ContinuousLinearMap.toNormedSpace J ⟨1, nativeScale._proof_1⟩ O
+    (metricError (⇑L) ((fun x => 1) ∘ fun y => (1 / 2) • y) (nativePhase φ 0 ⟨1 / 2, ⋯⟩)
+      ((fun x => e) ∘ fun y => (1 / 2) • y) ((fun x => p) ∘ fun y => (1 / 2) • y) μ)
+    (μ ^ 2 * K * (1 / 2))
+but is expected to have type
+  @WeightedJetBound D (D →L[ℝ] D →L[ℝ] ℝ) (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ)
+    ContinuousLinearMap.toNormedAddCommGroup ContinuousLinearMap.toNormedSpace J ⟨1, nativeScale._proof_1⟩
+    (Metric.ball 0 1) (metricError (⇑L) (fun x => 1) θ (fun x => e) (fun x => p) μ) (μ ^ 2 * K * (1 / 2))
+'CriticalEmbedding.Installation.NativePhysicalCircleJets.exists_uniform_physical_circle_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativePhysicalCircleJets.physical_metricError_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 1

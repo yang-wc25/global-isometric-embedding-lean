@@ -1,0 +1,21 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleTensor.lean
+SHA256 5a64a3cabfdcb0915a2efeee1f23f93d53898ceec691a119c698ff3cdd3bb730 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-tensor-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-tensor-consumer.lean"]
+'CriticalEmbedding.Installation.NativeCircleTensor.metricError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleTensor.metricError_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleTensor.metricError_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleTensor.norm_jet_of_unit_slots' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleTensor.exists_uniform_metricError_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

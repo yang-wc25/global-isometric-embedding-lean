@@ -1,0 +1,189 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativeCircleJets"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:43:34.753863+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleJets.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleJets.lean:173:4: error: Type mismatch: After simplification, term
+  constSmul hO hSO (-1) bs
+ has type
+  @Budget n ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace J O S (-fun y => Real.sin (θ y)) R
+but is expected to have type
+  @Budget n ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace J O S (fun y => -Real.sin (θ y)) R
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleJets.lean:175:65: error: unsolved goals
+n N J : ℕ
+O S : Set D
+hO : IsOpen O
+hSO : S ⊆ O
+R t : ℝ
+hr : 0 ≤ R
+ht : 0 ≤ t
+a θ : D → ℝ
+e p : D → V
+ha : ContDiffOn ℝ (↑(J + 1)) a O
+hθ : ContDiffOn ℝ (↑(J + 1)) θ O
+he : ContDiffOn ℝ (↑(J + 1)) e O
+hp : ContDiffOn ℝ (↑(J + 1)) p O
+hA : WeightedJetBound J nativeScale S a R
+hE : WeightedJetBound J nativeScale S e R
+hQ : WeightedJetBound J nativeScale S p R
+hC : WeightedJetBound J nativeScale S (fun y => Real.cos (θ y)) R
+hS : WeightedJetBound J nativeScale S (fun y => Real.sin (θ y)) R
+hda : positiveJets J S a (t * R)
+hde : positiveJets J S e (t * R)
+hdp : positiveJets J S p (t * R)
+hdθ : positiveJets J S θ R
+v : D
+hv : ‖v‖ ≤ 1
+q : ℝ := 2 ^ J
+b : ℝ := 2 * q * R ^ 2
+A : ℝ := q * (q * R ^ 2) * b
+B : ℝ := 2 * q * R * b
+hJ : ↑J ≤ ↑(J + 1)
+ba : Budget J O S a R
+be : Budget J O S e R
+bp : Budget J O S p R
+bc : Budget J O S (fun y => Real.cos (θ y)) R
+bs : Budget J O S (fun y => Real.sin (θ y)) R
+bn : Budget J O S (fun y => -Real.sin (θ y)) R
+⊢ R ^ 2 * 2 ^ J * 2 ≤ R ^ 2 * 2 ^ J * 2
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleJets.lean:177:65: error: unsolved goals
+n N J : ℕ
+O S : Set D
+hO : IsOpen O
+hSO : S ⊆ O
+R t : ℝ
+hr : 0 ≤ R
+ht : 0 ≤ t
+a θ : D → ℝ
+e p : D → V
+ha : ContDiffOn ℝ (↑(J + 1)) a O
+hθ : ContDiffOn ℝ (↑(J + 1)) θ O
+he : ContDiffOn ℝ (↑(J + 1)) e O
+hp : ContDiffOn ℝ (↑(J + 1)) p O
+hA : WeightedJetBound J nativeScale S a R
+hE : WeightedJetBound J nativeScale S e R
+hQ : WeightedJetBound J nativeScale S p R
+hC : WeightedJetBound J nativeScale S (fun y => Real.cos (θ y)) R
+hS : WeightedJetBound J nativeScale S (fun y => Real.sin (θ y)) R
+hda : positiveJets J S a (t * R)
+hde : positiveJets J S e (t * R)
+hdp : positiveJets J S p (t * R)
+hdθ : positiveJets J S θ R
+v : D
+hv : ‖v‖ ≤ 1
+q : ℝ := 2 ^ J
+b : ℝ := 2 * q * R ^ 2
+A : ℝ := q * (q * R ^ 2) * b
+B : ℝ := 2 * q * R * b
+hJ : ↑J ≤ ↑(J + 1)
+ba : Budget J O S a R
+be : Budget J O S e R
+bp : Budget J O S p R
+bc : Budget J O S (fun y => Real.cos (θ y)) R
+bs : Budget J O S (fun y => Real.sin (θ y)) R
+bn : Budget J O S (fun y => -Real.sin (θ y)) R
+bC : Budget J O S (fun y => primitiveCircle (θ y) (e y) (p y)) b
+⊢ R ^ 2 * 2 ^ J * 2 ≤ R ^ 2 * 2 ^ J * 2
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleJets.lean:183:56: error: unsolved goals
+n N J : ℕ
+O S : Set D
+hO : IsOpen O
+hSO : S ⊆ O
+R t : ℝ
+hr : 0 ≤ R
+ht : 0 ≤ t
+a θ : D → ℝ
+e p : D → V
+ha : ContDiffOn ℝ (↑(J + 1)) a O
+hθ : ContDiffOn ℝ (↑(J + 1)) θ O
+he : ContDiffOn ℝ (↑(J + 1)) e O
+hp : ContDiffOn ℝ (↑(J + 1)) p O
+hA : WeightedJetBound J nativeScale S a R
+hE : WeightedJetBound J nativeScale S e R
+hQ : WeightedJetBound J nativeScale S p R
+hC : WeightedJetBound J nativeScale S (fun y => Real.cos (θ y)) R
+hS : WeightedJetBound J nativeScale S (fun y => Real.sin (θ y)) R
+hda : positiveJets J S a (t * R)
+hde : positiveJets J S e (t * R)
+hdp : positiveJets J S p (t * R)
+hdθ : positiveJets J S θ R
+v : D
+hv : ‖v‖ ≤ 1
+q : ℝ := 2 ^ J
+b : ℝ := 2 * q * R ^ 2
+A : ℝ := q * (q * R ^ 2) * b
+B : ℝ := 2 * q * R * b
+hJ : ↑J ≤ ↑(J + 1)
+ba : Budget J O S a R
+be : Budget J O S e R
+bp : Budget J O S p R
+bc : Budget J O S (fun y => Real.cos (θ y)) R
+bs : Budget J O S (fun y => Real.sin (θ y)) R
+bn : Budget J O S (fun y => -Real.sin (θ y)) R
+bC : Budget J O S (fun y => primitiveCircle (θ y) (e y) (p y)) b
+bT : Budget J O S (fun y => primitiveTangent (θ y) (e y) (p y)) b
+bda : Budget J O S (fun y => (fderiv ℝ a y) v) (t * R)
+bde : Budget J O S (fun y => (fderiv ℝ e y) v) (t * R)
+bdp : Budget J O S (fun y => (fderiv ℝ p y) v) (t * R)
+bdt : Budget J O S (fun y => (fderiv ℝ θ y) v) R
+⊢ R ^ 2 * b * 2 ^ (J * 2) ≤ R ^ 2 * b * 2 ^ (J * 2)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleJets.lean:188:21: error: unsolved goals
+n N J : ℕ
+O S : Set D
+hO : IsOpen O
+hSO : S ⊆ O
+R t : ℝ
+hr : 0 ≤ R
+ht : 0 ≤ t
+a θ : D → ℝ
+e p : D → V
+ha : ContDiffOn ℝ (↑(J + 1)) a O
+hθ : ContDiffOn ℝ (↑(J + 1)) θ O
+he : ContDiffOn ℝ (↑(J + 1)) e O
+hp : ContDiffOn ℝ (↑(J + 1)) p O
+hA : WeightedJetBound J nativeScale S a R
+hE : WeightedJetBound J nativeScale S e R
+hQ : WeightedJetBound J nativeScale S p R
+hC : WeightedJetBound J nativeScale S (fun y => Real.cos (θ y)) R
+hS : WeightedJetBound J nativeScale S (fun y => Real.sin (θ y)) R
+hda : positiveJets J S a (t * R)
+hde : positiveJets J S e (t * R)
+hdp : positiveJets J S p (t * R)
+hdθ : positiveJets J S θ R
+v : D
+hv : ‖v‖ ≤ 1
+q : ℝ := 2 ^ J
+b : ℝ := 2 * q * R ^ 2
+A : ℝ := q * (q * R ^ 2) * b
+B : ℝ := 2 * q * R * b
+hJ : ↑J ≤ ↑(J + 1)
+ba : Budget J O S a R
+be : Budget J O S e R
+bp : Budget J O S p R
+bc : Budget J O S (fun y => Real.cos (θ y)) R
+bs : Budget J O S (fun y => Real.sin (θ y)) R
+bn : Budget J O S (fun y => -Real.sin (θ y)) R
+bC : Budget J O S (fun y => primitiveCircle (θ y) (e y) (p y)) b
+bT : Budget J O S (fun y => primitiveTangent (θ y) (e y) (p y)) b
+bda : Budget J O S (fun y => (fderiv ℝ a y) v) (t * R)
+bde : Budget J O S (fun y => (fderiv ℝ e y) v) (t * R)
+bdp : Budget J O S (fun y => (fderiv ℝ p y) v) (t * R)
+bdt : Budget J O S (fun y => (fderiv ℝ θ y) v) R
+hb :
+  Budget J O S
+    ((fun y => (fderiv ℝ a y) v • primitiveCircle (θ y) (e y) (p y)) + fun y =>
+      a y • ((fun y => Real.cos (θ y) • (fderiv ℝ e y) v) + fun y => Real.sin (θ y) • (fderiv ℝ p y) v) y)
+    (2 ^ J * (t * R) * b + 2 ^ J * R * (2 ^ J * R * (t * R) + 2 ^ J * R * (t * R)))
+eq :
+  (fun y => remainder a θ e p y v) = fun y =>
+    (fderiv ℝ a y) v • primitiveCircle (θ y) (e y) (p y) +
+      a y • (Real.cos (θ y) • (fderiv ℝ e y) v + Real.sin (θ y) • (fderiv ℝ p y) v)
+⊢ t * R ^ 3 * 2 ^ (J * 2) * 4 ≤ t * R ^ 3 * 2 ^ (J * 2) * 4
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleJets.lean:265:4: error: Type mismatch: After simplification, term
+  constSmul hO hSO (μ ^ 2) bm
+ has type
+  Budget J O S (μ ^ 2 • mix) (|μ ^ 2| * (t * Q))
+but is expected to have type
+  Budget J O S (μ ^ 2 • mix) (μ ^ 2 * (t * Q))
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeCircleJets", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleJets.lean", "source_blob": "bdf9691a35555c61cf79cf355cb7bef4dcc82119", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleJets.lean"], "exit": 1, "seconds": 7.552}

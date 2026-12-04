@@ -1,0 +1,9 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean
+SHA256 57cf0e6e65c31fd575a85910d18a4ba63f961890fd2190ee7c823ec7bfe6b9b9 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-jets-diagnostic.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-jets-diagnostic.lean"]
+@Budget : {n : ℕ} →
+  {G : Type u_4} → [inst : NormedAddCommGroup G] → [NormedSpace ℝ G] → ℕ → Set D → Set D → (D → G) → ℝ → Prop
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-jets-diagnostic.lean:37:7: error(lean.unknownIdentifier): Unknown constant `weaken`
+exit 1

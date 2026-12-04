@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 9b4233e0a7a15eeee07fd658b10543bf17be9cda1c4f2289d351028a350b489d /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleLeakage.lean
+SHA256 8428d9b7c016ae279ab0758846621bbb5a644ab0556a489814d3e3c604b35226 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-leakage-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-leakage-consumer.lean"]
+'CriticalEmbedding.Installation.NativeCircleLeakage.oldTangential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleLeakage.circle_tangential_leakage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

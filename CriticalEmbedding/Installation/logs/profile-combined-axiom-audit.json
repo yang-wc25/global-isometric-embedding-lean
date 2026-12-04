@@ -1,0 +1,1592 @@
+{
+  "utc": "2026-12-04T23:11:58.052592+00:00",
+  "source_base": "63b9bea3214627f7e748c430a89ce6a1db8ee07d",
+  "theorem1_proved": false,
+  "theorem_queries": 137,
+  "data_queries": 63,
+  "all_200_queries_checked": true,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "prohibited_source_marker_count": 0,
+  "raw_log_sha256": "59d33ade786eb12dc01ca3ef794a21e5a2c7a2c3bb37f086801e4de019d90891",
+  "queries": [
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.install_eq_of_preserved_energy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.masterPhase_eq_integerRead",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.physical_master_character",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.physical_residual_character",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.installed_residualEnergy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.masterPhase_material_covector",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.residualPhase_material_covector",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.masterVelocity_eq_site_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.physical_master_gram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.masterMean_allPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.masterMean_of_separated",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.masterMean_of_axis_separation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.residualVelocity_eq_primitive_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.physical_residual_gram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.residualMean_allPairs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.residualMean_of_separated",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.family_eq_terminal_means",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.residualGram_isometric_transport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.residualGram_nativeChartPolar",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.masterRow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.harmonicOrder",
+      "axioms": []
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.harmonicRow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.read",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.physicalReading",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.install",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.masterSine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.masterGram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.activeMasterLabels",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.residualFactor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.residualCos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.residualSin",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.residualGram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.install_smooth_of_inputs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.family_apply_eq_meanValue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.meanValue_eq_of_preserved_energy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.exists_initialGraph_for_terminal_means",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.SmoothInputs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.RowSeparation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.meanValue",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalFourierData.PreservesEnergy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.oldRows_independent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.oldRow_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.oldRow_pair_independent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.signedHarmonic_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.oldHarmonics_separated",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.extendRegister_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.normalizedTriple_elected",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.rowSeparation_of_normalized_window",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.with_common_election",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.OldLabel",
+      "axioms": []
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.Register",
+      "axioms": []
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.extendRegister",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.withElectedRows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.ElectedHarmonics.normalizedTriple",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalHaar.exists_half_period_shift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalHaar.row_haar_means",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalHaar.torusPolynomial_integral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalHaar.physical_realization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalHaar.family_eq_terminal_integrals",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalHaar.measurableAngle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalHaar.borelAngle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalHaar.compactAngle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalHaar.AngularTorus",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalHaar.torusHaar",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalHaar.haarInvariant",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalHaar.haarProbability",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.TerminalHaar.torusPolynomial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleRowJets.pairedRow_contDiffOn",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleRowJets.oldStrain_eq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleRowJets.oldStrain_weightedJets",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleRowJets.pairedRow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleRowJets.oldStrain",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleJets.previous_width_positiveJets",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleJets.velocity_jet_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleJets.exists_uniform_purchasedError_jet_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleJets.positiveJets",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleJets.purchasedError",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleTensor.metricError_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleTensor.metricError_contDiffOn",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleTensor.norm_jet_of_unit_slots",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleTensor.exists_uniform_metricError_jet_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleTensor.metricError",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativePhysicalCircleJets.exists_uniform_physical_circle_jet_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativePhysicalCircleJets.physical_metricError_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleAcceleration.hessian_smul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleAcceleration.circle_hessian",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleAcceleration.nativePhase_hessian",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleAcceleration.native_angularSlow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleAcceleration.hessian",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleAcceleration.angularSlow",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleAccelerationCost.radial_hessian_error",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleLeakage.circle_tangential_leakage",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleLeakage.oldTangential",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleShapeStep.nativePosition_tangential",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleShapeStep.physical_shape_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.NativeCircleShapeStep.physical_radial_shape_step",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive_hasDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive_periodic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive_average_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive_contDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_hasDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_periodic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_contDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_average_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_eq_integral",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_hasDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_secondDeriv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_periodic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_average_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_contDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.periodMean",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.periodMean_sub_const",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.centered_average_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.centered_periodic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.centered_contDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.speedSquare_continuous",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.speedSquare_periodic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.speedSquare_contDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.energy_nonneg",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.tangentProfile_hasDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.tangentProfile_derivative_payment",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.tangentProfile_contDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.tangentProfile_periodic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.tangentProfile_average_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.leading_gram_payment",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.centered",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.speedSquare",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.energy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseCompanion.tangentProfile",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseParameter.periodMean_contMDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseParameter.periodicPrimitive_contMDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseParameter.periodicPrimitive_joint_contMDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseParameter.twicePrimitive_joint_contMDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseEnergy.speedSquare_joint_contMDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseEnergy.energy_contMDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseEnergy.tangentProfile_joint_contMDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseEnergy.tangentProfile_contMDiff_at_phase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseEnergy.twicePrimitive_contMDiff_at_phase",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseTransport.periodMean_isometry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseTransport.unitPrimitive_isometry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseTransport.periodicPrimitive_isometry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseTransport.twicePrimitive_isometry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseTransport.speedSquare_isometry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseTransport.energy_isometry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseTransport.tangentProfile_isometry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseTransport.velocity_pair_isometry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseTransport.native_polar_preserves_pulse",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseDebit.withPulseEnergy_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseDebit.withPulseEnergy_isometry",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseDebit.terminal_install_commutes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseDebit.smoothInputs_from_joint_pulse",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseDebit.pulse_leading_payment",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseDebit.withPulseEnergy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindows.profile_smooth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindows.profile_periodic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindows.profile_half_period",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindows.profile_mean_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindows.disjoint_tsupport",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindows.exists_positive",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindows.square_mean_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindows.profile",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_smooth",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_periodic",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_of_no_window",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_of_active_window",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindowAcceleration.only_held_point_on_axis",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindowAcceleration.misses_nonpositive_axis",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration_mean_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.register_disjoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.exists_distinguishing_direction",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.wall_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.active_iff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.normalizedTriple_registerCoordinate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.normalized_separation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.same_owner_of_code",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.public_slot_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.exists_good_window",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.elect_separated_rows",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.Width",
+      "axioms": []
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.register",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.registerCoordinate",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.Raw",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.slot",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.reading",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.Triple",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.Wall",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.wall",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.axisModes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.ElementarySlot",
+      "axioms": []
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.firstSlot",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.MasterSeparationWindow.secondSlot",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindowReserve.abs_profile_le_one",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindowReserve.normalized_rotation_floor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "CriticalEmbedding.Installation.PulseWindowReserve.exists_uniform_reserves",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

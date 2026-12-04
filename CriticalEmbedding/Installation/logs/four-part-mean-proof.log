@@ -1,0 +1,222 @@
+Terminal character means of the one actual four-part H5 tensor
+TerminalFourierData.install constructs scalar phase fields and the residual energy from one real slow map, its integer rows, and material-indexed vector acceleration coefficients. The spatial slots in the leading velocities are actual mvfderiv of the installed potentials.
+The full unseparated polynomials and the product-of-velocities identities hold without election hypotheses. The diagonal tensor identity uses injectivity/no opposites on the nonzero code support of each individual master axis and on the labelled first and second residual harmonics. It includes the common A, terminal ratio, master amplitude, complete site sum, code, masks, and both material covectors.
+A common isometry preserves the full residual Gram polynomial, including coincidences. At a marked point the same statement holds for the actual native polar of two maps under the projection gap below one, using a single isometric inclusion of the weak space into the old normal fibre.
+The ordinary and one-spare pulse terms remain explicit in the four-part identity. Constructing a periodic primitive of the generally non-Fourier pulse with its energy, the physical code election, and derivative errors of spatially varying transport still require separate inputs.
+The fixed export GlobalEmbedding.Paper.planarPeriodicPrimitive_hasDerivAt differentiates Lf(y)=integral(0,1) t*f(t+y) to f(y)-mean(f) for continuous period-one Banach-valued f. planarPeriodicPrimitive_average_zero gives mean(Lf)=0 from mean(f)=0. Applying this twice still needs the actual one-spare pulse acceleration, its zero mean and period conversion, and the differentiated physical companion. No pulse equality is asserted here.
+Independent consumers evaluate an actual composite nonlinear phase, the nonprimitive residual row, and four-mode energy 45/8. Two axes use the same formal triple but disjoint nonzero code supports: global master injectivity fails, yet the separated actual tensor identity still applies.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Installation/FourierMeanDebit.lean
+9fd1edcd504823fe47f61255fdf2e71530e31ff2
+exit 0
+$ git hash-object CriticalEmbedding/Installation/FourPartDebit.lean
+1c69197df2c0994a5b2553be667e91df597126ec
+exit 0
+$ git hash-object CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean
+78d455a77596b52515fb2fa95d6d67ffddec5591
+exit 0
+$ git hash-object CriticalEmbedding/Installation/NativeNaturality.lean
+e4a484cb44d842410bfb50ae10bb39c7336c93c4
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob 1a9d3ef19f1e9128cd6ad975f09c45e5c4e14de5	src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean
+100644 blob 33efc7eb21f4481a24f93f6de1bc74cc7984af56	src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/FourPartMean.lean
+14b4fc735c03d6ac3cafd7620d9a7babedc42eea
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartMean.olean CriticalEmbedding/Installation/FourPartMean.lean
+'CriticalEmbedding.Installation.TerminalFourierData.install_eq_of_preserved_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterPhase_eq_integerRead' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_master_character' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_residual_character' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.installed_residualEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterPhase_material_covector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualPhase_material_covector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterVelocity_eq_site_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_master_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterMean_allPairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterMean_of_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterMean_of_axis_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualVelocity_eq_primitive_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_residual_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualMean_allPairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualMean_of_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.family_eq_terminal_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualGram_isometric_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualGram_nativeChartPolar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.FourPartMean
+
+noncomputable section
+open Manifold
+open scoped BigOperators InnerProductSpace
+open CriticalEmbedding CriticalEmbedding.Installation
+open CriticalEmbedding.Installation.SlowDebit
+open CriticalEmbedding.Installation.TerminalFourierData
+open CriticalEmbedding.Coefficients.Continuation
+
+private abbrev DType := FourPartData Unit Unit (Fin 2) (Fin 2) Unit (E 2)
+
+private def wave : TerminalFourierData (Fin 2) Unit (Fin 2) (E 2) (fun _ => ℝ) where
+  slow x := ![(x 0)^2, (x 1)^2 + 1]
+  primaryU _ := ![1,0]
+  primaryV _ := ![0,1]
+  residualRow _ := ![2,0]
+  cosAccel _ _ := ![1,3]
+  sinAccel _ _ := ![2,4]
+
+private def axes (D : DType) : DType :=
+  {D with modes := Finset.univ, axes := Finset.univ, code := fun i l => if i = l then 1 else 0}
+
+-- Both labels have identical triples of integer rows, but each is active
+-- on only one axis. The physical third potential is the sum of two
+-- nonlinear basic components. The residual uses a nonprimitive row.
+example (D : DType) (x : E 2) :
+    (wave.install D).masterPhase 0 2 x = (x 0)^2 + ((x 1)^2 + 1) ∧
+      (wave.install D).residualPhase () x = 2*(x 0)^2 ∧
+      (wave.install D).residualEnergy () x = 45/8 := by
+  norm_num [install, FourPartData.masterPhase, TerminalFourierData.read, wave, harmonicOrder, dotProduct, Fin.sum_univ_two,
+    Real.norm_eq_abs]
+
+private theorem only_axis (D : DType) (i l : Fin 2) (b : Fin 3)
+    (h : (l,b) ∈ activeMasterLabels (axes D) i) : i = l := by
+  have hc := (Finset.mem_filter.mp h).2
+  by_contra hn
+  exact hc (by simp [axes, hn])
+
+private theorem axis_injective (D : DType) (i : Fin 2) :
+    Set.InjOn wave.masterRow (activeMasterLabels (axes D) i) := by
+  intro ⟨l,b⟩ hl ⟨q,c⟩ hq eq
+  have hl' := only_axis D i l b hl
+  have hq' := only_axis D i q c hq
+  subst l
+  subst q
+  have hinj : ∀ b c : Fin 3, wave.masterRow (0,b) = wave.masterRow (0,c) → b = c := by decide
+  exact Prod.ext rfl (hinj b c eq)
+
+private theorem no_opposites (D : DType) (i : Fin 2) :
+    ∀ l ∈ activeMasterLabels (axes D) i, ∀ q ∈ activeMasterLabels (axes D) i,
+      wave.masterRow l + wave.masterRow q ≠ 0 := by
+  intro ⟨l,b⟩ _ ⟨q,c⟩ _
+  have h : ∀ b c : Fin 3, wave.masterRow (0,b) + wave.masterRow (0,c) ≠ 0 := by decide
+  exact h b c
+
+example (D : DType) :
+    ¬ Set.InjOn wave.masterRow ((axes D).modes ×ˢ (Finset.univ : Finset (Fin 3)) : Finset _) := by
+  intro h
+  have impossible : ((0,0) : Fin 2 × Fin 3) = (1,0) :=
+    h (by simp [axes]) (by simp [axes]) rfl
+  exact (by decide : ((0,0) : Fin 2 × Fin 3) ≠ (1,0)) impossible
+
+-- The separated formula still applies to each actual axis although the
+-- preceding test proves global row injectivity false.
+example (D : DType) (A : ℝ) (i : Fin 2) (x : E 2) (v w : TangentSpace 𝓘(ℝ, E 2) x) :
+    formalTrigMean (wave.masterGram (axes D) A i x v w) =
+      A^2 * ∑ l ∈ (axes D).modes ×ˢ (Finset.univ : Finset (Fin 3)),
+        ((axes D).terminalRatio^2 * (axes D).masterAmplitude^2 / 2) *
+        ((axes D).siteSum i x)^2 * ((axes D).code i l.1)^2 *
+        (mvfderiv 𝓘(ℝ,E 2) ((wave.install (axes D)).masterPhase l.1 l.2) x v *
+         mvfderiv 𝓘(ℝ,E 2) ((wave.install (axes D)).masterPhase l.1 l.2) x w) :=
+  wave.masterMean_of_axis_separation _ _ _ _ _ _ (axis_injective D i) (no_opposites D i)
+
+private def terminalOnly (D : DType) : DType :=
+  {axes D with ordinary := ∅, pulseRatio := 0}
+
+-- One actual four-part tensor whose only active terms are the terminal ones.
+-- The per-axis hypotheses hold while global master injectivity above fails.
+example (D : DType) (A : ℝ) (x : E 2) (v w : TangentSpace 𝓘(ℝ,E 2) x) :
+    (wave.install (terminalOnly D)).family A x v w =
+      formalTrigMean (wave.residualGram (terminalOnly D) A x v w) +
+      ∑ i ∈ (terminalOnly D).axes, formalTrigMean (wave.masterGram (terminalOnly D) A i x v w) := by
+  have hr : ∀ p q : Unit × Fin 2, wave.harmonicRow p = wave.harmonicRow q → p = q := by decide
+  have hro : ∀ p q : Unit × Fin 2, wave.harmonicRow p + wave.harmonicRow q ≠ 0 := by decide
+  have h := wave.family_eq_terminal_means (terminalOnly D) A x v w
+    (fun i _ => axis_injective D i) (fun i _ => no_opposites D i)
+    (fun {p} _ {q} _ h => hr p q h) (fun p _ q _ => hro p q)
+  simpa [terminalOnly] using h
+
+#print axioms TerminalFourierData.physical_master_character
+#print axioms TerminalFourierData.masterPhase_material_covector
+#print axioms TerminalFourierData.physical_master_gram
+#print axioms TerminalFourierData.physical_residual_gram
+#print axioms TerminalFourierData.family_eq_terminal_means
+#print axioms TerminalFourierData.residualGram_isometric_transport
+#print axioms TerminalFourierData.residualGram_nativeChartPolar
+-- stdin ends
+'CriticalEmbedding.Installation.TerminalFourierData.physical_master_character' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterPhase_material_covector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_master_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_residual_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.family_eq_terminal_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualGram_isometric_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualGram_nativeChartPolar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

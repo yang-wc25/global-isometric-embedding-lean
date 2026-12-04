@@ -1,0 +1,202 @@
+Old and master harmonic separation in one actual common numerical election
+A short list of original rows is embedded into a full minor of the same integer matrix. The required extensions follow from floor(n/20) <= 2*n in the first available batch and a permutation of all 4*n actual labels. For n>=40 two distinct rows are independent over Z. Every nonzero signed harmonic then remembers both its original label and its order; no modulo-prime test or material derivative substitutes for integer row independence.
+The actual master elementary array is read in each physical subregister using zero extension. The exact comparison identity includes the common denominator within that master and the third public sum. The upstream election returns the original open-window membership, all exact named-template identities, the same integer matrices, and the shift test. Actual master separation follows when W enforces the per-axis noncollision tests; arbitrary W does not enforce these tests.
+Consumer: n=40, both batches of 80 labels, actual nonempty open window 0<u<v, real seed (1,2), actual commonNumericalElection and all signed collisions tested via the producer. Separate zero-master construction demonstrates the missing master noncollision implication when window restrictions are absent.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Installation/FourPartMeanInitialGraph.lean
+5ff9fa813fd934be3fff972ce2a4b04b5a383748
+exit 0
+$ git hash-object CriticalEmbedding/Coefficients/Continuation/CommonNumericalElection.lean
+96336fab3d17cac216b4a51202dea94411fd9870
+exit 0
+$ git hash-object CriticalEmbedding/Coefficients/Continuation/MasterTemplateElection.lean
+3afeb88250a1530d97c1443b812674e28dddb345
+exit 0
+$ git hash-object CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean
+491191b34b246c7c1245f380a6369b26dc47acf4
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Logic/Equiv/Fintype.lean Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean Mathlib/LinearAlgebra/LinearIndependent/Lemmas.lean
+100644 blob 79cd963f2d18ce62bfd89645d9d142209a20e529	Mathlib/LinearAlgebra/LinearIndependent/Lemmas.lean
+100644 blob 1c51151d114eb9c0cd40f0f640167585f42e1fe6	Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean
+100644 blob c4d1d3056a409379ba0c6f809c04432e175c4997	Mathlib/Logic/Equiv/Fintype.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/ElectedHarmonics.lean
+3e5d06f1a23907ce38bc565e22a6b7b8c1d6b0fd
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/ElectedHarmonics.olean CriticalEmbedding/Installation/ElectedHarmonics.lean
+'CriticalEmbedding.Installation.ElectedHarmonics.oldRows_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.oldRow_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.oldRow_pair_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.signedHarmonic_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.oldHarmonics_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.extendRegister_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.normalizedTriple_elected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.rowSeparation_of_normalized_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.with_common_election' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.ElectedHarmonics
+
+noncomputable section
+open Set Matrix
+open CriticalEmbedding.Installation CriticalEmbedding.Coefficients.Continuation
+open CriticalEmbedding.Installation.ElectedHarmonics
+open scoped BigOperators
+
+private abbrev R := OldLabel 40
+private abbrev P := Register 40
+private abbrev Row (_ : Unit) := Fin 2
+private abbrev Axis (_ : Unit) := Fin 1
+private abbrev Name (_ : Unit) := Fin 1
+private abbrev Window := OldRealArray 40 × MasterRealArrays Row Name Axis × ℝ
+
+private def template : (m : Unit) → Matrix (Name m) (Row m) ℚ := fun _ _ _ => 1
+private def reg (_ : Unit) : Fin 1 ↪ P := Fin.castLEEmb (by decide)
+private def base : TerminalFourierData P R Unit Unit (fun _ => ℝ) where
+  slow _ _ := 0
+  primaryU _ _ := 0
+  primaryV _ _ := 0
+  residualRow _ _ := 0
+  cosAccel _ _ _ := 1
+  sinAccel _ _ _ := 2
+
+private def D : SlowDebit.FourPartData Unit R Unit Unit Unit Unit where
+  ordinary := ∅
+  residual := Finset.univ
+  axes := Finset.univ
+  modes := Finset.univ
+  sites _ := Finset.univ
+  ordinaryRatio _ := 1
+  pulseRatio := 1
+  terminalRatio := 1
+  masterAmplitude := 1
+  ordinaryWeight _ _ := 1
+  ordinaryPhase _ _ := 0
+  pulseAmplitude _ := 0
+  pulseEnergy _ := 0
+  pulsePhase _ := 0
+  residualMask _ _ := 1
+  residualEnergy _ _ := 0
+  residualPhase _ _ := 0
+  cutoff _ _ := 1
+  code _ _ := 1
+  primaryU _ _ := 0
+  primaryV _ _ := 0
+
+private def W : Set Window := {w | 0 < w.2.1.1 () (0,0) ∧ w.2.1.1 () (0,0) < w.2.1.1 () (1,0)}
+
+private theorem openW : IsOpen W := by
+  have c (k : Fin 2) : Continuous (fun w : Window => w.2.1.1 () (k,0)) := by fun_prop
+  exact (isOpen_lt continuous_const (c 0)).inter (isOpen_lt (c 0) (c 1))
+
+private theorem seed : HasNumericalSeed 40 template W := by
+  refine ⟨0, (fun _ q => if q.1 = 0 then 1 else 2), 0, ?_⟩
+  norm_num [W]
+
+-- Keep the comparison array and the physical integer matrix from this
+-- actual election; all 160 original row labels occur in the installed debit.
+example :
+    ∃ (A : Matrix R P ℤ) (a : ∀ m, Row m × Axis m → ℤ) (b : ∀ m, Matrix (Name m) (Axis m) ℤ),
+    ElectedOldRowTests 40 A ∧ (∀ j, b () 0 j = a () (0,j) + a () (1,j)) ∧
+    (withElectedRows base (fun _ => ()) (fun _ => 0) (fun _ => 1) reg A a).RowSeparation D ∧
+    (-5 : ℤ) • A (Sum.inl 0) ≠ (9 : ℤ) • A (Sum.inr 0) := by
+  let e := commonNumericalElection (n := 40) (D := Fin 0) (by decide) template W openW seed
+    (fun _ => 1) (fun _ => 0) (fun d => Fin.elim0 d)
+  obtain ⟨_,_,A,N,a,b,_,_,_,hA,hN,_,hexact,_,_,inject,_,_,hsep⟩ :=
+    with_common_election (by decide : 40 ≤ 40) template W _ _ e base D
+      (fun _ => ()) (fun _ => 0) (fun _ => 1) reg
+  refine ⟨A,a,b,hA,?_,hsep (fun _ _ _ _ _ _ => rfl) ?_,?_⟩
+  · intro j
+    have eq := hexact () 0 j
+    simp [template, Fin.sum_univ_two, ← add_div] at eq
+    have hden : (N () : ℚ) ≠ 0 := by exact_mod_cast (hN ()).1.ne'
+    exact_mod_cast (div_left_inj' hden).mp eq
+  · intro w hw i _
+    let u := w.2.1.1 () (0,0)
+    let v := w.2.1.1 () (1,0)
+    change 0 < u ∧ u < v at hw
+    let f := normalizedTriple (n := 40) (fun _ : Unit => ())
+      (fun _ => (0 : Fin 2)) (fun _ => (1 : Fin 2)) reg w.2.1.1
+    have val (k : Fin 3) : f ((),k) (reg () 0) = ![u,v,u+v] k := by
+      fin_cases k <;> simp [f, normalizedTriple, extendRegister_apply, u, v]
+    change Set.InjOn f _ ∧ _
+    constructor
+    · rintro ⟨⟨⟩,k⟩ _ ⟨⟨⟩,l⟩ _ eq
+      have h := congrFun eq (reg () 0)
+      rw [val, val] at h
+      fin_cases k <;> fin_cases l <;> norm_num at h ⊢ <;> linarith [hw.1,hw.2]
+    · rintro ⟨⟨⟩,k⟩ _ ⟨⟨⟩,l⟩ _ eq
+      have h : f ((),k) (reg () 0) + f ((),l) (reg () 0) = 0 := congrFun eq _
+      rw [val,val] at h
+      fin_cases k <;> fin_cases l <;> norm_num at h <;> linarith [hw.1,hw.2]
+  · intro eq
+    have pair := @inject (Sum.inl 0, ⟨-5, by decide⟩) (Sum.inr 0, ⟨9, by decide⟩) eq
+    cases pair
+
+-- The common-election type permits the unfiltered full window. Preserve
+-- its old row tests but take zero master elementary/named rows: the
+-- missing per-axis master test is visible even though the old tests pass.
+example :
+    ∃ A : Matrix R P ℤ, ElectedOldRowTests 40 A ∧
+      (∀ (m : Unit) (i : Name m) (_j : Axis m),
+        (0 : ℚ) = ∑ k : Row m, template m i k * 0) ∧
+      ¬ (withElectedRows (Row := Row) base (fun _ => ()) (fun _ => 0) (fun _ => 1) reg A 0).RowSeparation D := by
+  have hzero : HasNumericalSeed 40 template (Set.univ : Set Window) := ⟨0,0,0,Set.mem_univ _⟩
+  obtain ⟨_,_,A,_,_,_,_,_,_,hA,_⟩ :=
+    commonNumericalElection (n := 40) (D := Fin 0) (by decide) template Set.univ isOpen_univ hzero
+      (fun _ => 1) (fun _ => 0) (fun d => Fin.elim0 d)
+  refine ⟨A,hA,by simp,?_⟩
+  intro h
+  have active : ((), (0 : Fin 3)) ∈ TerminalFourierData.activeMasterLabels D () := by
+    simp [TerminalFourierData.activeMasterLabels,D]
+  have contra := h.masterOpp () (by simp [D]) _ active _ active
+  apply contra
+  funext j
+  cases he : Function.partialInv (reg ()) j <;>
+    simp [TerminalFourierData.masterRow,withElectedRows,extendRegister,he]
+
+#print axioms oldRows_independent
+#print axioms signedHarmonic_injective
+#print axioms with_common_election
+-- stdin ends
+'CriticalEmbedding.Installation.ElectedHarmonics.oldRows_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.signedHarmonic_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ElectedHarmonics.with_common_election' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

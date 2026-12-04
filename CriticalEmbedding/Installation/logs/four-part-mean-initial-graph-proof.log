@@ -1,0 +1,153 @@
+A single reserved metric and horizontal approximate graph for the actual terminal formal means
+Regularity of the installed data is produced from the retained ordinary and pulse scalar functions, actual masks and site cutoffs, the smooth real slow map, and the two true coefficient sections measured in a common ambient Hilbert space. An isometric inclusion of each weak fibre gives the smooth squared norms; no normal frame is assumed.
+The independent metric selects the same height, positive height factor, g-prime, physical cover and first-jet class in the upstream initial graph. Once the installed data are fixed, one relative bound precedes the supplied H2 realization and contract. The same actual F,u,eta work at every finite grade, and for every optional change preserving all the weighted profile energies.
+Independent consumers instantiate nonconstant smooth acceleration data while permitting arbitrary discarded terminal placeholders. A distinct consumer destructures the actual geometric result and applies the same u and strictly smaller H2 error bound after exchanging sine and cosine coefficient sections at all material points.
+The actual horizontal C1 realization and its approximation contract, the elected noncollision data and the separate one-spare pulse source remain inputs. This does not construct the global embedding endpoint.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Installation/FourPartMean.lean
+14b4fc735c03d6ac3cafd7620d9a7babedc42eea
+exit 0
+$ git hash-object CriticalEmbedding/Installation/FourPartInitialGraph.lean
+e8613ee59e010fd82a709213d5e3b01413633d81
+exit 0
+$ git hash-object CriticalEmbedding/Installation/FourPartDebit.lean
+1c69197df2c0994a5b2553be667e91df597126ec
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Analysis/InnerProductSpace/Calculus.lean
+100644 blob b2ac14b78f36d421322bbc5173b7da6747163538	Mathlib/Analysis/InnerProductSpace/Calculus.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/FourPartMeanInitialGraph.lean
+5ff9fa813fd934be3fff972ce2a4b04b5a383748
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartMeanInitialGraph.olean CriticalEmbedding/Installation/FourPartMeanInitialGraph.lean
+'CriticalEmbedding.Installation.TerminalFourierData.install_smooth_of_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.family_apply_eq_meanValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.meanValue_eq_of_preserved_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_initialGraph_for_terminal_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.FourPartMeanInitialGraph
+
+noncomputable section
+open Bundle Manifold Topology Set GlobalEmbedding.Paper
+open scoped BigOperators InnerProductSpace ContDiff
+open CriticalEmbedding CriticalEmbedding.Installation CriticalEmbedding.Installation.SlowDebit
+
+-- No smoothness is assumed for the template's discarded phase or energy.
+private def template {M : Type*} (junk : M → ℝ) : FourPartData Unit Unit Unit Unit Unit M where
+  ordinary := ∅
+  residual := {()}
+  axes := ∅
+  modes := ∅
+  sites _ := ∅
+  ordinaryRatio _ := 1
+  pulseRatio := 1
+  terminalRatio := 2
+  masterAmplitude := 3
+  ordinaryWeight _ _ := 1
+  ordinaryPhase _ _ := 0
+  pulseAmplitude _ := 0
+  pulseEnergy _ := 0
+  pulsePhase _ := 0
+  residualMask _ _ := 1
+  residualEnergy _ := junk
+  residualPhase _ := junk
+  cutoff _ _ := 0
+  code _ _ := 1
+  primaryU _ := junk
+  primaryV _ := junk
+
+private def variation {M : Type*} (φ : M → ℝ) : TerminalFourierData Unit Unit Unit M (fun _ => ℝ) where
+  slow _ _ := 0
+  primaryU _ _ := 1
+  primaryV _ _ := 2
+  residualRow _ _ := 1
+  cosAccel _ x _ := φ x
+  sinAccel _ x _ := φ x ^ 2 + 1
+
+example {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    (φ junk : M → ℝ) (hφ : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ φ) :
+    ((variation φ).install (template junk)).Smooth (n := n) := by
+  apply TerminalFourierData.install_smooth_of_inputs _ _ (fun _ => LinearIsometry.id)
+  refine ⟨fun _ _ => contMDiff_const, fun _ _ => contMDiff_const, contMDiff_const,
+    contMDiff_const, contMDiff_const, fun _ _ => contMDiff_const,
+    fun _ _ _ _ => contMDiff_const, contMDiff_const, fun _ _ _ => hφ, ?_⟩
+  intro j hj a
+  exact (hφ.pow 2).add contMDiff_const
+
+-- Project the genuine initial-graph theorem down to a common reserve
+-- metric and the one selected u. Swap the two acceleration coefficients
+-- after u is selected, preserving the prescribed energy at every point.
+example {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+    (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    ∃ b : M → E (2*n+1), ∃ δ > (0:ℝ), ∃ g' : Reference.Draft.Metric n M,
+      (∀ x v w, g'.inner x v w =
+        g.inner x v w - δ^2*inducedMetric (I := 𝓘(ℝ,E n)) b x v w) ∧
+      ∀ (T : TerminalFourierData Unit Unit Unit M (fun _ => ℝ))
+        (D : FourPartData Unit Unit Unit Unit Unit M),
+        T.SmoothInputs D (n := n) (fun _ => LinearIsometry.id) → T.RowSeparation D →
+        ∀ f : M → E (2*n-1), Reference.Draft.c1Realizes g' f →
+          Reference.Draft.approximationContract g' f →
+        ∃ A₀ > (0:ℝ), ∀ A : ℝ, 0 < A → A < A₀ →
+        ∃ η > (0:ℝ), η ≤ 1/4 ∧ ∃ u : M → E (2*n-1),
+          ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ u ∧
+          (∀ x v w, originalResidual g (initialCriticalGraph hn δ u b) x v w =
+            g'.inner x v w - inducedMetric (I := 𝓘(ℝ,E n)) u x v w) ∧
+          ∀ x v, v ≠ 0 →
+            let T' := { T with cosAccel := T.sinAccel, sinAccel := T.cosAccel }
+            let err := originalResidual g (initialCriticalGraph hn δ u b) x v v - T'.meanValue D A x v v
+            0 < err ∧ err < η*g'.inner x v v ∧ err < η*g.inner x v v := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨b, _, _, _, δ, hδ, g', _, _, _, _, hb, _, _, _, _, _, _, _, _, _, _, _, _, _, chooseData⟩ :=
+    exists_initialGraph_for_terminal_means hn g
+  refine ⟨b, δ, hδ, g', hb, ?_⟩
+  intro T D hs hsep f hf hc
+  obtain ⟨_, _, _, chooseMap⟩ := chooseData Unit Unit Unit Unit Unit Unit (fun _ => ℝ) ℝ T D
+    (fun _ => LinearIsometry.id) hs hsep
+  obtain ⟨A₀, _, ha, _, pick⟩ := chooseMap f hf hc
+  refine ⟨A₀, ha, ?_⟩
+  intro A hA hsmall
+  obtain ⟨η, hη, hηs, u, hu, _, _, _, _, _, hr, _, optional, _, _⟩ :=
+    pick A hA hsmall 1 1 zero_lt_one zero_lt_one
+  refine ⟨η, hη, hηs, u, hu, hr, optional T.sinAccel T.cosAccel ?_⟩
+  intro j x
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [add_comm (‖T.sinAccel j x i‖^2)]
+
+#print axioms TerminalFourierData.install_smooth_of_inputs
+#print axioms TerminalFourierData.meanValue_eq_of_preserved_energy
+#print axioms exists_initialGraph_for_terminal_means
+-- stdin ends
+'CriticalEmbedding.Installation.TerminalFourierData.install_smooth_of_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.meanValue_eq_of_preserved_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_initialGraph_for_terminal_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

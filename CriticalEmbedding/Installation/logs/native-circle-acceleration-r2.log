@@ -1,0 +1,33 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativeCircleAcceleration"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:55:14.741588+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleAcceleration.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean:53:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fun y => (a • fun y => (fderiv ℝ E y) w) y + ((fun y => (fderiv ℝ a y) w) • E) y) x
+in the target expression
+  (fderiv ℝ (fun y => a y • (fderiv ℝ E y) w + (fderiv ℝ a y) w • E y) x) v =
+    hessian a x v w • E x + (fderiv ℝ a x) w • (fderiv ℝ E x) v + (fderiv ℝ a x) v • (fderiv ℝ E x) w +
+      a x • hessian E x v w
+
+n : ℕ
+G : Type u_1
+inst✝¹ : NormedAddCommGroup G
+inst✝ : NormedSpace ℝ G
+a : D → ℝ
+E : D → G
+O : Set D
+hO : IsOpen O
+ha : ContDiffOn ℝ 2 a O
+hE : ContDiffOn ℝ 2 E O
+x v w : D
+hx : x ∈ O
+hsa : DifferentiableAt ℝ (fderiv ℝ a) x
+hsE : DifferentiableAt ℝ (fderiv ℝ E) x
+hnear : (fun y => (fderiv ℝ (fun z => a z • E z) y) w) =ᶠ[𝓝 x] fun y => a y • (fderiv ℝ E y) w + (fderiv ℝ a y) w • E y
+hz : ContDiffOn ℝ 2 (fun z => a z • E z) O
+⊢ (fderiv ℝ (fun y => a y • (fderiv ℝ E y) w + (fderiv ℝ a y) w • E y) x) v =
+    hessian a x v w • E x + (fderiv ℝ a x) w • (fderiv ℝ E x) v + (fderiv ℝ a x) v • (fderiv ℝ E x) w +
+      a x • hessian E x v w
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeCircleAcceleration", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean", "source_blob": "d4b66f43f6392e9bd13584085a225bf33f879eba", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleAcceleration.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean"], "exit": 1, "seconds": 7.284}

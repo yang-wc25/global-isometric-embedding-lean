@@ -1,0 +1,24 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 f947e264e9b6ce51ff86e61a766fef47c9ecde00822eb7b17b8440e8a6484a36 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAcceleration.lean
+SHA256 879fa8925ef70eb21d7d04bdc0eec7c0ab8001696f0939a3794243a8b8ae8e7a /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-acceleration-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-acceleration-consumer.lean"]
+'CriticalEmbedding.Installation.NativeCircleAcceleration.hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleAcceleration.hessian_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleAcceleration.angularSlow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleAcceleration.circle_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleAcceleration.nativePhase_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleAcceleration.native_angularSlow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

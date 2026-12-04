@@ -1,0 +1,86 @@
+{
+  "LEAN_PATH": "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "records": [
+    {
+      "module": "GlobalEmbedding.Paper.PlanarPeriodOneCalculus",
+      "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean",
+      "source_blob": "ef444c23c2e14e1f494275484d7ae4242920489c",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.olean",
+        "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.147
+    },
+    {
+      "module": "GlobalEmbedding.Paper.MatrixSmoothCompactParameterIntegral",
+      "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean",
+      "source_blob": "00041e55b5f1b47e4ccc1b8c05efe9d97ec3ab8c",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.olean",
+        "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/MatrixSmoothCompactParameterIntegral.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.727
+    },
+    {
+      "module": "GlobalEmbedding.Paper.MatrixManifoldCompactParameterIntegral",
+      "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean",
+      "source_blob": "f328f16487e368f9fe1883da33227a01cb7d9db1",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.olean",
+        "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/MatrixManifoldCompactParameterIntegral.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.074
+    },
+    {
+      "module": "GlobalEmbedding.Paper.PlanarOrbitPrimitive",
+      "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean",
+      "source_blob": "33efc7eb21f4481a24f93f6de1bc74cc7984af56",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/PlanarOrbitPrimitive.olean",
+        "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/PlanarOrbitPrimitive.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.441
+    },
+    {
+      "module": "CriticalEmbedding.Installation.PulsePrimitive",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitive.lean",
+      "source_blob": "ff93eff1a016079b80df32b265498337f24c4509",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulsePrimitive.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitive.lean"
+      ],
+      "exit": 1,
+      "seconds": 3.27
+    }
+  ]
+}

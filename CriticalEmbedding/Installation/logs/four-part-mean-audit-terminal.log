@@ -1,0 +1,81 @@
+2026-12-04 22:49:25.579803+00:00 waiting
+2026-12-04 22:51:31.302254+00:00 acquired
+producer source sha256 a82c204e6b57c41205ca55159d36af2ef6f2040a71149a2270cf9edb1d3aac7b
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.FourPartMean
+import CriticalEmbedding.Installation.FourPartInitialGraph
+set_option autoImplicit false
+noncomputable section
+open Manifold Bundle Set Topology GlobalEmbedding.Paper
+open scoped BigOperators ContDiff Manifold
+namespace CriticalEmbedding.Installation.MeanAudit
+open SlowDebit
+
+theorem same_row_ordered_pairs (p q r s : ℝ) :
+    formalTrigMean (trigGramCoefficients Finset.univ (fun _ : Fin 2 => (1 : ℤ))
+      (fun _ => (0:ℝ)) ![p,q] (fun _ => (0:ℝ)) ![r,s]) = (p+q)*(r+s)/2 := by
+  rw [formalTrigMean_gram]
+  norm_num [Fin.sum_univ_two,Real.inner_apply]
+  ring
+
+theorem opposite_row_ordered_pairs (p q r s : ℝ) :
+    formalTrigMean (trigGramCoefficients Finset.univ ![(1:ℤ),-1]
+      (fun _ => (0:ℝ)) ![p,q] (fun _ => (0:ℝ)) ![r,s]) = (p-q)*(r-s)/2 := by
+  rw [formalTrigMean_gram]
+  norm_num [Fin.sum_univ_two,Real.inner_apply]
+  ring
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+
+set_option maxHeartbeats 900000 in
+set_option synthInstance.maxHeartbeats 180000 in
+theorem same_reserved_graph_all_equal_energies (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M), 0 < δ ∧
+    (∀ x v w, g'.inner x v w = g.inner x v w - δ^2 * inducedMetric (I := 𝓘(ℝ,E n)) b x v w) ∧
+    ∀ (Ord R I L S P : Type*) [Fintype P] (V : M → Type*) [∀ x, NormedAddCommGroup (V x)]
+      (T : TerminalFourierData P R L M V) (D : FourPartData Ord R I L S M),
+      (T.install D).Smooth (n := n) → ∃ price > (0:ℝ),
+      (∀ A x v, |(T.install D).family A x v v| ≤ price*A^2*g'.inner x v v) ∧
+      ∀ f : M → E (2*n-1), Reference.Draft.c1Realizes g' f →
+        Reference.Draft.approximationContract g' f →
+      ∃ A > (0:ℝ), ∃ η > (0:ℝ), ∃ u : M → E (2*n-1), IsEmbedding (initialCriticalGraph hn δ u b) ∧
+        ∀ (C B : (j : R) → (x : M) → Fin 2 → V x),
+        (∀ j x, (∑ i : Fin 2, (‖C j x i‖^2 + ‖B j x i‖^2)/(TerminalFourierData.harmonicOrder i : ℝ)^2) =
+          ∑ i : Fin 2, (‖T.cosAccel j x i‖^2 + ‖T.sinAccel j x i‖^2)/(TerminalFourierData.harmonicOrder i : ℝ)^2) →
+        ∀ x v, v ≠ 0 →
+          let T' := ({T with cosAccel := C, sinAccel := B} : TerminalFourierData P R L M V)
+          let err := originalResidual g (initialCriticalGraph hn δ u b) x v v - (T'.install D).family A x v v
+          0 < err ∧ err < η*g'.inner x v v ∧ err < η*g.inner x v v := by
+  obtain ⟨b,_,_,_,δ,hδ,g',_,_,_,_,hbase,_,_,_,_,_,_,_,_,_,_,_,_,_,hmenu⟩ :=
+    exists_initialGraph_for_fourPartDebit hn g
+  refine ⟨b,δ,g',hδ,hbase,?_⟩
+  intro Ord R I L S P hP V hV T D hs
+  obtain ⟨price,hprice,hfamily,hH2⟩ := hmenu Ord R I L S (T.install D) hs
+  refine ⟨price,hprice,fun A => (hfamily A).2,?_⟩
+  intro f hf2 hcontract
+  obtain ⟨A₀,_,h₀,_,hpick⟩ := hH2 f hf2 hcontract
+  have hA : 0 < A₀/2 := by linarith
+  obtain ⟨η,hη,_,u,_,_,_,hemb,_,_,_,herr,_,_⟩ :=
+    hpick (A₀/2) hA (by linarith) 1 1 zero_lt_one zero_lt_one
+  refine ⟨A₀/2,hA,η,hη,u,hemb,?_⟩
+  intro C B henergy x v hv
+  dsimp only
+  rw [T.install_eq_of_preserved_energy D C B henergy]
+  exact herr x v hv
+
+#print axioms same_row_ordered_pairs
+#print axioms opposite_row_ordered_pairs
+#print axioms same_reserved_graph_all_equal_energies
+end CriticalEmbedding.Installation.MeanAudit
+'CriticalEmbedding.Installation.MeanAudit.same_row_ordered_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MeanAudit.opposite_row_ordered_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MeanAudit.same_reserved_graph_all_equal_energies' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 0

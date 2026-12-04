@@ -1,0 +1,372 @@
+2026-12-04 22:58:32.226676+00:00 waiting
+2026-12-04 22:58:32.228474+00:00 acquired
+producer source sha256 5d259c4ad45e733394e1122171ffd6e4c3ea8b859c8515e491457997f2f78bea
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseCompanion
+set_option autoImplicit false
+noncomputable section
+open Filter MeasureTheory Set
+open scoped Topology ContDiff
+namespace CriticalEmbedding.Installation.PulseAudit
+open PulsePrimitive PulseCompanion
+def K (θ : ℝ) : ℝ := Real.sin (Real.sin θ)
+def T : ℝ := 2*Real.pi
+theorem hT : 0 < T := by unfold T; positivity
+theorem smooth : ContDiff ℝ ∞ K := contDiff_sin.comp contDiff_sin
+theorem per : Function.Periodic K T := by
+  intro x
+  simp [K,T,Real.sin_add_two_pi]
+theorem mean0 : periodMean T K = 0 := by
+  let f (t : ℝ) := K (T*t)
+  have href (x : ℝ) : f (1-x) = -f x := by
+    have h : T*(1-x) = 2*Real.pi-T*x := by unfold T; ring
+    simp [f,K,h,Real.sin_sub]
+  have h := intervalIntegral.integral_comp_sub_left (a:=0) (b:=1) f 1
+  simp only [href, intervalIntegral.integral_neg, sub_self, sub_zero] at h
+  change (∫ t in (0:ℝ)..1, f t) = 0
+  linarith
+theorem positivity_at (θ : ℝ) (hθ : θ = Real.pi/2) : 0 < K θ := by
+  subst θ
+  rw [K,Real.sin_pi_div_two]
+  exact Real.sin_pos_of_pos_of_lt_pi zero_lt_one (by linarith [Real.pi_gt_three])
+theorem physical_factor_and_two_derivatives (θ : ℝ) :
+    periodicPrimitive T K θ = T * ∫ t in (0:ℝ)..1, t * K (T*t+θ) ∧
+    HasDerivAt (twicePrimitive T K) (periodicPrimitive T K θ) θ ∧
+    HasDerivAt (deriv (twicePrimitive T K)) (K θ) θ ∧
+    Function.Periodic (twicePrimitive T K) T ∧ periodMean T (twicePrimitive T K) = 0 ∧
+    ContDiff ℝ ∞ (twicePrimitive T K) := by
+  refine ⟨periodicPrimitive_eq_integral T hT.ne' K θ,
+    twicePrimitive_hasDerivAt T hT.ne' K smooth.continuous per mean0 θ,
+    twicePrimitive_secondDeriv T hT.ne' K smooth.continuous per mean0 θ,
+    twicePrimitive_periodic T hT.ne' K per,
+    twicePrimitive_average_zero T hT.ne' K smooth.continuous per mean0,
+    twicePrimitive_contDiff T K smooth⟩
+
+theorem actual_energy_pos : 0 < energy T K := by
+  let U := periodicPrimitive T K
+  have hn : ∃ y ∈ Ioo (0:ℝ) T, U y ≠ 0 := by
+    by_contra! hall
+    have hx : Real.pi/2 ∈ Ioo (0:ℝ) T := by
+      constructor <;> unfold T <;> linarith [Real.pi_pos]
+    have heq : U =ᶠ[𝓝 (Real.pi/2)] (fun _ => 0) :=
+      (isOpen_Ioo.mem_nhds hx).mono fun y hy => hall y hy
+    have hd := (periodicPrimitive_hasDerivAt T hT.ne' K smooth.continuous per (Real.pi/2)).deriv
+    change deriv U (Real.pi/2) = _ at hd
+    rw [heq.deriv_eq,deriv_const,mean0,sub_zero] at hd
+    linarith [positivity_at _ rfl]
+  obtain ⟨y,hy,hu⟩ := hn
+  apply intervalIntegral.integral_pos zero_lt_one
+    ((speedSquare_continuous T hT.ne' K smooth.continuous per).comp (continuous_const.mul continuous_id)).continuousOn
+    (fun _ _ => sq_nonneg _)
+  refine ⟨y/T,⟨(div_pos hy.1 hT).le, (div_le_one hT).mpr hy.2.le⟩, ?_⟩
+  have ht : T*(y/T)=y := by field_simp
+  simp only [ht,speedSquare]
+  exact sq_pos_of_pos (norm_pos_iff.mpr hu)
+theorem nonlinear_mixed_payment (μ a θ : ℝ) :
+    inner ℝ ((μ*a*2) • deriv (twicePrimitive T K) θ)
+      ((μ*a*(-3)) • deriv (twicePrimitive T K) θ) +
+      (2*μ^2*deriv (tangentProfile T K a) θ)*2*(-3) = -6*μ^2*a^2*energy T K := by
+  rw [(twicePrimitive_hasDerivAt T hT.ne' K smooth.continuous per mean0 θ).deriv,
+    leading_gram_payment T hT.ne' K smooth.continuous per a μ θ 2 (-3)]
+  ring
+#print axioms mean0
+#print axioms physical_factor_and_two_derivatives
+#print axioms actual_energy_pos
+#print axioms nonlinear_mixed_payment
+end CriticalEmbedding.Installation.PulseAudit
+<stdin>:11:35: error(lean.unknownIdentifier): Unknown identifier `contDiff_sin.comp`
+<stdin>:27:63: error(lean.unknownIdentifier): Unknown constant `Real.pi_gt_three`
+<stdin>:46:29: error: Tactic `unfold` failed to unfold `T` in
+  0 < Real.pi / 2
+<stdin>:48:6: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds isOpen_Ioo hx
+has type `(𝓝 (Real.pi / 2)).1 (Ioo 0 T)` which does not have the necessary form.
+<stdin>:58:25: error: unsolved goals
+U : ℝ → ℝ := periodicPrimitive T K
+y : ℝ
+hy : y ∈ Ioo 0 T
+hu : U y ≠ 0
+⊢ T * y / T = y
+<stdin>:59:2: error: `simp` made no progress
+'CriticalEmbedding.Installation.PulseAudit.mean0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseAudit.physical_factor_and_two_derivatives' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseAudit.actual_energy_pos' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseAudit.nonlinear_mixed_payment' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 22:59:03.234003+00:00 waiting
+2026-12-04 22:59:03.234106+00:00 acquired
+producer source sha256 5d259c4ad45e733394e1122171ffd6e4c3ea8b859c8515e491457997f2f78bea
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseCompanion
+import Mathlib.Analysis.Real.Pi.Bounds
+set_option autoImplicit false
+noncomputable section
+open Filter MeasureTheory Set
+open scoped Topology ContDiff
+namespace CriticalEmbedding.Installation.PulseAudit
+open PulsePrimitive PulseCompanion
+def K (θ : ℝ) : ℝ := Real.sin (Real.sin θ)
+def T : ℝ := 2*Real.pi
+theorem hT : 0 < T := by unfold T; positivity
+theorem smooth : ContDiff ℝ ∞ K := Real.contDiff_sin.comp Real.contDiff_sin
+theorem per : Function.Periodic K T := by
+  intro x
+  simp [K,T,Real.sin_add_two_pi]
+theorem mean0 : periodMean T K = 0 := by
+  let f (t : ℝ) := K (T*t)
+  have href (x : ℝ) : f (1-x) = -f x := by
+    have h : T*(1-x) = 2*Real.pi-T*x := by unfold T; ring
+    simp [f,K,h,Real.sin_sub]
+  have h := intervalIntegral.integral_comp_sub_left (a:=0) (b:=1) f 1
+  simp only [href, intervalIntegral.integral_neg, sub_self, sub_zero] at h
+  change (∫ t in (0:ℝ)..1, f t) = 0
+  linarith
+theorem positivity_at (θ : ℝ) (hθ : θ = Real.pi/2) : 0 < K θ := by
+  subst θ
+  rw [K,Real.sin_pi_div_two]
+  exact Real.sin_pos_of_pos_of_lt_pi zero_lt_one (by linarith [Real.pi_gt_three])
+theorem physical_factor_and_two_derivatives (θ : ℝ) :
+    periodicPrimitive T K θ = T * ∫ t in (0:ℝ)..1, t * K (T*t+θ) ∧
+    HasDerivAt (twicePrimitive T K) (periodicPrimitive T K θ) θ ∧
+    HasDerivAt (deriv (twicePrimitive T K)) (K θ) θ ∧
+    Function.Periodic (twicePrimitive T K) T ∧ periodMean T (twicePrimitive T K) = 0 ∧
+    ContDiff ℝ ∞ (twicePrimitive T K) := by
+  refine ⟨periodicPrimitive_eq_integral T hT.ne' K θ,
+    twicePrimitive_hasDerivAt T hT.ne' K smooth.continuous per mean0 θ,
+    twicePrimitive_secondDeriv T hT.ne' K smooth.continuous per mean0 θ,
+    twicePrimitive_periodic T hT.ne' K per,
+    twicePrimitive_average_zero T hT.ne' K smooth.continuous per mean0,
+    twicePrimitive_contDiff T K smooth⟩
+
+theorem actual_energy_pos : 0 < energy T K := by
+  let U := periodicPrimitive T K
+  have hn : ∃ y ∈ Ioo (0:ℝ) T, U y ≠ 0 := by
+    by_contra! hall
+    have hx : Real.pi/2 ∈ Ioo (0:ℝ) T := by
+      constructor <;> dsimp [T] <;> linarith [Real.pi_pos]
+    have heq : U =ᶠ[𝓝 (Real.pi/2)] (fun _ => 0) := by
+      filter_upwards [isOpen_Ioo.mem_nhds hx] with z hz
+      exact hall z hz
+    have hd := (periodicPrimitive_hasDerivAt T hT.ne' K smooth.continuous per (Real.pi/2)).deriv
+    change deriv U (Real.pi/2) = _ at hd
+    rw [heq.deriv_eq,deriv_const,mean0,sub_zero] at hd
+    linarith [positivity_at _ rfl]
+  obtain ⟨y,hy,hu⟩ := hn
+  apply intervalIntegral.integral_pos zero_lt_one
+    ((speedSquare_continuous T hT.ne' K smooth.continuous per).comp (continuous_const.mul continuous_id)).continuousOn
+    (fun _ _ => sq_nonneg _)
+  refine ⟨y/T,⟨(div_pos hy.1 hT).le, (div_le_one hT).mpr hy.2.le⟩, ?_⟩
+  have ht : T*(y/T)=y := by field_simp [hT.ne']
+  change 0 < ‖U (T*(y/T))‖^2
+  rw [ht]
+  exact sq_pos_of_pos (norm_pos_iff.mpr hu)
+theorem nonlinear_mixed_payment (μ a θ : ℝ) :
+    inner ℝ ((μ*a*2) • deriv (twicePrimitive T K) θ)
+      ((μ*a*(-3)) • deriv (twicePrimitive T K) θ) +
+      (2*μ^2*deriv (tangentProfile T K a) θ)*2*(-3) = -6*μ^2*a^2*energy T K := by
+  rw [(twicePrimitive_hasDerivAt T hT.ne' K smooth.continuous per mean0 θ).deriv,
+    leading_gram_payment T hT.ne' K smooth.continuous per a μ θ 2 (-3)]
+  ring
+#print axioms mean0
+#print axioms physical_factor_and_two_derivatives
+#print axioms actual_energy_pos
+#print axioms nonlinear_mixed_payment
+end CriticalEmbedding.Installation.PulseAudit
+<stdin>:1:0: error: object file '/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/Real/Pi/Bounds.olean' of module Mathlib.Analysis.Real.Pi.Bounds does not exist
+
+independent-consumer EXIT 1
+2026-12-04 22:59:15.311994+00:00 waiting
+2026-12-04 22:59:15.312335+00:00 acquired
+producer source sha256 5d259c4ad45e733394e1122171ffd6e4c3ea8b859c8515e491457997f2f78bea
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseCompanion
+set_option autoImplicit false
+noncomputable section
+open Filter MeasureTheory Set
+open scoped Topology ContDiff
+namespace CriticalEmbedding.Installation.PulseAudit
+open PulsePrimitive PulseCompanion
+def K (θ : ℝ) : ℝ := Real.sin (Real.sin θ)
+def T : ℝ := 2*Real.pi
+theorem hT : 0 < T := by unfold T; positivity
+theorem smooth : ContDiff ℝ ∞ K := Real.contDiff_sin.comp Real.contDiff_sin
+theorem per : Function.Periodic K T := by
+  intro x
+  simp [K,T,Real.sin_add_two_pi]
+theorem mean0 : periodMean T K = 0 := by
+  let f (t : ℝ) := K (T*t)
+  have href (x : ℝ) : f (1-x) = -f x := by
+    have h : T*(1-x) = 2*Real.pi-T*x := by unfold T; ring
+    simp [f,K,h,Real.sin_sub]
+  have h := intervalIntegral.integral_comp_sub_left (a:=0) (b:=1) f 1
+  simp only [href, intervalIntegral.integral_neg, sub_self, sub_zero] at h
+  change (∫ t in (0:ℝ)..1, f t) = 0
+  linarith
+theorem positivity_at (θ : ℝ) (hθ : θ = Real.pi/2) : 0 < K θ := by
+  subst θ
+  rw [K,Real.sin_pi_div_two]
+  exact Real.sin_pos_of_pos_of_lt_pi zero_lt_one (by linarith [Real.two_le_pi])
+theorem physical_factor_and_two_derivatives (θ : ℝ) :
+    periodicPrimitive T K θ = T * ∫ t in (0:ℝ)..1, t * K (T*t+θ) ∧
+    HasDerivAt (twicePrimitive T K) (periodicPrimitive T K θ) θ ∧
+    HasDerivAt (deriv (twicePrimitive T K)) (K θ) θ ∧
+    Function.Periodic (twicePrimitive T K) T ∧ periodMean T (twicePrimitive T K) = 0 ∧
+    ContDiff ℝ ∞ (twicePrimitive T K) := by
+  refine ⟨periodicPrimitive_eq_integral T hT.ne' K θ,
+    twicePrimitive_hasDerivAt T hT.ne' K smooth.continuous per mean0 θ,
+    twicePrimitive_secondDeriv T hT.ne' K smooth.continuous per mean0 θ,
+    twicePrimitive_periodic T hT.ne' K per,
+    twicePrimitive_average_zero T hT.ne' K smooth.continuous per mean0,
+    twicePrimitive_contDiff T K smooth⟩
+
+theorem actual_energy_pos : 0 < energy T K := by
+  let U := periodicPrimitive T K
+  have hn : ∃ y ∈ Ioo (0:ℝ) T, U y ≠ 0 := by
+    by_contra! hall
+    have hx : Real.pi/2 ∈ Ioo (0:ℝ) T := by
+      constructor <;> dsimp [T] <;> linarith [Real.pi_pos]
+    have heq : U =ᶠ[𝓝 (Real.pi/2)] (fun _ => 0) := by
+      filter_upwards [isOpen_Ioo.mem_nhds hx] with z hz
+      exact hall z hz
+    have hd := (periodicPrimitive_hasDerivAt T hT.ne' K smooth.continuous per (Real.pi/2)).deriv
+    change deriv U (Real.pi/2) = _ at hd
+    rw [heq.deriv_eq,deriv_const,mean0,sub_zero] at hd
+    linarith [positivity_at _ rfl]
+  obtain ⟨y,hy,hu⟩ := hn
+  apply intervalIntegral.integral_pos zero_lt_one
+    ((speedSquare_continuous T hT.ne' K smooth.continuous per).comp (continuous_const.mul continuous_id)).continuousOn
+    (fun _ _ => sq_nonneg _)
+  refine ⟨y/T,⟨(div_pos hy.1 hT).le, (div_le_one hT).mpr hy.2.le⟩, ?_⟩
+  have ht : T*(y/T)=y := by field_simp [hT.ne']
+  change 0 < ‖U (T*(y/T))‖^2
+  rw [ht]
+  exact sq_pos_of_pos (norm_pos_iff.mpr hu)
+theorem nonlinear_mixed_payment (μ a θ : ℝ) :
+    inner ℝ ((μ*a*2) • deriv (twicePrimitive T K) θ)
+      ((μ*a*(-3)) • deriv (twicePrimitive T K) θ) +
+      (2*μ^2*deriv (tangentProfile T K a) θ)*2*(-3) = -6*μ^2*a^2*energy T K := by
+  rw [(twicePrimitive_hasDerivAt T hT.ne' K smooth.continuous per mean0 θ).deriv,
+    leading_gram_payment T hT.ne' K smooth.continuous per a μ θ 2 (-3)]
+  ring
+#print axioms mean0
+#print axioms physical_factor_and_two_derivatives
+#print axioms actual_energy_pos
+#print axioms nonlinear_mixed_payment
+end CriticalEmbedding.Installation.PulseAudit
+<stdin>:11:35: error(lean.unknownIdentifier): Unknown constant `Real.contDiff_sin.comp`
+<stdin>:46:22: error: `dsimp` made no progress
+'CriticalEmbedding.Installation.PulseAudit.mean0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseAudit.physical_factor_and_two_derivatives' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseAudit.actual_energy_pos' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseAudit.nonlinear_mixed_payment' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 22:59:46.381503+00:00 waiting
+2026-12-04 22:59:46.381745+00:00 acquired
+producer source sha256 5d259c4ad45e733394e1122171ffd6e4c3ea8b859c8515e491457997f2f78bea
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseCompanion
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+set_option autoImplicit false
+noncomputable section
+open Filter MeasureTheory Set
+open scoped Topology ContDiff
+namespace CriticalEmbedding.Installation.PulseAudit
+open PulsePrimitive PulseCompanion
+def K (θ : ℝ) : ℝ := Real.sin (Real.sin θ)
+def T : ℝ := 2*Real.pi
+theorem hT : 0 < T := by unfold T; positivity
+theorem smooth : ContDiff ℝ ∞ K := by unfold K; fun_prop
+theorem per : Function.Periodic K T := by
+  intro x
+  simp [K,T,Real.sin_add_two_pi]
+theorem mean0 : periodMean T K = 0 := by
+  let f (t : ℝ) := K (T*t)
+  have href (x : ℝ) : f (1-x) = -f x := by
+    have h : T*(1-x) = 2*Real.pi-T*x := by unfold T; ring
+    simp [f,K,h,Real.sin_sub]
+  have h := intervalIntegral.integral_comp_sub_left (a:=0) (b:=1) f 1
+  simp only [href, intervalIntegral.integral_neg, sub_self, sub_zero] at h
+  change (∫ t in (0:ℝ)..1, f t) = 0
+  linarith
+theorem positivity_at (θ : ℝ) (hθ : θ = Real.pi/2) : 0 < K θ := by
+  subst θ
+  rw [K,Real.sin_pi_div_two]
+  exact Real.sin_pos_of_pos_of_lt_pi zero_lt_one (by linarith [Real.two_le_pi])
+theorem physical_factor_and_two_derivatives (θ : ℝ) :
+    periodicPrimitive T K θ = T * ∫ t in (0:ℝ)..1, t * K (T*t+θ) ∧
+    HasDerivAt (twicePrimitive T K) (periodicPrimitive T K θ) θ ∧
+    HasDerivAt (deriv (twicePrimitive T K)) (K θ) θ ∧
+    Function.Periodic (twicePrimitive T K) T ∧ periodMean T (twicePrimitive T K) = 0 ∧
+    ContDiff ℝ ∞ (twicePrimitive T K) := by
+  refine ⟨periodicPrimitive_eq_integral T hT.ne' K θ,
+    twicePrimitive_hasDerivAt T hT.ne' K smooth.continuous per mean0 θ,
+    twicePrimitive_secondDeriv T hT.ne' K smooth.continuous per mean0 θ,
+    twicePrimitive_periodic T hT.ne' K per,
+    twicePrimitive_average_zero T hT.ne' K smooth.continuous per mean0,
+    twicePrimitive_contDiff T K smooth⟩
+
+theorem actual_energy_pos : 0 < energy T K := by
+  let U := periodicPrimitive T K
+  have hn : ∃ y ∈ Ioo (0:ℝ) T, U y ≠ 0 := by
+    by_contra! hall
+    have hx : Real.pi/2 ∈ Ioo (0:ℝ) T := by
+      change 0 < Real.pi/2 ∧ Real.pi/2 < 2*Real.pi
+      constructor <;> linarith [Real.pi_pos]
+    have heq : U =ᶠ[𝓝 (Real.pi/2)] (fun _ => 0) := by
+      filter_upwards [isOpen_Ioo.mem_nhds hx] with z hz
+      exact hall z hz
+    have hd := (periodicPrimitive_hasDerivAt T hT.ne' K smooth.continuous per (Real.pi/2)).deriv
+    change deriv U (Real.pi/2) = _ at hd
+    rw [heq.deriv_eq,deriv_const,mean0,sub_zero] at hd
+    linarith [positivity_at _ rfl]
+  obtain ⟨y,hy,hu⟩ := hn
+  apply intervalIntegral.integral_pos zero_lt_one
+    ((speedSquare_continuous T hT.ne' K smooth.continuous per).comp (continuous_const.mul continuous_id)).continuousOn
+    (fun _ _ => sq_nonneg _)
+  refine ⟨y/T,⟨(div_pos hy.1 hT).le, (div_le_one hT).mpr hy.2.le⟩, ?_⟩
+  have ht : T*(y/T)=y := by field_simp [hT.ne']
+  change 0 < ‖U (T*(y/T))‖^2
+  rw [ht]
+  exact sq_pos_of_pos (norm_pos_iff.mpr hu)
+theorem nonlinear_mixed_payment (μ a θ : ℝ) :
+    inner ℝ ((μ*a*2) • deriv (twicePrimitive T K) θ)
+      ((μ*a*(-3)) • deriv (twicePrimitive T K) θ) +
+      (2*μ^2*deriv (tangentProfile T K a) θ)*2*(-3) = -6*μ^2*a^2*energy T K := by
+  rw [(twicePrimitive_hasDerivAt T hT.ne' K smooth.continuous per mean0 θ).deriv,
+    leading_gram_payment T hT.ne' K smooth.continuous per a μ θ 2 (-3)]
+  ring
+#print axioms mean0
+#print axioms physical_factor_and_two_derivatives
+#print axioms actual_energy_pos
+#print axioms nonlinear_mixed_payment
+end CriticalEmbedding.Installation.PulseAudit
+'CriticalEmbedding.Installation.PulseAudit.mean0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseAudit.physical_factor_and_two_derivatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseAudit.actual_energy_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseAudit.nonlinear_mixed_payment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 0

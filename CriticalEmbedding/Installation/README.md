@@ -137,3 +137,12 @@ the same global smooth embedding preserving the independently prescribed
 metric at the exact critical dimension, and an axiom audit of that proved
 endpoint. There is no endpoint theorem in this packet to audit or to report
 as complete.
+
+## Actual profiles and physical-stage continuation
+
+[Profiles.md](Profiles.md) records the next isolated 137 proved theorems: actual
+terminal means and their same initial graph, elected harmonic separation, literal
+pulse primitives and uniform pulse margins, finite-grade ordinary metric jets,
+and the zero-grade actual polar shape step. [ProfileValidation.json](ProfileValidation.json)
+records all 200 theorem/data axiom queries and exact source blobs. The full
+arbitrary-manifold endpoint and its explicitly identified producers remain open.

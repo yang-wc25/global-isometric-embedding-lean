@@ -1,0 +1,9 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 d6b1112104e90a394e7510d439987d18d1f779fabe9a35f035e7cea1a03f8711 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean
+SHA256 36f529e6cd6e17099b663e3ba3dd148aaffa383082f927134ad55d78118faf73 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-acceleration-cost-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-acceleration-cost-consumer.lean"]
+'CriticalEmbedding.Installation.NativeCircleAccelerationCost.radial_hessian_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

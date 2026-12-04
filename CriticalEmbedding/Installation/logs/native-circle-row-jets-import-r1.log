@@ -1,0 +1,21 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 a8d1dd401a4a775932f8c1340a3906bcf371ee049d50ced28b38b1e6ffb1e4d2 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleRowJets.lean
+SHA256 c0107d4c37063135c0ebb76d6bf8daa15d59d3362a46720139589f11bff3bffb /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-row-jets-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-row-jets-consumer.lean"]
+'CriticalEmbedding.Installation.NativeCircleRowJets.pairedRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleRowJets.oldStrain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleRowJets.pairedRow_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleRowJets.oldStrain_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleRowJets.oldStrain_weightedJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

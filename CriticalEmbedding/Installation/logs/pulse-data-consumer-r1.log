@@ -1,0 +1,25 @@
+BEGIN 2026-12-04T23:08:22.050766+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-data-consumer.lean"]
+source_sha256 0a4d1ec4de1965102d3304412f78bd70ae2bb26fa1bb863860107f136f264664
+'CriticalEmbedding.Installation.PulseDataConsumer.actual_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseDataConsumer.installed_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseDataConsumer.discarded_placeholder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseDataConsumer.actual_energy_and_unbounded_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseDataConsumer.same_data_under_reflection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseDataConsumer.actual_reflected_profiles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseTransport.native_polar_preserves_pulse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+END exit=0 source_unchanged=True

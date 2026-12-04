@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePhysicalCircleJets.lean
+SHA256 521a13618220fa0d38ff029ae00246283232f5437c64ed861622afa8437fd791 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-circle-jets-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-circle-jets-consumer.lean"]
+'CriticalEmbedding.Installation.NativePhysicalCircleJets.exists_uniform_physical_circle_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativePhysicalCircleJets.physical_metricError_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
