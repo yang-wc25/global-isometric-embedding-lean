@@ -1,0 +1,38 @@
+SHA256: 3f5ef224dd9c4b3ab6ef9d771a4fd9c251b7819b0120acb7d97d8af5001763c5 CriticalEmbedding/Incidence/GoodCopyDerivative.lean
+SHA256: 7e5f626fb2b467927b16c739a21d122a0441333481ee32335675bb5ffa73bc97 CriticalEmbedding/Incidence/GoodCopyPartition.lean
+SHA256: aa46600129b50cf055cceb52530fff51f95a0c4edac4439a87f8015c15cbb6a3 CriticalEmbedding/Incidence/logs/good-copy-derivative-axioms.lean.txt
+SHA256: dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329 lake-manifest.json
+CWD: /workspace/scratch/d549eff33e0c/repo
+COMMAND: lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT: 0 SECONDS: 0.039
+COMMAND: lake build CriticalEmbedding.Incidence.GoodCopyDerivative
+⚠ [2870/2872] Replayed CriticalEmbedding.Incidence.GoodCopyPartition
+warning: CriticalEmbedding/Incidence/GoodCopyPartition.lean: imports `Mathlib.Geometry.Manifold.PartitionOfUnity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2872/2872] Built CriticalEmbedding.Incidence.GoodCopyDerivative (4.5s)
+warning: CriticalEmbedding/Incidence/GoodCopyDerivative.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2872 jobs).
+EXIT: 0 SECONDS: 7.064
+COMMAND: lake env lean -j1 --stdin
+STDIN: CriticalEmbedding/Incidence/logs/good-copy-derivative-axioms.lean.txt
+CriticalEmbedding.Incidence.copy_strength_mvfderiv_zero_on_tsupport.{u_1, u_2, u_3, u_4, u_5} {ι : Type u_1}
+  {E : Type u_2} {H : Type u_3} {M : Type u_4} {F : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [NormedAddCommGroup F]
+  [NormedSpace ℝ F] {s : Set M} {U : ι → Set M} (χ : SmoothPartitionOfUnity ι I M s) (hχ : χ.IsSubordinate U)
+  (g : M → F) (strength : ι → M → ℝ) (C : ℝ) (hopen : ∀ (i : ι), IsOpen (U i))
+  (hplateau : ∀ (i : ι), ∀ y ∈ U i, strength i y = C) (i : ι) {x : M} (hx : x ∈ tsupport fun y => (χ i) y • g y) :
+  d% (strength i) x = 0
+CriticalEmbedding.Incidence.copy_strength_differential_term_eq_zero.{u_1, u_2, u_3, u_4, u_5} {ι : Type u_1}
+  {E : Type u_2} {H : Type u_3} {M : Type u_4} {F : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [NormedAddCommGroup F]
+  [NormedSpace ℝ F] {s : Set M} {U : ι → Set M} (χ : SmoothPartitionOfUnity ι I M s) (hχ : χ.IsSubordinate U)
+  (g : M → F) (strength : ι → M → ℝ) (C : ℝ) (hopen : ∀ (i : ι), IsOpen (U i))
+  (hplateau : ∀ (i : ι), ∀ y ∈ U i, strength i y = C) (i : ι) (x : M) :
+  (d% (strength i) x).smulRight ((χ i) x • g x) = 0
+'CriticalEmbedding.Incidence.copy_strength_mvfderiv_zero_on_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Incidence.copy_strength_differential_term_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT: 0 SECONDS: 7.951

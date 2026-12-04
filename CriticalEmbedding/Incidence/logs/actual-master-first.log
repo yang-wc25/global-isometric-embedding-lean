@@ -1,0 +1,39 @@
+COMMAND: ['lake', 'build', 'CriticalEmbedding.Incidence.ActualMasterRows']
+⚠ [1237/1243] Replayed CriticalEmbedding.Incidence.AlgebraTargets
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1900/1901] Replayed CriticalEmbedding.Incidence.Interfaces
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.Combinatorics.SimpleGraph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.LinearAlgebra.Matrix.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [1901/1901] Building CriticalEmbedding.Incidence.ActualMasterRows (17s)
+warning: CriticalEmbedding/Incidence/ActualMasterRows.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/ActualMasterRows.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/ActualMasterRows.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/d549eff33e0c/repo/CriticalEmbedding/Incidence/ActualMasterRows.lean -o /workspace/scratch/d549eff33e0c/repo/.lake/build/lib/lean/CriticalEmbedding/Incidence/ActualMasterRows.olean -i /workspace/scratch/d549eff33e0c/repo/.lake/build/lib/lean/CriticalEmbedding/Incidence/ActualMasterRows.ilean -c /workspace/scratch/d549eff33e0c/repo/.lake/build/ir/CriticalEmbedding/Incidence/ActualMasterRows.c --setup /workspace/scratch/d549eff33e0c/repo/.lake/build/ir/CriticalEmbedding/Incidence/ActualMasterRows.setup.json --json
+warning: CriticalEmbedding/Incidence/ActualMasterRows.lean:92:15: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Incidence/ActualMasterRows.lean:95:4: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Incidence/ActualMasterRows.lean:95:8: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Incidence/ActualMasterRows.lean:95:8: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+error: CriticalEmbedding/Incidence/ActualMasterRows.lean:125:6: Type mismatch: After simplification, term
+  Eq.symm h
+ has type
+  ∑ x, (D x * t x) • baseline x + ∑ a, ∑ x, 0 x • H a x = 0
+but is expected to have type
+  ∑ x, (D x * t x) • baseline x = 0
+Some required targets logged failures:
+- CriticalEmbedding.Incidence.ActualMasterRows
+error: build failed
+
+EXIT: 1
+SECONDS: 31.359

@@ -1,0 +1,139 @@
+Joint smoothness and actual vertical derivative checks.
+Source SHA-256 36e12cef89c6b4ef3a6790804964503aaa7c9148e7945808ad610d29a4d41369
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+LEAN_PATH=/workspace/scratch/d549eff33e0c/evidence/joint-check/objects:/workspace/scratch/d549eff33e0c/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/d549eff33e0c/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+Read-only sources and private object overlay.
+Mathlib/Geometry/Manifold/MFDeriv/Tangent.lean SHA-256 bd085222aac8001b0fe7dc54c5afbb590460b38d410f979b9f3ea493909b9dc0
+
+exit 0
+Mathlib/Geometry/Manifold/ContMDiffMFDeriv.lean SHA-256 840cd18495ea9cd2e42aee79002a9cd844e09fe02ff737532242694facafb080
+
+exit 0
+
+FiniteJetFamily.lean SHA-256 0ef4c35355455ef141cf775e8bc345e1b1f4e574c41f2c1608c7dc67d05442e8
+FlagSecondJets.lean SHA-256 ab0b8a6d3f07e3193c95c93bc8718aaf35e52553e753d22f712a882c2a6074e7
+BoundaryConsistency.lean SHA-256 b8e6044a72e5b9283e70686ca0960d9939e92ac10821d869a77a3795976caa10
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+exit 0
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/d549eff33e0c/evidence/joint-check/objects/CriticalEmbedding/Incidence/JointJetFamily.olean CriticalEmbedding/Incidence/JointJetFamily.lean
+
+
+exit 0
+
+Consumer source:
+import CriticalEmbedding.Incidence.JointJetFamily
+
+open CriticalEmbedding.Incidence
+
+#check finiteJetValueCLM
+#check finiteFirstJetCLM
+#check finiteJetValueCLM_apply
+#print axioms finiteJetValueCLM_apply
+#check finiteJetField_joint_contMDiff
+#print axioms finiteJetField_joint_contMDiff
+#check finiteJetValue_hasFDerivAt
+#print axioms finiteJetValue_hasFDerivAt
+#check finiteFirstJetCLM_apply
+#print axioms finiteFirstJetCLM_apply
+#check finiteFirstJet_hasFDerivAt
+#print axioms finiteFirstJet_hasFDerivAt
+#check finiteFirstJet_vertical_surjective
+#print axioms finiteFirstJet_vertical_surjective
+#check finiteJetField_joint_material_derivative
+#print axioms finiteJetField_joint_material_derivative
+#check finiteJetField_joint_firstJets
+#print axioms finiteJetField_joint_firstJets
+
+open scoped Manifold ContDiff
+
+section Consumer
+variable {E H M ι : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
+  [Fintype ι] [IsManifold I ∞ M] [T2Space M] [I.Boundaryless] (A : FiniteJetAtlas I M)
+
+example (i : ι) : ContMDiff ((𝓘(ℝ, FiniteJetParameters A ι)).prod I) 𝓘(ℝ, ℝ) ∞
+    (fun t : FiniteJetParameters A ι × M => finiteJetField A t.1 i t.2) :=
+  finiteJetField_joint_contMDiff A i
+
+example (z : M) (p : FiniteJetParameters A ι) : Function.Surjective (fderiv ℝ
+    (fun q : FiniteJetParameters A ι => fun i =>
+      (finiteJetField A q i z, mvfderiv I (finiteJetField A q i) z)) p) :=
+  finiteFirstJet_vertical_surjective A z p
+end Consumer
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 Probe.lean
+CriticalEmbedding.Incidence.finiteJetValueCLM.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type u_3}
+  [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} [Fintype ι] (A : FiniteJetAtlas I M) (i : ι) (z : M) :
+  FiniteJetParameters A ι →L[ℝ] ℝ
+CriticalEmbedding.Incidence.finiteFirstJetCLM.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type u_3}
+  [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} [Fintype ι] (A : FiniteJetAtlas I M) [T2Space M]
+  [IsManifold I (↑⊤) M] (z : M) : FiniteJetParameters A ι →L[ℝ] ι → ℝ × (TangentSpace I z →L[ℝ] ℝ)
+CriticalEmbedding.Incidence.finiteJetValueCLM_apply.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} [Fintype ι] (A : FiniteJetAtlas I M) (i : ι)
+  (z : M) (p : FiniteJetParameters A ι) : (finiteJetValueCLM A i z) p = finiteJetField A p i z
+'CriticalEmbedding.Incidence.finiteJetValueCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.finiteJetField_joint_contMDiff.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} [Fintype ι] (A : FiniteJetAtlas I M) [T2Space M]
+  [IsManifold I (↑⊤) M] (i : ι) :
+  ContMDiff ((modelWithCornersSelf ℝ (FiniteJetParameters A ι)).prod I) (modelWithCornersSelf ℝ ℝ) ↑⊤ fun t =>
+    finiteJetField A t.1 i t.2
+'CriticalEmbedding.Incidence.finiteJetField_joint_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.finiteJetValue_hasFDerivAt.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} [Fintype ι] (A : FiniteJetAtlas I M) (i : ι)
+  (z : M) (p : FiniteJetParameters A ι) : HasFDerivAt (fun q => finiteJetField A q i z) (finiteJetValueCLM A i z) p
+'CriticalEmbedding.Incidence.finiteJetValue_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.finiteFirstJetCLM_apply.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} [Fintype ι] (A : FiniteJetAtlas I M) [T2Space M]
+  [IsManifold I (↑⊤) M] (z : M) (p : FiniteJetParameters A ι) (i : ι) :
+  (finiteFirstJetCLM A z) p i = (finiteJetField A p i z, d% (finiteJetField A p i) z)
+'CriticalEmbedding.Incidence.finiteFirstJetCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.finiteFirstJet_hasFDerivAt.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} [Fintype ι] (A : FiniteJetAtlas I M) [T2Space M]
+  [IsManifold I (↑⊤) M] (z : M) (p : FiniteJetParameters A ι) :
+  HasFDerivAt (fun q i => (finiteJetField A q i z, d% (finiteJetField A q i) z)) (finiteFirstJetCLM A z) p
+'CriticalEmbedding.Incidence.finiteFirstJet_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.Incidence.finiteFirstJet_vertical_surjective.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} [Fintype ι] (A : FiniteJetAtlas I M)
+  [I.Boundaryless] [T2Space M] [IsManifold I (↑⊤) M] (z : M) (p : FiniteJetParameters A ι) :
+  Function.Surjective ⇑(fderiv ℝ (fun q i => (finiteJetField A q i z, d% (finiteJetField A q i) z)) p)
+'CriticalEmbedding.Incidence.finiteFirstJet_vertical_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Incidence.finiteJetField_joint_material_derivative.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} [Fintype ι] (A : FiniteJetAtlas I M) [T2Space M]
+  [IsManifold I (↑⊤) M] (i : ι) (t₀ : FiniteJetParameters A ι × M) :
+  ContMDiffAt ((modelWithCornersSelf ℝ (FiniteJetParameters A ι)).prod I) (modelWithCornersSelf ℝ (E →L[ℝ] ℝ)) (↑⊤)
+    (inTangentCoordinates I (modelWithCornersSelf ℝ ℝ) Prod.snd (fun t => finiteJetField A t.1 i t.2)
+      (fun t => mfderiv% (finiteJetField A t.1 i) t.2) t₀)
+    t₀
+'CriticalEmbedding.Incidence.finiteJetField_joint_material_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Incidence.finiteJetField_joint_firstJets.{u_1, u_2, u_3, u_4} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {ι : Type u_4} [Fintype ι] (A : FiniteJetAtlas I M) [T2Space M]
+  [IsManifold I (↑⊤) M] (t₀ : FiniteJetParameters A ι × M) :
+  ContMDiffAt ((modelWithCornersSelf ℝ (FiniteJetParameters A ι)).prod I) (modelWithCornersSelf ℝ (ι → ℝ × (E →L[ℝ] ℝ)))
+    (↑⊤)
+    (fun t i =>
+      (finiteJetField A t.1 i t.2,
+        inTangentCoordinates I (modelWithCornersSelf ℝ ℝ) Prod.snd (fun s => finiteJetField A s.1 i s.2)
+          (fun s => mfderiv% (finiteJetField A s.1 i) s.2) t₀ t))
+    t₀
+'CriticalEmbedding.Incidence.finiteJetField_joint_firstJets' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+exit 0

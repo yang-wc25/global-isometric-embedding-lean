@@ -12,6 +12,14 @@ import CriticalEmbedding.Incidence.CommonCover
 import CriticalEmbedding.Incidence.FiniteJetFamily
 import CriticalEmbedding.Incidence.ShortNullReduction
 import CriticalEmbedding.Incidence.CodeDistance
+import CriticalEmbedding.Incidence.JointJetFamily
+import CriticalEmbedding.Incidence.GoodCopyDerivative
+import CriticalEmbedding.Incidence.NestedSelectors
+import CriticalEmbedding.Incidence.OldGraphSparsity
+import CriticalEmbedding.Incidence.OldRowSynthesis
+import CriticalEmbedding.Incidence.MeasuringCoupling
+import CriticalEmbedding.Incidence.ActualMasterRows
+import CriticalEmbedding.Incidence.SiteCost
 
 /-!
 # Independent audit of the proved incidence leaves
@@ -158,6 +166,92 @@ run_cmd do
 #print axioms exists_constant_distance_code
 #print axioms exists_thirteen_nonzero_code
 
+-- JointJetFamily
+#print axioms finiteJetValueCLM_apply
+#print axioms finiteJetField_joint_contMDiff
+#print axioms finiteJetValue_hasFDerivAt
+#print axioms finiteFirstJetCLM_apply
+#print axioms finiteFirstJet_hasFDerivAt
+#print axioms finiteFirstJet_vertical_surjective
+#print axioms finiteJetField_joint_material_derivative
+#print axioms finiteJetField_joint_firstJets
+
+open Lean Lean.Elab.Command in
+run_cmd do
+  for userName in [`CriticalEmbedding.Incidence.finiteJetField_zero, `CriticalEmbedding.Incidence.finiteJetField_add, `CriticalEmbedding.Incidence.finiteJetField_smul, `CriticalEmbedding.Incidence.joint_of_linear_values, `CriticalEmbedding.Incidence.mvfderiv_const_smul_scalar] do
+    let helper := mkPrivateNameCore `CriticalEmbedding.Incidence.JointJetFamily userName
+    elabCommand (← `(#print axioms $(mkIdent helper)))
+
+-- GoodCopyDerivative
+#print axioms copy_strength_mvfderiv_zero_on_tsupport
+#print axioms copy_strength_differential_term_eq_zero
+
+-- NestedSelectors
+#print axioms exists_nested_site_selectors
+#print axioms selector_mul_site_eq
+#print axioms site_smul_selector_mvfderiv_eq_zero
+
+-- OldGraphSparsity
+#print axioms symProduct_entry_zero_iff_ratio
+#print axioms supportedOn_symProduct_iff
+#print axioms eq_of_agree_on_closed_star
+#print axioms finrank_sparsePartners_le_degree_add_one
+
+open Lean Lean.Elab.Command in
+run_cmd do
+  for userName in [`CriticalEmbedding.Incidence.symProduct_apply] do
+    let helper := mkPrivateNameCore `CriticalEmbedding.Incidence.OldGraphSparsity userName
+    elabCommand (← `(#print axioms $(mkIdent helper)))
+
+-- OldRowSynthesis
+#print axioms OldRows.recover_synth
+#print axioms OldRows.reading_synth
+#print axioms OldRows.synth_recover_iff
+#print axioms OldRows.synth_injective_and_range
+#print axioms OldRows.synth_with_line_squares
+#print axioms OldRows.bilinearValue_synth
+#print axioms OldRows.matrix_synth
+#print axioms OldRows.formalMatrix_injective
+#print axioms OldRows.congr_formalMatrix_synth
+#print axioms OldRows.linearCombination_formalRow
+#print axioms OldRows.linearCombination_formalRow_injective
+#print axioms OldRows.span_formalRow
+
+open Lean Lean.Elab.Command in
+run_cmd do
+  for userName in [`CriticalEmbedding.Incidence.OldRows.lineSum_neg, `CriticalEmbedding.Incidence.OldRows.sum_lineSum_mul, `CriticalEmbedding.Incidence.OldRows.sum_pointSum_mul, `CriticalEmbedding.Incidence.OldRows.congr_square] do
+    let helper := mkPrivateNameCore `CriticalEmbedding.Incidence.OldRowSynthesis userName
+    elabCommand (← `(#print axioms $(mkIdent helper)))
+
+-- MeasuringCoupling
+#print axioms MeasuringLayout.operator_apply
+#print axioms MeasuringLayout.matrix_mulVec
+#print axioms MeasuringLayout.matrix_entry
+#print axioms MeasuringLayout.operator_on_plateau
+#print axioms MeasuringLayout.solved_unassigned_row
+#print axioms MeasuringLayout.solved_row_germ
+#print axioms MeasuringLayout.measured_first_on_site
+#print axioms MeasuringLayout.exists_solved_material
+#print axioms MeasuringLayout.exists_measured_five_firsts
+#print axioms MeasuringLayout.contDiffOn_operator
+#print axioms MeasuringLayout.exists_solved_chart
+
+-- ActualMasterRows
+#print axioms combination_masterRows_eq
+#print axioms actualMasterOutput_eq_weighted_aggregate
+#print axioms masterRows_independent_of_zero_outputs
+
+open Lean Lean.Elab.Command in
+run_cmd do
+  for userName in [`CriticalEmbedding.Incidence.sum_linear_by_receiver] do
+    let helper := mkPrivateNameCore `CriticalEmbedding.Incidence.ActualMasterRows userName
+    elabCommand (← `(#print axioms $(mkIdent helper)))
+
+-- SiteCost
+#print axioms active_sites_have_common_core
+#print axioms site_cost_le_of_core_cost
+#print axioms site_cost_le_of_loss_core_cost
+
 -- The pulse is prescribed even when there are no donors.
 example (pulse : Fin 1) :
     ∃ f : Fin 0 → Fin 1, Function.Injective f ∧ ∀ i, f i ≠ pulse :=
@@ -185,5 +279,25 @@ example : ∃ V : Fin 0 → Set Empty,
   obtain ⟨V, _, hiff⟩ := exists_material_buffers_preserving_all_incidence
     (H := ℝ) K K (fun _ => isCompact_empty) (fun _ => isOpen_empty) (fun _ => subset_rfl)
   exact ⟨V, fun f => (hiff f).2 (eq_empty_iff_forall_notMem.mpr (fun x => nomatch x))⟩
+
+-- With no sites, every entry and every computed correction vanish.
+example {κ ν X : Type*} (A : MeasuringLayout (Fin 0) κ ν)
+    (η : Fin 0 → X → ℝ) (x : X) (p : ν → ℝ) : A.operator η x p = 0 := by
+  funext i
+  simp [MeasuringLayout.operator_apply]
+
+-- A self-targeted slot of weight one solves p = b + p/2, so its solved
+-- receiving potential is twice its baseline.
+example (p b : Fin 1 → ℝ) :
+    let A : MeasuringLayout Unit Unit (Fin 1) :=
+      ⟨fun _ => (), fun _ => 0, fun _ => some ((), (1 : Fin 5))⟩
+    Coefficients.Continuation.couplingOperator (A.operator (fun _ _ : Unit => (1 : ℝ)))
+      ((1/2 : ℝ), ()) p = b → p 0 = 2 * b 0 := by
+  dsimp only
+  intro h
+  have hrow := congrFun h (0 : Fin 1)
+  change p 0 - (1/2 : ℝ) * _ = b 0 at hrow
+  simp [MeasuringLayout.operator_apply, MeasuringLayout.slotWeight] at hrow
+  linarith
 
 end CriticalEmbedding.Incidence

@@ -1,0 +1,6 @@
+import CriticalEmbedding.Incidence.GoodCopyDerivative
+
+#check CriticalEmbedding.Incidence.copy_strength_mvfderiv_zero_on_tsupport
+#check CriticalEmbedding.Incidence.copy_strength_differential_term_eq_zero
+#print axioms CriticalEmbedding.Incidence.copy_strength_mvfderiv_zero_on_tsupport
+#print axioms CriticalEmbedding.Incidence.copy_strength_differential_term_eq_zero

@@ -5,6 +5,9 @@ this original review. See [Continuation.md](Continuation.md) for the common
 incidence buffers, smooth sites, copy partitions, boundary first jets and
 short-null reductions, their exact remaining inputs, and reproducible checks.
 The original review below is retained as historical phase-one evidence.
+The next actual proof checkpoint is recorded in
+[SecondContinuation.md](SecondContinuation.md), including joint jets, nested
+selectors, the same measuring inverse and the exact old-row synthesis.
 
 Window **3/10** owns only `CriticalEmbedding/Incidence/`. This packet concerns
 G01–G05, with the complete prescribed-metric theorem left unchanged. It does not

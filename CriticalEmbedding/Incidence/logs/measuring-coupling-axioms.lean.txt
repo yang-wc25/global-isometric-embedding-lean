@@ -1,0 +1,13 @@
+import CriticalEmbedding.Incidence.MeasuringCoupling
+open CriticalEmbedding.Incidence.MeasuringLayout
+#print axioms operator_apply
+#print axioms matrix_mulVec
+#print axioms matrix_entry
+#print axioms operator_on_plateau
+#print axioms solved_unassigned_row
+#print axioms solved_row_germ
+#print axioms measured_first_on_site
+#print axioms exists_solved_material
+#print axioms exists_measured_five_firsts
+#print axioms contDiffOn_operator
+#print axioms exists_solved_chart

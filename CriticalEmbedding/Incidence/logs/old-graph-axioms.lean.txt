@@ -1,0 +1,5 @@
+import CriticalEmbedding.Incidence.OldGraphSparsity
+#print axioms CriticalEmbedding.Incidence.symProduct_entry_zero_iff_ratio
+#print axioms CriticalEmbedding.Incidence.supportedOn_symProduct_iff
+#print axioms CriticalEmbedding.Incidence.eq_of_agree_on_closed_star
+#print axioms CriticalEmbedding.Incidence.finrank_sparsePartners_le_degree_add_one

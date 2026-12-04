@@ -1,0 +1,13 @@
+import CriticalEmbedding.Incidence.OldRowSynthesis
+#print axioms CriticalEmbedding.Incidence.OldRows.recover_synth
+#print axioms CriticalEmbedding.Incidence.OldRows.reading_synth
+#print axioms CriticalEmbedding.Incidence.OldRows.synth_recover_iff
+#print axioms CriticalEmbedding.Incidence.OldRows.synth_injective_and_range
+#print axioms CriticalEmbedding.Incidence.OldRows.synth_with_line_squares
+#print axioms CriticalEmbedding.Incidence.OldRows.bilinearValue_synth
+#print axioms CriticalEmbedding.Incidence.OldRows.matrix_synth
+#print axioms CriticalEmbedding.Incidence.OldRows.formalMatrix_injective
+#print axioms CriticalEmbedding.Incidence.OldRows.congr_formalMatrix_synth
+#print axioms CriticalEmbedding.Incidence.OldRows.linearCombination_formalRow
+#print axioms CriticalEmbedding.Incidence.OldRows.linearCombination_formalRow_injective
+#print axioms CriticalEmbedding.Incidence.OldRows.span_formalRow

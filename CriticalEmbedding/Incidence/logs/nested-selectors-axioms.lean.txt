@@ -1,0 +1,17 @@
+import CriticalEmbedding.Incidence.NestedSelectors
+
+open Set Function CriticalEmbedding.Incidence
+open scoped Topology
+
+#check exists_nested_site_selectors
+#check selector_mul_site_eq
+#check site_smul_selector_mvfderiv_eq_zero
+#print axioms CriticalEmbedding.Incidence.exists_nested_site_selectors
+#print axioms CriticalEmbedding.Incidence.selector_mul_site_eq
+#print axioms CriticalEmbedding.Incidence.site_smul_selector_mvfderiv_eq_zero
+
+-- The conclusion gives one open region containing the whole closed support.
+example {M : Type*} [TopologicalSpace M] (χ η : M → ℝ)
+    (h : ∀ᶠ x in 𝓝ˢ (tsupport χ), η x = 1) :
+    ∃ W, IsOpen W ∧ tsupport χ ⊆ W ∧ ∀ x ∈ W, η x = 1 :=
+  eventually_nhdsSet_iff_exists.mp h

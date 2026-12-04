@@ -1,0 +1,63 @@
+SHA256: 58a30a56c40f3e569482553852caccec9f8849413a0fb8c4bd27233364f10b71 CriticalEmbedding/Incidence/NestedSelectors.lean
+SHA256: 7e817bcde8e4270bcbd485d1c6c6241aba11751a0afc21563f4b8d22a209dc09 CriticalEmbedding/Incidence/ManifoldSiteCover.lean
+SHA256: de8b1e8bcaf0ec648804abc9834ef267916ab82c5d1cc0c8a4e8e0b9459ed375 CriticalEmbedding/Incidence/logs/nested-selectors-axioms.lean.txt
+SHA256: dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329 lake-manifest.json
+CWD: /workspace/scratch/d549eff33e0c/repo
+COMMAND: lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT: 0 SECONDS: 0.045
+COMMAND: lake build CriticalEmbedding.Incidence.NestedSelectors
+⚠ [1720/1794] Replayed CriticalEmbedding.Incidence.IncidenceCover
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Topology.MetricSpace.Pseudo.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/IncidenceCover.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1825/1831] Replayed CriticalEmbedding.Incidence.ManifoldSiteCover
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean: imports `Mathlib.Geometry.Manifold.ChartedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean: imports `Mathlib.Topology.Metrizable.Urysohn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean:37:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Incidence/ManifoldSiteCover.lean:38:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2873/2873] Built CriticalEmbedding.Incidence.NestedSelectors (5.0s)
+warning: CriticalEmbedding/Incidence/NestedSelectors.lean: imports `Mathlib.Geometry.Manifold.PartitionOfUnity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/NestedSelectors.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2873 jobs).
+EXIT: 0 SECONDS: 8.413
+COMMAND: lake env lean -j1 --stdin
+STDIN: CriticalEmbedding/Incidence/logs/nested-selectors-axioms.lean.txt
+CriticalEmbedding.Incidence.exists_nested_site_selectors.{u_1, u_2, u_3, u_4, u_5} {σ : Type u_1} {κ : Type u_2}
+  {E : Type u_3} {H : Type u_4} {M : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [Fintype σ] [FiniteDimensional ℝ E]
+  [IsManifold I (↑⊤) M] [T2Space M] [CompactSpace M] (χ : σ → M → ℝ) (color : σ → κ) (U : σ → Set M)
+  (hU : ∀ (s : σ), IsOpen (U s)) (hχU : ∀ (s : σ), tsupport (χ s) ⊆ U s)
+  (hcolor : ∀ (s t : σ), s ≠ t → color s = color t → Disjoint (tsupport (χ s)) (tsupport (χ t))) :
+  ∃ η,
+    (∀ (s : σ),
+        ContMDiff I (modelWithCornersSelf ℝ ℝ) (↑⊤) (η s) ∧
+          (∀ (x : M), η s x ∈ Icc 0 1) ∧
+            (∀ᶠ (x : M) in 𝓝ˢ (tsupport (χ s)), η s x = 1) ∧ tsupport (η s) ⊆ U s ∧ (χ s = 0 → η s = 0)) ∧
+      ∀ (s t : σ), s ≠ t → color s = color t → Disjoint (tsupport (η s)) (tsupport (η t))
+CriticalEmbedding.Incidence.selector_mul_site_eq.{u_5} {M : Type u_5} [TopologicalSpace M] (η χ : M → ℝ)
+  (hone : ∀ᶠ (x : M) in 𝓝ˢ (tsupport χ), η x = 1) : η * χ = χ
+CriticalEmbedding.Incidence.site_smul_selector_mvfderiv_eq_zero.{u_3, u_4, u_5} {E : Type u_3} {H : Type u_4}
+  {M : Type u_5} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace M] [ChartedSpace H M] (η χ : M → ℝ) (hone : ∀ᶠ (x : M) in 𝓝ˢ (tsupport χ), η x = 1) (x : M) :
+  χ x • d% η x = 0
+'CriticalEmbedding.Incidence.exists_nested_site_selectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.selector_mul_site_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.site_smul_selector_mvfderiv_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT: 0 SECONDS: 3.715
