@@ -1,0 +1,19 @@
+LEAN_PATH /workspace/scratch/31d01a381da9/source/probe:/workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean
+LEAN_NUM_THREADS 1
+COMMAND /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 /workspace/scratch/31d01a381da9/source/probe/Example1.lean
+
+EXIT 0
+COMMAND /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/31d01a381da9/source/probe/CriticalEmbedding/Endpoint/InterfaceChecks.olean CriticalEmbedding/Endpoint/InterfaceChecks.lean
+'CriticalEmbedding.Endpoint.injective_mfderiv_of_prescribedMetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.sameMap_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.exists_witness_of_isEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0
+COMMAND /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 /workspace/scratch/31d01a381da9/source/probe/Example2.lean
+
+EXIT 0
+COMMAND /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 /workspace/scratch/31d01a381da9/source/probe/Example3.lean
+
+EXIT 0

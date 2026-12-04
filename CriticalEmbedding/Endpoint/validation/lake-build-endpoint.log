@@ -1,0 +1,99 @@
+UTC 2026-12-04T15:43:20.959296+00:00
+SYNCED MAIN 88a480c880f0e77c33557b1231b2a0d4f98f9d0a plus Endpoint phase-one files
+LEAN_NUM_THREADS=1
+SOURCE CriticalEmbedding/Endpoint/AxiomChecks.lean BLOB 4c128dae9446d11e5b6c679cac0c9bf30e44e405
+SOURCE CriticalEmbedding/Endpoint/DimensionChecks.lean BLOB 77046c1bfda42e591d2167e4bc75540dabf090f6
+SOURCE CriticalEmbedding/Endpoint/InterfaceChecks.lean BLOB b18fc14f80b22a5c6dcf313902841f8f429b8166
+SOURCE CriticalEmbedding/Endpoint/LogarithmicChecks.lean BLOB 1b056680493ff93566ad9e30688c4f8e54174e0e
+
+COMMAND lake build CriticalEmbedding.Endpoint.AxiomChecks
+✔ [1/16] Built CriticalEmbedding.Endpoint.DimensionChecks (983ms)
+⚠ [2565/2617] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2617] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2607/2617] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2608/2617] Replayed GlobalEmbedding.Paper.SupportedRankSymmetricSquareSplitting
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankSymmetricSquareSplitting.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Associator` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankSymmetricSquareSplitting.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3323/3327] Replayed GlobalEmbedding.Paper.SymmetricSquareFinrank
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.RingTheory.TensorProduct.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3324/3327] Built CriticalEmbedding.Endpoint.LogarithmicChecks (6.4s)
+warning: CriticalEmbedding/Endpoint/LogarithmicChecks.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/LogarithmicChecks.lean: imports `Mathlib.Algebra.Order.Floor.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/LogarithmicChecks.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/LogarithmicChecks.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/LogarithmicChecks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Endpoint/LogarithmicChecks.lean:107:0: 'CriticalEmbedding.Endpoint.pencilTestDimension_le_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/LogarithmicChecks.lean:108:0: 'CriticalEmbedding.Endpoint.pencilTestDimension_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/LogarithmicChecks.lean:109:0: 'CriticalEmbedding.Endpoint.pencilTestDimension_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/LogarithmicChecks.lean:110:0: 'CriticalEmbedding.Endpoint.sqrtLossBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/LogarithmicChecks.lean:111:0: 'CriticalEmbedding.Endpoint.schurBudget_of_corankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3325/3327] Built CriticalEmbedding.Foundations.Phase1.Interfaces (9.7s)
+warning: CriticalEmbedding/Foundations/Phase1/Interfaces.lean: imports `Mathlib.Analysis.InnerProductSpace.Continuous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/Interfaces.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/Interfaces.lean: imports `Mathlib.Topology.Separation.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3326/3327] Built CriticalEmbedding.Endpoint.InterfaceChecks (4.7s)
+info: CriticalEmbedding/Endpoint/InterfaceChecks.lean:62:0: 'CriticalEmbedding.Endpoint.injective_mfderiv_of_prescribedMetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Endpoint/InterfaceChecks.lean:63:0: 'CriticalEmbedding.Endpoint.sameMap_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/InterfaceChecks.lean:64:0: 'CriticalEmbedding.Endpoint.exists_witness_of_isEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3327/3327] Built CriticalEmbedding.Endpoint.AxiomChecks (2.5s)
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:13:0: 'CriticalEmbedding.Endpoint.fourPointCharge' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:14:0: 'CriticalEmbedding.Endpoint.simultaneousCubicCharge' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:15:0: 'CriticalEmbedding.Endpoint.restrictedSchurCharge_of_budget' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:16:0: 'CriticalEmbedding.Endpoint.fullSchurCharge_of_budget' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:17:0: 'CriticalEmbedding.Endpoint.dyadicPencilBudget' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:18:0: 'CriticalEmbedding.Endpoint.pencilDimensionBound_fits' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:19:0: 'CriticalEmbedding.Endpoint.pencilDimensionBound_small' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:20:0: 'CriticalEmbedding.Endpoint.jointSchurBudget' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:21:0: 'CriticalEmbedding.Endpoint.onTail_forall_mem' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:22:0: 'CriticalEmbedding.Endpoint.injective_mfderiv_of_prescribedMetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:23:0: 'CriticalEmbedding.Endpoint.sameMap_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:24:0: 'CriticalEmbedding.Endpoint.exists_witness_of_isEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:25:0: 'CriticalEmbedding.Endpoint.pencilTestDimension_le_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:26:0: 'CriticalEmbedding.Endpoint.pencilTestDimension_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:27:0: 'CriticalEmbedding.Endpoint.pencilTestDimension_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:28:0: 'CriticalEmbedding.Endpoint.sqrtLossBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/AxiomChecks.lean:29:0: 'CriticalEmbedding.Endpoint.schurBudget_of_corankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3327 jobs).
+EXIT 0
+
+COMMAND lake env lean -j1 CriticalEmbedding/Endpoint/AxiomChecks.lean
+'CriticalEmbedding.Endpoint.fourPointCharge' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.simultaneousCubicCharge' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.restrictedSchurCharge_of_budget' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.fullSchurCharge_of_budget' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.dyadicPencilBudget' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilDimensionBound_fits' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilDimensionBound_small' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.jointSchurBudget' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.onTail_forall_mem' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.injective_mfderiv_of_prescribedMetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.sameMap_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.exists_witness_of_isEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilTestDimension_le_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilTestDimension_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilTestDimension_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.sqrtLossBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.schurBudget_of_corankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+
+COMMAND lake env lean -j1 CriticalEmbedding.lean
+EXIT 0

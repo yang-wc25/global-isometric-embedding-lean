@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-04T15:48:51.676541+00:00",
+  "pattern": "\\b(sorry|admit|sorryAx|axiom|unsafe|opaque)\\b",
+  "scope": "Endpoint Lean source text; this scan does not replace kernel axiom closure checks",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Endpoint/AxiomChecks.lean",
+      "matches": []
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/DimensionChecks.lean",
+      "matches": []
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/InterfaceChecks.lean",
+      "matches": []
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/LogarithmicChecks.lean",
+      "matches": []
+    }
+  ]
+}

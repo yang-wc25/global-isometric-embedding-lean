@@ -1,0 +1,10 @@
+Fri Dec  4 15:21:16 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+0a281238e5bd0b22e9f8b50d5207e82b65faf9de
+/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean CriticalEmbedding/Endpoint/DimensionChecks.lean
+exit 0
+Append three #print axioms commands to the identical source and elaborate via lean --stdin
+'CriticalEmbedding.Endpoint.fourPointCharge' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.simultaneousCubicCharge' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.onTail_forall_mem' depends on axioms: [propext, Quot.sound]
+exit 0

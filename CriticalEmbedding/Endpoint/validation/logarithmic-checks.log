@@ -1,0 +1,12 @@
+UTC 2026-12-04T15:35:25.824073+00:00
+SOURCE BLOB 1b056680493ff93566ad9e30688c4f8e54174e0e
+Lean 4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+LEAN_NUM_THREADS=1; read-only dependency LEAN_PATH as in interface-compile-initial.log
+COMMAND python /workspace/scratch/31d01a381da9/source/run_lean.py -j1 -o /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/LogarithmicChecks.olean CriticalEmbedding/Endpoint/LogarithmicChecks.lean
+'CriticalEmbedding.Endpoint.pencilTestDimension_le_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilTestDimension_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilTestDimension_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.sqrtLossBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.schurBudget_of_corankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0

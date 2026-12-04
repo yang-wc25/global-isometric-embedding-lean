@@ -1,0 +1,26 @@
+Fri Dec  4 15:33:27 UTC 2026
+77046c1bfda42e591d2167e4bc75540dabf090f6
+Lean 4.35.0 (eb6cafb7290e8bd5f2937522d8d804f58f02bafc)
+LEAN_NUM_THREADS=1 /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/Endpoint/DimensionChecks.olean CriticalEmbedding/Endpoint/DimensionChecks.lean
+exit 0
+import CriticalEmbedding.Endpoint.DimensionChecks
+#print axioms CriticalEmbedding.Endpoint.fourPointCharge
+#print axioms CriticalEmbedding.Endpoint.simultaneousCubicCharge
+#print axioms CriticalEmbedding.Endpoint.restrictedSchurCharge_of_budget
+#print axioms CriticalEmbedding.Endpoint.fullSchurCharge_of_budget
+#print axioms CriticalEmbedding.Endpoint.dyadicPencilBudget
+#print axioms CriticalEmbedding.Endpoint.pencilDimensionBound_fits
+#print axioms CriticalEmbedding.Endpoint.pencilDimensionBound_small
+#print axioms CriticalEmbedding.Endpoint.jointSchurBudget
+#print axioms CriticalEmbedding.Endpoint.onTail_forall_mem
+LEAN_PATH=/workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean LEAN_NUM_THREADS=1 /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 --stdin < ../source/endpoint-dimensions-axioms.lean
+'CriticalEmbedding.Endpoint.fourPointCharge' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.simultaneousCubicCharge' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.restrictedSchurCharge_of_budget' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.fullSchurCharge_of_budget' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.dyadicPencilBudget' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilDimensionBound_fits' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilDimensionBound_small' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.jointSchurBudget' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.onTail_forall_mem' depends on axioms: [propext, Quot.sound]
+exit 0

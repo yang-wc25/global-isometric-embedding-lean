@@ -1,0 +1,67 @@
+UTC 2026-12-04T15:40:09.498568+00:00
+SYNCED MAIN 88a480c880f0e77c33557b1231b2a0d4f98f9d0a
+PINNED Lean 4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc
+LEAN_NUM_THREADS=1; read-only external dependencies as in interface-compile-initial.log
+
+SOURCE CriticalEmbedding/Foundations/Target.lean BLOB ed0881b479ad7be23df395174b1b3fe962363e71
+COMMAND python /workspace/scratch/31d01a381da9/source/run_lean.py -j1 -o /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Target.olean CriticalEmbedding/Foundations/Target.lean
+EXIT 0
+
+SOURCE CriticalEmbedding/Foundations/Phase1/Interfaces.lean BLOB 521440384e63d2e3a293a0243aa90bd47596174c
+COMMAND python /workspace/scratch/31d01a381da9/source/run_lean.py -j1 -o /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/Interfaces.olean CriticalEmbedding/Foundations/Phase1/Interfaces.lean
+EXIT 0
+
+SOURCE CriticalEmbedding/Endpoint/DimensionChecks.lean BLOB 77046c1bfda42e591d2167e4bc75540dabf090f6
+COMMAND python /workspace/scratch/31d01a381da9/source/run_lean.py -j1 -o /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/DimensionChecks.olean CriticalEmbedding/Endpoint/DimensionChecks.lean
+EXIT 0
+
+SOURCE CriticalEmbedding/Endpoint/InterfaceChecks.lean BLOB b8b1e6028e393c4ba0018428aba076500cbb2bea
+COMMAND python /workspace/scratch/31d01a381da9/source/run_lean.py -j1 -o /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/InterfaceChecks.olean CriticalEmbedding/Endpoint/InterfaceChecks.lean
+CriticalEmbedding/Endpoint/InterfaceChecks.lean:52:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Endpoint.exists_witness_of_isEmpty`:
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, E n) ∞ M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.Endpoint.injective_mfderiv_of_prescribedMetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.sameMap_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.exists_witness_of_isEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+
+SOURCE CriticalEmbedding/Endpoint/LogarithmicChecks.lean BLOB 1b056680493ff93566ad9e30688c4f8e54174e0e
+COMMAND python /workspace/scratch/31d01a381da9/source/run_lean.py -j1 -o /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/LogarithmicChecks.olean CriticalEmbedding/Endpoint/LogarithmicChecks.lean
+'CriticalEmbedding.Endpoint.pencilTestDimension_le_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilTestDimension_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilTestDimension_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.sqrtLossBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.schurBudget_of_corankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+
+SOURCE CriticalEmbedding/Endpoint/AxiomChecks.lean BLOB 4c128dae9446d11e5b6c679cac0c9bf30e44e405
+COMMAND python /workspace/scratch/31d01a381da9/source/run_lean.py -j1 -o /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/AxiomChecks.olean CriticalEmbedding/Endpoint/AxiomChecks.lean
+'CriticalEmbedding.Endpoint.fourPointCharge' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.simultaneousCubicCharge' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.restrictedSchurCharge_of_budget' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.fullSchurCharge_of_budget' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.dyadicPencilBudget' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilDimensionBound_fits' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilDimensionBound_small' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.jointSchurBudget' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.onTail_forall_mem' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.injective_mfderiv_of_prescribedMetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.sameMap_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.exists_witness_of_isEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilTestDimension_le_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilTestDimension_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilTestDimension_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.sqrtLossBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.schurBudget_of_corankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+
+SOURCE CriticalEmbedding.lean BLOB d7b2493ce2fe760d1fb1ff320162a4323aa50853
+COMMAND python /workspace/scratch/31d01a381da9/source/run_lean.py -j1 -o /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding.olean CriticalEmbedding.lean
+EXIT 0
