@@ -1,0 +1,305 @@
+⚠ [2081/2083] Replayed GlobalEmbedding.Paper.SupportedKernelBlockChart
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2560/2570] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2561/2570] Replayed GlobalEmbedding.Paper.SupportedRankKernelComplementInverse
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:140:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:141:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:142:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:143:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:144:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:145:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_mem_kernelComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:146:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:147:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:148:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_symm_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:149:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_symm_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2562/2570] Replayed GlobalEmbedding.Paper.SupportedRankKernelGraphVariation
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:163:0: 'GlobalEmbedding.Paper.supportedRankKernelCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:164:0: 'GlobalEmbedding.Paper.supportedRankKernelCoordinates_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:165:0: 'GlobalEmbedding.Paper.supportedRankKernelChartOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:166:0: 'GlobalEmbedding.Paper.supportedRankKernelChartOperator_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:167:0: 'GlobalEmbedding.Paper.supportedRankKernelChartOperator_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:168:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:169:0: 'GlobalEmbedding.Paper.supportedRankKernelGraphDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:170:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:171:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:172:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_mem_kernel_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:173:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:174:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2593/2614] Replayed CriticalEmbedding.Foundations.Phase1.KernelAtlas
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:97:16: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:104:16: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:112:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization_isLinear`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:119:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:115:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization_symm`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:126:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.smooth_transition`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2614/2621] Replayed GlobalEmbedding.Paper.ManifoldFiniteOperatorSmoothness
+warning: src/Foundations/GlobalEmbedding/Paper/ManifoldFiniteOperatorSmoothness.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ManifoldFiniteOperatorSmoothness.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2615/2621] Replayed GlobalEmbedding.Paper.NormalSpace
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2616/2621] Replayed CriticalEmbedding.Foundations.Phase1.BundleKernel
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean: imports `Mathlib.Topology.Algebra.Module.Equiv.Submodule` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:71:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.bundleRowInChart_apply`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:79:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.bundleRowInChart_contMDiffOn`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:160:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.BundleKernelChart.smooth_transition`:
+  [FiniteDimensional ℝ S]
+  [VectorBundle ℝ W T]
+  [ContMDiffVectorBundle ∞ W T I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] [VectorBundle ℝ W T] [ContMDiffVectorBundle ∞ W T I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:169:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.BundleKernelChart.transition_apply`:
+  [FiniteDimensional ℝ S]
+  [VectorBundle ℝ W T]
+  [ContMDiffVectorBundle ∞ S V I]
+  [ContMDiffVectorBundle ∞ W T I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  S] [VectorBundle ℝ W T] [ContMDiffVectorBundle ∞ S V I] [ContMDiffVectorBundle ∞ W T I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:211:34: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:218:34: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:226:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization_isLinear`:
+  [FiniteDimensional ℝ S]
+  [VectorBundle ℝ W T]
+  [ContMDiffVectorBundle ∞ S V I]
+  [ContMDiffVectorBundle ∞ W T I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  S] [VectorBundle ℝ W T] [ContMDiffVectorBundle ∞ S V I] [ContMDiffVectorBundle ∞ W T I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:238:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:234:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization_symm`:
+  [FiniteDimensional ℝ S]
+  [VectorBundle ℝ W T]
+  [ContMDiffVectorBundle ∞ S V I]
+  [ContMDiffVectorBundle ∞ W T I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  S] [VectorBundle ℝ W T] [ContMDiffVectorBundle ∞ S V I] [ContMDiffVectorBundle ∞ W T I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:244:71: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:275:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [2618/2621] Built Mathlib.Geometry.Manifold.MFDeriv.Tangent (9.2s)
+⚠ [2619/2621] Replayed CriticalEmbedding.Foundations.Phase1.BundleSmooth
+warning: CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean:27:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.contMDiffAt_bilinear_bundle_of_chart_evaluations`:
+  [∀ (x : B), IsTopologicalAddGroup (F x)]
+  [∀ (x : B), ContinuousSMul ℝ (F x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (x : B), IsTopologicalAddGroup (F x)] [∀ (x : B), ContinuousSMul ℝ (F x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean:46:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.contMDiffAt_inverse_frame_vector`:
+  [FiniteDimensional ℝ V]
+  [∀ (x : B), IsTopologicalAddGroup (F x)]
+  [∀ (x : B), ContinuousSMul ℝ (F x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  V] [∀ (x : B), IsTopologicalAddGroup (F x)] [∀ (x : B), ContinuousSMul ℝ (F x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2620/2621] Built Mathlib.Geometry.Manifold.ContMDiffMFDeriv (15s)
+✖ [2621/2621] Building CriticalEmbedding.Foundations.Phase1.NormalBundle (55s)
+warning: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean: imports `Mathlib.Analysis.InnerProductSpace.Dual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/17c4b3643eda/repo/CriticalEmbedding/Foundations/Phase1/NormalBundle.lean -o /workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/NormalBundle.olean -i /workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/NormalBundle.ilean -c /workspace/scratch/17c4b3643eda/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/NormalBundle.c --setup /workspace/scratch/17c4b3643eda/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/NormalBundle.setup.json --json
+warning: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:41:8: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.immersionNormalRow_apply`:
+  [FiniteDimensional ℝ E]
+  [IsManifold I ∞ M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:46:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.immersionNormalRow_ker`:
+  [FiniteDimensional ℝ E]
+  [IsManifold I ∞ M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:61:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.immersionNormalRow_surjective`:
+  [FiniteDimensional ℝ E]
+  [IsManifold I ∞ M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+error: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:103:2: Tactic `rfl` failed: The left-hand side
+  inner ℝ v ((ambientMfderiv F x) ((trivializationAt E (TangentSpace I) x₀).symm x w))
+is not definitionally equal to the right-hand side
+  inner ℝ v ((1 ∘SL mfderiv% F x ∘SL Trivialization.symmL ℝ (trivializationAt E (TangentSpace I) x₀) x) w)
+
+E : Type u_1
+H : Type u_2
+M : Type u_3
+inst✝⁶ : NormedAddCommGroup E
+inst✝⁵ : InnerProductSpace ℝ E
+inst✝⁴ : FiniteDimensional ℝ E
+inst✝³ : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝² : TopologicalSpace M
+inst✝¹ : ChartedSpace H M
+inst✝ : IsManifold I ∞ M
+N : ℕ
+F : M → A
+hF : ContMDiff I 𝓘(ℝ, A) ∞ F
+x₀ : M
+t : Trivialization E TotalSpace.proj := trivializationAt E (TangentSpace I) x₀
+ht : x₀ ∈ t.baseSet
+D : M → E →L[ℝ] A := inTangentCoordinates I 𝓘(ℝ, A) id F (mfderiv% F) x₀
+hD : ContMDiffAt I 𝓘(ℝ, E →L[ℝ] A) ∞ D x₀
+v : A
+w : E
+hs : ContMDiffAt I 𝓘(ℝ, ℝ) ∞ (fun x => inner ℝ v ((D x) w)) x₀
+x : M
+hx : x ∈ t.baseSet
+⊢ inner ℝ v ((ambientMfderiv F x) ((trivializationAt E (TangentSpace I) x₀).symm x w)) =
+    inner ℝ v ((1 ∘SL mfderiv% F x ∘SL Trivialization.symmL ℝ (trivializationAt E (TangentSpace I) x₀) x) w)
+warning: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:98:52: This simp argument is unused:
+  Trivial.continuousLinearMapAt_trivialization
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Trivial.fiberBundle_trivializationAt', Trivial.linearMapAt_trivialization,
+    Trivial.trivialization_symm_apply, LinearMap.id_apply, immersionNormalRow_apply, D, inTangentCoordinates,
+    ContinuousLinearMap.inCoordinates, TangentBundle.continuousLinearMapAt_model_space, ContinuousLinearMap.comp_apply,
+    id_eq, t.symmL_apply hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:102:4: This simp argument is unused:
+  ContinuousLinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Trivial.fiberBundle_trivializationAt', Trivial.continuousLinearMapAt_trivialization,
+    Trivial.linearMapAt_trivialization, Trivial.trivialization_symm_apply, LinearMap.id_apply, immersionNormalRow_apply,
+    D, inTangentCoordinates, ContinuousLinearMap.inCoordinates, TangentBundle.continuousLinearMapAt_model_space, id_eq,
+    t.symmL_apply hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:102:43: This simp argument is unused:
+  t.symmL_apply hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Trivial.fiberBundle_trivializationAt', Trivial.continuousLinearMapAt_trivialization,
+    Trivial.linearMapAt_trivialization, Trivial.trivialization_symm_apply, LinearMap.id_apply, immersionNormalRow_apply,
+    D, inTangentCoordinates, ContinuousLinearMap.inCoordinates, TangentBundle.continuousLinearMapAt_model_space,
+    ContinuousLinearMap.comp_apply, id_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:120:8: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.Foundations.Phase1.NormalBundle.0.CriticalEmbedding.Phase1.transportNormalPrebundle_smooth`:
+  [FiniteDimensional ℝ E]
+  [IsManifold I ∞ M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+error: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:133:5: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:142:5: Function expected at
+  immersionNormalPrebundle
+but this term has type
+  ?m.23
+
+Note: Expected a function because this term is being applied to the argument
+  F
+
+Hint: The identifier `immersionNormalPrebundle` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:144:5: failed to synthesize instance of type class
+  (x : M) → NormedAddCommGroup (StrongDual ℝ (TangentSpace I x))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:147:15: Type mismatch
+  immersionNormalRow_surjective F x (hi x)
+has type
+  Function.Surjective ⇑(immersionNormalRow F x)
+but is expected to have type
+  Function.Surjective ⇑(?m.150 x)
+Some required targets logged failures:
+- CriticalEmbedding.Foundations.Phase1.NormalBundle
+error: build failed

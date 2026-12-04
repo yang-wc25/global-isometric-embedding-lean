@@ -1,0 +1,54 @@
+✖ [2515/2515] Building CriticalEmbedding.Foundations.Phase1.MetricProjection (7.4s)
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Geometry.Manifold.Algebra.LieGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/17c4b3643eda/repo/CriticalEmbedding/Foundations/Phase1/MetricProjection.lean -o /workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/MetricProjection.olean -i /workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/MetricProjection.ilean -c /workspace/scratch/17c4b3643eda/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/MetricProjection.c --setup /workspace/scratch/17c4b3643eda/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/MetricProjection.setup.json --json
+warning: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean:102:31: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+error: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean:102:31: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?f - ?g) ?x
+in the target expression
+  (A (v - p - (v - w))) w - (A (v - p - (v - w))) p = 0
+
+V : Type u_1
+W : Type u_2
+inst✝⁴ : NormedAddCommGroup V
+inst✝³ : NormedSpace ℝ V
+inst✝² : NormedAddCommGroup W
+inst✝¹ : NormedSpace ℝ W
+inst✝ : FiniteDimensional ℝ W
+A : V ≃L[ℝ] StrongDual ℝ V
+hpos : ∀ (v : V), v ≠ 0 → 0 < (A v) v
+B : V →L[ℝ] W
+hs : Function.Surjective ⇑B
+v w : V
+hw : w ∈ (↑B).ker
+ho : ∀ q ∈ (↑B).ker, (A (v - w)) q = 0
+p : V := (metricKernelProjection A B) v
+hmem : w - p ∈ (↑B).ker
+he : w - p = v - p - (v - w)
+⊢ (A (v - p - (v - w))) w - (A (v - p - (v - w))) p = 0
+error: CriticalEmbedding/Foundations/Phase1/MetricProjection.lean:141:11: Application type mismatch: The argument
+  (ContinuousLinearMap.compL ℝ V W ℝ).flip
+has type
+  @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ) (V →L[ℝ] W)
+    ContinuousLinearMap.topologicalSpace ContinuousLinearMap.addCommGroup.toAddCommMonoid ((W →L[ℝ] ℝ) →L[ℝ] V →L[ℝ] ℝ)
+    ContinuousLinearMap.topologicalSpace ContinuousLinearMap.addCommMonoid ContinuousLinearMap.module
+    ContinuousLinearMap.module
+but is expected to have type
+  @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ) (V →L[ℝ] W)
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ContinuousLinearMap.toNormedAddCommGroup.toAddCommMonoid ?m.339
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace NormedAddCommGroup.toAddCommGroup.toAddCommMonoid
+    ContinuousLinearMap.toNormedSpace.toModule NormedSpace.toModule
+in the application
+  ContinuousLinearMap.contDiff (ContinuousLinearMap.compL ℝ V W ℝ).flip
+Some required targets logged failures:
+- CriticalEmbedding.Foundations.Phase1.MetricProjection
+error: build failed

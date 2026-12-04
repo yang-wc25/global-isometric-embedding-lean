@@ -1,0 +1,105 @@
+import CriticalEmbedding.Foundations.Phase1.CovectorReading
+import CriticalEmbedding.Foundations.Phase1.MetricProjection
+import CriticalEmbedding.Foundations.Phase1.StressProjection
+import CriticalEmbedding.Foundations.Phase1.KernelSubbundle
+import CriticalEmbedding.Foundations.Phase1.KernelMetric
+import CriticalEmbedding.Foundations.Phase1.KernelLift
+import CriticalEmbedding.Foundations.Phase1.KernelRank
+import CriticalEmbedding.Foundations.Phase1.KernelUniform
+import CriticalEmbedding.Foundations.Phase1.KernelReadings
+import CriticalEmbedding.Foundations.Phase1.NormalBundle
+import CriticalEmbedding.Foundations.Phase1.TrueFormBundle
+import CriticalEmbedding.Foundations.Phase1.NormalGeometry
+import CriticalEmbedding.Foundations.Phase1.PhysicalReading
+
+/-! Actual dependency-axiom audit of the next geometric leaves; this is not the unproved main theorem. -/
+
+#print axioms CriticalEmbedding.Phase1.metricRowTranspose
+#print axioms CriticalEmbedding.Phase1.metricRowGram
+#print axioms CriticalEmbedding.Phase1.metricRowGram_injective
+#print axioms CriticalEmbedding.Phase1.metricRowGram_isInvertible
+#print axioms CriticalEmbedding.Phase1.metricKernelProjection
+#print axioms CriticalEmbedding.Phase1.metricKernelProjection_mem
+#print axioms CriticalEmbedding.Phase1.metricKernelProjection_orthogonal
+#print axioms CriticalEmbedding.Phase1.metricKernelProjection_of_mem
+#print axioms CriticalEmbedding.Phase1.metricKernelProjection_unique
+#print axioms CriticalEmbedding.Phase1.metricKernelProjection_change
+#print axioms CriticalEmbedding.Phase1.contMDiffOn_metricKernelProjection
+#print axioms CriticalEmbedding.Phase1.contDiffOn_metricKernelProjection
+#print axioms CriticalEmbedding.Phase1.metricRowRightInverse
+#print axioms CriticalEmbedding.Phase1.metricRowRightInverse_rightInverse
+#print axioms CriticalEmbedding.Phase1.fderiv_metricKernelProjection_apply_of_mem
+#print axioms CriticalEmbedding.Phase1.metricKernelProjection_eq_starProjection
+#print axioms CriticalEmbedding.Phase1.stressKernelProjection
+#print axioms CriticalEmbedding.Phase1.stressKernelProjection_mem
+#print axioms CriticalEmbedding.Phase1.stressKernelProjection_orthogonal
+#print axioms CriticalEmbedding.Phase1.stressKernelProjection_of_mem
+#print axioms CriticalEmbedding.Phase1.stressKernelProjection_range
+#print axioms CriticalEmbedding.Phase1.stressKernelProjection_comp_self
+#print axioms CriticalEmbedding.Phase1.row_comp_stressKernelProjection
+#print axioms CriticalEmbedding.Phase1.stressKernelProjection_selfAdjoint
+#print axioms CriticalEmbedding.Phase1.stressMetricFlat_stressKernelProjection
+#print axioms CriticalEmbedding.Phase1.stressKernelProjection_eq_of_target_equiv
+#print axioms CriticalEmbedding.Phase1.contMDiff_stressKernelProjection
+#print axioms CriticalEmbedding.Phase1.bundleKernelSubtype_inCoordinates
+#print axioms CriticalEmbedding.Phase1.bundleKernelSubtype_contMDiff
+#print axioms CriticalEmbedding.Phase1.bundleKernelTotalInclusion_contMDiff
+#print axioms CriticalEmbedding.Phase1.bundleKernelMetricForm
+#print axioms CriticalEmbedding.Phase1.bundleKernelMetricForm_isVonNBounded
+#print axioms CriticalEmbedding.Phase1.bundleKernelRiemannianMetric
+#print axioms CriticalEmbedding.Phase1.bundleKernelRiemannianMetric_inner
+#print axioms CriticalEmbedding.Phase1.bundleKernelCodRestrict_inCoordinates
+#print axioms CriticalEmbedding.Phase1.bundleKernelCodRestrict_contMDiff
+#print axioms CriticalEmbedding.Phase1.row_independent_iff_surjective
+#print axioms CriticalEmbedding.Phase1.bundleKernel_finrank
+#print axioms CriticalEmbedding.Phase1.fullNormalKernel_finrank
+#print axioms CriticalEmbedding.Phase1.heldKernel_finrank
+#print axioms CriticalEmbedding.Phase1.residualKernel_finrank
+#print axioms CriticalEmbedding.Phase1.contDiff_metricRowTranspose
+#print axioms CriticalEmbedding.Phase1.compact_surjective_row_transpose_lower_bound
+#print axioms CriticalEmbedding.Phase1.contMDiffOn_metricRowRightInverse
+#print axioms CriticalEmbedding.Phase1.compact_metricRowRightInverse_bound
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart.reading
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart.reading_apply
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart.reading_restrict
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart.reading_norm_le
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart.le_reading_norm
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart.compact_reading_bounds
+#print axioms CriticalEmbedding.Phase1.KernelAtlasChart.contDiffOn_ambient_reading
+#print axioms CriticalEmbedding.Phase1.ambientMfderiv
+#print axioms CriticalEmbedding.Phase1.immersionNormalRow
+#print axioms CriticalEmbedding.Phase1.immersionNormalRow_apply
+#print axioms CriticalEmbedding.Phase1.immersionNormalRow_ker
+#print axioms CriticalEmbedding.Phase1.immersionNormalRow_surjective
+#print axioms CriticalEmbedding.Phase1.contMDiff_immersionNormalRow
+#print axioms CriticalEmbedding.Phase1.immersionNormalPrebundle
+#print axioms CriticalEmbedding.Phase1.immersionNormalPrebundle_isContMDiff
+#print axioms CriticalEmbedding.Phase1.normalCotangentModelInner
+#print axioms CriticalEmbedding.Phase1.immersionNormalPrebundle_induction
+#print axioms CriticalEmbedding.Phase1.stressInverseChart_eq_symmetricSquareLinearMap
+#print axioms CriticalEmbedding.Phase1.stressTrueSecondFormNormal
+#print axioms CriticalEmbedding.Phase1.stressTrueSecondFormAmbient
+#print axioms CriticalEmbedding.Phase1.stressTrueSecondFormAmbient_apply
+#print axioms CriticalEmbedding.Phase1.stressTrueSecondFormAmbient_mem_normal
+#print axioms CriticalEmbedding.Phase1.stressTrueSecondFormAmbient_ker
+#print axioms CriticalEmbedding.Phase1.contMDiff_stressTrueSecondFormAmbient
+#print axioms CriticalEmbedding.Phase1.stressTrueSecondFormNormal_eq_codRestrict
+#print axioms CriticalEmbedding.Phase1.contMDiff_stressTrueSecondFormNormal
+#print axioms CriticalEmbedding.Phase1.hasFDerivAt_stress_contraction
+#print axioms CriticalEmbedding.Phase1.fderiv_stress_contraction_apply
+#print axioms CriticalEmbedding.Phase1.mixedStressPencil
+#print axioms CriticalEmbedding.Phase1.mixedStressPencil_apply
+#print axioms CriticalEmbedding.Phase1.mem_mixedStressPencil_ker_iff
+#print axioms CriticalEmbedding.Phase1.existsUnique_mixed_stress_row_coefficient
+
+#check @CriticalEmbedding.Phase1.contMDiff_stressKernelProjection
+#check @CriticalEmbedding.Phase1.fderiv_metricKernelProjection_apply_of_mem
+#check @CriticalEmbedding.Phase1.bundleKernelRiemannianMetric
+#check @CriticalEmbedding.Phase1.contMDiff_stressTrueSecondFormNormal
+
+#print axioms CriticalEmbedding.Phase1.metricRowCoefficient
+#print axioms CriticalEmbedding.Phase1.metricRowCoefficient_comp
+#print axioms CriticalEmbedding.Phase1.existsUnique_metricRowCoefficient
+#print axioms CriticalEmbedding.Phase1.metricRowCoefficient_independent
+#print axioms CriticalEmbedding.Phase1.kernel_section_covector_reading
+#print axioms CriticalEmbedding.Phase1.metricRowCoefficient_kernel_section_reading

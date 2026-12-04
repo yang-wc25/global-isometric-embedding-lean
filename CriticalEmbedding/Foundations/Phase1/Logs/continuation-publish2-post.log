@@ -1,0 +1,184 @@
+COMMAND ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/StressMetric.lean"]
+RESULT {"command": ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/StressMetric.lean"], "exit_code": 0, "seconds": 45.302}
+COMMAND ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/StressGeometry.lean"]
+CriticalEmbedding/Foundations/Phase1/StressGeometry.lean:108:60: warning: This simp argument is unused:
+  add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [symmetricSquareProduct_apply, symmetricSquareQuotient, Submodule.mkQ_apply, Pi.add_apply, map_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RESULT {"command": ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/StressGeometry.lean"], "exit_code": 0, "seconds": 40.266}
+COMMAND ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/StressDual.lean"]
+RESULT {"command": ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/StressDual.lean"], "exit_code": 0, "seconds": 13.575}
+COMMAND ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/BundleKernel.lean"]
+CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:71:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.bundleRowInChart_apply`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:79:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.bundleRowInChart_contMDiffOn`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:160:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.BundleKernelChart.smooth_transition`:
+  [FiniteDimensional ℝ S]
+  [VectorBundle ℝ W T]
+  [ContMDiffVectorBundle ∞ W T I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] [VectorBundle ℝ W T] [ContMDiffVectorBundle ∞ W T I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:169:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.BundleKernelChart.transition_apply`:
+  [FiniteDimensional ℝ S]
+  [VectorBundle ℝ W T]
+  [ContMDiffVectorBundle ∞ S V I]
+  [ContMDiffVectorBundle ∞ W T I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  S] [VectorBundle ℝ W T] [ContMDiffVectorBundle ∞ S V I] [ContMDiffVectorBundle ∞ W T I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:211:34: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:218:34: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:226:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization_isLinear`:
+  [FiniteDimensional ℝ S]
+  [VectorBundle ℝ W T]
+  [ContMDiffVectorBundle ∞ S V I]
+  [ContMDiffVectorBundle ∞ W T I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  S] [VectorBundle ℝ W T] [ContMDiffVectorBundle ∞ S V I] [ContMDiffVectorBundle ∞ W T I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:238:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:234:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization_symm`:
+  [FiniteDimensional ℝ S]
+  [VectorBundle ℝ W T]
+  [ContMDiffVectorBundle ∞ S V I]
+  [ContMDiffVectorBundle ∞ W T I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  S] [VectorBundle ℝ W T] [ContMDiffVectorBundle ∞ S V I] [ContMDiffVectorBundle ∞ W T I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:244:71: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:275:12: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+RESULT {"command": ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/BundleKernel.lean"], "exit_code": 0, "seconds": 11.725}
+COMMAND ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean"]
+RESULT {"command": ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean"], "exit_code": 0, "seconds": 11.303}
+COMMAND ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/StressKernelChecks.lean"]
+'CriticalEmbedding.Phase1.stressMetricForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressMetricForm_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressMetricForm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressMetricForm_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressMetricCLM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressMetricCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressMetricForm_isVonNBounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressMetricForm_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressMetricRiesz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressMetricRiesz_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressDualMetricForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressDualMetricForm_riesz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressDualMetricForm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressMetricFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressMetricFlat_toContinuousLinearMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.stressDualMetricCLM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressDualMetricCLM_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.dualMetricInCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.dualMetricInCoordinates_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.contMDiff_bundle_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.contMDiffAt_dualPairing_of_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressDualMetricCLM_eq_dualMetricInCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.stressDualMetricCLM_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.contMDiffOn_stressMetricForm_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.contMDiff_stressMetricForm_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressBundleCore_trivializationAt_symmL_product' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.contMDiff_stressMetricCLM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressRiemannianMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressRiemannianMetric_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.contMDiff_stressMetricFlat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.contMDiff_stressMetricSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressDualRiemannianMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressDualRiemannianMetric_inner_flat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.bundleRow_map_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleRowKernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleRowDomain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleRowInChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleRowInChart_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleRowInChart_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernelInChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.BundleKernelChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernelChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.BundleKernelChart.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.BundleKernelChart.smooth_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.BundleKernelChart.transition_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization_isLinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.BundleKernelChart.transition_pretrivialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernelPrebundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernelPrebundle_isContMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.existsUnique_kernel_section_row_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.phase_hessian_change_of_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.contractionKernelCovectorEval_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.stress_reading_change_of_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RESULT {"command": ["lake", "env", "lean", "CriticalEmbedding/Foundations/Phase1/StressKernelChecks.lean"], "exit_code": 0, "seconds": 4.293}
+COMMAND ["lake", "build"]
+⚠ [2565/2608] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2608] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2608 jobs).
+RESULT {"command": ["lake", "build"], "exit_code": 0, "seconds": 8.383}
