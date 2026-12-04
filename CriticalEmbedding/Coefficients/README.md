@@ -31,6 +31,8 @@ with upstream and downstream dependencies retained.
    inferences and the distinction between moving kernels and varying basic images.
 6. [VALIDATION.md](VALIDATION.md) and `Logs/` record actual commands, source hashes,
    exit codes, successful axiom reports and the limits of those results.
+7. [POSTPUBLICATION.md](POSTPUBLICATION.md) records all 50 immutable-commit file
+   readbacks and the ten successful commands run after publication.
 
 ## Concrete proof checks
 

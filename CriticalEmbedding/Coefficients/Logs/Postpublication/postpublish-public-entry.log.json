@@ -1,0 +1,16 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "CriticalEmbedding.lean"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "start_utc": "2026-12-04T15:52:39.350401+00:00",
+  "end_utc": "2026-12-04T15:52:50.559559+00:00",
+  "exit_code": 0,
+  "stdout_stderr_bytes": 0,
+  "log": "/workspace/scratch/bd408fec0173/sources/postpublish-public-entry.log"
+}

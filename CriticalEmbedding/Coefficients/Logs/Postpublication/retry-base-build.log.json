@@ -1,0 +1,12 @@
+{
+  "command": [
+    "lake",
+    "build"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "start_utc": "2026-12-04T15:50:10.755116+00:00",
+  "end_utc": "2026-12-04T15:50:13.515492+00:00",
+  "exit_code": 0,
+  "stdout_stderr_bytes": 1859,
+  "log": "/workspace/scratch/bd408fec0173/sources/retry-base-build.log"
+}

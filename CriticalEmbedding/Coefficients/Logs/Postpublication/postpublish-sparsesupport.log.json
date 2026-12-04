@@ -1,0 +1,16 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "CriticalEmbedding/Coefficients/Checks/SparseSupport.lean"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "start_utc": "2026-12-04T15:53:13.598445+00:00",
+  "end_utc": "2026-12-04T15:53:17.049794+00:00",
+  "exit_code": 0,
+  "stdout_stderr_bytes": 262,
+  "log": "/workspace/scratch/bd408fec0173/sources/postpublish-sparsesupport.log"
+}

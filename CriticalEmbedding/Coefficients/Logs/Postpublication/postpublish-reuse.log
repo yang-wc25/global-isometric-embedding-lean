@@ -1,0 +1,40 @@
+Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} [IsDomain R]
+  {f v : Fin n → R} (hf : Function.Injective f) (hfv : ∀ (i : Fin n), ∑ j, v j * f j ^ ↑i = 0) : v = 0
+Matrix.fromBlocks_eq_of_invertible₁₁.{u_1, u_2, u_3, u_4} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type u_4}
+  [Fintype l] [Fintype m] [Fintype n] [DecidableEq l] [DecidableEq m] [DecidableEq n] [CommRing α] (A : Matrix m m α)
+  (B : Matrix m n α) (C : Matrix l m α) (D : Matrix l n α) [Invertible A] :
+  Matrix.fromBlocks A B C D =
+    Matrix.fromBlocks 1 0 (C * ⅟A) 1 * Matrix.fromBlocks A 0 0 (D - C * ⅟A * B) * Matrix.fromBlocks 1 (⅟A * B) 0 1
+Matrix.rank_of_det_ne_zero.{um, u_1} {m : Type um} {R : Type u_1} [CommRing R] [IsDomain R] [Fintype m] [DecidableEq m]
+  {A : Matrix m m R} (h : A.det ≠ 0) : A.rank = Fintype.card m
+Matrix.rank_submatrix_le.{um, um₀, un, un₀, uR} {m : Type um} {m₀ : Type um₀} {n : Type un} {n₀ : Type un₀}
+  {R : Type uR} [Fintype n] [CommSemiring R] [StrongRankCondition R] [Fintype n₀] (A : Matrix m n R) (r : m₀ → m)
+  (c : n₀ → n) : (A.submatrix r c).rank ≤ A.rank
+QuadraticForm.sigPos_add_sigNeg_add_radical.{u_2, u_4} {M : Type u_2} [AddCommGroup M] {𝕜 : Type u_4} [Field 𝕜]
+  [LinearOrder 𝕜] [Module 𝕜 M] {Q : QuadraticForm 𝕜 M} [IsStrictOrderedRing 𝕜] [FiniteDimensional 𝕜 M] :
+  sigPos Q + sigNeg Q + Module.finrank 𝕜 ↥(QuadraticMap.radical Q) = Module.finrank 𝕜 M
+MvPolynomial.schwartz_zippel_totalDegree.{u_1} {R : Type u_1} [CommRing R] [IsDomain R] [DecidableEq R] {n : ℕ}
+  {p : MvPolynomial (Fin n) R} (hp : p ≠ 0) (S : Finset R) :
+  ↑{f ∈ Fintype.piFinset fun x => S | (MvPolynomial.eval f) p = 0}.card / ↑S.card ^ n ≤ ↑p.totalDegree / ↑S.card
+GlobalEmbedding.Paper.finite_parameter_avoidance.{u_1, u_2} {p a b : ℕ} {E : Type u_1} {Y : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace Y] [ChartedSpace E Y]
+  [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) Y] [SecondCountableTopology Y] (hDim : Module.finrank ℝ E = a)
+  (P : Set (Fin p → ℝ)) (hP : IsOpen P) (D : (Fin p → ℝ) × Y → Fin b → ℝ)
+  (hD :
+    ContMDiffOn ((modelWithCornersSelf ℝ (Fin p → ℝ)).prod (modelWithCornersSelf ℝ E))
+      (modelWithCornersSelf ℝ (Fin b → ℝ)) (↑⊤) D (P ×ˢ Set.univ))
+  (R : Set ((Fin p → ℝ) × Y)) (hRelevant : ∀ z ∈ R, z.1 ∈ P ∧ D z = 0) {k : ℕ} (hak : a < k)
+  (hRank : ∀ z ∈ R, Module.finrank ℝ ↥(↑(mfderiv% D z)).range ≥ k) : MeasureTheory.volume (Prod.fst '' R) = 0
+GlobalEmbedding.Paper.manifold_finite_operator_smooth_iff.{u_1, u_2, u_3, u_4, u_5} {X : Type u_1} {H : Type u_2}
+  {M : Type u_3} {V : Type u_4} {W : Type u_5} [NormedAddCommGroup X] [NormedSpace ℝ X] [TopologicalSpace H]
+  {I : ModelWithCorners ℝ X H} [TopologicalSpace M] [ChartedSpace H M] [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] {n : WithTop ℕ∞} (A : M → V →L[ℝ] W) (x : M) :
+  ContMDiffAt I (modelWithCornersSelf ℝ (V →L[ℝ] W)) n A x ↔
+    ∀ (v : V), ContMDiffAt I (modelWithCornersSelf ℝ W) n (fun y => (A y) v) x
+'Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matrix.fromBlocks_eq_of_invertible₁₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matrix.rank_of_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuadraticForm.sigPos_add_sigNeg_add_radical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MvPolynomial.schwartz_zippel_totalDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.finite_parameter_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.manifold_finite_operator_smooth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

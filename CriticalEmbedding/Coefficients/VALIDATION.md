@@ -1,5 +1,8 @@
 # Actual validation of the window 4 phase-one packet
 
+The subsequent [publication receipt](POSTPUBLICATION.md) records the successful
+branch update, exact file readback and independent compilation after publishing.
+
 This receipt covers eight proved coefficient leaves and exact upstream interface
 checks. It does **not** certify the complete C01–C05 construction or Theorem 1.
 All times below are UTC on 2026-12-04. Raw output is under `Logs/`; each command
