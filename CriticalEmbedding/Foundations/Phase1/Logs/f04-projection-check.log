@@ -1,0 +1,110 @@
+⚠ [1234/1310] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2813/2848] Replayed GlobalEmbedding.Paper.SymmetricSquareMapRelations
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapRelations.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2814/2848] Replayed GlobalEmbedding.Paper.SymmetricSquareNorms
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.Normed.Group.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2815/2848] Replayed GlobalEmbedding.Paper.SymmetricSquareMapL
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapL.lean: imports `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2819/2848] Replayed GlobalEmbedding.Paper.SmoothSymmetricSquareTransport
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothSymmetricSquareTransport.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2820/2848] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2822/2848] Replayed GlobalEmbedding.Paper.SmoothFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2823/2848] Replayed GlobalEmbedding.Paper.SupportedRadicalClosedIncidence
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2824/2848] Replayed GlobalEmbedding.Paper.SupportedRankKernelComplementInverse
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:140:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:141:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:142:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:143:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:144:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:145:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_mem_kernelComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:146:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:147:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:148:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_symm_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:149:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_symm_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2844/2848] Replayed GlobalEmbedding.Paper.SmoothFrameGramCoefficients
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2846/2848] Replayed GlobalEmbedding.Paper.SupportedKernelBlockChart
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2847/2848] Built CriticalEmbedding.Foundations.Phase1.ProjectionInterfaces (4.5s)
+ℹ [2848/2848] Built CriticalEmbedding.Foundations.Phase1.UpstreamChecks (4.4s)
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:10:0: GlobalEmbedding.Paper.smooth_symmetric_square_transport.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+  {n : WithTop ℕ∞} : ContDiff ℝ n fun A => GlobalEmbedding.Paper.symmetricSquareMapL A
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:11:0: 'GlobalEmbedding.Paper.smooth_symmetric_square_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:13:0: GlobalEmbedding.Paper.smooth_frame_normal_projection.{u_1, u_2, u_3} {X : Type u_1} {E : Type u_2} {F : Type u_3}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] {n : WithTop ℕ∞} {s : Set X} (A : X → E →L[ℝ] F)
+  (hsmooth : ContDiffOn ℝ n A s) (hinj : ∀ x ∈ s, Function.Injective ⇑(A x)) :
+  ContDiffOn ℝ n (fun x => (↑(A x)).rangeᗮ.starProjection) s
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:14:0: 'GlobalEmbedding.Paper.smooth_frame_normal_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:16:0: GlobalEmbedding.Paper.supportedKernel_projection_gram.{u_1, u_2} {S : Type u_1} {W : Type u_2} [NormedAddCommGroup S]
+  [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+  (B : S →L[ℝ] W) (hB : Function.Surjective ⇑B) :
+  (↑B).ker.starProjection =
+    ContinuousLinearMap.id ℝ S - ContinuousLinearMap.adjoint B ∘SL (B ∘SL ContinuousLinearMap.adjoint B).inverse ∘SL B
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:17:0: 'GlobalEmbedding.Paper.supportedKernel_projection_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:19:0: GlobalEmbedding.Paper.supportedKernel_projection_continuousOn.{u_1, u_2} {S : Type u_1} {W : Type u_2}
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+  [FiniteDimensional ℝ W] : ContinuousOn (fun B => (↑B).ker.starProjection) {B | Function.Surjective ⇑B}
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:20:0: 'GlobalEmbedding.Paper.supportedKernel_projection_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:22:0: GlobalEmbedding.Paper.supportedKernel_mem_kernel_iff.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (B : E × F →L[ℝ] F) (e : F ≃L[ℝ] F)
+  (hA : GlobalEmbedding.Paper.supportedKernelRightBlock B = ↑e) (u : E) (v : F) :
+  B (u, v) = 0 ↔ v = (GlobalEmbedding.Paper.supportedKernelBlockGraph B) u
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:23:0: 'GlobalEmbedding.Paper.supportedKernel_mem_kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:25:0: GlobalEmbedding.Paper.supportedKernelBlockGraph_contDiffAt.{u_1, u_2} {E : Type u_1} {F : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+  (B : E × F →L[ℝ] F) (e : F ≃L[ℝ] F) (hA : GlobalEmbedding.Paper.supportedKernelRightBlock B = ↑e) :
+  ContDiffAt ℝ (↑⊤) GlobalEmbedding.Paper.supportedKernelBlockGraph B
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:26:0: 'GlobalEmbedding.Paper.supportedKernelBlockGraph_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:28:0: Submodule.starProjection_map_apply.{u_1, u_3, u_4} {𝕜 : Type u_1} [RCLike 𝕜] {E : Type u_3} {E' : Type u_4}
+  [NormedAddCommGroup E] [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E] [InnerProductSpace 𝕜 E'] (f : E ≃ₗᵢ[𝕜] E')
+  (p : Submodule 𝕜 E) [p.HasOrthogonalProjection] (x : E') :
+  (Submodule.map (↑f.toLinearEquiv) p).starProjection x = f (p.starProjection (f.symm x))
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:29:0: 'Submodule.starProjection_map_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:31:0: CriticalEmbedding.Phase1.contDiffOn_kernel_starProjection.{u_1, u_2, u_3} {X : Type u_1} {S : Type u_2} {W : Type u_3}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {k : WithTop ℕ∞} {s : Set X}
+  (B : X → S →L[ℝ] W) (hB : ContDiffOn ℝ k B s) (honto : ∀ x ∈ s, Function.Surjective ⇑(B x)) :
+  ContDiffOn ℝ k (fun x => (↑(B x)).ker.starProjection) s
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:32:0: 'CriticalEmbedding.Phase1.contDiffOn_kernel_starProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:34:0: CriticalEmbedding.Phase1.map_kernel_of_intertwining.{u_1, u_2, u_3, u_4} {S : Type u_1} {S' : Type u_2} {W : Type u_3}
+  {W' : Type u_4} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [NormedAddCommGroup S'] [InnerProductSpace ℝ S']
+  [SeminormedAddCommGroup W] [NormedSpace ℝ W] [SeminormedAddCommGroup W'] [NormedSpace ℝ W'] (e : S ≃ₗᵢ[ℝ] S')
+  (c : W →ₗ[ℝ] W') (hc : Function.Injective ⇑c) (B : S →L[ℝ] W) (B' : S' →L[ℝ] W')
+  (hcomm : ∀ (v : S), B' (e v) = c (B v)) : Submodule.map (↑e.toLinearEquiv) (↑B).ker = (↑B').ker
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:35:0: 'CriticalEmbedding.Phase1.map_kernel_of_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:37:0: CriticalEmbedding.Phase1.kernel_starProjection_intertwines.{u_1, u_2, u_3, u_4} {S : Type u_1} {S' : Type u_2}
+  {W : Type u_3} {W' : Type u_4} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [NormedAddCommGroup S']
+  [InnerProductSpace ℝ S'] [SeminormedAddCommGroup W] [NormedSpace ℝ W] [SeminormedAddCommGroup W'] [NormedSpace ℝ W']
+  [FiniteDimensional ℝ S] [FiniteDimensional ℝ S'] (e : S ≃ₗᵢ[ℝ] S') (c : W →ₗ[ℝ] W') (hc : Function.Injective ⇑c)
+  (B : S →L[ℝ] W) (B' : S' →L[ℝ] W') (hcomm : ∀ (v : S), B' (e v) = c (B v)) (v : S) :
+  e ((↑B).ker.starProjection v) = (↑B').ker.starProjection (e v)
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:38:0: 'CriticalEmbedding.Phase1.kernel_starProjection_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2848 jobs).

@@ -1,0 +1,25 @@
+[
+  {
+    "command": [
+      "lake",
+      "build",
+      "GlobalEmbedding.Paper.SmoothSymmetricSquareTransport",
+      "GlobalEmbedding.Paper.SmoothFrameNormalProjection",
+      "GlobalEmbedding.Paper.SupportedKernelRadicalClosed",
+      "GlobalEmbedding.Paper.SupportedKernelBlockChart"
+    ],
+    "exit_code": 0,
+    "log": "f04-upstream-build.log",
+    "sha256": "bb21fa277fd627160bd272cb91caf32737261b76f4626ce3f5414ad83004b54d"
+  },
+  {
+    "command": [
+      "lake",
+      "build",
+      "CriticalEmbedding.Foundations.Phase1.UpstreamChecks"
+    ],
+    "exit_code": 0,
+    "log": "f04-projection-check.log",
+    "sha256": "9c4d860e446f3f211d007f086cb8905db9db75d9b8e3583f3aca84ca39fe97d0"
+  }
+]

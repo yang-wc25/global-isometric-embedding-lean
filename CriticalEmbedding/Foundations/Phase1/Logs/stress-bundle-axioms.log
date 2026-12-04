@@ -1,0 +1,53 @@
+⚠ [1234/1333] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2813/2852] Replayed GlobalEmbedding.Paper.SymmetricSquareMapRelations
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapRelations.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2814/2852] Replayed GlobalEmbedding.Paper.SymmetricSquareNorms
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.Normed.Group.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2815/2852] Replayed GlobalEmbedding.Paper.SymmetricSquareMapL
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapL.lean: imports `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2819/2852] Replayed GlobalEmbedding.Paper.SmoothSymmetricSquareTransport
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothSymmetricSquareTransport.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2851/2852] Replayed CriticalEmbedding.Foundations.Phase1.StressBundleCore
+warning: CriticalEmbedding/Foundations/Phase1/StressBundleCore.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2852/2852] Built CriticalEmbedding.Foundations.Phase1.BundleChecks (2.1s)
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:7:0: CriticalEmbedding.Phase1.symmetricSquareCore.{u_1, u_2, u_3} {E : Type u_1} {B : Type u_2} {ι : Type u_3}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace B]
+  (Z : VectorBundleCore ℝ B E ι) : VectorBundleCore ℝ B (GlobalEmbedding.Paper.SymmetricSquare E) ι
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:8:0: 'CriticalEmbedding.Phase1.symmetricSquareCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:10:0: CriticalEmbedding.Phase1.symmetricSquareCore_isContMDiff.{u_1, u_2, u_3, u_4, u_5} {E : Type u_1} {B : Type u_2}
+  {ι : Type u_3} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace B]
+  {EB : Type u_4} {HB : Type u_5} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [TopologicalSpace HB] [ChartedSpace HB B]
+  (IB : ModelWithCorners ℝ EB HB) (Z : VectorBundleCore ℝ B E ι) {k : WithTop ℕ∞} [Z.IsContMDiff IB k] :
+  (CriticalEmbedding.Phase1.symmetricSquareCore Z).IsContMDiff IB k
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:11:0: 'CriticalEmbedding.Phase1.symmetricSquareCore_isContMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:13:0: CriticalEmbedding.Phase1.stressBundleCore.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) (M : Type u_3)
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M] :
+  VectorBundleCore ℝ M (GlobalEmbedding.Paper.SymmetricSquare E) ↑(atlas H M)
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:14:0: 'CriticalEmbedding.Phase1.stressBundleCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:16:0: CriticalEmbedding.Phase1.stressBundleCore_isContMDiff.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
+  (I : ModelWithCorners ℝ E H) (M : Type u_3) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M] :
+  (CriticalEmbedding.Phase1.stressBundleCore I M).IsContMDiff I ↑⊤
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:17:0: 'CriticalEmbedding.Phase1.stressBundleCore_isContMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:19:0: CriticalEmbedding.Phase1.stressFiberEquiv.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) (M : Type u_3)
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M] (x : M) :
+  (CriticalEmbedding.Phase1.stressBundleCore I M).Fiber x ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare (TangentSpace I x)
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:20:0: 'CriticalEmbedding.Phase1.stressFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:22:0: CriticalEmbedding.Phase1.stressBundleCore_localTriv_product.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
+  (I : ModelWithCorners ℝ E H) (M : Type u_3) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  (i : ↑(atlas H M)) (x : M) (v w : TangentSpace I x) :
+  (↑((CriticalEmbedding.Phase1.stressBundleCore I M).localTriv i)
+        ⟨x,
+          (CriticalEmbedding.Phase1.stressFiberEquiv I M x).symm
+            (((GlobalEmbedding.Paper.symmetricSquareProduct (TangentSpace I x)) v) w)⟩).2 =
+    ((GlobalEmbedding.Paper.symmetricSquareProduct E) (↑((tangentBundleCore I M).localTriv i) ⟨x, v⟩).2)
+      (↑((tangentBundleCore I M).localTriv i) ⟨x, w⟩).2
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:23:0: 'CriticalEmbedding.Phase1.stressBundleCore_localTriv_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2852 jobs).

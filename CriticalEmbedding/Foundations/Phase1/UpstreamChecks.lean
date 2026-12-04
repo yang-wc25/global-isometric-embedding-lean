@@ -1,0 +1,38 @@
+import GlobalEmbedding.Paper.SmoothSymmetricSquareTransport
+import GlobalEmbedding.Paper.SmoothFrameNormalProjection
+import GlobalEmbedding.Paper.SupportedKernelRadicalClosed
+import GlobalEmbedding.Paper.SupportedKernelBlockChart
+import CriticalEmbedding.Foundations.Phase1.ProjectionInterfaces
+
+/-! Narrow upstream F04 declarations: these are local model tools.
+Their checks do not assert a global stress bundle or metric-compatible atlas. -/
+
+#check GlobalEmbedding.Paper.smooth_symmetric_square_transport
+#print axioms GlobalEmbedding.Paper.smooth_symmetric_square_transport
+
+#check GlobalEmbedding.Paper.smooth_frame_normal_projection
+#print axioms GlobalEmbedding.Paper.smooth_frame_normal_projection
+
+#check GlobalEmbedding.Paper.supportedKernel_projection_gram
+#print axioms GlobalEmbedding.Paper.supportedKernel_projection_gram
+
+#check GlobalEmbedding.Paper.supportedKernel_projection_continuousOn
+#print axioms GlobalEmbedding.Paper.supportedKernel_projection_continuousOn
+
+#check GlobalEmbedding.Paper.supportedKernel_mem_kernel_iff
+#print axioms GlobalEmbedding.Paper.supportedKernel_mem_kernel_iff
+
+#check GlobalEmbedding.Paper.supportedKernelBlockGraph_contDiffAt
+#print axioms GlobalEmbedding.Paper.supportedKernelBlockGraph_contDiffAt
+
+#check Submodule.starProjection_map_apply
+#print axioms Submodule.starProjection_map_apply
+
+#check CriticalEmbedding.Phase1.contDiffOn_kernel_starProjection
+#print axioms CriticalEmbedding.Phase1.contDiffOn_kernel_starProjection
+
+#check CriticalEmbedding.Phase1.map_kernel_of_intertwining
+#print axioms CriticalEmbedding.Phase1.map_kernel_of_intertwining
+
+#check CriticalEmbedding.Phase1.kernel_starProjection_intertwines
+#print axioms CriticalEmbedding.Phase1.kernel_starProjection_intertwines

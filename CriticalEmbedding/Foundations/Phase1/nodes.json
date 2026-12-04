@@ -3,7 +3,7 @@
   "scope": "CriticalEmbedding/Foundations/",
   "phase": 1,
   "frozen": false,
-  "base_sha": "9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed",
+  "base_sha": "e7f7a1e51b8e610cd378ba5a087f6c7deb6ecb23",
   "paper_sha": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
   "tex_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
   "nodes": [
@@ -407,11 +407,9 @@
         1939,
         1939
       ],
-      "requires": [
-        "F04.contraction"
-      ],
+      "requires": [],
       "lean_declaration": "GlobalEmbedding.Paper.smooth_symmetric_square_transport",
-      "status": "source inspected; extra build canceled during host contention",
+      "status": "upstream built locally and axioms checked; public interface not frozen",
       "premises": [
         "finite-dimensional real Hilbert models; not a global frame"
       ]
@@ -425,11 +423,9 @@
         2514,
         2528
       ],
-      "requires": [
-        "F04.kernel_rank"
-      ],
+      "requires": [],
       "lean_declaration": "GlobalEmbedding.Paper.supportedKernelBlockGraph_contDiffAt",
-      "status": "source inspected; extra build canceled during host contention",
+      "status": "upstream built locally and axioms checked; public interface not frozen",
       "premises": [
         "smooth operator family with chosen invertible block"
       ]
@@ -455,21 +451,22 @@
     },
     {
       "id": "F04.bundle",
-      "title": "Install actual symmetric tensor and stress bundles",
+      "title": "Package ambient stress bundle with chosen smooth metric",
       "tex_lines": [
         25,
         25
       ],
       "requires": [
-        "F04.smooth_transition",
-        "F04.contraction",
-        "F02.metric"
+        "F04.tangent_core_smooth",
+        "F04.fiber_identity",
+        "F04.chart_product",
+        "F04.fiber_metric"
       ],
       "lean_declaration": null,
-      "status": "open construction before public interface freeze",
+      "status": "ambient core checked; metric packaging remains open before public freeze",
       "premises": [
-        "atlas cocycle and overlap compatibility",
-        "actual transported smooth fiber metric"
+        "select actual smooth fiber metric and dual",
+        "install only the reviewed topology and smooth instances"
       ]
     },
     {
@@ -484,9 +481,9 @@
         2528
       ],
       "requires": [
-        "F04.bundle",
-        "F04.kernel_chart",
-        "F04.projection"
+        "F04.kernel_bundle",
+        "F04.projector_smooth_local",
+        "F04.projection_overlap"
       ],
       "lean_declaration": null,
       "status": "open construction",
@@ -556,6 +553,282 @@
         "output includes PhaseRegular and range F in ball 0 r",
         "target criticalDim n+1"
       ]
+    },
+    {
+      "id": "F04.projector_smooth_local",
+      "title": "Smooth actual kernel projection in fixed Hilbert models",
+      "tex_lines": [
+        25,
+        25,
+        772,
+        775,
+        1939,
+        1939,
+        2514,
+        2527
+      ],
+      "requires": [],
+      "lean_declaration": "CriticalEmbedding.Phase1.contDiffOn_kernel_starProjection",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "smooth actual row family on parameter set",
+        "surjectivity on that same set",
+        "fixed finite-dimensional real inner-product models"
+      ]
+    },
+    {
+      "id": "F04.kernel_transport",
+      "title": "Actual row intertwining transports the kernel",
+      "tex_lines": [
+        25,
+        25,
+        2514,
+        2516
+      ],
+      "requires": [],
+      "lean_declaration": "CriticalEmbedding.Phase1.map_kernel_of_intertwining",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "isometric equivalence of stress models",
+        "injective linear change of row values",
+        "actual B and Bprime satisfy the intertwining identity"
+      ]
+    },
+    {
+      "id": "F04.projection_overlap",
+      "title": "Actual kernel projections agree in isometric coordinates",
+      "tex_lines": [
+        25,
+        25,
+        1939,
+        1939,
+        2514,
+        2516
+      ],
+      "requires": [
+        "F04.kernel_transport",
+        "F04.projection"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.kernel_starProjection_intertwines",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "finite-dimensional stress models",
+        "actual coordinate map is an isometry for the chosen fiber metric",
+        "actual row intertwining; no surjectivity premise for this identity"
+      ]
+    },
+    {
+      "id": "F04.core_functor",
+      "title": "Symmetric-square core of an actual vector bundle core",
+      "tex_lines": [
+        25,
+        25,
+        29,
+        35,
+        772,
+        775
+      ],
+      "requires": [],
+      "lean_declaration": "CriticalEmbedding.Phase1.symmetricSquareCore",
+      "status": "constructed data with checked transition proofs; interface not frozen",
+      "premises": [
+        "finite-dimensional real inner-product model",
+        "given actual VectorBundleCore"
+      ]
+    },
+    {
+      "id": "F04.core_smooth",
+      "title": "Smoothness of the symmetric-square core",
+      "tex_lines": [
+        25,
+        25,
+        29,
+        35,
+        772,
+        775
+      ],
+      "requires": [
+        "F04.core_functor",
+        "F04.smooth_transition"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.symmetricSquareCore_isContMDiff",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "given core is smooth to order k"
+      ]
+    },
+    {
+      "id": "F04.tangent_core",
+      "title": "Ambient stress core from actual tangent charts",
+      "tex_lines": [
+        25,
+        25,
+        29,
+        35,
+        772,
+        775
+      ],
+      "requires": [
+        "F04.core_functor",
+        "F02.metric"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.stressBundleCore",
+      "status": "constructed data; public instance not installed",
+      "premises": [
+        "finite-dimensional real inner-product manifold model",
+        "actual tangentBundleCore"
+      ]
+    },
+    {
+      "id": "F04.tangent_core_smooth",
+      "title": "Smooth ambient stress core",
+      "tex_lines": [
+        25,
+        25,
+        29,
+        35,
+        772,
+        775
+      ],
+      "requires": [
+        "F04.tangent_core",
+        "F04.core_smooth"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.stressBundleCore_isContMDiff",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "smooth manifold; no global tangent frame"
+      ]
+    },
+    {
+      "id": "F04.fiber_identity",
+      "title": "Exact symmetric-square tangent carrier",
+      "tex_lines": [
+        25,
+        25,
+        29,
+        35,
+        772,
+        775
+      ],
+      "requires": [
+        "F04.tangent_core"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.stressFiberEquiv",
+      "status": "constructed linear equivalence; not a global trivialization",
+      "premises": [
+        "actual TangentSpace carrier and inherited algebra"
+      ]
+    },
+    {
+      "id": "F04.chart_product",
+      "title": "Pure tensor uses both actual tangent chart factors",
+      "tex_lines": [
+        25,
+        25,
+        29,
+        35,
+        772,
+        775
+      ],
+      "requires": [
+        "F04.fiber_identity"
+      ],
+      "lean_declaration": "CriticalEmbedding.Phase1.stressBundleCore_localTriv_product",
+      "status": "compiled and axioms checked; interface not frozen",
+      "premises": [
+        "same actual chart and point in both factors"
+      ]
+    },
+    {
+      "id": "F04.fiber_metric",
+      "title": "Chosen smooth positive stress metric and dual",
+      "tex_lines": [
+        25,
+        25,
+        29,
+        35,
+        772,
+        775
+      ],
+      "requires": [
+        "F04.tangent_core_smooth",
+        "F04.chart_product"
+      ],
+      "lean_declaration": null,
+      "status": "open construction; first remaining F04 interface",
+      "premises": [
+        "construct one smooth positive fiber metric",
+        "identify the dual pairing and metric-compatible local representations"
+      ]
+    },
+    {
+      "id": "F04.actual_rows",
+      "title": "Actual geometric row maps as smooth bundle maps",
+      "tex_lines": [
+        25,
+        25,
+        29,
+        35,
+        772,
+        775
+      ],
+      "requires": [
+        "F04.bundle",
+        "F04.parameter_pullback"
+      ],
+      "lean_declaration": null,
+      "status": "open geometric interface",
+      "premises": [
+        "use the manuscript actual second fundamental form and named rows",
+        "prove overlap intertwining and regularity",
+        "geometric suppliers prove actual required surjectivity"
+      ]
+    },
+    {
+      "id": "F04.kernel_bundle",
+      "title": "Constant-rank kernel subbundle of actual rows",
+      "tex_lines": [
+        25,
+        25,
+        29,
+        35,
+        772,
+        775
+      ],
+      "requires": [
+        "F04.actual_rows",
+        "F04.kernel_chart",
+        "F04.kernel_rank"
+      ],
+      "lean_declaration": null,
+      "status": "open construction",
+      "premises": [
+        "actual row rank on the full parameter space",
+        "chosen invertible local blocks cover that space"
+      ]
+    },
+    {
+      "id": "F04.parameter_pullback",
+      "title": "Actual stress pullback over the marked parameter space",
+      "tex_lines": [
+        35,
+        35,
+        772,
+        775,
+        1479,
+        1483
+      ],
+      "requires": [
+        "F04.bundle"
+      ],
+      "lean_declaration": "ContMDiffVectorBundle.pullback",
+      "status": "source-inspected generic instance; actual marked application remains open",
+      "premises": [
+        "selected parameter-base model and actual smooth projection to M",
+        "fiber at (x,t,theta) is SymmetricSquare (TangentSpace I x)",
+        "do not use the tangent bundle of the entire parameter product"
+      ]
     }
   ],
   "cross_group_consumers": {
@@ -597,5 +870,6 @@
       "Q04",
       "L01"
     ]
-  }
+  },
+  "first_publication_sha": "88a480c880f0e77c33557b1231b2a0d4f98f9d0a"
 }

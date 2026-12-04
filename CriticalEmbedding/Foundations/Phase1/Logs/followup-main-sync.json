@@ -1,0 +1,11 @@
+{
+  "main_sha": "c299e54707b63d5bfbba31b79ceec759b50e8ce1",
+  "tree_sha": "641f5465d6679376031fdeb774ea16326050db01",
+  "remote_blob_count": 299,
+  "unowned_files_verified": 278,
+  "owned_remote_files": 21,
+  "root_frozen": false,
+  "method": "recursive Git tree and full fetched contents; git hash-object for every unowned main file",
+  "coordinator_review_blob": "a353d08e47f144bcb2030b1695f248919b04e908",
+  "root_reuse_blob": "ea1cd3ce69f29574904f63e6096a63cddf98becc"
+}

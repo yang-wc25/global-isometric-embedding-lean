@@ -1,0 +1,109 @@
+{
+  "commit": "88a480c880f0e77c33557b1231b2a0d4f98f9d0a",
+  "base": "9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Audit.md",
+      "sha": "df7087969392f18cc98f6c798c7e155dacc7b97d"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Blueprint.md",
+      "sha": "f5c5d66189559e2982ae7b4cafd1d91fd983f380"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/BuildReceipt.md",
+      "sha": "c61df624639bfd0f11b6d42576502cca255dc865"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Check.lean",
+      "sha": "81a0cfb5bf5313fc1be70f8489dd04c0384d1927"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Interfaces.lean",
+      "sha": "521440384e63d2e3a293a0243aa90bd47596174c"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/baseline-target-build.log",
+      "sha": "c4f8c8aa8924691aeeca3bd6c4ff9a427eeb2a1e"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/foundations-check-build.log",
+      "sha": "7abff1f6d7f16ae8cdac637e066bd30427a029ae"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/janet-metric-preservation-axioms.log",
+      "sha": "fa8152153884b92ea10bf63e9acab84f24589e1e"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/janet-smooth-embedding-axioms.log",
+      "sha": "ba14f369b18df1f569da91b0d7bc9e5577256323"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/lake-update.log",
+      "sha": "c94681db63af0bb39b9761d66e3692ab6445a7cc"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/public-entry-build.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/resolved-lake-manifest.json",
+      "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/source-hashes.json",
+      "sha": "d8f01c56f06dc77af2d51aa7ff7a65a21a71fa84"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/tensor-upstream-build.log",
+      "sha": "da4d6976ed37927819ee55b11e2f548cf70fb890"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/toolchain-download.txt",
+      "sha": "04702bf77b3df11a26ff88f8401d56445c14a17e"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/whole-snapshot-build.log",
+      "sha": "ffcde3a1b62d9efe036eb500f2c6be3e7423dd9f"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/README.md",
+      "sha": "08286db4381af7d670267521512866adb14d686f"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ReuseInventory.md",
+      "sha": "1f27f10c4317e62b27e8e4ea94d9e3f2a954313c"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+      "sha": "5ec5f4138b381435e822964de9e32b009596fbf7"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/nodes.json",
+      "sha": "61a449aaf89bf8c9c2e09fcf09445da9587f7724"
+    }
+  ],
+  "checks": {
+    "same_blob": true,
+    "same_content": true,
+    "changed_paths_only_foundations": true
+  },
+  "postpublication_commands": [
+    {
+      "command": "lake build",
+      "exit_code": 0,
+      "log": "postpublish-whole-build.log"
+    },
+    {
+      "command": "lake env lean CriticalEmbedding.lean",
+      "exit_code": 0,
+      "log": "postpublish-public-entry.log"
+    },
+    {
+      "command": "lake env lean CriticalEmbedding/Foundations/Phase1/Check.lean",
+      "exit_code": 0,
+      "log": "postpublish-axioms.log",
+      "axiom_outputs": 22
+    }
+  ]
+}

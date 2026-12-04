@@ -1,0 +1,37 @@
+GlobalEmbedding.Paper.smooth_symmetric_square_transport.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+  {n : WithTop ℕ∞} : ContDiff ℝ n fun A => GlobalEmbedding.Paper.symmetricSquareMapL A
+'GlobalEmbedding.Paper.smooth_symmetric_square_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+GlobalEmbedding.Paper.smooth_frame_normal_projection.{u_1, u_2, u_3} {X : Type u_1} {E : Type u_2} {F : Type u_3}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] {n : WithTop ℕ∞} {s : Set X} (A : X → E →L[ℝ] F)
+  (hsmooth : ContDiffOn ℝ n A s) (hinj : ∀ x ∈ s, Function.Injective ⇑(A x)) :
+  ContDiffOn ℝ n (fun x => (↑(A x)).rangeᗮ.starProjection) s
+'GlobalEmbedding.Paper.smooth_frame_normal_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+GlobalEmbedding.Paper.supportedKernel_projection_gram.{u_1, u_2} {S : Type u_1} {W : Type u_2} [NormedAddCommGroup S]
+  [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+  (B : S →L[ℝ] W) (hB : Function.Surjective ⇑B) :
+  (↑B).ker.starProjection =
+    ContinuousLinearMap.id ℝ S - ContinuousLinearMap.adjoint B ∘SL (B ∘SL ContinuousLinearMap.adjoint B).inverse ∘SL B
+'GlobalEmbedding.Paper.supportedKernel_projection_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+GlobalEmbedding.Paper.supportedKernel_projection_continuousOn.{u_1, u_2} {S : Type u_1} {W : Type u_2}
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+  [FiniteDimensional ℝ W] : ContinuousOn (fun B => (↑B).ker.starProjection) {B | Function.Surjective ⇑B}
+'GlobalEmbedding.Paper.supportedKernel_projection_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+GlobalEmbedding.Paper.supportedKernel_mem_kernel_iff.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (B : E × F →L[ℝ] F) (e : F ≃L[ℝ] F)
+  (hA : GlobalEmbedding.Paper.supportedKernelRightBlock B = ↑e) (u : E) (v : F) :
+  B (u, v) = 0 ↔ v = (GlobalEmbedding.Paper.supportedKernelBlockGraph B) u
+'GlobalEmbedding.Paper.supportedKernel_mem_kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+GlobalEmbedding.Paper.supportedKernelBlockGraph_contDiffAt.{u_1, u_2} {E : Type u_1} {F : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+  (B : E × F →L[ℝ] F) (e : F ≃L[ℝ] F) (hA : GlobalEmbedding.Paper.supportedKernelRightBlock B = ↑e) :
+  ContDiffAt ℝ (↑⊤) GlobalEmbedding.Paper.supportedKernelBlockGraph B
+'GlobalEmbedding.Paper.supportedKernelBlockGraph_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Submodule.starProjection_map_apply.{u_1, u_3, u_4} {𝕜 : Type u_1} [RCLike 𝕜] {E : Type u_3} {E' : Type u_4}
+  [NormedAddCommGroup E] [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E] [InnerProductSpace 𝕜 E'] (f : E ≃ₗᵢ[𝕜] E')
+  (p : Submodule 𝕜 E) [p.HasOrthogonalProjection] (x : E') :
+  (Submodule.map (↑f.toLinearEquiv) p).starProjection x = f (p.starProjection (f.symm x))
+'Submodule.starProjection_map_apply' depends on axioms: [propext, Classical.choice, Quot.sound]

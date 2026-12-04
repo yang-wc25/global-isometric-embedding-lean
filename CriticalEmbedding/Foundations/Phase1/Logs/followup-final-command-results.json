@@ -1,0 +1,36 @@
+[
+  {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "exit_code": 0,
+    "log": "followup-main-build.log",
+    "sha256": "bd946456cae605bd9be17c5f8f36c7edd926aa35b79f3d5c3564902f19e224d3"
+  },
+  {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j",
+      "1",
+      "CriticalEmbedding.lean"
+    ],
+    "exit_code": 0,
+    "log": "followup-public-entry.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "command": [
+      "lake",
+      "build",
+      "CriticalEmbedding.Foundations.Phase1.Check",
+      "CriticalEmbedding.Foundations.Phase1.UpstreamChecks",
+      "CriticalEmbedding.Foundations.Phase1.BundleChecks"
+    ],
+    "exit_code": 0,
+    "log": "followup-all-checks-build.log",
+    "sha256": "b95f4160566d16d503053c7d7659c4c37fd42b9820368a31ea26d737c55241e5"
+  }
+]

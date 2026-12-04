@@ -1,0 +1,14 @@
+{
+  "main_sha": "e7f7a1e51b8e610cd378ba5a087f6c7deb6ecb23",
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding",
+    "CriticalEmbedding.Foundations.Phase1.Check",
+    "CriticalEmbedding.Foundations.Phase1.UpstreamChecks",
+    "CriticalEmbedding.Foundations.Phase1.BundleChecks"
+  ],
+  "exit_code": 0,
+  "log": "followup-rebased-build.log",
+  "sha256": "f452390b8fbbafb5499bb15bf06595e4a3d776f96f301fdad1d08bf5498a401e"
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "command": [
+      "lake",
+      "build",
+      "CriticalEmbedding.Foundations.Phase1.StressBundleCore"
+    ],
+    "exit_code": 0,
+    "log": "stress-bundle-core-build.log",
+    "sha256": "05a4e5592595ecab9404e18c8ab637f44e9dcd270d17b848f141417619bc7d44"
+  },
+  {
+    "command": [
+      "lake",
+      "build",
+      "CriticalEmbedding.Foundations.Phase1.BundleChecks"
+    ],
+    "exit_code": 0,
+    "log": "stress-bundle-axioms.log",
+    "sha256": "934d1ed30741fc68c155db22e4695a5d9f6af1267b656f1bec99a60ca657af33"
+  }
+]

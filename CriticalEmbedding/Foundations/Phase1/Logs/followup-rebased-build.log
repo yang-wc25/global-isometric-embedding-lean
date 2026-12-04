@@ -1,0 +1,404 @@
+⚠ [2564/2618] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2618] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2608/2618] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2609/2618] Replayed GlobalEmbedding.Paper.SupportedRankSymmetricSquareSplitting
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankSymmetricSquareSplitting.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Associator` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankSymmetricSquareSplitting.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3323/3359] Replayed GlobalEmbedding.Paper.SymmetricSquareFinrank
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.RingTheory.TensorProduct.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3324/3359] Replayed CriticalEmbedding.Foundations.Phase1.Interfaces
+warning: CriticalEmbedding/Foundations/Phase1/Interfaces.lean: imports `Mathlib.Analysis.InnerProductSpace.Continuous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/Interfaces.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/Interfaces.lean: imports `Mathlib.Topology.Separation.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3331/3359] Replayed CriticalEmbedding.Foundations.Phase1.Check
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:9:0: CriticalEmbedding.Phase1.common_dimension_tail {k : ℕ} (P : Fin k → ℕ → Prop)
+  (h : ∀ (i : Fin k), ∃ a, ∀ (n : ℕ), LE.le.{0} a n → P i n) : ∃ a, ∀ (n : ℕ), LE.le.{0} a n → ∀ (i : Fin k), P i n
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:10:0: 'CriticalEmbedding.Phase1.common_dimension_tail' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:12:0: CriticalEmbedding.Phase1.dimension_split (n : ℕ) (hn : LE.le.{0} 2 n) :
+  Eq.{1}
+      (HAdd.hAdd.{0, 0, 0} (HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 n) 1)
+        (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} n 1) (HSub.hSub.{0, 0, 0} n 2)) 2))
+      (CriticalEmbedding.criticalDim n) ∧
+    Eq.{1}
+      (HAdd.hAdd.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0} n
+          (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} n 1) (HSub.hSub.{0, 0, 0} n 2)) 2))
+        (HSub.hSub.{0, 0, 0} n 1))
+      (CriticalEmbedding.criticalDim n)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:13:0: 'CriticalEmbedding.Phase1.dimension_split' depends on axioms: [propext, Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:15:0: CriticalEmbedding.Phase1.vertical_height_room (n : ℕ) (hn : LE.le.{0} 7 n) :
+  LE.le.{0} (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} 2 n) 1)
+      (HDiv.hDiv.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HSub.hSub.{0, 0, 0} n 1) (HSub.hSub.{0, 0, 0} n 2)) 2) ∧
+    LE.le.{0} 2 (HSub.hSub.{0, 0, 0} n 1)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:16:0: 'CriticalEmbedding.Phase1.vertical_height_room' depends on axioms: [propext, Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:18:0: CriticalEmbedding.Phase1.stress_kernel_finrank.{u_1, u_2} {n r : ℕ} {V : Type u_1} {Y : Type u_2} [AddCommGroup.{u_1} V]
+  [Module.{0, u_1} ℝ V] [FiniteDimensional.{0, u_1} ℝ V] [AddCommGroup.{u_2} Y] [Module.{0, u_2} ℝ Y]
+  (hV : Eq.{1} (Module.finrank.{0, u_1} ℝ V) n) (hY : Eq.{1} (Module.finrank.{0, u_2} ℝ Y) r)
+  (B : LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) (GlobalEmbedding.Paper.SymmetricSquare.{u_1} V) Y)
+  (hB : Function.Surjective.{u_1 + 1, u_2 + 1} ⇑B) :
+  Eq.{1} (Module.finrank.{0, u_1} ℝ ↥(LinearMap.ker.{0, 0, u_1, u_2} B))
+    (HSub.hSub.{0, 0, 0} (CriticalEmbedding.criticalDim n) r)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:19:0: 'CriticalEmbedding.Phase1.stress_kernel_finrank' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:21:0: CriticalEmbedding.Phase1.finite_components.{u} (n : ℕ) (M : Type u) [TopologicalSpace.{u} M]
+  [ChartedSpace.{0, u} (CriticalEmbedding.E n) M] [CompactSpace.{u} M] : Finite.{u + 1} (ConnectedComponents.{u} M)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:22:0: 'CriticalEmbedding.Phase1.finite_components' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:24:0: CriticalEmbedding.Phase1.second_countable_source.{u} (n : ℕ) (M : Type u) [TopologicalSpace.{u} M]
+  [ChartedSpace.{0, u} (CriticalEmbedding.E n) M] [CompactSpace.{u} M] : SecondCountableTopology.{u} M
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:25:0: 'CriticalEmbedding.Phase1.second_countable_source' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:27:0: CriticalEmbedding.Phase1.inducedMetric_eq_inner_mvfderiv.{u} {n N : ℕ} {M : Type u} [TopologicalSpace.{u} M]
+  [ChartedSpace.{0, u} (CriticalEmbedding.E n) M] (F : M → CriticalEmbedding.E N) (x : M)
+  (v w : TangentSpace.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)) x) :
+  Eq.{1} (((GlobalEmbedding.Paper.inducedMetric.{0, 0, u} F x) v) w) (inner.{0, 0} ℝ ((d% F x) v) ((d% F x) w))
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:28:0: 'CriticalEmbedding.Phase1.inducedMetric_eq_inner_mvfderiv' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:30:0: CriticalEmbedding.Phase1.inducedMetric_add_apply.{u} {n N : ℕ} {M : Type u} [TopologicalSpace.{u} M]
+  [ChartedSpace.{0, u} (CriticalEmbedding.E n) M] (P U : M → CriticalEmbedding.E N) (x : M)
+  (v w : TangentSpace.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)) x) (hP : MDiffAt P x)
+  (hU : MDiffAt U x) :
+  Eq.{1} (((GlobalEmbedding.Paper.inducedMetric.{0, 0, u} (HAdd.hAdd.{u, u, u} P U) x) v) w)
+    (HAdd.hAdd.{0, 0, 0}
+      (HAdd.hAdd.{0, 0, 0}
+        (HAdd.hAdd.{0, 0, 0} (((GlobalEmbedding.Paper.inducedMetric.{0, 0, u} P x) v) w)
+          (inner.{0, 0} ℝ ((d% P x) v) ((d% U x) w)))
+        (inner.{0, 0} ℝ ((d% U x) v) ((d% P x) w)))
+      (((GlobalEmbedding.Paper.inducedMetric.{0, 0, u} U x) v) w))
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:31:0: 'CriticalEmbedding.Phase1.inducedMetric_add_apply' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:33:0: CriticalEmbedding.Phase1.prescribed_metric_of_derivative_limit.{u} {n N : ℕ} {M : Type u} [TopologicalSpace.{u} M]
+  [ChartedSpace.{0, u} (CriticalEmbedding.E n) M]
+  [IsManifold.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)) (↑Top.top.{0}) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric.{0, 0, u, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+      (↑Top.top.{0}) (CriticalEmbedding.E n)
+      (TangentSpace.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))))
+  (seq : ℕ → M → CriticalEmbedding.E N) (F : M → CriticalEmbedding.E N)
+  (hD :
+    ∀ (x : M) (v : TangentSpace.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)) x),
+      Filter.Tendsto.{0, 0} (fun j => (d% (seq j) x) v) Filter.atTop.{0} (nhds.{0} ((d% F x) v)))
+  (herr :
+    ∀ (x : M) (v w : TangentSpace.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)) x),
+      Filter.Tendsto.{0, 0}
+        (fun j =>
+          HSub.hSub.{0, 0, 0} (((GlobalEmbedding.Paper.inducedMetric.{0, 0, u} (seq j) x) v) w)
+            (((Bundle.ContMDiffRiemannianMetric.inner.{0, 0, u, 0, 0} g x) v) w))
+        Filter.atTop.{0} (nhds.{0} 0)) :
+  Eq.{u + 1} (GlobalEmbedding.Paper.inducedMetric.{0, 0, u} F) fun x =>
+    ContinuousLinearMap.toLinearMap₁₂.{0, 0, 0, 0, 0, 0} (Bundle.ContMDiffRiemannianMetric.inner.{0, 0, u, 0, 0} g x)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:34:0: 'CriticalEmbedding.Phase1.prescribed_metric_of_derivative_limit' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:36:0: CriticalEmbedding.Phase1.mfderiv_injective_of_prescribed_metric.{u} {n N : ℕ} {M : Type u} [TopologicalSpace.{u} M]
+  [ChartedSpace.{0, u} (CriticalEmbedding.E n) M]
+  [IsManifold.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)) (↑Top.top.{0}) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric.{0, 0, u, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+      (↑Top.top.{0}) (CriticalEmbedding.E n)
+      (TangentSpace.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))))
+  (F : M → CriticalEmbedding.E N)
+  (hGram :
+    Eq.{u + 1} (GlobalEmbedding.Paper.inducedMetric.{0, 0, u} F) fun x =>
+      ContinuousLinearMap.toLinearMap₁₂.{0, 0, 0, 0, 0, 0} (Bundle.ContMDiffRiemannianMetric.inner.{0, 0, u, 0, 0} g x))
+  (x : M) : Function.Injective.{1, 1} ⇑(mfderiv% F x)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:37:0: 'CriticalEmbedding.Phase1.mfderiv_injective_of_prescribed_metric' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:39:0: CriticalEmbedding.Phase1.embedding_and_injective_mfderiv_of_prescribed_metric.{u} {n N : ℕ} {M : Type u}
+  [TopologicalSpace.{u} M] [ChartedSpace.{0, u} (CriticalEmbedding.E n) M]
+  [IsManifold.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)) (↑Top.top.{0}) M]
+  [CompactSpace.{u} M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric.{0, 0, u, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+      (↑Top.top.{0}) (CriticalEmbedding.E n)
+      (TangentSpace.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))))
+  (F : M → CriticalEmbedding.E N)
+  (hF :
+    ContMDiff.{0, 0, 0, u, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+      (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E N)) (↑Top.top.{0}) F)
+  (hinj : Function.Injective.{u + 1, 1} F)
+  (hGram :
+    Eq.{u + 1} (GlobalEmbedding.Paper.inducedMetric.{0, 0, u} F) fun x =>
+      ContinuousLinearMap.toLinearMap₁₂.{0, 0, 0, 0, 0, 0}
+        (Bundle.ContMDiffRiemannianMetric.inner.{0, 0, u, 0, 0} g x)) :
+  Topology.IsEmbedding.{u, 0} F ∧ ∀ (x : M), Function.Injective.{1, 1} ⇑(mfderiv% F x)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:40:0: 'CriticalEmbedding.Phase1.embedding_and_injective_mfderiv_of_prescribed_metric' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:42:0: CriticalEmbedding.Phase1.empty_witness.{u} {n : ℕ} {M : Type u} [TopologicalSpace.{u} M]
+  [ChartedSpace.{0, u} (CriticalEmbedding.E n) M] [CompactSpace.{u} M] [IsEmpty.{u + 1} M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric.{0, 0, u, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+      (↑Top.top.{0}) (CriticalEmbedding.E n)
+      (TangentSpace.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)))) :
+  ∃ F,
+    ContMDiff.{0, 0, 0, u, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+        (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E (CriticalEmbedding.criticalDim n))) (↑Top.top.{0}) F ∧
+      Topology.IsEmbedding.{u, 0} F ∧
+        (∀ (x : M), Function.Injective.{1, 1} ⇑(mfderiv% F x)) ∧
+          Eq.{u + 1} (GlobalEmbedding.Paper.inducedMetric.{0, 0, u} F) fun x =>
+            ContinuousLinearMap.toLinearMap₁₂.{0, 0, 0, 0, 0, 0}
+              (Bundle.ContMDiffRiemannianMetric.inner.{0, 0, u, 0, 0} g x)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:43:0: 'CriticalEmbedding.Phase1.empty_witness' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:45:0: CriticalEmbedding.Phase1.symmetric_congr.{u_1, u_2} {V : Type u_1} {W : Type u_2} [AddCommGroup.{u_1} V]
+  [Module.{0, u_1} ℝ V] [AddCommGroup.{u_2} W] [Module.{0, u_2} ℝ W]
+  (e : LinearEquiv.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) V W) (b : LinearMap.BilinForm.{0, u_1} ℝ V)
+  (hb : LinearMap.BilinForm.IsSymm.{0, u_1} b) :
+  LinearMap.BilinForm.IsSymm.{0, u_2} ((LinearMap.BilinForm.congr.{0, u_1, u_2} e) b)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:46:0: 'CriticalEmbedding.Phase1.symmetric_congr' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:48:0: CriticalEmbedding.Phase1.contraction_after_transport.{u_1, u_2} {V : Type u_1} {W : Type u_2} [AddCommGroup.{u_1} V]
+  [Module.{0, u_1} ℝ V] [AddCommGroup.{u_2} W] [Module.{0, u_2} ℝ W]
+  (e : LinearEquiv.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) V W) (Q : LinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) V ℝ)
+  (b : V) : Eq.{1} ((Q ∘ₗ ↑(LinearEquiv.symm.{0, 0, u_1, u_2} e)) (e b)) (Q b)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:49:0: 'CriticalEmbedding.Phase1.contraction_after_transport' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:51:0: CriticalEmbedding.Phase1.endomorphism_after_transport.{u_1, u_2} {V : Type u_1} {W : Type u_2} [AddCommGroup.{u_1} V]
+  [Module.{0, u_1} ℝ V] [AddCommGroup.{u_2} W] [Module.{0, u_2} ℝ W]
+  (e : LinearEquiv.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) V W) (P : LinearMap.{0, 0, u_1, u_1} (RingHom.id.{0} ℝ) V V)
+  (v : V) : Eq.{u_2 + 1} (((↑e ∘ₗ P) ∘ₗ ↑(LinearEquiv.symm.{0, 0, u_1, u_2} e)) (e v)) (e (P v))
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:52:0: 'CriticalEmbedding.Phase1.endomorphism_after_transport' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:54:0: CriticalEmbedding.Phase1.symmetricSquareLinearMap_product.{u_1, u_2} {V : Type u_1} {W : Type u_2}
+  [AddCommGroup.{u_1} V] [Module.{0, u_1} ℝ V] [AddCommGroup.{u_2} W] [Module.{0, u_2} ℝ W]
+  (f : LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) V W) (v w : V) :
+  Eq.{u_2 + 1}
+    ((GlobalEmbedding.Paper.symmetricSquareLinearMap.{u_1, u_2} f)
+      (((GlobalEmbedding.Paper.symmetricSquareProduct.{u_1} V) v) w))
+    (((GlobalEmbedding.Paper.symmetricSquareProduct.{u_2} W) (f v)) (f w))
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:55:0: 'CriticalEmbedding.Phase1.symmetricSquareLinearMap_product' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:57:0: CriticalEmbedding.Phase1.symmetric_contraction_natural.{u_1, u_2} {V : Type u_1} {W : Type u_2} [AddCommGroup.{u_1} V]
+  [Module.{0, u_1} ℝ V] [AddCommGroup.{u_2} W] [Module.{0, u_2} ℝ W]
+  (f : LinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) V W) (b : LinearMap.BilinForm.{0, u_2} ℝ W)
+  (hb : LinearMap.BilinForm.IsSymm.{0, u_2} b) :
+  Eq.{u_1 + 1}
+    (GlobalEmbedding.Paper.symmetricBilinearDescend.{u_2, 0} b ⋯ ∘ₗ
+      GlobalEmbedding.Paper.symmetricSquareLinearMap.{u_1, u_2} f)
+    (GlobalEmbedding.Paper.symmetricBilinearDescend.{u_1, 0} (LinearMap.BilinForm.comp.{u_2, 0, u_1} b f f) ⋯)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:58:0: 'CriticalEmbedding.Phase1.symmetric_contraction_natural' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:60:0: CriticalEmbedding.Phase1.givenMetric_isSmoothSymmetricTensor.{u} {n : ℕ} {M : Type u} [TopologicalSpace.{u} M]
+  [ChartedSpace.{0, u} (CriticalEmbedding.E n) M]
+  [IsManifold.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)) (↑Top.top.{0}) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric.{0, 0, u, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+      (↑Top.top.{0}) (CriticalEmbedding.E n)
+      (TangentSpace.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)))) :
+  CriticalEmbedding.Phase1.IsSmoothSymmetricTensor.{u} (Bundle.ContMDiffRiemannianMetric.inner.{0, 0, u, 0, 0} g)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:61:0: 'CriticalEmbedding.Phase1.givenMetric_isSmoothSymmetricTensor' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:63:0: CriticalEmbedding.Phase1.metric_fiber_isSymm.{u} {n : ℕ} {M : Type u} [TopologicalSpace.{u} M]
+  [ChartedSpace.{0, u} (CriticalEmbedding.E n) M]
+  [IsManifold.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)) (↑Top.top.{0}) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric.{0, 0, u, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+      (↑Top.top.{0}) (CriticalEmbedding.E n)
+      (TangentSpace.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))))
+  (x : M) :
+  LinearMap.IsSymm.{0, 0}
+    (ContinuousLinearMap.toLinearMap₁₂.{0, 0, 0, 0, 0, 0} (Bundle.ContMDiffRiemannianMetric.inner.{0, 0, u, 0, 0} g x))
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:64:0: 'CriticalEmbedding.Phase1.metric_fiber_isSymm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:66:0: CriticalEmbedding.Phase1.metric_pairing_contMDiff.{u} {n : ℕ} {M : Type u} [TopologicalSpace.{u} M]
+  [ChartedSpace.{0, u} (CriticalEmbedding.E n) M]
+  [IsManifold.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)) (↑Top.top.{0}) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric.{0, 0, u, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+      (↑Top.top.{0}) (CriticalEmbedding.E n)
+      (TangentSpace.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))))
+  (v w : (x : M) → TangentSpace.{0, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)) x)
+  (hv :
+    ContMDiff.{0, 0, 0, u, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+      (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+        (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)))
+      ↑Top.top.{0} fun x => ⟨x, v x⟩)
+  (hw :
+    ContMDiff.{0, 0, 0, u, 0, 0, u} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+      (ModelWithCorners.prod.{0, 0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+        (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n)))
+      ↑Top.top.{0} fun x => ⟨x, w x⟩) :
+  ContMDiff.{0, 0, 0, u, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (CriticalEmbedding.E n))
+    (modelWithCornersSelf.{0, 0} ℝ ℝ) ↑Top.top.{0} fun x =>
+    ((Bundle.ContMDiffRiemannianMetric.inner.{0, 0, u, 0, 0} g x) (v x)) (w x)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:67:0: 'CriticalEmbedding.Phase1.metric_pairing_contMDiff' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:69:0: GlobalEmbedding.Paper.inducedMetric.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [NormedAddCommGroup.{u_1} E] [NormedSpace.{0, u_1} ℝ E] [TopologicalSpace.{u_2} H]
+  {I : ModelWithCorners.{0, u_1, u_2} ℝ E H} [TopologicalSpace.{u_3} M] [ChartedSpace.{u_2, u_3} H M] {N : ℕ}
+  (F : M → EuclideanSpace.{0, 0} ℝ (Fin N)) (x : M) :
+  LinearMap.BilinForm.{0, u_1} ℝ (TangentSpace.{u_1, 0, u_2, u_3} I x)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:70:0: GlobalEmbedding.Paper.inducedMetric_apply.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [NormedAddCommGroup.{u_1} E] [NormedSpace.{0, u_1} ℝ E] [TopologicalSpace.{u_2} H]
+  {I : ModelWithCorners.{0, u_1, u_2} ℝ E H} [TopologicalSpace.{u_3} M] [ChartedSpace.{u_2, u_3} H M] {N : ℕ}
+  (F : M → EuclideanSpace.{0, 0} ℝ (Fin N)) (x : M) (v w : TangentSpace.{u_1, 0, u_2, u_3} I x) :
+  Eq.{1} (((GlobalEmbedding.Paper.inducedMetric.{u_1, u_2, u_3} F x) v) w)
+    (((innerₗ.{0} (EuclideanSpace.{0, 0} ℝ (Fin N)))
+        ((tangentSpaceCastModel.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (EuclideanSpace.{0, 0} ℝ (Fin N))) (F x))
+          ((mfderiv% F x) v)))
+      ((tangentSpaceCastModel.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ (EuclideanSpace.{0, 0} ℝ (Fin N))) (F x))
+        ((mfderiv% F x) w)))
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:71:0: 'GlobalEmbedding.Paper.inducedMetric_apply' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:72:0: GlobalEmbedding.Paper.symmetricSquare_finrank.{u} (V : Type u) [AddCommGroup.{u} V] [Module.{0, u} ℝ V]
+  [FiniteDimensional.{0, u} ℝ V] :
+  Eq.{1} (Module.finrank.{0, u} ℝ (GlobalEmbedding.Paper.SymmetricSquare.{u} V))
+    (HDiv.hDiv.{0, 0, 0}
+      (HMul.hMul.{0, 0, 0} (Module.finrank.{0, u} ℝ V) (HAdd.hAdd.{0, 0, 0} (Module.finrank.{0, u} ℝ V) 1)) 2)
+info: CriticalEmbedding/Foundations/Phase1/Check.lean:73:0: 'GlobalEmbedding.Paper.symmetricSquare_finrank' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+⚠ [3440/3457] Replayed GlobalEmbedding.Paper.SymmetricSquareMapRelations
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapRelations.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3441/3457] Replayed GlobalEmbedding.Paper.SymmetricSquareNorms
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.Normed.Group.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3442/3457] Replayed GlobalEmbedding.Paper.SymmetricSquareMapL
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapL.lean: imports `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3446/3457] Replayed GlobalEmbedding.Paper.SmoothSymmetricSquareTransport
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothSymmetricSquareTransport.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3447/3457] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3449/3457] Replayed GlobalEmbedding.Paper.SmoothFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3450/3457] Replayed GlobalEmbedding.Paper.SupportedRadicalClosedIncidence
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRadicalClosedIncidence.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3451/3457] Replayed GlobalEmbedding.Paper.SupportedRankKernelComplementInverse
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:140:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:141:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:142:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:143:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:144:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:145:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_mem_kernelComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:146:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:147:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:148:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_symm_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:149:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_symm_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3452/3457] Replayed GlobalEmbedding.Paper.SmoothFrameGramCoefficients
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3454/3457] Replayed GlobalEmbedding.Paper.SupportedKernelBlockChart
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3457/3462] Replayed CriticalEmbedding.Foundations.Phase1.UpstreamChecks
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:10:0: GlobalEmbedding.Paper.smooth_symmetric_square_transport.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+  {n : WithTop ℕ∞} : ContDiff ℝ n fun A => GlobalEmbedding.Paper.symmetricSquareMapL A
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:11:0: 'GlobalEmbedding.Paper.smooth_symmetric_square_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:13:0: GlobalEmbedding.Paper.smooth_frame_normal_projection.{u_1, u_2, u_3} {X : Type u_1} {E : Type u_2} {F : Type u_3}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] {n : WithTop ℕ∞} {s : Set X} (A : X → E →L[ℝ] F)
+  (hsmooth : ContDiffOn ℝ n A s) (hinj : ∀ x ∈ s, Function.Injective ⇑(A x)) :
+  ContDiffOn ℝ n (fun x => (↑(A x)).rangeᗮ.starProjection) s
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:14:0: 'GlobalEmbedding.Paper.smooth_frame_normal_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:16:0: GlobalEmbedding.Paper.supportedKernel_projection_gram.{u_1, u_2} {S : Type u_1} {W : Type u_2} [NormedAddCommGroup S]
+  [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+  (B : S →L[ℝ] W) (hB : Function.Surjective ⇑B) :
+  (↑B).ker.starProjection =
+    ContinuousLinearMap.id ℝ S - ContinuousLinearMap.adjoint B ∘SL (B ∘SL ContinuousLinearMap.adjoint B).inverse ∘SL B
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:17:0: 'GlobalEmbedding.Paper.supportedKernel_projection_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:19:0: GlobalEmbedding.Paper.supportedKernel_projection_continuousOn.{u_1, u_2} {S : Type u_1} {W : Type u_2}
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+  [FiniteDimensional ℝ W] : ContinuousOn (fun B => (↑B).ker.starProjection) {B | Function.Surjective ⇑B}
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:20:0: 'GlobalEmbedding.Paper.supportedKernel_projection_continuousOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:22:0: GlobalEmbedding.Paper.supportedKernel_mem_kernel_iff.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] (B : E × F →L[ℝ] F) (e : F ≃L[ℝ] F)
+  (hA : GlobalEmbedding.Paper.supportedKernelRightBlock B = ↑e) (u : E) (v : F) :
+  B (u, v) = 0 ↔ v = (GlobalEmbedding.Paper.supportedKernelBlockGraph B) u
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:23:0: 'GlobalEmbedding.Paper.supportedKernel_mem_kernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:25:0: GlobalEmbedding.Paper.supportedKernelBlockGraph_contDiffAt.{u_1, u_2} {E : Type u_1} {F : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+  (B : E × F →L[ℝ] F) (e : F ≃L[ℝ] F) (hA : GlobalEmbedding.Paper.supportedKernelRightBlock B = ↑e) :
+  ContDiffAt ℝ (↑⊤) GlobalEmbedding.Paper.supportedKernelBlockGraph B
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:26:0: 'GlobalEmbedding.Paper.supportedKernelBlockGraph_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:28:0: Submodule.starProjection_map_apply.{u_1, u_3, u_4} {𝕜 : Type u_1} [RCLike 𝕜] {E : Type u_3} {E' : Type u_4}
+  [NormedAddCommGroup E] [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E] [InnerProductSpace 𝕜 E'] (f : E ≃ₗᵢ[𝕜] E')
+  (p : Submodule 𝕜 E) [p.HasOrthogonalProjection] (x : E') :
+  (Submodule.map (↑f.toLinearEquiv) p).starProjection x = f (p.starProjection (f.symm x))
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:29:0: 'Submodule.starProjection_map_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:31:0: CriticalEmbedding.Phase1.contDiffOn_kernel_starProjection.{u_1, u_2, u_3} {X : Type u_1} {S : Type u_2} {W : Type u_3}
+  [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] {k : WithTop ℕ∞} {s : Set X}
+  (B : X → S →L[ℝ] W) (hB : ContDiffOn ℝ k B s) (honto : ∀ x ∈ s, Function.Surjective ⇑(B x)) :
+  ContDiffOn ℝ k (fun x => (↑(B x)).ker.starProjection) s
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:32:0: 'CriticalEmbedding.Phase1.contDiffOn_kernel_starProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:34:0: CriticalEmbedding.Phase1.map_kernel_of_intertwining.{u_1, u_2, u_3, u_4} {S : Type u_1} {S' : Type u_2} {W : Type u_3}
+  {W' : Type u_4} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [NormedAddCommGroup S'] [InnerProductSpace ℝ S']
+  [SeminormedAddCommGroup W] [NormedSpace ℝ W] [SeminormedAddCommGroup W'] [NormedSpace ℝ W'] (e : S ≃ₗᵢ[ℝ] S')
+  (c : W →ₗ[ℝ] W') (hc : Function.Injective ⇑c) (B : S →L[ℝ] W) (B' : S' →L[ℝ] W')
+  (hcomm : ∀ (v : S), B' (e v) = c (B v)) : Submodule.map (↑e.toLinearEquiv) (↑B).ker = (↑B').ker
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:35:0: 'CriticalEmbedding.Phase1.map_kernel_of_intertwining' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:37:0: CriticalEmbedding.Phase1.kernel_starProjection_intertwines.{u_1, u_2, u_3, u_4} {S : Type u_1} {S' : Type u_2}
+  {W : Type u_3} {W' : Type u_4} [NormedAddCommGroup S] [InnerProductSpace ℝ S] [NormedAddCommGroup S']
+  [InnerProductSpace ℝ S'] [SeminormedAddCommGroup W] [NormedSpace ℝ W] [SeminormedAddCommGroup W'] [NormedSpace ℝ W']
+  [FiniteDimensional ℝ S] [FiniteDimensional ℝ S'] (e : S ≃ₗᵢ[ℝ] S') (c : W →ₗ[ℝ] W') (hc : Function.Injective ⇑c)
+  (B : S →L[ℝ] W) (B' : S' →L[ℝ] W') (hcomm : ∀ (v : S), B' (e v) = c (B v)) (v : S) :
+  e ((↑B).ker.starProjection v) = (↑B').ker.starProjection (e v)
+info: CriticalEmbedding/Foundations/Phase1/UpstreamChecks.lean:38:0: 'CriticalEmbedding.Phase1.kernel_starProjection_intertwines' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3461/3462] Replayed CriticalEmbedding.Foundations.Phase1.StressBundleCore
+warning: CriticalEmbedding/Foundations/Phase1/StressBundleCore.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3462/3462] Replayed CriticalEmbedding.Foundations.Phase1.BundleChecks
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:7:0: CriticalEmbedding.Phase1.symmetricSquareCore.{u_1, u_2, u_3} {E : Type u_1} {B : Type u_2} {ι : Type u_3}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace B]
+  (Z : VectorBundleCore ℝ B E ι) : VectorBundleCore ℝ B (GlobalEmbedding.Paper.SymmetricSquare E) ι
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:8:0: 'CriticalEmbedding.Phase1.symmetricSquareCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:10:0: CriticalEmbedding.Phase1.symmetricSquareCore_isContMDiff.{u_1, u_2, u_3, u_4, u_5} {E : Type u_1} {B : Type u_2}
+  {ι : Type u_3} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace B]
+  {EB : Type u_4} {HB : Type u_5} [NormedAddCommGroup EB] [NormedSpace ℝ EB] [TopologicalSpace HB] [ChartedSpace HB B]
+  (IB : ModelWithCorners ℝ EB HB) (Z : VectorBundleCore ℝ B E ι) {k : WithTop ℕ∞} [Z.IsContMDiff IB k] :
+  (CriticalEmbedding.Phase1.symmetricSquareCore Z).IsContMDiff IB k
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:11:0: 'CriticalEmbedding.Phase1.symmetricSquareCore_isContMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:13:0: CriticalEmbedding.Phase1.stressBundleCore.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) (M : Type u_3)
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M] :
+  VectorBundleCore ℝ M (GlobalEmbedding.Paper.SymmetricSquare E) ↑(atlas H M)
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:14:0: 'CriticalEmbedding.Phase1.stressBundleCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:16:0: CriticalEmbedding.Phase1.stressBundleCore_isContMDiff.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
+  (I : ModelWithCorners ℝ E H) (M : Type u_3) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M] :
+  (CriticalEmbedding.Phase1.stressBundleCore I M).IsContMDiff I ↑⊤
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:17:0: 'CriticalEmbedding.Phase1.stressBundleCore_isContMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:19:0: CriticalEmbedding.Phase1.stressFiberEquiv.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] (I : ModelWithCorners ℝ E H) (M : Type u_3)
+  [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M] (x : M) :
+  (CriticalEmbedding.Phase1.stressBundleCore I M).Fiber x ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare (TangentSpace I x)
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:20:0: 'CriticalEmbedding.Phase1.stressFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:22:0: CriticalEmbedding.Phase1.stressBundleCore_localTriv_product.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
+  (I : ModelWithCorners ℝ E H) (M : Type u_3) [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (↑⊤) M]
+  (i : ↑(atlas H M)) (x : M) (v w : TangentSpace I x) :
+  (↑((CriticalEmbedding.Phase1.stressBundleCore I M).localTriv i)
+        ⟨x,
+          (CriticalEmbedding.Phase1.stressFiberEquiv I M x).symm
+            (((GlobalEmbedding.Paper.symmetricSquareProduct (TangentSpace I x)) v) w)⟩).2 =
+    ((GlobalEmbedding.Paper.symmetricSquareProduct E) (↑((tangentBundleCore I M).localTriv i) ⟨x, v⟩).2)
+      (↑((tangentBundleCore I M).localTriv i) ⟨x, w⟩).2
+info: CriticalEmbedding/Foundations/Phase1/BundleChecks.lean:23:0: 'CriticalEmbedding.Phase1.stressBundleCore_localTriv_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3462 jobs).

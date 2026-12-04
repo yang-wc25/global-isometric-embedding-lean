@@ -1,0 +1,331 @@
+{
+  "theorem_count": 26,
+  "core_data_definition_count": 3,
+  "selected_axiom_count": 38,
+  "source_scan": "no sorry, admit, custom axiom, unsafe or PUnit in Phase1 Lean source",
+  "checks": [
+    {
+      "check": "Check.lean",
+      "log": "foundations-check-build.log",
+      "requested": 22,
+      "results": [
+        {
+          "declaration": "CriticalEmbedding.Phase1.common_dimension_tail",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.dimension_split",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.vertical_height_room",
+          "axioms": [
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.stress_kernel_finrank",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.finite_components",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.second_countable_source",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.inducedMetric_eq_inner_mvfderiv",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.inducedMetric_add_apply",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.prescribed_metric_of_derivative_limit",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.mfderiv_injective_of_prescribed_metric",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.embedding_and_injective_mfderiv_of_prescribed_metric",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.empty_witness",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.symmetric_congr",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.contraction_after_transport",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.endomorphism_after_transport",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.symmetricSquareLinearMap_product",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.symmetric_contraction_natural",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.givenMetric_isSmoothSymmetricTensor",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.metric_fiber_isSymm",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.metric_pairing_contMDiff",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "GlobalEmbedding.Paper.inducedMetric_apply",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "GlobalEmbedding.Paper.symmetricSquare_finrank",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "check": "UpstreamChecks.lean",
+      "log": "f04-projection-check.log",
+      "requested": 10,
+      "results": [
+        {
+          "declaration": "GlobalEmbedding.Paper.smooth_symmetric_square_transport",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "GlobalEmbedding.Paper.smooth_frame_normal_projection",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "GlobalEmbedding.Paper.supportedKernel_projection_gram",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "GlobalEmbedding.Paper.supportedKernel_projection_continuousOn",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "GlobalEmbedding.Paper.supportedKernel_mem_kernel_iff",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "GlobalEmbedding.Paper.supportedKernelBlockGraph_contDiffAt",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "Submodule.starProjection_map_apply",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.contDiffOn_kernel_starProjection",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.map_kernel_of_intertwining",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.kernel_starProjection_intertwines",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    },
+    {
+      "check": "BundleChecks.lean",
+      "log": "stress-bundle-axioms.log",
+      "requested": 6,
+      "results": [
+        {
+          "declaration": "CriticalEmbedding.Phase1.symmetricSquareCore",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.symmetricSquareCore_isContMDiff",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.stressBundleCore",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.stressBundleCore_isContMDiff",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.stressFiberEquiv",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        {
+          "declaration": "CriticalEmbedding.Phase1.stressBundleCore_localTriv_product",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      ]
+    }
+  ]
+}
