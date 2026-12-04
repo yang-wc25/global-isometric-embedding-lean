@@ -1,0 +1,490 @@
+{
+  "version": 0,
+  "frozen": false,
+  "source": "https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+  "nodes": [
+    {
+      "id": "F01",
+      "name": "target quantifiers and universes",
+      "path": "CriticalEmbedding/Foundations/",
+      "owner": 1,
+      "source_lines": "20–41",
+      "requires": [],
+      "status": "unverified"
+    },
+    {
+      "id": "F02",
+      "name": "manifold and smooth metric interface",
+      "path": "CriticalEmbedding/Foundations/",
+      "owner": 1,
+      "source_lines": "20–41",
+      "requires": [
+        "F01"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "F03",
+      "name": "pointwise pullback, immersion and embedding interface",
+      "path": "CriticalEmbedding/Foundations/",
+      "owner": 1,
+      "source_lines": "20–41",
+      "requires": [
+        "F02"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "F04",
+      "name": "bundle tensor types, norms and coordinate transport",
+      "path": "CriticalEmbedding/Foundations/",
+      "owner": 1,
+      "source_lines": "20–41",
+      "requires": [
+        "F03"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "F05",
+      "name": "local/parallelizable reuse and exact theorem comparison",
+      "path": "CriticalEmbedding/Foundations/",
+      "owner": 1,
+      "source_lines": "20–41",
+      "requires": [
+        "F04"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "R01",
+      "name": "compact charts and quantitative chord lemma",
+      "path": "CriticalEmbedding/Reference/",
+      "owner": 2,
+      "source_lines": "42–346",
+      "requires": [
+        "F03",
+        "F04"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "R02",
+      "name": "horizontal immersion",
+      "path": "CriticalEmbedding/Reference/",
+      "owner": 2,
+      "source_lines": "42–346",
+      "requires": [
+        "R01"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "R03",
+      "name": "separating height and component bounds",
+      "path": "CriticalEmbedding/Reference/",
+      "owner": 2,
+      "source_lines": "42–346",
+      "requires": [
+        "R02"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "R04",
+      "name": "normal bundle and row-frame counts",
+      "path": "CriticalEmbedding/Reference/",
+      "owner": 2,
+      "source_lines": "42–346",
+      "requires": [
+        "R03"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "G01",
+      "name": "finite projective plane and inventory",
+      "path": "CriticalEmbedding/Incidence/",
+      "owner": 3,
+      "source_lines": "347–841",
+      "requires": [
+        "R04"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "G02",
+      "name": "sparse graph, row kernels and flags",
+      "path": "CriticalEmbedding/Incidence/",
+      "owner": 3,
+      "source_lines": "347–841",
+      "requires": [
+        "G01"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "G03",
+      "name": "protected sites and erasures",
+      "path": "CriticalEmbedding/Incidence/",
+      "owner": 3,
+      "source_lines": "347–841",
+      "requires": [
+        "G02"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "G04",
+      "name": "code and rank table",
+      "path": "CriticalEmbedding/Incidence/",
+      "owner": 3,
+      "source_lines": "347–841",
+      "requires": [
+        "G03"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "G05",
+      "name": "funded support and harmonic identities",
+      "path": "CriticalEmbedding/Incidence/",
+      "owner": 3,
+      "source_lines": "347–841",
+      "requires": [
+        "G04"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "C01",
+      "name": "sparse symmetric coefficients",
+      "path": "CriticalEmbedding/Coefficients/",
+      "owner": 4,
+      "source_lines": "842–1478",
+      "requires": [
+        "G04",
+        "G05",
+        "F04"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "C02",
+      "name": "finite simultaneous election",
+      "path": "CriticalEmbedding/Coefficients/",
+      "owner": 4,
+      "source_lines": "842–1478",
+      "requires": [
+        "C01"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "C03",
+      "name": "integer characters and smooth realization",
+      "path": "CriticalEmbedding/Coefficients/",
+      "owner": 4,
+      "source_lines": "842–1478",
+      "requires": [
+        "C02"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "C04",
+      "name": "real inertia and complex rank",
+      "path": "CriticalEmbedding/Coefficients/",
+      "owner": 4,
+      "source_lines": "842–1478",
+      "requires": [
+        "C03"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "C05",
+      "name": "masked score span and derivative bounds",
+      "path": "CriticalEmbedding/Coefficients/",
+      "owner": 4,
+      "source_lines": "842–1478",
+      "requires": [
+        "C04"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "S01",
+      "name": "fixed-energy bundle epimorphism",
+      "path": "CriticalEmbedding/Stress/",
+      "owner": 5,
+      "source_lines": "1479–1563",
+      "requires": [
+        "C05"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "S02",
+      "name": "one slow parameter comparison",
+      "path": "CriticalEmbedding/Stress/",
+      "owner": 5,
+      "source_lines": "1479–1563",
+      "requires": [
+        "S01"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "S03",
+      "name": "relative normal transport",
+      "path": "CriticalEmbedding/Stress/",
+      "owner": 5,
+      "source_lines": "1479–1563",
+      "requires": [
+        "S02"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "S04",
+      "name": "enlarged endpoint elimination",
+      "path": "CriticalEmbedding/Stress/",
+      "owner": 5,
+      "source_lines": "1479–1563",
+      "requires": [
+        "S03"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "P01",
+      "name": "parameter elections on W",
+      "path": "CriticalEmbedding/SignedPencils/",
+      "owner": 6,
+      "source_lines": "1564–1967",
+      "requires": [
+        "S04",
+        "G01"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "P02",
+      "name": "high-corank real pencil and K-theoretic dependency",
+      "path": "CriticalEmbedding/SignedPencils/",
+      "owner": 6,
+      "source_lines": "1564–1967",
+      "requires": [
+        "P01"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "P03",
+      "name": "signed sheets and quadratic test",
+      "path": "CriticalEmbedding/SignedPencils/",
+      "owner": 6,
+      "source_lines": "1564–1967",
+      "requires": [
+        "P02"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "P04",
+      "name": "cubic nondegeneracy and Gaussian transport",
+      "path": "CriticalEmbedding/SignedPencils/",
+      "owner": 6,
+      "source_lines": "1564–1967",
+      "requires": [
+        "P03"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "I01",
+      "name": "finite data and dimension budget",
+      "path": "CriticalEmbedding/Installation/",
+      "owner": 7,
+      "source_lines": "1968–2507",
+      "requires": [
+        "R03",
+        "C05",
+        "P04"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "I02",
+      "name": "actual Euclidean map and scale order",
+      "path": "CriticalEmbedding/Installation/",
+      "owner": 7,
+      "source_lines": "1968–2507",
+      "requires": [
+        "I01"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "I03",
+      "name": "uniform charts and graph estimates",
+      "path": "CriticalEmbedding/Installation/",
+      "owner": 7,
+      "source_lines": "1968–2507",
+      "requires": [
+        "I02"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "I04",
+      "name": "moving windows on the same installed map",
+      "path": "CriticalEmbedding/Installation/",
+      "owner": 7,
+      "source_lines": "1968–2507",
+      "requires": [
+        "I03"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "Q01",
+      "name": "linear equations and symbol inverse",
+      "path": "CriticalEmbedding/Correction/",
+      "owner": 8,
+      "source_lines": "2508–3291",
+      "requires": [
+        "I04",
+        "P04"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "Q02",
+      "name": "primary waves and simultaneous sites",
+      "path": "CriticalEmbedding/Correction/",
+      "owner": 8,
+      "source_lines": "2508–3291",
+      "requires": [
+        "Q01"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "Q03",
+      "name": "mixed inverse and closed-manifold mean",
+      "path": "CriticalEmbedding/Correction/",
+      "owner": 8,
+      "source_lines": "2508–3291",
+      "requires": [
+        "Q02"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "Q04",
+      "name": "order-four residual on the actual selected graph",
+      "path": "CriticalEmbedding/Correction/",
+      "owner": 8,
+      "source_lines": "2508–3291",
+      "requires": [
+        "Q03"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "L01",
+      "name": "initial neighborhood and norm comparison",
+      "path": "CriticalEmbedding/Convergence/",
+      "owner": 9,
+      "source_lines": "3292–3718",
+      "requires": [
+        "I02",
+        "Q04",
+        "R01"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "L02",
+      "name": "block schedule and finite grade advancement",
+      "path": "CriticalEmbedding/Convergence/",
+      "owner": 9,
+      "source_lines": "3292–3718",
+      "requires": [
+        "L01"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "L03",
+      "name": "transfer to unsmoothed position",
+      "path": "CriticalEmbedding/Convergence/",
+      "owner": 9,
+      "source_lines": "3292–3718",
+      "requires": [
+        "L02"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "L04",
+      "name": "all-order summability on one sequence",
+      "path": "CriticalEmbedding/Convergence/",
+      "owner": 9,
+      "source_lines": "3292–3718",
+      "requires": [
+        "L03"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "L05",
+      "name": "exact original metric and global separation",
+      "path": "CriticalEmbedding/Convergence/",
+      "owner": 9,
+      "source_lines": "3292–3718",
+      "requires": [
+        "L04"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "E01",
+      "name": "absolute eventual dimension and quantifier order",
+      "path": "CriticalEmbedding/Endpoint/",
+      "owner": 10,
+      "source_lines": "3719–3723",
+      "requires": [
+        "G01",
+        "P02",
+        "L05",
+        "F05"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "E02",
+      "name": "empty/disconnected cases and actual assembled witness",
+      "path": "CriticalEmbedding/Endpoint/",
+      "owner": 10,
+      "source_lines": "3719–3723",
+      "requires": [
+        "E01"
+      ],
+      "status": "unverified"
+    },
+    {
+      "id": "E03",
+      "name": "axiom, signature and build audits",
+      "path": "CriticalEmbedding/Endpoint/",
+      "owner": 10,
+      "source_lines": "3719–3723",
+      "requires": [
+        "E02"
+      ],
+      "status": "unverified"
+    }
+  ]
+}
