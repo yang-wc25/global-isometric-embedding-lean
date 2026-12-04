@@ -1,0 +1,32 @@
+[
+  {
+    "file": "CriticalEmbedding/Installation/Candidates.lean",
+    "blob": "e0f06d60ca6fe10838f7c83a92eb1c5a5b041a50",
+    "exit": 0
+  },
+  {
+    "file": "CriticalEmbedding/Installation/AlgebraAudit.lean",
+    "blob": "bbe35d95b72e4d79680c352cdcfecfa4a007548e",
+    "exit": 0
+  },
+  {
+    "file": "CriticalEmbedding/Installation/MetricAudit.lean",
+    "blob": "761fe38170ea04537e4ceaee2ca75964a2805d18",
+    "exit": 0
+  },
+  {
+    "file": "CriticalEmbedding/Installation/IdentityAudit.lean",
+    "blob": "1c448decbbeefd7ea126c51167069d8d22aff833",
+    "exit": 0
+  },
+  {
+    "file": "CriticalEmbedding/Installation/Bridges.lean",
+    "blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+    "exit": 0
+  },
+  {
+    "file": "CriticalEmbedding/Installation/Checks.lean",
+    "blob": "47189d059d17070ea23432b311397bc40bebbc7f",
+    "exit": 0
+  }
+]

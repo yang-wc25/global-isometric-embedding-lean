@@ -1,0 +1,5 @@
+{
+  "scope": "owned Lean source tokens; the theorem axiom closure is separately printed in Checks.lean",
+  "findings": [],
+  "lean_files": 6
+}

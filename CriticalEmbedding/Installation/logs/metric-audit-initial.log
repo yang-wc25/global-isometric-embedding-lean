@@ -1,0 +1,15 @@
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "CriticalEmbedding/Installation/MetricAudit.lean"]
+CWD: /workspace/scratch/a3cfae24eb6f/repo
+EXIT: 0
+'CriticalEmbedding.Installation.MetricAudit.stageSum_mul_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.finite_metric_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.weighted_original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

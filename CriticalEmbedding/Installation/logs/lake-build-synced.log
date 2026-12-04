@@ -1,0 +1,18 @@
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "build", "--fail-fast"]
+CWD: /workspace/scratch/a3cfae24eb6f/repo
+BASE: 9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed plus Installation phase-one files
+MANIFEST BLOB: a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0
+Package overrides select the checked local dependency checkouts at exactly the revisions in this manifest.
+⚠ [2579/2608] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2608] Built CriticalEmbedding.Foundations.Target (88s)
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2607/2608] Built CriticalEmbedding (4.4s)
+Build completed successfully (2608 jobs).
+
+EXIT: 0

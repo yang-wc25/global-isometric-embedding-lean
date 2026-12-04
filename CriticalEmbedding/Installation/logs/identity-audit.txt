@@ -1,0 +1,15 @@
+Standalone check with the pinned Lean 4.35.0 executable. No Mathlib imports.
+Original project baseline 349ac48fa159f454cdab696d10c332cbfcc2e09e.
+09617247f2e15b2e090371fa3042e243590ea5c978232a4bef8c358305da9a3c  CriticalEmbedding/Installation/Candidates.lean
+9df08e64428a21746e846d2cb11eedef7e4ca0a70524acbc22e768974082ad8b  CriticalEmbedding/Installation/IdentityAudit.lean
+$ LEAN_PATH=/tmp/tmpoyxk4n_i /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Exit status 0
+$ LEAN_PATH=/tmp/tmpoyxk4n_i /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j2 -o /tmp/tmpoyxk4n_i/CriticalEmbedding/Installation/Candidates.olean CriticalEmbedding/Installation/Candidates.lean
+
+Exit status 0
+$ LEAN_PATH=/tmp/tmpoyxk4n_i /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j2 CriticalEmbedding/Installation/IdentityAudit.lean
+'CriticalEmbedding.Installation.IdentityAudit.terminalIdentity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Exit status 0

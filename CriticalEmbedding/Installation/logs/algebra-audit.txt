@@ -1,0 +1,39 @@
+Phase 1, isolated algebra check
+Base repository commit 349ac48fa159f454cdab696d10c332cbfcc2e09e
+Source CriticalEmbedding/Installation/AlgebraAudit.lean
+Source SHA-256 ccd5f9ae14e1c13882a10223df767187ebf732f8a99a7ef507d564f8766f4fb2
+Working directory = repository root
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+exit status 0
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean CriticalEmbedding/Installation/AlgebraAudit.lean
+
+
+exit status 0
+
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --stdin
+stdin = exact source above + newline +
+#print axioms CriticalEmbedding.Installation.AlgebraAudit.fourthDifferencePair
+#print axioms CriticalEmbedding.Installation.AlgebraAudit.fourthDifferenceSquare
+#print axioms CriticalEmbedding.Installation.AlgebraAudit.donorDeterminant
+#print axioms CriticalEmbedding.Installation.AlgebraAudit.mixedPairPayment
+
+'CriticalEmbedding.Installation.AlgebraAudit.fourthDifferencePair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.AlgebraAudit.fourthDifferenceSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.AlgebraAudit.donorDeterminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.AlgebraAudit.mixedPairPayment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+exit status 0
+
+This run checks the four coefficient identities in the source. The repository build and theorem entry point are separate obligations.

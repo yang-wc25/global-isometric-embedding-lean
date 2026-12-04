@@ -1,0 +1,116 @@
+# Window 7: prescribed-metric installation
+
+**Phase one; the installation theorem and Theorem 1 are not proved.** The
+public DAG and interfaces have not been frozen. All files in this packet stay
+under `CriticalEmbedding/Installation/`; the public entry point is unchanged.
+
+Source: [fixed manuscript](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex),
+commit `60a95780c6dbbfca98a43b67b6837965cf17ff1d`, Git blob
+`c823daa54a9eac94ac2c2fc5926082c84ab415ab`, primary lines 1968–2507.
+Initial main was `349ac48fa159f454cdab696d10c332cbfcc2e09e`; the subsequent
+candidate manifest at `9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed` was read
+and its exact blob verified. Before publication the snapshot was synchronized
+again to `88a480c880f0e77c33557b1231b2a0d4f98f9d0a`, including the Foundations
+phase-one package. Concurrent main updates were then synchronized through
+`03a4ae9d9160d9e47416e9fc4813452f474171df`, including the Convergence,
+Correction and Stress phase-one packages; the public entry, Lake configuration
+and manifest were unchanged. The public entry was rebuilt successfully. The [claim](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7415640545)
+records this window and its three direct agents. No descendant agents or
+scheduled tasks were created.
+
+## What is available
+
+| File | Scope and status |
+|---|---|
+| [Blueprint.md](Blueprint.md) | The I01–I04 leaf statements, exact source locations, scale and derivative budgets, proposed Lean signatures, and unresolved geometric interfaces. |
+| [subgraph.json](subgraph.json) | 22 proposed internal nodes, explicitly requested external splits and same-witness edges. This is an owned proposal, not a frozen replacement for the root DAG. |
+| [Reuse.md](Reuse.md) | Actual declaration names, source pins, license status, imports, scoped local checks and upstream CI evidence. The local JanetCartan source is located; its local endpoint does not provide a global installation. |
+| [Audit.md](Audit.md) | Independent mathematical and semantic audit, the first unclosed dependencies, explicit support and transport requirements, and precise repair candidates. |
+| [Bridges.lean](Bridges.lean) | Candidate weighted-jet, native-position and original-residual definitions, elaborated at the existing pinned interface. They provide no geometric witnesses or estimates. |
+| [Candidates.lean](Candidates.lean) | Scalar stage data and exact signs/denominators for review. Its `terminalIdentityAt` proposition has an independent algebraic proof below. |
+| [AlgebraAudit.lean](AlgebraAudit.lean) | Four proved coefficient identities: ordered-pair and diagonal H4, the donor determinant, and a direct mixed-pair tensor payment identity. |
+| [MetricAudit.lean](MetricAudit.lean) | Four proved finite-sum identities retaining every stage error and its terminal weight. |
+| [IdentityAudit.lean](IdentityAudit.lean) | The complete divided finite residual identity for an arbitrary list of actual Gram samples, including the height subtraction and nonzero slope denominators. |
+| [Checks.lean](Checks.lean) | Explicit real-field specialization checks and axiom reports for the nine algebraic declarations. It is isolated from the public entry. |
+| [logs](logs) | Actual compiler commands, exit codes, source digests and validation scope. Interrupted and successful builds are distinguished. |
+
+The nine public algebraic declarations (including the finite-sum helper
+`stageSum_mul_left`) have standard algebraic hypotheses. They do
+not assume an embedding or an analytic correction theorem. Their geometric
+applications must still identify the inputs as derivatives and Gram tensors
+of the same actual map. H6/H7, the uniform low neighborhood, the installed
+signed windows, and the final embedding are not proved by these identities.
+
+## Two useful exact formulas
+
+For the five actual readings `D_t = B + t D + t^2 epsilon v + t^3 beta`, the
+weights `(1,-4,6,-4,1)/24` give
+
+\[
+\sum_t\lambda_t D_t^2
+=\epsilon^2v^2+\beta\odot(2D+20\epsilon v+65\beta).
+\]
+
+For `k = a u + b v` and `q = a c + b d`, the three donors admit the direct
+identity
+
+\[
+q(u\odot v)+ad(u-ce)^2+bc(v-de)^2-cdq\,e^2
+=k\odot(du+cv-2cd\,e).
+\]
+
+`mixedPairPayment` proves its ordered-pair coefficient expansion after
+clearing the factor two. When `q` is the elected nonzero constant, this
+explicitly solves for the mixed tensor without constructing a quotient or
+dividing by a material frequency. It remains valid after material covectors
+become dependent. Actual funded supports and full-strength donors remain
+separate geometric inputs. The corresponding G05 producer should be reused
+after shared interfaces are frozen; these identities are independent audits.
+
+## Required coordination before integration
+
+1. **Use one reference pulse before all interval-dependent elections.** Split
+   the reference normal bundle and reference pulse from the later H2 placement
+   and actual normal transport. S/P must use the same magnitude interval and
+   the same reserved pulse index, not merely produce witnesses in parallel.
+2. **Reserve the pulse outside the strong donor names.** It may receive a
+   master. Its strength multiplier is one, whereas the strong-donor payment
+   divides by C and requires a genuine C row. G/C must prove the surplus-slot
+   choice and preserve it through the row tests. This is not an extra premise
+   of Theorem 1.
+3. **Separate required orders, uniform estimates and realization.** Q first
+   identifies the finite input orders; the zero-coupling model is then
+   continued to one positive epsilon at those orders. Q's finite correction
+   theorem is uniform over a preassigned actual-data class. Only then select
+   the low radius and h0, followed by C, ratios, A, the one horizontal map and
+   the absolute radius. I04 subsequently proves membership for every actual
+   comparison. A map-dependent threshold chosen after installation is not the
+   required input.
+4. **Keep the analytic data exact.** Carry `0 < s, mu <= 1`, the actual
+   derivative and normal reconstruction, all n stress rows, symmetric forcing,
+   and symmetry-preserving smoothing. Initial constants must not depend on
+   late inverse scales, inverse strength, or the total chart count. The
+   signed-smoothing estimates are independent of convergence. The final low
+   radius also includes the separate within-component derivative and
+   between-component height budgets.
+5. **Transport the raw companion to the actual new normal.** The trigonometric
+   companion lies in the old normal. Its isometric projection polar lies in
+   the new normal and is the next spare. Both the entire bundle transport and
+   every same-axis Gram cross term must appear in H6/H7.
+
+## Validation scope
+
+The initial no-manifest Lake invocation was interrupted with observed exit
+130 after it entered duplicate dependency/update work. Its log is preserved.
+After synchronizing the candidate remote manifest, the unchanged root Lake
+configuration with local packages at exactly its pinned revisions completed
+`lake build --fail-fast` with exit 0 (2608 jobs). The public root currently
+imports the target proposition. This build verifies that interface and does
+not prove the target. Separate file checks and axiom reports cover the audit
+declarations listed above.
+
+The final release gate still requires proofs for the geometric dependencies,
+the same global smooth embedding preserving the independently prescribed
+metric at the exact critical dimension, and an axiom audit of that proved
+endpoint. There is no endpoint theorem in this packet to audit or to report
+as complete.

@@ -1,0 +1,92 @@
+BASE: 9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed plus owned Installation files
+LEAN_NUM_THREADS=1; serial file elaboration.
+
+SOURCE_BLOB: e0f06d60ca6fe10838f7c83a92eb1c5a5b041a50
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "env", "lean", "-j1", "-o", ".lake/build/lib/lean/CriticalEmbedding/Installation/Candidates.olean", "CriticalEmbedding/Installation/Candidates.lean"]
+EXIT: 0
+
+SOURCE_BLOB: bbe35d95b72e4d79680c352cdcfecfa4a007548e
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "env", "lean", "-j1", "-o", ".lake/build/lib/lean/CriticalEmbedding/Installation/AlgebraAudit.olean", "CriticalEmbedding/Installation/AlgebraAudit.lean"]
+EXIT: 0
+
+SOURCE_BLOB: 761fe38170ea04537e4ceaee2ca75964a2805d18
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "env", "lean", "-j1", "-o", ".lake/build/lib/lean/CriticalEmbedding/Installation/MetricAudit.olean", "CriticalEmbedding/Installation/MetricAudit.lean"]
+'CriticalEmbedding.Installation.MetricAudit.stageSum_mul_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.finite_metric_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.weighted_original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT: 0
+
+SOURCE_BLOB: 1c448decbbeefd7ea126c51167069d8d22aff833
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "env", "lean", "-j1", "-o", ".lake/build/lib/lean/CriticalEmbedding/Installation/IdentityAudit.olean", "CriticalEmbedding/Installation/IdentityAudit.lean"]
+'CriticalEmbedding.Installation.IdentityAudit.terminalIdentity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT: 0
+
+SOURCE_BLOB: b167aff72aa62aafe6e96b0430229a7e6eaa5da5
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "env", "lean", "-j1", "-o", ".lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean", "CriticalEmbedding/Installation/Bridges.lean"]
+EXIT: 0
+
+SOURCE_BLOB: 47189d059d17070ea23432b311397bc40bebbc7f
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "env", "lean", "-j1", "-o", ".lake/build/lib/lean/CriticalEmbedding/Installation/Checks.olean", "CriticalEmbedding/Installation/Checks.lean"]
+Field.toGrindField.toCommRing
+Field.toGrindField
+CriticalEmbedding.Installation.WeightedJetBound.{u_1, u_2} {X : Type u_1} {V : Type u_2} [NormedAddCommGroup X]
+  [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V] (k : ℕ) (r : { s // 0 < s }) (U : Set X) (f : X → V)
+  (B : ℝ) : Prop
+CriticalEmbedding.Installation.nativePosition.{u_1, u_2} {X : Type u_1} {V : Type u_2} [NormedAddCommGroup X]
+  [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V] (F : X → V) (center : X) (s : { r // 0 < r }) (y : X) : V
+CriticalEmbedding.Installation.originalResidual.{u_3} {n : ℕ} {M : Type u_3} [TopologicalSpace M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) (CriticalEmbedding.E n)
+      (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n))))
+  (F : M → CriticalEmbedding.E (CriticalEmbedding.criticalDim n)) (x : M) :
+  LinearMap.BilinForm ℝ (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x)
+CriticalEmbedding.Installation.AlgebraAudit.mixedPairPayment : ∀ (a b c d ux uy vx vy ex ey : ℝ),
+  have q := a * c + b * d;
+  q * CriticalEmbedding.Installation.AlgebraAudit.twiceSym ux uy vx vy + 2 * a * d * (ux - c * ex) * (uy - c * ey) +
+        2 * b * c * (vx - d * ex) * (vy - d * ey) -
+      2 * c * d * q * ex * ey =
+    CriticalEmbedding.Installation.AlgebraAudit.twiceSym (a * ux + b * vx) (a * uy + b * vy)
+      (d * ux + c * vx - 2 * c * d * ex) (d * uy + c * vy - 2 * c * d * ey)
+CriticalEmbedding.Installation.IdentityAudit.terminalIdentity : ∀ (target horizontalGram heightGram terminalSlope : ℝ)
+  (stages : List (CriticalEmbedding.Installation.Candidates.StageSample ℝ)),
+  CriticalEmbedding.Installation.Candidates.terminalIdentityAt target horizontalGram heightGram terminalSlope stages
+'CriticalEmbedding.Installation.AlgebraAudit.fourthDifferencePair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.AlgebraAudit.fourthDifferenceSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.AlgebraAudit.donorDeterminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.AlgebraAudit.mixedPairPayment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.stageSum_mul_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.finite_metric_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.weighted_original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.IdentityAudit.terminalIdentity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT: 0

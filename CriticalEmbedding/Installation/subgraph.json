@@ -1,0 +1,668 @@
+{
+  "phase": 1,
+  "frozen": false,
+  "window": 7,
+  "ownedPath": "CriticalEmbedding/Installation/",
+  "baseline": "9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed",
+  "source": {
+    "commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "primaryLines": [
+      1968,
+      2507
+    ]
+  },
+  "warning": "This is a proposal for the owned subgraph. External split names are requests to their owners, not existing proved declarations. Coefficient audits do not establish the geometric nodes or Theorem 1.",
+  "nodes": [
+    {
+      "id": "I00.pulseProfile",
+      "lines": [
+        [
+          339,
+          339
+        ],
+        [
+          2043,
+          2065
+        ]
+      ],
+      "needs": [
+        "R04.referenceNormalBundle"
+      ],
+      "statement": "Construct the reference pulse, its positive magnitude interval, and its mean-zero periodic primitives on the given normal bundle before the interval-dependent elections.",
+      "status": "geometric_obligation"
+    },
+    {
+      "id": "I00.pulseSlot",
+      "lines": [
+        [
+          434,
+          452
+        ],
+        [
+          875,
+          886
+        ],
+        [
+          1095,
+          1099
+        ]
+      ],
+      "needs": [
+        "G01.finiteInventory",
+        "G05.donorNames"
+      ],
+      "statement": "Reserve a held index outside every funded donor name on an absolute dimension tail; retain its receiver role and verify the allowed deletion in the spanning tests.",
+      "status": "upstream_choice_obligation"
+    },
+    {
+      "id": "I01.jointElection",
+      "lines": [
+        [
+          1971,
+          1993
+        ]
+      ],
+      "needs": [
+        "I00.pulseProfile",
+        "I00.pulseSlot",
+        "G05.zeroCouplingSupports",
+        "C03",
+        "C05",
+        "S04",
+        "P04"
+      ],
+      "statement": "At zero measuring coupling, produce one smooth finite coefficient section with every strict rank, energy, sign, speed and angular test on the same previously fixed pulse interval and with the same reserved pulse index.",
+      "status": "upstream_joint_interface"
+    },
+    {
+      "id": "I01.measuringCoupling",
+      "lines": [
+        [
+          783,
+          807
+        ],
+        [
+          1995,
+          2022
+        ]
+      ],
+      "needs": [
+        "I01.jointElection",
+        "G05.unmodifiedGoodCopies",
+        "Q.requiredOrders"
+      ],
+      "statement": "Solve the smooth finite linear measuring system, differentiate it including dL, and identify the actual five measured firsts on each active good-copy buffer. Continue all zero-coupling strict tests and every booked finite upper bound to one common positive epsilon after the required finite orders are known.",
+      "status": "analytic_obligation"
+    },
+    {
+      "id": "I01.residualPrimitive",
+      "lines": [
+        [
+          1980,
+          1989
+        ],
+        [
+          2067,
+          2070
+        ]
+      ],
+      "needs": [
+        "I01.jointElection"
+      ],
+      "statement": "Compute the four-mode zero-mean twice primitive and its exact prescribed energy at every old pulse mark.",
+      "status": "analytic_obligation"
+    },
+    {
+      "id": "I01.fundedAlgebra",
+      "lines": [
+        [
+          800,
+          823
+        ],
+        [
+          2099,
+          2121
+        ]
+      ],
+      "needs": [
+        "I01.measuringCoupling"
+      ],
+      "statement": "Fourth-difference tensor coefficients and a direct donor identity including its tangent-symbol remainder; actual geometric substitutions and supports remain to be proved.",
+      "status": "coefficient_identities_kernel_checked",
+      "declarations": [
+        "CriticalEmbedding.Installation.AlgebraAudit.fourthDifferencePair",
+        "CriticalEmbedding.Installation.AlgebraAudit.fourthDifferenceSquare",
+        "CriticalEmbedding.Installation.AlgebraAudit.donorDeterminant",
+        "CriticalEmbedding.Installation.AlgebraAudit.mixedPairPayment"
+      ]
+    },
+    {
+      "id": "I01.meanDebit",
+      "lines": [
+        [
+          2080,
+          2097
+        ]
+      ],
+      "needs": [
+        "I00.pulseProfile",
+        "I01.jointElection",
+        "I01.measuringCoupling",
+        "I01.residualPrimitive"
+      ],
+      "statement": "Compute all four formal zero-mode debits, with each shared-axis z_i squared as a whole, and prove a smooth O_C(A^2) tensor independent of the later horizontal placement and absolute radius.",
+      "status": "analytic_obligation"
+    },
+    {
+      "id": "I02.ordinaryConstruction",
+      "lines": [
+        [
+          2024,
+          2041
+        ]
+      ],
+      "needs": [
+        "I01.jointElection",
+        "I01.measuringCoupling",
+        "R04.actualNormalTransport"
+      ],
+      "statement": "Define each ordinary displacement on the same actual map and transport the old companion and entire normal bundle by the isometric polar to the new tangent complement.",
+      "status": "geometric_obligation"
+    },
+    {
+      "id": "I02.pulseConstruction",
+      "lines": [
+        [
+          2043,
+          2065
+        ]
+      ],
+      "needs": [
+        "I00.pulseProfile",
+        "I00.pulseSlot",
+        "I02.ordinaryConstruction"
+      ],
+      "statement": "Install the pulse primitive, tangent companion and common fiber rotation followed by actual old-to-new polar transport.",
+      "status": "geometric_obligation"
+    },
+    {
+      "id": "I02.terminalConstruction",
+      "lines": [
+        [
+          2067,
+          2079
+        ],
+        [
+          2122,
+          2141
+        ]
+      ],
+      "needs": [
+        "I02.pulseConstruction",
+        "I01.fundedAlgebra",
+        "I01.residualPrimitive",
+        "G05.fullStrengthBuffers"
+      ],
+      "statement": "Install the simultaneous residual/master waves, real conjugate tangent primitives and genuine strong donors; retain every same-axis Gram cross term.",
+      "status": "geometric_obligation"
+    },
+    {
+      "id": "I02.H6",
+      "lines": [
+        [
+          2143,
+          2186
+        ]
+      ],
+      "needs": [
+        "I02.ordinaryConstruction",
+        "I02.pulseConstruction",
+        "F04.weightedJetCalculus"
+      ],
+      "statement": "Prove simultaneous actual shape and finite Gram error bounds through the specified finite grade with six earlier derivative orders reserved per stage.",
+      "status": "analytic_obligation"
+    },
+    {
+      "id": "I02.H7",
+      "lines": [
+        [
+          2188,
+          2216
+        ]
+      ],
+      "needs": [
+        "I02.H6",
+        "I02.terminalConstruction",
+        "I01.meanDebit"
+      ],
+      "statement": "Prove divided terminal Gram and normalized shape errors with K_epsilon,J/C^2 plus K_epsilon,C,J times the old error, ratio and slope; distinguish the extra O(1/C) left-multiplier comparison.",
+      "status": "analytic_obligation"
+    },
+    {
+      "id": "I02.backwardScales",
+      "lines": [
+        [
+          2251,
+          2276
+        ]
+      ],
+      "needs": [
+        "I02.H6",
+        "I02.H7",
+        "I02.entryTolerance"
+      ],
+      "statement": "For the already chosen h0 and strict model margins, first choose C for the C^(-2) and C^(-1) terms, then ratios backwards and A; charge the finite recurrence with P_i^(-2). H6/H7 above are estimates for a variable finite recipe, not existence of a previously installed graph.",
+      "status": "quantitative_obligation"
+    },
+    {
+      "id": "I03.preassignedClass",
+      "lines": [
+        [
+          2218,
+          2249
+        ],
+        [
+          2312,
+          2380
+        ],
+        [
+          2481,
+          2504
+        ]
+      ],
+      "needs": [
+        "I01.jointElection",
+        "I01.measuringCoupling",
+        "Q.requiredOrders",
+        "F04.actualJetAndTensorTypes",
+        "R01.uniformScaledAtlases"
+      ],
+      "statement": "Specify the numerical raw-jet and normalized-jet bounds, ellipticity, window/pivot/sign/speed/angular floors and universal buffered-atlas constants through the finite orders selected by Q.requiredOrders. Do not select the final admissible low perturbation radius here. Include 0<s,mu<=1, symmetric forcing and symmetry-preserving smoothing. First constants must be independent of late mu^(-1), s^(-1), norm(A^(-1)), and total chart count.",
+      "status": "shared_type_and_uniformity_obligation"
+    },
+    {
+      "id": "I04.genericLowStability",
+      "lines": [
+        [
+          2228,
+          2241
+        ],
+        [
+          2382,
+          2441
+        ],
+        [
+          2443,
+          2453
+        ],
+        [
+          3380,
+          3421
+        ]
+      ],
+      "needs": [
+        "I03.preassignedClass",
+        "P03",
+        "P04",
+        "F04.actualNormalPolar"
+      ],
+      "statement": "For every actual graph satisfying the preassigned bounds, prove the uniform anchored-polar divided difference and continuation of the full ordinary hosts, Gaussian roots, sign/speed floors and finite angular derivative tests.",
+      "status": "analytic_obligation"
+    },
+    {
+      "id": "I04.genericMaterialBounds",
+      "lines": [
+        [
+          2443,
+          2479
+        ],
+        [
+          3424,
+          3455
+        ]
+      ],
+      "needs": [
+        "I04.genericLowStability",
+        "L01.signedSmoothingJetBounds"
+      ],
+      "statement": "For every smoothed perturbation in the low radius, prove refined b^(1-p) principal-symbol bounds and b^(-p) low-data/moving-center bounds through each named finite order.",
+      "status": "analytic_obligation"
+    },
+    {
+      "id": "I02.entryTolerance",
+      "lines": [
+        [
+          2242,
+          2247
+        ],
+        [
+          3457,
+          3469
+        ]
+      ],
+      "needs": [
+        "I03.preassignedClass",
+        "I04.genericLowStability",
+        "I04.genericMaterialBounds",
+        "Q.uniformFiniteReturn",
+        "R03.heightBudgets"
+      ],
+      "statement": "Choose the final low C^3 radius from generic geometric stability, the uniform signed-smoothing low norm and the two height budgets; then choose h0 from Q's uniform estimates and strict power inequalities before C, ratios, A, u and r0.",
+      "status": "cross_window_uniformity_obligation"
+    },
+    {
+      "id": "I02.horizontalAndRadius",
+      "lines": [
+        [
+          2278,
+          2307
+        ]
+      ],
+      "needs": [
+        "I02.entryTolerance",
+        "I02.backwardScales",
+        "I01.meanDebit",
+        "R02.H2",
+        "R03.heightBudgets"
+      ],
+      "statement": "After C, ratios and A are fixed, choose one horizontal u at the required accuracy, then shrink r0 to pay all positive weighted slow jets and the initial shape error.",
+      "status": "geometric_obligation"
+    },
+    {
+      "id": "I02.exactResidual",
+      "lines": [
+        [
+          2288,
+          2299
+        ]
+      ],
+      "needs": [
+        "I02.horizontalAndRadius",
+        "I02.terminalConstruction",
+        "I01.meanDebit",
+        "F03.inducedMetric"
+      ],
+      "statement": "Obtain the full original prescribed-metric residual on the same final map; use the orthogonal initial height split and retain all scale-weighted stage errors.",
+      "status": "scalar_telescoping_kernel_checked_geometric_instantiation_pending",
+      "declarations": [
+        "CriticalEmbedding.Installation.MetricAudit.finite_metric_balance",
+        "CriticalEmbedding.Installation.MetricAudit.original_residual",
+        "CriticalEmbedding.Installation.MetricAudit.weighted_original_residual",
+        "CriticalEmbedding.Installation.IdentityAudit.terminalIdentity"
+      ]
+    },
+    {
+      "id": "I03.actualClassMembership",
+      "lines": [
+        [
+          2249,
+          2250
+        ],
+        [
+          2264,
+          2307
+        ],
+        [
+          2312,
+          2380
+        ]
+      ],
+      "needs": [
+        "I02.horizontalAndRadius",
+        "I02.H7",
+        "I02.exactResidual",
+        "I03.preassignedClass"
+      ],
+      "statement": "Prove the numerical raw/normalized jet and low-data bounds for the single installed map before assembling the actual native atlas. This node alone does not assert membership in a class that includes that actual atlas.",
+      "status": "analytic_obligation"
+    },
+    {
+      "id": "I03.fixedNativeAtlas",
+      "lines": [
+        [
+          2481,
+          2505
+        ]
+      ],
+      "needs": [
+        "I03.actualClassMembership",
+        "R01.uniformScaledAtlases",
+        "I01.jointElection"
+      ],
+      "statement": "Produce actual buffered native charts, square cutoffs and uniform overlap/transition bounds, with each chart inside a continued model box.",
+      "status": "geometric_obligation"
+    },
+    {
+      "id": "I04.actualMovingWindows",
+      "lines": [
+        [
+          2382,
+          2505
+        ]
+      ],
+      "needs": [
+        "I03.actualClassMembership",
+        "I03.fixedNativeAtlas",
+        "I04.genericLowStability",
+        "I04.genericMaterialBounds"
+      ],
+      "statement": "After the actual buffered native atlas is constructed, assemble full membership in the previously priced comparison class, including menus/overlap, and apply generic stability/material estimates to every admissible smoothed history of the same baseline.",
+      "status": "geometric_obligation"
+    }
+  ],
+  "externalInterfaceProposals": [
+    {
+      "id": "R04.referenceNormalBundle",
+      "owner": 2,
+      "note": "Split the reference bundle chosen before the pulse/elections from the actual normal transport after H2."
+    },
+    {
+      "id": "R04.actualNormalTransport",
+      "owner": 2,
+      "note": "Universal transport lemma for any qualifying later horizontal u; not an already selected installation."
+    },
+    {
+      "id": "G01.finiteInventory",
+      "owner": 3,
+      "note": "Absolute n-tail with at least one unused ordinary held slot."
+    },
+    {
+      "id": "G05.donorNames",
+      "owner": 3,
+      "note": "Explicit finite names of every point/edge/five-slot/triple payer. This finite list belongs to the raw layout before pulse reservation, coefficient election or positive coupling."
+    },
+    {
+      "id": "G05.unmodifiedGoodCopies",
+      "owner": 3,
+      "note": "Open buffers of unchanged measured templates, not merely selector equalities."
+    },
+    {
+      "id": "G05.fullStrengthBuffers",
+      "owner": 3,
+      "note": "Each assigned strong coefficient is supported where its genuine donor has weight C."
+    },
+    {
+      "id": "Q.uniformFiniteReturn",
+      "owner": 8,
+      "lines": [
+        [
+          2511,
+          2614
+        ],
+        [
+          3195,
+          3250
+        ]
+      ],
+      "note": "Prove uniformly for every actual comparison satisfying I03.preassignedClass and the generic stability bounds before physical installation; do not depend on I04.actualMovingWindows to establish the uniform constants.",
+      "needs": [
+        "Q.requiredOrders",
+        "I03.preassignedClass",
+        "I04.genericLowStability",
+        "I04.genericMaterialBounds"
+      ]
+    },
+    {
+      "id": "L01.signedSmoothingJetBounds",
+      "owner": 9,
+      "lines": [
+        [
+          3424,
+          3455
+        ]
+      ],
+      "note": "Isolate the signed smoothing construction and low operator norm from convergence, so I04 can use it without a cycle.",
+      "needs": [
+        "R01.uniformScaledAtlases",
+        "F04.actualJetAndTensorTypes"
+      ]
+    },
+    {
+      "id": "R01.uniformScaledAtlases",
+      "owner": 2,
+      "note": "Candidate existing GlobalEmbedding.Initialization.exists_compact_uniform_bounded_scale_atlases, with matching actual chart domains and cutoff buffers."
+    },
+    {
+      "id": "R02.H2",
+      "owner": 2,
+      "lines": [
+        [
+          295,
+          315
+        ]
+      ],
+      "note": "Smooth horizontal approximation for the independently chosen slow debit and every accuracy."
+    },
+    {
+      "id": "R03.heightBudgets",
+      "owner": 2,
+      "note": "Separate derivative and value budgets, with the empty/no-cross-component cases."
+    },
+    {
+      "id": "F03.inducedMetric",
+      "owner": 1,
+      "note": "Actual mfderiv bilinear form of the same map; no metric-space distance surrogate."
+    },
+    {
+      "id": "F04.actualJetAndTensorTypes",
+      "owner": 1,
+      "note": "Not yet frozen: actual chart representatives, symmetric tensors, stress duality, norms and normal arrays."
+    },
+    {
+      "id": "F04.weightedJetCalculus",
+      "owner": 1,
+      "note": "Coordinate and product/chain-rule interfaces with stated buffered domains."
+    },
+    {
+      "id": "F04.actualNormalPolar",
+      "owner": 1,
+      "note": "Coordinate-compatible true normal projection/polar and quantitative floors."
+    },
+    {
+      "id": "Q.requiredOrders",
+      "owner": 8,
+      "lines": [
+        [
+          2218,
+          2227
+        ],
+        [
+          3195,
+          3250
+        ]
+      ],
+      "needs": [
+        "I01.jointElection"
+      ],
+      "note": "Count the finite material/angular input orders needed for the first two output grades and fixed power-bearing depths on the zero-coupling strict model; do this before positive epsilon and physical placement. This is not the finite-return existence theorem."
+    },
+    {
+      "id": "G05.zeroCouplingSupports",
+      "owner": 3,
+      "needs": [
+        "I00.pulseSlot"
+      ],
+      "note": "Only the zero-coupling support buffers and formal layout are consumed by the joint election; the later actual positive-coupling equations are not an input."
+    }
+  ],
+  "crossWindowReadback": [
+    {
+      "comment": 7415721549,
+      "owner": 8,
+      "applied": "Uniform comparison-class producer must be separated from realization and initial tolerance."
+    },
+    {
+      "comment": 7416016798,
+      "owner": 8,
+      "applied": "Carry 0<s,mu<=1, symmetric forcing/smoothing, full actual reconstruction, and independence of inverse late scales and inverse strength."
+    },
+    {
+      "comment": 7415708210,
+      "owner": 5,
+      "applied": "S04 in this proposal means the final joint fixed-energy election after the parent's detailed S02/S03/S04 split, not a shortcut to its existence."
+    },
+    {
+      "comment": 7415682746,
+      "owner": 6,
+      "applied": "P04 input includes the final full-host finite angular type after ordinary opening; the original root P03/P04 order is not treated as frozen."
+    },
+    {
+      "comment": 7415840822,
+      "owner": 3,
+      "applied": "The coefficient audit duplicates only for independent checking; reuse the shared G05 result after coordinator freeze, rather than importing two producers."
+    }
+  ],
+  "requestedExternalEdges": [
+    {
+      "from": "I00.pulseSlot",
+      "to": "C03",
+      "owner": 4,
+      "kind": "same_reserved_index",
+      "reason": "Include the predetermined omitted pulse among the permitted deletion tests throughout the raw election."
+    },
+    {
+      "from": "I00.pulseSlot",
+      "to": "C05",
+      "owner": 4,
+      "kind": "same_reserved_index",
+      "reason": "The masked span must keep the same non-donor pulse reservation."
+    },
+    {
+      "from": "I00.pulseProfile",
+      "to": "S01",
+      "owner": 5,
+      "kind": "same_parameter_space",
+      "reason": "The reference pulse interval is fixed before every interval-dependent stress input/election, starting at the current root S01 boundary. The owner will split its input and final existence nodes before freezing."
+    },
+    {
+      "from": "I00.pulseSlot",
+      "to": "S04",
+      "owner": 5,
+      "kind": "same_reserved_index",
+      "reason": "The actual held kernel and its pulse row must use the locked index."
+    },
+    {
+      "from": "I00.pulseProfile",
+      "to": "P04",
+      "owner": 6,
+      "kind": "same_parameter_space",
+      "reason": "Signed/Gaussian and angular finite-type windows are elected on the very same material/pulse/torus parameter space."
+    },
+    {
+      "from": "I00.pulseSlot",
+      "to": "P04",
+      "owner": 6,
+      "kind": "same_reserved_index",
+      "reason": "The pulse can receive a master but is not a C-weight strong donor."
+    }
+  ],
+  "reviewCorrections": [
+    "No undeclared R01.referenceAtlas ID: universal all-scale atlas producer used instead.",
+    "Actual scale choices follow the already selected entry tolerance.",
+    "Reference pulse/slot are explicit external inputs to subsequent elections.",
+    "Q finite required orders precede epsilon and class bounds; uniform finite-return is separate.",
+    "Numeric class membership precedes actual atlas; full comparison-class membership follows it.",
+    "Final low radius includes height and smoothing budgets."
+  ]
+}
