@@ -1,0 +1,12 @@
+import Std
+namespace IncidenceAuditProbe
+private def momentNumerator (j : Nat) : Int :=
+  (0 : Int)^j - 4 * (1 : Int)^j + 6 * (2 : Int)^j
+  - 4 * (3 : Int)^j + (4 : Int)^j
+
+theorem scaledMomentTable :
+    [0, 1, 2, 3, 4, 5, 6].map momentNumerator = [0, 0, 0, 0, 24, 240, 1560] := by
+  decide
+
+#print axioms scaledMomentTable
+end IncidenceAuditProbe

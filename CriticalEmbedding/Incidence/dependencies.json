@@ -1,0 +1,1064 @@
+{
+  "window": 3,
+  "phase": 1,
+  "frozen": false,
+  "target_repository": "yang-wc25/global-isometric-embedding-lean",
+  "inspected_main": "03a4ae9d9160d9e47416e9fc4813452f474171df",
+  "source_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "source_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "source_path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+  "scope": "CriticalEmbedding/Incidence/",
+  "scope_note": "External IDs are proposed interface labels for coordinator reconciliation, not names of existing Lean declarations or approved reassignment.",
+  "external_inputs": [
+    {
+      "id": "F04.TensorTransport",
+      "owner": 1,
+      "source_lines": [
+        25,
+        35
+      ],
+      "needed": "Covariant/contravariant symmetric tensors, chart congruence, bundle kernels and smoothness."
+    },
+    {
+      "id": "R04.MeasuringSlots",
+      "owner": 2,
+      "source_lines": [
+        317,
+        346
+      ],
+      "needed": "q existing held axes, residual bundle, fixed positive pulse interval and stage order."
+    },
+    {
+      "id": "C01.PrincipalPivot",
+      "owner": 4,
+      "source_lines": [
+        925,
+        944
+      ],
+      "needed": "Symmetric full-rank principal pivot, Schur completion and sparse rank-space dimension; no attained W."
+    },
+    {
+      "id": "C02.FixedRealPlane",
+      "owner": 4,
+      "source_lines": [
+        970,
+        1085
+      ],
+      "needed": "Fixed real (n-2)/(n-1)-plane sparse rank>=3 exclusion after numerical specialization, including permitted formal public blocks."
+    },
+    {
+      "id": "C02.ShortFirstJets",
+      "owner": 4,
+      "source_lines": [
+        982,
+        997
+      ],
+      "needed": "Small genuine numerical lists remain independently variable in the fixed raw jet fibers."
+    },
+    {
+      "id": "C02.LongSupportBaseline",
+      "owner": 4,
+      "source_lines": [
+        1087,
+        1102
+      ],
+      "needed": "Full-material exclusion for >3n unrelated coefficients, without any code or full-rank W input."
+    },
+    {
+      "id": "C02.ComplementOnRankLoss",
+      "owner": 4,
+      "source_lines": [
+        1103,
+        1119
+      ],
+      "needed": "Conditional complement tests on a single register rank-loss locus."
+    },
+    {
+      "id": "C03.IntegerReadings",
+      "owner": 4,
+      "source_lines": [
+        1121,
+        1197
+      ],
+      "needed": "One integer numerical election with small minors, harmonic separation and nonzero rescaled shifts off the listed walls."
+    },
+    {
+      "id": "C03.GenericScalarFields",
+      "owner": 4,
+      "source_lines": [
+        1198,
+        1248
+      ],
+      "needed": "Realize genuine jets, transverse strata and common full-measure choices on the pretested countable layouts, with zero-pattern extensions. Include independent jets of the full original basic registers, not merely their short derived lists."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "G01.1.field",
+      "coarse_node": "G01",
+      "source_lines": [
+        351,
+        352
+      ],
+      "name": "Finite field of the least eligible order",
+      "requires": [],
+      "mathematical_statement": "For n on an absolute integer tail choose a positive exponent r with Q=2^r least such that 4*n <= Q^2+Q+1; use GaloisField 2 r and its exact cardinality.",
+      "lean_signature": "Mathlib: GaloisField.card",
+      "signature_status": "source_confirmed_upstream",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G01.1.plane",
+      "coarse_node": "G01",
+      "source_lines": [
+        352,
+        352
+      ],
+      "name": "Projective plane and exact incidence",
+      "requires": [
+        "G01.1.field"
+      ],
+      "mathematical_statement": "Use projectivized Fin 3 vectors for points and normal vectors for lines. Distinct lines have exactly one common point, and distinct points exactly one common line before restriction.",
+      "lean_signature": "Mathlib: Configuration.ofField; Configuration.HasPoints.existsUnique_point; Configuration.HasLines.existsUnique_line",
+      "signature_status": "source_confirmed_upstream",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G01.1.order",
+      "coarse_node": "G01",
+      "source_lines": [
+        352,
+        352
+      ],
+      "name": "Identify the abstract plane order with Q",
+      "requires": [
+        "G01.1.plane"
+      ],
+      "mathematical_statement": "Combine Projectivization.card_of_finrank and Configuration.ProjectivePlane.card_points to prove order=Q, then points per incident line and lines per incident point are both Q+1. The total number of points and of lines is Q^2+Q+1.",
+      "lean_signature": "PlaneOrderTarget.lean: FieldPlaneOrderTarget; GaloisPlaneOrderTarget",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G01.1.restriction",
+      "coarse_node": "G01",
+      "source_lines": [
+        352,
+        352
+      ],
+      "name": "Retained-line graph",
+      "requires": [
+        "G01.1.order"
+      ],
+      "mathematical_statement": "Select an injection Fin (4*n) into the line set. Retain all points. Cardinalities are 4*n lines, Q^2+Q+1 points and 4*n*(Q+1) edges. Maximum degree <= Q+1 and no four-cycle.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 4
+    },
+    {
+      "id": "G01.1.tail",
+      "coarse_node": "G01",
+      "source_lines": [
+        352,
+        352
+      ],
+      "name": "Absolute degree bound",
+      "requires": [
+        "G01.1.field"
+      ],
+      "mathematical_statement": "Least eligible Q gives Q^2 < 16*n for n>=1. No property of M, g, the atlas or a regularity index appears.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G01.2.inverse",
+      "coarse_node": "G01",
+      "source_lines": [
+        354,
+        358
+      ],
+      "name": "Old row synthesis and explicit inverse",
+      "requires": [
+        "G01.1.restriction"
+      ],
+      "mathematical_statement": "For nonzero edge shifts, synthesize point squares, shifted edge squares and isolates. Edge coefficients are -D_ia/c_ia; point coefficients then correct diagonals. Its image is the symmetric sparse matrices satisfying all I_i(D)=0 and it is injective.",
+      "lean_signature": "Interfaces.lean: square; SupportedOn; combination",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 3
+    },
+    {
+      "id": "G01.3.counts",
+      "coarse_node": "G01",
+      "source_lines": [
+        409,
+        452
+      ],
+      "name": "Two types and two protected copies",
+      "requires": [
+        "G01.1.restriction"
+      ],
+      "mathematical_statement": "With d=2*(oldDegree+3)+15, m=d+4, k=m+12, P=3*k, count 4*(5*m*P+3*choose(P,2)) existing measurement slots.",
+      "lean_signature": "Interfaces.lean: siteColorBound; codeDimension; groupCount; primaryCount; fundingPositionCount",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 5
+    },
+    {
+      "id": "G01.3.degree",
+      "coarse_node": "G01",
+      "source_lines": [
+        438,
+        443
+      ],
+      "name": "Expanded elementary degree",
+      "requires": [
+        "G01.3.counts"
+      ],
+      "mathematical_statement": "Each private vertex meets at most four public elementary coordinates. Each public coordinate meets O(m+P) private partners with absolute constants. Keep the old degree separate from the expanded degree.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G01.3.tail",
+      "coarse_node": "G01",
+      "source_lines": [
+        436,
+        443
+      ],
+      "name": "Explicit sufficient inventory tail",
+      "requires": [
+        "G01.1.tail",
+        "G01.3.counts"
+      ],
+      "mathematical_statement": "For n>=2^20, Q>=39 and 256*Q<n. Funding cost <=1026*Q^2<16416*n; old points <32*n and old edges <n^2/32. Total B satisfies 16*B<=n^2; 4*q>=n^2, hence 16*(q-B)>=3*n^2. This is an inventory threshold only.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G01.3.allocate",
+      "coarse_node": "G01",
+      "source_lines": [
+        422,
+        443
+      ],
+      "name": "Allocate actual existing held names",
+      "requires": [
+        "G01.3.tail",
+        "R04.MeasuringSlots"
+      ],
+      "mathematical_statement": "Embed the disjoint finite lists of old points, old edges, two types and two copies into the q existing held names, retaining the designated pulse and sufficiently many unrelated ordinary names. No new target coordinates are added.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 3
+    },
+    {
+      "id": "G02.1.restriction",
+      "coarse_node": "G02",
+      "source_lines": [
+        361,
+        361
+      ],
+      "name": "Same-source test-plane restriction",
+      "requires": [],
+      "mathematical_statement": "Use P_test=R*P_full with a=n-2. Prove evaluate(R*P_full,D)=R*evaluate(P_full,D)*transpose(R), so a full-source zero restricts to a pretested plane.",
+      "lean_signature": "Interfaces.lean: evaluate; FixedPlaneRankExclusion",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G02.1.support",
+      "coarse_node": "G02",
+      "source_lines": [
+        363,
+        363
+      ],
+      "name": "Supported columns from a principal pivot",
+      "requires": [
+        "C01.PrincipalPivot",
+        "G01.3.degree"
+      ],
+      "mathematical_statement": "A symmetric rank-r formal matrix with elementary degree Delta has <=r*(Delta+1) nonzero columns. This bound concerns the formal matrix before applying P.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G02.1.large",
+      "coarse_node": "G02",
+      "source_lines": [
+        365,
+        365
+      ],
+      "name": "Large genuine-support baseline exclusion",
+      "requires": [
+        "C02.LongSupportBaseline",
+        "G01.2.inverse"
+      ],
+      "mathematical_statement": "For >3*n genuinely unrelated nonzero square coefficients, fixed projective coefficients and freely varying spanning firsts give N independent equations. The net coefficient charge is N-(q-1)=2*n>n.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G02.2.unique",
+      "coarse_node": "G02",
+      "source_lines": [
+        361,
+        365
+      ],
+      "name": "Unique short projective first kernel",
+      "requires": [
+        "C02.ShortFirstJets",
+        "C03.GenericScalarFields"
+      ],
+      "mathematical_statement": "For dPrime=2*(expandedDegree+2), union lists have j<=2*dPrime. On the absolute tail n>4*dPrime-4, the rank-loss-two codimension 2*(n-j+2)>n excludes two independent short kernel vectors simultaneously everywhere.",
+      "lean_signature": "Interfaces.lean: IsShortNull; UniqueShortNull",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G02.2.factor",
+      "coarse_node": "G02",
+      "source_lines": [
+        365,
+        365
+      ],
+      "name": "Real rank-two null factorization",
+      "requires": [
+        "G02.1.restriction",
+        "G02.1.support",
+        "G02.1.large",
+        "G02.2.unique",
+        "G02.2.injective",
+        "G01.2.inverse",
+        "G02.5.moments",
+        "C02.FixedRealPlane",
+        "C03.IntegerReadings",
+        "C03.GenericScalarFields"
+      ],
+      "mathematical_statement": "For a nonzero symmetric formal D, a semidefinite evaluated Gram zero forces image D into ker P; short uniqueness then gives rank one. If D may be zero the statement is rank at most one. An indefinite rank-two D is u symmetric-product v and one evaluated factor vanishes. Every named relation first uses formal coefficient injectivity to ensure D is nonzero.",
+      "lean_signature": "Interfaces.lean: symProduct; evaluate",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G02.2.injective",
+      "coarse_node": "G02",
+      "source_lines": [
+        365,
+        365
+      ],
+      "name": "Fixed-factor symmetric-product injectivity",
+      "requires": [],
+      "mathematical_statement": "Over the reals, u nonzero implies injectivity of v -> symProduct u v. If symProduct x y=0 then x=0 or y=0.",
+      "lean_signature": "Interfaces.lean: symProduct",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G02.3.nonedge",
+      "coarse_node": "G02",
+      "source_lines": [
+        368,
+        369
+      ],
+      "name": "Entrywise sparsity equations",
+      "requires": [
+        "G02.2.injective"
+      ],
+      "mathematical_statement": "Outside support(u), nonzero v requires a common neighbor of all support(u). Inside, r_j=v_j/u_j satisfies r_j+r_k=0 for every nonedge.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G02.3.small",
+      "coarse_node": "G02",
+      "source_lines": [
+        370,
+        383
+      ],
+      "name": "Supports of sizes one, two and three",
+      "requires": [
+        "G01.2.inverse",
+        "G02.3.nonedge",
+        "G01.1.restriction"
+      ],
+      "mathematical_statement": "Check every listed singleton/pair/three-vertex case including isolates. The only exceptional projective vectors are singleton lines, a two-point ratio on a retained common line, and a line with two leaves satisfying u_a/c_ia=u_b/c_ib=-u_i.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G02.3.large",
+      "coarse_node": "G02",
+      "source_lines": [
+        385,
+        385
+      ],
+      "name": "Larger supports and unrestricted star bound",
+      "requires": [
+        "G01.1.restriction",
+        "G02.3.nonedge"
+      ],
+      "mathematical_statement": "For support size>=4, bipartite no-four-cycle case analysis leaves dimension<=1 after line readings. Without those readings, one closed star determines v and gives dimension<=oldDegree+1.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G02.4.morse",
+      "coarse_node": "G02",
+      "source_lines": [
+        388,
+        388
+      ],
+      "name": "Simultaneous Morse flag potentials",
+      "requires": [
+        "G02.2.unique",
+        "G02.3.small",
+        "C03.GenericScalarFields",
+        "C03.IntegerReadings"
+      ],
+      "mathematical_statement": "For each fixed named flag separately, the common finite spray surjects onto that flag potential's two-jet. Do not assert independent joint jets of all flags. Degenerate critical jets cost at least n+1; intersect finitely many generic sets. Compactness yields finite critical sets and short uniqueness prevents collisions.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G02.4.rewrite",
+      "coarse_node": "G02",
+      "source_lines": [
+        388,
+        390
+      ],
+      "name": "Actual buffered star replacement",
+      "requires": [
+        "G02.4.morse",
+        "G02.3.large",
+        "C03.GenericScalarFields"
+      ],
+      "mathematical_statement": "On rho>0 give each rewritten edge independent first variation at fixed value. On rho=0 smooth nonnegativity gives d rho=0. Preserve names as isolates and mask every affected old harmonic on a larger open buffer. Cover all zero/positive patterns.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G02.5.hessian",
+      "coarse_node": "G02",
+      "source_lines": [
+        414,
+        420
+      ],
+      "name": "Nonvanishing public Hessian",
+      "requires": [],
+      "mathematical_statement": "For all u,v, Hessian of cos u+cos v+cos(u+v) in two formal coordinates is nonzero. Do not assert it is invertible.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G02.5.moments",
+      "coarse_node": "G02",
+      "source_lines": [
+        515,
+        534
+      ],
+      "name": "Private moment injectivity",
+      "requires": [
+        "G01.3.counts"
+      ],
+      "mathematical_statement": "Five quintuple private principal/mixed entries give moments 0..4 at nodes 0..4, and hence zero coefficients. A triple uses independence of its two formal primaries followed by its private diagonal.",
+      "lean_signature": "AlgebraTargets.lean: Funded.FiveMomentTarget",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "partially_checked_isolated_algebra",
+      "isolated_receipt": "logs/algebra-check.log",
+      "internal_fanout": 4
+    },
+    {
+      "id": "G02.5.rankone",
+      "coarse_node": "G02",
+      "source_lines": [
+        525,
+        534
+      ],
+      "name": "Rank-one template localization",
+      "requires": [
+        "G02.5.moments"
+      ],
+      "mathematical_statement": "A nonzero rank-one combination has a private coordinate. No private cross entries force one private group in one copy, and all other groups vanish. Its elementary support has at most six vertices.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G03.1.loss",
+      "coarse_node": "G03",
+      "source_lines": [
+        456,
+        462
+      ],
+      "name": "Disjoint register rank-loss loci",
+      "requires": [
+        "C03.GenericScalarFields"
+      ],
+      "mathematical_statement": "The two independent ell-component registers have corank-one loci of dimension<=ell-1; loss two and simultaneous losses are excluded by their exact rectangular codimensions. This uses joint freedom of the two full original basic-register first jets, not only freedom of O(sqrt n) derived small lists.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G03.1.complement",
+      "coarse_node": "G03",
+      "source_lines": [
+        463,
+        489
+      ],
+      "name": "Complement independence near register loss",
+      "requires": [
+        "G03.1.loss",
+        "C02.ComplementOnRankLoss",
+        "G02.5.moments",
+        "G01.3.allocate"
+      ],
+      "mathematical_statement": "On H_a the entire list of names outside all funding names of type a is jointly linearly independent. The complement tests condition on that register only. Compactness extends this simultaneous independence to a neighborhood.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G03.1.fallback",
+      "coarse_node": "G03",
+      "source_lines": [
+        489,
+        511
+      ],
+      "name": "Disabled tubes and independent fallback names",
+      "requires": [
+        "G03.1.complement",
+        "C03.GenericScalarFields"
+      ],
+      "mathematical_statement": "Choose buffered disjoint type tubes. Add rho_a*F_j with independent supplementary functions. Forbid that type outgoing wave on a larger closed tube. Countable pretested layouts and zero patterns make the choice valid.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G03.2.baseline",
+      "coarse_node": "G03",
+      "source_lines": [
+        513,
+        566
+      ],
+      "name": "At most one baseline relation",
+      "requires": [
+        "G02.2.factor",
+        "G02.3.small",
+        "G02.3.large",
+        "G02.4.rewrite",
+        "G02.5.rankone",
+        "G03.1.fallback",
+        "G01.3.allocate"
+      ],
+      "mathematical_statement": "Block cross terms force opposite scalar squares in at most two blocks; three nonzero blocks give zero. Enabled templates have no short first null. Old and fallback blocks give at most one relation. Every loss point has a genuinely dependent elementary sublist of length<=d.",
+      "lean_signature": "Interfaces.lean: BaselineCorankAtMostOne",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G03.2.line",
+      "coarse_node": "G03",
+      "source_lines": [
+        568,
+        575
+      ],
+      "name": "Smooth local null-line representatives",
+      "requires": [
+        "G03.2.baseline"
+      ],
+      "mathematical_statement": "Z={rank B0<q} is compact. On Z the left null line is unique. Alternating (q-1)-minors give smooth local unit representatives near Z without a global orientation; an off-Z eigenline would require an extra spectral argument.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G03.2.hosts",
+      "coarse_node": "G03",
+      "source_lines": [
+        633,
+        636
+      ],
+      "name": "Countable smooth hosts",
+      "requires": [
+        "G03.2.baseline",
+        "C03.GenericScalarFields"
+      ],
+      "mathematical_statement": "For a dependent j-list, exact rank b<j has codimension (n-b)*(j-b)>=n-j+1. Transverse inverse images give countably many smooth hosts of dimension<=j-1<=d-1, also for zero-pattern extensions.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G03.3.eligible",
+      "coarse_node": "G03",
+      "source_lines": [
+        640,
+        657
+      ],
+      "name": "Eligible nonoriented receiver labels",
+      "requires": [
+        "G03.1.complement",
+        "G03.2.line"
+      ],
+      "mathematical_statement": "Near either disabled tube a relation uses a funding name of that type and therefore has the opposite enabled receiving type. On pure old-point supports at most two coefficients are nonzero. Use absolute values of local unit null representatives.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G03.3.masks",
+      "coarse_node": "G03",
+      "source_lines": [
+        658,
+        666
+      ],
+      "name": "Simultaneous old-mask count",
+      "requires": [
+        "G03.3.eligible",
+        "G02.1.support",
+        "G02.4.rewrite"
+      ],
+      "mathematical_statement": "At most two point marks cost 2*oldDegree. Unreplaced edge marks use <=2*(oldDegree+1) line vertices of the same formal relation. One rewritten star adds at most one old line. Thus D0<=4*oldDegree+3 when its mixed buffer intersections are also preserved.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G03.3.colors",
+      "coarse_node": "G03",
+      "source_lines": [
+        668,
+        674
+      ],
+      "name": "Finite colored site cores",
+      "requires": [
+        "G03.2.hosts",
+        "G03.3.eligible"
+      ],
+      "mathematical_statement": "Hausdorff dimension<=d-1 passes to a smooth partition-of-unity image. Project each sufficiently large face away from a missing point to the lower skeleton. Barycentric open stars colored by face dimension yield <=d colors with disjoint same-color compact cores.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G03.4.protection",
+      "coarse_node": "G03",
+      "source_lines": [
+        675,
+        686
+      ],
+      "name": "Protected duplicate group intersection",
+      "requires": [
+        "G03.3.colors",
+        "G02.5.rankone"
+      ],
+      "mathematical_statement": "For each enabled type a and duplicate group g, K^a intersect D_g,1 intersect D_g,2 is empty, since a baseline cross-block relation uses at most one private group of one copy.",
+      "lean_signature": "Interfaces.lean: ProtectedCopies",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G03.4.thicken",
+      "coarse_node": "G03",
+      "source_lines": [
+        688,
+        703
+      ],
+      "name": "Simultaneous thickenings including empty members",
+      "requires": [
+        "G03.4.protection",
+        "G03.3.masks"
+      ],
+      "mathematical_statement": "Define thickening(empty)=empty. Discard forbidden families containing an empty member; on the remaining finite nonempty compact families the maximum distance has a positive minimum. Preserve same-color, mixed old-buffer and type-disable forbidden intersections.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G03.4.plateaus",
+      "coarse_node": "G03",
+      "source_lines": [
+        695,
+        718
+      ],
+      "name": "Actual target and donor plateaus",
+      "requires": [
+        "G03.4.thicken"
+      ],
+      "mathematical_statement": "Construct chi, larger selectors, strengths and copy partitions on compact-in-open buffers. Targets have strength one on site support, donor strength C is constant near the assigned coefficient support, and a donor strength derivative is disjoint from it.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 3
+    },
+    {
+      "id": "G04.1.nuisance",
+      "coarse_node": "G04",
+      "source_lines": [
+        579,
+        631
+      ],
+      "name": "Universal two-output large-support exclusion",
+      "requires": [
+        "C03.GenericScalarFields",
+        "G01.3.counts",
+        "G01.3.allocate",
+        "C03.IntegerReadings",
+        "G04.2.minors"
+      ],
+      "mathematical_statement": "For M1 allow two independent R^m outputs, arbitrary projective t, pulse and angle. More than 3*n unrelated nonzero names leave 2*n free spanning firsts. Charge N-(q-1)-n-p-1-2*m=n-p-1-2*m>0 on an absolute tail.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G04.2.minors",
+      "coarse_node": "G04",
+      "source_lines": [
+        584,
+        585
+      ],
+      "name": "One Vandermonde code matrix",
+      "requires": [
+        "G01.3.counts"
+      ],
+      "mathematical_statement": "Choose k distinct nodes so every m-row restriction of C0 is invertible, with m<=k. A nonzero vector then has at most m-1 zero outputs and hence at least k-m+1=13 live groups.",
+      "lean_signature": "Interfaces.lean: CodeMinorsNonzero; CodeHasDistance",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G04.2.election",
+      "coarse_node": "G04",
+      "source_lines": [
+        722,
+        741
+      ],
+      "name": "One code list over all actual baseline relations",
+      "requires": [
+        "G03.2.line",
+        "G03.2.hosts",
+        "G03.4.plateaus"
+      ],
+      "mathematical_statement": "At a nonzero w_i*z_i/D_i solve all m coordinates of V_i. The host dimension including the pulse is<=d<m. Countable smooth images of dimension<q*m are null, so one constant V works for all x and pulses.",
+      "lean_signature": "Interfaces.lean: aggregate; DetectsRelations",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G04.3.formal",
+      "coarse_node": "G04",
+      "source_lines": [
+        743,
+        747
+      ],
+      "name": "The same formal matrix has rank at most two",
+      "requires": [
+        "G04.1.nuisance",
+        "G02.1.restriction",
+        "G04.2.election",
+        "C02.FixedRealPlane",
+        "C03.IntegerReadings",
+        "C03.GenericScalarFields"
+      ],
+      "mathematical_statement": "For a hypothetical actual row relation, M1 bounds genuine support; fixed-plane raw exclusion applies to its same formal baseline-plus-public matrix. Its material pullback is zero and formal rank<=2.",
+      "lean_signature": "Interfaces.lean: coordinateMasterRows",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G04.3.private",
+      "coarse_node": "G04",
+      "source_lines": [
+        748,
+        763
+      ],
+      "name": "Four mixed groups and two private blocks",
+      "requires": [
+        "G04.3.formal",
+        "G02.5.moments"
+      ],
+      "mathematical_statement": "Select <=2 genuine private rows spanning private-public rows; each touches <=2 public groups. Outside these <=4 groups, nonzero quintuple public contribution requires a nonzero disjoint private principal block, leaving <=2 more affected groups. Triple outside coefficients vanish.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G04.3.seven",
+      "coarse_node": "G04",
+      "source_lines": [
+        764,
+        772
+      ],
+      "name": "At least seven surviving public blocks",
+      "requires": [
+        "G04.3.private",
+        "G04.2.minors",
+        "G02.5.hessian"
+      ],
+      "mathematical_statement": "A nonzero actual output has >=13 live public groups. Outside the 4+2 affected groups, >=7 nonzero disjoint Hessian blocks force rank>=7, contradiction. Hence both actual outputs vanish. Use w proportional to D*t and delta>0 to contradict the elected code.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G04.3.global",
+      "coarse_node": "G04",
+      "source_lines": [
+        772,
+        779
+      ],
+      "name": "Uniform row rank and held kernel bundle",
+      "requires": [
+        "G04.3.seven",
+        "F04.TensorTransport",
+        "R04.MeasuringSlots"
+      ],
+      "mathematical_statement": "All q rows are independent on M times I times the full torus, for one code and the same table. Compactness gives a positive uniform bound, also formulate the empty-base case. The contravariant kernel bundle has rank N-q=2*n-1. It is not the one-dimensional space of baseline row relations.",
+      "lean_signature": "Interfaces.lean: AllRowsIndependent; coordinateMasterRows",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
+      "id": "G05.1.inverse",
+      "coarse_node": "G05",
+      "source_lines": [
+        783,
+        798
+      ],
+      "name": "Small finite scalar coupling",
+      "requires": [
+        "G03.4.plateaus",
+        "F04.TensorTransport"
+      ],
+      "mathematical_statement": "Construct the family of inverses (Id-epsilon*L)^(-1) for small epsilon, with L built from disjoint larger selectors and genuine scalar potentials. Prove smoothness and convergence in every fixed finite derivative grade to the zero-coupling potentials. This construction does not yet select the final positive epsilon or assert any later signed window.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2
+    },
+    {
+      "id": "G05.1.persistence",
+      "coarse_node": "G05",
+      "source_lines": [
+        783,
+        798
+      ],
+      "name": "Uniform persistence for a given finite set of strict windows",
+      "requires": [
+        "G05.1.inverse",
+        "G04.3.global"
+      ],
+      "mathematical_statement": "For any specified finite collection of strict open zero-coupling tests with compact parameter domains and finitely many derivative orders, use convergence of the inverse family to choose one positive epsilon preserving all of them. The actual application waits for Coefficients, Stress and SignedPencils windows and the finite Installation grade. Do not make those later actual choices prerequisites of the inverse-family lemma.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 0
+    },
+    {
+      "id": "G05.2.fourth",
+      "coarse_node": "G05",
+      "source_lines": [
+        800,
+        807
+      ],
+      "name": "Five-slot normalized forward difference",
+      "requires": [
+        "G05.1.inverse"
+      ],
+      "mathematical_statement": "Moments 0..6 are 0,0,0,0,1,10,65. For D_t=B+t*D+t^2*epsilon*v+t^3*beta, the weighted square equals epsilon^2*v^2+beta sym (2*D+20*epsilon*v+65*beta).",
+      "lean_signature": "AlgebraTargets.lean: Funded.QuintuplePaymentTarget",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "partially_checked_isolated_algebra",
+      "isolated_receipt": "logs/algebra-check.log",
+      "internal_fanout": 1
+    },
+    {
+      "id": "G05.3.triple",
+      "coarse_node": "G05",
+      "source_lines": [
+        814,
+        823
+      ],
+      "name": "Homogeneous three-slot pair payment",
+      "requires": [
+        "C03.IntegerReadings"
+      ],
+      "mathematical_statement": "With h=a*c+b*d and k=a*u+b*v, h*(u sym v-c*d*e^2)+a*d*(u-c*e)^2+b*c*(v-d*e)^2=k sym (d*u+c*v-2*c*d*e). For h!=0 divide only by this elected numerical coefficient. Quotient determinant is -2*a*h/b^2 for a*b!=0.",
+      "lean_signature": "AlgebraTargets.lean: Funded.TriplePaymentTarget",
+      "signature_status": "candidate_elaboration",
+      "proof_status": "partially_checked_isolated_algebra",
+      "isolated_receipt": "logs/algebra-check.log",
+      "internal_fanout": 1
+    },
+    {
+      "id": "G05.3.mean",
+      "coarse_node": "G05",
+      "source_lines": [
+        824,
+        839
+      ],
+      "name": "Formal harmonic mean on each physical axis",
+      "requires": [
+        "G05.2.fourth",
+        "G05.3.triple",
+        "G03.4.plateaus",
+        "C03.IntegerReadings"
+      ],
+      "mathematical_statement": "On each physical axis first add identical Fourier frequencies, then use that the remaining nonzero frequencies are distinct up to sign, including the original doubled frequencies. No linear independence of the whole primary list is claimed: u,v,u+v are related. Fourier orthogonality gives the master self mean (delta^2*z_i^2/2)*sum_l (C0*V_i)_l^2*sum_(primary in l) beta^2. Material differentials may be zero; no phase distribution assumption is used. Installation consumes the formal identities with the actual normal strain factors.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 0
+    }
+  ],
+  "gate": "Do not infer the main theorem, G04 or any generic election from elaboration of these predicates. Freeze requires the missing layout/manifold adapters and the separate raw Coefficients inputs.",
+  "external_order_constraints": [
+    {
+      "before": [
+        "G01.1.restriction",
+        "G01.3.degree",
+        "G02.5.moments"
+      ],
+      "after": [
+        "C01.PrincipalPivot",
+        "C02.FixedRealPlane",
+        "C02.ShortFirstJets",
+        "C02.ComplementOnRankLoss"
+      ],
+      "note": "Raw tests use finite formal inventories and allowed patterns only; no attained full-rank W, chosen site cores or final code."
+    },
+    {
+      "before": [
+        "C03.IntegerReadings"
+      ],
+      "after": [
+        "C03.GenericScalarFields",
+        "G04.1.nuisance"
+      ],
+      "note": "Choose actual integer characters before angular tests."
+    },
+    {
+      "before": [
+        "G04.3.global"
+      ],
+      "after": [
+        "Coefficients.actual-W-windows",
+        "Stress.actual-sections",
+        "SignedPencils.signed-and-derivative-windows"
+      ],
+      "note": "These are suggested cross-owner ports, not existing declarations."
+    },
+    {
+      "before": [
+        "Coefficients.actual-W-windows",
+        "Stress.actual-sections",
+        "SignedPencils.signed-and-derivative-windows",
+        "Installation.chosen-finite-grade"
+      ],
+      "after": [
+        "Installation.final-positive-coupling-choice"
+      ],
+      "uses": "G05.1.persistence",
+      "note": "The final epsilon is chosen here. This is distinct from the earlier generic inverse-family lemma."
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+COMMAND: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean CriticalEmbedding/Incidence/Interfaces.lean
+CWD: /workspace/scratch/d549eff33e0c/repo
+SUPERVISOR: Python subprocess.TimeoutExpired after 90 seconds, no compiler stdout. The wrapper exited 1; not a compilation success.

@@ -1,0 +1,32 @@
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--profile", "CriticalEmbedding/Incidence/Interfaces.lean"]
+CWD: /workspace/scratch/d549eff33e0c/repo
+LEAN_PATH: /workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+import took 2.84s
+cumulative profiling times:
+	attribute application 0.24ms
+	compilation (IR) 0.789ms
+	compilation (LCNF base) 9.61ms
+	compilation (LCNF impure) 3.39ms
+	compilation (LCNF mono) 6.33ms
+	congr simp thm 0.664ms
+	declTypeLinter 6.19ms
+	elaboration 49.5ms
+	fix level params 0.422ms
+	import 2.84s
+	initialization 40.4ms
+	instantiate metavars 0.284ms
+	interpretation 222ms
+	let-to-have transformation 0.142ms
+	linting 11.1ms
+	module linting 0.00916ms
+	parsing 9.23ms
+	process pre-definitions 9.19ms
+	share common exprs 1.13ms
+	simp 51.2ms
+	tactic execution 3.82ms
+	tacticAnalysis 2.31ms
+	type checking 8.93ms
+	typeclass inference 109ms
+
+EXIT: 0
+ELAPSED_SECONDS: 3.613

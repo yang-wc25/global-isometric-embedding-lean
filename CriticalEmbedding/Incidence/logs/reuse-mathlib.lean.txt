@@ -1,0 +1,41 @@
+import Mathlib.Combinatorics.Configuration
+import Mathlib.FieldTheory.Finite.GaloisField
+import Mathlib.LinearAlgebra.Projectivization.Cardinality
+import Mathlib.LinearAlgebra.Vandermonde
+import Mathlib.Algebra.Group.ForwardDiff
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+
+-- Mathlib.Combinatorics.Configuration
+#check Configuration.ofField.eq_or_eq_of_orthogonal
+#check Configuration.HasPoints.existsUnique_point
+#check Configuration.HasLines.existsUnique_line
+#check Configuration.ProjectivePlane.order
+#check Configuration.ProjectivePlane.card_points
+#check Configuration.ProjectivePlane.card_lines
+#check Configuration.ProjectivePlane.pointCount_eq
+#check Configuration.ProjectivePlane.lineCount_eq
+#check Function.Embedding.nonempty_of_card_le
+
+-- Mathlib.FieldTheory.Finite.GaloisField
+#check GaloisField.card
+
+-- Mathlib.LinearAlgebra.Projectivization.Cardinality
+#check Projectivization.card_of_finrank
+
+-- Mathlib.LinearAlgebra.Vandermonde
+#check Matrix.det_vandermonde_ne_zero_iff
+#check Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero
+
+-- Mathlib.Algebra.Group.ForwardDiff
+#check fwdDiff_iter_eq_sum_shift
+#check fwdDiff_iter_pow_eq_zero_of_lt
+#check fwdDiff_iter_eq_factorial
+
+-- Mathlib.Geometry.Manifold.PartitionOfUnity
+#check exists_contMDiffMap_one_nhds_of_subset_interior
+#check SmoothPartitionOfUnity.exists_isSubordinate
+
+-- Mathlib.Topology.MetricSpace.HausdorffDimension
+#check dimH_iUnion
+#check LipschitzOnWith.dimH_image_le

@@ -1,0 +1,18 @@
+BASE_MAIN: 03a4ae9d9160d9e47416e9fc4813452f474171df
+COMMAND: ["lake", "build", "CriticalEmbedding.Incidence.AlgebraTargets", "CriticalEmbedding.Incidence.Interfaces", "CriticalEmbedding.Incidence.PlaneOrderTarget"]
+LEAN_NUM_THREADS: 1
+⚠ [1237/1278] Replayed CriticalEmbedding.Incidence.AlgebraTargets
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1899/1957] Replayed CriticalEmbedding.Incidence.Interfaces
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.Combinatorics.SimpleGraph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.LinearAlgebra.Matrix.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2275/2275] Replayed CriticalEmbedding.Incidence.PlaneOrderTarget
+warning: CriticalEmbedding/Incidence/PlaneOrderTarget.lean: imports `Mathlib.Combinatorics.Configuration` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/PlaneOrderTarget.lean: imports `Mathlib.FieldTheory.Finite.GaloisField` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2275 jobs).
+
+EXIT: 0
+ELAPSED_SECONDS: 2.002

@@ -1,0 +1,238 @@
+UTC 2026-12-04T15:39:01.013230+00:00
+Scope: four requested export roots; only missing objects compiled serially in an isolated overlay. No official cache download and no writes to shared packages.
+Pins {"Mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679", "GlobalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"}
+CWD /workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib
+LEAN_PATH /workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+Compiler Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+REUSED GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.olean
+REUSED GlobalEmbedding.Paper.SymmetricSquare /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquare.olean
+REUSED GlobalEmbedding.Paper.SymmetricSquareFinrank /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareFinrank.olean
+REUSED GlobalEmbedding.Paper.SymmetricSquareLinearMap /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareLinearMap.olean
+REUSED Mathlib.Analysis.CStarAlgebra.Basic /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Analysis/CStarAlgebra/Basic.olean
+REUSED Mathlib.Analysis.Calculus.ContDiff.Operations /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Operations.olean
+REUSED Mathlib.Analysis.Calculus.ContDiff.RCLike /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/RCLike.olean
+REUSED Mathlib.Analysis.InnerProductSpace.Adjoint /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Adjoint.olean
+REUSED Mathlib.Analysis.InnerProductSpace.Orthogonal /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/Orthogonal.olean
+REUSED Mathlib.Analysis.InnerProductSpace.PiL2 /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/PiL2.olean
+REUSED Mathlib.Analysis.InnerProductSpace.TensorProduct /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/TensorProduct.olean
+REUSED Mathlib.Analysis.Normed.Group.Quotient /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Group/Quotient.olean
+REUSED Mathlib.Basic.Real.Basic /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.olean
+REUSED Mathlib.Geometry.Manifold.ContMDiff.Atlas /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/ContMDiff/Atlas.olean
+REUSED Mathlib.Geometry.Manifold.ContMDiff.Constructions /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/ContMDiff/Constructions.olean
+REUSED Mathlib.Geometry.Manifold.ContMDiff.NormedSpace /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/ContMDiff/NormedSpace.olean
+REUSED Mathlib.Geometry.Manifold.MFDeriv.Basic /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/MFDeriv/Basic.olean
+REUSED Mathlib.Geometry.Manifold.MFDeriv.NormedSpace /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/MFDeriv/NormedSpace.olean
+REUSED Mathlib.LinearAlgebra.BilinearMap /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/BilinearMap.olean
+REUSED Mathlib.LinearAlgebra.Dimension.Finrank /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dimension/Finrank.olean
+REUSED Mathlib.LinearAlgebra.FiniteDimensional.Lemmas /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean
+REUSED Mathlib.LinearAlgebra.Projection /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Projection.olean
+REUSED Mathlib.LinearAlgebra.TensorProduct.Associator /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/TensorProduct/Associator.olean
+REUSED Mathlib.LinearAlgebra.TensorProduct.Basic /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/TensorProduct/Basic.olean
+REUSED Mathlib.MeasureTheory.Measure.Count /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Count.olean
+REUSED Mathlib.MeasureTheory.Measure.Lebesgue.Basic /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.olean
+REUSED Mathlib.MeasureTheory.Measure.MeasureSpaceDef /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.olean
+REUSED Mathlib.Topology.Compactness.Lindelof /workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Topology/Compactness/Lindelof.olean
+REUSED Mathlib.Topology.MetricSpace.HausdorffDimension /workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/Topology/MetricSpace/HausdorffDimension.olean
+Missing required objects 17 ["GlobalEmbedding.Paper.SupportedRankCovectorSquareRelations", "GlobalEmbedding.Paper.SupportedRankLegalVariation", "GlobalEmbedding.Paper.BilinearContraction", "GlobalEmbedding.Paper.TensorContraction", "GlobalEmbedding.Paper.TensorContractionRelations", "GlobalEmbedding.Paper.QuotientContraction", "GlobalEmbedding.Paper.SymmetricSquareNorms", "GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint", "Mathlib.Analysis.Normed.Module.Complemented", "Mathlib.Analysis.Calculus.Implicit", "GlobalEmbedding.Paper.RegularLevelLocalGraph", "GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull", "GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull", "GlobalEmbedding.Paper.AvoidanceManifoldChartRank", "GlobalEmbedding.Paper.AvoidanceManifoldLocalNull", "GlobalEmbedding.Paper.AvoidanceCountableLocalNull", "GlobalEmbedding.Targets.FiniteParameterAvoidance"]
+
+MODULE GlobalEmbedding.Paper.SupportedRankCovectorSquareRelations SOURCE_BLOB dd5127b5075a62d923f53dc17f64ebc3ebba4fc6
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/SupportedRankCovectorSquareRelations.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SupportedRankCovectorSquareRelations.lean"]
+theorem GlobalEmbedding.Paper.supportedRankCovectorSquare_killsRelations.{u_1} : ∀ {V : Type u_1}
+  [inst : AddCommGroup V] [inst_1 : Module ℝ V] (ξ : V →ₗ[ℝ] ℝ),
+  GlobalEmbedding.Paper.symmetricSquareRelations V ≤
+    (GlobalEmbedding.Paper.supportedRankCovectorSquareTensorMap ξ).ker :=
+fun {V} [AddCommGroup V] [Module ℝ V] ξ =>
+  Eq.mpr
+    (id
+      (congrArg (fun _a => _a ≤ (GlobalEmbedding.Paper.supportedRankCovectorSquareTensorMap ξ).ker)
+        (GlobalEmbedding.Paper.symmetricSquareRelations.eq_1 V)))
+    (Submodule.span_le.mpr fun ⦃a⦄ a_1 =>
+      Exists.casesOn a_1 fun w h =>
+        Prod.casesOn (motive := fun x =>
+          (fun p => p.1 ⊗ₜ[ℝ] p.2 - p.2 ⊗ₜ[ℝ] p.1) x = a →
+            a ∈ ↑(GlobalEmbedding.Paper.supportedRankCovectorSquareTensorMap ξ).ker)
+          w
+          (fun v w h =>
+            h ▸
+              id
+                (of_eq_true
+                  (Eq.trans
+                    (congrFun'
+                      (congrArg Eq
+                        (Eq.trans
+                          (Eq.trans
+                            (congrArg (⇑(TensorProduct.lid ℝ ℝ))
+                              (map_sub (TensorProduct.map ξ ξ) (v ⊗ₜ[ℝ] w) (w ⊗ₜ[ℝ] v)))
+                            (map_sub (TensorProduct.lid ℝ ℝ) (ξ v ⊗ₜ[ℝ] ξ w) (ξ w ⊗ₜ[ℝ] ξ v)))
+                          (Eq.trans (congrArg (HSub.hSub (ξ v * ξ w)) (mul_comm (ξ w) (ξ v))) (sub_self (ξ v * ξ w)))))
+                      0)
+                    (eq_self 0))))
+          h)
+'GlobalEmbedding.Paper.supportedRankCovectorSquare_killsRelations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 0 ELAPSED_SECONDS 1.76
+
+MODULE GlobalEmbedding.Paper.SupportedRankLegalVariation SOURCE_BLOB 6abb29ff45e9527b15a85995eb067cdd6486bb74
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/SupportedRankLegalVariation.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SupportedRankLegalVariation.lean"]
+'GlobalEmbedding.Paper.supportedRankCovectorSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankCovectorSquare_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankCovectorSquare_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankLegalVariation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankLegalVariation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankLegalVariation_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankLegalVariation_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankLegalValueSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRank_mem_legalValueSpace_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankLegalVariation_mem_valueSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 0 ELAPSED_SECONDS 3.38
+
+MODULE GlobalEmbedding.Paper.BilinearContraction SOURCE_BLOB 63c1a3b8d8248f76dfa12b063419cf3553ecf944
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/BilinearContraction.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean"]
+
+EXIT 0 ELAPSED_SECONDS 2.53
+
+MODULE GlobalEmbedding.Paper.TensorContraction SOURCE_BLOB 3a844ea2926edda7c469b5ee85c5a92ccd7648d8
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/TensorContraction.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean"]
+
+EXIT 0 ELAPSED_SECONDS 1.46
+
+MODULE GlobalEmbedding.Paper.TensorContractionRelations SOURCE_BLOB 2694488b83478a2f5a1e45a2d72722ba215cb191
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/TensorContractionRelations.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/TensorContractionRelations.lean"]
+
+EXIT 0 ELAPSED_SECONDS 1.75
+
+MODULE GlobalEmbedding.Paper.QuotientContraction SOURCE_BLOB 8c69f49912ae9e200d2a1781f6cd18cb74327ed5
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/QuotientContraction.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/QuotientContraction.lean"]
+
+EXIT 0 ELAPSED_SECONDS 1.57
+
+MODULE GlobalEmbedding.Paper.SymmetricSquareNorms SOURCE_BLOB c203ceac1df0bb4d57468bd8f916d686c0bcdb83
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/SymmetricSquareNorms.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean"]
+
+EXIT 0 ELAPSED_SECONDS 2.43
+
+MODULE GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint SOURCE_BLOB 574a8bb17026cdc41d86845db9ffc70eaf223bbe
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean"]
+
+EXIT 0 ELAPSED_SECONDS 14.06
+
+MODULE Mathlib.Analysis.Normed.Module.Complemented SOURCE_BLOB 1979af8e5997a39c40d0d3d7f8c9d80da2c6d8f6
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/Mathlib/Analysis/Normed/Module/Complemented.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Normed/Module/Complemented.lean"]
+
+EXIT 0 ELAPSED_SECONDS 3.33
+
+MODULE Mathlib.Analysis.Calculus.Implicit SOURCE_BLOB 6c2c4a59ebd7f881cda286d6ee9091e25811c678
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/Mathlib/Analysis/Calculus/Implicit.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Calculus/Implicit.lean"]
+
+EXIT 0 ELAPSED_SECONDS 7.33
+
+MODULE GlobalEmbedding.Paper.RegularLevelLocalGraph SOURCE_BLOB 47549bd8825463e0667aebfefadf76709de97932
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/RegularLevelLocalGraph.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean"]
+'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0 ELAPSED_SECONDS 3.93
+
+MODULE GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull SOURCE_BLOB 2d7afeda0cfc1cbd3e2505bff4aaa41ca8bb18d0
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean"]
+'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0 ELAPSED_SECONDS 2.25
+
+MODULE GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull SOURCE_BLOB f4018933922524a993ffc642f57fc8cbddc038b0
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean"]
+'GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 0 ELAPSED_SECONDS 2.91
+
+MODULE GlobalEmbedding.Paper.AvoidanceManifoldChartRank SOURCE_BLOB a36f38b977f15e97cfc01761c069478dd825e441
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean"]
+'GlobalEmbedding.Paper.avoidance_manifold_chart_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0 ELAPSED_SECONDS 2.49
+
+MODULE GlobalEmbedding.Paper.AvoidanceManifoldLocalNull SOURCE_BLOB 3cc15d2cdc423ea5a985c78d527b2bcd97300ce2
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/AvoidanceManifoldLocalNull.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldLocalNull.lean"]
+'GlobalEmbedding.Paper.avoidance_manifold_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 0 ELAPSED_SECONDS 2.44
+
+MODULE GlobalEmbedding.Paper.AvoidanceCountableLocalNull SOURCE_BLOB 291e193832e830dfc57b9943dcad15858c0ea080
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean"]
+'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0 ELAPSED_SECONDS 1.79
+
+MODULE GlobalEmbedding.Targets.FiniteParameterAvoidance SOURCE_BLOB 929963b55900a4d21d2c19c3e50d5eeaa1eac007
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-R", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/export-verification/lib/GlobalEmbedding/Targets/FiniteParameterAvoidance.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean"]
+'GlobalEmbedding.Paper.finite_parameter_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 0 ELAPSED_SECONDS 3.6
+
+COMBINED PROBE /workspace/scratch/d549eff33e0c/repo/CriticalEmbedding/Incidence/logs/reuse-export.lean.txt SHA256 80a888e14a327ad213109aeecd353f19a5abd4871e1196bfbaa5c11fb2c4b571
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--stdin"]
+GlobalEmbedding.Paper.SymmetricSquare.{u_1} (V : Type u_1) [AddCommGroup V] [Module ℝ V] : Type u_1
+GlobalEmbedding.Paper.symmetricSquareProduct.{u_1} (V : Type u_1) [AddCommGroup V] [Module ℝ V] :
+  V →ₗ[ℝ] V →ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V
+GlobalEmbedding.Paper.supportedRankCovectorSquare_product.{u_1} {V : Type u_1} [AddCommGroup V] [Module ℝ V]
+  (ξ : V →ₗ[ℝ] ℝ) (v w : V) :
+  (GlobalEmbedding.Paper.supportedRankCovectorSquare ξ) (((GlobalEmbedding.Paper.symmetricSquareProduct V) v) w) =
+    ξ v * ξ w
+GlobalEmbedding.Paper.symmetricSquareToSelfAdjoint_product.{u_1} {V : Type u_1} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (v w x : V) :
+  ↑(GlobalEmbedding.Paper.symmetricSquareToSelfAdjoint (((GlobalEmbedding.Paper.symmetricSquareProduct V) v) w)) x =
+    (1 / 2) • (inner ℝ w x • v + inner ℝ v x • w)
+GlobalEmbedding.Paper.symmetricSquare_finrank.{u} (V : Type u) [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V] :
+  Module.finrank ℝ (GlobalEmbedding.Paper.SymmetricSquare V) = Module.finrank ℝ V * (Module.finrank ℝ V + 1) / 2
+GlobalEmbedding.Paper.finite_parameter_avoidance.{u_1, u_2} {p a b : ℕ} {E : Type u_1} {Y : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace Y] [ChartedSpace E Y]
+  [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) Y] [SecondCountableTopology Y] (hDim : Module.finrank ℝ E = a)
+  (P : Set (Fin p → ℝ)) (hP : IsOpen P) (D : (Fin p → ℝ) × Y → Fin b → ℝ)
+  (hD :
+    ContMDiffOn ((modelWithCornersSelf ℝ (Fin p → ℝ)).prod (modelWithCornersSelf ℝ E))
+      (modelWithCornersSelf ℝ (Fin b → ℝ)) (↑⊤) D (P ×ˢ Set.univ))
+  (R : Set ((Fin p → ℝ) × Y)) (hRelevant : ∀ z ∈ R, z.1 ∈ P ∧ D z = 0) {k : ℕ} (hak : a < k)
+  (hRank : ∀ z ∈ R, Module.finrank ℝ ↥(↑(mfderiv% D z)).range ≥ k) : MeasureTheory.volume (Prod.fst '' R) = 0
+GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold.{u_1, u_2} {p a b c : ℕ} {E : Type u_1} {Y : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace Y] [ChartedSpace E Y]
+  [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) Y] [SecondCountableTopology Y] (hDim : Module.finrank ℝ E = a)
+  (P : Set (Fin p → ℝ)) (hP : IsOpen P) (D : (Fin p → ℝ) × Y → Fin b → ℝ)
+  (hD :
+    ContMDiffOn ((modelWithCornersSelf ℝ (Fin p → ℝ)).prod (modelWithCornersSelf ℝ E))
+      (modelWithCornersSelf ℝ (Fin b → ℝ)) (↑⊤) D (P ×ˢ Set.univ))
+  (S : Set (Fin b → ℝ)) (U : (y : Fin b → ℝ) → y ∈ S → Set (Fin b → ℝ))
+  (equation : (y : Fin b → ℝ) → y ∈ S → (Fin b → ℝ) → Fin c → ℝ)
+  (hUopen : ∀ (y : Fin b → ℝ) (hy : y ∈ S), IsOpen (U y hy)) (hyU : ∀ (y : Fin b → ℝ) (hy : y ∈ S), y ∈ U y hy)
+  (hequation :
+    ∀ (y : Fin b → ℝ) (hy : y ∈ S),
+      ContMDiffOn (modelWithCornersSelf ℝ (Fin b → ℝ)) (modelWithCornersSelf ℝ (Fin c → ℝ)) (↑⊤) (equation y hy)
+        (U y hy))
+  (hzero : ∀ (y : Fin b → ℝ) (hy : y ∈ S), ∀ z ∈ U y hy, z ∈ S ↔ equation y hy z = 0)
+  (hnormal : ∀ (y : Fin b → ℝ) (hy : y ∈ S), Function.Surjective ⇑(mfderiv% (equation y hy) y))
+  (R : Set ((Fin p → ℝ) × Y)) (hRelevant : ∀ z ∈ R, z.1 ∈ P ∧ D z ∈ S) {k : ℕ} (hak : a < k)
+  (hRank :
+    ∀ (z : (Fin p → ℝ) × Y) (hz : z ∈ R),
+      Module.finrank ℝ ↥(↑((mfderiv% fun w => equation (D z) ⋯ (D w)) z)).range ≥ k) :
+  MeasureTheory.volume (Prod.fst '' R) = 0
+GlobalEmbedding.Paper.avoidance_differentiable_image_null.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {p : ℕ} (hdp : Module.finrank ℝ E < p) (s : Set E) (f : E → Fin p → ℝ)
+  (hf : DifferentiableOn ℝ f s) : MeasureTheory.volume (f '' s) = 0
+'GlobalEmbedding.Paper.finite_parameter_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.symmetricSquare_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0 ELAPSED_SECONDS 2.8

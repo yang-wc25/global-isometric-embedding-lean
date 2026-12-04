@@ -1,0 +1,21 @@
+BASE_MAIN: 9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed
+COMMAND: ["lake", "build"]
+CWD: /workspace/scratch/d549eff33e0c/repo
+LEAN_NUM_THREADS: 1
+SOURCE_SHA256 AlgebraTargets.lean 75e3cfc03a022897b78fd7b8bdf4f651a42ec744ed548c66d5b836e9383bc51a
+SOURCE_SHA256 Interfaces.lean 6218df0e66c13a2f92f1e01c2126f62927d1dd54f7a31e145edd631009788db4
+SOURCE_SHA256 PlaneOrderTarget.lean 76a4cbaa1a6b2d788a1cb3793051489578d922c46583eb504757d087cae7243f
+⚠ [2564/2573] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2608] Built CriticalEmbedding.Foundations.Target (3.4s)
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2607/2608] Built CriticalEmbedding (2.0s)
+Build completed successfully (2608 jobs).
+
+EXIT: 0
+ELAPSED_SECONDS: 7.559

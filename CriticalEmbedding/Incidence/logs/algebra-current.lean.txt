@@ -1,0 +1,34 @@
+import CriticalEmbedding.Incidence.AlgebraTargets
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+
+namespace CriticalEmbedding.Incidence.Funded
+
+theorem fiveMoment_check : FiveMomentTarget := by
+  intro s₀ s₁ s₂ s₃ s₄ h₀ h₁ h₂ h₃ h₄
+  exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith⟩
+
+theorem quintuple_check (ι : Type*) : QuintuplePaymentTarget ι := by
+  intro B D v β ε
+  ext i j
+  change fourthDifference
+    (fun t => quintupleFirst B D v β ε t i * quintupleFirst B D v β ε t j) =
+    ε ^ 2 * (v i * v j) +
+      (β i * (2 * D j + 20 * ε * v j + 65 * β j) +
+       (2 * D i + 20 * ε * v i + 65 * β i) * β j) / 2
+  unfold fourthDifference quintupleFirst
+  ring
+
+theorem triple_check (ι : Type*) : TriplePaymentTarget ι := by
+  intro u₁ u₂ e a b c d
+  ext i j
+  change (a*c+b*d) * ((u₁ i*u₂ j + u₂ i*u₁ j)/2 - c*d*(e i*e j)) +
+    a*d*((u₁ i-c*e i)*(u₁ j-c*e j)) + b*c*((u₂ i-d*e i)*(u₂ j-d*e j)) =
+    ((a*u₁ i+b*u₂ i)*(d*u₁ j+c*u₂ j-2*c*d*e j) +
+     (d*u₁ i+c*u₂ i-2*c*d*e i)*(a*u₁ j+b*u₂ j))/2
+  ring
+
+#print axioms fiveMoment_check
+#print axioms quintuple_check
+#print axioms triple_check
+end CriticalEmbedding.Incidence.Funded

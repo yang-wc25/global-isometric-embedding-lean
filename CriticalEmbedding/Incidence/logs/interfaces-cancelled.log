@@ -1,0 +1,3 @@
+COMMAND: lake env lean CriticalEmbedding/Incidence/Interfaces.lean
+CWD: /workspace/scratch/d549eff33e0c/repo
+SUPERVISOR: interrupted via session control after prolonged no-output run; observed exit 130. This run did not produce a validation result.

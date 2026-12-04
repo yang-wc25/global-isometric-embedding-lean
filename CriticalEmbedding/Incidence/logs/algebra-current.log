@@ -1,0 +1,10 @@
+BASE_MAIN: 9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed
+COMMAND: ["lake", "env", "lean", "-j1", "--stdin"]
+STDIN: CriticalEmbedding/Incidence/logs/algebra-current.lean.txt
+STDIN_SHA256: c4e6689f33e648041fb2efae378037e2c0cee10d405a99e7e4f8eee36baf4c81
+AlgebraTargets_SHA256: 75e3cfc03a022897b78fd7b8bdf4f651a42ec744ed548c66d5b836e9383bc51a
+EXIT: 0
+ELAPSED_SECONDS: 2.719
+'CriticalEmbedding.Incidence.Funded.fiveMoment_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.quintuple_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.triple_check' depends on axioms: [propext, Classical.choice, Quot.sound]

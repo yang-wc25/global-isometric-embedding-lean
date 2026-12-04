@@ -1,0 +1,32 @@
+Window 3: isolated phase-one finite-algebra checks
+baseline 349ac48fa159f454cdab696d10c332cbfcc2e09e
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+cwd /workspace/scratch/d549eff33e0c/repo
+LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+SHA256 AlgebraTargets.lean 62409f988cc2fcf28d775cc25e78d5461ce9af59f78112d90e67ea8469eba4e6
+SHA256 algebra-stdin.lean.txt 0fa1d7d7ca2e157409ae9238cb43fb6941d35e8be334e023cc43c56bfe61f9e3
+
+command: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+exit: 0
+stdout:
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+stderr:
+
+
+command: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/d549eff33e0c/repo/CriticalEmbedding/Incidence/AlgebraTargets.lean
+exit: 0
+stdout:
+
+stderr:
+
+
+command: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --stdin < /workspace/scratch/d549eff33e0c/repo/CriticalEmbedding/Incidence/logs/algebra-stdin.lean.txt
+exit: 0
+stdout:
+'CriticalEmbedding.Incidence.Funded.fiveMoment_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.quintuple_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.triple_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+stderr:
+

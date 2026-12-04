@@ -1,0 +1,125 @@
+UTC 2026-12-04T15:35:47.537035+00:00
+Serial pinned-source reconstruction; pre-existing modules resolved through read-only links. No official cache was downloaded in this run.
+CWD /workspace/scratch/d549eff33e0c/evidence/reuse-objects
+MATHLIB 56a005855ea17e0b0958f73ec801ae140b0a1679
+LEAN_PATH /workspace/scratch/d549eff33e0c/evidence/reuse-objects:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+Compiler Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+MODULE Mathlib.LinearAlgebra.Projectivization.Cardinality SOURCE_BLOB f6c2fd569377b6c534e30f2cba02171547ac9854
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/LinearAlgebra/Projectivization/Cardinality.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/LinearAlgebra/Projectivization/Cardinality.lean"]
+
+EXIT 0 ELAPSED_SECONDS 3.17
+
+MODULE Mathlib.Algebra.Group.ForwardDiff SOURCE_BLOB 272813ac7979bf5afc4c87f2ddb4d05e7ef9f73d
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/Algebra/Group/ForwardDiff.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Algebra/Group/ForwardDiff.lean"]
+
+EXIT 0 ELAPSED_SECONDS 4.33
+
+MODULE Mathlib.LinearAlgebra.AffineSpace.Dimension SOURCE_BLOB 1fd6265a0297a059d772eb1803fc41b4bd764e9f
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/LinearAlgebra/AffineSpace/Dimension.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/LinearAlgebra/AffineSpace/Dimension.lean"]
+
+EXIT 0 ELAPSED_SECONDS 3.33
+
+MODULE Mathlib.LinearAlgebra.AffineSpace.Simplex.Centroid SOURCE_BLOB 98b3f2c9cc75cc93ffb3debaf769bc6ed1177654
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/LinearAlgebra/AffineSpace/Simplex/Centroid.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/LinearAlgebra/AffineSpace/Simplex/Centroid.lean"]
+
+EXIT 0 ELAPSED_SECONDS 6.17
+
+MODULE Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional SOURCE_BLOB 0d18ef7a7130cd507d22913488933fad88c03c69
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/LinearAlgebra/AffineSpace/FiniteDimensional.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/LinearAlgebra/AffineSpace/FiniteDimensional.lean"]
+
+EXIT 0 ELAPSED_SECONDS 6.47
+
+MODULE Mathlib.Analysis.Convex.Between SOURCE_BLOB 20e3b3ed186facff3ad2354bb6e99ed050e5fdd8
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/Analysis/Convex/Between.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Convex/Between.lean"]
+
+EXIT 0 ELAPSED_SECONDS 10.82
+
+MODULE Mathlib.Analysis.Convex.NNReal SOURCE_BLOB 8e8da326aa4c9a0e568cab61563994ec6dd4921b
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/Analysis/Convex/NNReal.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Convex/NNReal.lean"]
+
+EXIT 0 ELAPSED_SECONDS 1.39
+
+MODULE Mathlib.Topology.MetricSpace.Holder SOURCE_BLOB 62a8d97820bb9181d568cdc56207dd797157f8d2
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/Topology/MetricSpace/Holder.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/MetricSpace/Holder.lean"]
+
+EXIT 0 ELAPSED_SECONDS 3.25
+
+MODULE Mathlib.Topology.MetricSpace.MetricSeparated SOURCE_BLOB cf07a2bc415fea591b85a64ea7c64dd808a2a106
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/Topology/MetricSpace/MetricSeparated.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/MetricSpace/MetricSeparated.lean"]
+
+EXIT 0 ELAPSED_SECONDS 1.68
+
+MODULE Mathlib.MeasureTheory.Measure.Hausdorff SOURCE_BLOB 32c7716a832effafbb91da1228f61ae7e27ebeb5
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/MeasureTheory/Measure/Hausdorff.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/MeasureTheory/Measure/Hausdorff.lean"]
+
+EXIT 0 ELAPSED_SECONDS 8.71
+
+MODULE Mathlib.Analysis.Normed.Affine.AddTorsorBases SOURCE_BLOB 8dc1e3d93b4a055e201d8bd24506e1e4540b0ab9
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/Analysis/Normed/Affine/AddTorsorBases.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Normed/Affine/AddTorsorBases.lean"]
+
+EXIT 0 ELAPSED_SECONDS 2.89
+
+MODULE Mathlib.Analysis.Convex.Intrinsic SOURCE_BLOB 448c0dd63ca5a9c13dffc251fcd1d29437ed8538
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/Analysis/Convex/Intrinsic.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Convex/Intrinsic.lean"]
+
+EXIT 0 ELAPSED_SECONDS 7.34
+
+MODULE Mathlib.Topology.MetricSpace.HausdorffDimension SOURCE_BLOB 62def6b04b30b264d42db0308d791a63983670f8
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DautoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-R", "/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/d549eff33e0c/evidence/reuse-objects/Mathlib/Topology/MetricSpace/HausdorffDimension.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/MetricSpace/HausdorffDimension.lean"]
+
+EXIT 0 ELAPSED_SECONDS 7.28
+
+COMBINED PROBE /workspace/scratch/d549eff33e0c/repo/CriticalEmbedding/Incidence/logs/reuse-mathlib.lean.txt SHA256 3bd936292b41ffe6bd1bb3a948c0547eac82027ea3e5a40ccac03b3bfad7d70a
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--stdin"]
+Configuration.ofField.eq_or_eq_of_orthogonal.{u_3} {K : Type u_3} [Field K] {a b c d : Projectivization K (Fin 3 → K)}
+  (hac : a.orthogonal c) (hbc : b.orthogonal c) (had : a.orthogonal d) (hbd : b.orthogonal d) : a = b ∨ c = d
+Configuration.HasPoints.existsUnique_point.{u_1, u_2} (P : Type u_1) (L : Type u_2) [Membership P L]
+  [Configuration.HasPoints P L] (l₁ l₂ : L) (hl : l₁ ≠ l₂) : ∃! p, p ∈ l₁ ∧ p ∈ l₂
+Configuration.HasLines.existsUnique_line.{u_1, u_2} (P : Type u_1) (L : Type u_2) [Membership P L]
+  [Configuration.HasLines P L] (p₁ p₂ : P) (hp : p₁ ≠ p₂) : ∃! l, p₁ ∈ l ∧ p₂ ∈ l
+Configuration.ProjectivePlane.order.{u_1, u_2} (P : Type u_1) (L : Type u_2) [Membership P L]
+  [Configuration.ProjectivePlane P L] : ℕ
+Configuration.ProjectivePlane.card_points.{u_1, u_2} (P : Type u_1) (L : Type u_2) [Membership P L]
+  [Configuration.ProjectivePlane P L] [Fintype P] [Finite L] :
+  Fintype.card P = Configuration.ProjectivePlane.order P L ^ 2 + Configuration.ProjectivePlane.order P L + 1
+Configuration.ProjectivePlane.card_lines.{u_1, u_2} (P : Type u_1) (L : Type u_2) [Membership P L]
+  [Configuration.ProjectivePlane P L] [Finite P] [Fintype L] :
+  Fintype.card L = Configuration.ProjectivePlane.order P L ^ 2 + Configuration.ProjectivePlane.order P L + 1
+Configuration.ProjectivePlane.pointCount_eq.{u_1, u_2} (P : Type u_1) {L : Type u_2} [Membership P L]
+  [Configuration.ProjectivePlane P L] [Finite P] [Finite L] (l : L) :
+  Configuration.pointCount P l = Configuration.ProjectivePlane.order P L + 1
+Configuration.ProjectivePlane.lineCount_eq.{u_1, u_2} {P : Type u_1} (L : Type u_2) [Membership P L]
+  [Configuration.ProjectivePlane P L] [Finite P] [Finite L] (p : P) :
+  Configuration.lineCount L p = Configuration.ProjectivePlane.order P L + 1
+Function.Embedding.nonempty_of_card_le.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β]
+  (h : Fintype.card α ≤ Fintype.card β) : Nonempty (α ↪ β)
+GaloisField.card (p : ℕ) [h_prime : Fact (Nat.Prime p)] (n : ℕ) (h : n ≠ 0) : Nat.card (GaloisField p n) = p ^ n
+Projectivization.card_of_finrank.{u_1, u_2} (k : Type u_1) (V : Type u_2) [Field k] [AddCommGroup V] [Module k V]
+  [Finite k] {n : ℕ} (h : Module.finrank k V = n) :
+  Nat.card (Projectivization k V) = ∑ i ∈ Finset.range n, Nat.card k ^ i
+Matrix.det_vandermonde_ne_zero_iff.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} [IsDomain R] {v : Fin n → R} :
+  (Matrix.vandermonde v).det ≠ 0 ↔ Function.Injective v
+Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} [IsDomain R]
+  {f v : Fin n → R} (hf : Function.Injective f) (hfv : ∀ (i : Fin n), ∑ j, v j * f j ^ ↑i = 0) : v = 0
+fwdDiff_iter_eq_sum_shift.{u_1, u_2} {M : Type u_1} {G : Type u_2} [AddCommMonoid M] [AddCommGroup G] (h : M)
+  (f : M → G) (n : ℕ) (y : M) :
+  (fwdDiff h)^[n] f y = ∑ k ∈ Finset.range (n + 1), ((-1) ^ (n - k) * ↑(n.choose k)) • f (y + k • h)
+fwdDiff_iter_pow_eq_zero_of_lt.{u_3} {R : Type u_3} [CommRing R] {j n : ℕ} (h : j < n) :
+  ((fwdDiff 1)^[n] fun r => r ^ j) = 0
+fwdDiff_iter_eq_factorial.{u_3} {R : Type u_3} [CommRing R] {n : ℕ} : ((fwdDiff 1)^[n] fun r => r ^ n) = ↑n.factorial
+exists_contMDiffMap_one_nhds_of_subset_interior.{uE, uH, uM} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type uH} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
+  [FiniteDimensional ℝ E] [IsManifold I (↑⊤) M] {n : ℕ∞} [T2Space M] [NormalSpace M] [SigmaCompactSpace M] {s t : Set M}
+  (hs : IsClosed s) (hd : s ⊆ interior t) :
+  ∃ f, (∀ᶠ (x : M) in nhdsSet s, f x = 1) ∧ (∀ x ∉ t, f x = 0) ∧ ∀ (x : M), f x ∈ Set.Icc 0 1
+SmoothPartitionOfUnity.exists_isSubordinate.{uι, uE, uH, uM} {ι : Type uι} {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {H : Type uH} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type uM} [TopologicalSpace M]
+  [ChartedSpace H M] [FiniteDimensional ℝ E] [IsManifold I (↑⊤) M] [T2Space M] [SigmaCompactSpace M] {s : Set M}
+  (hs : IsClosed s) (U : ι → Set M) (ho : ∀ (i : ι), IsOpen (U i)) (hU : s ⊆ ⋃ i, U i) : ∃ f, f.IsSubordinate U
+dimH_iUnion.{u_2, u_4} {X : Type u_2} [EMetricSpace X] {ι : Sort u_4} [Countable ι] (s : ι → Set X) :
+  dimH (⋃ i, s i) = ⨆ i, dimH (s i)
+LipschitzOnWith.dimH_image_le.{u_2, u_3} {X : Type u_2} {Y : Type u_3} [EMetricSpace X] [EMetricSpace Y] {K : NNReal}
+  {f : X → Y} {s : Set X} (h : LipschitzOnWith K f s) : dimH (f '' s) ≤ dimH s
+
+EXIT 0 ELAPSED_SECONDS 3.29

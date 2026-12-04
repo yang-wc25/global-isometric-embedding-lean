@@ -1,0 +1,164 @@
+COMMAND: ["lake", "env", "lean", "CriticalEmbedding/Incidence/Interfaces.lean"]
+CWD: /workspace/scratch/d549eff33e0c/repo
+EXIT: 1
+CriticalEmbedding/Incidence/Interfaces.lean:28:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Mul ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:32:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℝ ℝ ?m.8
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:36:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℝ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:40:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (Matrix (Fin a) ι ℝ) (Matrix ι ι ℝ) ?m.7
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:44:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ℝ (Matrix ι ι ℝ) ?m.10
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:44:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (Matrix ι ι ℝ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:48:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NonAssocSemiring ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:48:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Semiring ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:61:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℝ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:59:35: error: unsolved goals
+ι : Type u
+inst✝ : Fintype ι
+ℝ : Type ?u.14
+u : ι → ℝ
+⊢ ℕ
+CriticalEmbedding/Incidence/Interfaces.lean:66:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (ι → ℝ) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ι → ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:66:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NonUnitalNonAssocSemiring ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:71:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℝ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:71:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ℝ (ι → ℝ) ?m.16
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:77:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℝ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:75:27: error: unsolved goals
+ι : Type u
+inst✝ : Fintype ι
+ℝ : Type ?u.16
+q : ℕ
+unrelated : Finset (Fin q)
+t : Fin q → ℝ
+⊢ ℕ
+CriticalEmbedding/Incidence/Interfaces.lean:84:5: error: unexpected token 'public'; expected '_' or identifier
+CriticalEmbedding/Incidence/Interfaces.lean:84:11: error: unexpected token ':'; expected 'lemma'
+CriticalEmbedding/Incidence/Interfaces.lean:86:55: error: unexpected identifier; expected 'lemma'
+CriticalEmbedding/Incidence/Interfaces.lean:87:44: error: unexpected identifier; expected 'lemma'
+CriticalEmbedding/Incidence/Interfaces.lean:92:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Semiring ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:96:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin m → ℝ) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin m → ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:96:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NonUnitalNonAssocSemiring ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:100:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommRing ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:106:31: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℝ ℝ ?m.18
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:106:59: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin m → ℝ) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin m → ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:106:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (Fin m → ℝ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:113:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Matrix (Fin n) (Fin n) ℝ) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Matrix (Fin n) (Fin n) ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:114:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin m → ℝ) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin m → ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:113:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Fin q → ℝ) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Fin q → ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:125:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul ℝ ℝ ?m.9
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:125:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NonUnitalNonAssocSemiring ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:125:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid (Matrix (Fin n) (Fin n) ℝ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:124:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ℝ (Matrix (Fin n) (Fin n) ℝ) ?m.33
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Incidence/Interfaces.lean:128:4: warning: declaration uses `sorry`

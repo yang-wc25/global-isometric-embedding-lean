@@ -1,0 +1,20 @@
+{
+  "scope": "Only the three owned Lean source files, not logs, markdown or transitive imports. A token scan is not a proof audit.",
+  "results": [
+    {
+      "path": "CriticalEmbedding/Incidence/AlgebraTargets.lean",
+      "sha256": "75e3cfc03a022897b78fd7b8bdf4f651a42ec744ed548c66d5b836e9383bc51a",
+      "matches": []
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/Interfaces.lean",
+      "sha256": "6218df0e66c13a2f92f1e01c2126f62927d1dd54f7a31e145edd631009788db4",
+      "matches": []
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/PlaneOrderTarget.lean",
+      "sha256": "76a4cbaa1a6b2d788a1cb3793051489578d922c46583eb504757d087cae7243f",
+      "matches": []
+    }
+  ]
+}

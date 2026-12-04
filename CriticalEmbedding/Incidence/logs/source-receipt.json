@@ -1,0 +1,488 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "initial_main": "349ac48fa159f454cdab696d10c332cbfcc2e09e",
+  "synchronized_main": "03a4ae9d9160d9e47416e9fc4813452f474171df",
+  "tree": "703c36661a38fa573e1d25905da09bf1b0276acc",
+  "files": [
+    {
+      "path": "BUILD_STATUS.md",
+      "sha": "915eb0d1c5fb79ddf3d53f8b89e41aaa2e7d22a6"
+    },
+    {
+      "path": "COORDINATION.md",
+      "sha": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e"
+    },
+    {
+      "path": "CriticalEmbedding.lean",
+      "sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/AUDIT.md",
+      "sha": "1b0942761b3b6153c62c46eb2295fa2a8f750451"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/BLUEPRINT.md",
+      "sha": "8e4440bd5dce97b2424e21111aa9e09cdbd0ce1d"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/BUILD_RECEIPT.md",
+      "sha": "af0e2edb67c31c28cdf2e4cae3cb3fa9a2e28877"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/BlockBudget.lean",
+      "sha": "faed19086459869824db05239e3b935a5171ffaa"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/BlockControl.lean",
+      "sha": "f2548d1bb66aa0504486d2abd81ca81aa359513a"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/Reuse.lean",
+      "sha": "8df1378a9bd01feefebabc9ab2b5b0d6ddd0ec1a"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/ScaleMargins.lean",
+      "sha": "240d00d13909ecc65112d74fdc2ec3fbcc325bfa"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/block-budget-independent.log",
+      "sha": "99108b4ef9306fda4dee4de00290be20aa93ac8e"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/block-budget.log",
+      "sha": "9c1a837e068eb297044da87d783d9bbf5642d87a"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/block-control-independent.log",
+      "sha": "d6306aa8bb0b8b907cad2320c3421b87ca90c16a"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/block-control.log",
+      "sha": "b43bfa4882833fbcba2b36c1963788f297a7b060"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/reuse-axioms.log",
+      "sha": "bc92738032a27c35d1d57abf623041140d9c2ea3"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/scale-margins-independent.log",
+      "sha": "6869527ec0bc80ba03ab3d26c8ea9001ae237fe7"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/scale-margins.log",
+      "sha": "6e03357dd6730ffb1344012e516c27d49bcd2a11"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/INTERFACE_CANDIDATES.md",
+      "sha": "db5800c8fcc32922d29db01a6cd3d79800a7a266"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/baseline-lake-build.log",
+      "sha": "3099ab894719a1d0fb07d18bc62f9b1177d93e23"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/mathlib-cache-get.log",
+      "sha": "da5f363c0deff7037b7fa5b8fe38a91bfc58b36e"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/rebased-lake-build.log",
+      "sha": "266e797ee20e45c5ebabc88abbd139eb4c9fc31b"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/PROOF_ANALYSIS.md",
+      "sha": "f247d8c6f5aad9625a4c7b571ca6a91252bac6b6"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/README.md",
+      "sha": "2cbc9ab7b662b854d9bee94827d6461fce0ae983"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/REUSE_AUDIT.md",
+      "sha": "7ddb5cec7e85f2bddf4960d44299e96c6f6fa1a5"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/dependencies.json",
+      "sha": "733925461d652ee4f33292631c5c23391fb0965d"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean",
+      "sha": "8133d106ce8082dc4baf8ecd696983fc1487371c"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/BUILD_STATUS.md",
+      "sha": "80b3fee5f950d81b3e848d459b755cd69ec78781"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/INDEPENDENT_AUDIT.md",
+      "sha": "2c30bcf3f8eb21f8f374163e5270255ffe888df9"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean",
+      "sha": "74df34ea56c3af911e74a726a8a879e7b31f7557"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/PROOF_BLUEPRINT.md",
+      "sha": "12f9677ec780d23e620e59c831c14c4c28dcc5e1"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/REUSE_AUDIT.md",
+      "sha": "4ab9548fdc58636126b18b89ab06c1a86eb210d0"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/dependencies.json",
+      "sha": "0b260b407407f0dee5cd0556826e0abbe64f4458"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/algebra-checks.log",
+      "sha": "bae89bd564df7ef4302c51800d7266b2288419b3"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/baseline-lake-build.log",
+      "sha": "cde0b9d235a06cbb35b1e0cd2c9011ef25915f48"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/baseline-source-blobs.json",
+      "sha": "eb86c62a0389cb50b5f1315feb863025f831c582"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/dag-check.json",
+      "sha": "42a381ec3d5599571cc233ddee6d2e59a4c640c6"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/interface-build-interrupted.log",
+      "sha": "439b46dc3cafc52b992423cb5347da6b0877a11a"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/interface-build-serial-first.log",
+      "sha": "c90fbd0a4c4422877c96974d98a53c1f7fb8d3e7"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/interface-build-serial.log",
+      "sha": "97e66c482ab493c20cb0381cc5a6a77e38f0a258"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/interrupted-builds.txt",
+      "sha": "0533b8fd9141e372651969304c3937967601aced"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/owned-source-scan.json",
+      "sha": "696bc445ef4381e424bfee486acad3ba292c78b2"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/prepublication-lake-build.log",
+      "sha": "8a688288efbcd726254f2703b9c790d622db5014"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/root-algebra-check.log",
+      "sha": "ccc70c8abf7e325a7c6ce55a6799b5aa249468d2"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/root-interface-check.log",
+      "sha": "b4b41fa7ec0246b9a006ec775e925601b4c0546b"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/synchronized-main-build.log",
+      "sha": "07337b12e205ffc3ec95a0148068181e98ba2d9d"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/README.md",
+      "sha": "c44e2fc5fd05a94a40155d5998e26faa18f3187e"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Audit.md",
+      "sha": "df7087969392f18cc98f6c798c7e155dacc7b97d"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Blueprint.md",
+      "sha": "f5c5d66189559e2982ae7b4cafd1d91fd983f380"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/BuildReceipt.md",
+      "sha": "c61df624639bfd0f11b6d42576502cca255dc865"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Check.lean",
+      "sha": "81a0cfb5bf5313fc1be70f8489dd04c0384d1927"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Interfaces.lean",
+      "sha": "521440384e63d2e3a293a0243aa90bd47596174c"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/baseline-target-build.log",
+      "sha": "c4f8c8aa8924691aeeca3bd6c4ff9a427eeb2a1e"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/foundations-check-build.log",
+      "sha": "7abff1f6d7f16ae8cdac637e066bd30427a029ae"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/janet-metric-preservation-axioms.log",
+      "sha": "fa8152153884b92ea10bf63e9acab84f24589e1e"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/janet-smooth-embedding-axioms.log",
+      "sha": "ba14f369b18df1f569da91b0d7bc9e5577256323"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/lake-update.log",
+      "sha": "c94681db63af0bb39b9761d66e3692ab6445a7cc"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/public-entry-build.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/resolved-lake-manifest.json",
+      "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/source-hashes.json",
+      "sha": "d8f01c56f06dc77af2d51aa7ff7a65a21a71fa84"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/tensor-upstream-build.log",
+      "sha": "da4d6976ed37927819ee55b11e2f548cf70fb890"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/toolchain-download.txt",
+      "sha": "04702bf77b3df11a26ff88f8401d56445c14a17e"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/whole-snapshot-build.log",
+      "sha": "ffcde3a1b62d9efe036eb500f2c6be3e7423dd9f"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/README.md",
+      "sha": "08286db4381af7d670267521512866adb14d686f"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ReuseInventory.md",
+      "sha": "1f27f10c4317e62b27e8e4ea94d9e3f2a954313c"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+      "sha": "5ec5f4138b381435e822964de9e32b009596fbf7"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/nodes.json",
+      "sha": "61a449aaf89bf8c9c2e09fcf09445da9587f7724"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "sha": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Audit.md",
+      "sha": "4bdc28caadf744df65468667fbacc4e25a2522f2"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/DeclarationsProbe.lean",
+      "sha": "0609f7640b9ae3c3f5f68325ab1e90210f26ec87"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/DimensionChecks.lean",
+      "sha": "108f720921f3d525aac032f652fcc0f255020cfc"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/FiberInterface.lean",
+      "sha": "3d5f18f043b17903762e10abdd2882c350bb062c"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Interfaces.lean.md",
+      "sha": "d0ca71c1b3d36a6f53eb2e8a4972d820c1289cb1"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/LinearAlgebraChecks.lean",
+      "sha": "c13617b7be8526489b16b33fa7953a238a340813"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Nodes.json",
+      "sha": "d5a1065aeac0a89b67ac111b1df1e7703557d179"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Proofs.md",
+      "sha": "774b5b020a0dc5447ac80ddbcde883258722814b"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Reuse.md",
+      "sha": "dbed04f3c89e0e23855383c592e72be4c15ae2ae"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/TopologyChecks.lean",
+      "sha": "7f95a54d77b5ffcca499d926bcbb31920327236e"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/DeclarationsProbe.json",
+      "sha": "38aa2461b01ce603da95509cbd4af86456caee5b"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/DeclarationsProbe.log",
+      "sha": "1458b4f1ed29cbec7cb35c0a5daf90a5afe255db"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/DimensionChecks.json",
+      "sha": "e1c4df9fc41970829de2984e37097b955aec845e"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/DimensionChecks.log",
+      "sha": "2a23cdb5f7d0834c37a2d4794587ce21b3e2c809"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/FiberInterface.json",
+      "sha": "496f057674e6db2f6e990326e365e2f7b1a7e889"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/FiberInterface.log",
+      "sha": "e06f19c17f815fb5c00eea8d2157835ed8ada68c"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/LinearAlgebraChecks.json",
+      "sha": "82561cd44605dee3465af90088d06c08f35d5929"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/LinearAlgebraChecks.log",
+      "sha": "64ca6ce884704bb48d2d5c96129a23583c647215"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/README.md",
+      "sha": "7e1b905ec523bca63a0fdfaf01e0047f7689e3ef"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/TopologyChecks.json",
+      "sha": "7c8e7855dd334205af320544916fa43803698ea1"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/TopologyChecks.log",
+      "sha": "516757a326fef00449dc309ffa07386baf315874"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/blueprint-structure.json",
+      "sha": "d9adf0d54c5ca1589ed1a760f9b81ae5524093d3"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/dimension-checks.json",
+      "sha": "de54dd3115e52f68e66f958c33ad703c8372f1ce"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/dimension-checks.log",
+      "sha": "2a23cdb5f7d0834c37a2d4794587ce21b3e2c809"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/independent-dimensions.log",
+      "sha": "4bcb904ea08869e173a80043dd2cb3821ff7861d"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/lake-build-with-runtime.json",
+      "sha": "63010b5dc2c551f25a0c08afab0aa7e68478a8be"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/lake-build-with-runtime.log",
+      "sha": "27a0bcff874fab7225e1d3e93672dc075ea3a97b"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/lake-build.json",
+      "sha": "2928624209c13fc1fd62c6ff58404c725b667963"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/linear-algebra-initial.json",
+      "sha": "76327cb14f1f5ec29f81d8609fe514bd636a4686"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/prepublish-default.log",
+      "sha": "315fbef3f4e3289a99b5fd3bbf8d44c03987e539"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/prepublish-main-sync.json",
+      "sha": "5587b2f2430c4c836e8fb75e3858e8ac6208dfb7"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/prepublish-stress.log",
+      "sha": "1502743b07010e3cc56540fa8e451b7717bb1a75"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/stress-lake-build.json",
+      "sha": "f4e2f51d13c27b98a5326894676b672cb2b347e8"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/stress-lake-build.log",
+      "sha": "3bd4285a2304b699d672402af04d414da11bd9f1"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/target-elaboration.json",
+      "sha": "3528b0482403ac225a586c2f18da05a54730ae8c"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/target-with-shared-runtime.json",
+      "sha": "83f8724ecd2387418661ea5397e66bce1196ece3"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/target-with-shared-runtime.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/toolchain-version.json",
+      "sha": "c9894eca2486e77c5b987cff2b9d078fde867be9"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/topology-initial-interrupted.json",
+      "sha": "8f1238b73fe7a84592fd8cd0ab5f52ff24474cbb"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/upstream-ci.json",
+      "sha": "60c8c58dffaa2b0550c0506159cf6be9c7ce0843"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Verification/verify.py",
+      "sha": "03af5353e8f437efae6ef7ebf43fbc22ba57f0f1"
+    },
+    {
+      "path": "CriticalEmbedding/Stress/README.md",
+      "sha": "2d35cf65035182e69ed16890fe788372002a85ea"
+    },
+    {
+      "path": "DEPENDENCY_GRAPH.md",
+      "sha": "8c5fde763d56c64c73da8037e3c01cedf086f70a"
+    },
+    {
+      "path": "DISPATCH.md",
+      "sha": "4ef5be31861bc4bb27e7ba45528043cf3e648464"
+    },
+    {
+      "path": "README.md",
+      "sha": "143f9f290553b203216322c48420694e68a979ae"
+    },
+    {
+      "path": "REUSE.md",
+      "sha": "8aa27e1ecc05e5cdb26c2c71c24602931f372d7d"
+    },
+    {
+      "path": "dag.json",
+      "sha": "8e91636437cb07cc7a0418b9979b5af2b3388e3d"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+    },
+    {
+      "path": "lakefile.lean",
+      "sha": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+    }
+  ],
+  "paper": {
+    "commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab"
+  },
+  "verification": {
+    "all_remote_files_byte_exact": true,
+    "initial_main_blob_count": 10,
+    "first_resync_blob_count": 12,
+    "publication_base_blob_count": 117,
+    "note": "The fixed paper is separate from the Lean repository tree.",
+    "foundations_base_blob_count": 32
+  }
+}

@@ -1,0 +1,16 @@
+import GlobalEmbedding.Paper.SupportedRankLegalVariation
+import GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint
+import GlobalEmbedding.Paper.SymmetricSquareFinrank
+import GlobalEmbedding.Targets.FiniteParameterAvoidance
+
+#check GlobalEmbedding.Paper.SymmetricSquare
+#check GlobalEmbedding.Paper.symmetricSquareProduct
+#check GlobalEmbedding.Paper.supportedRankCovectorSquare_product
+#check GlobalEmbedding.Paper.symmetricSquareToSelfAdjoint_product
+#check GlobalEmbedding.Paper.symmetricSquare_finrank
+#check GlobalEmbedding.Paper.finite_parameter_avoidance
+#check GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold
+#check GlobalEmbedding.Paper.avoidance_differentiable_image_null
+#print axioms GlobalEmbedding.Paper.finite_parameter_avoidance
+#print axioms GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold
+#print axioms GlobalEmbedding.Paper.symmetricSquare_finrank

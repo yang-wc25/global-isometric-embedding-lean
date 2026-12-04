@@ -1,0 +1,166 @@
+Execution UTC: 2026-12-04T15:24:55.921106+00:00
+Compiler: Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Mathlib: 56a005855ea17e0b0958f73ec801ae140b0a1679
+Working directory: /workspace/scratch/d549eff33e0c/repo
+Read-only imports LEAN_PATH: /workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+[Mathlib.Combinatorics.Configuration]
+command: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --stdin
+stdin:
+import Mathlib.Combinatorics.Configuration
+#check Configuration.ofField.eq_or_eq_of_orthogonal
+#check Configuration.HasPoints.existsUnique_point
+#check Configuration.HasLines.existsUnique_line
+#check Configuration.ProjectivePlane.order
+#check Configuration.ProjectivePlane.card_points
+#check Configuration.ProjectivePlane.card_lines
+#check Configuration.ProjectivePlane.pointCount_eq
+#check Configuration.ProjectivePlane.lineCount_eq
+#check Function.Embedding.nonempty_of_card_le
+output:
+Configuration.ofField.eq_or_eq_of_orthogonal.{u_3} {K : Type u_3} [Field K] {a b c d : Projectivization K (Fin 3 → K)}
+  (hac : a.orthogonal c) (hbc : b.orthogonal c) (had : a.orthogonal d) (hbd : b.orthogonal d) : a = b ∨ c = d
+Configuration.HasPoints.existsUnique_point.{u_1, u_2} (P : Type u_1) (L : Type u_2) [Membership P L]
+  [Configuration.HasPoints P L] (l₁ l₂ : L) (hl : l₁ ≠ l₂) : ∃! p, p ∈ l₁ ∧ p ∈ l₂
+Configuration.HasLines.existsUnique_line.{u_1, u_2} (P : Type u_1) (L : Type u_2) [Membership P L]
+  [Configuration.HasLines P L] (p₁ p₂ : P) (hp : p₁ ≠ p₂) : ∃! l, p₁ ∈ l ∧ p₂ ∈ l
+Configuration.ProjectivePlane.order.{u_1, u_2} (P : Type u_1) (L : Type u_2) [Membership P L]
+  [Configuration.ProjectivePlane P L] : ℕ
+Configuration.ProjectivePlane.card_points.{u_1, u_2} (P : Type u_1) (L : Type u_2) [Membership P L]
+  [Configuration.ProjectivePlane P L] [Fintype P] [Finite L] :
+  Fintype.card P = Configuration.ProjectivePlane.order P L ^ 2 + Configuration.ProjectivePlane.order P L + 1
+Configuration.ProjectivePlane.card_lines.{u_1, u_2} (P : Type u_1) (L : Type u_2) [Membership P L]
+  [Configuration.ProjectivePlane P L] [Finite P] [Fintype L] :
+  Fintype.card L = Configuration.ProjectivePlane.order P L ^ 2 + Configuration.ProjectivePlane.order P L + 1
+Configuration.ProjectivePlane.pointCount_eq.{u_1, u_2} (P : Type u_1) {L : Type u_2} [Membership P L]
+  [Configuration.ProjectivePlane P L] [Finite P] [Finite L] (l : L) :
+  Configuration.pointCount P l = Configuration.ProjectivePlane.order P L + 1
+Configuration.ProjectivePlane.lineCount_eq.{u_1, u_2} {P : Type u_1} (L : Type u_2) [Membership P L]
+  [Configuration.ProjectivePlane P L] [Finite P] [Finite L] (p : P) :
+  Configuration.lineCount L p = Configuration.ProjectivePlane.order P L + 1
+Function.Embedding.nonempty_of_card_le.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Fintype α] [Fintype β]
+  (h : Fintype.card α ≤ Fintype.card β) : Nonempty (α ↪ β)
+exit: 0
+
+[Mathlib.FieldTheory.Finite.GaloisField]
+command: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --stdin
+stdin:
+import Mathlib.FieldTheory.Finite.GaloisField
+#check GaloisField.card
+output:
+GaloisField.card (p : ℕ) [h_prime : Fact (Nat.Prime p)] (n : ℕ) (h : n ≠ 0) : Nat.card (GaloisField p n) = p ^ n
+exit: 0
+
+[Mathlib.LinearAlgebra.Projectivization.Cardinality]
+command: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --stdin
+stdin:
+import Mathlib.LinearAlgebra.Projectivization.Cardinality
+#check Projectivization.card_of_finrank
+output:
+<stdin>:1:0: error: object file '/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Projectivization/Cardinality.olean' of module Mathlib.LinearAlgebra.Projectivization.Cardinality does not exist
+exit: 1
+
+[Mathlib.LinearAlgebra.Vandermonde]
+command: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --stdin
+stdin:
+import Mathlib.LinearAlgebra.Vandermonde
+#check Matrix.det_vandermonde_ne_zero_iff
+#check Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero
+output:
+Matrix.det_vandermonde_ne_zero_iff.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} [IsDomain R] {v : Fin n → R} :
+  (Matrix.vandermonde v).det ≠ 0 ↔ Function.Injective v
+Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero.{u_1} {R : Type u_1} [CommRing R] {n : ℕ} [IsDomain R]
+  {f v : Fin n → R} (hf : Function.Injective f) (hfv : ∀ (i : Fin n), ∑ j, v j * f j ^ ↑i = 0) : v = 0
+exit: 0
+
+[Mathlib.Algebra.Group.ForwardDiff]
+command: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --stdin
+stdin:
+import Mathlib.Algebra.Group.ForwardDiff
+#check fwdDiff_iter_eq_sum_shift
+#check fwdDiff_iter_pow_eq_zero_of_lt
+#check fwdDiff_iter_eq_factorial
+output:
+<stdin>:1:0: error: object file '/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Group/ForwardDiff.olean' of module Mathlib.Algebra.Group.ForwardDiff does not exist
+exit: 1
+
+[Mathlib.Geometry.Manifold.PartitionOfUnity]
+command: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --stdin
+stdin:
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+#check exists_contMDiffMap_one_nhds_of_subset_interior
+#check SmoothPartitionOfUnity.exists_isSubordinate
+output:
+exists_contMDiffMap_one_nhds_of_subset_interior.{uE, uH, uM} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type uH} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type uM} [TopologicalSpace M] [ChartedSpace H M]
+  [FiniteDimensional ℝ E] [IsManifold I (↑⊤) M] {n : ℕ∞} [T2Space M] [NormalSpace M] [SigmaCompactSpace M] {s t : Set M}
+  (hs : IsClosed s) (hd : s ⊆ interior t) :
+  ∃ f, (∀ᶠ (x : M) in nhdsSet s, f x = 1) ∧ (∀ x ∉ t, f x = 0) ∧ ∀ (x : M), f x ∈ Set.Icc 0 1
+SmoothPartitionOfUnity.exists_isSubordinate.{uι, uE, uH, uM} {ι : Type uι} {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {H : Type uH} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type uM} [TopologicalSpace M]
+  [ChartedSpace H M] [FiniteDimensional ℝ E] [IsManifold I (↑⊤) M] [T2Space M] [SigmaCompactSpace M] {s : Set M}
+  (hs : IsClosed s) (U : ι → Set M) (ho : ∀ (i : ι), IsOpen (U i)) (hU : s ⊆ ⋃ i, U i) : ∃ f, f.IsSubordinate U
+exit: 0
+
+[Mathlib.Topology.MetricSpace.HausdorffDimension]
+command: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --stdin
+stdin:
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+#check dimH_iUnion
+#check LipschitzOnWith.dimH_image_le
+output:
+<stdin>:1:0: error: object file '/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Topology/MetricSpace/HausdorffDimension.olean' of module Mathlib.Topology.MetricSpace.HausdorffDimension does not exist
+exit: 1
+
+[CriticalEmbedding/Incidence/PlaneOrderTarget.lean]
+command: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean CriticalEmbedding/Incidence/PlaneOrderTarget.lean
+output:
+exit: 0
+
+[combined reuse-mathlib.lean.txt]
+command: /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --stdin
+stdin:
+import Mathlib.Combinatorics.Configuration
+import Mathlib.FieldTheory.Finite.GaloisField
+import Mathlib.LinearAlgebra.Projectivization.Cardinality
+import Mathlib.LinearAlgebra.Vandermonde
+import Mathlib.Algebra.Group.ForwardDiff
+import Mathlib.Geometry.Manifold.PartitionOfUnity
+import Mathlib.Topology.MetricSpace.HausdorffDimension
+
+-- Mathlib.Combinatorics.Configuration
+#check Configuration.ofField.eq_or_eq_of_orthogonal
+#check Configuration.HasPoints.existsUnique_point
+#check Configuration.HasLines.existsUnique_line
+#check Configuration.ProjectivePlane.order
+#check Configuration.ProjectivePlane.card_points
+#check Configuration.ProjectivePlane.card_lines
+#check Configuration.ProjectivePlane.pointCount_eq
+#check Configuration.ProjectivePlane.lineCount_eq
+#check Function.Embedding.nonempty_of_card_le
+
+-- Mathlib.FieldTheory.Finite.GaloisField
+#check GaloisField.card
+
+-- Mathlib.LinearAlgebra.Projectivization.Cardinality
+#check Projectivization.card_of_finrank
+
+-- Mathlib.LinearAlgebra.Vandermonde
+#check Matrix.det_vandermonde_ne_zero_iff
+#check Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero
+
+-- Mathlib.Algebra.Group.ForwardDiff
+#check fwdDiff_iter_eq_sum_shift
+#check fwdDiff_iter_pow_eq_zero_of_lt
+#check fwdDiff_iter_eq_factorial
+
+-- Mathlib.Geometry.Manifold.PartitionOfUnity
+#check exists_contMDiffMap_one_nhds_of_subset_interior
+#check SmoothPartitionOfUnity.exists_isSubordinate
+
+-- Mathlib.Topology.MetricSpace.HausdorffDimension
+#check dimH_iUnion
+#check LipschitzOnWith.dimH_image_le
+output:
+<stdin>:1:0: error: object file '/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Projectivization/Cardinality.olean' of module Mathlib.LinearAlgebra.Projectivization.Cardinality does not exist
+exit: 1
