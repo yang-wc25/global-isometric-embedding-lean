@@ -1,5 +1,13 @@
 # Proof obligations for the actual sequence
 
+**Scalar-kernel update.** The quantitative same-kernel existence statement at
+3424–3440 is now proved and independently rebuilt in `Checks/UniformMomentKernel.lean`.
+See [KERNEL_PROOF.md](KERNEL_PROOF.md). The Gram-correction route discussed
+below is an alternative analysis; it is not a remaining dependency of that
+proved scalar leaf. Material-chart smoothing and the actual block construction
+remain open.
+
+
 All line numbers below refer to the [fixed manuscript](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex). The [node table](BLUEPRINT.md) gives the proposed dependency order.
 
 ## First outstanding implication and coordinate repair
@@ -90,4 +98,4 @@ def CommonControlClaim (t quota : ℕ → ℝ) (B : ℕ → Finset ℕ) : Prop :
   (∀ r, ∑ j ∈ B r, t j ≤ quota r) → Summable t
 ~~~
 
-For the second signature, summable_partition rewrites the global objective as summability in each finite fiber and summability of the sums of the fibers. The finite-fiber sums are nonnegative and bounded by the summable quota. For the first, apply linearity of each functional to the finite sum and use the Kronecker delta. The full kernel construction, finite block realization, and conversion of the actual atlas seminorms remain separate obligations.
+For the second signature, summable_partition rewrites the global objective as summability in each finite fiber and summability of the sums of the fibers. The finite-fiber sums are nonnegative and bounded by the summable quota. For the first, apply linearity of each functional to the finite sum and use the Kronecker delta. The integral kernel is now constructed by the independent Lagrange-dilation route. Finite block realization and conversion of the actual atlas seminorms remain separate obligations.

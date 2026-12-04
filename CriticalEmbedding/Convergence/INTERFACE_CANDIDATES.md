@@ -24,7 +24,7 @@ The following is the additional scalar conclusion required of the finite-moment 
   (∫ x, |K x|) ≤ 1 + ((1 : ℝ) / 2) ^ M
 ```
 
-The source declaration `GlobalEmbedding.Offline.exists_smooth_finite_moment_kernel` gives the moment equations in this signature with finite integrability, at each fixed order. A proof of the displayed uniform bound still needs the small dilation plus moment corrections of 3424–3440 (or an equivalent proof of that inequality). To pass from the scalar kernel to the manifold operator, use the outer cutoffs on buffers, inner partition, tensor-coordinate transition rule and derivative costs at 3440–3455. The $C^3$ bound has one operator constant independent of $M$ and $s$. Higher derivative constants may depend on $M$ and $k$. The estimates must hold for the operator produced from these cutoffs and kernels.
+The source declaration `GlobalEmbedding.Offline.exists_smooth_finite_moment_kernel` gives the moment equations in this signature with finite integrability, at each fixed order. The displayed uniform bound is now proved by `CriticalEmbedding.Convergence.Checks.exists_uniform_moment_kernel`, using the same actual finite weighted kernel. Its construction, exact hypotheses and independent compilation are in [KERNEL_PROOF.md](KERNEL_PROOF.md). To pass from the scalar kernel to the manifold operator, use the outer cutoffs on buffers, inner partition, tensor-coordinate transition rule and derivative costs at 3440–3455. The $C^3$ bound has one operator constant independent of $M$ and $s$. Higher derivative constants may depend on $M$ and $k$. The estimates must hold for the operator produced from these cutoffs and kernels.
 
 ## L02. One nonempty finite block and its boundary
 

@@ -123,9 +123,9 @@ returned 0. Its axiom closure is `[propext, Classical.choice, Quot.sound]`.
 `Checks/moment-kernel-reuse.log` retains the full commands and the earlier
 local module-search shadowing failure, followed by its correction and successful
 runs. The final output tree links dependency products by individual files;
-its five written outputs and their parent directories are local. The same
-uniform small-L1 bound remains unproved, as explained in HANDOFF and the reuse
-audit. This is a ninth checked upstream axiom query, not an eighth new theorem.
+its five written outputs and their parent directories are local. At that point the
+uniform small-L1 bound remained unproved; the later quantitative kernel update
+below closes the scalar bound with a newly constructed K. This is a ninth checked upstream axiom query, not an eighth new theorem.
 
 ## Synchronized base for this receipt supplement
 
@@ -146,6 +146,33 @@ explicitly preserves Phase 1 and does not freeze the public DAG. The fresh
 `lake build` on that synchronized snapshot returned 0 in 6.726 seconds;
 see `Logs/receipt-final-base-lake-build.log`. The attempted stale-base
 publication made no mutation.
+
+## Quantitative kernel proof and independent rebuild
+
+`Checks/NearUnitMoments.lean` proves the positive-node moment equations with
+arbitrarily near-unit total variation of the same Lagrange weights.
+`Checks/WeightedKernel.lean` proves six actual finite-kernel identities and
+estimates. `Checks/UniformMomentKernel.lean` constructs one compact smooth
+unit-mass kernel with moments through M+2 zero and absolute integral at most
+1+2⁻ᴹ, for every natural d,M. All eight new public declarations were compiled
+and independently rebuilt. This brings the proved isolated public total to 15.
+
+The independent times were 2.463, 2.613 and 3.099 seconds; every command returned
+0. The final module used this independent run's two newly built predecessors.
+All eight axiom closures contain only the standard three axioms. The root's
+first final-module run returned 1 solely for the deprecated name `if_neg` under
+warnings-as-errors; its log is retained. The corrected `ite_eq_right` spelling
+compiled in 3.291 seconds, exit 0. No proof premise was added for this repair.
+See `Checks/near-unit-moments.log`, `Checks/weighted-kernel-*.log`,
+`Checks/uniform-moment-kernel.log`, and `Checks/uniform-kernel-independent.log`.
+
+Publication e7f7a1e51b8e610cd378ba5a087f6c7deb6ecb23 was also fully reread:
+all 35 owned files matched their blobs and full contents; only 17 Convergence
+paths differed from its synchronized parent ba930ea014c1ff1c379a4d0873c9b1183c11cf5c.
+The subsequent default build, independent public entry, and five existing
+check files all returned 0. Their raw records are now stored with the prefix
+`Logs/receipt-postpublication-`; the 35-file readback is
+`Logs/receipt-publication-readback.json`.
 
 ## Scope of the release gate
 

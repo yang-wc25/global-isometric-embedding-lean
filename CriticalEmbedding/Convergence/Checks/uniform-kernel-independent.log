@@ -1,0 +1,52 @@
+INDEPENDENT_AUDIT isolated three-module fresh build
+START_UTC=2026-12-04T16:01:34.378952+00:00
+WORKING_DIRECTORY=/workspace/scratch/57657d1c2f87/repo
+PER_COMMAND_TIMEOUT_SECONDS=90
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/57657d1c2f87/audit-kernel-build:/workspace/scratch/57657d1c2f87/reuse-moment-build:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT_STATUS=0 ELAPSED_SECONDS=0.096
+$ git -C /workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ git -C /workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+SOURCE_SHA256=19004a88483a68bba19c5b397be0bdd835dfce58a55ed69f1f7efe480c600305  CriticalEmbedding/Convergence/Checks/NearUnitMoments.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -R /workspace/scratch/57657d1c2f87/repo -o /workspace/scratch/57657d1c2f87/audit-kernel-build/CriticalEmbedding/Convergence/Checks/NearUnitMoments.olean CriticalEmbedding/Convergence/Checks/NearUnitMoments.lean
+'CriticalEmbedding.Convergence.Checks.exists_near_unit_moment_dilations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=2.463
+OUTPUT_SHA256=cc24dfd5bab99db5eba1fa0b1a6b61ed9ecd160e38916c1aa8fd696d3b615b3c  /workspace/scratch/57657d1c2f87/audit-kernel-build/CriticalEmbedding/Convergence/Checks/NearUnitMoments.olean
+SOURCE_SHA256=e01fde30e42391c9c89d16ccd9b0ff406c98703efe531f29d3d09c25cee1642d  CriticalEmbedding/Convergence/Checks/WeightedKernel.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -R /workspace/scratch/57657d1c2f87/repo -o /workspace/scratch/57657d1c2f87/audit-kernel-build/CriticalEmbedding/Convergence/Checks/WeightedKernel.olean CriticalEmbedding/Convergence/Checks/WeightedKernel.lean
+'CriticalEmbedding.Convergence.Checks.weightedKernel_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Checks.weightedKernel_hasCompactSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Checks.weightedKernel_tsupport_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Checks.weightedKernel_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Checks.weightedKernel_homogeneous_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Checks.weightedKernel_integral_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=2.613
+OUTPUT_SHA256=847b8692e44921f87e37c2e648be23e9a3cdd0258c22c66ac79441bda4b86b11  /workspace/scratch/57657d1c2f87/audit-kernel-build/CriticalEmbedding/Convergence/Checks/WeightedKernel.olean
+SOURCE_SHA256=3b84f8e0c2ae8dc3908827bca2efc5ecae1eeaee7e4ad3efce6a0b9e00803d5e  CriticalEmbedding/Convergence/Checks/UniformMomentKernel.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -R /workspace/scratch/57657d1c2f87/repo -o /workspace/scratch/57657d1c2f87/audit-kernel-build/CriticalEmbedding/Convergence/Checks/UniformMomentKernel.olean CriticalEmbedding/Convergence/Checks/UniformMomentKernel.lean
+'CriticalEmbedding.Convergence.Checks.exists_uniform_moment_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=3.099
+OUTPUT_SHA256=07cd4f13254ed7101f0c5fd06c21562452747045db93d18550931afb67d618c1  /workspace/scratch/57657d1c2f87/audit-kernel-build/CriticalEmbedding/Convergence/Checks/UniformMomentKernel.olean
+FINISH_UTC=2026-12-04T16:01:42.656585+00:00

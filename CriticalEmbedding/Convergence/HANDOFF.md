@@ -139,32 +139,24 @@ the actual carried width `u_next = v`. Both can be applied to an attained
 finite transition. They do not require a global future block-index or
 future parameter sequence before the finite-exit construction.
 
-## Small-L1 kernel: narrower reuse candidate
+## Small-L1 kernel: proved replacement
 
-The pinned `MomentKernelExistence` constructs each finite-order kernel
-with all required moments, support and integrability. Its fixed equally
-spaced dilation nodes do not come with the uniform estimate
-`integral |K| ≤ 1 + 2^(-M)`. The triangle inequality for those Lagrange
-weights gives `2^(r+1)-1` at moment order `r`; this is an upper bound from
-that proof, not a lower bound on the norm of the actual kernel.
+The pinned fixed-node `MomentKernelExistence` supplies moments and integrability
+without the quantitative absolute-integral estimate. This window now proves
+that estimate with a new actual kernel, reusing its general dilation lemmas.
+`exists_near_unit_moment_dilations` uses translated nodes `(i+t)/(r+1)`, whose
+pairwise differences stay fixed. At `t=0` the Lagrange weights are `(1,0,…,0)`;
+continuity gives positive nodes and sum of absolute weights at most `1+ε`.
+`WeightedKernel` constructs their finite combination of normalized positive
+bumps. `exists_uniform_moment_kernel` takes `r=M+2`, `ε=(1/2)^M` and proves
+all moments, support, smoothness, integrability and the bound for the same K.
 
-The existing scalar declarations `momentCoefficient_power` and
-`momentCoefficient_sum` already accept arbitrary distinct nodes. An
-additional candidate for L01/kernel is to fix all but the first positive
-node, then send the first node `t` to zero. At `t = 0` the Lagrange
-evaluation weights are `(1,0,…,0)`. Their continuity away from colliding
-nodes yields a positive `t` for which the sum of their absolute values
-is at most `1 + 2^(-M)`. Positive mass-preserving dilations of one
-nonnegative normalized bump then give the desired L1 bound by finite
-subadditivity, while the existing interpolation theorem gives every
-required moment. Choosing all nodes below one preserves support.
-
-This route is a proposed proof adaptation, not a proved consequence of
-the fixed-node existence theorem. The general positive-dilation integral,
-homogeneous-moment, smoothness and compact-support lemmas are already in
-the pinned source. The changed-node coefficient continuity, quantitative
-selection and assembly are still formal obligations. The original
-small-bump/finite-moment correction route remains in PROOF_ANALYSIS.
+All three modules have strict successful compiler records and an independent
+rebuild using newly generated predecessor objects. Eight new public theorem
+queries have only the three standard axioms. See KERNEL_PROOF and its raw
+logs. This closes the scalar kernel gap discussed in the preceding publication;
+the manifold smoothing operator, cutoffs, tensor transport, symmetry and uniform
+low-order derivative estimate are still open.
 
 ## Decisions requested from the coordinator
 
@@ -188,5 +180,5 @@ the packet does not assert a mathematical counterexample to the paper.
 The coordinator review at main `597f92354a6b87351ebf1dbcca299c3e05ab342f`
 was read after synchronization. It agrees on these actual-map and symmetry
 contracts and explicitly keeps Phase 1. Its alternate commuting-dilation
-scalar-kernel construction is another candidate for the same missing bound;
-none of the scalar candidates alone supplies the manifold smoothing estimate.
+scalar-kernel construction was another candidate for the bound now proved here;
+the scalar result alone does not supply the manifold smoothing estimate.

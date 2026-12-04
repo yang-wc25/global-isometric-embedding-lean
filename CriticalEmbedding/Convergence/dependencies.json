@@ -45,9 +45,10 @@
         "F04",
         "I03"
       ],
-      "output_and_status": "Signed compactly supported moment kernel at each elected finite order. Finite L¹ correction norm and linear moment cancellation checked. Smooth bumps, Gram inversion, dilation identities, atlas assembly and high derivative estimates remain open.",
+      "output_and_status": "One actual smooth compact kernel with mass one, all moments through M+2 zero, absolute integral ≤1+2⁻ᴹ and fixed-order derivative integrability is proved in Checks/UniformMomentKernel.lean. Material-atlas assembly, symmetry, uniform low operator bounds and high derivative estimates remain open.",
       "signature_status": "phase-one candidates; see BLUEPRINT.md and INTERFACE_CANDIDATES.md; shared producer types not frozen",
-      "local_fanout": 2
+      "local_fanout": 2,
+      "proved_scalar_declaration": "CriticalEmbedding.Convergence.Checks.exists_uniform_moment_kernel"
     },
     {
       "id": "L02/scales",
@@ -283,6 +284,20 @@
       "summable_of_block_quotas",
       "signed_correction_norm",
       "corrected_moments"
+    ],
+    "NearUnitMoments.lean": [
+      "exists_near_unit_moment_dilations"
+    ],
+    "WeightedKernel.lean": [
+      "weightedKernel_contDiff",
+      "weightedKernel_hasCompactSupport",
+      "weightedKernel_tsupport_subset",
+      "weightedKernel_integral",
+      "weightedKernel_homogeneous_integral",
+      "weightedKernel_integral_abs_le"
+    ],
+    "UniformMomentKernel.lean": [
+      "exists_uniform_moment_kernel"
     ]
   },
   "proved_global_theorem": false,
@@ -305,5 +320,16 @@
     "main": "ad2fb41de8064a1d616b522da573d1b0b495a679",
     "handoff": "HANDOFF.md",
     "status": "source signatures aligned; analytic producers not proved; coordinator freeze pending"
+  },
+  "scalar_kernel_proof": {
+    "status": "proved and independently rebuilt",
+    "source": "Checks/UniformMomentKernel.lean",
+    "audit": "Checks/uniform-kernel-independent.log",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "manifold_operator_bound_proved": false
   }
 }

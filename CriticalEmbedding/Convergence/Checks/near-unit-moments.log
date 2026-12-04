@@ -1,0 +1,10 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+MATHLIB=56a005855ea17e0b0958f73ec801ae140b0a1679 EXPORT=3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+SOURCE_SHA256=19004a88483a68bba19c5b397be0bdd835dfce58a55ed69f1f7efe480c600305
+LEAN_PATH=/workspace/scratch/57657d1c2f87/reuse-moment-build:/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -R /workspace/scratch/57657d1c2f87/repo -o /workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Checks/NearUnitMoments.olean CriticalEmbedding/Convergence/Checks/NearUnitMoments.lean
+'CriticalEmbedding.Convergence.Checks.exists_near_unit_moment_dilations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=0 SECONDS=3.62
+OLEAN_SHA256=cc24dfd5bab99db5eba1fa0b1a6b61ed9ecd160e38916c1aa8fd696d3b615b3c

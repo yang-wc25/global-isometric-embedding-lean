@@ -1,0 +1,47 @@
+{
+  "commit": "e7f7a1e51b8e610cd378ba5a087f6c7deb6ecb23",
+  "checks": [
+    {
+      "name": "lake-build",
+      "exit_status": 0,
+      "seconds": 8.836,
+      "log": "/workspace/scratch/57657d1c2f87/logs/receipt-postpublication-lake-build.log"
+    },
+    {
+      "name": "CriticalEmbedding",
+      "exit_status": 0,
+      "seconds": 11.602,
+      "log": "/workspace/scratch/57657d1c2f87/logs/receipt-postpublication-CriticalEmbedding.log"
+    },
+    {
+      "name": "BlockControl",
+      "exit_status": 0,
+      "seconds": 1.228,
+      "log": "/workspace/scratch/57657d1c2f87/logs/receipt-postpublication-BlockControl.log"
+    },
+    {
+      "name": "ScaleMargins",
+      "exit_status": 0,
+      "seconds": 2.591,
+      "log": "/workspace/scratch/57657d1c2f87/logs/receipt-postpublication-ScaleMargins.log"
+    },
+    {
+      "name": "BlockBudget",
+      "exit_status": 0,
+      "seconds": 2.33,
+      "log": "/workspace/scratch/57657d1c2f87/logs/receipt-postpublication-BlockBudget.log"
+    },
+    {
+      "name": "Reuse",
+      "exit_status": 0,
+      "seconds": 2.54,
+      "log": "/workspace/scratch/57657d1c2f87/logs/receipt-postpublication-Reuse.log"
+    },
+    {
+      "name": "MomentKernelReuse",
+      "exit_status": 0,
+      "seconds": 9.61,
+      "log": "/workspace/scratch/57657d1c2f87/logs/receipt-postpublication-MomentKernelReuse.log"
+    }
+  ]
+}

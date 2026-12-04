@@ -59,3 +59,20 @@ The independent check of `blockScaleMargins` used `lean -j1 -DwarningAsError=tru
 An independent check ran `lean -j1 -DwarningAsError=true CriticalEmbedding/Convergence/Checks/BlockBudget.lean` on source SHA-256 `5a5f881372050cc06137486cea9643155589e4c6abf06ca78a8905c571d704ff`, with the locked packages' compiled library directories in `LEAN_PATH`. It exited 0. The four `#print axioms` results for `finite_prefix_quota`, `summable_of_block_quotas`, `signed_correction_norm` and `corrected_moments` each listed only `propext`, `Classical.choice` and `Quot.sound`. The [independent transcript](Checks/block-budget-independent.log) gives the exact invocation and results.
 
 The quota proof applies to all finite prefix lengths. The summable grouping theorem assumes finite blocks, unique coverage, nonnegative costs, and a summable upper quota, as provided once the actual blocks and their estimates are constructed. The two kernel identities require the positive degrees, the normalized dilation, and the actual dual functions on that finite moment set. For instantiation, define the integral moments on the vector space of functions with common compact support and the required integrability. Map the same constructed smooth function into $L^1$ to use its norm estimate. Higher polynomial moments need not exist for general $L^1$ elements on all of Euclidean space.
+
+## Independent audit of the quantitative kernel update
+
+The three new scalar-kernel sources were independently rebuilt in a fresh
+output root; the final module used both newly generated predecessor objects.
+All commands returned 0 under `-j1 -DwarningAsError=true`. The eight new public
+theorem queries list only `propext`, `Classical.choice`, `Quot.sound`.
+`Checks/uniform-kernel-independent.log` records the actual source hashes and
+outputs. The same witness K satisfies every conjunct for all natural d,M,
+including zero; every integral exchange has compact-support integrability.
+
+The old Gram and convolution routes above are alternative candidates. The
+quantitative scalar existence obligation is now discharged by translated
+Lagrange nodes and the actual weighted kernel. The remaining L01 operator
+estimate requires the manifold chart, cutoff and tensor-transport proofs;
+it is not a consequence of scalar existence alone. No theorem producing the
+actual global correction sequence or proving Theorem 1 has been introduced.

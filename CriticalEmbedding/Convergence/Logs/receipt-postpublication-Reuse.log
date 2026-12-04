@@ -1,0 +1,69 @@
+PUBLISHED_COMMIT=e7f7a1e51b8e610cd378ba5a087f6c7deb6ecb23
+COMMAND=['lean', '-j1', '-DwarningAsError=true', 'CriticalEmbedding/Convergence/Checks/Reuse.lean']
+LEAN_NUM_THREADS=1
+SOURCE_SHA256=e1933327655f369d2c4409534b4051aed4877240581485075685c33eb606a050
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean
+GlobalEmbedding.Offline.smooth_repair_series_metric_limit.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
+  [ChartedSpace H M] {N : ℕ} (F0 : M → EuclideanSpace ℝ (Fin N)) (f : ℕ → M → EuclideanSpace ℝ (Fin N))
+  (t delta : ℕ → ℝ) (g : (x : M) → LinearMap.BilinForm ℝ (TangentSpace I x))
+  (Hseq : ℕ → (x : M) → LinearMap.BilinForm ℝ (TangentSpace I x))
+  (hF0 : ContMDiff I (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin N))) (↑⊤) F0) (ht : Summable t)
+  (hchart :
+    ∀ (x : M),
+      ∃ U,
+        IsOpen U ∧
+          ↑(extChartAt I x) x ∈ U ∧
+            (∀ (n : ℕ), ContDiffOn ℝ (↑⊤) (f n ∘ ↑(extChartAt I x).symm) U) ∧
+              ∀ (k : ℕ),
+                ∃ C K, ∀ n ≥ K, ∀ y ∈ U, ‖iteratedFDerivWithin ℝ k (f n ∘ ↑(extChartAt I x).symm) U y‖ ≤ C * t n)
+  (hdelta : Filter.Tendsto delta Filter.atTop (nhds 0))
+  (hH : ∀ (x : M) (v w : TangentSpace I x), ∃ C, ∀ᶠ (n : ℕ) in Filter.atTop, ‖((Hseq n x) v) w‖ ≤ C)
+  (hdefect :
+    ∀ (n : ℕ) (x : M),
+      g x - GlobalEmbedding.Paper.inducedMetric (fun y => F0 y + ∑ j ∈ Finset.range n, f j y) x =
+        delta n ^ 2 • Hseq n x) :
+  (∀ (x : M), Summable fun n => f n x) ∧
+    (ContMDiff I (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin N))) ↑⊤ fun y => F0 y + ∑' (n : ℕ), f n y) ∧
+      (GlobalEmbedding.Paper.inducedMetric fun y => F0 y + ∑' (n : ℕ), f n y) = g
+GlobalEmbedding.Offline.inducedMetric_actual_update.{u_1, u_2, u_3} {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
+  [ChartedSpace H M] {N : ℕ} (G S U : M → EuclideanSpace ℝ (Fin N))
+  (hG : ContMDiff I (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin N))) (↑⊤) G)
+  (hS : ContMDiff I (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin N))) (↑⊤) S)
+  (hU : ContMDiff I (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin N))) (↑⊤) U) (x : M) :
+  GlobalEmbedding.Paper.inducedMetric (G + U) x - GlobalEmbedding.Paper.inducedMetric G x -
+      (GlobalEmbedding.Paper.inducedMetric (S + U) x - GlobalEmbedding.Paper.inducedMetric S x) =
+    GlobalEmbedding.Offline.metricCrossTerm (G - S) U x
+GlobalEmbedding.Offline.leastLegalExit (P : ℕ → Prop) (start : ℕ) (hP : ∀ᶠ (j : ℕ) in Filter.atTop, P j) : ℕ
+GlobalEmbedding.Offline.leastLegalExit_spec (P : ℕ → Prop) (start : ℕ) (hP : ∀ᶠ (j : ℕ) in Filter.atTop, P j) :
+  P (GlobalEmbedding.Offline.leastLegalExit P start hP) ∧ start < GlobalEmbedding.Offline.leastLegalExit P start hP
+GlobalEmbedding.Offline.leastLegalExit_le (P : ℕ → Prop) (start : ℕ) (hP : ∀ᶠ (j : ℕ) in Filter.atTop, P j) {j : ℕ}
+  (hstart : start < j) (hj : P j) : GlobalEmbedding.Offline.leastLegalExit P start hP ≤ j
+GlobalEmbedding.Offline.leastWaitEntries_strictMono (P : ℕ → ℕ → ℕ → Prop)
+  (hP : ∀ (k start : ℕ), ∀ᶠ (j : ℕ) in Filter.atTop, P k start j) :
+  StrictMono (GlobalEmbedding.Offline.leastWaitEntries P hP)
+summable_partition.{u_3, u_4} {α : Type u_3} {β : Type u_4} {f : β → ℝ} (hf : 0 ≤ f) {s : α → Set β}
+  (hs : ∀ (i : β), ∃! j, i ∈ s j) :
+  Summable f ↔ (∀ (j : α), Summable fun i => f ↑i) ∧ Summable fun j => ∑' (i : ↑(s j)), f ↑i
+summable_of_sum_range_le {f : ℕ → ℝ} {c : ℝ} (hf : ∀ (n : ℕ), 0 ≤ f n) (h : ∀ (n : ℕ), ∑ i ∈ Finset.range n, f i ≤ c) :
+  Summable f
+Continuous.isClosedEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X → Y} (h : Continuous f) (hf : Function.Injective f) : Topology.IsClosedEmbedding f
+Bundle.ContMDiffRiemannianMetric.pos.{u_1, u_2, u_3, u_4, u_5} {EB : Type u_1} [NormedAddCommGroup EB]
+  [NormedSpace ℝ EB] {HB : Type u_2} [TopologicalSpace HB] {IB : ModelWithCorners ℝ EB HB} {n : WithTop ℕ∞}
+  {B : Type u_3} [TopologicalSpace B] [ChartedSpace HB B] {F : Type u_4} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {E : B → Type u_5} [TopologicalSpace (Bundle.TotalSpace F E)] [(b : B) → TopologicalSpace (E b)]
+  [(b : B) → AddCommGroup (E b)] [(b : B) → Module ℝ (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
+  (self : Bundle.ContMDiffRiemannianMetric IB n F E) (b : B) (v : E b) (hv : v ≠ 0) : 0 < ((self.inner b) v) v
+'GlobalEmbedding.Offline.smooth_repair_series_metric_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.inducedMetric_actual_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.leastLegalExit_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.leastLegalExit_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.leastWaitEntries_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'summable_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'summable_of_sum_range_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Continuous.isClosedEmbedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.54

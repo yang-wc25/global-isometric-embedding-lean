@@ -10,11 +10,12 @@ checks. The public `CriticalEmbedding.lean` does not import them. No changes to
 the Lake configuration, root DAG, public target, or another window's path belong
 to this packet.
 
-Seven scalar, finite-control and finite-moment declarations have actual
+Fifteen public scalar, finite-control and kernel declarations have actual
 successful Lean and independent audit receipts. The exact upstream
 same-series metric-limit, actual-map Gram identity and finite-exit declarations
-also have successful compiled axiom checks. Their analytic application to this
-paper remains open.
+also have successful compiled axiom checks. The same-kernel small-L¹ bound
+at TeX 3424–3440 is now proved; see [KERNEL_PROOF.md](KERNEL_PROOF.md).
+The material-chart and geometric applications remain open.
 
 ## Review order
 
@@ -47,8 +48,9 @@ These are missing Lean certificates; the manuscript states the corresponding
 mathematical estimates. This packet does not claim that their absence is a
 counterexample to the paper.
 
-Within convergence, the uniform signed-kernel bound, material-chart smoothing
-and weighted high-grade estimates still need formal proofs. The already proved
+Within convergence, the scalar uniform signed-kernel bound is proved in
+`Checks/UniformMomentKernel.lean`. Material-chart smoothing and weighted
+high-grade estimates still need formal proofs. The already proved
 upstream series-limit theorem can be applied only after its concrete physical
 increment and original-defect premises have been proved. Height separation of
 that same limit remains an additional obligation.
