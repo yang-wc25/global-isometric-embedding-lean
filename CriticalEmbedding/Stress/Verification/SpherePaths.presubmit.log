@@ -1,0 +1,9 @@
+'CriticalEmbedding.Stress.columnEnergy_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.energyRadiusFactor_normalizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.columnSpherePath_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.coefficientSpherePath_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.coefficientSpherePath_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.coefficientSpherePath_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.coefficientSpherePath_contDiff_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -27,7 +27,7 @@
     "up:F04": "Contravariant stresses, smooth Euclidean bundle projections, adjoints and finite-dimensional fiber interfaces, TeX 25",
     "up:R04": "Euclidean rank-(n−1) residual bundle and reserved splitting, TeX 310–339",
     "up:C03": "Genuine integral characters and derivative/two-angle detection, TeX 1139–1196",
-    "up:C05": "Any named k-list of actual masked squares spans on the moving held kernel, with quantitative floors after coupling, TeX 1433–1476.",
+    "up:C05": "Zero-coupling C05(0): any named k-list of actual masked squares spans on the actual held kernel, with a common positive Gram floor. First elect the Stress and Pencil coefficient fields at zero coupling; only then transfer the final same A₀ and actual kernels to small positive coupling. TeX 783–798, 1433–1476, 1559–1561, 1579, 1965–1993.",
     "up:G04": "All q actual held rows have full rank through all marks, TeX 743–779"
   },
   "nodes": [
@@ -45,8 +45,8 @@
         "up:C03",
         "up:C05"
       ],
-      "candidate_signature": "MovingData M Y Z V H W E t b R: smooth rank-q trivial-target held epi with W=ker H, universal k-list span of actual masked rows, all nonzero real directions k-detected, all distinct torus angles ell-separated, positive smooth radii.",
-      "proof_obligation": "Use actual fibers and original character; keep desired rank-three, surjectivity and global section *out* of input.",
+      "candidate_signature": "At zero coupling: MovingData M Y Z V H W E t b R: smooth rank-q trivial-target held epi with W=ker H, universal k-list span of actual masked rows, all nonzero real directions k-detected, all distinct torus angles ell-separated, positive smooth radii.",
+      "proof_obligation": "Use actual fibers and original character; keep desired rank-three, surjectivity and global section *out* of input. Do not demand final coupled windows before the Stress/Pencil elections.",
       "status": "mathematical-proof-blueprint",
       "internal_fanout": 8,
       "verified_fragments": [
@@ -92,6 +92,15 @@
           ],
           "receipt": "Verification/LinearAlgebraChecks.json",
           "scope": "If a surjective linear evaluation T has b in its kernel with nonzero radial pairing, then each target has a lift perpendicular to a. Producing this witness from matrix rank ≥3, unrestricted evaluation, and a linear right inverse still require proof."
+        },
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.exists_nonzero_on_orthogonal",
+            "CriticalEmbedding.Stress.exists_tangent_extension",
+            "CriticalEmbedding.Stress.exists_fourColumn_double_reading"
+          ],
+          "receipt": "../Verification/SphereEvaluation.attempt02.json",
+          "scope": "Rank-derived correction proves arbitrary restriction lifts and actual four-column double readings at one fiber. A smooth right inverse in the slow variable is not asserted."
         }
       ]
     },
@@ -135,7 +144,16 @@
       "proof_obligation": "Choose a basis from the rows and express each output coordinate of an arbitrary target map in it.",
       "status": "mathematical-proof-blueprint",
       "internal_fanout": 1,
-      "verified_fragments": []
+      "verified_fragments": [
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.exists_tensor_sum_of_detects",
+            "CriticalEmbedding.Stress.exists_compression_tangent_of_gram_floor"
+          ],
+          "receipt": "../Verification/SphereEvaluation.attempt02.json",
+          "scope": "Exact common tangent family at one mark from the actual named-row Gram floor, including simultaneous second readings. No global coefficient section is selected."
+        }
+      ]
     },
     {
       "id": "SkewLift",
@@ -607,7 +625,15 @@
       "proof_obligation": "Cover the compact slow base by bumps equal to one on smaller patches. A single global parameter family supplies all tangents at each mark; no multi-angle independent elections.",
       "status": "mathematical-proof-blueprint",
       "internal_fanout": 0,
-      "verified_fragments": []
+      "verified_fragments": [
+        {
+          "declarations": [
+            "CriticalEmbedding.Stress.exists_fixedEnergy_compression_path"
+          ],
+          "receipt": "../Verification/SphereCompressionPath.attempt03.json",
+          "scope": "A genuine smooth time curve of the same fixed-energy coefficients realizes all stress-vector compression derivatives and chosen second readings at one mark. A finite supported smooth slow-field spray and its global uniformity remain open."
+        }
+      ]
     }
   ],
   "public_lean_declarations_verified": [],
@@ -636,5 +662,6 @@
     "LinearAlgebraChecks": "Verification/LinearAlgebraChecks.json",
     "TopologyChecks": "Verification/TopologyChecks.json",
     "FiberInterface": "Verification/FiberInterface.json"
-  }
+  },
+  "continuation_order": "C05(0) → Stress initial A_pre and permitted fixed-energy variations → Pencil final A₀ → one finite-window coupling interval for that same A₀ → Installation. Exact Schur roots require continuation; equality is not an open condition."
 }

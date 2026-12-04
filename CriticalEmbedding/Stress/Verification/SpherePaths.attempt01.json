@@ -1,0 +1,16 @@
+{
+  "checked_at_utc": "2026-12-04T20:12:35.958926+00:00",
+  "base_sha": "30676dd7be8eb291d098ab7e43e70dc29ea32e38",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.SpherePaths"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_sha256": "e8b97db1e5511bb1af393dd487bfbbaac462b732fb852bc26345716e667447ec",
+  "source_git_blob": "3fb4e42448d81f3b0274595bff0c6493650fc8df",
+  "source_unchanged": true,
+  "exit_status": 1,
+  "elapsed_seconds": 5.108
+}

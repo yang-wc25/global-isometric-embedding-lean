@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T20:21:12.290021+00:00",
+  "base_sha": "2734904cf1c66bfe4403bc1f542aadd75517e29f",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.SphereRankWindow"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/SphereRankWindow.lean",
+  "source_sha256": "31326e7cde1c4680592bfe43d193034e23cc099c94f193905a5d9dd439b48950",
+  "source_git_blob": "7ebbe10e4060284782c5863ada2c1b54a69f809b",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 20.37,
+  "log_sha256": "e00f37fd518ba62aa6e9f1088e0252556a4ce16964d9a04fda956031ed2d9a06"
+}

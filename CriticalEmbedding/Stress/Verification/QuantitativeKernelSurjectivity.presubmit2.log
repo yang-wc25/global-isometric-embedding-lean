@@ -1,0 +1,9 @@
+'CriticalEmbedding.Stress.exists_bounded_preimages_near_surjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.exists_uniform_preimage_bound_of_compact_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.exists_uniform_held_kernel_preimage_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

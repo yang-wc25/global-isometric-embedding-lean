@@ -2,7 +2,8 @@
 
 This is a phase-one source review of newly published upstream candidates.
 It does not import their namespaces, amend the shared DAG, or assert that the
-upstream geometric data exist. The Stress Lean source files are unchanged.
+upstream geometric data exist. This document preserves the initial source
+review; the later isolated proofs are recorded in `../Continuation.md`.
 The two responsible reviewers read the fixed upstream files, and the Stress
 lead independently read the Incidence coordinate interface, the Coefficients
 handoff and `compactKernelGap`. No upstream module was recompiled by this review.
@@ -65,10 +66,24 @@ and G04's full-rank held row construction. Actual-kernel C04/C05 statements
 follow that construction on the same `W`. The finite-window coupling step then
 preserves the relevant strict bounds for the actual positively coupled family.
 
-For Stress, the input is the smooth surjective held family together with the
-coupled named-row Gram floor. This does not require treating every additional
+For Stress, the input is the zero-coupling smooth surjective held family
+together with C05's zero-coupling named-row Gram floor. Stress first produces
+`A_pre` on the fixed-energy spheres; the later Pencil elections may perturb
+this within the same slow-variable sphere family to obtain the final `A₀`.
+After those elections, fix that same `A₀` and transport the actual held kernels,
+named rows and all relevant strict windows to one small positive coupling
+interval. Requiring those final coupled windows before constructing the
+Stress family would create a circular dependency. This corrects the earlier
+wording, as requested in Issue 1 comment `7416866110`.
+
+This does not require treating every additional
 changing-rank basic-image claim grouped into C05.4 as an already settled input
 or as a counterexample to the narrower Stress persistence problem.
+
+The order is `C05(0) → Stress(A_pre) → Pencil(final A₀) → simultaneous
+finite-window transfer of that A₀ → Installation`. Exact Schur-root equations
+require their own continuation theorem from transversality and inverse bounds;
+equality itself is not an open condition.
 
 The Incidence producer locates its first unclosed geometric implication at
 fixed-paper lines 361–365: sparse rank exclusion and one actual smooth scalar

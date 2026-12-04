@@ -1,0 +1,115 @@
+⚠ [1609/1640] Built CriticalEmbedding.Stress.Phase1.TopologyChecks (2.3s)
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:61:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:62:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedConditionOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:63:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedEvaluationOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:64:0: 'CriticalEmbedding.Stress.Phase1.compactPositiveFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+✖ [2394/2394] Building CriticalEmbedding.Stress.KernelPersistence (3.1s)
+warning: CriticalEmbedding/Stress/KernelPersistence.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelPersistence.lean: imports `Mathlib.Analysis.Normed.Operator.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelPersistence.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelPersistence.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/KernelPersistence.lean -o /workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/KernelPersistence.olean -i /workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/KernelPersistence.ilean -c /workspace/scratch/dbd4c92da167/repo/.lake/build/ir/CriticalEmbedding/Stress/KernelPersistence.c --setup /workspace/scratch/dbd4c92da167/repo/.lake/build/ir/CriticalEmbedding/Stress/KernelPersistence.setup.json --json
+warning: CriticalEmbedding/Stress/KernelPersistence.lean:37:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Stress/KernelPersistence.lean:45:33: Invalid field `clm_apply`: The environment does not contain `Continuous.clm_apply`, so it is not possible to project the field `clm_apply` from an expression
+  Continuous.comp hB hmark
+of type
+  Continuous[instTopologicalSpaceProd, _] (B ∘ fun a => (a.1, a.2.1))
+error: CriticalEmbedding/Stress/KernelPersistence.lean:36:34: unsolved goals
+P : Type u_1
+K : Type u_2
+S : Type u_3
+T : Type u_4
+E : Type u_5
+inst✝⁹ : TopologicalSpace P
+inst✝⁸ : TopologicalSpace K
+inst✝⁷ : CompactSpace K
+inst✝⁶ : NormedAddCommGroup S
+inst✝⁵ : NormedSpace ℝ S
+inst✝⁴ : FiniteDimensional ℝ S
+inst✝³ : NormedAddCommGroup T
+inst✝² : NormedSpace ℝ T
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+B : P × K → S →L[ℝ] T
+D : P × K → S →L[ℝ] E
+hB : Continuous[instTopologicalSpaceProd, _] B
+hD : Continuous[instTopologicalSpaceProd, _] D
+p₀ : P
+κ : ℝ
+hκ : 0 < κ
+h₀ : ∀ (k : K) (v : S), (B (p₀, k)) v = 0 → κ * ‖v‖ ^ 2 ≤ ‖(D (p₀, k)) v‖ ^ 2
+this : CompactSpace ↑(Metric.sphere 0 1) := isCompact_iff_compactSpace.mp (isCompact_sphere 0 1)
+O : Set (P × K × ↑(Metric.sphere 0 1)) := {a | (B (a.1, a.2.1)) ↑a.2.2 ≠ 0 ∨ κ / 2 < ‖(D (a.1, a.2.1)) ↑a.2.2‖ ^ 2}
+hmark : Continuous[instTopologicalSpaceProd, instTopologicalSpaceProd] fun a => (a.1, a.2.1)
+hvec : Continuous[instTopologicalSpaceProd, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] fun a => ↑a.2.2
+⊢ ∀ᶠ (p : P) in 𝓝 p₀, ∀ (k : K) (v : S), ‖v‖ = 1 → (B (p, k)) v = 0 → κ / 2 < ‖(D (p, k)) v‖ ^ 2
+error: CriticalEmbedding/Stress/KernelPersistence.lean:92:8: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `u` is a value of type
+  S
+error: CriticalEmbedding/Stress/KernelPersistence.lean:98:31: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖‖?x‖‖
+in the target expression
+  (‖‖v‖⁻¹‖ * ‖(D (p, k)) v‖) ^ 2 * ‖v‖ ^ 2 = ‖(D (p, k)) (‖v‖ • u)‖ ^ 2
+
+P : Type u_1
+K : Type u_2
+S : Type u_3
+T : Type u_4
+E : Type u_5
+inst✝⁹ : TopologicalSpace P
+inst✝⁸ : TopologicalSpace K
+inst✝⁷ : CompactSpace K
+inst✝⁶ : NormedAddCommGroup S
+inst✝⁵ : NormedSpace ℝ S
+inst✝⁴ : FiniteDimensional ℝ S
+inst✝³ : NormedAddCommGroup T
+inst✝² : NormedSpace ℝ T
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+B : P × K → S →L[ℝ] T
+D : P × K → S →L[ℝ] E
+hB : Continuous[instTopologicalSpaceProd, _] B
+hD : Continuous[instTopologicalSpaceProd, _] D
+p₀ : P
+κ : ℝ
+hκ : 0 < κ
+h₀ : ∀ (k : K) (v : S), (B (p₀, k)) v = 0 → κ * ‖v‖ ^ 2 ≤ ‖(D (p₀, k)) v‖ ^ 2
+p : P
+hp : ∀ (k : K) (v : S), ‖v‖ = 1 → (B (p, k)) v = 0 → κ / 2 < ‖(D (p, k)) v‖ ^ 2
+k : K
+v : S
+hker : (B (p, k)) v = 0
+hv : ¬v = 0
+hn : ‖v‖ ≠ 0
+u : S := ‖v‖⁻¹ • v
+hu : ‖u‖ = 1
+hBu : (B (p, k)) u = 0
+hscale : ‖v‖ • u = v
+hunit : κ / 2 ≤ ‖(D (p, k)) u‖ ^ 2
+⊢ (‖‖v‖⁻¹‖ * ‖(D (p, k)) v‖) ^ 2 * ‖v‖ ^ 2 = ‖(D (p, k)) (‖v‖ • u)‖ ^ 2
+info: CriticalEmbedding/Stress/KernelPersistence.lean:116:0: 'CriticalEmbedding.Stress.kernel_unit_floor_persists' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/KernelPersistence.lean:117:0: 'CriticalEmbedding.Stress.kernel_norm_floor_persists' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/KernelPersistence.lean:118:0: 'CriticalEmbedding.Stress.exists_kernel_floor_interval' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Stress.KernelPersistence
+error: build failed

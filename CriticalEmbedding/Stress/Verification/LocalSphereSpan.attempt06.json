@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T20:32:30.263574+00:00",
+  "base_sha": "df343ac9b44a6fa1f4fa945135abcc748b3e87dc",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.LocalSphereSpan"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/LocalSphereSpan.lean",
+  "source_sha256": "8e36367e4af5980c421ab2a650d8222e72a3ed71316f605fa96bca81dbddb3df",
+  "source_git_blob": "46c959389040a66d3b68f07d85d4880934bfb6c0",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 44.491,
+  "log_sha256": "7155d18c9b632e834f15e566b4ea603237863e5fbabd33cc25b6f6ccc140b80a"
+}

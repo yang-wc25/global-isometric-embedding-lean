@@ -1,0 +1,73 @@
+⚠ [2482/2499] Replayed CriticalEmbedding.Stress.SphereEvaluation
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.LinearAlgebra.Dimension.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.LinearAlgebra.LinearIndependent.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.LinearAlgebra.Basis.VectorSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.LinearAlgebra.StdBasis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:212:0: 'CriticalEmbedding.Stress.exists_tensor_sum_of_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:213:0: 'CriticalEmbedding.Stress.exists_compression_tangent_of_gram_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:214:0: 'CriticalEmbedding.Stress.coefficient_readings_on_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:215:0: 'CriticalEmbedding.Stress.coefficientRadial_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:216:0: 'CriticalEmbedding.Stress.exists_nonzero_on_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:217:0: 'CriticalEmbedding.Stress.exists_tangent_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:218:0: 'CriticalEmbedding.Stress.exists_tangent_evaluations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:219:0: 'CriticalEmbedding.Stress.exists_fourColumn_double_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2552/2560] Replayed CriticalEmbedding.Stress.SpherePaths
+warning: CriticalEmbedding/Stress/SpherePaths.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SpherePaths.lean: imports `Mathlib.Analysis.Calculus.Deriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SpherePaths.lean: imports `Mathlib.Analysis.Calculus.Deriv.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SpherePaths.lean: imports `Mathlib.Analysis.Calculus.Deriv.Inv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SpherePaths.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/SpherePaths.lean:140:0: 'CriticalEmbedding.Stress.columnEnergy_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SpherePaths.lean:141:0: 'CriticalEmbedding.Stress.energyRadiusFactor_normalizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SpherePaths.lean:142:0: 'CriticalEmbedding.Stress.columnSpherePath_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SpherePaths.lean:143:0: 'CriticalEmbedding.Stress.coefficientSpherePath_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SpherePaths.lean:144:0: 'CriticalEmbedding.Stress.coefficientSpherePath_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SpherePaths.lean:145:0: 'CriticalEmbedding.Stress.coefficientSpherePath_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SpherePaths.lean:146:0: 'CriticalEmbedding.Stress.coefficientSpherePath_contDiff_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2591/2592] Replayed CriticalEmbedding.Stress.LocalSphereVariations
+warning: CriticalEmbedding/Stress/LocalSphereVariations.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/LocalSphereVariations.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.InnerProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/LocalSphereVariations.lean:160:0: 'CriticalEmbedding.Stress.exists_ball_supported_coefficient_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereVariations.lean:161:0: 'CriticalEmbedding.Stress.supportedCoefficientTangent_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereVariations.lean:162:0: 'CriticalEmbedding.Stress.supportedCoefficientPath_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereVariations.lean:163:0: 'CriticalEmbedding.Stress.supportedCoefficientPath_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereVariations.lean:164:0: 'CriticalEmbedding.Stress.supportedCoefficientPath_eq_of_cutoff_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereVariations.lean:165:0: 'CriticalEmbedding.Stress.supportedCoefficientPath_changed_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereVariations.lean:166:0: 'CriticalEmbedding.Stress.supportedCoefficientPath_center_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereVariations.lean:167:0: 'CriticalEmbedding.Stress.supportedCoefficientTangent_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereVariations.lean:168:0: 'CriticalEmbedding.Stress.supportedCoefficientPath_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereVariations.lean:169:0: 'CriticalEmbedding.Stress.supportedCoefficientPath_columns_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2592/2592] Built CriticalEmbedding.Stress.LocalSphereSpan (35s)
+warning: CriticalEmbedding/Stress/LocalSphereSpan.lean: imports `Mathlib.LinearAlgebra.Dimension.Free` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/LocalSphereSpan.lean:169:0: 'CriticalEmbedding.Stress.exists_finite_ball_sphere_spray' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereSpan.lean:170:0: 'CriticalEmbedding.Stress.chartTangentProjection_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereSpan.lean:171:0: 'CriticalEmbedding.Stress.chartTangentProjection_fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereSpan.lean:172:0: 'CriticalEmbedding.Stress.chartParameterTangent_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereSpan.lean:173:0: 'CriticalEmbedding.Stress.chartParameterTangent_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereSpan.lean:174:0: 'CriticalEmbedding.Stress.chartParameterTangent_realizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereSpan.lean:175:0: 'CriticalEmbedding.Stress.chartSphereSpray_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereSpan.lean:176:0: 'CriticalEmbedding.Stress.chartSphereSpray_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereSpan.lean:177:0: 'CriticalEmbedding.Stress.chartSphereSpray_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereSpan.lean:178:0: 'CriticalEmbedding.Stress.chartSphereSpray_eq_of_cutoff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereSpan.lean:179:0: 'CriticalEmbedding.Stress.chartSphereSpray_realizes_all_readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/LocalSphereSpan.lean:180:0: 'CriticalEmbedding.Stress.chartSphereSpray_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2592 jobs).

@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T20:31:45.772236+00:00",
+  "base_sha": "df343ac9b44a6fa1f4fa945135abcc748b3e87dc",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.MovingKernelAdjointFloor"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/MovingKernelAdjointFloor.lean",
+  "source_sha256": "37ed1f53a03404ae452a668ffbba9cc8f1330b2022c850b93f18f6e6d10243d8",
+  "source_git_blob": "6e25dad035087ec80e200d50defa3221da63591a",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 29.202,
+  "log_sha256": "5a15ea473a4e26a159a3fff9f996b816f8d309de599daffbbbaf8fdfe098a14a"
+}

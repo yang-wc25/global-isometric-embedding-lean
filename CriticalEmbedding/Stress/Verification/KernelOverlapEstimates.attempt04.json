@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T20:17:39.469330+00:00",
+  "base_sha": "2734904cf1c66bfe4403bc1f542aadd75517e29f",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.KernelOverlapEstimates"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/KernelOverlapEstimates.lean",
+  "source_sha256": "2e3c231a7f45c2660873365d566382c3eeb66eb082d987daaa6059a7915454a9",
+  "source_git_blob": "b2a2dfb78d0770e4bb9b3e2b5dd2da8b2008f7f6",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 9.284,
+  "log_sha256": "372ba4b3dd07bc7a089563bf8b51366168c22a5662a57ae21e9a1bc784e74110"
+}

@@ -8,14 +8,22 @@ Use the manifold, given metric, stress and Euclidean bundle conventions of F02�
 
 | Data schematically typed over the stated bases | Geometric identification and required upstream evidence |
 |---|---|
-| `held : (z : Z) → V z.1.1 →ₗ[ℝ] (Fin q → ℝ)` | The actual named held measurements, smooth as a bundle map and onto at every mark. R04 names the slots; the raw Coefficients tests precede G04's construction of the same full-rank held row family. C05 then proves masked-row conclusions on its actual kernel. The final coupled family requires the finite strict-window persistence step. Their count is `q = (n-1)*(n-2)/2` on the absolute tail. |
+| `held : (z : Z) → V z.1.1 →ₗ[ℝ] (Fin q → ℝ)` | The zero-coupling actual named held measurements, smooth as a bundle map and onto at every mark. R04 names the slots; the raw Coefficients tests precede G04's construction of the same full-rank held row family. C05(0) proves masked-row conclusions on this actual kernel. Stress and the subsequent Pencil elections precede transfer to small positive coupling, with the final elected `A₀` held fixed. Their count is `q = (n-1)*(n-2)/2` on the absolute tail. |
 | `W z := LinearMap.ker (held z)` | This is the moving fiber of rank `w = 2*n - 1`. A smooth subbundle structure with smooth inclusion and projection follows only after a local constant-rank proof. F04 must identify the model metric and transition maps. |
 | `E : M → Type _`, `Module.finrank ℝ (E x) = n-1` | R04's remaining Euclidean bundle is pulled back along both projections. All formulas are fiberwise, including through nontrivial transitions. Set `h := n - 1`. |
-| `row : (z : Z) → I → V z.1.1 →ₗ[ℝ] ℝ`; `t z i := (row z i).domRestrict (held z).ker` | C05's actual masked squares with smooth dependence on all of `z`. For every `z` and `s : Finset I` of card `k = (31*n + 9)/10`, require `Submodule.span ℝ ((t z) '' (s : Set I)) = ⊤`. An individual zero mask gives a zero row. |
+| `row : (z : Z) → I → V z.1.1 →ₗ[ℝ] ℝ`; `t z i := (row z i).domRestrict (held z).ker` | C05(0)'s actual masked squares with smooth dependence on all of `z`. For every `z` and `s : Finset I` of card `k = (31*n + 9)/10`, require `Submodule.span ℝ ((t z) '' (s : Set I)) = ⊤`. An individual zero mask gives a zero row. The later coupled rows are restricted to their own actual coupled held kernel. |
 | `b : I → Fin p → ℤ`; `angle i θ := ∑ a, (b i a) • θ a` | C03/C05 give `p = n / 20`, at least `k` nonzero row evaluations on each nonzero real tangent, and at least `ℓ` distinct readings between two distinct torus points. At a second mark the relevant `t` rows live on that mark's own `W`. |
 | `R : Y → I → ℝ`; `r : I → Real.Angle → D` | Positive smooth radii in orthonormal energy coordinates. The geometric inputs give a fixed invertible real change of the four first/second harmonic evaluations, applied also to their derivatives. The physical radii inherit their prescribed energies from lines 1971–1989. |
 
 An absolute threshold precedes M, its independent smooth metric, and all compactness margins. Section 5's output is used by SignedPencils at lines 1567–1579 and by Installation at 1971ff. The threshold and these common data must remain compatible with Theorem 1 at lines 21–23 and 3719–3720.
+
+The initial section `A_pre` need not equal the final Pencil-elected `A₀`.
+Both belong to the same prescribed-energy slow-field family. After the final
+election, the persistence quantifier is `∃ A₀, ∃ δ > 0, ∀ ε ∈ (0, δ), ...`
+with that same `A₀`; it is not an election of a new coefficient field for each
+coupling. The isolated continuation files prove the actual-kernel persistence
+and pointwise sphere-variation steps listed in `../Continuation.md`. They do
+not supply the missing initial global section.
 
 The precise alignment with the subsequently published Incidence and Coefficients
 packages is in [UpstreamAlignment.md](UpstreamAlignment.md). The relation kernel
@@ -61,7 +69,7 @@ Proposed conclusion, under exactly the geometric input and absolute integer tail
 
 ## Internal statements needed to inhabit S01
 
-The initial S01 statement (lines 1489–1494) describes the final election. Its proof uses S02–S04. To avoid a circular import, split off only the fiber formulas/hypotheses of S01 before S02 and expose the existence conclusion after S04.
+The initial S01 statement (lines 1489–1494) describes the preliminary field delivered by Stress. Its proof uses S02–S04. To avoid a circular import, split off only the fiber formulas/hypotheses of S01 before S02 and expose the existence conclusion after S04.
 
 | Node and TeX | Typed statement proposed for the proof files | Unresolved construction |
 |---|---|---|
@@ -70,7 +78,7 @@ The initial S01 statement (lines 1489–1494) describes the final election. Its 
 | S04, 1537–1559 | Construct one finite Fourier degree for the entire compact base and a smooth enlarged good endpoint section. For the open good-path lift space `O ⊆ Y × X`, obtain `∃ f : C(Y, X), ∀ y, (y, f y) ∈ O`. Extract the true `u(0)=0` coefficients and prove the S01 conclusion, with both floors retained after smoothing and energy normalization. | Cancel the common trivial summands over the whole marked base, produce an epimorphism, approximate it on the angle torus, select paths with moving equations over `Y`, and smooth in `E` through the boundary. A collection of pointwise path choices does not have the required section type. |
 | S04 variation → P01, 1561, 1577–1579 | For each fixed `z`, the vertical linearization `dA ↦ ∑ i, (t z i).smulRight (dA i (r i (angle i z.2)))` is onto `W z →ₗ[ℝ] E z.1.1` on the product of Hilbert–Schmidt tangent hyperplanes. The map on `ker C` is `−(C restricted to (ker C)ᗮ)⁻¹ ∘ dC restricted to ker C`. | Realize tangent variations by local supported skew rotations depending on the slow variable. P01 additionally uses simultaneous value and angular-derivative readings at a **single** mark, supplied by the rank-three two-column argument. One common finite smooth perturbation family must realize pointwise submersivity everywhere. |
 
-For the homotopy target, n-connected means nonempty and every continuous map of the unit j-sphere extends over its unit (j+1)-ball for 0 ≤ j ≤ n. This spelling includes path connectivity at j = 0. Fejér approximation is fiberwise in the fixed vector space `Hom(V x,E x)` at each slow point. The next section must consume the same smooth `A`, actual measured `W`, bundle `E`, and integer characters.
+For the homotopy target, n-connected means nonempty and every continuous map of the unit j-sphere extends over its unit (j+1)-ball for 0 ≤ j ≤ n. This spelling includes path connectivity at j = 0. Fejér approximation is fiberwise in the fixed vector space `Hom(V x,E x)` at each slow point. Pencil receives this preliminary `A_pre`, actual measured `W`, bundle `E`, and original integer characters. Its permitted perturbation elects `A₀` within that same slow-variable fixed-energy family, retaining the Stress open conditions. Subsequent coupling holds `A₀` fixed.
 
 ## Minimal declaration check
 

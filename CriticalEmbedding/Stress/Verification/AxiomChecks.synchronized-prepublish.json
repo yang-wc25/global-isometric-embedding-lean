@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T20:36:39.680332+00:00",
+  "base_sha": "b35920652df7a16868f84d9b1f358a2be19795d9",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.AxiomChecks"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/AxiomChecks.lean",
+  "source_sha256": "0dd3db70e4fa61f15b4dc0b6f1f3a4e0c5b71eb65d0f61710aa7e95318e05f2c",
+  "source_git_blob": "2a010b0c5960ef0ee56a5c76024527062693a681",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 19.03,
+  "log_sha256": "dc6da04640334a37e8369a7f65889eb950f589e0d6daee0f578d1da7430f4dfe"
+}

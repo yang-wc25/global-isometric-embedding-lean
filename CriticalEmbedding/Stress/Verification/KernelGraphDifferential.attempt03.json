@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T20:22:27.277915+00:00",
+  "base_sha": "2734904cf1c66bfe4403bc1f542aadd75517e29f",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.KernelGraphDifferential"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/KernelGraphDifferential.lean",
+  "source_sha256": "65091e0f0557a963a9f62fa2ae02e1e767da07fd20f286279efdccd1de498f3d",
+  "source_git_blob": "5e6eaa1776828dd81929d87030755f057a9ec2b7",
+  "source_unchanged": true,
+  "exit_status": 1,
+  "elapsed_seconds": 12.417,
+  "log_sha256": "8c44ce76b032e646f624c5d12d07bd4deca67a72215df55e89c8873abc1e822e"
+}

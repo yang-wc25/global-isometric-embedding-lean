@@ -1,0 +1,17 @@
+CriticalEmbedding/Stress/KernelGraphDifferential.lean:27:8: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Stress.markedCompression_apply`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Stress/KernelGraphDifferential.lean:35:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Stress.row_sum_hasDerivAt`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.Stress.row_sum_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.eventually_kernel_graph_range_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.exists_fixedEnergy_kernel_graph_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

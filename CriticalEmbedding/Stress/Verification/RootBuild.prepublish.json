@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-04T20:40:38.625336+00:00",
+  "base_sha": "49ec7818c12d39b8daed48c854fc9d4acdd0cf43",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "exit_status": 0,
+  "elapsed_seconds": 12.675,
+  "log_sha256": "fc26ae7b308a71340754e0d8b8723a4950480c41ad9f69ccb4f9933f24ab1e27",
+  "scope": "Default public root target only; not a proof of Theorem 1 and not an import of private Stress continuation leaves."
+}

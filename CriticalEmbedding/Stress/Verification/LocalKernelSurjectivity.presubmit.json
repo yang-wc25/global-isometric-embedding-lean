@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-12-04T20:23:38.655827+00:00",
+  "base_sha": "63c2e913b473876c1bbf22be22d35852e18e70cf",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/Stress/LocalKernelSurjectivity.lean"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/LocalKernelSurjectivity.lean",
+  "source_sha256": "67ef7b2e7916d39f1687574aba610a07269b4e24f013166ca687e26cbfdd99cb",
+  "source_git_blob": "4a3416cd5ea91847e25c9c3e2b04d0b9f2e4b840",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 6.451,
+  "log_sha256": "03e92a1589327ef3f6acd4edacb89038976e7d298e3666cc242b0593192801d6"
+}

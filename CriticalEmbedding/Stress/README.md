@@ -1,7 +1,8 @@
-# Stress: first-stage interfaces and proof obligations
+# Stress: interfaces, actual-kernel proofs and remaining obligations
 
 This is window 5's submission for `CriticalEmbedding/Stress/`. It is a first-stage
-blueprint and verification package. The fixed-energy epimorphism and the global
+blueprint with subsequent isolated Lean proofs and verification receipts.
+The fixed-energy epimorphism and the global
 prescribed-metric theorem have **not** been proved in Lean. No shared project
 entry point imports these candidate interfaces or isolated checks.
 
@@ -24,6 +25,8 @@ and its [follow-up](https://github.com/yang-wc25/global-isometric-embedding-lean
 
 | File | Purpose |
 | --- | --- |
+| [Continuation.md](Continuation.md) | Actual-kernel, same-coefficient, local and overlap proofs, exact receipts and the first still-unclosed geometric node. |
+| [Verification](Verification) | Raw successful and failed compiler attempts for the continuation, independent review and a serial reproducible checker. Historical failed logs are not proof certificates. |
 | [Phase1/Nodes.json](Phase1/Nodes.json) | 29 nodes, exact source intervals, prerequisite edges, proposed signatures and proof status. The local graph is acyclic. |
 | [Phase1/Proofs.md](Phase1/Proofs.md) | Mathematical proofs of the finite-dimensional leaves and the complete dependency chain, including the two branches before the final coefficient section. |
 | [Phase1/Interfaces.lean.md](Phase1/Interfaces.lean.md) | Proposed moving-bundle, homotopy-fiber and smooth-section signatures. The higher geometric types remain unelaborated pending the public interface freeze. |
@@ -45,7 +48,7 @@ and the compression formula precede S02.
 
 ```mermaid
 flowchart TD
-  Input["F04/R04/G04/C03/C05: actual data"] --> Incidence["S02: marked incidence"]
+  Input["F04/R04/G04/C03/C05(0): actual data"] --> Incidence["S02: marked incidence"]
   Incidence --> Comparison["S03: normal and homotopy comparison"]
   Input --> Endpoint["S04a: enlarged endpoint"]
   Comparison --> Paths["S04b: paths and smoothing"]
@@ -65,8 +68,13 @@ and enlarged-endpoint branches. Only the coordinator may change the public DAG.
 - G04 supplies a smooth epimorphism from the actual stress bundle to a **named
   trivial** rank-`q` bundle on the whole marked base. Its actual kernel has rank
   `w = 2*n - 1`; rank alone is insufficient for the stable splitting.
-- C05 supplies spanning for every specified `k`-element list of **named** rows,
+- C05(0) supplies spanning for every specified `k`-element list of **named** rows,
   including zero masks. The second-angle count is on the second marked fiber.
+- Stress supplies an initial zero-coupling section `A_pre`. Pencil may change
+  it within the same slow-variable, fixed-energy family to its final `A₀`.
+  Only then is that same `A₀` held fixed while one small coupling interval
+  preserves all finite strict windows. Final coupled windows are not inputs
+  to the construction of `A_pre` or its permitted variations.
 - C03 supplies both real tangent detection and integral detection of distinct
   torus points. Real full spark alone does not detect torsion differences.
 - The coefficients are one field `A_i(y)` over `Y = M × [0,1]`, while the rows
@@ -110,5 +118,6 @@ be included via the non-simple-root condition, as in the manuscript.
 For freezing, the coordinator needs to approve the stress/energy conventions,
 the actual moving-kernel input signature, the corrected two-branch dependency
 order, and the shared representations of local systems and relative topology.
-Until that review, this folder remains an isolated first-stage package. Its
-checked fragments do not establish S01, S02, S03, S04, or Theorem 1.
+Until that review, this folder remains isolated from the public entry. Actual
+independent proofs continue in this path. Its checked fragments do not yet
+establish S01, S02, S03, S04, or Theorem 1.

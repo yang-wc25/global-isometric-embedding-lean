@@ -1,0 +1,138 @@
+⚠ [2483/2487] Replayed CriticalEmbedding.Stress.Phase1.FiberInterface
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Algebra.Module.LinearMap.End` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Algebra.Module.Submodule.Ker` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/Phase1/FiberInterface.lean:60:0: 'CriticalEmbedding.Stress.Phase1.restrictedRow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/FiberInterface.lean:61:0: 'CriticalEmbedding.Stress.Phase1.compression_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/FiberInterface.lean:62:0: 'CriticalEmbedding.Stress.Phase1.mem_signedKernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2484/2487] Replayed CriticalEmbedding.Stress.KernelSurjectivity
+warning: CriticalEmbedding/Stress/KernelSurjectivity.lean: imports `Mathlib.Algebra.Module.LinearMap.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/KernelSurjectivity.lean:85:0: 'CriticalEmbedding.Stress.surjective_prod_iff_held_kernel' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Stress/KernelSurjectivity.lean:86:0: 'CriticalEmbedding.Stress.ambientCompression_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/KernelSurjectivity.lean:87:0: 'CriticalEmbedding.Stress.surjective_held_ambientCompression_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2487/2487] Building CriticalEmbedding.Stress.KernelSurjectivityPersistence (7.1s)
+warning: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean: imports `Mathlib.Analysis.Normed.Operator.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean -o /workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/KernelSurjectivityPersistence.olean -i /workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/KernelSurjectivityPersistence.ilean -c /workspace/scratch/dbd4c92da167/repo/.lake/build/ir/CriticalEmbedding/Stress/KernelSurjectivityPersistence.c --setup /workspace/scratch/dbd4c92da167/repo/.lake/build/ir/CriticalEmbedding/Stress/KernelSurjectivityPersistence.setup.json --json
+error: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:80:47: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (B z).toLinearMap
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:81:59: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (row z i).toLinearMap
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:82:50: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  z.2
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:83:52: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  z.2
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+error: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:97:69: elaboration function for `_private.CriticalEmbedding.Stress.KernelSurjectivityPersistence.0.CriticalEmbedding.Stress.termSlowAt` has not been implemented
+  slowAt
+error: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:99:60: elaboration function for `_private.CriticalEmbedding.Stress.KernelSurjectivityPersistence.0.CriticalEmbedding.Stress.termSlowAt` has not been implemented
+  slowAt
+error: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:106:23: Application type mismatch: The argument
+  ContinuousAt.comp ?m.281 (Continuous.continuousAt continuous_snd)
+has type
+  ContinuousAt (?m.280 ∘ Prod.snd) ?m.291
+but is expected to have type
+  ContinuousAt (fun b => v b.2 i) (0, k)
+in the application
+  ContinuousAt.clm_apply hr (ContinuousAt.comp ?m.281 (Continuous.continuousAt continuous_snd))
+error: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:108:48: elaboration function for `_private.CriticalEmbedding.Stress.KernelSurjectivityPersistence.0.CriticalEmbedding.Stress.termSlowAt` has not been implemented
+  slowAt
+warning: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:111:6: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+error: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:108:60: unsolved goals
+S : Type u_1
+inst✝⁷ : NormedAddCommGroup S
+inst✝⁶ : NormedSpace ℝ S
+K : Type u_4
+E : Type u_5
+inst✝⁵ : TopologicalSpace K
+inst✝⁴ : CompactSpace K
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : FiniteDimensional ℝ E
+Y : Type u_6
+ι : Type u_7
+inst✝ : Fintype ι
+q : ℕ
+slow : K → Y
+B : ℝ × K → S →L[ℝ] Fin q → ℝ
+row : ℝ × K → ι → S →L[ℝ] ℝ
+A₀ : Y → ι → EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] E
+angle : K → ι → Real.Angle
+r : ι → Real.Angle → EuclideanSpace ℝ (Fin 4)
+hB : ∀ (k : K), ContinuousAt B (0, k)
+hrow : ∀ (k : K) (i : ι), ContinuousAt (fun z => row z i) (0, k)
+hvalue : ∀ (k : K) (i : ι), ContinuousAt (fun j => (A₀ (slow j) i) (r i (angle j i))) k
+h₀ : ∀ (k : K), Function.Surjective ⇑(B (0, k)) ∧ Function.Surjective ?m.85
+v : K → ι → E := fun k i => (A₀ (slow k) i) (r i (angle k i))
+C : ℝ × K → S →L[ℝ] E := fun z => ∑ i, (row z i).smulRight (v z.2 i)
+hC : ∀ (k : K), ContinuousAt C (0, k)
+z : ℝ × K
+Q : ↥(↑(B z)).ker
+⊢ ∑ i, (row z i) ↑Q • (A₀ (slow z.2) i) (r i (angle z.2 i)) = sorry Q
+error: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:116:2: Tactic `generalize` failed: result is not type correct
+  (∃ ε > 0,
+      ∀ ⦃y : ℝ⦄,
+        dist y 0 < ε →
+          ∀ (k : K),
+            Function.Surjective ⇑(B (y, k)) ∧ Function.Surjective ⇑((↑(C (y, k))).domRestrict (↑(B (y, k))).ker)) →
+    ∃ δ, 0 < δ ∧ ∀ (ε : ℝ), |ε| < δ → ∀ (k : K), Function.Surjective ⇑(B (ε, k)) ∧ Function.Surjective ?m.107
+
+S : Type u_1
+inst✝⁷ : NormedAddCommGroup S
+inst✝⁶ : NormedSpace ℝ S
+K : Type u_4
+E : Type u_5
+inst✝⁵ : TopologicalSpace K
+inst✝⁴ : CompactSpace K
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : FiniteDimensional ℝ E
+Y : Type u_6
+ι : Type u_7
+inst✝ : Fintype ι
+q : ℕ
+slow : K → Y
+B : ℝ × K → S →L[ℝ] Fin q → ℝ
+row : ℝ × K → ι → S →L[ℝ] ℝ
+A₀ : Y → ι → EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] E
+angle : K → ι → Real.Angle
+r : ι → Real.Angle → EuclideanSpace ℝ (Fin 4)
+hB : ∀ (k : K), ContinuousAt B (0, k)
+hrow : ∀ (k : K) (i : ι), ContinuousAt (fun z => row z i) (0, k)
+hvalue : ∀ (k : K) (i : ι), ContinuousAt (fun j => (A₀ (slow j) i) (r i (angle j i))) k
+h₀ : ∀ (k : K), Function.Surjective ⇑(B (0, k)) ∧ Function.Surjective ?m.85
+v : K → ι → E := fun k i => (A₀ (slow k) i) (r i (angle k i))
+C : ℝ × K → S →L[ℝ] E := fun z => ∑ i, (row z i).smulRight (v z.2 i)
+hC : ∀ (k : K), ContinuousAt C (0, k)
+hrestrict : ∀ (z : ℝ × K), (↑(C z)).domRestrict (↑(B z)).ker = sorry
+hinit : ∀ (k : K), Function.Surjective ⇑(B (0, k)) ∧ Function.Surjective ⇑((↑(C (0, k))).domRestrict (↑(B (0, k))).ker)
+⊢ ∃ δ, 0 < δ ∧ ∀ (ε : ℝ), |ε| < δ → ∀ (k : K), Function.Surjective ⇑(B (ε, k)) ∧ Function.Surjective ?m.107
+warning: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:111:74: This simp argument is unused:
+  Phase1.compression_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [C, v, LinearMap.domRestrict_apply, ContinuousLinearMap.coe_coe, ContinuousLinearMap.sum_apply,
+    ContinuousLinearMap.smulRight_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:126:0: 'CriticalEmbedding.Stress.isOpen_surjective_finite_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:127:0: 'CriticalEmbedding.Stress.eventually_surjective_on_held_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+error: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:128:14: Unknown constant `exists_interval_surjective_same_compression`
+Some required targets logged failures:
+- CriticalEmbedding.Stress.KernelSurjectivityPersistence
+error: build failed
