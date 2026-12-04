@@ -1,0 +1,160 @@
+{
+  "code_commit": "ad2fb41de8064a1d616b522da573d1b0b495a679",
+  "parent": [
+    "be6b16f83b173e95ffd2b25a2a9f6f7817352429"
+  ],
+  "tree": "f3b2a2709868e84f6f150542d162f952fad6b5a6",
+  "update": {
+    "expected_sha": "be6b16f83b173e95ffd2b25a2a9f6f7817352429",
+    "force": false,
+    "observed_head": "ad2fb41de8064a1d616b522da573d1b0b495a679"
+  },
+  "changed_paths_only_owned": true,
+  "readback_count": 24,
+  "files": [
+    {
+      "path": "CriticalEmbedding/Installation/AlgebraAudit.lean",
+      "expected_blob": "bbe35d95b72e4d79680c352cdcfecfa4a007548e",
+      "remote_blob": "bbe35d95b72e4d79680c352cdcfecfa4a007548e",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Audit.md",
+      "expected_blob": "b21ef0c9a3ddf90be0f1517a958fdc5d53cd9d47",
+      "remote_blob": "b21ef0c9a3ddf90be0f1517a958fdc5d53cd9d47",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Blueprint.md",
+      "expected_blob": "9f09e4f288deff3d35fe829974c90304f8642491",
+      "remote_blob": "9f09e4f288deff3d35fe829974c90304f8642491",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Bridges.lean",
+      "expected_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "remote_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Candidates.lean",
+      "expected_blob": "e0f06d60ca6fe10838f7c83a92eb1c5a5b041a50",
+      "remote_blob": "e0f06d60ca6fe10838f7c83a92eb1c5a5b041a50",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Checks.lean",
+      "expected_blob": "47189d059d17070ea23432b311397bc40bebbc7f",
+      "remote_blob": "47189d059d17070ea23432b311397bc40bebbc7f",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/IdentityAudit.lean",
+      "expected_blob": "1c448decbbeefd7ea126c51167069d8d22aff833",
+      "remote_blob": "1c448decbbeefd7ea126c51167069d8d22aff833",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/MetricAudit.lean",
+      "expected_blob": "761fe38170ea04537e4ceaee2ca75964a2805d18",
+      "remote_blob": "761fe38170ea04537e4ceaee2ca75964a2805d18",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/README.md",
+      "expected_blob": "28e0f3a06ba8ff3df4b7a0bbff4dc91a7b32fc9f",
+      "remote_blob": "28e0f3a06ba8ff3df4b7a0bbff4dc91a7b32fc9f",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Reuse.md",
+      "expected_blob": "5d59e3fbccc876d60c6cb58f7c06d748d62e8108",
+      "remote_blob": "5d59e3fbccc876d60c6cb58f7c06d748d62e8108",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/algebra-audit.txt",
+      "expected_blob": "84d16243f7922d78f887c8b834e9f1c36e840bad",
+      "remote_blob": "84d16243f7922d78f887c8b834e9f1c36e840bad",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/files-before-publish.json",
+      "expected_blob": "6665fb0ddd195bff10d03b1671685fc004a67d17",
+      "remote_blob": "6665fb0ddd195bff10d03b1671685fc004a67d17",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/files-before-publish.log",
+      "expected_blob": "8e072bf2b38fb04af994b5864c6c9c5fd68717b8",
+      "remote_blob": "8e072bf2b38fb04af994b5864c6c9c5fd68717b8",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/identity-audit.txt",
+      "expected_blob": "d87d70a2ea127f1ceea709990663c532489765e2",
+      "remote_blob": "d87d70a2ea127f1ceea709990663c532489765e2",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/lake-build-current-main.log",
+      "expected_blob": "c6e86966788d9e016cea72c388e3cdc702d6c0d2",
+      "remote_blob": "c6e86966788d9e016cea72c388e3cdc702d6c0d2",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/lake-build-initial.log",
+      "expected_blob": "2137a2b82cd3756a9eb445aeb46f69f03b685510",
+      "remote_blob": "2137a2b82cd3756a9eb445aeb46f69f03b685510",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/lake-build-prepublish-main.log",
+      "expected_blob": "72de0d6ffe8a3b57390be09a25099dd08d58ff3b",
+      "remote_blob": "72de0d6ffe8a3b57390be09a25099dd08d58ff3b",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/lake-build-rebase.log",
+      "expected_blob": "a1afb43b84572f14a378d9fe97ec046363344536",
+      "remote_blob": "a1afb43b84572f14a378d9fe97ec046363344536",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/lake-build-synced.log",
+      "expected_blob": "0e5d8259c046f00911e89aab763e15cef3d8fa73",
+      "remote_blob": "0e5d8259c046f00911e89aab763e15cef3d8fa73",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/metric-audit-initial.log",
+      "expected_blob": "8db8e5b23a641e8db78ab504ca9dfaaf8d8ec59b",
+      "remote_blob": "8db8e5b23a641e8db78ab504ca9dfaaf8d8ec59b",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/real-algebra-instances.log",
+      "expected_blob": "e60d00f9034b275323782e8bc15ecb13a27cab72",
+      "remote_blob": "e60d00f9034b275323782e8bc15ecb13a27cab72",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/source-audit.json",
+      "expected_blob": "f9fd522e50cca0d2db8dafb64b512755720121c8",
+      "remote_blob": "f9fd522e50cca0d2db8dafb64b512755720121c8",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/subgraph-check.json",
+      "expected_blob": "081e6c0febff0e97dedfdd17cf15e196bedbc454",
+      "remote_blob": "081e6c0febff0e97dedfdd17cf15e196bedbc454",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/subgraph.json",
+      "expected_blob": "94a0144fefcb49f0019b0550243dac26c79b684d",
+      "remote_blob": "94a0144fefcb49f0019b0550243dac26c79b684d",
+      "content_equal": true
+    }
+  ]
+}

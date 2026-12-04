@@ -1,0 +1,114 @@
+SOURCE COMMIT: ad2fb41de8064a1d616b522da573d1b0b495a679
+All 24 published files independently fetched; content and Git blob match.
+LEAN_NUM_THREADS=1; all jobs serialized.
+
+CHECK: root lake build
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "build", "--fail-fast"]
+EXIT: 0
+⚠ [2564/2577] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2608] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2608 jobs).
+
+
+CHECK: CriticalEmbedding/Installation/Candidates.lean
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "env", "lean", "-j1", "-o", ".lake/build/lib/lean/CriticalEmbedding/Installation/Candidates.olean", "CriticalEmbedding/Installation/Candidates.lean"]
+EXIT: 0
+
+
+CHECK: CriticalEmbedding/Installation/AlgebraAudit.lean
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "env", "lean", "-j1", "-o", ".lake/build/lib/lean/CriticalEmbedding/Installation/AlgebraAudit.olean", "CriticalEmbedding/Installation/AlgebraAudit.lean"]
+EXIT: 0
+
+
+CHECK: CriticalEmbedding/Installation/MetricAudit.lean
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "env", "lean", "-j1", "-o", ".lake/build/lib/lean/CriticalEmbedding/Installation/MetricAudit.olean", "CriticalEmbedding/Installation/MetricAudit.lean"]
+EXIT: 0
+'CriticalEmbedding.Installation.MetricAudit.stageSum_mul_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.finite_metric_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.weighted_original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+CHECK: CriticalEmbedding/Installation/IdentityAudit.lean
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "env", "lean", "-j1", "-o", ".lake/build/lib/lean/CriticalEmbedding/Installation/IdentityAudit.olean", "CriticalEmbedding/Installation/IdentityAudit.lean"]
+EXIT: 0
+'CriticalEmbedding.Installation.IdentityAudit.terminalIdentity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+CHECK: CriticalEmbedding/Installation/Bridges.lean
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "env", "lean", "-j1", "-o", ".lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean", "CriticalEmbedding/Installation/Bridges.lean"]
+EXIT: 0
+
+
+CHECK: CriticalEmbedding/Installation/Checks.lean
+COMMAND: ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake", "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json", "--no-cache", "env", "lean", "-j1", "-o", ".lake/build/lib/lean/CriticalEmbedding/Installation/Checks.olean", "CriticalEmbedding/Installation/Checks.lean"]
+EXIT: 0
+Field.toGrindField.toCommRing
+Field.toGrindField
+CriticalEmbedding.Installation.WeightedJetBound.{u_1, u_2} {X : Type u_1} {V : Type u_2} [NormedAddCommGroup X]
+  [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V] (k : ℕ) (r : { s // 0 < s }) (U : Set X) (f : X → V)
+  (B : ℝ) : Prop
+CriticalEmbedding.Installation.nativePosition.{u_1, u_2} {X : Type u_1} {V : Type u_2} [NormedAddCommGroup X]
+  [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V] (F : X → V) (center : X) (s : { r // 0 < r }) (y : X) : V
+CriticalEmbedding.Installation.originalResidual.{u_3} {n : ℕ} {M : Type u_3} [TopologicalSpace M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) (CriticalEmbedding.E n)
+      (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n))))
+  (F : M → CriticalEmbedding.E (CriticalEmbedding.criticalDim n)) (x : M) :
+  LinearMap.BilinForm ℝ (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x)
+CriticalEmbedding.Installation.AlgebraAudit.mixedPairPayment : ∀ (a b c d ux uy vx vy ex ey : ℝ),
+  have q := a * c + b * d;
+  q * CriticalEmbedding.Installation.AlgebraAudit.twiceSym ux uy vx vy + 2 * a * d * (ux - c * ex) * (uy - c * ey) +
+        2 * b * c * (vx - d * ex) * (vy - d * ey) -
+      2 * c * d * q * ex * ey =
+    CriticalEmbedding.Installation.AlgebraAudit.twiceSym (a * ux + b * vx) (a * uy + b * vy)
+      (d * ux + c * vx - 2 * c * d * ex) (d * uy + c * vy - 2 * c * d * ey)
+CriticalEmbedding.Installation.IdentityAudit.terminalIdentity : ∀ (target horizontalGram heightGram terminalSlope : ℝ)
+  (stages : List (CriticalEmbedding.Installation.Candidates.StageSample ℝ)),
+  CriticalEmbedding.Installation.Candidates.terminalIdentityAt target horizontalGram heightGram terminalSlope stages
+'CriticalEmbedding.Installation.AlgebraAudit.fourthDifferencePair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.AlgebraAudit.fourthDifferenceSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.AlgebraAudit.donorDeterminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.AlgebraAudit.mixedPairPayment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.stageSum_mul_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.finite_metric_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.weighted_original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.IdentityAudit.terminalIdentity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+

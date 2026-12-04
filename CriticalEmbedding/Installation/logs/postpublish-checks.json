@@ -1,0 +1,151 @@
+{
+  "source_commit": "ad2fb41de8064a1d616b522da573d1b0b495a679",
+  "root_build_scope": "Public root imports only Foundations.Target; this is not a proof of Theorem 1.",
+  "checks": [
+    {
+      "name": "root lake build",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "build",
+        "--fail-fast"
+      ],
+      "exit": 0,
+      "seconds": 1.513
+    },
+    {
+      "name": "CriticalEmbedding/Installation/Candidates.lean",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/Installation/Candidates.olean",
+        "CriticalEmbedding/Installation/Candidates.lean"
+      ],
+      "exit": 0,
+      "seconds": 0.897,
+      "source_blob": "e0f06d60ca6fe10838f7c83a92eb1c5a5b041a50"
+    },
+    {
+      "name": "CriticalEmbedding/Installation/AlgebraAudit.lean",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/Installation/AlgebraAudit.olean",
+        "CriticalEmbedding/Installation/AlgebraAudit.lean"
+      ],
+      "exit": 0,
+      "seconds": 2.179,
+      "source_blob": "bbe35d95b72e4d79680c352cdcfecfa4a007548e"
+    },
+    {
+      "name": "CriticalEmbedding/Installation/MetricAudit.lean",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/Installation/MetricAudit.olean",
+        "CriticalEmbedding/Installation/MetricAudit.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.761,
+      "source_blob": "761fe38170ea04537e4ceaee2ca75964a2805d18"
+    },
+    {
+      "name": "CriticalEmbedding/Installation/IdentityAudit.lean",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/Installation/IdentityAudit.olean",
+        "CriticalEmbedding/Installation/IdentityAudit.lean"
+      ],
+      "exit": 0,
+      "seconds": 1.017,
+      "source_blob": "1c448decbbeefd7ea126c51167069d8d22aff833"
+    },
+    {
+      "name": "CriticalEmbedding/Installation/Bridges.lean",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean",
+        "CriticalEmbedding/Installation/Bridges.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.642,
+      "source_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5"
+    },
+    {
+      "name": "CriticalEmbedding/Installation/Checks.lean",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/Installation/Checks.olean",
+        "CriticalEmbedding/Installation/Checks.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.03,
+      "source_blob": "47189d059d17070ea23432b311397bc40bebbc7f"
+    }
+  ],
+  "source_scan": [
+    {
+      "file": "CriticalEmbedding/Installation/AlgebraAudit.lean",
+      "findings": []
+    },
+    {
+      "file": "CriticalEmbedding/Installation/Bridges.lean",
+      "findings": []
+    },
+    {
+      "file": "CriticalEmbedding/Installation/Candidates.lean",
+      "findings": []
+    },
+    {
+      "file": "CriticalEmbedding/Installation/Checks.lean",
+      "findings": []
+    },
+    {
+      "file": "CriticalEmbedding/Installation/IdentityAudit.lean",
+      "findings": []
+    },
+    {
+      "file": "CriticalEmbedding/Installation/MetricAudit.lean",
+      "findings": []
+    }
+  ],
+  "all_exit_zero": true,
+  "all_six_sources_checked": true,
+  "proved_public_audit_declarations": 9,
+  "includes_one_finite_sum_helper": true,
+  "endpoint_proved": false
+}

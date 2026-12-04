@@ -1,0 +1,95 @@
+{
+  "version": "1.3.0",
+  "packages": [
+    {
+      "name": "globalEmbedding",
+      "scope": "",
+      "type": "path",
+      "dir": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean",
+      "inherited": false,
+      "configFile": "lakefile.lean",
+      "manifestFile": "lake-manifest.json"
+    },
+    {
+      "name": "mathlib",
+      "scope": "",
+      "type": "path",
+      "dir": "/workspace/scratch/17c4b3643eda/vendor/mathlib",
+      "inherited": false,
+      "configFile": "lakefile.lean",
+      "manifestFile": "lake-manifest.json"
+    },
+    {
+      "name": "plausible",
+      "scope": "leanprover-community",
+      "type": "path",
+      "dir": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json"
+    },
+    {
+      "name": "LeanSearchClient",
+      "scope": "leanprover-community",
+      "type": "path",
+      "dir": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json"
+    },
+    {
+      "name": "importGraph",
+      "scope": "leanprover-community",
+      "type": "path",
+      "dir": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json"
+    },
+    {
+      "name": "proofwidgets",
+      "scope": "leanprover-community",
+      "type": "path",
+      "dir": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets",
+      "inherited": true,
+      "configFile": "lakefile.lean",
+      "manifestFile": "lake-manifest.json"
+    },
+    {
+      "name": "aesop",
+      "scope": "leanprover-community",
+      "type": "path",
+      "dir": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json"
+    },
+    {
+      "name": "Qq",
+      "scope": "leanprover-community",
+      "type": "path",
+      "dir": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json"
+    },
+    {
+      "name": "batteries",
+      "scope": "leanprover-community",
+      "type": "path",
+      "dir": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json"
+    },
+    {
+      "name": "Cli",
+      "scope": "leanprover",
+      "type": "path",
+      "dir": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli",
+      "inherited": true,
+      "configFile": "lakefile.toml",
+      "manifestFile": "lake-manifest.json"
+    }
+  ]
+}
