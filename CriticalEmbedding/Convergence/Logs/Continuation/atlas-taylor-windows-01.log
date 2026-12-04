@@ -1,0 +1,82 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Smoothing.ChartSmoothing 6fb4aa30f8d5b02b8f0e667d5bbf871868fd9ca224c470ab7a1fdc6aa5cef0e5
+SOURCE_SHA256=3e6db7e10c0ac38515e61af9992eb6a66892ca5b319ef7262a58b64f016e7365 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/AtlasTaylorWindows.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/AtlasTaylorWindows.olean", "CriticalEmbedding/Convergence/Smoothing/AtlasTaylorWindows.lean"]
+CriticalEmbedding/Convergence/Smoothing/AtlasTaylorWindows.lean:45:12: error: invalid `▸` notation, expected result type of cast is 
+  w ∈ support (θ i)
+however, the equality 
+  have this := heq;
+  this
+of type 
+  θ i w = 1
+does not contain the expected result type on either the left or the right hand side
+CriticalEmbedding/Convergence/Smoothing/AtlasTaylorWindows.lean:95:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  θ i w
+in the target expression
+  w ∈ support (θ i)
+
+E : Type u_1
+N : Type u_2
+ι : Type u_3
+inst✝⁸ : NormedAddCommGroup E
+inst✝⁷ : NormedSpace ℝ E
+inst✝⁶ : TopologicalSpace N
+inst✝⁵ : ChartedSpace E N
+inst✝⁴ : Finite ι
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : IsManifold 𝓘(ℝ, E) ∞ N
+inst✝¹ : CompactSpace N
+inst✝ : T2Space N
+e : ι → OpenPartialHomeomorph N E
+cover : ι → Set N
+hc : ∀ (i : ι), IsOpen[inst✝⁶] (cover i)
+hall : univ ⊆ ⋃ i, cover i
+hsub : ∀ (i : ι), cover i ⊆ (e i).source
+π : SmoothPartitionOfUnity ι 𝓘(ℝ, E) N
+θ : ι → E → ℝ
+ρ : ℝ
+hπ : π.IsSubordinate cover
+hρ : 0 < ρ
+ht :
+  ∀ (i : ι),
+    ContDiff ℝ ∞ (θ i) ∧
+      HasCompactSupport (θ i) ∧
+        tsupport (θ i) ⊆ (e i).target ∧
+          (∀ (y : E), θ i y ∈ Icc 0 1) ∧ ∀ x ∈ tsupport ⇑(π i), EqOn (θ i) (fun x => 1) (Metric.ball (↑(e i) x) ρ)
+hU :
+  ∀ (i : ι), IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] ((fun i => atlasTaylorWindow π e i (ρ / 2)) i)
+hV : ∀ (i : ι), IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] ((fun i => atlasTaylorWindow π e i ρ) i)
+hUV : ∀ (i : ι), (fun i => atlasTaylorWindow π e i (ρ / 2)) i ⊆ (fun i => atlasTaylorWindow π e i ρ) i
+htarget :
+  ∀ (i : ι),
+    closure[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] ((fun i => atlasTaylorWindow π e i ρ) i) ⊆ (e i).target
+hone : ∀ (i : ι), EqOn (θ i) (fun x => 1) ((fun i => atlasTaylorWindow π e i ρ) i)
+hmem : ∀ (i : ι), ∀ x ∈ tsupport ⇑(π i), ↑(e i) x ∈ (fun i => atlasTaylorWindow π e i (ρ / 2)) i
+hball :
+  ∀ (i : ι),
+    ∀ x ∈ tsupport ⇑(π i),
+      ∀ (b : ℝ), 2 * b ≤ ρ → Metric.ball (↑(e i) x) (2 * b) ⊆ (fun i => atlasTaylorWindow π e i ρ) i
+hsegment :
+  ∀ (K : E → ℝ),
+    tsupport K ⊆ Metric.ball 0 1 →
+      ∀ (b : ℝ),
+        0 < b →
+          2 * b ≤ ρ →
+            ∀ (i : ι),
+              ∀ w ∈ (fun i => atlasTaylorWindow π e i (ρ / 2)) i,
+                ∀ y ∈ tsupport K, ∀ t ∈ Icc 0 1, w - t • b • y ∈ (fun i => atlasTaylorWindow π e i ρ) i
+i : ι
+w : E
+hw : w ∈ atlasTaylorWindow π e i ρ
+⊢ w ∈ support (θ i)
+'CriticalEmbedding.Convergence.Smoothing.atlasTaylorWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.atlasTaylorWindow_spec' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.exists_atlasTaylorWindows' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=3.445

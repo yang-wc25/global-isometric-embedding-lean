@@ -1,0 +1,51 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Checks.ScaleMargins 3176eb659becc858b969e177d547dac2ac6987d3b5b47c698be8c194f344985d
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Scales a262c8addad5a1c6f277dc26021de3923ff9a8b19e3bb28534aaf0d13c096b15
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Checks.BlockControl ef55adca9672b6b78f6920dd423876b9e17dbac3260ffb2867577da6eca0688a
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.FiniteWait eacedad7eb809e5caf93128f3c46a4ec9b6bbe8eebeac2b5c3bef2db76a86727
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.IterationScales 2d92fa5d7aaae591e25434c2f29e58a8f56a458774ddd92724c2cc42d237a4cb
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.RepairSequenceScales ff67175ca6f964de86ad6c5416ad5d19d84af2b61bda2407b0f0516265db3d11
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.FiniteBlockSchedule a15d9b8ba55a0f47161a364fabf5def9fc82546bf6e331dcb7d2e76a64fd10e9
+SOURCE_SHA256=99d5050dfbc9ee6225e458f855b75e36c94fc7f0feddb72e0edf6e37c681f6c8 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/BlockSchedule.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/BlockSchedule.olean", "CriticalEmbedding/Convergence/BlockSchedule.lean"]
+CriticalEmbedding/Convergence/BlockSchedule.lean:65:4: error: unsolved goals
+case pos
+S : Type u
+step : S → S → Prop
+test nextAdmissible : S → Prop
+start : S
+N : ℕ
+advance : ∀ {n : ℕ} {x : S}, Continuing step test start n x → ∃ y, step x y
+forced : ∀ {x y : S}, Continuing step test start N x → step x y → test y
+next : ∀ {n : ℕ} {x y : S}, Continuing step test start n x → step x y → test y → nextAdmissible y
+n : ℕ
+left✝ : n ≤ N
+x y : S
+history : Continuing step test start n x
+hs : step x y
+ht : test y
+v : ℕ → S
+hz : v 0 = start
+he : v n = x
+hv : ∀ i < n, step (v i) (v (i + 1)) ∧ ¬test (v (i + 1))
+w : ℕ → S := fun i => if i ≤ n then v i else y
+hw : w (n + 1) = y
+i : ℕ
+hi : i < n + 1
+h : i < n
+hne : i + 1 ≠ n + 1
+⊢ ¬i = n
+CriticalEmbedding/Convergence/BlockSchedule.lean:66:48: error: This simp argument is unused:
+  hne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w, Nat.succ_le_of_lt h, (hv i h).2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Convergence.exists_exitSegment' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.exists_scheduled_history' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=2.627

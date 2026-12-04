@@ -1,0 +1,157 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.InducedMetric
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Foundations.Target 1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Installation.Bridges b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricSquare
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricBilinearRelations
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricBilinearDescend
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricBilinearDescendUnique
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SecondFormSymmetricQuotient
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalSpace
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.CenteredNormalHessian
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralChartContDiff
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralMaximalChartRangeNeighborhood
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectionTangent
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectionGeneralChartDerivative
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.ProjectedHessianChain
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectedGeneralMaximalChart
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralChartTangentTransport
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.TangentSectionExtensionGeneral
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralTangentCoordinates
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralChartRangeNeighborhood
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralChartPushforward
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralTangentTrivialization
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralPushedFieldCoordinates
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GeneralTangentCenteredValue
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.ProjectedPushforwardDerivative
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.NormalProjectedCovariantHessianGeneral
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SecondFormChartInvarianceGeneral
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.CenteredNormalHessianSymmetry
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.TrueSecondForm
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.SymmetricSquareLinearMap
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.GoodCovector
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.PhaseRegular
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.TrueSecondFormEvaluation
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Offline.ImmersionRescaling
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Offline.RepairMetricIdentity
+SOURCE_SHA256=686d769a5819e34935ed01c12419c201412a3f1ab5cb75b04d3fecc70f659ffb /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.olean", "CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean"]
+CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:189:42: error: unexpected token '_'; expected ':='
+CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:189:12: error: type expected, got
+  (Nat.cast_nonneg (i.choose j) : 0 ≤ ↑(i.choose j))
+CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:173:29: error: unsolved goals
+case calc.step
+X : Type u_1
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+H : Type u_3
+inst✝¹ : NormedAddCommGroup H
+inst✝ : InnerProductSpace ℝ H
+U : Set X
+hU : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U
+x : X
+hx : x ∈ U
+Werr V : X → H
+hW : ContDiffOn ℝ ∞ Werr U
+hV : ContDiffOn ℝ ∞ V U
+v w : X
+i : ℕ
+a A B : ℝ
+ha : 0 ≤ a
+hA : ∀ j ≤ i, a ^ j * ‖iteratedFDeriv ℝ (j + 1) Werr x‖ ≤ A
+hB : ∀ j ≤ i, a ^ j * ‖iteratedFDeriv ℝ (j + 1) V x‖ ≤ B
+hA₀ : 0 ≤ A
+⊢ ∑ j ∈ Finset.range (i + 1), ↑(i.choose j) * A * B ≤ 2 ^ i * A * B
+CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:169:47: error: unsolved goals
+X : Type u_1
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+H : Type u_3
+inst✝¹ : NormedAddCommGroup H
+inst✝ : InnerProductSpace ℝ H
+U : Set X
+hU : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U
+x : X
+hx : x ∈ U
+Werr V : X → H
+hW : ContDiffOn ℝ ∞ Werr U
+hV : ContDiffOn ℝ ∞ V U
+v w : X
+i : ℕ
+a A B : ℝ
+ha : 0 ≤ a
+hA : ∀ j ≤ i, a ^ j * ‖iteratedFDeriv ℝ (j + 1) Werr x‖ ≤ A
+hB : ∀ j ≤ i, a ^ j * ‖iteratedFDeriv ℝ (j + 1) V x‖ ≤ B
+hA₀ : 0 ≤ A
+hsum :
+  a ^ i *
+      ∑ j ∈ Finset.range (i + 1),
+        ↑(i.choose j) * ‖iteratedFDeriv ℝ (j + 1) Werr x‖ * ‖iteratedFDeriv ℝ (i - j + 1) V x‖ ≤
+    2 ^ i * A * B
+⊢ a ^ i *
+      ‖iteratedFDeriv ℝ i
+          (fun z => inner ℝ ((fderiv ℝ Werr z) v) ((fderiv ℝ V z) w) + inner ℝ ((fderiv ℝ V z) v) ((fderiv ℝ Werr z) w))
+          x‖ ≤
+    2 * (‖v‖ * ‖w‖) * 2 ^ i * A * B
+CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:236:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedFDeriv ℝ i (fun z => ((GlobalEmbedding.Offline.metricCrossTerm Werr V (↑e.symm z)) ((J z) v)) ((J z) w)) x
+in the target expression
+  let J := fun z => mfderiv% ↑e.symm z ∘SL ↑(tangentSpaceCastModel 𝓘(ℝ, E n) z).symm;
+  ‖iteratedFDeriv ℝ i (fun z => ((GlobalEmbedding.Offline.metricCrossTerm Werr V (↑e.symm z)) ((J z) v)) ((J z) w)) x‖ ≤
+    2 * (‖v‖ * ‖w‖) *
+      ∑ j ∈ Finset.range (i + 1),
+        ↑(i.choose j) * ‖iteratedFDeriv ℝ (j + 1) (Werr ∘ ↑e.symm) x‖ * ‖iteratedFDeriv ℝ (i - j + 1) (V ∘ ↑e.symm) x‖
+
+n N : ℕ
+M : Type u_3
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace (E n) M
+e : OpenPartialHomeomorph M (E n)
+he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M
+Werr V : M → E N
+hW : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E N) ∞ Werr
+hV : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E N) ∞ V
+x v w : E n
+hx : x ∈ e.target
+i : ℕ
+J : (z : E n) → E n →L[ℝ] TangentSpace 𝓘(ℝ, E n) (↑e.symm z) :=
+  fun z => mfderiv% ↑e.symm z ∘SL ↑(tangentSpaceCastModel 𝓘(ℝ, E n) z).symm
+P : E n → E N := Werr ∘ ↑e.symm
+Q : E n → E N := V ∘ ↑e.symm
+hc : ContMDiffOn 𝓘(ℝ, E n) 𝓘(ℝ, E n) ∞ (↑e.symm) e.target
+hP : ContDiffOn ℝ ∞ P e.target
+hQ : ContDiffOn ℝ ∞ Q e.target
+heq :
+  (fun z => ((GlobalEmbedding.Offline.metricCrossTerm Werr V (↑e.symm z)) ((J z) v)) ((J z) w)) =ᶠ[𝓝 x] fun z =>
+    inner ℝ ((fderiv ℝ P z) v) ((fderiv ℝ Q z) w) + inner ℝ ((fderiv ℝ Q z) v) ((fderiv ℝ P z) w)
+⊢ let J := fun z => mfderiv% ↑e.symm z ∘SL ↑(tangentSpaceCastModel 𝓘(ℝ, E n) z).symm;
+  ‖iteratedFDeriv ℝ i (fun z => ((GlobalEmbedding.Offline.metricCrossTerm Werr V (↑e.symm z)) ((J z) v)) ((J z) w)) x‖ ≤
+    2 * (‖v‖ * ‖w‖) *
+      ∑ j ∈ Finset.range (i + 1),
+        ↑(i.choose j) * ‖iteratedFDeriv ℝ (j + 1) (Werr ∘ ↑e.symm) x‖ * ‖iteratedFDeriv ℝ (i - j + 1) (V ∘ ↑e.symm) x‖
+'CriticalEmbedding.Convergence.Smoothing.nativePosition_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.normalized_covariant_pullback_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.fderiv_chart_repr_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.native_originalResidual_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.directional_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.gramPair_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.crossGram_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.weighted_crossGram_jet_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.metricCrossTerm_chart_jet_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=8.752

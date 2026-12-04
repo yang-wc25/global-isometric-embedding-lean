@@ -1,0 +1,59 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SHARED_PINNED_ARTIFACT GlobalEmbedding.Paper.InducedMetric
+SOURCE_SHA256=1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Foundations/Target.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Target.olean", "CriticalEmbedding/Foundations/Target.lean"]
+
+EXIT_STATUS=0 ELAPSED_SECONDS=4.373
+SOURCE_SHA256=b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Installation/Bridges.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean", "CriticalEmbedding/Installation/Bridges.lean"]
+
+EXIT_STATUS=0 ELAPSED_SECONDS=4.335
+SOURCE_SHA256=5d7cb9a1feb48498df71d893be7e311151e2e43cd67b5bc485c8b62b78d36f43 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.olean", "CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean"]
+CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:32:8: error: This simp argument is unused:
+  ContinuousLinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [smul_smul, s.property.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:49:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Convergence.Smoothing.fderiv_chart_repr_apply`:
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, E n) ∞ M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:116:48: error: Application type mismatch: The argument
+  norm_innerSL_le
+has type
+  ∀ (𝕜 : Type ?u.155) {E : Type ?u.154} [inst : RCLike 𝕜] [inst_1 : SeminormedAddCommGroup E]
+    [inst_2 : InnerProductSpace 𝕜 E], ‖innerSL 𝕜‖ ≤ 1
+but is expected to have type
+  ‖innerSL ℝ‖ ≤ 1
+in the application
+  ContinuousLinearMap.norm_iteratedFDerivWithin_le_of_bilinear_of_le_one (innerSL ℝ) hA hB (IsOpen.uniqueDiffOn hU) hx
+    ?m.248 norm_innerSL_le
+CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean:144:11: error: `simp` made no progress
+'CriticalEmbedding.Convergence.Smoothing.nativePosition_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.normalized_covariant_pullback_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.fderiv_chart_repr_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.native_originalResidual_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.directional_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.gramPair_jet_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.crossGram_jet_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=6.227

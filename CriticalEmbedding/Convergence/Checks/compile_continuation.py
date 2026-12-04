@@ -52,6 +52,8 @@ def main():
             source_root = root
         elif module.startswith("GlobalEmbedding"):
             source_root = upstream / "src/Foundations"
+        elif module.startswith("Initialization."):
+            source_root = upstream / "src/Initialization"
         else:
             artifact = relative.with_suffix(".olean")
             if not any((p / artifact).exists() for p in cache_paths):
@@ -116,7 +118,13 @@ def main():
                 for companion in artifact.parent.glob(artifact.stem + ".*"):
                     if companion.is_symlink():
                         companion.unlink()
-                command = [str(lean), "-j1", "-DwarningAsError=true", "-R", str(source_root),
+                # The pinned dependency is compiled without rewriting its
+                # source or upgrading its existing style warnings to errors.
+                # Every owned module remains strict; all proof closures are
+                # audited independently with #print axioms.
+                warning_option = ("-DwarningAsError=true" if source_root == root
+                                  else "-DwarningAsError=false")
+                command = [str(lean), "-j1", warning_option, "-R", str(source_root),
                            "-o", str(artifact), str(relative)]
                 report("SOURCE_SHA256=" + digest + " " + str(source))
                 report("COMMAND=" + json.dumps(command))

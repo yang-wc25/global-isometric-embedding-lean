@@ -1,0 +1,80 @@
+{
+  "published_commit": "11a446c42aa3e3f0478be46a86e91dfe835e2d30",
+  "readback_files": 58,
+  "recompiled_proof_sources": [
+    {
+      "path": "CriticalEmbedding/Convergence/ScaleDecay.lean",
+      "sha256": "0cc0fd7934399675cad8f2c0721e53db2d3498ec7638ad9a4ffa004fb91a1b25"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/PrefixBudget.lean",
+      "sha256": "66f8817952845dce946c2fdb6f6bd54a2838668134bd9d2f7a2a4292f76549b1"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/PositionHistory.lean",
+      "sha256": "193035a2ecc3a455881ad9289c35b38a2320dfb90d9f790b40bfbabd92cbffec"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/GradientTable.lean",
+      "sha256": "80644b340bafd8fa8d4bc6244bbed69728a16d2c599ac98a0e66e506823800ae"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/ErrorTransferJets.lean",
+      "sha256": "4683d0a0f485c6d462280c0996030f83997f605a0dd3062fca71bcca3dcad37c"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/PhysicalResidualBounds.lean",
+      "sha256": "b745cf5cd96bfdd0c29b96c49e4da15044658a68d3ac688f6e397e6e7384c832"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean",
+      "sha256": "993601764be1d11d637516eada319803896c6f609c1148858e6843806c7c1248"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorLowBounds.lean",
+      "sha256": "07aa45aaf40e3c9175f40bd77bb1f36e44c517ee6af1931c60fd47b2b0055259"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean",
+      "sha256": "fd0a8c80135108812576768c86e3f6392300cb53df0b895ae4721d658a4f7424"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartApproximation.lean",
+      "sha256": "7f70dfc9a201524a3a69a72379a345564e6b1c1c243c8d650ff2701f65d3f531"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartApproximationBounds.lean",
+      "sha256": "cf79ba65b3f054ea73ef42e23cbcb53e47657acdb914fa2331f3c1a0efe29ea0"
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean",
+      "sha256": "d117e0df2154423777c440b68f3f21ce1d982bb8ce96d6a8081b348c214993d9"
+    }
+  ],
+  "strict_commands": 13,
+  "exit_statuses": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "checked_public_declarations": 83,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "proof_log_sha256": "dbe1dcd400a006e68c3c445a5c69714750e026e4beb0e73a34a1b21437cd3751",
+  "lake_build_log_sha256": "6b0ecd8b0eb580bc8693e115dfd0558d23c947070850e7edac63daacd6b0f748",
+  "default_lake_build_exit": 0,
+  "global_theorem_proved": false
+}
