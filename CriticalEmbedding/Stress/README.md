@@ -28,6 +28,7 @@ and its [follow-up](https://github.com/yang-wc25/global-isometric-embedding-lean
 | [Phase1/Proofs.md](Phase1/Proofs.md) | Mathematical proofs of the finite-dimensional leaves and the complete dependency chain, including the two branches before the final coefficient section. |
 | [Phase1/Interfaces.lean.md](Phase1/Interfaces.lean.md) | Proposed moving-bundle, homotopy-fiber and smooth-section signatures. The higher geometric types remain unelaborated pending the public interface freeze. |
 | [Phase1/Reuse.md](Phase1/Reuse.md) | Exact source declarations, dependency revisions, license findings, build evidence and limits of each proposed reuse. |
+| [Phase1/UpstreamAlignment.md](Phase1/UpstreamAlignment.md) | Precise alignment with the published Incidence and Coefficients candidates: actual held kernel, integer character tests, named masked-row floor and remaining producers. |
 | [Phase1/Audit.md](Phase1/Audit.md) | Independent review of the mathematics, orientation and quantifier conditions, counterexamples to shortcuts, and the first unresolved Lean implications. |
 | [Phase1/FiberInterface.lean](Phase1/FiberInterface.lean) | Candidate algebraic formulas on the actual held kernel; coefficients depend on the slow variable only. These formulas are not an existence theorem. |
 | [Phase1/DimensionChecks.lean](Phase1/DimensionChecks.lean) | Five isolated arithmetic checks of this section's dimension bills and deletion ranges. |
