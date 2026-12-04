@@ -1,0 +1,82 @@
+⚠ [1234/1303] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2813/2885] Replayed GlobalEmbedding.Paper.SymmetricSquareMapRelations
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapRelations.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2814/2885] Replayed GlobalEmbedding.Paper.SymmetricSquareNorms
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.Normed.Group.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2815/2885] Replayed GlobalEmbedding.Paper.SymmetricSquareMapL
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapL.lean: imports `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2819/2885] Replayed GlobalEmbedding.Paper.SmoothSymmetricSquareTransport
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothSymmetricSquareTransport.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2851/2885] Replayed CriticalEmbedding.Foundations.Phase1.StressBundleCore
+warning: CriticalEmbedding/Foundations/Phase1/StressBundleCore.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2861/2885] Replayed GlobalEmbedding.Paper.BilinearContraction
+warning: src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean: imports `Mathlib.LinearAlgebra.BilinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2862/2885] Replayed GlobalEmbedding.Paper.TensorContraction
+warning: src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2865/2885] Replayed GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean: imports `Mathlib.Analysis.CStarAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2867/2885] Replayed GlobalEmbedding.Paper.SymmetricSquareHilbertPairing
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareHilbertPairing.lean: imports `Mathlib.Analysis.InnerProductSpace.ProdL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2880/2885] Replayed CriticalEmbedding.Foundations.Phase1.StressMetric
+warning: CriticalEmbedding/Foundations/Phase1/StressMetric.lean: imports `Mathlib.Geometry.Manifold.Algebra.Structures` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/StressMetric.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/StressMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/StressMetric.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2881/2885] Replayed CriticalEmbedding.Foundations.Phase1.BundleMetricFlat
+warning: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean:35:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.bundleMetric_inner_injective`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2882/2885] Replayed GlobalEmbedding.Paper.ManifoldFiniteOperatorSmoothness
+warning: src/Foundations/GlobalEmbedding/Paper/ManifoldFiniteOperatorSmoothness.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ManifoldFiniteOperatorSmoothness.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2883/2885] Replayed CriticalEmbedding.Foundations.Phase1.BundleSmooth
+warning: CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean:27:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.contMDiffAt_bilinear_bundle_of_chart_evaluations`:
+  [∀ (x : B), IsTopologicalAddGroup (F x)]
+  [∀ (x : B), ContinuousSMul ℝ (F x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (x : B), IsTopologicalAddGroup (F x)] [∀ (x : B), ContinuousSMul ℝ (F x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean:46:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.contMDiffAt_inverse_frame_vector`:
+  [FiniteDimensional ℝ V]
+  [∀ (x : B), IsTopologicalAddGroup (F x)]
+  [∀ (x : B), ContinuousSMul ℝ (F x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  V] [∀ (x : B), IsTopologicalAddGroup (F x)] [∀ (x : B), ContinuousSMul ℝ (F x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2884/2885] Replayed CriticalEmbedding.Foundations.Phase1.BundleHomOperations
+warning: CriticalEmbedding/Foundations/Phase1/BundleHomOperations.lean:33:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.contMDiffAt_bundleHom_of_frame_evaluations`:
+  [∀ (x : M), IsTopologicalAddGroup (F x)]
+  [∀ (x : M), ContinuousSMul ℝ (F x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (x : M), IsTopologicalAddGroup (F x)] [∀ (x : M), ContinuousSMul ℝ (F x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2885/2885] Built CriticalEmbedding.Foundations.Phase1.SubbundleProjection (6.1s)
+warning: CriticalEmbedding/Foundations/Phase1/SubbundleProjection.lean:86:15: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+warning: CriticalEmbedding/Foundations/Phase1/SubbundleProjection.lean:92:5: Variable name `hres` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hres
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (2885 jobs).

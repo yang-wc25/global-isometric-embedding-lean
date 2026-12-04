@@ -1,0 +1,579 @@
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/MetricProjection.lean"]
+CriticalEmbedding/Foundations/Phase1/MetricProjection.lean:104:49: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/MetricProjection.lean"], "exit_code": 0, "seconds": 106.703}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/StressProjection.lean"]
+CriticalEmbedding/Foundations/Phase1/StressProjection.lean:63:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.stressKernelProjection_mem`:
+  [∀ (x : M), IsTopologicalAddGroup (D x)]
+  [∀ (x : M), ContinuousSMul ℝ (D x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (x : M), IsTopologicalAddGroup (D x)] [∀ (x : M), ContinuousSMul ℝ (D x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/StressProjection.lean:71:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.stressKernelProjection_orthogonal`:
+  [FiniteDimensional ℝ W]
+  [∀ (x : M), IsTopologicalAddGroup (D x)]
+  [∀ (x : M), ContinuousSMul ℝ (D x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  W] [∀ (x : M), IsTopologicalAddGroup (D x)] [∀ (x : M), ContinuousSMul ℝ (D x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/StressProjection.lean:77:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.stressKernelProjection_of_mem`:
+  [FiniteDimensional ℝ W]
+  [∀ (x : M), IsTopologicalAddGroup (D x)]
+  [∀ (x : M), ContinuousSMul ℝ (D x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  W] [∀ (x : M), IsTopologicalAddGroup (D x)] [∀ (x : M), ContinuousSMul ℝ (D x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/StressProjection.lean:175:8: warning: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.Foundations.Phase1.StressProjection.0.CriticalEmbedding.Phase1.stressProjection_chart`:
+  [∀ (x : M), IsTopologicalAddGroup (D x)]
+  [∀ (x : M), ContinuousSMul ℝ (D x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (x : M), IsTopologicalAddGroup (D x)] [∀ (x : M), ContinuousSMul ℝ (D x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/StressProjection.lean:232:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/StressProjection.lean:234:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/StressProjection.lean"], "exit_code": 0, "seconds": 41.157}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean"]
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:44:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:45:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:46:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:66:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:67:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:68:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:69:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:88:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:89:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:90:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:91:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:92:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean"], "exit_code": 0, "seconds": 23.311}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelMetric.lean"]
+CriticalEmbedding/Foundations/Phase1/KernelMetric.lean:42:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.bundleKernelMetricForm_isVonNBounded`:
+  [FiniteDimensional ℝ S]
+  [ContMDiffVectorBundle ∞ S V I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] [ContMDiffVectorBundle ∞ S V I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelMetric.lean"], "exit_code": 0, "seconds": 137.658}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelLift.lean"]
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:53:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:54:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:55:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:44:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.bundleKernelCodRestrict_inCoordinates`:
+  [ContMDiffVectorBundle ∞ F U I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ContMDiffVectorBundle ∞ F U I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:87:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:88:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:89:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:90:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:91:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelLift.lean"], "exit_code": 0, "seconds": 251.258}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelRank.lean"]
+
+INTERRUPTION: previous session and process ended without an exit record for the last COMMAND.
+RESUMED AFTER TOOL SESSION RESET; prior KernelRank attempt has no recorded exit.
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelRank.lean"]
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelRank.lean"], "exit_code": 0, "seconds": 9.776}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelUniform.lean"]
+CriticalEmbedding/Foundations/Phase1/KernelUniform.lean:37:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelUniform.lean:40:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelUniform.lean"], "exit_code": 0, "seconds": 10.499}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelReadings.lean"]
+CriticalEmbedding/Foundations/Phase1/KernelReadings.lean:27:8: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.reading_apply`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/KernelReadings.lean:32:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.reading_restrict`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/KernelReadings.lean:37:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.reading_norm_le`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/KernelReadings.lean:85:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.contDiffOn_ambient_reading`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelReadings.lean"], "exit_code": 0, "seconds": 5.918}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/NormalBundle.lean"]
+CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:41:8: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.immersionNormalRow_apply`:
+  [FiniteDimensional ℝ E]
+  [IsManifold I ∞ M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:46:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.immersionNormalRow_ker`:
+  [FiniteDimensional ℝ E]
+  [IsManifold I ∞ M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:61:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.immersionNormalRow_surjective`:
+  [FiniteDimensional ℝ E]
+  [IsManifold I ∞ M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/NormalBundle.lean:128:8: warning: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.Foundations.Phase1.NormalBundle.0.CriticalEmbedding.Phase1.transportNormalPrebundle_smooth`:
+  [FiniteDimensional ℝ E]
+  [IsManifold I ∞ M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/NormalBundle.lean"], "exit_code": 0, "seconds": 12.249}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/TrueFormBundle.lean"]
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/TrueFormBundle.lean"], "exit_code": 0, "seconds": 8.279}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/NormalGeometry.lean"]
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/NormalGeometry.lean"], "exit_code": 0, "seconds": 7.281}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean"]
+CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean:54:8: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.mixedStressPencil_apply`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean:60:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.mem_mixedStressPencil_ker_iff`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean"], "exit_code": 0, "seconds": 8.106}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/CovectorReading.lean"]
+CriticalEmbedding/Foundations/Phase1/CovectorReading.lean:85:43: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+CriticalEmbedding/Foundations/Phase1/CovectorReading.lean:76:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.kernel_section_covector_reading`:
+  [FiniteDimensional ℝ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/CovectorReading.lean"], "exit_code": 0, "seconds": 4.882}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/ActualGeometryChecks.lean"]
+'CriticalEmbedding.Phase1.metricRowTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricRowGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricRowGram_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricRowGram_isInvertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricKernelProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricKernelProjection_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricKernelProjection_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricKernelProjection_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricKernelProjection_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricKernelProjection_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.contMDiffOn_metricKernelProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.contDiffOn_metricKernelProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricRowRightInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricRowRightInverse_rightInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.fderiv_metricKernelProjection_apply_of_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.metricKernelProjection_eq_starProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.stressKernelProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressKernelProjection_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressKernelProjection_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressKernelProjection_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressKernelProjection_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressKernelProjection_comp_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.row_comp_stressKernelProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressKernelProjection_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressMetricFlat_stressKernelProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.stressKernelProjection_eq_of_target_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.contMDiff_stressKernelProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernelSubtype_inCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernelSubtype_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernelTotalInclusion_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernelMetricForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernelMetricForm_isVonNBounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernelRiemannianMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernelRiemannianMetric_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernelCodRestrict_inCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernelCodRestrict_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.row_independent_iff_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.bundleKernel_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.fullNormalKernel_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.heldKernel_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.residualKernel_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.contDiff_metricRowTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.compact_surjective_row_transpose_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.contMDiffOn_metricRowRightInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.compact_metricRowRightInverse_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart.reading_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart.reading_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart.reading_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart.le_reading_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart.compact_reading_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.KernelAtlasChart.contDiffOn_ambient_reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.ambientMfderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.immersionNormalRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.immersionNormalRow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.immersionNormalRow_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.immersionNormalRow_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.contMDiff_immersionNormalRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.immersionNormalPrebundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.immersionNormalPrebundle_isContMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.normalCotangentModelInner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.immersionNormalPrebundle_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressInverseChart_eq_symmetricSquareLinearMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.stressTrueSecondFormNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressTrueSecondFormAmbient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressTrueSecondFormAmbient_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.stressTrueSecondFormAmbient_mem_normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.stressTrueSecondFormAmbient_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.contMDiff_stressTrueSecondFormAmbient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.stressTrueSecondFormNormal_eq_codRestrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.contMDiff_stressTrueSecondFormNormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.hasFDerivAt_stress_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.fderiv_stress_contraction_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.mixedStressPencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.mixedStressPencil_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.mem_mixedStressPencil_ker_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.existsUnique_mixed_stress_row_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Phase1.contMDiff_stressKernelProjection : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M]
+  [inst_6 : IsManifold I (↑⊤) M] (g : Bundle.ContMDiffRiemannianMetric I (↑⊤) E (TangentSpace I)) (W : Type u_4)
+  [inst_7 : NormedAddCommGroup W] [inst_8 : NormedSpace ℝ W] [FiniteDimensional ℝ W] {D : M → Type u_5}
+  [inst_10 : (x : M) → AddCommGroup (D x)] [inst_11 : (x : M) → Module ℝ (D x)]
+  [inst_12 : (x : M) → TopologicalSpace (D x)] [inst_13 : ∀ (x : M), IsTopologicalAddGroup (D x)]
+  [inst_14 : ∀ (x : M), ContinuousSMul ℝ (D x)] [inst_15 : TopologicalSpace (Bundle.TotalSpace W D)]
+  [inst_16 : FiberBundle W D] [inst_17 : VectorBundle ℝ W D]
+  (B : (x : M) → (CriticalEmbedding.Phase1.stressBundleCore I M).Fiber x →L[ℝ] D x) [ContMDiffVectorBundle (↑⊤) W D I],
+  (ContMDiff I (I.prod (modelWithCornersSelf ℝ (GlobalEmbedding.Paper.SymmetricSquare E →L[ℝ] W))) ↑⊤ fun x =>
+      ⟨x, B x⟩) →
+    (∀ (x : M), Function.Surjective ⇑(B x)) →
+      ContMDiff I
+        (I.prod
+          (modelWithCornersSelf ℝ
+            (GlobalEmbedding.Paper.SymmetricSquare E →L[ℝ] GlobalEmbedding.Paper.SymmetricSquare E)))
+        ↑⊤ fun x => ⟨x, CriticalEmbedding.Phase1.stressKernelProjection g W B x⟩
+@CriticalEmbedding.Phase1.fderiv_metricKernelProjection_apply_of_mem : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W]
+  {X : Type u_3} [inst_4 : NormedAddCommGroup X] [inst_5 : NormedSpace ℝ X] [CompleteSpace V] [FiniteDimensional ℝ W]
+  {s : Set X},
+  IsOpen s →
+    ∀ (A : X → V ≃L[ℝ] StrongDual ℝ V) (B : X → V →L[ℝ] W),
+      ContDiffOn ℝ 1 (fun x => ↑(A x)) s →
+        ContDiffOn ℝ 1 B s →
+          (∀ x ∈ s, ∀ (v : V), v ≠ 0 → 0 < ((A x) v) v) →
+            (∀ x ∈ s, Function.Surjective ⇑(B x)) →
+              ∀ {x : X},
+                x ∈ s →
+                  ∀ (k : X),
+                    ∀ q ∈ (↑(B x)).ker,
+                      ((fderiv ℝ (fun y => CriticalEmbedding.Phase1.metricKernelProjection (A y) (B y)) x) k) q =
+                        -(CriticalEmbedding.Phase1.metricRowRightInverse (A x) (B x)) (((fderiv ℝ B x) k) q)
+@CriticalEmbedding.Phase1.bundleKernelRiemannianMetric : {EB : Type u_1} →
+  {HB : Type u_2} →
+    {M : Type u_3} →
+      [inst : NormedAddCommGroup EB] →
+        [inst_1 : NormedSpace ℝ EB] →
+          [inst_2 : TopologicalSpace HB] →
+            [inst_3 : TopologicalSpace M] →
+              [inst_4 : ChartedSpace HB M] →
+                (I : ModelWithCorners ℝ EB HB) →
+                  (S : Type u_4) →
+                    (W : Type u_5) →
+                      [inst_5 : NormedAddCommGroup S] →
+                        [inst_6 : InnerProductSpace ℝ S] →
+                          [inst_7 : FiniteDimensional ℝ S] →
+                            [inst_8 : NormedAddCommGroup W] →
+                              [inst_9 : InnerProductSpace ℝ W] →
+                                (V : M → Type u_6) →
+                                  (T : M → Type u_7) →
+                                    [inst_10 : (x : M) → NormedAddCommGroup (V x)] →
+                                      [inst_11 : (x : M) → NormedSpace ℝ (V x)] →
+                                        [inst_12 : (x : M) → NormedAddCommGroup (T x)] →
+                                          [inst_13 : (x : M) → NormedSpace ℝ (T x)] →
+                                            [inst_14 : TopologicalSpace (Bundle.TotalSpace S V)] →
+                                              [inst_15 : FiberBundle S V] →
+                                                [inst_16 : VectorBundle ℝ S V] →
+                                                  [inst_17 : TopologicalSpace (Bundle.TotalSpace W T)] →
+                                                    [inst_18 : FiberBundle W T] →
+                                                      [inst_19 : VectorBundle ℝ W T] →
+                                                        [inst_20 : ContMDiffVectorBundle (↑⊤) S V I] →
+                                                          [inst_21 : ContMDiffVectorBundle (↑⊤) W T I] →
+                                                            (L : (x : M) → V x →L[ℝ] T x) →
+                                                              (hL :
+                                                                  ContMDiff I
+                                                                    (I.prod (modelWithCornersSelf ℝ (S →L[ℝ] W))) ↑⊤
+                                                                    fun x => ⟨x, L x⟩) →
+                                                                (honto : ∀ (x : M), Function.Surjective ⇑(L x)) →
+                                                                  Bundle.ContMDiffRiemannianMetric I (↑⊤) S V →
+                                                                    Bundle.ContMDiffRiemannianMetric I (↑⊤)
+                                                                      (CriticalEmbedding.Phase1.KernelAtlasModel S W)
+                                                                      fun x => ↥(↑(L x)).ker
+@CriticalEmbedding.Phase1.contMDiff_stressTrueSecondFormNormal : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M]
+  [inst_6 : IsManifold I (↑⊤) M] [inst_7 : BoundarylessManifold I M] {N : ℕ} (F : M → EuclideanSpace ℝ (Fin N))
+  (hF : ContMDiff I (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin N))) (↑⊤) F)
+  (hi : ∀ (x : M), Function.Injective ⇑(mfderiv% F x)),
+  have p := CriticalEmbedding.Phase1.immersionNormalPrebundle F hF hi;
+  ContMDiff I
+    (I.prod
+      (modelWithCornersSelf ℝ
+        (GlobalEmbedding.Paper.SymmetricSquare E →L[ℝ]
+          CriticalEmbedding.Phase1.KernelAtlasModel (EuclideanSpace ℝ (Fin N)) (StrongDual ℝ E))))
+    ↑⊤ fun x => ⟨x, CriticalEmbedding.Phase1.stressTrueSecondFormNormal F hF x⟩
+'CriticalEmbedding.Phase1.metricRowCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricRowCoefficient_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.existsUnique_metricRowCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricRowCoefficient_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.kernel_section_covector_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Phase1.metricRowCoefficient_kernel_section_reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/ActualGeometryChecks.lean"], "exit_code": 0, "seconds": 4.804}
+COMMAND ["lake", "build"]
+⚠ [2565/2608] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2608] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2608 jobs).
+RESULT {"command": ["lake", "build"], "exit_code": 0, "seconds": 2.05}

@@ -1,0 +1,1234 @@
+{
+  "packet": 4,
+  "scope": "CriticalEmbedding/Foundations/",
+  "base_main_snapshot": "336b96cd972065344bd28ab7cf20fd240abd9b0c",
+  "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "lean_compiler": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_sha": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "globalEmbedding_sha": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "main_theorem_proved": false,
+  "public_entry_modified": false,
+  "lake_modified": false,
+  "public_dag_modified": false,
+  "mathematical_source_count": 27,
+  "public_declaration_count": 200,
+  "axiom_audit": {
+    "log": "continuation-material-geometry-checks-01.log",
+    "bytes": 200255,
+    "sha256": "b5ce86539a5084c908ec771b7470ce65f1975902c705283dda56fbaa110b94c1",
+    "sources": 27,
+    "declarations": 200,
+    "checked": 200,
+    "missing": [],
+    "forbidden_axioms": {},
+    "multiplicity_errors": {},
+    "last_line": "Build completed successfully (3534 jobs)."
+  },
+  "sources": [
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleHomOperations.lean",
+      "bytes": 5639,
+      "git_blob": "06da10951982e7ff2da758e7a4a885805b2dc170",
+      "sha256": "329a20e1f1adb57a6345eedbc67d3ad950a87bbfc585ec8525d625033b9fab8c",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.contMDiffAt_bundleHom_of_frame_evaluations",
+        "CriticalEmbedding.Phase1.contMDiff_bundle_comp",
+        "CriticalEmbedding.Phase1.contMDiff_bundle_transpose"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-bundle-hom-operations-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-bundle-hom-operations-build-02.log",
+          "observed_status": "success",
+          "jobs": 2528
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean",
+      "bytes": 3571,
+      "git_blob": "d8ce448818aafbd482d3cd24fa8814b3633850b2",
+      "sha256": "65b9bdcefae6bba3c5c41c6943c9206a120e0d0294763b0f9fd4632bb9b0981a",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.bundleMetric_inner_injective",
+        "CriticalEmbedding.Phase1.bundleMetricFlat",
+        "CriticalEmbedding.Phase1.bundleMetricFlat_apply",
+        "CriticalEmbedding.Phase1.bundleMetricFlat_toContinuousLinearMap",
+        "CriticalEmbedding.Phase1.contMDiff_bundleMetricFlat",
+        "CriticalEmbedding.Phase1.contMDiff_bundleMetricSharp"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-bundle-metric-flat-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-bundle-metric-flat-build-02.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-bundle-metric-flat-build-03.log",
+          "observed_status": "success",
+          "jobs": 2881
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.lean",
+      "bytes": 17509,
+      "git_blob": "f3b0a255a7df16af815b95c3e3f392cf74357e99",
+      "sha256": "bf627421f79baaeb8df41a9330bd36b80a7f7c6ee820f9861256281b3632eeae",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.bundleMetricProjection",
+        "CriticalEmbedding.Phase1.bundleMetricProjection_mem",
+        "CriticalEmbedding.Phase1.bundleMetricProjection_orthogonal",
+        "CriticalEmbedding.Phase1.bundleMetricProjection_of_mem",
+        "CriticalEmbedding.Phase1.bundleMetricProjection_range",
+        "CriticalEmbedding.Phase1.bundleMetricProjection_comp_self",
+        "CriticalEmbedding.Phase1.row_comp_bundleMetricProjection",
+        "CriticalEmbedding.Phase1.bundleMetricProjection_unique",
+        "CriticalEmbedding.Phase1.bundleMetricProjection_selfAdjoint",
+        "CriticalEmbedding.Phase1.bundleMetricFlat_bundleMetricProjection",
+        "CriticalEmbedding.Phase1.bundleMetricProjection_eq_of_target_equiv",
+        "CriticalEmbedding.Phase1.contMDiff_bundleMetricProjection",
+        "CriticalEmbedding.Phase1.bundleMetricProjection_pullback",
+        "CriticalEmbedding.Phase1.contMDiff_pullback_bundle_row"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-bundle-metric-projection-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-bundle-metric-projection-build-02.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-bundle-metric-projection-build-03.log",
+          "observed_status": "success",
+          "jobs": 2897
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ComplexPhaseHessian.lean",
+      "bytes": 4891,
+      "git_blob": "2be98025fd4ee9429eef93ea274d0393576a8f50",
+      "sha256": "0cb566d542978caa3ff21acb32e957c7c4e58df4ee7372747d9afa77e91ef9b3",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.complexPhaseHessian_chart",
+        "CriticalEmbedding.Phase1.complexPhaseHessian_im_chart",
+        "CriticalEmbedding.Phase1.complexPhaseHessian_chart_symmetric",
+        "CriticalEmbedding.Phase1.complexPhaseHessian_positive_iff_chart"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-complex-phase-hessian-build-01.log",
+          "observed_status": "success",
+          "jobs": 2617
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ComplexPhysicalReading.lean",
+      "bytes": 11829,
+      "git_blob": "9fac96b5a4326d3c206f801c62ad6c926813033d",
+      "sha256": "be34e848ec783c3983b73cb660757bb4f11d66b7cfc641ff796fb820e9783265",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.complexCovectorOfParts",
+        "CriticalEmbedding.Phase1.complexCovectorOfParts_components",
+        "CriticalEmbedding.Phase1.complexMixedCovector",
+        "CriticalEmbedding.Phase1.complexMixedCovector_components",
+        "CriticalEmbedding.Phase1.complexMixedStressPencil",
+        "CriticalEmbedding.Phase1.complexMixedStressPencil_apply",
+        "CriticalEmbedding.Phase1.complexMixedStressPencil_ker_iff",
+        "CriticalEmbedding.Phase1.complexCovectorOfParts_mem_pencil_ker_iff",
+        "CriticalEmbedding.Phase1.complexStressPhysicalCoefficient",
+        "CriticalEmbedding.Phase1.complexStressPhysicalCoefficient_components",
+        "CriticalEmbedding.Phase1.complexStressPhysicalCoefficient_iff",
+        "CriticalEmbedding.Phase1.complexStressPhysicalCoefficient_derivative",
+        "CriticalEmbedding.Phase1.complexStressPhysicalCoefficient_derivative_components"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-complex-physical-reading-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-complex-physical-reading-build-02.log",
+          "observed_status": "success",
+          "jobs": 2899
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ConstantRankBundleKernel.lean",
+      "bytes": 13320,
+      "git_blob": "cb316803388e4aea9936cf393245c6ca21c2d511",
+      "sha256": "81915968c4563752329337bf2b96a77439ba4c9b4e675b166dd38667fa638b65",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.bundleRow_range_finrank",
+        "CriticalEmbedding.Phase1.ConstantRankBundleChart",
+        "CriticalEmbedding.Phase1.constantRankBundleChart",
+        "CriticalEmbedding.Phase1.ConstantRankBundleChart.transition",
+        "CriticalEmbedding.Phase1.ConstantRankBundleChart.smooth_transition",
+        "CriticalEmbedding.Phase1.ConstantRankBundleChart.transition_apply",
+        "CriticalEmbedding.Phase1.ConstantRankBundleChart.pretrivialization",
+        "CriticalEmbedding.Phase1.ConstantRankBundleChart.pretrivialization_isLinear",
+        "CriticalEmbedding.Phase1.ConstantRankBundleChart.pretrivialization_symm",
+        "CriticalEmbedding.Phase1.ConstantRankBundleChart.transition_pretrivialization",
+        "CriticalEmbedding.Phase1.constantRankBundleKernelPrebundle",
+        "CriticalEmbedding.Phase1.constantRankBundleKernelPrebundle_isContMDiff",
+        "CriticalEmbedding.Phase1.constantRankBundleKernel_finrank"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-constant-rank-bundle-kernel-build-01.log",
+          "observed_status": "success",
+          "jobs": 2626
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ConstantRankBundleProjection.lean",
+      "bytes": 8446,
+      "git_blob": "811610a9c9288b6ff0fe035e2bec1c2da7fc9ce3",
+      "sha256": "7d86da4f71ee388dbbe69b2669423e6e09fd829b3a20bd0b054637e7d6564dc8",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.constantRankBundleRetraction",
+        "CriticalEmbedding.Phase1.constantRankBundleProjection",
+        "CriticalEmbedding.Phase1.constantRankBundleRetraction_pair",
+        "CriticalEmbedding.Phase1.constantRankBundleRetraction_comp_subtype",
+        "CriticalEmbedding.Phase1.constantRankBundleProjection_mem",
+        "CriticalEmbedding.Phase1.constantRankBundleProjection_of_mem",
+        "CriticalEmbedding.Phase1.constantRankBundleProjection_range",
+        "CriticalEmbedding.Phase1.constantRankBundleProjection_idem",
+        "CriticalEmbedding.Phase1.constantRankBundleProjection_orthogonal",
+        "CriticalEmbedding.Phase1.constantRankBundleProjection_selfAdjoint",
+        "CriticalEmbedding.Phase1.constantRankBundleProjection_eq_rangeMetricProjection",
+        "CriticalEmbedding.Phase1.contMDiff_constantRankBundleRetraction",
+        "CriticalEmbedding.Phase1.contMDiff_constantRankBundleProjection",
+        "CriticalEmbedding.Phase1.contMDiff_constantRankBundleTotalRetraction",
+        "CriticalEmbedding.Phase1.contMDiff_constantRankBundleTotalProjection"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-constant-rank-bundle-projection-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-constant-rank-bundle-projection-build-02.log",
+          "observed_status": "success",
+          "jobs": 2911
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ConstantRankDerivative.lean",
+      "bytes": 5936,
+      "git_blob": "257a7f4edf86bd5b9fc9eaa7d6809061973c7fac",
+      "sha256": "666b6641b5d7484de355329249e2a7b720ed4aeaf1a72f809753e028ce3c2c27",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.rangeMetricRightInverse",
+        "CriticalEmbedding.Phase1.rangeMetricProjection_splitting",
+        "CriticalEmbedding.Phase1.rangeMetricRightInverse_on_range",
+        "CriticalEmbedding.Phase1.fderiv_rangeMetricProjection_apply_of_mem",
+        "CriticalEmbedding.Phase1.fderiv_row_apply_kernel_mem_range"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-constant-rank-derivative-build-01.log",
+          "observed_status": "success",
+          "jobs": 2604
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ConstantRankKernel.lean",
+      "bytes": 4663,
+      "git_blob": "25882e47d3d1aa663ce521a37d3087ecd67631e1",
+      "sha256": "7c9dbc44e149e8e76062f0c5825258b002625e3dd68009a452023ecf6c2effdc",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.centerRangeRow",
+        "CriticalEmbedding.Phase1.centerRangeRow_surjective",
+        "CriticalEmbedding.Phase1.centerRangeRow_ker",
+        "CriticalEmbedding.Phase1.exists_local_constantRank_kernel_chart"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-constant-rank-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-constant-rank-build-02.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-constant-rank-build-03.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-constant-rank-build-04.log",
+          "observed_status": "success",
+          "jobs": 2566
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ConstantRankKernelMetric.lean",
+      "bytes": 8991,
+      "git_blob": "96c3e55c16b4f6e5f347d5e2c37b32f7f5f3bdc6",
+      "sha256": "799b95d77f0030036da7b6ca4611700386f7f6b2c4d75b034dc157c72b5970d9",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.constantRankBundleKernelSubtype_inCoordinates",
+        "CriticalEmbedding.Phase1.constantRankBundleKernelSubtype_contMDiff",
+        "CriticalEmbedding.Phase1.constantRankBundleKernelTotalInclusion_contMDiff",
+        "CriticalEmbedding.Phase1.smoothSubmoduleRiemannianMetric",
+        "CriticalEmbedding.Phase1.constantRankBundleKernelRiemannianMetric",
+        "CriticalEmbedding.Phase1.constantRankBundleKernelRiemannianMetric_inner"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-constant-rank-kernel-metric-build-01.log",
+          "observed_status": "success",
+          "jobs": 2632
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ConstantRankProjection.lean",
+      "bytes": 6916,
+      "git_blob": "ec29b48a977ab74da8d676cb92d9bb7e8c63e33c",
+      "sha256": "f339a2a908b621a030455daa4c667dc6faf6809ec96bf05539dd44ed70c02f29",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.rangeMetricProjection",
+        "CriticalEmbedding.Phase1.rangeMetricProjection_mem",
+        "CriticalEmbedding.Phase1.rangeMetricProjection_of_mem",
+        "CriticalEmbedding.Phase1.rangeMetricProjection_orthogonal",
+        "CriticalEmbedding.Phase1.rangeMetricProjection_eq_of_kernel",
+        "CriticalEmbedding.Phase1.exists_local_centerRangeRow",
+        "CriticalEmbedding.Phase1.contMDiffOn_rangeMetricProjection"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-constant-rank-projection-build-01.log",
+          "observed_status": "success",
+          "jobs": 2603
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/CoordinatePencil.lean",
+      "bytes": 6710,
+      "git_blob": "8ffd33470106d253cfb7f9b9bbbc8385c2cda119",
+      "sha256": "37f9c197ea4deb1164fd026d229dfbbe76939924d0bccef7b5d29903af212f4d",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.coordinatePencilOperator",
+        "CriticalEmbedding.Phase1.coordinatePencilOperator_apply",
+        "CriticalEmbedding.Phase1.fderiv_coordinatePencilOperator",
+        "CriticalEmbedding.Phase1.KernelAtlasChart.coordinatePencil_eq_reading",
+        "CriticalEmbedding.Phase1.KernelAtlasChart.coordinatePencil_ker",
+        "CriticalEmbedding.Phase1.KernelAtlasChart.coordinatePencil_derivative_reading"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-coordinate-pencil-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-coordinate-pencil-build-02.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-coordinate-pencil-build-03.log",
+          "observed_status": "success",
+          "jobs": 2625
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/JointRowBundle.lean",
+      "bytes": 7782,
+      "git_blob": "2bbca3afb787d307d460358ed7831d303b39fe68",
+      "sha256": "a1372d8b9e4b4347788fb6e7969702f42b5b07b893efc130fdb23423060e483e",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.centeredVectorPrebundle",
+        "CriticalEmbedding.Phase1.centeredVectorPrebundle_isContMDiff",
+        "CriticalEmbedding.Phase1.jointProduct_isContMDiffVectorBundle",
+        "CriticalEmbedding.Phase1.jointHilbertPrebundle",
+        "CriticalEmbedding.Phase1.jointHilbertPrebundle_isContMDiff",
+        "CriticalEmbedding.Phase1.jointHilbertRows_contMDiff"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-joint-row-bundle-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-joint-row-bundle-build-02.log",
+          "observed_status": "success",
+          "jobs": 2615
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ManifoldKernel.lean",
+      "bytes": 4934,
+      "git_blob": "0a2c6795d6838f6c0208954ec8d7371d1a5d8424",
+      "sha256": "802a4d34c2dc6711290c49a492c35f396ada235370604411032cd9a4f33f2e7c",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.exists_local_kernel_chart_over_manifold",
+        "CriticalEmbedding.Phase1.exists_local_constantRank_kernel_chart_over_manifold"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-manifold-kernel-build-01.log",
+          "observed_status": "success",
+          "jobs": 2587
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/MarkedKernel.lean",
+      "bytes": 6770,
+      "git_blob": "ab575ab5203984ce349884addc082385aae9ea6f",
+      "sha256": "5a9ef3c22c5e2181d6090c41ff10fcd0274b233bff0b3c31c33437086cdc000f",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.materialKernelPrebundle",
+        "CriticalEmbedding.Phase1.materialKernelPrebundle_isContMDiff",
+        "CriticalEmbedding.Phase1.materialKernel_finrank",
+        "CriticalEmbedding.Phase1.materialKernelRiemannianMetric",
+        "CriticalEmbedding.Phase1.materialKernelRiemannianMetric_inner",
+        "CriticalEmbedding.Phase1.materialKernelRetraction",
+        "CriticalEmbedding.Phase1.subtype_comp_materialKernelRetraction",
+        "CriticalEmbedding.Phase1.materialKernelRetraction_comp_subtype",
+        "CriticalEmbedding.Phase1.contMDiff_materialKernelRetraction"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-marked-kernel-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-marked-kernel-build-02.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-marked-kernel-build-03.log",
+          "observed_status": "success",
+          "jobs": 3486
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/MarkedStress.lean",
+      "bytes": 6206,
+      "git_blob": "673946a4a24a52ce4692accc012b62ab8f4129f0",
+      "sha256": "2440c199602a947b2e6749d2a0fdf8584609657d85ad73b382cbb129b76ae382",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.materialStressMetric",
+        "CriticalEmbedding.Phase1.materialStressMetric_inner",
+        "CriticalEmbedding.Phase1.materialStressMetric_product",
+        "CriticalEmbedding.Phase1.materialStressFlat",
+        "CriticalEmbedding.Phase1.materialStressFlat_eq",
+        "CriticalEmbedding.Phase1.contMDiff_materialStressFlat",
+        "CriticalEmbedding.Phase1.contMDiff_materialStressSharp",
+        "CriticalEmbedding.Phase1.contMDiff_materialStressProjection"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-marked-stress-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-marked-stress-build-02.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-marked-stress-build-03.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-marked-stress-build-04.log",
+          "observed_status": "success",
+          "jobs": 2899
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/MetricBounds.lean",
+      "bytes": 9746,
+      "git_blob": "859171ce679b878ae9027ce77e22d51cbb9473fe",
+      "sha256": "787f113b6a2713f6d09bcf61756d65e507757dd036a93229b56f60ae87c6eed1",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.compactMetric_quadratic_bounds",
+        "CriticalEmbedding.Phase1.compactRiemannianMetric_chart_bounds",
+        "CriticalEmbedding.Phase1.compactRiemannianMetric_comparison"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-metric-bounds-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-metric-bounds-build-02.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-metric-bounds-build-03.log",
+          "observed_status": "success",
+          "jobs": 2765
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ModelTransport.lean",
+      "bytes": 18608,
+      "git_blob": "8c514bbaaed0283f7aa5168b61a13a684c306974",
+      "sha256": "2c559858b8c09a73f8f3f50006e5fdda29087dce83c6905f17119db7ac824ea9",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.modelRetag",
+        "CriticalEmbedding.Phase1.recoordPretrivialization",
+        "CriticalEmbedding.Phase1.recoordPretrivialization_isLinear",
+        "CriticalEmbedding.Phase1.recoordPretrivialization_symm",
+        "CriticalEmbedding.Phase1.recoordTransition",
+        "CriticalEmbedding.Phase1.recoordTransition_apply",
+        "CriticalEmbedding.Phase1.recoordVectorPrebundle",
+        "CriticalEmbedding.Phase1.recoordVectorPrebundle_isContMDiff",
+        "CriticalEmbedding.Phase1.recoordTotalHomeomorph",
+        "CriticalEmbedding.Phase1.recoordTotalHomeomorph_contMDiff",
+        "CriticalEmbedding.Phase1.recoord_hom_source_contMDiff",
+        "CriticalEmbedding.Phase1.recoord_hom_target_contMDiff",
+        "CriticalEmbedding.Phase1.recoord_hom_contMDiff",
+        "CriticalEmbedding.Phase1.recoord_hom_inCoordinates",
+        "CriticalEmbedding.Phase1.kernelModelEuclidean",
+        "CriticalEmbedding.Phase1.euclideanModelPrebundle",
+        "CriticalEmbedding.Phase1.euclideanModelPrebundle_isContMDiff"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-model-transport-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-model-transport-build-02.log",
+          "observed_status": "success",
+          "jobs": 2613
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/NestedKernel.lean",
+      "bytes": 14083,
+      "git_blob": "f6dad271e8db9edf32d10c9bc77006fe4b972cae",
+      "sha256": "7089150a75c6ceedd5d285be7717d0c3f5ea924700d30f4ffb1504d025b318aa",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.nestedKernelIsometry",
+        "CriticalEmbedding.Phase1.nestedKernelIsometry_metric",
+        "CriticalEmbedding.Phase1.bundleKernel_param_contMDiff_iff",
+        "CriticalEmbedding.Phase1.euclideanKernel_param_contMDiff_iff",
+        "CriticalEmbedding.Phase1.NestedRows.kernelFiber",
+        "CriticalEmbedding.Phase1.NestedRows.residual",
+        "CriticalEmbedding.Phase1.NestedRows.joint",
+        "CriticalEmbedding.Phase1.NestedRows.target",
+        "CriticalEmbedding.Phase1.NestedRows.joint_surjective",
+        "CriticalEmbedding.Phase1.euclideanKernel_domRestrict_contMDiff",
+        "CriticalEmbedding.Phase1.nestedKernel_param_contMDiff_iff"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-nested-kernel-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-nested-kernel-build-02.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-nested-kernel-build-03.log",
+          "observed_status": "success",
+          "jobs": 2617
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/NestedKernelComparison.lean",
+      "bytes": 7451,
+      "git_blob": "52a76d85f929ac6a83b31603c4f88c949621572b",
+      "sha256": "cc721f32e938d5f5b9c10fab52f4b0bf8bdf1ade58955c8530f1952d01180d26",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.nestedKernelHilbert_param_contMDiff_iff",
+        "CriticalEmbedding.Phase1.nestedKernelTotalDiffeomorph"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-nested-kernel-comparison-build-01.log",
+          "observed_status": "success",
+          "jobs": 2620
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/NestedKernelMetric.lean",
+      "bytes": 6524,
+      "git_blob": "0eb224fd85c0f34bccfd4c2cf37aea6fe3679ea4",
+      "sha256": "dffe9d256c546e198132b0db73bbc79dcb488ac0b95864d3f1e304e1faad84d8",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.euclideanHeldKernelMetric",
+        "CriticalEmbedding.Phase1.nestedKernelRiemannianMetric",
+        "CriticalEmbedding.Phase1.nestedKernelRiemannianMetric_inner",
+        "CriticalEmbedding.Phase1.nestedKernelRiemannianMetric_pair_joint"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-nested-kernel-metric-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-nested-kernel-metric-build-02.log",
+          "observed_status": "success",
+          "jobs": 2625
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/PullbackMetric.lean",
+      "bytes": 4031,
+      "git_blob": "73cdd819255d01eba880dc6cf5ea8d435e1a0888",
+      "sha256": "f4ae74308ea1d604961daf2aae930bc97fb8ddd38a9097770fc4e9e8489d9c2a",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.pullbackRiemannianMetric",
+        "CriticalEmbedding.Phase1.pullbackRiemannianMetric_inner"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-pullback-metric-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-pullback-metric-build-02.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-pullback-metric-build-03.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-pullback-metric-build-04.log",
+          "observed_status": "success",
+          "jobs": 2529
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/RecoordMetric.lean",
+      "bytes": 3722,
+      "git_blob": "cba3cfd521b1dd6d265a3d5c904bd2a48b5e4907",
+      "sha256": "0f51f882c09a65f9bfbbcb9eae0cca394523f8a3c73017ae4b2507f32f6255c3",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.recoordRiemannianMetric",
+        "CriticalEmbedding.Phase1.recoordRiemannianMetric_inner"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-recoord-metric-build-01.log",
+          "observed_status": "success",
+          "jobs": 2621
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/StressKernel.lean",
+      "bytes": 9210,
+      "git_blob": "464b42f5ae32fcbc6e7cb57d27869a17d23b160c",
+      "sha256": "95ced520ece1a85e2e892998adb0b5fde62f28cef2019021f6477f70747b132a",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.stressKernelPrebundle",
+        "CriticalEmbedding.Phase1.stressKernelPrebundle_isContMDiff",
+        "CriticalEmbedding.Phase1.stressKernel_model_finrank",
+        "CriticalEmbedding.Phase1.stressKernelRiemannianMetric",
+        "CriticalEmbedding.Phase1.stressKernelRiemannianMetric_inner",
+        "CriticalEmbedding.Phase1.stressKernelRetraction",
+        "CriticalEmbedding.Phase1.subtype_comp_stressKernelRetraction",
+        "CriticalEmbedding.Phase1.stressKernelRetraction_comp_subtype",
+        "CriticalEmbedding.Phase1.stressKernelRetraction_pair",
+        "CriticalEmbedding.Phase1.stressKernelRetraction_pythagoras",
+        "CriticalEmbedding.Phase1.contMDiff_stressKernelRetraction",
+        "CriticalEmbedding.Phase1.contMDiff_stressKernelTotalRetraction"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-stress-kernel-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-stress-kernel-build-02.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-stress-kernel-build-03.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-stress-kernel-build-04.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-stress-kernel-build-05.log",
+          "observed_status": "success",
+          "jobs": 3483
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/StressPhysicalReading.lean",
+      "bytes": 9355,
+      "git_blob": "c856a7ab8db0a464cb85e493490dd95a8aaccf6a",
+      "sha256": "d0bfe34c7d714f7deab97449b6b655305a0bb2c82c1f5c5eef7ed554c609ab68",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.mixedStressCovector_eq_zero_iff",
+        "CriticalEmbedding.Phase1.stressPhysicalCoefficient",
+        "CriticalEmbedding.Phase1.stressPhysicalCoefficient_iff",
+        "CriticalEmbedding.Phase1.stressPhysicalCoefficient_derivative",
+        "CriticalEmbedding.Phase1.stressPhysicalLift",
+        "CriticalEmbedding.Phase1.stressPhysicalLift_apply",
+        "CriticalEmbedding.Phase1.stressPhysicalLift_injective"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-stress-physical-reading-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-stress-physical-reading-build-02.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-stress-physical-reading-build-03.log",
+          "observed_status": "success",
+          "jobs": 2898
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/SubbundleProjection.lean",
+      "bytes": 6423,
+      "git_blob": "2d849de886e1f4cd7dd558d5f17c9bbefabcf120",
+      "sha256": "8167ad53667e444989eee79f1f5aed0ccc22f2f43905252166a003279c3da1eb",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.submoduleMetricRetraction",
+        "CriticalEmbedding.Phase1.submoduleMetricProjection",
+        "CriticalEmbedding.Phase1.submoduleMetricRetraction_pair",
+        "CriticalEmbedding.Phase1.submoduleMetricRetraction_comp_subtype",
+        "CriticalEmbedding.Phase1.submoduleMetricProjection_mem",
+        "CriticalEmbedding.Phase1.submoduleMetricProjection_of_mem",
+        "CriticalEmbedding.Phase1.submoduleMetricProjection_idem",
+        "CriticalEmbedding.Phase1.submoduleMetricProjection_orthogonal",
+        "CriticalEmbedding.Phase1.submoduleMetricProjection_selfAdjoint",
+        "CriticalEmbedding.Phase1.contMDiff_submoduleMetricRetraction",
+        "CriticalEmbedding.Phase1.contMDiff_submoduleMetricProjection"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-subbundle-projection-build-01.log",
+          "observed_status": "failure",
+          "jobs": null
+        },
+        {
+          "log": "continuation-subbundle-projection-build-02.log",
+          "observed_status": "success",
+          "jobs": 2885
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/WeightedPhysicalReading.lean",
+      "bytes": 5066,
+      "git_blob": "4cc1b2894d95a495adfc2bb0dfd855fe1091189c",
+      "sha256": "735066979222a68c5f27e4df2b86a447a0e0e9e28952306aa3bfa8d980e967b1",
+      "public_declarations": [
+        "CriticalEmbedding.Phase1.mixedStressCovector",
+        "CriticalEmbedding.Phase1.mixedStressCovector_apply",
+        "CriticalEmbedding.Phase1.normedMixedStressPencil",
+        "CriticalEmbedding.Phase1.normedMixedStressPencil_apply",
+        "CriticalEmbedding.Phase1.normedMixedStressPencil_eq_mixedStressPencil",
+        "CriticalEmbedding.Phase1.mem_normedMixedStressPencil_ker_iff",
+        "CriticalEmbedding.Phase1.mixedStressCovector_coefficient_iff",
+        "CriticalEmbedding.Phase1.metricRowCoefficient_mixedStress_derivative"
+      ],
+      "build_attempts": [
+        {
+          "log": "continuation-weighted-physical-reading-build-01.log",
+          "observed_status": "success",
+          "jobs": 2610
+        }
+      ]
+    }
+  ],
+  "check_sources": [
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/MaterialGeometryChecks.lean",
+      "bytes": 16733,
+      "git_blob": "3bb7fb9f6ab842831057c40ea39bc7cb4e0d043d",
+      "sha256": "c72231ff5937948d740b543c3bbe5e39f6f33cbe48667d5714778c7c6a5dd15b"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/MaterialSignatureChecks.lean",
+      "bytes": 405,
+      "git_blob": "b52d0bc9078db60e2b6fbd06e5585c06cd920973",
+      "sha256": "74a4ffd74100206435675219810cd91dce46b7a7c5bea3bdb641f0c40a5396c9"
+    }
+  ],
+  "logs": [
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-bundle-hom-operations-build-01.log",
+      "bytes": 8051,
+      "git_blob": "0a18c87cd01fda551798c06146afc10112c2274b",
+      "sha256": "53f32e1214b0f08d86dc5f6616d4047d9b23a33c875f25d5965c07d66265f8ec"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-bundle-hom-operations-build-02.log",
+      "bytes": 2915,
+      "git_blob": "5dbc8a81384c2f60e4d36ecac46892a3e05cf9dd",
+      "sha256": "a1b9cb81cd846984acc031721744bb46c314b2af122080e5e19fa4b3a53a6379"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-bundle-metric-flat-build-01.log",
+      "bytes": 11450,
+      "git_blob": "b7d7ab654088b8b2d6fe2971f7eeaa7c353bbc6c",
+      "sha256": "2398bd48cb2703183645460726db8bd49b1347bfb47d502348a698a8e33c688a"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-bundle-metric-flat-build-02.log",
+      "bytes": 8876,
+      "git_blob": "71c65e657dca42d353aa73333ac603a9eb403482",
+      "sha256": "73eb79ba8453f3bb05fa59feca5af6df78f3a0402efc3e280863739a955fbdc2"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-bundle-metric-flat-build-03.log",
+      "bytes": 6626,
+      "git_blob": "1bf6ea9382ed7e5eba73ef3ca08ca852943bba1d",
+      "sha256": "db8659a2ded252b14edb9949a041e450544d8a87fead81c3a344015dd28ce815"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-bundle-metric-projection-build-01.log",
+      "bytes": 23364,
+      "git_blob": "aaeb5e48f96eec92ed2910f3f318317560f7f845",
+      "sha256": "2322bf0cda975d94393da7f7bfca84742c5f0b97d4d1a685d268c3e042594f7b"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-bundle-metric-projection-build-02.log",
+      "bytes": 29362,
+      "git_blob": "61cf3cc23f3e2613b3b384c08730fb36e64010be",
+      "sha256": "676f553840dba7e9436719b3c6b2473a57215eb4c29aa007257efa43acf991c1"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-bundle-metric-projection-build-03.log",
+      "bytes": 23984,
+      "git_blob": "f8189cbb3894e315932ad9c4bb070bc448904eb1",
+      "sha256": "6ccf9d0618a0f2d4d409d185f664fc981920c2a885095388d760837848ad55dc"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-complex-phase-hessian-build-01.log",
+      "bytes": 10977,
+      "git_blob": "c2352a1dd2a3544db23febc0e57ab079eef0d377",
+      "sha256": "e20eaf687dc7ed83eff8e3e244dfeb8fe368fa6d5cdcd99a85c001d2950f7ec1"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-complex-physical-reading-build-01.log",
+      "bytes": 24458,
+      "git_blob": "d5c5959b0f2979c09d282e34cba49809a74a35eb",
+      "sha256": "b4b7d4b4daa7ea7d187c77d801bcf3fd5b5bbad0f353933daea345b6c6efec81"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-complex-physical-reading-build-02.log",
+      "bytes": 20747,
+      "git_blob": "33bf4f5bb0208aac67af40d1afa21adbd29fe961",
+      "sha256": "06705f9c183c4fe7a063b2f97a95ddad77287f2da4b8fad8ce7621de209d6df9"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-constant-rank-build-01.log",
+      "bytes": 12735,
+      "git_blob": "f93190d4701112ab0db26183a2cafd74fcf53c87",
+      "sha256": "2a97807f0eed28d5d20cdb7c199d6e8776039590a60bcaf384af81aea86e6b4f"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-constant-rank-build-02.log",
+      "bytes": 9579,
+      "git_blob": "b9cb24d9e9722ecb4d33ddd5a92803f6bf359063",
+      "sha256": "7ec7f77749313b80756ef886fc2fb42b4681cfba474da314e3b2f523628c3f82"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-constant-rank-build-03.log",
+      "bytes": 9961,
+      "git_blob": "09f21781eab83140124e3ad6f7d8f523556deb38",
+      "sha256": "ada11589abd28b7948cbe6bb1731eb537cd9cd3a2fa7708e1bde6c65cc2d316c"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-constant-rank-build-04.log",
+      "bytes": 7855,
+      "git_blob": "3649b4c8de250bc2a4f650cb6738943767e20f84",
+      "sha256": "ad2ab77ec256f0e36ceae597e9b071035cd6af74d9468a3da57a347f12e75aee"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-constant-rank-bundle-kernel-build-01.log",
+      "bytes": 20247,
+      "git_blob": "b686cae51d81647550c27aafa4703bdf7cd9f65e",
+      "sha256": "5c224a5f8587bc8f2e8ee00a881f8a85c3cabf06fef814c458bf18f0e78d88db"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-constant-rank-bundle-projection-build-01.log",
+      "bytes": 63184,
+      "git_blob": "e28117654859ee80ed73c2d0709dec2f8c44544e",
+      "sha256": "6ea1f75fb2a89dc687f70215ee9a4639719f569d1d49cd105efa2b49022d316d"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-constant-rank-bundle-projection-build-02.log",
+      "bytes": 53976,
+      "git_blob": "bf3c601d078b8e2c0de73a03f51abe2a5c40b89b",
+      "sha256": "b535afb0ae045f0be38223ffa0d894b97976172d2d574c264d6598aaefcafd1a"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-constant-rank-derivative-build-01.log",
+      "bytes": 15945,
+      "git_blob": "fed11ce22d0b26ac096e4f33ccfc00cb5c79ffc5",
+      "sha256": "b0bfb408ed48ec97e2e888bc1d2d6e1197ae80650de7e14d77e41380b590ccc9"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-constant-rank-kernel-metric-build-01.log",
+      "bytes": 27551,
+      "git_blob": "00844205a98b161428ff9ec9fdee2a77b6b77025",
+      "sha256": "f004d9600775e7eda734fa862028837e0fac84365dbb18fc61b9bf777d92b7cd"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-constant-rank-projection-build-01.log",
+      "bytes": 15860,
+      "git_blob": "8e3a93066789e8912e3e713de4796237a1e02e9e",
+      "sha256": "8581ff85fb2f285e4e75e8c4592e98ff79b18fb924f7d588df2bccecd3f962ca"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-coordinate-pencil-build-01.log",
+      "bytes": 27106,
+      "git_blob": "cdaf42be17a0471d7daeae808e411002830d1e8b",
+      "sha256": "c2c11ad6fa069b7414685373c0059804be2de7e22094fafb85724c16ff91ba4d"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-coordinate-pencil-build-02.log",
+      "bytes": 26812,
+      "git_blob": "29fa89e23f9db994666b5244a0b6a7e5b3254291",
+      "sha256": "f445235db805411caf46d04effdd0df47201de4329864f7c22e3933c760fbf38"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-coordinate-pencil-build-03.log",
+      "bytes": 22493,
+      "git_blob": "6a5ee7b324412642b0e10a79dea8341b20842fcb",
+      "sha256": "1edbe8bad15b3085fa0059416315ec96ca46e3f075812cfa2cc07fdb563b5330"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-joint-row-bundle-build-01.log",
+      "bytes": 41401,
+      "git_blob": "94870b3bbeb531b95a81aa80224de95d04a29453",
+      "sha256": "99bb54ae3da6aa844dddb0f3ec8416c7e70b8395bcefe957a740e9558ae2bfdb"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-joint-row-bundle-build-02.log",
+      "bytes": 35081,
+      "git_blob": "212e5025ef8e0d70877bad9c773122d73724168a",
+      "sha256": "278e3786d93fb7de4f5223e36baa0bcaa445aeae4fdbcce13e39d0f03c0cd6f6"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-manifold-kernel-build-01.log",
+      "bytes": 8659,
+      "git_blob": "fed1df93d2cac8a616631bc39d494d4810377206",
+      "sha256": "601ba1fa254b6086c3d479fbc75c825efb8d70421b109afbced50db55d0328d8"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-marked-kernel-build-01.log",
+      "bytes": 61584,
+      "git_blob": "b41475492a6489f3088473afb62c67620114d14f",
+      "sha256": "08676333e06746bd93a467466758bc780b19d743d1292f5aede3dfef03b98a6c"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-marked-kernel-build-02.log",
+      "bytes": 61365,
+      "git_blob": "f643817bb772ba51b4ccff9d7415edda950d7aab",
+      "sha256": "24983b85f864c4a9ba228444af08a518f6406ff3a004d70f28ea71953ed970c8"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-marked-kernel-build-03.log",
+      "bytes": 51934,
+      "git_blob": "cf3ad90c42161d9f53535ad429452b6785c0c4aa",
+      "sha256": "8e1fd57c68ae53a5b8408c6ad6b3ac4f028cc51f58938a2e664854ce503a5b57"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-marked-stress-build-01.log",
+      "bytes": 23803,
+      "git_blob": "be75a220e3907dccf235e76e85e25b70be7a3053",
+      "sha256": "6e9dc98b91828fbeed091e10f1e363e2c90995e776c88030e5c3c32daf9fb06e"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-marked-stress-build-02.log",
+      "bytes": 29796,
+      "git_blob": "ed93d56aa25aa2a585d693ea6166fd40ae192f9b",
+      "sha256": "a7e79ecaa5a0e4db48051c12b24bb8bab657a0d27ce1a67da331c344c421cfde"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-marked-stress-build-03.log",
+      "bytes": 31582,
+      "git_blob": "bfca6f25728124f4f81dc32f68920688590cf550",
+      "sha256": "a461f3660ab5b0d9430ce9f843455a102d8590cf9ce7bb28502beb99b4851494"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-marked-stress-build-04.log",
+      "bytes": 24497,
+      "git_blob": "00f7b186e17df475f7113b041401e261b03a128e",
+      "sha256": "13a4ffbf1788cafb2834a7dd43f71cafc264133ca6dc3e284eac5c3e8aabdc65"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-material-geometry-checks-01.log",
+      "bytes": 200255,
+      "git_blob": "96f751111e2cd5836cb7033e0edff8ffd745c460",
+      "sha256": "b5ce86539a5084c908ec771b7470ce65f1975902c705283dda56fbaa110b94c1"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-material-geometry-checks-after-sync.log",
+      "bytes": 200251,
+      "git_blob": "de62a6c04335313d52a17f6eda34b9021be26dc6",
+      "sha256": "430194c832716d79b67230527ae75558891123dce3bdac5c2dd0c91411998461"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-material-signatures-01.log",
+      "bytes": 72223,
+      "git_blob": "e940347258a936e42738839afa74aa4916c122f5",
+      "sha256": "fe3e00684bafccc522fbc71419c5f56283259f95a90679afeb8cc34fb5c4964f"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-metric-bounds-build-01.log",
+      "bytes": 4509,
+      "git_blob": "c2d42e9de373569ca3def65767db5222727f7367",
+      "sha256": "10b30ecee963a731c7a7449bff99e72d4e056b096b3a75ba9400b18fa4d9c9f3"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-metric-bounds-build-02.log",
+      "bytes": 4407,
+      "git_blob": "a16402af5acf75f34605f14e2c060a1dbedd7033",
+      "sha256": "0643a1a1781bd3ab5ec98e29f3eeb8e751bf030195edbccb21dbd1836346c2ca"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-metric-bounds-build-03.log",
+      "bytes": 2526,
+      "git_blob": "d90dd46edb4124b9dbcaf0ff5a38c2d50090a3b5",
+      "sha256": "26cfe8bd9c23edf6c3cebd4c778ad88fa5ca8edfa164963dbe7ad930e28ba49b"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-model-transport-build-01.log",
+      "bytes": 28346,
+      "git_blob": "16b94ae613b031f6d6ad6ec9ce60f47e22801f76",
+      "sha256": "3cd8860c302f4b043ce44d8f640b78f2590e382d269beed4d89fc6126e7b25ee"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-model-transport-build-02.log",
+      "bytes": 30948,
+      "git_blob": "ae90a30e29ad26945040a716e2afe6e037e71cfa",
+      "sha256": "06d5ed356aaa75ce9930ceb95fcfb1e8e259e5f737558a8d2167465991b450fc"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-nested-kernel-build-01.log",
+      "bytes": 49295,
+      "git_blob": "236001fc4ad510bb9fc374675e61ba15927e124e",
+      "sha256": "3285cf6d1b522e4a6bc96a0bc15adb1180dc9ead4b0a968c53325dfe6998a65f"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-nested-kernel-build-02.log",
+      "bytes": 48263,
+      "git_blob": "dff5c8b6064ba5240a697a739cefc45614e7089c",
+      "sha256": "1c77cad706fd7887932cdd7f055b990a7b9266cfa36de307a8f9b2a620f8346c"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-nested-kernel-build-03.log",
+      "bytes": 48753,
+      "git_blob": "4e007aeb50f879ee837ff3a841ee6ea10fdf57ea",
+      "sha256": "b314e4c22c48072a1f47eb4b6223d306a9d377d41de9f42b39795c0dffb27fbe"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-nested-kernel-comparison-build-01.log",
+      "bytes": 58995,
+      "git_blob": "5b1256e80bfdf8b6ab86fcf336aa4ea0c396a04d",
+      "sha256": "2ea8959964eec48c8d7dc12c3eebd9b5d5e0230fe9ff0a434b20e15090afe2b4"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-nested-kernel-metric-build-01.log",
+      "bytes": 51066,
+      "git_blob": "87e9f6ce58118473d3ff96ec77fe47da9708bd9c",
+      "sha256": "9b7963707acd432d85cb58265c4794fba4b486198c7bf1433e7aecde4f15de5f"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-nested-kernel-metric-build-02.log",
+      "bytes": 51637,
+      "git_blob": "d5f12665086238aa41c62e4b5b49288039f87641",
+      "sha256": "59976bef4d2505daa34dabcffdf9e3e8b5355d46531f52a26e0ac54a5deb8b8c"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-publish3-post-combined.log",
+      "bytes": 41292,
+      "git_blob": "772c4a2a23e6bb561b0ba7a55da1945dbefce304",
+      "sha256": "1abefdb1dc4677792a84f56aa6d6dbb754efc7a99a7198aefa0a897e3e7d7f7a"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-publish3-post-resume.log",
+      "bytes": 27189,
+      "git_blob": "67ea8a577d94302bbb0acf85091679572a070e8a",
+      "sha256": "16da03943449e324d3a48219c4e3758f5b1d3e5c7e8db445bb13c6a05d7da0a5"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-publish3-post.log",
+      "bytes": 14008,
+      "git_blob": "77ebdb2307b7f692c09ee48936517074ad06f118",
+      "sha256": "466751dc07eb178d75af95c0a3e394b1c9505a39eb24248adc163b0d38c6630e"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-publish4-pre-default.log",
+      "bytes": 1859,
+      "git_blob": "edf47cd0eb65184b406252158a766c3a3bf512be",
+      "sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-pullback-metric-build-01.log",
+      "bytes": 4710,
+      "git_blob": "dbe53a62d786cc6067158de8eaef12926f3dc4bb",
+      "sha256": "7c53d95d91fbf503fef2fcb88b3c6242475d69ec9eed9fda5e3e8078dbef78ef"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-pullback-metric-build-02.log",
+      "bytes": 5525,
+      "git_blob": "62bdcb232e265af4595ab56f4e724f76f052fba7",
+      "sha256": "0604c454c39758100a17bf24b0e13fe2b3c74f9dfbbe9ae834f36055175819a8"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-pullback-metric-build-03.log",
+      "bytes": 7400,
+      "git_blob": "356c3e80cf9bcb530b58a888c42d7ee8e36590f2",
+      "sha256": "22d45186f1aa835449a9b41fe41e46b8290b0dd23518ef0b6ad7cabacd0d5144"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-pullback-metric-build-04.log",
+      "bytes": 2559,
+      "git_blob": "e8449441867ef345c7032338dbcabb595bc3ee28",
+      "sha256": "9003b3b823f8bcb421939eb24fd28597e58bdbbe7b6316267fc63a2f9cc4891c"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-recoord-metric-build-01.log",
+      "bytes": 38819,
+      "git_blob": "50b34af4c2df5ab75bdd4fae0f56ffe336766028",
+      "sha256": "a428d5d690dba16156c0e09d1f66c7941538b0433af0cc15c4f8f5e2c3868271"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-kernel-build-01.log",
+      "bytes": 47795,
+      "git_blob": "decba3a4e6d72799a923f475ce34989950647860",
+      "sha256": "6d498a0903028c33e01d0aa3b31063c4712387f07d4912f2b210640a0a574e16"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-kernel-build-02.log",
+      "bytes": 57475,
+      "git_blob": "91e11f3f064895cb83fd041e44e3b057f6976f60",
+      "sha256": "5f4dd53ecb4aef3924d89e40ebafbc61affcbb899dc144e88eaaab0037d66cd4"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-kernel-build-03.log",
+      "bytes": 51354,
+      "git_blob": "ae9a0f94b34dafce168112545e5a7cb4ea5ba3db",
+      "sha256": "72ea35e47c4e467feb8ec8434486433f3e69e67db33de51632d83715a5becfb8"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-kernel-build-04.log",
+      "bytes": 50633,
+      "git_blob": "38c25ff427a0ba428f2db2b56165c654a80c89e9",
+      "sha256": "83f7d5c0841df1ad3e7c1b40840c0d6f93e54e856e9cf38b4dfaa7afa64e6dff"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-kernel-build-05.log",
+      "bytes": 50604,
+      "git_blob": "a49084b7b9d4be6234c816b83392d0b1c5b8b059",
+      "sha256": "43e34cae5a80533324e8ee7298be8a2ee1a597589873134c7b7893705a15fde9"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-physical-reading-build-01.log",
+      "bytes": 21251,
+      "git_blob": "cec2eb774b01973e029c7b2f792f2a1f08397a86",
+      "sha256": "69c4d6b0eb01cea736672835fc0155494649fd82cb8dec181790e00e408c4f21"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-physical-reading-build-02.log",
+      "bytes": 21060,
+      "git_blob": "8dae9d5565af1058dadd7d6ee2e4b22334993871",
+      "sha256": "a8ea19c41ab828f4b3ff3856be2002b4dad9558cf6b5fc01011981a54ae5535b"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-physical-reading-build-03.log",
+      "bytes": 18908,
+      "git_blob": "12daaada1400a72a54e983e0973cdd4c6297f7b2",
+      "sha256": "40acf67e1bfaac108378748a7c09803abb0bed3a2f3e527662fdf3951ea8da42"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-subbundle-projection-build-01.log",
+      "bytes": 14635,
+      "git_blob": "c68c14e7102d8b7f2d9ce54d38a99897fa4101b8",
+      "sha256": "daa994e0f1956540e298886d6cf14f4e0f644c9bc0a6da3f1b89efe8f599ac21"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-subbundle-projection-build-02.log",
+      "bytes": 10399,
+      "git_blob": "918fc282d940c34dde3059a3bb0d0d6171c31c32",
+      "sha256": "43bed3680ab17dda66809e7ddcbf049fa8ba5e913e1b208a9ce4df52eaada341"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-weighted-physical-reading-build-01.log",
+      "bytes": 14275,
+      "git_blob": "afb90a273d235c172e796b16996701fcef38bc9f",
+      "sha256": "b797507d92ae5bd965e692d55da6bb1589179d35d09f6e5ba58de9b5cc86939c"
+    }
+  ],
+  "previous_publication_receipt": {
+    "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-publish3-post-receipt.json",
+    "bytes": 3828,
+    "git_blob": "3892e95097e01359012b39d83d533aee601b083d",
+    "sha256": "9b6e99e8cb820acd50c95e01ffb97482e6797eff87a81816eed2e049c36fcd8b"
+  }
+}

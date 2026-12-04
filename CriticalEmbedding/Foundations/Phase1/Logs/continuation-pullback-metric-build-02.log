@@ -1,0 +1,48 @@
+⚠ [2526/2529] Replayed GlobalEmbedding.Paper.ManifoldFiniteOperatorSmoothness
+warning: src/Foundations/GlobalEmbedding/Paper/ManifoldFiniteOperatorSmoothness.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ManifoldFiniteOperatorSmoothness.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2527/2529] Replayed CriticalEmbedding.Foundations.Phase1.BundleSmooth
+warning: CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean:27:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.contMDiffAt_bilinear_bundle_of_chart_evaluations`:
+  [∀ (x : B), IsTopologicalAddGroup (F x)]
+  [∀ (x : B), ContinuousSMul ℝ (F x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (x : B), IsTopologicalAddGroup (F x)] [∀ (x : B), ContinuousSMul ℝ (F x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean:46:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.contMDiffAt_inverse_frame_vector`:
+  [FiniteDimensional ℝ V]
+  [∀ (x : B), IsTopologicalAddGroup (F x)]
+  [∀ (x : B), ContinuousSMul ℝ (F x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  V] [∀ (x : B), IsTopologicalAddGroup (F x)] [∀ (x : B), ContinuousSMul ℝ (F x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [2529/2529] Building CriticalEmbedding.Foundations.Phase1.PullbackMetric (31s)
+warning: CriticalEmbedding/Foundations/Phase1/PullbackMetric.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Pullback` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/17c4b3643eda/repo/CriticalEmbedding/Foundations/Phase1/PullbackMetric.lean -o /workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/PullbackMetric.olean -i /workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/PullbackMetric.ilean -c /workspace/scratch/17c4b3643eda/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/PullbackMetric.c --setup /workspace/scratch/17c4b3643eda/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/PullbackMetric.setup.json --json
+error: CriticalEmbedding/Foundations/Phase1/PullbackMetric.lean:70:2: 'change' tactic failed, pattern
+  ((g.inner (f x)) ((Trivialization.symmL ℝ e (f x)) v)) ((Trivialization.symmL ℝ e (f x)) w) =
+    ((g.inner (f x)) ((e.pullback f).symm x v)) ((e.pullback f).symm x w)
+is not definitionally equal to target
+  ((g.inner (f x)) ((trivializationAt V (⇑f *ᵖ F) x₀).symm x v)) ((trivializationAt V (⇑f *ᵖ F) x₀).symm x w) =
+    ((fun x =>
+          (↑(trivializationAt ℝ (Trivial B ℝ) (f x₀))
+              ⟨x, ((g.inner x) ((Trivialization.symmL ℝ e x) v)) ((Trivialization.symmL ℝ e x) w)⟩).2) ∘
+        ⇑f)
+      x
+warning: CriticalEmbedding/Foundations/Phase1/PullbackMetric.lean:75:8: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.pullbackRiemannianMetric_inner`:
+  [FiniteDimensional ℝ V]
+  [∀ (x : B), IsTopologicalAddGroup (F x)]
+  [∀ (x : B), ContinuousSMul ℝ (F x)]
+  [ContMDiffVectorBundle ∞ V F IB]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  V] [∀ (x : B),
+  IsTopologicalAddGroup (F x)] [∀ (x : B), ContinuousSMul ℝ (F x)] [ContMDiffVectorBundle ∞ V F IB] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Some required targets logged failures:
+- CriticalEmbedding.Foundations.Phase1.PullbackMetric
+error: build failed

@@ -1,0 +1,93 @@
+⚠ [1234/1421] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2813/2881] Replayed GlobalEmbedding.Paper.SymmetricSquareMapRelations
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapRelations.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2814/2881] Replayed GlobalEmbedding.Paper.SymmetricSquareNorms
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.Normed.Group.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2815/2881] Replayed GlobalEmbedding.Paper.SymmetricSquareMapL
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapL.lean: imports `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2819/2881] Replayed GlobalEmbedding.Paper.SmoothSymmetricSquareTransport
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothSymmetricSquareTransport.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2851/2881] Replayed CriticalEmbedding.Foundations.Phase1.StressBundleCore
+warning: CriticalEmbedding/Foundations/Phase1/StressBundleCore.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2861/2881] Replayed GlobalEmbedding.Paper.BilinearContraction
+warning: src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean: imports `Mathlib.LinearAlgebra.BilinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2862/2881] Replayed GlobalEmbedding.Paper.TensorContraction
+warning: src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2865/2881] Replayed GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean: imports `Mathlib.Analysis.CStarAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2867/2881] Replayed GlobalEmbedding.Paper.SymmetricSquareHilbertPairing
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareHilbertPairing.lean: imports `Mathlib.Analysis.InnerProductSpace.ProdL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2880/2881] Replayed CriticalEmbedding.Foundations.Phase1.StressMetric
+warning: CriticalEmbedding/Foundations/Phase1/StressMetric.lean: imports `Mathlib.Geometry.Manifold.Algebra.Structures` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/StressMetric.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/StressMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/StressMetric.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2881/2881] Building CriticalEmbedding.Foundations.Phase1.BundleMetricFlat (7.9s)
+warning: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/17c4b3643eda/repo/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean -o /workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.olean -i /workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.ilean -c /workspace/scratch/17c4b3643eda/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.c --setup /workspace/scratch/17c4b3643eda/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.setup.json --json
+error: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean:28:0: cannot find synthesization order for instance @metricBundleFiberFinite with type
+  ∀ {B : Type u_3} {S : Type u_4} [inst : TopologicalSpace B] [inst_1 : NormedAddCommGroup S] [inst_2 : NormedSpace ℝ S]
+    [FiniteDimensional ℝ S] {F : B → Type u_5} [inst_4 : (x : B) → NormedAddCommGroup (F x)]
+    [inst_5 : (x : B) → NormedSpace ℝ (F x)] [inst_6 : TopologicalSpace (TotalSpace S F)] [inst_7 : FiberBundle S F]
+    [VectorBundle ℝ S F] (x : B), FiniteDimensional ℝ (F x)
+all remaining arguments have metavariables:
+  NormedAddCommGroup ?S
+  @NormedSpace ℝ ?S Real.normedField NormedAddCommGroup.toSeminormedAddCommGroup
+  @FiniteDimensional ℝ ?S Real.instDivisionRing NormedAddCommGroup.toAddCommGroup NormedSpace.toModule
+  TopologicalSpace (TotalSpace ?S F)
+  @FiberBundle B ?S inst✝⁸ PseudoMetricSpace.toUniformSpace.toTopologicalSpace F ?inst✝ fun b =>
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+  @VectorBundle ℝ B ?S F DenselyNormedField.toNontriviallyNormedField (fun x => (inst✝⁴ x).toAddCommMonoid)
+    (fun x => (inst✝³ x).toModule) ?inst✝ ?inst✝¹ inst✝⁸ ?inst✝²
+    (fun x => PseudoMetricSpace.toUniformSpace.toTopologicalSpace) ?inst✝³
+warning: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean:34:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.bundleMetric_inner_injective`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+error: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean:47:16: failed to synthesize instance of type class
+  FiniteDimensional ℝ (F x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean:49:9: failed to synthesize instance of type class
+  FiniteDimensional ℝ (F x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean:53:4: Function expected at
+  ((bundleMetricFlat g) ?m.57) ?m.59
+but this term has type
+  ℝ
+
+Note: Expected a function because this term is being applied to the argument
+  w
+error: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean:53:25: Application type mismatch: The argument
+  v
+has type
+  F x
+but is expected to have type
+  ?m.53 g
+in the application
+  ((bundleMetricFlat g) ?m.57) v
+error: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean:56:51: Type mismatch
+  g.inner x
+has type
+  ContinuousLinearMap.{0, 0, u_5, u_5} (RingHom.id ℝ) (F x) (F x →L[ℝ] ℝ)
+but is expected to have type
+  ContinuousLinearMap.{0, 0, u_5, 0} (RingHom.id ℝ) (?m.53 g) ℝ
+error: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean:65:11: typeclass instance problem is stuck, it is often due to metavariables
+  (x_1 : ContMDiffRiemannianMetric IB ∞ S F) → NormedSpace ℝ (?m.129 x_1)
+error: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean:72:33: Invalid field `symm`: The environment does not contain `ContinuousLinearMap.symm`, so it is not possible to project the field `symm` from an expression
+  (bundleMetricFlat g) x
+of type `?m.129 g →L[ℝ] ℝ`
+error: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean:73:49: Unknown identifier `contMDiff_bundleMetricFlat`
+Some required targets logged failures:
+- CriticalEmbedding.Foundations.Phase1.BundleMetricFlat
+error: build failed

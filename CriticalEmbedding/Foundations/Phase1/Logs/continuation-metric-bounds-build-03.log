@@ -1,0 +1,21 @@
+⚠ [2752/2765] Replayed GlobalEmbedding.Paper.MatrixCompactPositiveOperatorBound
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixCompactPositiveOperatorBound.lean: imports `Mathlib.Analysis.InnerProductSpace.Positive` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixCompactPositiveOperatorBound.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixCompactPositiveOperatorBound.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/MatrixCompactPositiveOperatorBound.lean:125:0: 'GlobalEmbedding.Paper.compact_positive_operator_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixCompactPositiveOperatorBound.lean:126:0: 'GlobalEmbedding.Paper.compact_positive_operator_inverse_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2765/2765] Built CriticalEmbedding.Foundations.Phase1.MetricBounds (12s)
+warning: CriticalEmbedding/Foundations/Phase1/MetricBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Dual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.EuclideanDist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricBounds.lean: imports `Mathlib.Topology.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricBounds.lean:29:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Build completed successfully (2765 jobs).

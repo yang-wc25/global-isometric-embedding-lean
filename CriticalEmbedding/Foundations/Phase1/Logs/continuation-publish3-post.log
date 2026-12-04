@@ -1,0 +1,246 @@
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/MetricProjection.lean"]
+CriticalEmbedding/Foundations/Phase1/MetricProjection.lean:104:49: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/MetricProjection.lean"], "exit_code": 0, "seconds": 106.703}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/StressProjection.lean"]
+CriticalEmbedding/Foundations/Phase1/StressProjection.lean:63:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.stressKernelProjection_mem`:
+  [∀ (x : M), IsTopologicalAddGroup (D x)]
+  [∀ (x : M), ContinuousSMul ℝ (D x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (x : M), IsTopologicalAddGroup (D x)] [∀ (x : M), ContinuousSMul ℝ (D x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/StressProjection.lean:71:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.stressKernelProjection_orthogonal`:
+  [FiniteDimensional ℝ W]
+  [∀ (x : M), IsTopologicalAddGroup (D x)]
+  [∀ (x : M), ContinuousSMul ℝ (D x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  W] [∀ (x : M), IsTopologicalAddGroup (D x)] [∀ (x : M), ContinuousSMul ℝ (D x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/StressProjection.lean:77:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.stressKernelProjection_of_mem`:
+  [FiniteDimensional ℝ W]
+  [∀ (x : M), IsTopologicalAddGroup (D x)]
+  [∀ (x : M), ContinuousSMul ℝ (D x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  W] [∀ (x : M), IsTopologicalAddGroup (D x)] [∀ (x : M), ContinuousSMul ℝ (D x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/StressProjection.lean:175:8: warning: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.Foundations.Phase1.StressProjection.0.CriticalEmbedding.Phase1.stressProjection_chart`:
+  [∀ (x : M), IsTopologicalAddGroup (D x)]
+  [∀ (x : M), ContinuousSMul ℝ (D x)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [∀ (x : M), IsTopologicalAddGroup (D x)] [∀ (x : M), ContinuousSMul ℝ (D x)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/StressProjection.lean:232:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/StressProjection.lean:234:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/StressProjection.lean"], "exit_code": 0, "seconds": 41.157}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean"]
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:44:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:45:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:46:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:66:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:67:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:68:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:69:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:70:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:88:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:89:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:90:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:91:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:92:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean"], "exit_code": 0, "seconds": 23.311}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelMetric.lean"]
+CriticalEmbedding/Foundations/Phase1/KernelMetric.lean:42:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.bundleKernelMetricForm_isVonNBounded`:
+  [FiniteDimensional ℝ S]
+  [ContMDiffVectorBundle ∞ S V I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] [ContMDiffVectorBundle ∞ S V I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelMetric.lean"], "exit_code": 0, "seconds": 137.658}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelLift.lean"]
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:53:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:54:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:55:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:44:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.bundleKernelCodRestrict_inCoordinates`:
+  [ContMDiffVectorBundle ∞ F U I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ContMDiffVectorBundle ∞ F U I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:87:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:88:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:89:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:90:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Foundations/Phase1/KernelLift.lean:91:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+RESULT {"command": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelLift.lean"], "exit_code": 0, "seconds": 251.258}
+COMMAND ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Foundations/Phase1/KernelRank.lean"]

@@ -1,0 +1,32 @@
+⚠ [2752/2760] Built GlobalEmbedding.Paper.MatrixCompactPositiveOperatorBound (3.5s)
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixCompactPositiveOperatorBound.lean: imports `Mathlib.Analysis.InnerProductSpace.Positive` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixCompactPositiveOperatorBound.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/MatrixCompactPositiveOperatorBound.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/MatrixCompactPositiveOperatorBound.lean:125:0: 'GlobalEmbedding.Paper.compact_positive_operator_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/MatrixCompactPositiveOperatorBound.lean:126:0: 'GlobalEmbedding.Paper.compact_positive_operator_inverse_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2765/2765] Building CriticalEmbedding.Foundations.Phase1.MetricBounds (3.6s)
+warning: CriticalEmbedding/Foundations/Phase1/MetricBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Dual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.EuclideanDist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/MetricBounds.lean: imports `Mathlib.Topology.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/17c4b3643eda/repo/CriticalEmbedding/Foundations/Phase1/MetricBounds.lean -o /workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/MetricBounds.olean -i /workspace/scratch/17c4b3643eda/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/MetricBounds.ilean -c /workspace/scratch/17c4b3643eda/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/MetricBounds.c --setup /workspace/scratch/17c4b3643eda/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/MetricBounds.setup.json --json
+warning: CriticalEmbedding/Foundations/Phase1/MetricBounds.lean:29:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Foundations/Phase1/MetricBounds.lean:56:38: Application type mismatch: The argument
+  hc
+has type
+  @ContinuousOn Q (V →L[ℝ] V →L[ℝ] ℝ) inst✝³ ContinuousLinearMap.topologicalSpace H K
+but is expected to have type
+  @ContinuousOn Q ?m.496 inst✝³ PseudoMetricSpace.toUniformSpace.toTopologicalSpace ?m.499 K
+in the application
+  ContinuousOn.norm hc
+Some required targets logged failures:
+- CriticalEmbedding.Foundations.Phase1.MetricBounds
+error: build failed

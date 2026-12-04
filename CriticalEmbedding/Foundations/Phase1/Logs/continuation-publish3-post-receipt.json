@@ -1,0 +1,194 @@
+{
+  "commit": "84fb1f0627186052588e09b84fd6b19a1d57de97",
+  "readback_count": 46,
+  "interrupted_command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "CriticalEmbedding/Foundations/Phase1/KernelRank.lean"
+  ],
+  "interruption_exit_code": "not recorded; not counted as success",
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/MetricProjection.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 106.703
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/StressProjection.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 41.157
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 23.311
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/KernelMetric.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 137.658
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/KernelLift.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 251.258
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/KernelRank.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 9.776
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/KernelUniform.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 10.499
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/KernelReadings.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 5.918
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/NormalBundle.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 12.249
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/TrueFormBundle.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 8.279
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/NormalGeometry.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 7.281
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 8.106
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/CovectorReading.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.882
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Foundations/Phase1/ActualGeometryChecks.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 4.804
+    },
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "seconds": 2.05
+    }
+  ],
+  "raw_log": "/workspace/scratch/17c4b3643eda/logs/continuation-publish3-post-combined.log",
+  "raw_log_sha256": "1abefdb1dc4677792a84f56aa6d6dbb754efc7a99a7198aefa0a897e3e7d7f7a",
+  "raw_log_bytes": 41292
+}
