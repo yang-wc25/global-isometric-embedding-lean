@@ -1,0 +1,45 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseStage", "CriticalEmbedding.Installation.PulseMetric"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:31:21.393568+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseStage.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean:72:68: error: unexpected token 'omit'; expected 'lemma'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean:91:14: error: Application type mismatch: The argument
+  DifferentiableAt.prodMk differentiableAt_id hθ
+has type
+  DifferentiableAt.{0, 0, 0} ℝ (fun x => (id x, θ x)) x
+but is expected to have type
+  DifferentiableAt.{0, 0, u_1} ℝ
+    (fun y => unitPrimitive (fun t => periodicPrimitive T (fun t => K ((y, θ y).1, t)) (T * t)) ((y, θ y).2 / T)) x
+in the application
+  DifferentiableAt.comp x ?m.86 (DifferentiableAt.prodMk differentiableAt_id hθ)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean:91:4: error: Application type mismatch: The argument
+  hu
+has type
+  DifferentiableAt.{0, 0, u_1} ℝ (profile T K) (x, θ x)
+but is expected to have type
+  DifferentiableAt.{0, u_1, u_1} ℝ (HSMul.hSMul T)
+    (unitPrimitive (fun t => periodicPrimitive T (fun t => K ((x, θ x).1, t)) (T * t)) ((x, θ x).2 / T))
+in the application
+  DifferentiableAt.comp x hu
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean:94:81: error: unexpected token 'omit'; expected 'lemma'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean:122:77: error: unexpected token 'omit'; expected 'lemma'
+'CriticalEmbedding.Installation.PulseStage.profiles_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseStage.profile_mem_submodule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseStage.profile_vertical_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseStage.normalPosition_differentiableAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseStage.normalPosition_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseStage.normalPosition_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseStage", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean", "source_blob": "e9964e411807a0e4e9e9860f9be6917aff888dc6", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseStage.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean"], "exit": 1, "seconds": 4.381}

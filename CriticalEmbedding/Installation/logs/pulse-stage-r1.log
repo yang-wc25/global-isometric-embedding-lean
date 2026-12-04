@@ -1,0 +1,113 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseStage"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:30:22.672351+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseStage.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean:51:4: error: Type mismatch: After simplification, term
+  ContDiff.contMDiff hK
+ has type
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField (E × ℝ) Prod.normedAddCommGroup Prod.normedSpace (E × ℝ)
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, E × ℝ) (E × ℝ)
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (chartedSpaceSelf (E × ℝ)) V inst✝² inst✝¹.toNormedSpace V
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, V) V PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (chartedSpaceSelf V) ∞ K
+but is expected to have type
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField (E × ℝ) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd E ℝ) (instTopologicalSpaceModelProd E ℝ) 𝓘(ℝ, E × ℝ) (E × ℝ) instTopologicalSpaceProd
+    (prodChartedSpace E E ℝ ℝ) V inst✝² inst✝¹.toNormedSpace V PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    𝓘(ℝ, V) V PseudoMetricSpace.toUniformSpace.toTopologicalSpace (chartedSpaceSelf V) ∞ K
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean:55:21: error: Application type mismatch: The argument
+  hh
+has type
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField (E × ℝ) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd E ℝ) (instTopologicalSpaceModelProd E ℝ) 𝓘(ℝ, E × ℝ) (E × ℝ) instTopologicalSpaceProd
+    (prodChartedSpace E E ℝ ℝ) ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace ℝ
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ) ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (chartedSpaceSelf ℝ) ∞ fun q => tangentProfile T (fun θ => K (q.1, θ)) (a q.1) q.2
+but is expected to have type
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField (E × ℝ) Prod.normedAddCommGroup Prod.normedSpace (E × ℝ)
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, E × ℝ) (E × ℝ)
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (chartedSpaceSelf (E × ℝ)) ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ) ℝ
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (chartedSpaceSelf ℝ) ∞ (companion T K a)
+in the application
+  ContMDiff.contDiff hh
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean:69:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Installation.PulseStage.profile_vertical_derivative`:
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean:84:21: error: Application type mismatch: The argument
+  DifferentiableAt.prodMk differentiableAt_id hθ
+has type
+  DifferentiableAt.{0, 0, 0} ℝ (fun x => (id x, θ x)) x
+but is expected to have type
+  DifferentiableAt.{0, 0, u_1} ℝ
+    (fun x => unitPrimitive (fun t => periodicPrimitive T (fun t => K ((x, θ x).1, t)) (T * t)) ((x, θ x).2 / T)) x
+in the application
+  DifferentiableAt.comp x ?m.85 (DifferentiableAt.prodMk differentiableAt_id hθ)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean:84:11: error: Application type mismatch: The argument
+  hu
+has type
+  DifferentiableAt.{0, 0, u_1} ℝ (profile T K) (x, θ x)
+but is expected to have type
+  DifferentiableAt.{0, u_1, u_1} ℝ (HSMul.hSMul T)
+    (unitPrimitive (fun t => periodicPrimitive T (fun t => K ((x, θ x).1, t)) (T * t)) ((x, θ x).2 / T))
+in the application
+  DifferentiableAt.comp x hu
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean:100:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (profile T K ∘ fun x => (x, θ x)) x
+in the target expression
+  (a x • fderiv ℝ (fun y => profile T K (y, θ y)) x + (fderiv ℝ a x).smulRight (profile T K (x, θ x))) v =
+    fastVelocity T K a θ x v + slowVelocity T K a θ x v
+
+E : Type
+V : Type u_1
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup V
+inst✝¹ : InnerProductSpace ℝ V
+inst✝ : CompleteSpace V
+T : ℝ
+hT : T ≠ 0
+K : E × ℝ → V
+a θ : E → ℝ
+x v : E
+hu : DifferentiableAt ℝ (profile T K) (x, θ x)
+ha : DifferentiableAt ℝ a x
+hθ : DifferentiableAt ℝ θ x
+hK : Continuous[_, PseudoMetricSpace.toUniformSpace.toTopologicalSpace] fun t => K (x, t)
+hp : Function.Periodic (fun t => K (x, t)) T
+hm : (periodMean T fun t => K (x, t)) = 0
+hc :
+  HasFDerivAt (profile T K ∘ fun x => (x, θ x))
+    (fderiv ℝ (profile T K) (x, θ x) ∘SL (ContinuousLinearMap.id ℝ E).prod (fderiv ℝ θ x)) x
+hr : DifferentiableAt ℝ (fun y => profile T K (y, θ y)) x
+⊢ (a x • fderiv ℝ (fun y => profile T K (y, θ y)) x + (fderiv ℝ a x).smulRight (profile T K (x, θ x))) v =
+    fastVelocity T K a θ x v + slowVelocity T K a θ x v
+'CriticalEmbedding.Installation.PulseStage.profiles_contDiff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseStage.profile_mem_submodule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseStage.profile_vertical_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseStage.normalPosition_differentiableAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseStage.normalPosition_fderiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseStage.normalPosition_gram' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseStage", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean", "source_blob": "3291f82477c7609a4081a7e6970af1d2569e276e", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseStage.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStage.lean"], "exit": 1, "seconds": 3.912}

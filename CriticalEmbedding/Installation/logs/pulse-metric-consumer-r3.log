@@ -1,0 +1,21 @@
+BEGIN 2026-12-04T23:37:39.723656+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean"]
+source_sha256 1a4e2c9fb1956fc418e46848a88bcd05957f8616ab1be05060d0d6df039eb200
+source_blob aabe982b965cfc039004bc9870b750e782acaf0f
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:109:4: error: Type mismatch: After simplification, term
+  hval
+ has type
+  (fderiv ℝ (-((fun x => 1 + x.1) * Real.sin ∘ Prod.snd)) q) (1, 0) = -Real.sin q.2
+but is expected to have type
+  (fderiv ℝ (fun p => (-p.1 + -1) * Real.sin p.2) q) (1, 0) = -Real.sin q.2
+'CriticalEmbedding.Installation.PulseMetricConsumer.canonical_sine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMetricConsumer.nonconstant_material_velocity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMetric.complete_metric_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+END {"exit": 1, "source_unchanged": true, "seconds": 4.131}

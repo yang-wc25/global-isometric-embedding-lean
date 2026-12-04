@@ -1,0 +1,58 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 ea9ad512539e40cdc3c86adb21a3dd80b994fdcba2f1d461630c8740c464d268 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean
+SHA256 3c2099427947ffb2cc916fa1f31a3d025f6ebc565fffcaf1d451954c73c1e8cd /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-circle-shape-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-circle-shape-consumer.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-circle-shape-consumer.lean:75:2: error: Type mismatch
+  out
+has type
+  (1 / 24) • e ∈ firstJetNormal (fderiv ℝ (⇑F) 0) ∧
+    ‖(firstJetNormal
+                (fderiv ℝ (⇑F + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 24))
+                  0)).starProjection -
+            (firstJetNormal (fderiv ℝ (⇑F) 0)).starProjection‖ <
+        1 ∧
+      ‖oldProjected (⇑F + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 24)) 0 v v -
+              (1 / 24) •
+                (actualAmbientPolar
+                    (firstJetNormal
+                        (fderiv ℝ
+                          (nativePosition (⇑F) 0 ⟨1 / 2, ⋯⟩ +
+                            circlePosition (fun x => 1) (nativePhase (⇑k) 0 ⟨1 / 2, ⋯⟩) (fun x => e) (fun x => p)
+                              (1 / 24))
+                          0)).starProjection
+                    (firstJetNormal (fderiv ℝ (nativePosition (⇑F) 0 ⟨1 / 2, ⋯⟩) 0)).starProjection)
+                  e‖ /
+          (1 / 24) ≤
+        28 / 3
+but is expected to have type
+  (1 / 24) • e ∈ firstJetNormal (fderiv ℝ (⇑F) 0) ∧
+    ‖(firstJetNormal
+                (fderiv ℝ (⇑F + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 24))
+                  0)).starProjection -
+            (firstJetNormal (fderiv ℝ (⇑F) 0)).starProjection‖ <
+        1 ∧
+      ‖oldProjected (⇑F + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 24)) 0 v v -
+              (1 / 24) •
+                (actualAmbientPolar
+                    (firstJetNormal
+                        (fderiv ℝ (⇑F + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) (1 / 24))
+                          0)).starProjection
+                    (firstJetNormal (fderiv ℝ (⇑F) 0)).starProjection)
+                  e‖ /
+          (1 / 24) ≤
+        28 / 3
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-circle-shape-consumer.lean:53:22: error: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nativePhase, s.property.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Installation.NativePhysicalCircleShape.native_column_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativePhysicalCircleShape.physical_circle_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 1

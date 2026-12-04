@@ -1,0 +1,365 @@
+import CriticalEmbedding.Installation.SiteCodeMenu
+import CriticalEmbedding.Installation.H1LocalNormalPair
+import CriticalEmbedding.Installation.H1SimultaneousHeight
+import CriticalEmbedding.Installation.NativePhysicalCircleShape
+import CriticalEmbedding.Installation.NativeAccelerationJets
+import CriticalEmbedding.Installation.NativeRadialTensorJets
+import CriticalEmbedding.Installation.NativePhysicalRadialJets
+import CriticalEmbedding.Installation.NativeTangentialFactor
+import CriticalEmbedding.Installation.NativeTangentialLeakageJets
+import CriticalEmbedding.Installation.NativeCircleTiltJets
+import CriticalEmbedding.Installation.NativeSlopeJetDifference
+import CriticalEmbedding.Installation.NativeJointFrameJets
+import CriticalEmbedding.Installation.NativePolarDifferenceJets
+import CriticalEmbedding.Installation.PulseRotation
+import CriticalEmbedding.Installation.PulseWindowRotation
+import CriticalEmbedding.Installation.PulseRotationBudget
+import CriticalEmbedding.Installation.ParameterizedTangent
+import CriticalEmbedding.Installation.PulseStage
+import CriticalEmbedding.Installation.PulseMetric
+import CriticalEmbedding.Installation.PulsePhysicalStage
+import CriticalEmbedding.Installation.PulsePrimitiveUniqueness
+import CriticalEmbedding.Installation.PulsePrimitiveBounds
+import CriticalEmbedding.Installation.PulseLinearTransport
+import CriticalEmbedding.Installation.PulseNormalCharge
+
+/-! Isolated actual stage leaves. The public endpoint is not imported or modified. -/
+
+
+/- CriticalEmbedding.Installation.SiteCodeMenu -/
+#check @CriticalEmbedding.Installation.SiteCodeMenu.siteSum_eq
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.siteSum_eq
+#check @CriticalEmbedding.Installation.SiteCodeMenu.active_iff_code
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.active_iff_code
+#check @CriticalEmbedding.Installation.SiteCodeMenu.actual_same_owner
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.actual_same_owner
+#check @CriticalEmbedding.Installation.SiteCodeMenu.masterRows_apply
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.masterRows_apply
+#check @CriticalEmbedding.Installation.SiteCodeMenu.exists_preselected_siteMenu
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.exists_preselected_siteMenu
+#check @CriticalEmbedding.Installation.SiteCodeMenu.liveGroups_eq_map
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.liveGroups_eq_map
+#check @CriticalEmbedding.Installation.SiteCodeMenu.exists_code_with_live_groups
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.exists_code_with_live_groups
+#check @CriticalEmbedding.Installation.SiteCodeMenu.active_supportMenu
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.active_supportMenu
+#check @CriticalEmbedding.Installation.SiteCodeMenu.restrict_to_code
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.restrict_to_code
+#check @CriticalEmbedding.Installation.SiteCodeMenu.combination_boundRows
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.combination_boundRows
+#check @CriticalEmbedding.Installation.SiteCodeMenu.detector_eq_aggregate
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.detector_eq_aggregate
+#check @CriticalEmbedding.Installation.SiteCodeMenu.exists_detecting_site_vectors
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.exists_detecting_site_vectors
+#check @CriticalEmbedding.Installation.SiteCodeMenu.elect_for_site_codes
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.elect_for_site_codes
+#check @CriticalEmbedding.Installation.SiteCodeMenu.Mode
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.Mode
+#check @CriticalEmbedding.Installation.SiteCodeMenu.bind
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.bind
+#check @CriticalEmbedding.Installation.SiteCodeMenu.fromCode
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.fromCode
+#check @CriticalEmbedding.Installation.SiteCodeMenu.groupEmbedding
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.groupEmbedding
+#check @CriticalEmbedding.Installation.SiteCodeMenu.supportMenu
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.supportMenu
+#check @CriticalEmbedding.Installation.SiteCodeMenu.detectorVector
+#print axioms CriticalEmbedding.Installation.SiteCodeMenu.detectorVector
+
+/- CriticalEmbedding.Installation.H1LocalNormalPair -/
+#check @CriticalEmbedding.Installation.exists_local_normal_columns
+#print axioms CriticalEmbedding.Installation.exists_local_normal_columns
+#check @CriticalEmbedding.Installation.exists_finite_normal_columns
+#print axioms CriticalEmbedding.Installation.exists_finite_normal_columns
+#check @CriticalEmbedding.Installation.exists_horizontal_h1_patches
+#print axioms CriticalEmbedding.Installation.exists_horizontal_h1_patches
+#check @CriticalEmbedding.Installation.exists_horizontal_h1_margin_patches
+#print axioms CriticalEmbedding.Installation.exists_horizontal_h1_margin_patches
+
+/- CriticalEmbedding.Installation.H1SimultaneousHeight -/
+#check @CriticalEmbedding.Installation.horizontalH1Batch_germ
+#print axioms CriticalEmbedding.Installation.horizontalH1Batch_germ
+#check @CriticalEmbedding.Installation.exists_simultaneous_horizontal_h1
+#print axioms CriticalEmbedding.Installation.exists_simultaneous_horizontal_h1
+#check @CriticalEmbedding.Installation.inducedMetric_padHeight
+#print axioms CriticalEmbedding.Installation.inducedMetric_padHeight
+#check @CriticalEmbedding.Installation.exists_fixed_height_for_horizontal_updates
+#print axioms CriticalEmbedding.Installation.exists_fixed_height_for_horizontal_updates
+#check @CriticalEmbedding.Installation.horizontalH1Batch
+#print axioms CriticalEmbedding.Installation.horizontalH1Batch
+#check @CriticalEmbedding.Installation.horizontalH1Squares
+#print axioms CriticalEmbedding.Installation.horizontalH1Squares
+
+/- CriticalEmbedding.Installation.NativePhysicalCircleShape -/
+#check @CriticalEmbedding.Installation.NativePhysicalCircleShape.native_column_bounds
+#print axioms CriticalEmbedding.Installation.NativePhysicalCircleShape.native_column_bounds
+#check @CriticalEmbedding.Installation.NativePhysicalCircleShape.physical_circle_shape
+#print axioms CriticalEmbedding.Installation.NativePhysicalCircleShape.physical_circle_shape
+
+/- CriticalEmbedding.Installation.NativeAccelerationJets -/
+#check @CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.le
+#print axioms CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.le
+#check @CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.bilinear
+#print axioms CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.bilinear
+#check @CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.smul
+#print axioms CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.smul
+#check @CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.add
+#print axioms CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.add
+#check @CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.const_smul
+#print axioms CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.const_smul
+#check @CriticalEmbedding.Installation.NativeAccelerationJets.hessian_slot_jets
+#print axioms CriticalEmbedding.Installation.NativeAccelerationJets.hessian_slot_jets
+#check @CriticalEmbedding.Installation.NativeAccelerationJets.first_slot_jets
+#print axioms CriticalEmbedding.Installation.NativeAccelerationJets.first_slot_jets
+#check @CriticalEmbedding.Installation.NativeAccelerationJets.angularSlow_jets
+#print axioms CriticalEmbedding.Installation.NativeAccelerationJets.angularSlow_jets
+#check @CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget
+#print axioms CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget
+
+/- CriticalEmbedding.Installation.NativeRadialTensorJets -/
+#check @CriticalEmbedding.Installation.NativeRadialTensorJets.radialError_apply
+#print axioms CriticalEmbedding.Installation.NativeRadialTensorJets.radialError_apply
+#check @CriticalEmbedding.Installation.NativeRadialTensorJets.radialError_contDiffOn
+#print axioms CriticalEmbedding.Installation.NativeRadialTensorJets.radialError_contDiffOn
+#check @CriticalEmbedding.Installation.NativeRadialTensorJets.vector_tensor_jet_bound
+#print axioms CriticalEmbedding.Installation.NativeRadialTensorJets.vector_tensor_jet_bound
+#check @CriticalEmbedding.Installation.NativeRadialTensorJets.radialError_jets
+#print axioms CriticalEmbedding.Installation.NativeRadialTensorJets.radialError_jets
+#check @CriticalEmbedding.Installation.NativeRadialTensorJets.radialError
+#print axioms CriticalEmbedding.Installation.NativeRadialTensorJets.radialError
+
+/- CriticalEmbedding.Installation.NativePhysicalRadialJets -/
+#check @CriticalEmbedding.Installation.NativePhysicalRadialJets.prior_field
+#print axioms CriticalEmbedding.Installation.NativePhysicalRadialJets.prior_field
+#check @CriticalEmbedding.Installation.NativePhysicalRadialJets.physical_phase_cost
+#print axioms CriticalEmbedding.Installation.NativePhysicalRadialJets.physical_phase_cost
+#check @CriticalEmbedding.Installation.NativePhysicalRadialJets.exists_physical_radial_tensor_bound
+#print axioms CriticalEmbedding.Installation.NativePhysicalRadialJets.exists_physical_radial_tensor_bound
+
+/- CriticalEmbedding.Installation.NativeTangentialFactor -/
+#check @CriticalEmbedding.Installation.NativeTangentialFactor.normal_of_old_tangent
+#print axioms CriticalEmbedding.Installation.NativeTangentialFactor.normal_of_old_tangent
+#check @CriticalEmbedding.Installation.NativeTangentialFactor.exists_tilt_operator_jets
+#print axioms CriticalEmbedding.Installation.NativeTangentialFactor.exists_tilt_operator_jets
+#check @CriticalEmbedding.Installation.NativeTangentialFactor.tangentCoordinates
+#print axioms CriticalEmbedding.Installation.NativeTangentialFactor.tangentCoordinates
+#check @CriticalEmbedding.Installation.NativeTangentialFactor.tiltOperator
+#print axioms CriticalEmbedding.Installation.NativeTangentialFactor.tiltOperator
+
+/- CriticalEmbedding.Installation.NativeTangentialLeakageJets -/
+#check @CriticalEmbedding.Installation.NativeTangentialLeakageJets.norm_postTensor_le
+#print axioms CriticalEmbedding.Installation.NativeTangentialLeakageJets.norm_postTensor_le
+#check @CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage_apply
+#print axioms CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage_apply
+#check @CriticalEmbedding.Installation.NativeTangentialLeakageJets.old_physical_budgets
+#print axioms CriticalEmbedding.Installation.NativeTangentialLeakageJets.old_physical_budgets
+#check @CriticalEmbedding.Installation.NativeTangentialLeakageJets.exists_physical_leakage_jets
+#print axioms CriticalEmbedding.Installation.NativeTangentialLeakageJets.exists_physical_leakage_jets
+#check @CriticalEmbedding.Installation.NativeTangentialLeakageJets.postTensor
+#print axioms CriticalEmbedding.Installation.NativeTangentialLeakageJets.postTensor
+#check @CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage
+#print axioms CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage
+
+/- CriticalEmbedding.Installation.NativeCircleTiltJets -/
+#check @CriticalEmbedding.Installation.NativeCircleTiltJets.circle_leakage_apply
+#print axioms CriticalEmbedding.Installation.NativeCircleTiltJets.circle_leakage_apply
+#check @CriticalEmbedding.Installation.NativeCircleTiltJets.exists_physical_circle_leakage_jets
+#print axioms CriticalEmbedding.Installation.NativeCircleTiltJets.exists_physical_circle_leakage_jets
+
+/- CriticalEmbedding.Installation.NativeSlopeJetDifference -/
+#check @CriticalEmbedding.Installation.NativeSlopeJetDifference.spatial_slice
+#print axioms CriticalEmbedding.Installation.NativeSlopeJetDifference.spatial_slice
+#check @CriticalEmbedding.Installation.NativeSlopeJetDifference.norm_spatial_slice_sub
+#print axioms CriticalEmbedding.Installation.NativeSlopeJetDifference.norm_spatial_slice_sub
+
+/- CriticalEmbedding.Installation.NativeJointFrameJets -/
+#check @CriticalEmbedding.Installation.NativeJointFrameJets.local_comp_bound
+#print axioms CriticalEmbedding.Installation.NativeJointFrameJets.local_comp_bound
+#check @CriticalEmbedding.Installation.NativeJointFrameJets.joint_frame_jets
+#print axioms CriticalEmbedding.Installation.NativeJointFrameJets.joint_frame_jets
+
+/- CriticalEmbedding.Installation.NativePolarDifferenceJets -/
+#check @CriticalEmbedding.Installation.NativePolarDifferenceJets.exists_spatial_polar_difference_jets
+#print axioms CriticalEmbedding.Installation.NativePolarDifferenceJets.exists_spatial_polar_difference_jets
+#check @CriticalEmbedding.Installation.NativePolarDifferenceJets.projectionPolarDifference_eq
+#print axioms CriticalEmbedding.Installation.NativePolarDifferenceJets.projectionPolarDifference_eq
+#check @CriticalEmbedding.Installation.NativePolarDifferenceJets.exists_projection_polar_difference_jets
+#print axioms CriticalEmbedding.Installation.NativePolarDifferenceJets.exists_projection_polar_difference_jets
+#check @CriticalEmbedding.Installation.NativePolarDifferenceJets.projectionPolarDifference
+#print axioms CriticalEmbedding.Installation.NativePolarDifferenceJets.projectionPolarDifference
+
+/- CriticalEmbedding.Installation.PulseRotation -/
+#check @CriticalEmbedding.Installation.PulseRotation.denominator_pos
+#print axioms CriticalEmbedding.Installation.PulseRotation.denominator_pos
+#check @CriticalEmbedding.Installation.PulseRotation.rotation_eq_lineRotation
+#print axioms CriticalEmbedding.Installation.PulseRotation.rotation_eq_lineRotation
+#check @CriticalEmbedding.Installation.PulseRotation.rotation_sends_held
+#print axioms CriticalEmbedding.Installation.PulseRotation.rotation_sends_held
+#check @CriticalEmbedding.Installation.PulseRotation.rotation_image_orthogonal
+#print axioms CriticalEmbedding.Installation.PulseRotation.rotation_image_orthogonal
+#check @CriticalEmbedding.Installation.PulseRotation.rotation_fixes_common_orthogonal
+#print axioms CriticalEmbedding.Installation.PulseRotation.rotation_fixes_common_orthogonal
+#check @CriticalEmbedding.Installation.PulseRotation.rotation_contDiffAt
+#print axioms CriticalEmbedding.Installation.PulseRotation.rotation_contDiffAt
+#check @CriticalEmbedding.Installation.PulseRotation.skew
+#print axioms CriticalEmbedding.Installation.PulseRotation.skew
+#check @CriticalEmbedding.Installation.PulseRotation.rotation
+#print axioms CriticalEmbedding.Installation.PulseRotation.rotation
+#check @CriticalEmbedding.Installation.PulseRotation.lineRotation
+#print axioms CriticalEmbedding.Installation.PulseRotation.lineRotation
+
+/- CriticalEmbedding.Installation.PulseWindowRotation -/
+#check @CriticalEmbedding.Installation.PulseWindowRotation.norm_unitDirection
+#print axioms CriticalEmbedding.Installation.PulseWindowRotation.norm_unitDirection
+#check @CriticalEmbedding.Installation.PulseWindowRotation.unitDirection_contDiffAt
+#print axioms CriticalEmbedding.Installation.PulseWindowRotation.unitDirection_contDiffAt
+#check @CriticalEmbedding.Installation.PulseWindowRotation.acceleration_contDiffAt_weighted
+#print axioms CriticalEmbedding.Installation.PulseWindowRotation.acceleration_contDiffAt_weighted
+#check @CriticalEmbedding.Installation.PulseWindowRotation.actual_window_rotation_natural
+#print axioms CriticalEmbedding.Installation.PulseWindowRotation.actual_window_rotation_natural
+#check @CriticalEmbedding.Installation.PulseWindowRotation.exists_uniform_window_rotation
+#print axioms CriticalEmbedding.Installation.PulseWindowRotation.exists_uniform_window_rotation
+#check @CriticalEmbedding.Installation.PulseWindowRotation.unitDirection
+#print axioms CriticalEmbedding.Installation.PulseWindowRotation.unitDirection
+
+/- CriticalEmbedding.Installation.PulseRotationBudget -/
+#check @CriticalEmbedding.Installation.PulseRotationBudget.modelAcceleration_actual
+#print axioms CriticalEmbedding.Installation.PulseRotationBudget.modelAcceleration_actual
+#check @CriticalEmbedding.Installation.PulseRotationBudget.exists_model_jet_ceiling
+#print axioms CriticalEmbedding.Installation.PulseRotationBudget.exists_model_jet_ceiling
+#check @CriticalEmbedding.Installation.PulseRotationBudget.exists_actual_rotation_budget
+#print axioms CriticalEmbedding.Installation.PulseRotationBudget.exists_actual_rotation_budget
+#check @CriticalEmbedding.Installation.PulseRotationBudget.Inputs
+#print axioms CriticalEmbedding.Installation.PulseRotationBudget.Inputs
+#check @CriticalEmbedding.Installation.PulseRotationBudget.modelAcceleration
+#print axioms CriticalEmbedding.Installation.PulseRotationBudget.modelAcceleration
+#check @CriticalEmbedding.Installation.PulseRotationBudget.model
+#print axioms CriticalEmbedding.Installation.PulseRotationBudget.model
+
+/- CriticalEmbedding.Installation.ParameterizedTangent -/
+#check @CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative_eq
+#print axioms CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative_eq
+#check @CriticalEmbedding.Installation.ParameterizedTangent.reading_fderiv
+#print axioms CriticalEmbedding.Installation.ParameterizedTangent.reading_fderiv
+#check @CriticalEmbedding.Installation.ParameterizedTangent.position_fderiv
+#print axioms CriticalEmbedding.Installation.ParameterizedTangent.position_fderiv
+#check @CriticalEmbedding.Installation.ParameterizedTangent.position_mixed_strain
+#print axioms CriticalEmbedding.Installation.ParameterizedTangent.position_mixed_strain
+#check @CriticalEmbedding.Installation.ParameterizedTangent.actual_metric_increment
+#print axioms CriticalEmbedding.Installation.ParameterizedTangent.actual_metric_increment
+#check @CriticalEmbedding.Installation.ParameterizedTangent.full_divided_metric_increment
+#print axioms CriticalEmbedding.Installation.ParameterizedTangent.full_divided_metric_increment
+#check @CriticalEmbedding.Installation.ParameterizedTangent.pulse_angularDerivative
+#print axioms CriticalEmbedding.Installation.ParameterizedTangent.pulse_angularDerivative
+#check @CriticalEmbedding.Installation.ParameterizedTangent.pulse_leading_cancellation
+#print axioms CriticalEmbedding.Installation.ParameterizedTangent.pulse_leading_cancellation
+#check @CriticalEmbedding.Installation.ParameterizedTangent.reading
+#print axioms CriticalEmbedding.Installation.ParameterizedTangent.reading
+#check @CriticalEmbedding.Installation.ParameterizedTangent.spatialDerivative
+#print axioms CriticalEmbedding.Installation.ParameterizedTangent.spatialDerivative
+#check @CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative
+#print axioms CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative
+#check @CriticalEmbedding.Installation.ParameterizedTangent.position
+#print axioms CriticalEmbedding.Installation.ParameterizedTangent.position
+#check @CriticalEmbedding.Installation.ParameterizedTangent.slowStrain
+#print axioms CriticalEmbedding.Installation.ParameterizedTangent.slowStrain
+
+/- CriticalEmbedding.Installation.PulseStage -/
+#check @CriticalEmbedding.Installation.PulseStage.profiles_contDiff
+#print axioms CriticalEmbedding.Installation.PulseStage.profiles_contDiff
+#check @CriticalEmbedding.Installation.PulseStage.profile_mem_submodule
+#print axioms CriticalEmbedding.Installation.PulseStage.profile_mem_submodule
+#check @CriticalEmbedding.Installation.PulseStage.profile_vertical_derivative
+#print axioms CriticalEmbedding.Installation.PulseStage.profile_vertical_derivative
+#check @CriticalEmbedding.Installation.PulseStage.normalPosition_differentiableAt
+#print axioms CriticalEmbedding.Installation.PulseStage.normalPosition_differentiableAt
+#check @CriticalEmbedding.Installation.PulseStage.normalPosition_fderiv
+#print axioms CriticalEmbedding.Installation.PulseStage.normalPosition_fderiv
+#check @CriticalEmbedding.Installation.PulseStage.normalPosition_gram
+#print axioms CriticalEmbedding.Installation.PulseStage.normalPosition_gram
+#check @CriticalEmbedding.Installation.PulseStage.profile
+#print axioms CriticalEmbedding.Installation.PulseStage.profile
+#check @CriticalEmbedding.Installation.PulseStage.companion
+#print axioms CriticalEmbedding.Installation.PulseStage.companion
+#check @CriticalEmbedding.Installation.PulseStage.normalPosition
+#print axioms CriticalEmbedding.Installation.PulseStage.normalPosition
+#check @CriticalEmbedding.Installation.PulseStage.slowVelocity
+#print axioms CriticalEmbedding.Installation.PulseStage.slowVelocity
+#check @CriticalEmbedding.Installation.PulseStage.fastVelocity
+#print axioms CriticalEmbedding.Installation.PulseStage.fastVelocity
+#check @CriticalEmbedding.Installation.PulseStage.slowGram
+#print axioms CriticalEmbedding.Installation.PulseStage.slowGram
+
+/- CriticalEmbedding.Installation.PulseMetric -/
+#check @CriticalEmbedding.Installation.PulseMetric.normalPosition_normal
+#print axioms CriticalEmbedding.Installation.PulseMetric.normalPosition_normal
+#check @CriticalEmbedding.Installation.PulseMetric.complete_metric_identity
+#print axioms CriticalEmbedding.Installation.PulseMetric.complete_metric_identity
+#check @CriticalEmbedding.Installation.PulseMetric.tangentPosition
+#print axioms CriticalEmbedding.Installation.PulseMetric.tangentPosition
+#check @CriticalEmbedding.Installation.PulseMetric.stageMap
+#print axioms CriticalEmbedding.Installation.PulseMetric.stageMap
+
+/- CriticalEmbedding.Installation.PulsePhysicalStage -/
+#check @CriticalEmbedding.Installation.PulsePhysicalStage.dual_coefficient_matches
+#print axioms CriticalEmbedding.Installation.PulsePhysicalStage.dual_coefficient_matches
+#check @CriticalEmbedding.Installation.PulsePhysicalStage.physical_from_old_center
+#print axioms CriticalEmbedding.Installation.PulsePhysicalStage.physical_from_old_center
+#check @CriticalEmbedding.Installation.PulsePhysicalStage.native_new_center
+#print axioms CriticalEmbedding.Installation.PulsePhysicalStage.native_new_center
+#check @CriticalEmbedding.Installation.PulsePhysicalStage.native_positive_jets
+#print axioms CriticalEmbedding.Installation.PulsePhysicalStage.native_positive_jets
+#check @CriticalEmbedding.Installation.PulsePhysicalStage.physical_gram_increment
+#print axioms CriticalEmbedding.Installation.PulsePhysicalStage.physical_gram_increment
+#check @CriticalEmbedding.Installation.PulsePhysicalStage.same_stage_on_overlap
+#print axioms CriticalEmbedding.Installation.PulsePhysicalStage.same_stage_on_overlap
+#check @CriticalEmbedding.Installation.PulsePhysicalStage.physicalMap
+#print axioms CriticalEmbedding.Installation.PulsePhysicalStage.physicalMap
+#check @CriticalEmbedding.Installation.PulsePhysicalStage.localMap
+#print axioms CriticalEmbedding.Installation.PulsePhysicalStage.localMap
+
+/- CriticalEmbedding.Installation.PulsePrimitiveUniqueness -/
+#check @CriticalEmbedding.Installation.PulsePrimitiveUniqueness.eq_of_deriv_eq_of_mean_eq
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveUniqueness.eq_of_deriv_eq_of_mean_eq
+#check @CriticalEmbedding.Installation.PulsePrimitiveUniqueness.periodicPrimitive_eq_of_hasDerivAt
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveUniqueness.periodicPrimitive_eq_of_hasDerivAt
+#check @CriticalEmbedding.Installation.PulsePrimitiveUniqueness.twicePrimitive_eq_of_two_derivatives
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveUniqueness.twicePrimitive_eq_of_two_derivatives
+
+/- CriticalEmbedding.Installation.PulsePrimitiveBounds -/
+#check @CriticalEmbedding.Installation.PulsePrimitiveBounds.periodMean_norm_le
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveBounds.periodMean_norm_le
+#check @CriticalEmbedding.Installation.PulsePrimitiveBounds.unitPrimitive_norm_le
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveBounds.unitPrimitive_norm_le
+#check @CriticalEmbedding.Installation.PulsePrimitiveBounds.periodicPrimitive_norm_le
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveBounds.periodicPrimitive_norm_le
+#check @CriticalEmbedding.Installation.PulsePrimitiveBounds.twicePrimitive_norm_le
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveBounds.twicePrimitive_norm_le
+#check @CriticalEmbedding.Installation.PulsePrimitiveBounds.speedSquare_le
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveBounds.speedSquare_le
+#check @CriticalEmbedding.Installation.PulsePrimitiveBounds.energy_le
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveBounds.energy_le
+#check @CriticalEmbedding.Installation.PulsePrimitiveBounds.centeredSpeed_norm_le
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveBounds.centeredSpeed_norm_le
+#check @CriticalEmbedding.Installation.PulsePrimitiveBounds.tangentProfile_norm_le
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveBounds.tangentProfile_norm_le
+
+/- CriticalEmbedding.Installation.PulseLinearTransport -/
+#check @CriticalEmbedding.Installation.PulseLinearTransport.unitPrimitive_clm
+#print axioms CriticalEmbedding.Installation.PulseLinearTransport.unitPrimitive_clm
+#check @CriticalEmbedding.Installation.PulseLinearTransport.periodicPrimitive_clm
+#print axioms CriticalEmbedding.Installation.PulseLinearTransport.periodicPrimitive_clm
+#check @CriticalEmbedding.Installation.PulseLinearTransport.twicePrimitive_clm
+#print axioms CriticalEmbedding.Installation.PulseLinearTransport.twicePrimitive_clm
+#check @CriticalEmbedding.Installation.PulseLinearTransport.inner_twicePrimitive
+#print axioms CriticalEmbedding.Installation.PulseLinearTransport.inner_twicePrimitive
+#check @CriticalEmbedding.Installation.PulseLinearTransport.inner_twicePrimitive_bound
+#print axioms CriticalEmbedding.Installation.PulseLinearTransport.inner_twicePrimitive_bound
+
+/- CriticalEmbedding.Installation.PulseNormalCharge -/
+#check @CriticalEmbedding.Installation.PulseNormalCharge.charge_eq
+#print axioms CriticalEmbedding.Installation.PulseNormalCharge.charge_eq
+#check @CriticalEmbedding.Installation.PulseNormalCharge.charge_bound
+#print axioms CriticalEmbedding.Installation.PulseNormalCharge.charge_bound
+#check @CriticalEmbedding.Installation.PulseNormalCharge.charge
+#print axioms CriticalEmbedding.Installation.PulseNormalCharge.charge

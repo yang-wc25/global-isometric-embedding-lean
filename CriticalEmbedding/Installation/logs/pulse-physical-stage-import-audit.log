@@ -1,0 +1,271 @@
+2026-12-04 23:37:48.565354+00:00 waiting
+2026-12-04 23:37:48.565406+00:00 acquired
+Real radius 3 and signed amplitude -2; genuine mean-zero one-window and nonzero centering correction.
+PulsePhysicalStage 37a774614f21261377ce0255fa5b894115db2f0246330edc0aac3fe415666da6
+PulseMetric 3ff431515beb189b3b1ae0a61bd32a36430984416ec8ac8b09179d55b9a5ba07
+PulseStage e40793ecc71f75c5a9c3120c5cbe6b2fd2d341b2134aed84643379f420a1f74a
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulsePhysicalStage
+import CriticalEmbedding.Installation.PulseWindowReserve
+set_option autoImplicit false
+noncomputable section
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.Installation.PhysicalPulseAudit
+open PulsePhysicalStage PulseWindowAcceleration PulsePrimitive PulseMetric
+local notation "E" => EuclideanSpace ℝ (Fin 1)
+local notation "Y" => EuclideanSpace ℝ (Fin 3)
+private def p : Y := PiLp.single 2 (1:Fin 3) (1:ℝ)
+private def q : Y := PiLp.single 2 (2:Fin 3) (1:ℝ)
+private def K : ℝ → Y := acceleration p (fun _ : Fin 1 => 1) (fun _ => q)
+private def r : {a : ℝ // 0<a} := ⟨3,by norm_num⟩
+private def T : ℝ := 2*Real.pi
+
+/-- The centering correction is nonzero for a genuine mean-zero finite window. -/
+theorem one_window_really_changes_center (F : E → Y) (c : E) :
+    ∃ t : ℝ, let ψ : E → ℝ := fun _ => (r:ℝ)*t
+      localMap F T (fun z => K z.2) (fun _ => 1) ψ c r (-2) 0 ≠ 0 ∧
+      nativePosition (physicalMap F T (fun z => K z.2) (fun _ => 1) ψ r (-2)) c r 0 = 0 := by
+  have hp : inner ℝ p p = 1 := by simp [p]
+  have hperp : inner ℝ p q = 0 := by simp [p,q,EuclideanSpace.inner_single_left]
+  have hq : inner ℝ q q = 1 := by simp [q]
+  have hK : K 0 ≠ 0 := by
+    intro hh
+    have h := only_held_point_on_axis p (fun _ : Fin 1 => 1) (fun _ => q) hp
+      (fun _ _ => ⟨hperp,hq⟩) 0 0 (by simpa only [zero_smul] using hh)
+    norm_num at h
+  have hmean : periodMean T K = 0 :=
+    acceleration_mean_zero p _ _ (by simp)
+  have hnon : ∃ t : ℝ, twicePrimitive T K t ≠ 0 := by
+    by_contra! hh
+    have he : twicePrimitive T K = fun _ => 0 := funext hh
+    have hd := (twicePrimitive_secondDeriv T (by dsimp [T]; positivity) K
+      (acceleration_smooth p _ _).continuous (acceleration_periodic p _ _) hmean 0).deriv
+    rw [he] at hd
+    exact hK (by simpa using hd.symm)
+  obtain ⟨t,ht⟩ := hnon
+  refine ⟨t,?_,?_⟩
+  · have hphase : nativePhase (fun _ : E => (r:ℝ)*t) c r = fun _ => t := by
+      ext y
+      simp [nativePhase,smul_eq_mul,r,mul_assoc]
+      <;> ring
+    simp only [localMap,stageMap,hphase,Pi.add_apply,Pi.smul_apply,nativePosition,
+      smul_zero,add_zero,sub_self,zero_add,PulseStage.normalPosition,PulseStage.profile,one_smul,
+      tangentPosition,ParameterizedTangent.position,TangentPrimitive.coefficient,fderiv_const_apply,
+      dualTangentLift,map_zero,smul_zero,add_zero]
+    exact smul_ne_zero (by norm_num : (-2:ℝ) ≠ 0) ht
+  · simp [nativePosition]
+
+/-- Non-unit width, signed μ, two distinct centres, both slots and every
+positive order use one chosen physical graph. -/
+theorem two_center_physical_stage (F : E → Y) (K : E × ℝ → Y) (a ψ : E → ℝ)
+    (c d y z v w : E) (h : c+(r:ℝ) • y = d+(r:ℝ) • z) :
+    F c + (r:ℝ) • localMap F T K a ψ c r (-2) y =
+      F d + (r:ℝ) • localMap F T K a ψ d r (-2) z ∧
+    (∀ j : ℕ, iteratedFDeriv ℝ (j+1) (nativePosition (physicalMap F T K a ψ r (-2)) c r) y =
+      iteratedFDeriv ℝ (j+1) (localMap F T K a ψ c r (-2)) y) ∧
+    NormalStrain.coordinateGram (physicalMap F T K a ψ r (-2)) (c+(r:ℝ) • y) v w -
+      NormalStrain.coordinateGram F (c+(r:ℝ) • y) v w =
+      NormalStrain.coordinateGram (localMap F T K a ψ c r (-2)) y v w -
+        NormalStrain.coordinateGram (nativePosition F c r) y v w :=
+  ⟨same_stage_on_overlap F T K a ψ r (-2) c d y z h,
+   fun j => native_positive_jets F T K a ψ c r (-2) j y,
+   physical_gram_increment F T K a ψ c r (-2) y v w⟩
+
+#print axioms one_window_really_changes_center
+#print axioms two_center_physical_stage
+end CriticalEmbedding.Installation.PhysicalPulseAudit
+
+<stdin>:27:38: error: Type mismatch: After simplification, term
+  hh
+ has type
+  @Eq Y (K 0) 0
+but is expected to have type
+  @Eq Y (acceleration p (fun x => 1) (fun x => q) 0) 0
+<stdin>:42:38: error: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nativePhase, smul_eq_mul, r]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Installation.PhysicalPulseAudit.one_window_really_changes_center' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PhysicalPulseAudit.two_center_physical_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 1 2026-12-04 23:37:52.770293+00:00
+2026-12-04 23:38:12.287513+00:00 waiting
+2026-12-04 23:38:19.532109+00:00 acquired
+Real radius 3 and signed amplitude -2; genuine mean-zero one-window and nonzero centering correction.
+PulsePhysicalStage 37a774614f21261377ce0255fa5b894115db2f0246330edc0aac3fe415666da6
+PulseMetric 3ff431515beb189b3b1ae0a61bd32a36430984416ec8ac8b09179d55b9a5ba07
+PulseStage e40793ecc71f75c5a9c3120c5cbe6b2fd2d341b2134aed84643379f420a1f74a
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulsePhysicalStage
+import CriticalEmbedding.Installation.PulseWindowReserve
+set_option autoImplicit false
+noncomputable section
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.Installation.PhysicalPulseAudit
+open PulsePhysicalStage PulseWindowAcceleration PulsePrimitive PulseMetric
+local notation "E" => EuclideanSpace ℝ (Fin 1)
+local notation "Y" => EuclideanSpace ℝ (Fin 3)
+private def p : Y := PiLp.single 2 (1:Fin 3) (1:ℝ)
+private def q : Y := PiLp.single 2 (2:Fin 3) (1:ℝ)
+private def K : ℝ → Y := acceleration p (fun _ : Fin 1 => 1) (fun _ => q)
+private def r : {a : ℝ // 0<a} := ⟨3,by norm_num⟩
+private def T : ℝ := 2*Real.pi
+
+/-- The centering correction is nonzero for a genuine mean-zero finite window. -/
+theorem one_window_really_changes_center (F : E → Y) (c : E) :
+    ∃ t : ℝ, let ψ : E → ℝ := fun _ => (r:ℝ)*t
+      localMap F T (fun z => K z.2) (fun _ => 1) ψ c r (-2) 0 ≠ 0 ∧
+      nativePosition (physicalMap F T (fun z => K z.2) (fun _ => 1) ψ r (-2)) c r 0 = 0 := by
+  have hp : inner ℝ p p = 1 := by simp [p]
+  have hperp : inner ℝ p q = 0 := by simp [p,q,EuclideanSpace.inner_single_left]
+  have hq : inner ℝ q q = 1 := by simp [q]
+  have hK : K 0 ≠ 0 := by
+    intro hh
+    have h := only_held_point_on_axis p (fun _ : Fin 1 => 1) (fun _ => q) hp
+      (fun _ _ => ⟨hperp,hq⟩) 0 0 (by simpa only [K,zero_smul] using hh)
+    norm_num at h
+  have hmean : periodMean T K = 0 :=
+    acceleration_mean_zero p _ _ (by simp)
+  have hnon : ∃ t : ℝ, twicePrimitive T K t ≠ 0 := by
+    by_contra! hh
+    have he : twicePrimitive T K = fun _ => 0 := funext hh
+    have hd := (twicePrimitive_secondDeriv T (by dsimp [T]; positivity) K
+      (acceleration_smooth p _ _).continuous (acceleration_periodic p _ _) hmean 0).deriv
+    rw [he] at hd
+    exact hK (by simpa using hd.symm)
+  obtain ⟨t,ht⟩ := hnon
+  refine ⟨t,?_,?_⟩
+  · have hphase : nativePhase (fun _ : E => (r:ℝ)*t) c r = fun _ => t := by
+      ext y
+      simp [nativePhase,smul_eq_mul,r]
+      <;> ring
+    simp only [localMap,stageMap,hphase,Pi.add_apply,Pi.smul_apply,nativePosition,
+      smul_zero,add_zero,sub_self,zero_add,PulseStage.normalPosition,PulseStage.profile,one_smul,
+      tangentPosition,ParameterizedTangent.position,TangentPrimitive.coefficient,fderiv_const_apply,
+      dualTangentLift,map_zero,smul_zero,add_zero]
+    exact smul_ne_zero (by norm_num : (-2:ℝ) ≠ 0) ht
+  · simp [nativePosition]
+
+/-- Non-unit width, signed μ, two distinct centres, both slots and every
+positive order use one chosen physical graph. -/
+theorem two_center_physical_stage (F : E → Y) (K : E × ℝ → Y) (a ψ : E → ℝ)
+    (c d y z v w : E) (h : c+(r:ℝ) • y = d+(r:ℝ) • z) :
+    F c + (r:ℝ) • localMap F T K a ψ c r (-2) y =
+      F d + (r:ℝ) • localMap F T K a ψ d r (-2) z ∧
+    (∀ j : ℕ, iteratedFDeriv ℝ (j+1) (nativePosition (physicalMap F T K a ψ r (-2)) c r) y =
+      iteratedFDeriv ℝ (j+1) (localMap F T K a ψ c r (-2)) y) ∧
+    NormalStrain.coordinateGram (physicalMap F T K a ψ r (-2)) (c+(r:ℝ) • y) v w -
+      NormalStrain.coordinateGram F (c+(r:ℝ) • y) v w =
+      NormalStrain.coordinateGram (localMap F T K a ψ c r (-2)) y v w -
+        NormalStrain.coordinateGram (nativePosition F c r) y v w :=
+  ⟨same_stage_on_overlap F T K a ψ r (-2) c d y z h,
+   fun j => native_positive_jets F T K a ψ c r (-2) j y,
+   physical_gram_increment F T K a ψ c r (-2) y v w⟩
+
+#print axioms one_window_really_changes_center
+#print axioms two_center_physical_stage
+end CriticalEmbedding.Installation.PhysicalPulseAudit
+
+<stdin>:43:6: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+<stdin>:43:10: error: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CriticalEmbedding.Installation.PhysicalPulseAudit.one_window_really_changes_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PhysicalPulseAudit.two_center_physical_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 1 2026-12-04 23:38:23.725338+00:00
+2026-12-04 23:38:38.410933+00:00 waiting
+2026-12-04 23:38:38.410975+00:00 acquired
+Real radius 3 and signed amplitude -2; genuine mean-zero one-window and nonzero centering correction.
+PulsePhysicalStage 37a774614f21261377ce0255fa5b894115db2f0246330edc0aac3fe415666da6
+PulseMetric 3ff431515beb189b3b1ae0a61bd32a36430984416ec8ac8b09179d55b9a5ba07
+PulseStage e40793ecc71f75c5a9c3120c5cbe6b2fd2d341b2134aed84643379f420a1f74a
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulsePhysicalStage
+import CriticalEmbedding.Installation.PulseWindowReserve
+set_option autoImplicit false
+noncomputable section
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.Installation.PhysicalPulseAudit
+open PulsePhysicalStage PulseWindowAcceleration PulsePrimitive PulseMetric
+local notation "E" => EuclideanSpace ℝ (Fin 1)
+local notation "Y" => EuclideanSpace ℝ (Fin 3)
+private def p : Y := PiLp.single 2 (1:Fin 3) (1:ℝ)
+private def q : Y := PiLp.single 2 (2:Fin 3) (1:ℝ)
+private def K : ℝ → Y := acceleration p (fun _ : Fin 1 => 1) (fun _ => q)
+private def r : {a : ℝ // 0<a} := ⟨3,by norm_num⟩
+private def T : ℝ := 2*Real.pi
+
+/-- The centering correction is nonzero for a genuine mean-zero finite window. -/
+theorem one_window_really_changes_center (F : E → Y) (c : E) :
+    ∃ t : ℝ, let ψ : E → ℝ := fun _ => (r:ℝ)*t
+      localMap F T (fun z => K z.2) (fun _ => 1) ψ c r (-2) 0 ≠ 0 ∧
+      nativePosition (physicalMap F T (fun z => K z.2) (fun _ => 1) ψ r (-2)) c r 0 = 0 := by
+  have hp : inner ℝ p p = 1 := by simp [p]
+  have hperp : inner ℝ p q = 0 := by simp [p,q,EuclideanSpace.inner_single_left]
+  have hq : inner ℝ q q = 1 := by simp [q]
+  have hK : K 0 ≠ 0 := by
+    intro hh
+    have h := only_held_point_on_axis p (fun _ : Fin 1 => 1) (fun _ => q) hp
+      (fun _ _ => ⟨hperp,hq⟩) 0 0 (by simpa only [K,zero_smul] using hh)
+    norm_num at h
+  have hmean : periodMean T K = 0 :=
+    acceleration_mean_zero p _ _ (by simp)
+  have hnon : ∃ t : ℝ, twicePrimitive T K t ≠ 0 := by
+    by_contra! hh
+    have he : twicePrimitive T K = fun _ => 0 := funext hh
+    have hd := (twicePrimitive_secondDeriv T (by dsimp [T]; positivity) K
+      (acceleration_smooth p _ _).continuous (acceleration_periodic p _ _) hmean 0).deriv
+    rw [he] at hd
+    exact hK (by simpa using hd.symm)
+  obtain ⟨t,ht⟩ := hnon
+  refine ⟨t,?_,?_⟩
+  · have hphase : nativePhase (fun _ : E => (r:ℝ)*t) c r = fun _ => t := by
+      ext y
+      simp [nativePhase,smul_eq_mul,r]
+    simp only [localMap,stageMap,hphase,Pi.add_apply,Pi.smul_apply,nativePosition,
+      smul_zero,add_zero,sub_self,zero_add,PulseStage.normalPosition,PulseStage.profile,one_smul,
+      tangentPosition,ParameterizedTangent.position,TangentPrimitive.coefficient,fderiv_const_apply,
+      dualTangentLift,map_zero,smul_zero,add_zero]
+    exact smul_ne_zero (by norm_num : (-2:ℝ) ≠ 0) ht
+  · simp [nativePosition]
+
+/-- Non-unit width, signed μ, two distinct centres, both slots and every
+positive order use one chosen physical graph. -/
+theorem two_center_physical_stage (F : E → Y) (K : E × ℝ → Y) (a ψ : E → ℝ)
+    (c d y z v w : E) (h : c+(r:ℝ) • y = d+(r:ℝ) • z) :
+    F c + (r:ℝ) • localMap F T K a ψ c r (-2) y =
+      F d + (r:ℝ) • localMap F T K a ψ d r (-2) z ∧
+    (∀ j : ℕ, iteratedFDeriv ℝ (j+1) (nativePosition (physicalMap F T K a ψ r (-2)) c r) y =
+      iteratedFDeriv ℝ (j+1) (localMap F T K a ψ c r (-2)) y) ∧
+    NormalStrain.coordinateGram (physicalMap F T K a ψ r (-2)) (c+(r:ℝ) • y) v w -
+      NormalStrain.coordinateGram F (c+(r:ℝ) • y) v w =
+      NormalStrain.coordinateGram (localMap F T K a ψ c r (-2)) y v w -
+        NormalStrain.coordinateGram (nativePosition F c r) y v w :=
+  ⟨same_stage_on_overlap F T K a ψ r (-2) c d y z h,
+   fun j => native_positive_jets F T K a ψ c r (-2) j y,
+   physical_gram_increment F T K a ψ c r (-2) y v w⟩
+
+#print axioms one_window_really_changes_center
+#print axioms two_center_physical_stage
+end CriticalEmbedding.Installation.PhysicalPulseAudit
+
+'CriticalEmbedding.Installation.PhysicalPulseAudit.one_window_really_changes_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PhysicalPulseAudit.two_center_physical_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0 2026-12-04 23:38:42.819771+00:00

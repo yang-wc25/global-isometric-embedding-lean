@@ -1,0 +1,113 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativeTangentialLeakageJets", "CriticalEmbedding.Installation.NativeCircleTiltJets"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:30:45.463607+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeTangentialLeakageJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialLeakageJets.lean"]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeTangentialLeakageJets", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialLeakageJets.lean", "source_blob": "fa28ad2e95821627fa1fc067d1f8b0cfc77eeb86", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeTangentialLeakageJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialLeakageJets.lean"], "exit": 0, "seconds": 26.294}
+
+LEAN_BEGIN 2026-12-04T23:31:11.758384+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleTiltJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleTiltJets.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleTiltJets.lean:69:41: error: not a positivity goal
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleTiltJets.lean:93:31: error: unsolved goals
+n N J : ℕ
+φ : D → ℝ
+S Ω : Set D
+hS : IsCompact S
+hΩ : IsOpen Ω
+hsΩ : S ⊆ Ω
+hφ : ContDiffOn ℝ ∞ φ Ω
+b R : ℝ
+hb : 0 < b
+hR : 0 ≤ R
+ht : 2 * Real.pi ≠ 0
+U : ℝ
+hU : U > 0
+hcos :
+  ∀ (angle : ℝ) (c : D) (s : { r // 0 < r }),
+    ↑s ≤ 1 →
+      ∀ (y : D),
+        c + ↑s • y ∈ S → ∀ j ≤ J + 1, ‖iteratedFDeriv ℝ j (fun z => Real.cos (angle + nativePhase φ c s z)) y‖ ≤ U
+W : ℝ
+hW : W > 0
+hsin :
+  ∀ (angle : ℝ) (c : D) (s : { r // 0 < r }),
+    ↑s ≤ 1 →
+      ∀ (y : D),
+        c + ↑s • y ∈ S → ∀ j ≤ J + 1, ‖iteratedFDeriv ℝ j (fun z => Real.sin (angle + nativePhase φ c s z)) y‖ ≤ W
+B : ℝ := 2 ^ (J + 1)
+M : ℝ := R + B * R * (B * U * R + B * W * R)
+hB : 0 ≤ B
+hRM : R ≤ M
+hM : 0 ≤ M
+K : ℝ
+hK : K > 0
+price :
+  ∀ (L : ℝ),
+    0 < L →
+      ∀ (c : D) (s r : { t // 0 < t }),
+        ↑s ≤ ↑r →
+          L * ↑s ≤ 1 →
+            L * ↑s * M ≤ b / 2 →
+              ∀ (O Ω : Set D),
+                IsOpen O →
+                  IsOpen Ω →
+                    ∀ (F Z : D → V),
+                      ContDiffOn ℝ ∞ F Ω →
+                        ContDiffOn ℝ ∞ Z O →
+                          (∀ x ∈ O, c + ↑s • x ∈ Ω) →
+                            (∀ x ∈ O, ∀ (v : D), b * ‖v‖ ≤ ‖(fderiv ℝ F (c + ↑s • x)) v‖) →
+                              (∀ j ≤ J + 1, ∀ x ∈ O, ↑r ^ j * ‖iteratedFDeriv ℝ (j + 1) F (c + ↑s • x)‖ ≤ M) →
+                                WeightedJetBound (J + 1) nativeScale O Z M →
+                                  JetBudget J nativeScale O O (leakage F Z c s L) (K * (↑s / ↑r))
+δ : ℝ := min 1 (b / 2 / (M + 1))
+hd : 0 < δ
+L : ℝ
+hL : 0 < L
+c : D
+s r : { t // 0 < t }
+hs : ↑s ≤ 1
+hsr : ↑s ≤ ↑r
+hμ : L * ↑s ≤ δ
+O : Set D
+hO : IsOpen O
+F : D → V
+a : D → ℝ
+e p : D → V
+point : D → D := fun y => c + ↑s • y
+hw : ∀ y ∈ O, point y ∈ S
+hF : ContDiffOn ℝ ∞ F Ω
+ha : ContDiffOn ℝ ∞ a Ω
+he : ContDiffOn ℝ ∞ e Ω
+hp : ContDiffOn ℝ ∞ p Ω
+hl : ∀ y ∈ O, ∀ (v : D), b * ‖v‖ ≤ ‖(fderiv ℝ F (point y)) v‖
+hf : ∀ j ≤ J + 1, ∀ y ∈ O, ↑r ^ j * ‖iteratedFDeriv ℝ (j + 1) F (point y)‖ ≤ R
+ba : WeightedJetBound (J + 1) r (point '' O) a R
+be : WeightedJetBound (J + 1) r (point '' O) e R
+bp : WeightedJetBound (J + 1) r (point '' O) p R
+Z : D → V := circlePosition (a ∘ point) (nativePhase φ c s) (e ∘ point) (p ∘ point) 1
+hwΩ : Set.MapsTo point O Ω
+hpt : ContDiff ℝ ∞ point
+hθ : ContDiffOn ℝ ∞ (nativePhase φ c s) O
+hc : JetBudget (J + 1) nativeScale O O (fun y => Real.cos (nativePhase φ c s y)) U
+hi : JetBudget (J + 1) nativeScale O O (fun y => Real.sin (nativePhase φ c s y)) W
+br :
+  JetBudget (J + 1) nativeScale O O
+    ((fun y => Real.cos (nativePhase φ c s y) • e (c + ↑s • y)) + fun y =>
+      Real.sin (nativePhase φ c s y) • p (c + ↑s • y))
+    (2 ^ (J + 1) * U * R + 2 ^ (J + 1) * W * R)
+z :
+  JetBudget (J + 1) nativeScale O O
+    (-1 • fun y =>
+      a (c + ↑s • y) •
+        ((fun y => Real.cos (nativePhase φ c s y) • e (c + ↑s • y)) + fun y =>
+            Real.sin (nativePhase φ c s y) • p (c + ↑s • y))
+          y)
+    (|(-1)| * (2 ^ (J + 1) * R * (2 ^ (J + 1) * U * R + 2 ^ (J + 1) * W * R)))
+g : D → V :=
+  fun y => a (point y) • (Real.cos (nativePhase φ c s y) • e (point y) + Real.sin (nativePhase φ c s y) • p (point y))
+y : D
+⊢ -(a (point y) • Reference.primitiveCircle (nativePhase φ c s y) (e (point y)) (p (point y))) =
+    -((a (point y) * Real.cos (nativePhase φ c s y)) • e (point y)) +
+      -((a (point y) * Real.sin (nativePhase φ c s y)) • p (point y))
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeCircleTiltJets", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleTiltJets.lean", "source_blob": "99809689607f5fb80abe24ee4ad94f19b9efd7ef", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleTiltJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleTiltJets.lean"], "exit": 1, "seconds": 5.905}

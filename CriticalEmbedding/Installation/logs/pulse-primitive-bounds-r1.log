@@ -1,0 +1,101 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulsePrimitiveBounds"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:38:25.516445+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulsePrimitiveBounds.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveBounds.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveBounds.lean:30:39: error: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveBounds.lean:41:66: error: unexpected token '|*'; expected '|' or '|ₘ'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveBounds.lean:51:10: error: unexpected token '|*'; expected '|' or '|ₘ'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveBounds.lean:64:4: error: Application type mismatch: The argument
+  mul_pow ?m.69 ?m.70 2
+has type
+  (?m.69 * ?m.70) ^ 2 = ?m.69 ^ 2 * ?m.70 ^ 2
+but is expected to have type
+  |T| ^ 2 = |T| ^ 2 * B ^ 2
+in the application
+  LE.le.trans_eq (pow_le_pow_left₀ (norm_nonneg (periodicPrimitive T K θ)) (periodicPrimitive_norm_le T B hB K hK θ) 2)
+    (mul_pow ?m.69 ?m.70 2)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveBounds.lean:69:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?m.95 ^ 2‖
+in the target expression
+  ‖speedSquare T K t‖ ≤ |T| ^ 2 * B ^ 2
+
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : InnerProductSpace ℝ V
+T B : ℝ
+hB : 0 ≤ B
+K : ℝ → V
+hK : ∀ (t : ℝ), ‖K t‖ ≤ B
+t : ℝ
+⊢ ‖speedSquare T K t‖ ≤ |T| ^ 2 * B ^ 2
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveBounds.lean:80:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?m.104 ^ 2‖
+in the target expression
+  ‖speedSquare T K θ‖ + ‖energy T K‖ ≤ 2 * (|T| ^ 2 * B ^ 2)
+
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : InnerProductSpace ℝ V
+T B : ℝ
+hB : 0 ≤ B
+K : ℝ → V
+hK : ∀ (t : ℝ), ‖K t‖ ≤ B
+θ : ℝ
+hs : speedSquare T K θ ≤ |T| ^ 2 * B ^ 2
+he : energy T K ≤ |T| ^ 2 * B ^ 2
+⊢ ‖speedSquare T K θ‖ + ‖energy T K‖ ≤ 2 * (|T| ^ 2 * B ^ 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveBounds.lean:85:48: error: unsolved goals
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : InnerProductSpace ℝ V
+T B : ℝ
+hB : 0 ≤ B
+K : ℝ → V
+hK : ∀ (t : ℝ), ‖K t‖ ≤ B
+a θ : ℝ
+hh : ‖periodicPrimitive T (centered T (speedSquare T K)) θ‖ ≤ |T|
+⊢ a ^ 2 * |T| * (1 / 2) = a ^ 2 * |T| ^ 3 * B ^ 2
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.periodMean_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.unitPrimitive_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.periodicPrimitive_norm_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.twicePrimitive_norm_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.speedSquare_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.energy_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.centeredSpeed_norm_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.tangentProfile_norm_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulsePrimitiveBounds", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveBounds.lean", "source_blob": "18bae7522e7608d74e2f29dfcd683cc54a55d466", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulsePrimitiveBounds.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveBounds.lean"], "exit": 1, "seconds": 3.626}

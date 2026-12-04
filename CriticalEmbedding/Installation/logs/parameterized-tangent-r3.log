@@ -1,0 +1,69 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.ParameterizedTangent"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:22:58.003232+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/ParameterizedTangent.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ParameterizedTangent.lean"]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ParameterizedTangent.lean:145:88: error: unsolved goals
+n N : ℕ
+P Z : X → Y
+ξ : X → StrongDual ℝ X
+H : X × ℝ → ℝ
+θ : X → ℝ
+μ : ℝ
+hμ : μ ≠ 0
+x v w : X
+hP : ContDiffAt ℝ 2 P x
+hZ : DifferentiableAt ℝ Z x
+hξ : DifferentiableAt ℝ ξ x
+hH : DifferentiableAt ℝ H (x, θ x)
+hθ : DifferentiableAt ℝ θ x
+hinj : Function.Injective ⇑(fderiv ℝ P x)
+W : X → Y := position P ξ H θ
+hp : DifferentiableAt ℝ P x
+hz : DifferentiableAt ℝ (μ • Z) x
+hr : DifferentiableAt ℝ (reading H θ) x
+hw : DifferentiableAt ℝ W x
+hs : DifferentiableAt ℝ (μ ^ 2 • W) x
+hg : ∀ (f : X → Y), coordinateGram f x v w = inner ℝ ((fderiv ℝ f x) v) ((fderiv ℝ f x) w)
+⊢ μ ^ 2 * inner ℝ ((fderiv ℝ (position P ξ H θ) x) v) ((fderiv ℝ P x) w) +
+            μ ^ 2 * inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (position P ξ H θ) x) w) +
+          μ ^ 3 * inner ℝ ((fderiv ℝ (position P ξ H θ) x) v) ((fderiv ℝ Z x) w) +
+        μ ^ 3 * inner ℝ ((fderiv ℝ Z x) v) ((fderiv ℝ (position P ξ H θ) x) w) +
+      μ ^ 4 * inner ℝ ((fderiv ℝ (position P ξ H θ) x) v) ((fderiv ℝ (position P ξ H θ) x) w) =
+    μ ^ 2 * inner ℝ ((fderiv ℝ (position P ξ H θ) x) v) ((fderiv ℝ P x) w) -
+          μ ^ 2 * inner ℝ ((fderiv ℝ Z x) v) ((fderiv ℝ Z x) w) +
+        μ ^ 2 * inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (position P ξ H θ) x) w) +
+      inner ℝ ((fderiv ℝ (μ • Z + μ ^ 2 • position P ξ H θ) x) v) ((fderiv ℝ (μ • Z + μ ^ 2 • position P ξ H θ) x) w)
+'CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ParameterizedTangent.reading_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ParameterizedTangent.position_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ParameterizedTangent.position_mixed_strain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ParameterizedTangent.actual_metric_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ParameterizedTangent.full_divided_metric_increment' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ParameterizedTangent.pulse_angularDerivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ParameterizedTangent.pulse_leading_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.ParameterizedTangent", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ParameterizedTangent.lean", "source_blob": "2fc1d7f593716660508037cba5fa93a1c0efd4ba", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/ParameterizedTangent.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ParameterizedTangent.lean"], "exit": 1, "seconds": 7.116}

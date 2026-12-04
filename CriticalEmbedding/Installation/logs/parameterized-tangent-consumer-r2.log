@@ -1,0 +1,39 @@
+BEGIN 2026-12-04T23:27:39.239406+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/parameterized-tangent-consumer.lean"]
+source_sha256 4ca0c90257f0ed753691afdbbe460ab002387d5d5e24a9c7811fad83b85b1622
+source_blob dcbc6184f62e420354fb793633c74cd225c77bac
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/parameterized-tangent-consumer.lean:62:39: error: Type mismatch
+  fderiv_const ?m.694
+has type
+  fderiv ?m.684 (Function.const ?m.686 ?m.694) = 0
+but is expected to have type
+  fderiv ℝ covector 0 = 0
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/parameterized-tangent-consumer.lean:67:87: error: unsolved goals
+hdf : ∀ (y v : ℝ), (fderiv ℝ Real.exp y) v = Real.exp y * v
+hd0 : (fderiv ℝ Real.exp 0) 1 = 1
+hi : Function.Injective ⇑(fderiv ℝ Real.exp 0)
+hP : ContDiffAt ℝ 2 Real.exp 0
+hD : DifferentiableAt ℝ (fderiv ℝ Real.exp) 0
+hfield : (fun y => (fderiv ℝ Real.exp y) 1) = Real.exp
+hj : (fderiv ℝ (fun y => (fderiv ℝ Real.exp y) 1) 0) 1 = ((fderiv ℝ (fderiv ℝ Real.exp) 0) 1) 1
+hHess : ((fderiv ℝ (fderiv ℝ Real.exp) 0) 1) 1 = 1
+hc : TangentPrimitive.coefficient Real.exp covector 0 = 1
+hθ : DifferentiableAt ℝ phase 0
+hdθ : (fderiv ℝ phase 0) 1 = 1
+hsp : ParameterizedTangent.spatialDerivative (⇑H) phase 0 1 = 2
+hang : ParameterizedTangent.angularDerivative (⇑H) phase 0 = 3
+hξ : fderiv ℝ covector 0 = 0
+hval : ParameterizedTangent.reading (⇑H) phase 0 = 3
+hpos : ParameterizedTangent.position Real.exp covector (⇑H) phase 0 = 3
+⊢ 4 - 2 * (3 * (deriv (fderiv ℝ Real.exp) 0) 1) = -2
+'CriticalEmbedding.Installation.ParameterizedTangentConsumer.nonaffine_slow_profile' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ParameterizedTangent.full_divided_metric_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ParameterizedTangent.pulse_leading_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+END {"exit": 1, "source_unchanged": true, "seconds": 4.143}

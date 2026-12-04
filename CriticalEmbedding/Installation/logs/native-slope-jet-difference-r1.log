@@ -1,0 +1,29 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativeSlopeJetDifference"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:30:36.269026+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeSlopeJetDifference.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeSlopeJetDifference.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeSlopeJetDifference.lean:41:83: error: unsolved goals
+X : Type u_1
+V : Type u_2
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+j : ℕ
+F : ℝ × X → V
+U : Set (ℝ × X)
+hU : IsOpen[instTopologicalSpaceProd] U
+hF : ContDiffOn ℝ (↑(j + 1)) F U
+μ C : ℝ
+hμ : 0 ≤ μ
+t : ℝ
+y : X
+ht : (t, y).1 ∈ Icc 0 μ
+hx : ∀ t ∈ Icc 0 μ, (t, y) ∈ U
+hb : ∀ t ∈ Icc 0 μ, ‖iteratedFDeriv ℝ (j + 1) F (t, y)‖ ≤ C
+S : Set (ℝ × X) := Icc 0 μ ×ˢ {y}
+hs : Convex ℝ S
+⊢ ↑j < ↑j + 1
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeSlopeJetDifference", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeSlopeJetDifference.lean", "source_blob": "948be5b000d7ff835604532123d33eade1c4cde6", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeSlopeJetDifference.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeSlopeJetDifference.lean"], "exit": 1, "seconds": 3.681}

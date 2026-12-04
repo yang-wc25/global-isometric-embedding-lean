@@ -1,0 +1,146 @@
+One physical horizontal batch preserving the same actual critical height
+For a single fixed smooth immersion the finite normal cover and orthonormal pairs are produced before later slots. A complete finite family of pairwise disjoint topological supports yields one threshold L >= 1. Each independent frequency may be chosen above L. The actual sum agrees near every point with its unique active slot, or the original immersion. On arbitrary tangent vectors the total C0 and relative quadratic Gram errors have tolerance epsilon independent of slot count. Predicted reserve kappa*g gives remaining reserve (kappa/2)*g; the actual map remains smooth and immersive.
+The other producer begins with the independent prescribed metric. It constructs the true Whitney height, positive height scale, reduced metric and separation margins before all horizontal updates. Its closed embedding, metric residual identity and two separation margins hold simultaneously for the same smooth horizontal update; differential injectivity follows for each such immersion. n >= 7 supplies height room only.
+The fresh-source consumer tests two different real supports, an empty slot family, and on arbitrary compact M the same g and fixed height before P. It inserts two distinct frequencies L+1 and L+2 on a genuinely disjoint later family and obtains IsClosedEmbedding and both height margins on the actual critical graph, whose original residual is at least g-prime/8 when the predicted reserve is g-prime/4.
+Arbitrarily overlapping supports may carry cross terms and are outside the simultaneous sum theorem. The existence of a 2n-1 immersion, full finite positive dictionary, C1 isometry and H2 uniform approximation still require separate producers.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1LocalNormalPair.lean
+1dfa1eff78afa6820411b14bcf0bf99a98deade6
+exit 0
+$ git hash-object CriticalEmbedding/Installation/ReserveInitialGraph.lean
+50362cbca2f89bbbb4219bee83e4a63130286519
+exit 0
+$ git hash-object CriticalEmbedding/Reference/HeightExistence.lean
+ef5f794c157b91e98190574eacbd6f6c70e4060a
+exit 0
+$ git hash-object CriticalEmbedding/Reference/GraphSeed.lean
+e06ac7d4b4628c94cef2ccdf16d669721e6390ec
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H2SingleWitness.lean
+4485bfd1c284d0f4fcc3d5abd3828374bc57dafa
+exit 0
+$ git hash-object CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean
+38ab39f6c58e7a02de7342bac4ec3dc55bff11a5
+exit 0
+$ git hash-object CriticalEmbedding/Reference/MetricReserve.lean
+81ee08351a824f6ddd8560ce6438ad4c61de2ab9
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1SimultaneousHeight.lean
+1c2a69e4c9d2a09d6ae23e16d4cdd11fe9c04e73
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/H1SimultaneousHeight.olean CriticalEmbedding/Installation/H1SimultaneousHeight.lean
+'CriticalEmbedding.Installation.horizontalH1Batch_germ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_simultaneous_horizontal_h1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.inducedMetric_padHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_fixed_height_for_horizontal_updates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.H1SimultaneousHeight
+
+noncomputable section
+open Bundle Manifold Topology Set Filter GlobalEmbedding.Paper
+open scoped ContDiff Topology
+open CriticalEmbedding CriticalEmbedding.Installation
+
+-- Two nonzero amplitudes supported at different real sites. Smoothness is
+-- immaterial for this germ check. At the second site the entire finite update
+-- agrees locally with the second correction for its own independent frequency.
+private def delta (i : Fin 2) (x : ℝ) : ℝ := if x = (i.val : ℝ) then 1 else 0
+
+private theorem delta_support (i : Fin 2) : tsupport (delta i) = {(i.val:ℝ)} := by
+  have hs : Function.support (delta i) = {(i.val:ℝ)} := by
+    ext x
+    by_cases h : x = (i.val:ℝ) <;> simp [Function.mem_support,delta,h]
+  rw [tsupport,hs,closure_singleton]
+
+example (P : ℝ → E 4) (f : Fin 2 → ℝ) (φ : Fin 2 → ℝ → ℝ) (e : Fin 2 → Fin 2 → ℝ → E 4) :
+    horizontalH1Batch P f delta φ e =ᶠ[𝓝 (1:ℝ)]
+      P + Reference.primitiveCorrection (f 1) (delta 1) (φ 1) (e 1 0) (e 1 1) := by
+  have hd : Pairwise fun i j => Disjoint (tsupport (delta i)) (tsupport (delta j)) := by
+    intro i j h
+    rw [delta_support,delta_support,Set.disjoint_singleton]
+    intro eq
+    exact h (Fin.ext (by exact_mod_cast eq))
+  have hone : (1:ℝ) ∈ tsupport (delta 1) := by rw [delta_support]; norm_num
+  rcases horizontalH1Batch_germ P f delta φ e hd 1 with ⟨hx,_⟩ | ⟨i,_,h,hg⟩
+  · exact (hx 1 hone).elim
+  · have hi : (1:Fin 2) = i := by_contra fun h1 => (h 1 h1) hone
+    simpa [← hi] using hg
+
+-- Given only g first, choose the fixed height, scale, reference metric and
+-- component margins. On a later fixed immersion, simultaneously update two
+-- disjoint slots at genuinely different large frequencies and check the full
+-- physical original g residual rather than just the horizontal error.
+example {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let d := fun x y : M => (riemannianEDist 𝓘(ℝ,E n) x y).toReal
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M) (cb db : ℝ),
+    ∀ (P : M → E (2*n-1)), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ P →
+      (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) P x)) →
+      ∃ (t : Finset M) (U : t → Set M) (e : t → Fin 2 → M → E (2*n-1)),
+      (univ : Set M) ⊆ ⋃ i, U i ∧
+      ∀ (slot : Fin 2 → t) (a φ : Fin 2 → M → ℝ), (∀ j, tsupport (a j) ⊆ U (slot j)) →
+        (∀ j, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (a j)) → (∀ j, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (φ j)) →
+        (Pairwise fun i j => Disjoint (tsupport (a i)) (tsupport (a j))) →
+        (∀ x w, (1/4:ℝ)*g'.inner x w w ≤ g'.inner x w w - inducedMetric (I := 𝓘(ℝ,E n)) P x w w -
+          horizontalH1Squares a φ x w) →
+        ∃ L ≥ (1:ℝ),
+          let F := initialCriticalGraph hn δ (horizontalH1Batch P (fun j => L + (j.val:ℝ) + 1) a φ (e ∘ slot)) b
+          IsClosedEmbedding F ∧ Reference.Draft.heightMargins F d cb db ∧
+            ∀ x w, (1/8:ℝ)*g'.inner x w w ≤ originalResidual g F x w w := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro d
+  obtain ⟨b,δ,g',cb,db,_,_,_,_,_,height⟩ := exists_fixed_height_for_horizontal_updates hn g
+  refine ⟨b,δ,g',cb,db,?_⟩
+  intro P hP hi
+  obtain ⟨t,U,e,_,cov,work⟩ := exists_simultaneous_horizontal_h1 (by omega) P hP hi
+  obtain ⟨_,_,_,jobs⟩ := work g'
+  refine ⟨t,U,e,cov,?_⟩
+  intro slot a φ hU ha hφ hd hr
+  obtain ⟨L,hL,finish⟩ := jobs 2 slot a φ hU (fun j x _ => ha j x) (fun j x _ => hφ j x) hd
+    (1/4) (1/100) (by norm_num) (by norm_num) hr
+  let freq (i : Fin 2) := L + (i.val:ℝ) + 1
+  have hf (i : Fin 2) : L ≤ freq i := by
+    dsimp [freq]
+    have hnat : (0:ℝ) ≤ (i.val:ℝ) := Nat.cast_nonneg _
+    linarith
+  obtain ⟨hQ,_,bound⟩ := finish freq hf
+  obtain ⟨_,emb,marg,res,_⟩ := height _ hQ
+  refine ⟨L,hL,emb,marg,?_⟩
+  intro x w
+  rw [res]
+  convert (bound x w).2.2.2 using 1; norm_num
+
+example {X : Type*} (P : X → E 2) (f : Fin 0 → ℝ) (a φ : Fin 0 → X → ℝ)
+    (e : Fin 0 → Fin 2 → X → E 2) : horizontalH1Batch P f a φ e = P := by
+  funext x
+  simp [horizontalH1Batch]
+
+#print axioms exists_simultaneous_horizontal_h1
+#print axioms exists_fixed_height_for_horizontal_updates
+-- stdin ends
+'CriticalEmbedding.Installation.exists_simultaneous_horizontal_h1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_fixed_height_for_horizontal_updates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

@@ -1,0 +1,18 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 76fe754e91cfd1430102a24d87ebeb1ecca791345701ac55d1ec31e217c423e2 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePolarDifferenceJets.lean
+SHA256 7de6fd32ecebe93791a5c632bc667d7b3d23e5bae2624307eca9f520badf8700 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-polar-difference-jets-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-polar-difference-jets-consumer.lean']
+'CriticalEmbedding.Installation.NativePolarDifferenceJets.exists_spatial_polar_difference_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativePolarDifferenceJets.projectionPolarDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativePolarDifferenceJets.projectionPolarDifference_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativePolarDifferenceJets.exists_projection_polar_difference_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

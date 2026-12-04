@@ -1,0 +1,61 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseLinearTransport", "CriticalEmbedding.Installation.PulseNormalCharge"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:41:24.122119+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseLinearTransport.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseLinearTransport.lean"]
+'CriticalEmbedding.Installation.PulseLinearTransport.unitPrimitive_clm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseLinearTransport.periodicPrimitive_clm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseLinearTransport.twicePrimitive_clm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseLinearTransport.inner_twicePrimitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseLinearTransport.inner_twicePrimitive_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseLinearTransport", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseLinearTransport.lean", "source_blob": "5ea3a5c801bf7e675d03307e8bb457615d2b4b01", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseLinearTransport.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseLinearTransport.lean"], "exit": 0, "seconds": 2.686}
+
+LEAN_BEGIN 2026-12-04T23:41:26.809149+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseNormalCharge.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseNormalCharge.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseNormalCharge.lean:46:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  coordinateGram (P + μ • PulseStage.normalPosition T K a θ) x v w - coordinateGram P x v w
+in the target expression
+  (have Z := μ • PulseStage.normalPosition T K a θ;
+    coordinateGram (P + Z) x v w - coordinateGram P x v w - coordinateGram Z x v w) =
+    -2 * μ * a x * inner ℝ (((fderiv ℝ (fderiv ℝ P) x) v) w) (twicePrimitive T (fun t => K (x, t)) (θ x))
+
+n N : ℕ
+P : E → V
+T : ℝ
+hT : T ≠ 0
+K : E × ℝ → V
+a θ : E → ℝ
+μ : ℝ
+x v w : E
+hP : ContDiffAt ℝ 2 P x
+hK : ContDiff ℝ ∞ K
+ha : DifferentiableAt ℝ a x
+hθ : DifferentiableAt ℝ θ x
+hn : ∀ᶠ (y : E) in 𝓝 x, ∀ (t : ℝ), K (y, t) ∈ (↑(fderiv ℝ P y)).rangeᗮ
+hu : ContDiff ℝ ∞ (PulseStage.profile T K)
+hz : DifferentiableAt ℝ (PulseStage.normalPosition T K a θ) x
+hnormal : ∀ᶠ (y : E) in 𝓝 x, PulseStage.normalPosition T K a θ y ∈ (↑(fderiv ℝ P y)).rangeᗮ
+hscaled : ∀ᶠ (y : E) in 𝓝 x, (μ • PulseStage.normalPosition T K a θ) y ∈ (↑(fderiv ℝ P y)).rangeᗮ
+⊢ (have Z := μ • PulseStage.normalPosition T K a θ;
+    coordinateGram (P + Z) x v w - coordinateGram P x v w - coordinateGram Z x v w) =
+    -2 * μ * a x * inner ℝ (((fderiv ℝ (fderiv ℝ P) x) v) w) (twicePrimitive T (fun t => K (x, t)) (θ x))
+'CriticalEmbedding.Installation.PulseNormalCharge.charge_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseNormalCharge.charge_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseNormalCharge", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseNormalCharge.lean", "source_blob": "7459e132a6ff680194097eb4a1446daf952040ee", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseNormalCharge.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseNormalCharge.lean"], "exit": 1, "seconds": 3.739}

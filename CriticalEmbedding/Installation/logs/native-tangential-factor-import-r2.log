@@ -1,0 +1,18 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 08b87c22592214aa9fca00f636271a7f5992077cc79e456db296da5265fcecda /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean
+SHA256 79436c53ded050d019d4d493394c83ba371ae20393659144379a42caef2c9cd9 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-tangential-factor-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-tangential-factor-consumer.lean']
+'CriticalEmbedding.Installation.NativeTangentialFactor.tangentCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentialFactor.tiltOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentialFactor.normal_of_old_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentialFactor.exists_tilt_operator_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

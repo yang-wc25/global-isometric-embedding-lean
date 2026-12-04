@@ -1,0 +1,185 @@
+Original site amplitudes and code support in the installed public menu
+The receiver Fin q -> Fin 2 and actual matrix products (C.mulVec (V i)) come from Incidence.masterRows. Binding these in FourPartData gives the exact active labels and exact aggregation of all sites sharing a receiver row. CodeHasDistance controls the number of live groups for this same rectangular C. Preselected cutoff arrays and the real detector parameter are consumed from the published Coefficients interfaces.
+The fixed per-axis prospective menu is the only support input to the integer election. The same tuple works for all later raw phases, site targets, cutoffs, matrices C and detector vectors whose nonzero outputs lie in that menu. No comparison between labels on different axes or proof of separation for an actual zero output is a caller hypothesis. Every actual axis uses the same physical receiver as the Incidence row table and both outputs in actualMasterOutput.
+A test uses two sites on axis 0, giving squared amplitude 9/4, an empty target axis, a literal repeated group on axes 0 and 1, a zero entry on the correct family and an excluded family entry. A true n=100 election with a supplied initial seed chooses A,a before the future phases and cutoffs, and preserves both original batches. n>=100 is only the sufficient threshold for nonempty paper-width master registers in this leaf.
+Pinned main 184933d88140d84ae08d323611bd2459cbeb8ae1. Each installed-source input below was checked byte for byte against that commit tree. The detector-host theorem only chooses p in the supplied positive-measure region; the menu transfer requires a selected p to obey its specified support if a proper prospective subset was used.
+Remaining boundary: HasNumericalSeed n template W for the joint geometric and incidence constraints and the upstream physical support/receiver selection must be supplied. Stress.KernelTransport.heldKernelIsometry consumes existing held operators plus an intertwining; its signature does not identify those operators with the incidence row table or construct physical normal columns. The assumed smooth eligible detector hosts and rank/normal-column geometry are not produced here.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Installation/MasterSeparationWindow.lean
+ba80a3f1b61470e85c72603b03e7a45d9b1f2c82
+exit 0
+$ git hash-object CriticalEmbedding/Incidence/ActualMasterRows.lean
+1e2dcc071a4bfef3625f1bc08ee35f00cae658f1
+exit 0
+$ git hash-object CriticalEmbedding/Incidence/Interfaces.lean
+b105a8d5bb797c170a80d11f243941eb083934cd
+exit 0
+$ git hash-object CriticalEmbedding/Incidence/SiteCutoffs.lean
+814816f0f77f01e30d938173edcc91b316a529cc
+exit 0
+$ git hash-object CriticalEmbedding/Incidence/CodeDistance.lean
+83419359223674cd73015c20969e0a8c42652666
+exit 0
+$ git hash-object CriticalEmbedding/Coefficients/Continuation/PreselectedSiteCutoffs.lean
+b55ec2315d1a2fb723bba06595515ebf50e8ff8f
+exit 0
+$ git hash-object CriticalEmbedding/Coefficients/Continuation/DetectorHostCover.lean
+9a24c98ef6d88e1756b0edd6bea844d949688b77
+exit 0
+$ git hash-object CriticalEmbedding/Stress/KernelTransport.lean
+97f6d4da997d6d55328213945a28a28cce6129b6
+exit 0
+$ git hash-object CriticalEmbedding/Stress/Phase1/FiberInterface.lean
+3d5f18f043b17903762e10abdd2882c350bb062c
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Logic/Function/Basic.lean Mathlib/Analysis/Normed/Operator/Basic.lean
+100644 blob ffedd6397bdf56958e879e88d3866be44fc7ea2e	Mathlib/Analysis/Normed/Operator/Basic.lean
+100644 blob 946a75697da69df88eb63cc88ab26c7905c013ec	Mathlib/Logic/Function/Basic.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/SiteCodeMenu.lean
+4e58c66a59752b89059827afe2a723f904062870
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SiteCodeMenu.olean CriticalEmbedding/Installation/SiteCodeMenu.lean
+'CriticalEmbedding.Installation.SiteCodeMenu.siteSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.active_iff_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.actual_same_owner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.masterRows_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.exists_preselected_siteMenu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.liveGroups_eq_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.exists_code_with_live_groups' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.active_supportMenu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.restrict_to_code' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.detector_eq_aggregate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.exists_detecting_site_vectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.combination_boundRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.elect_for_site_codes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.SiteCodeMenu
+
+noncomputable section
+open CriticalEmbedding.Installation CriticalEmbedding.Incidence
+open CriticalEmbedding.Coefficients.Continuation
+open CriticalEmbedding.Installation.ElectedHarmonics CriticalEmbedding.Installation.MasterSeparationWindow
+open CriticalEmbedding.Installation.SiteCodeMenu
+open scoped BigOperators
+open Matrix Set
+
+private abbrev Data := SlowDebit.FourPartData Unit (OldLabel 100) (Fin 3) (Mode 2) (Fin 3) Unit
+private def target : Fin 3 → Fin 3 := ![0,0,2]
+private def χ (s : Fin 3) (_ : Unit) : ℝ := ![1,(1/2:ℝ),1] s
+private def recv : Fin 3 → Fin 2 := ![0,0,1]
+private def V : Fin 3 → Fin 2 → ℝ := ![![3,0],![4,0],![0,2]]
+private def allowed : Fin 3 → Finset (Fin 2) := ![{0},{0},{1}]
+
+example (data : Data) :
+    let d := fromCode data target χ recv (1 : Matrix (Fin 2) (Fin 2) ℝ) V
+    (d.siteSum 0 ())^2 = 9/4 ∧ d.siteSum 1 () = 0 ∧
+    ((⟨0,0⟩,(2:Fin 3)) ∈ TerminalFourierData.activeMasterLabels d 0) ∧
+    ((⟨0,0⟩,(2:Fin 3)) ∈ TerminalFourierData.activeMasterLabels d 1) ∧
+    ((⟨0,1⟩,(2:Fin 3)) ∉ TerminalFourierData.activeMasterLabels d 0) ∧
+    ((⟨1,0⟩,(2:Fin 3)) ∉ TerminalFourierData.activeMasterLabels d 0) := by
+  dsimp only
+  simp only [fromCode,siteSum_eq,active_iff_code]
+  norm_num [siteAmplitude, Fin.sum_univ_three, target, χ, recv, V]
+
+private abbrev Names (_ : Fin 2) := Unit
+private abbrev Priv (_ : Fin 2) := Unit
+private abbrev RawRow := ElementarySlot (fun _ : Fin 2 => Fin 2) Priv
+private abbrev Window := OldRealArray 100 × MasterRealArrays RawRow Names (fun _ => Fin (Width 100)) × ℝ
+
+-- Elect at the permitted support menu. Only after the very same A,a have
+-- been fixed, select actual supported real codes, cutoffs and raw phases.
+example (data : Data) :
+    ∃ (A : Matrix (OldLabel 100) (Register 100) ℤ)
+      (a : ∀ l, RawRow l × Fin (Width 100) → ℤ),
+      ElectedOldRowTests 100 A ∧
+      ∀ (T : TerminalFourierData (Register 100) (OldLabel 100) (Mode 2) Unit (fun _ => ℝ))
+        (selected : Fin 3 → Unit → ℝ),
+        (withElectedRows T Sigma.fst (firstSlot (Private := Priv)) secondSlot register A a).RowSeparation
+          (fromCode data target selected recv (1 : Matrix (Fin 2) (Fin 2) ℝ) V) := by
+  let temp : ∀ l, Matrix (Names l) (RawRow l) ℚ := 0
+  have seed : HasNumericalSeed 100 temp (univ : Set Window) := ⟨0,0,0,Set.mem_univ _⟩
+  obtain ⟨_,_,A,_,a,_,_,_,_,hA,_,_,_,_,check⟩ :=
+    elect_for_site_codes (m := 2) (Fib := fun _ => ℝ) recv (by decide : 100 ≤ 100) data allowed
+      temp (univ : Set Window) isOpen_univ seed (fun _ => 1) (fun _ : Fin 0 => 0) (fun b => Fin.elim0 b)
+  refine ⟨A,a,hA,?_⟩
+  intro T selected
+  apply check T target selected 1 V
+  intro i j
+  fin_cases i <;> fin_cases j <;> norm_num [allowed,V]
+
+-- The actual selector vector is recovered from the paired parameter,
+-- and all repeated site masses and the pulse diagonal enter the reading.
+example (p : Fin (3*2) → ℝ) :
+    detectorCodeEquation (fun i (_ : Unit) => if recv i = 0 then
+      ((2 : ℝ)/4) * siteAmplitude target χ i () else 0) (p,()) =
+      aggregate recv (fun _ => 4) (fun i => siteAmplitude target χ i ()) (detectorVector p)
+        (fun _ => 2) 0 :=
+  detector_eq_aggregate target χ recv (fun _ => ()) (fun _ _ => 2) (fun _ _ => 4) 0 p ()
+
+-- The single code selected from a positive-measure region really reads
+-- nontrivially at every point of a positive-dimensional smooth host.
+open Bundle Manifold in
+example (region : Set (Fin (3*2) → ℝ)) (hregion : 0 < MeasureTheory.volume region) :
+    ∃ p ∈ region, ∀ y : ℝ, ∃ a : Fin 2,
+      aggregate recv (fun _ => 1) (fun i => siteAmplitude target (fun s (_ : ℝ) => χ s ()) i y)
+        (detectorVector p) (fun _ => 1) a ≠ 0 := by
+  let f (s : Fin 3) (_ : ℝ) := χ s ()
+  have hf (s : Fin 3) (y : ℝ) : 0 ≤ f s y := by fin_cases s <;> norm_num [f,χ]
+  obtain ⟨p,hp,h⟩ := exists_detecting_site_vectors (m := 2) (J := Unit) target f recv
+    𝓘(ℝ,ℝ) (fun _ => ℝ) (fun _ => ℝ) (fun _ => contMDiff_const) hf
+    (fun _ => id) (fun _ => contMDiff_id) (fun _ _ _ => 1) (fun _ _ _ => 1)
+    (fun _ _ => contMDiff_const) (fun _ => univ)
+    (fun _ _ _ => ⟨0,by norm_num,by norm_num [f,χ]⟩) (fun _ => by norm_num) region hregion
+  exact ⟨p,hp,fun y => h () y (mem_univ _)⟩
+
+#print axioms exists_preselected_siteMenu
+#print axioms exists_detecting_site_vectors
+#print axioms elect_for_site_codes
+-- stdin ends
+'CriticalEmbedding.Installation.SiteCodeMenu.exists_preselected_siteMenu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.exists_detecting_site_vectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SiteCodeMenu.elect_for_site_codes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

@@ -1,0 +1,120 @@
+Local normal columns and the actual H1 update for one prescribed metric
+The pinned export computes the normal rank and smooth actual orthogonal projections of the same immersion. On the open projection-gap set around one point, the pinned smooth ambient polar restricts to an isometry between the actual normal fibers. Transporting a subfamily of a center-fiber orthonormal basis produces the fields without a global frame. Compactness gives one finite cover for that fixed immersion.
+Reference.PrimitiveMetricIdentity accepts precisely these columns on the support of the amplitude. The resulting actual smooth map has the H1 Gram and differential estimates. Compactness supplies a strictly positive Gram floor beta of the input immersion relative to the arbitrary independent metric. If the unpaid deficit after the primitive is at least kappa*g, the updated map remains immersive and has metric gap at least (kappa/2)*g, with Gram floor at least (beta/2)*g, for all sufficiently high frequencies. The frequency choice depends on the particular primitive, its reserve and the accuracy.
+The independent source first takes the nonlinear graph x -> (x,|x|^2 e0) in R^5. A second consumer selects a true patch at a nominated point and checks a reserved quarter of an arbitrary metric remains at least one eighth after the correction.
+The horizontal 2n-1 immersion itself, the finite prescribed positive-square decomposition compatible with the changing maps, the controlled C1 limiting iteration and the full H2 approximationContract are still open. No uniform number of these moving-map normal patches across an infinite iteration follows here.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean
+38ab39f6c58e7a02de7342bac4ec3dc55bff11a5
+exit 0
+$ git hash-object CriticalEmbedding/Reference/MetricReserve.lean
+81ee08351a824f6ddd8560ce6438ad4c61de2ab9
+exit 0
+$ git hash-object CriticalEmbedding/Reference/GraphSeed.lean
+e06ac7d4b4628c94cef2ccdf16d669721e6390ec
+exit 0
+$ git hash-object CriticalEmbedding/Reference/InterfaceDraft.lean
+f87322759b8bb5121523bdc574a8dde7fd214a33
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Foundations/GlobalEmbedding/Paper/ImmersionNormalRank.lean src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean src/Probes/NormalPolar/Smooth.lean src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob b7b94cd40c2c5e8e3f0a9c3d33f9741c75ada1d3	src/Foundations/GlobalEmbedding/Paper/ImmersionNormalRank.lean
+100644 blob 810ffaf26e495d5b8e9b61b5d02032272a409a42	src/Foundations/GlobalEmbedding/Paper/SmoothImmersionNormalProjection.lean
+100644 blob 1a9d3ef19f1e9128cd6ad975f09c45e5c4e14de5	src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob 92d4949fa735267c96c5955de54804b6fff8ea81	src/Probes/NormalPolar/Smooth.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1LocalNormalPair.lean
+1dfa1eff78afa6820411b14bcf0bf99a98deade6
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/GraphSeed.olean CriticalEmbedding/Reference/GraphSeed.lean
+
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/H1LocalNormalPair.olean CriticalEmbedding/Installation/H1LocalNormalPair.lean
+'CriticalEmbedding.Installation.exists_local_normal_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_normal_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_horizontal_h1_patches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_horizontal_h1_margin_patches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.H1LocalNormalPair
+import CriticalEmbedding.Reference.GraphSeed
+
+noncomputable section
+open Bundle Manifold Filter Set GlobalEmbedding.Paper
+open scoped ContDiff Topology InnerProductSpace
+open CriticalEmbedding CriticalEmbedding.Installation CriticalEmbedding.Reference
+
+private def curved (x : E 3) : E 2 := ‖x‖^2 • EuclideanSpace.single 0 (1:ℝ)
+private def graph := referenceGraph (fun x : E 3 => x) curved 1
+
+-- The old normal space changes along this paraboloid. Actual equivariant
+-- columns at the origin are normal to the same graph at every nearby point.
+example : ∃ U : Set (E 3), IsOpen U ∧ 0 ∈ U ∧ ∃ e : Fin 2 → E 3 → E 5,
+    (∀ i, ContMDiffOn 𝓘(ℝ,E 3) 𝓘(ℝ,E 5) ∞ (e i) U) ∧
+    ∀ y ∈ U, (∀ i, e i y ∈ normalSpace (I := 𝓘(ℝ,E 3)) graph y) ∧
+      inner ℝ (e 0 y) (e 1 y) = 0 ∧ ‖e 0 y‖ = 1 := by
+  have hc : ContMDiff 𝓘(ℝ,E 3) 𝓘(ℝ,E 2) ∞ curved :=
+    ((contDiff_norm_sq ℝ).smul contDiff_const).contMDiff
+  have hg := contMDiff_referenceGraph (n := 3) (M := E 3) contMDiff_id hc 1
+  have hi (x : E 3) : Function.Injective (mfderiv 𝓘(ℝ,E 3) 𝓘(ℝ,E 5) graph x) := by
+    intro u v huv
+    change mvfderiv 𝓘(ℝ,E 3) (referenceGraph id curved 1) x u =
+      mvfderiv 𝓘(ℝ,E 3) (referenceGraph id curved 1) x v at huv
+    rw [mvfderiv_referenceGraph mdifferentiableAt_id (hc.mdifferentiableAt (by simp)),
+      mvfderiv_referenceGraph mdifferentiableAt_id (hc.mdifferentiableAt (by simp))] at huv
+    have h := congrArg (graphHorizontal 3 2) huv
+    simp only [graphHorizontal_concat,mvfderiv_eq_fderiv,fderiv_id,ContinuousLinearMap.comp_apply,ContinuousLinearMap.id_apply] at h
+    exact (NormedSpace.fromTangentSpace (𝕜 := ℝ) x).injective h
+  obtain ⟨U,ho,hx,e,he,hpair⟩ := exists_local_normal_columns graph hg hi 0 (by decide : 2 ≤ 5-3)
+  refine ⟨U,ho,hx,e,he,?_⟩
+  intro y hy
+  exact ⟨(hpair y hy).1,(hpair y hy).2.inner_eq_zero (by decide : (0:Fin 2) ≠ 1),
+    (hpair y hy).2.norm_eq_one 0⟩
+
+-- For the arbitrary fixed prescribed metric, select a patch containing
+-- the given point; halve a genuine positive primitive reserve. The same
+-- corrected map remains immersive with the supplied accuracy.
+example {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M] (hn : 3 ≤ n)
+    (g : Draft.Metric n M) (P : M → E (2*n-1))
+    (hP : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ P)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) P x)) (p : M) :
+    ∃ U : Set M, IsOpen U ∧ p ∈ U ∧ ∃ e : Fin 2 → M → E (2*n-1),
+    ∀ a φ : M → ℝ, HasCompactSupport a → tsupport a ⊆ U →
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ a → ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ φ →
+      (∀ x w, (1/4:ℝ)*g.inner x w w ≤ g.inner x w w - inducedMetric (I := 𝓘(ℝ,E n)) P x w w -
+        (a x * mvfderiv 𝓘(ℝ,E n) φ x w)^2) →
+      ∀ᶠ f : ℝ in atTop, let Q := P + primitiveCorrection f a φ (e 0) (e 1)
+        (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) Q x)) ∧
+        ∀ x w, (1/8:ℝ)*g.inner x w w ≤ g.inner x w w - inducedMetric (I := 𝓘(ℝ,E n)) Q x w w := by
+  obtain ⟨_,U,e,ho,hcovers,select⟩ := exists_horizontal_h1_margin_patches hn P hP hi
+  obtain ⟨i,hx⟩ := Set.mem_iUnion.mp (hcovers (Set.mem_univ p))
+  obtain ⟨_,_,_,pick⟩ := select g
+  refine ⟨U i,(ho i).1,hx,e i,?_⟩
+  intro a φ hK hU ha hφ hr
+  filter_upwards [pick i a φ hK hU (fun x _ => ha x) (fun x _ => hφ x)
+    (1/4) (1/100) (by norm_num) (by norm_num) hr] with f hf
+  exact ⟨hf.2.1,fun x w => by convert (hf.2.2 x w).2.2.2 using 1; norm_num⟩
+
+#print axioms exists_local_normal_columns
+#print axioms exists_horizontal_h1_margin_patches
+-- stdin ends
+'CriticalEmbedding.Installation.exists_local_normal_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_horizontal_h1_margin_patches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

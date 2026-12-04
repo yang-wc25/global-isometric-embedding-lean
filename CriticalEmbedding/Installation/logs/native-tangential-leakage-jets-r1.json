@@ -1,0 +1,39 @@
+{
+  "LEAN_PATH": "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "records": [
+    {
+      "module": "CriticalEmbedding.Installation.NativeTangentialFactor",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean",
+      "source_blob": "509a4f354ea1b3697a19cc876c553e07d61d1187",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeTangentialFactor.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean"
+      ],
+      "exit": 0,
+      "seconds": 10.526
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeTangentialLeakageJets",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialLeakageJets.lean",
+      "source_blob": "1cf952a34a1eb09722e6934b54c795f76ff967a6",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeTangentialLeakageJets.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialLeakageJets.lean"
+      ],
+      "exit": 1,
+      "seconds": 33.187
+    }
+  ]
+}

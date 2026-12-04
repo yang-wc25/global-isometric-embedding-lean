@@ -1,0 +1,1964 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.StageChecks"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:44:52.899100+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/StageChecks.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/StageChecks.lean"]
+@CriticalEmbedding.Installation.SiteCodeMenu.siteSum_eq : ∀ {q k : ℕ} {O : Type u_1} {R : Type u_2} {S : Type u_3}
+  {M : Type u_4} [inst : Fintype S]
+  (D :
+    CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+      (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M)
+  (target : S → Fin q) (χ : S → M → ℝ) (receiver : Fin q → Fin 2) (d : Fin q → Fin k → ℝ) (i : Fin q) (x : M),
+  (CriticalEmbedding.Installation.SiteCodeMenu.bind D target χ receiver d).siteSum i x =
+    CriticalEmbedding.Incidence.siteAmplitude target χ i x
+'CriticalEmbedding.Installation.SiteCodeMenu.siteSum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.active_iff_code : ∀ {q k m : ℕ} {O : Type u_1} {R : Type u_2}
+  {S : Type u_3} {M : Type u_4} [inst : Fintype S]
+  (D :
+    CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+      (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M)
+  (target : S → Fin q) (χ : S → M → ℝ) (receiver : Fin q → Fin 2) (C : Matrix (Fin k) (Fin m) ℝ) (V : Fin q → Fin m → ℝ)
+  (i : Fin q) (p : CriticalEmbedding.Installation.SiteCodeMenu.Mode k × Fin 3),
+  p ∈
+      CriticalEmbedding.Installation.TerminalFourierData.activeMasterLabels
+        (CriticalEmbedding.Installation.SiteCodeMenu.fromCode D target χ receiver C V) i ↔
+    receiver i = p.1.fst ∧ C.mulVec (V i) p.1.snd ≠ 0
+'CriticalEmbedding.Installation.SiteCodeMenu.active_iff_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.actual_same_owner : ∀ {q k : ℕ} {O : Type u_1} {R : Type u_2}
+  {S : Type u_3} {M : Type u_4} [inst : Fintype S]
+  (D :
+    CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+      (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M)
+  (target : S → Fin q) (χ : S → M → ℝ) (receiver : Fin q → Fin 2) (d : Fin q → Fin k → ℝ) (i : Fin q)
+  (p b : CriticalEmbedding.Installation.SiteCodeMenu.Mode k × Fin 3),
+  p ∈
+      CriticalEmbedding.Installation.TerminalFourierData.activeMasterLabels
+        (CriticalEmbedding.Installation.SiteCodeMenu.bind D target χ receiver d) i →
+    b ∈
+        CriticalEmbedding.Installation.TerminalFourierData.activeMasterLabels
+          (CriticalEmbedding.Installation.SiteCodeMenu.bind D target χ receiver d) i →
+      p.1.fst = b.1.fst
+'CriticalEmbedding.Installation.SiteCodeMenu.actual_same_owner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.masterRows_apply : ∀ {q k m n : ℕ} {O : Type u_1} {R : Type u_2}
+  {S : Type u_3} {M : Type u_4} [inst : Fintype S]
+  (D :
+    CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+      (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M)
+  (target : S → Fin q) (χ : S → M → ℝ) (receiver : Fin q → Fin 2) (C : Matrix (Fin k) (Fin m) ℝ) (V : Fin q → Fin m → ℝ)
+  (baseline : Fin q → Matrix (Fin n) (Fin n) ℝ) (diag : Fin q → ℝ) (H : Fin 2 → Fin k → Matrix (Fin n) (Fin n) ℝ)
+  (x : M) (i : Fin q),
+  have B := CriticalEmbedding.Installation.SiteCodeMenu.fromCode D target χ receiver C V;
+  CriticalEmbedding.Incidence.masterRows baseline receiver diag
+      (fun t => CriticalEmbedding.Incidence.siteAmplitude target χ t x) B.masterAmplitude C V H i =
+    diag i • baseline i + (B.masterAmplitude * B.siteSum i x) • ∑ j, B.code i ⟨receiver i, j⟩ • H (receiver i) j
+'CriticalEmbedding.Installation.SiteCodeMenu.masterRows_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.exists_preselected_siteMenu : ∀ {q k m : ℕ} {O : Type u_1} {R : Type u_2}
+  {S : Type u_3} {M : Type u_4} [inst : Fintype S]
+  (D :
+    CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+      (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M)
+  (target : S → Fin q) (receiver : Fin q → Fin 2) {E : Type u_5} {H : Type u_6} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_4 : TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  [inst_5 : TopologicalSpace M] [inst_6 : ChartedSpace H M] [IsManifold I (↑⊤) M] [CompactSpace M] [T2Space M]
+  {Color : Type u_7} [inst_10 : Fintype Color],
+  ∃ menu,
+    menu.Countable ∧
+      ∀ (K U : S → Set M) (Z : Set M) (color : S → Color) (w : M → Fin q → ℝ),
+        (∀ (i : S), IsCompact (K i) ∧ IsOpen (U i) ∧ K i ⊆ U i) →
+          Z ⊆ ⋃ i, K i →
+            (∀ (i : S), ∀ x ∈ K i, w x (target i) ≠ 0) →
+              (∀ (i j : S), i ≠ j → color i = color j → Disjoint (K i) (K j)) →
+                ∃ f ∈ menu,
+                  (∀ (i : S),
+                      ContMDiff I (modelWithCornersSelf ℝ ℝ) (↑⊤) (f i) ∧
+                        K i ⊆ interior {x | f i x = 1} ∧ tsupport (f i) ⊆ U i) ∧
+                    (∀ (x : M), (CriticalEmbedding.Incidence.activeSiteNames f x).card ≤ Fintype.card Color) ∧
+                      ∀ (C : Matrix (Fin k) (Fin m) ℝ) (V : Fin q → Fin m → ℝ),
+                        ∀ x ∈ Z,
+                          ∃ i,
+                            w x i *
+                                (CriticalEmbedding.Installation.SiteCodeMenu.fromCode D target f receiver C V).siteSum i
+                                  x ≠
+                              0
+'CriticalEmbedding.Installation.SiteCodeMenu.exists_preselected_siteMenu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.liveGroups_eq_map : ∀ {q k m : ℕ} {O : Type u_1} {R : Type u_2}
+  {S : Type u_3} {M : Type u_4} [inst : Fintype S]
+  (D :
+    CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+      (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M)
+  (target : S → Fin q) (χ : S → M → ℝ) (receiver : Fin q → Fin 2) (C : Matrix (Fin k) (Fin m) ℝ) (V : Fin q → Fin m → ℝ)
+  (i : Fin q),
+  CriticalEmbedding.Installation.MasterSeparationWindow.axisModes
+      (CriticalEmbedding.Installation.SiteCodeMenu.fromCode D target χ receiver C V) i =
+    Finset.map (CriticalEmbedding.Installation.SiteCodeMenu.groupEmbedding (receiver i)) {j | C.mulVec (V i) j ≠ 0}
+'CriticalEmbedding.Installation.SiteCodeMenu.liveGroups_eq_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.exists_code_with_live_groups : ∀ {q : ℕ} {O : Type u_1} {R : Type u_2}
+  {S : Type u_3} {M : Type u_4} [inst : Fintype S] (target : S → Fin q) (χ : S → M → ℝ) (receiver : Fin q → Fin 2)
+  (m : ℕ),
+  ∃ C,
+    CriticalEmbedding.Incidence.CodeMinorsNonzero C ∧
+      ∀
+        (D' :
+          CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+            (CriticalEmbedding.Installation.SiteCodeMenu.Mode (m + 12)) S M)
+        (V : Fin q → Fin m → ℝ) (i : Fin q),
+        V i ≠ 0 →
+          13 ≤
+            (CriticalEmbedding.Installation.MasterSeparationWindow.axisModes
+                (CriticalEmbedding.Installation.SiteCodeMenu.fromCode D' target χ receiver C V) i).card
+'CriticalEmbedding.Installation.SiteCodeMenu.exists_code_with_live_groups' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.active_supportMenu : ∀ {q k : ℕ} {O : Type u_1} {R : Type u_2}
+  {S : Type u_3} {M : Type u_4}
+  (D :
+    CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+      (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M)
+  (receiver : Fin q → Fin 2) (allowed : Fin q → Finset (Fin k)) (i : Fin q)
+  (p : CriticalEmbedding.Installation.SiteCodeMenu.Mode k × Fin 3),
+  p ∈
+      CriticalEmbedding.Installation.TerminalFourierData.activeMasterLabels
+        (CriticalEmbedding.Installation.SiteCodeMenu.supportMenu D receiver allowed) i ↔
+    receiver i = p.1.fst ∧ p.1.snd ∈ allowed i
+'CriticalEmbedding.Installation.SiteCodeMenu.active_supportMenu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.restrict_to_code : ∀ {q k m : ℕ} {O : Type u_1} {R : Type u_2}
+  {S : Type u_3} {M : Type u_4} [inst : Fintype S]
+  (D :
+    CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+      (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M)
+  (target : S → Fin q) (χ : S → M → ℝ) (receiver : Fin q → Fin 2) {P : Type u_5} {F : M → Type u_6} [Fintype P]
+  (T : CriticalEmbedding.Installation.TerminalFourierData P R (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) M F)
+  (allowed : Fin q → Finset (Fin k)),
+  T.RowSeparation (CriticalEmbedding.Installation.SiteCodeMenu.supportMenu D receiver allowed) →
+    ∀ (C : Matrix (Fin k) (Fin m) ℝ) (V : Fin q → Fin m → ℝ),
+      (∀ (i : Fin q) (j : Fin k), C.mulVec (V i) j ≠ 0 → j ∈ allowed i) →
+        T.RowSeparation (CriticalEmbedding.Installation.SiteCodeMenu.fromCode D target χ receiver C V)
+'CriticalEmbedding.Installation.SiteCodeMenu.restrict_to_code' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.combination_boundRows : ∀ {q k m n : ℕ} {O : Type u_1} {R : Type u_2}
+  {S : Type u_3} {M : Type u_4} [inst : Fintype S]
+  (D :
+    CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+      (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M)
+  (target : S → Fin q) (χ : S → M → ℝ) (receiver : Fin q → Fin 2) (C : Matrix (Fin k) (Fin m) ℝ) (V : Fin q → Fin m → ℝ)
+  (baseline : Fin q → Matrix (Fin n) (Fin n) ℝ) (diag : Fin q → ℝ) (H : Fin 2 → Fin k → Matrix (Fin n) (Fin n) ℝ)
+  (x : M) (t : Fin q → ℝ),
+  have B := CriticalEmbedding.Installation.SiteCodeMenu.fromCode D target χ receiver C V;
+  CriticalEmbedding.Incidence.combination
+      (fun i =>
+        diag i • baseline i + (B.masterAmplitude * B.siteSum i x) • ∑ l, B.code i ⟨receiver i, l⟩ • H (receiver i) l)
+      t =
+    (CriticalEmbedding.Incidence.combination baseline fun i => diag i * t i) +
+      ∑ a,
+        CriticalEmbedding.Incidence.combination (H a)
+          (C.mulVec
+            (CriticalEmbedding.Incidence.actualMasterOutput receiver (fun i => B.siteSum i x) V B.masterAmplitude t a))
+'CriticalEmbedding.Installation.SiteCodeMenu.combination_boundRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.detector_eq_aggregate : ∀ {q m : ℕ} {S : Type u_1} {M : Type u_2}
+  [inst : Fintype S] (target : S → Fin q) (χ : S → M → ℝ) (receiver : Fin q → Fin 2) {Y : Type u_3} (loc : Y → M)
+  (w diag : Y → Fin q → ℝ) (a : Fin 2) (p : Fin (q * m) → ℝ) (y : Y),
+  CriticalEmbedding.Coefficients.Continuation.detectorCodeEquation
+      (fun i t =>
+        if receiver i = a then w t i / diag t i * CriticalEmbedding.Incidence.siteAmplitude target χ i (loc t) else 0)
+      (p, y) =
+    CriticalEmbedding.Incidence.aggregate receiver (diag y)
+      (fun i => CriticalEmbedding.Incidence.siteAmplitude target χ i (loc y))
+      (CriticalEmbedding.Installation.SiteCodeMenu.detectorVector p) (w y) a
+'CriticalEmbedding.Installation.SiteCodeMenu.detector_eq_aggregate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.exists_detecting_site_vectors : ∀ {q m : ℕ} {S : Type u_1} {M : Type u_2}
+  [inst : Fintype S] (target : S → Fin q) (χ : S → M → ℝ) (receiver : Fin q → Fin 2) {E : Type u_3} {H : Type u_4}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [inst_3 : TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {J : Type u_5} [Countable J] (F : J → Type u_6)
+  (Y : J → Type u_7) [inst_7 : (j : J) → NormedAddCommGroup (F j)] [inst_8 : (j : J) → NormedSpace ℝ (F j)]
+  [∀ (j : J), FiniteDimensional ℝ (F j)] [inst_10 : (j : J) → TopologicalSpace (Y j)]
+  [inst_11 : (j : J) → ChartedSpace (F j) (Y j)] [∀ (j : J), IsManifold (modelWithCornersSelf ℝ (F j)) (↑⊤) (Y j)]
+  [∀ (j : J), SecondCountableTopology (Y j)],
+  (∀ (s : S), ContMDiff I (modelWithCornersSelf ℝ ℝ) (↑⊤) (χ s)) →
+    (∀ (s : S) (x : M), 0 ≤ χ s x) →
+      ∀ (loc : (j : J) → Y j → M),
+        (∀ (j : J), ContMDiff (modelWithCornersSelf ℝ (F j)) I (↑⊤) (loc j)) →
+          ∀ (w diag : (j : J) → Y j → Fin q → ℝ),
+            (∀ (j : J) (i : Fin q),
+                ContMDiff (modelWithCornersSelf ℝ (F j)) (modelWithCornersSelf ℝ ℝ) ↑⊤ fun y => w j y i / diag j y i) →
+              ∀ (Z : (j : J) → Set (Y j)),
+                (∀ (j : J), ∀ y ∈ Z j, ∃ s, w j y (target s) / diag j y (target s) ≠ 0 ∧ 0 < χ s (loc j y)) →
+                  (∀ (j : J), Module.finrank ℝ (F j) < m) →
+                    ∀ (region : Set (Fin (q * m) → ℝ)),
+                      0 < MeasureTheory.volume region →
+                        ∃ p ∈ region,
+                          ∀ (j : J),
+                            ∀ y ∈ Z j,
+                              ∃ a,
+                                CriticalEmbedding.Incidence.aggregate receiver (diag j y)
+                                    (fun i => CriticalEmbedding.Incidence.siteAmplitude target χ i (loc j y))
+                                    (CriticalEmbedding.Installation.SiteCodeMenu.detectorVector p) (w j y) a ≠
+                                  0
+'CriticalEmbedding.Installation.SiteCodeMenu.exists_detecting_site_vectors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.elect_for_site_codes : ∀ {q k m n : ℕ} {O : Type u_1} {S : Type u_2}
+  {M : Type u_3} [inst : Fintype S] (receiver : Fin q → Fin 2) {Private : Fin 2 → Type u_4} {Names : Fin 2 → Type u_5}
+  [inst_1 : (a : Fin 2) → Fintype (Private a)] [(a : Fin 2) → Fintype (Names a)] {Shift : Type u_6}
+  [inst_3 : NormedAddCommGroup Shift] [inst_4 : NormedSpace ℝ Shift] {B : Type u_7} [Fintype B] {Fib : M → Type u_8},
+  100 ≤ n →
+    ∀
+      (data :
+        CriticalEmbedding.Installation.SlowDebit.FourPartData O
+          (CriticalEmbedding.Installation.ElectedHarmonics.OldLabel n) (Fin q)
+          (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M)
+      (allowed : Fin q → Finset (Fin k))
+      (template :
+        (a : Fin 2) →
+          Matrix (Names a)
+            (CriticalEmbedding.Installation.MasterSeparationWindow.ElementarySlot (fun x => Fin k) Private a) ℚ)
+      (W :
+        Set
+          (CriticalEmbedding.Coefficients.Continuation.OldRealArray n ×
+            (CriticalEmbedding.Coefficients.Continuation.MasterRealArrays
+                (CriticalEmbedding.Installation.MasterSeparationWindow.ElementarySlot (fun x => Fin k) Private) Names
+                fun x => Fin (CriticalEmbedding.Installation.MasterSeparationWindow.Width n)) ×
+              Shift)),
+      IsOpen W →
+        CriticalEmbedding.Coefficients.Continuation.HasNumericalSeed n template W →
+          ∀ (Nmin : Fin 2 → ℕ) (den : B → Shift →L[ℝ] ℝ),
+            (∀ (t : B), den t ≠ 0) →
+              ∃ N₁ N₂ A N a b s,
+                0 < N₁ ∧
+                  0 < N₂ ∧
+                    CriticalEmbedding.Coefficients.Continuation.ElectedOldRowTests n A ∧
+                      (∀ (i : Fin 2), 0 < N i ∧ Nmin i ≤ N i) ∧
+                        (fun i j => ↑(A i j) / Sum.elim (fun x => ↑N₁) (fun x => ↑N₂) i,
+                              (fun i => CriticalEmbedding.Coefficients.Continuation.scaledIntegerVector (a i) (N i),
+                                fun i ij => ↑(b i ij.1 ij.2) / ↑(N i)),
+                              s) ∈
+                            W ∧
+                          (∀ (i : Fin 2) (t : Names i)
+                              (j : Fin (CriticalEmbedding.Installation.MasterSeparationWindow.Width n)),
+                              ↑(b i t j) / ↑(N i) = ∑ r, template i t r * (↑(a i (r, j)) / ↑(N i))) ∧
+                            (∀ (t : B), (den t) s ≠ 0) ∧
+                              ∀
+                                (T :
+                                  CriticalEmbedding.Installation.TerminalFourierData
+                                    (CriticalEmbedding.Installation.ElectedHarmonics.Register n)
+                                    (CriticalEmbedding.Installation.ElectedHarmonics.OldLabel n)
+                                    (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) M Fib)
+                                (target : S → Fin q) (χ : S → M → ℝ) (C : Matrix (Fin k) (Fin m) ℝ)
+                                (V : Fin q → Fin m → ℝ),
+                                (∀ (i : Fin q) (j : Fin k), C.mulVec (V i) j ≠ 0 → j ∈ allowed i) →
+                                  (CriticalEmbedding.Installation.ElectedHarmonics.withElectedRows T Sigma.fst
+                                        CriticalEmbedding.Installation.MasterSeparationWindow.firstSlot
+                                        CriticalEmbedding.Installation.MasterSeparationWindow.secondSlot
+                                        CriticalEmbedding.Installation.MasterSeparationWindow.register A
+                                        a).RowSeparation
+                                    (CriticalEmbedding.Installation.SiteCodeMenu.fromCode data target χ receiver C V)
+'CriticalEmbedding.Installation.SiteCodeMenu.elect_for_site_codes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Installation.SiteCodeMenu.Mode : ℕ → Type
+'CriticalEmbedding.Installation.SiteCodeMenu.Mode' does not depend on any axioms
+@CriticalEmbedding.Installation.SiteCodeMenu.bind : {q k : ℕ} →
+  {O : Type u_1} →
+    {R : Type u_2} →
+      {S : Type u_3} →
+        {M : Type u_4} →
+          [Fintype S] →
+            CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+                (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M →
+              (S → Fin q) →
+                (S → M → ℝ) →
+                  (Fin q → Fin 2) →
+                    (Fin q → Fin k → ℝ) →
+                      CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+                        (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M
+'CriticalEmbedding.Installation.SiteCodeMenu.bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.fromCode : {q k m : ℕ} →
+  {O : Type u_1} →
+    {R : Type u_2} →
+      {S : Type u_3} →
+        {M : Type u_4} →
+          [Fintype S] →
+            CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+                (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M →
+              (S → Fin q) →
+                (S → M → ℝ) →
+                  (Fin q → Fin 2) →
+                    Matrix (Fin k) (Fin m) ℝ →
+                      (Fin q → Fin m → ℝ) →
+                        CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+                          (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M
+'CriticalEmbedding.Installation.SiteCodeMenu.fromCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.groupEmbedding : {k : ℕ} →
+  Fin 2 → Fin k ↪ CriticalEmbedding.Installation.SiteCodeMenu.Mode k
+'CriticalEmbedding.Installation.SiteCodeMenu.groupEmbedding' does not depend on any axioms
+@CriticalEmbedding.Installation.SiteCodeMenu.supportMenu : {q k : ℕ} →
+  {O : Type u_1} →
+    {R : Type u_2} →
+      {S : Type u_3} →
+        {M : Type u_4} →
+          CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+              (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M →
+            (Fin q → Fin 2) →
+              (Fin q → Finset (Fin k)) →
+                CriticalEmbedding.Installation.SlowDebit.FourPartData O R (Fin q)
+                  (CriticalEmbedding.Installation.SiteCodeMenu.Mode k) S M
+'CriticalEmbedding.Installation.SiteCodeMenu.supportMenu' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.SiteCodeMenu.detectorVector : {q m : ℕ} → (Fin (q * m) → ℝ) → Fin q → Fin m → ℝ
+'CriticalEmbedding.Installation.SiteCodeMenu.detectorVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.exists_local_normal_columns : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (CriticalEmbedding.E n) M] [IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M]
+  (P : M → CriticalEmbedding.E N),
+  ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ (CriticalEmbedding.E N)) (↑⊤) P →
+    (∀ (x : M), Function.Injective ⇑(mfderiv% P x)) →
+      ∀ (x : M) {k : ℕ},
+        k ≤ N - n →
+          ∃ U,
+            IsOpen U ∧
+              x ∈ U ∧
+                ∃ v,
+                  (∀ (i : Fin k),
+                      ContMDiffOn (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+                        (modelWithCornersSelf ℝ (CriticalEmbedding.E N)) (↑⊤) (v i) U) ∧
+                    ∀ y ∈ U,
+                      (∀ (i : Fin k), v i y ∈ GlobalEmbedding.Paper.normalSpace P y) ∧ Orthonormal ℝ fun i => v i y
+'CriticalEmbedding.Installation.exists_local_normal_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.exists_finite_normal_columns : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (CriticalEmbedding.E n) M] [IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M]
+  [CompactSpace M] (P : M → CriticalEmbedding.E N),
+  ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ (CriticalEmbedding.E N)) (↑⊤) P →
+    (∀ (x : M), Function.Injective ⇑(mfderiv% P x)) →
+      ∀ {k : ℕ},
+        k ≤ N - n →
+          ∃ s U v,
+            (∀ (i : ↥s), IsOpen (U i) ∧ ↑i ∈ U i) ∧
+              Set.univ ⊆ ⋃ i, U i ∧
+                (∀ (i : ↥s) (j : Fin k),
+                    ContMDiffOn (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+                      (modelWithCornersSelf ℝ (CriticalEmbedding.E N)) (↑⊤) (v i j) (U i)) ∧
+                  ∀ (i : ↥s),
+                    ∀ y ∈ U i,
+                      (∀ (j : Fin k), v i j y ∈ GlobalEmbedding.Paper.normalSpace P y) ∧ Orthonormal ℝ fun j => v i j y
+'CriticalEmbedding.Installation.exists_finite_normal_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.exists_horizontal_h1_patches : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M] [CompactSpace M],
+  3 ≤ n →
+    ∀ (P : M → CriticalEmbedding.E (2 * n - 1)),
+      ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+          (modelWithCornersSelf ℝ (CriticalEmbedding.E (2 * n - 1))) (↑⊤) P →
+        (∀ (x : M), Function.Injective ⇑(mfderiv% P x)) →
+          ∃ t U v,
+            (∀ (i : ↥t), IsOpen (U i) ∧ ↑i ∈ U i) ∧
+              Set.univ ⊆ ⋃ i, U i ∧
+                ∀
+                  (g :
+                    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤)
+                      (CriticalEmbedding.E n) (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n))))
+                  (i : ↥t) (a φ : M → ℝ),
+                  HasCompactSupport a →
+                    tsupport a ⊆ U i →
+                      (∀ x ∈ tsupport a,
+                          ContMDiffAt (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ ℝ) (↑⊤) a
+                            x) →
+                        (∀ x ∈ tsupport a,
+                            ContMDiffAt (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ ℝ) (↑⊤)
+                              φ x) →
+                          ∀ τ > 0,
+                            have Z := fun f => CriticalEmbedding.Reference.primitiveCorrection f a φ (v i 0) (v i 1);
+                            (∀ (f : ℝ),
+                                ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+                                  (modelWithCornersSelf ℝ (CriticalEmbedding.E (2 * n - 1))) (↑⊤) (P + Z f)) ∧
+                              ∀ᶠ (f : ℝ) in Filter.atTop,
+                                ∀ (x : M),
+                                  ‖Z f x‖ < τ ∧
+                                    (∀ (w : TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x),
+                                        ‖w‖ ≤ 1 → ‖(d% (Z f) x) w‖ ≤ |a x * (d% φ x) w| + τ) ∧
+                                      ∀ (v w : TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x),
+                                        ‖v‖ ≤ 1 →
+                                          ‖w‖ ≤ 1 →
+                                            |((GlobalEmbedding.Paper.inducedMetric (P + Z f) x) v) w -
+                                                    ((GlobalEmbedding.Paper.inducedMetric P x) v) w -
+                                                  a x ^ 2 * (d% φ x) v * (d% φ x) w| <
+                                              τ
+'CriticalEmbedding.Installation.exists_horizontal_h1_patches' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.exists_horizontal_h1_margin_patches : ∀ {n : ℕ} {M : Type u_1}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M] [CompactSpace M],
+  3 ≤ n →
+    ∀ (P : M → CriticalEmbedding.E (2 * n - 1)),
+      ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+          (modelWithCornersSelf ℝ (CriticalEmbedding.E (2 * n - 1))) (↑⊤) P →
+        (∀ (x : M), Function.Injective ⇑(mfderiv% P x)) →
+          ∃ t U e,
+            (∀ (i : ↥t), IsOpen (U i) ∧ ↑i ∈ U i) ∧
+              Set.univ ⊆ ⋃ i, U i ∧
+                ∀
+                  (g :
+                    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤)
+                      (CriticalEmbedding.E n) (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)))),
+                  ∃ β > 0,
+                    (∀ (x : M) (w : TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x),
+                        β * ((g.inner x) w) w ≤ ((GlobalEmbedding.Paper.inducedMetric P x) w) w) ∧
+                      ∀ (i : ↥t) (a φ : M → ℝ),
+                        HasCompactSupport a →
+                          tsupport a ⊆ U i →
+                            (∀ x ∈ tsupport a,
+                                ContMDiffAt (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ ℝ)
+                                  (↑⊤) a x) →
+                              (∀ x ∈ tsupport a,
+                                  ContMDiffAt (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+                                    (modelWithCornersSelf ℝ ℝ) (↑⊤) φ x) →
+                                ∀ (κ ε : ℝ),
+                                  0 < κ →
+                                    0 < ε →
+                                      (∀ (x : M) (w : TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x),
+                                          κ * ((g.inner x) w) w ≤
+                                            ((g.inner x) w) w - ((GlobalEmbedding.Paper.inducedMetric P x) w) w -
+                                              (a x * (d% φ x) w) ^ 2) →
+                                        ∀ᶠ (f : ℝ) in Filter.atTop,
+                                          have Z :=
+                                            CriticalEmbedding.Reference.primitiveCorrection f a φ (e i 0) (e i 1);
+                                          have Q := P + Z;
+                                          ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+                                              (modelWithCornersSelf ℝ (CriticalEmbedding.E (2 * n - 1))) (↑⊤) Q ∧
+                                            (∀ (x : M), Function.Injective ⇑(mfderiv% Q x)) ∧
+                                              ∀ (x : M)
+                                                (w : TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x),
+                                                ‖Z x‖ < ε ∧
+                                                  |((GlobalEmbedding.Paper.inducedMetric Q x) w) w -
+                                                            ((GlobalEmbedding.Paper.inducedMetric P x) w) w -
+                                                          (a x * (d% φ x) w) ^ 2| ≤
+                                                      ε * ((g.inner x) w) w ∧
+                                                    β / 2 * ((g.inner x) w) w ≤
+                                                        ((GlobalEmbedding.Paper.inducedMetric Q x) w) w ∧
+                                                      κ / 2 * ((g.inner x) w) w ≤
+                                                        ((g.inner x) w) w -
+                                                          ((GlobalEmbedding.Paper.inducedMetric Q x) w) w
+'CriticalEmbedding.Installation.exists_horizontal_h1_margin_patches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativePhysicalCircleShape.native_column_bounds : ∀ {n : ℕ} {G : Type u_1}
+  [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G] (f : EuclideanSpace ℝ (Fin n) → G)
+  (c x v w : EuclideanSpace ℝ (Fin n)) (s r : { b // 0 < b }),
+  ↑s ≤ ↑r →
+    ∀ (U : ℝ),
+      ‖v‖ ≤ 1 →
+        ‖w‖ ≤ 1 →
+          CriticalEmbedding.Installation.WeightedJetBound 2 r {c + ↑s • x} f U →
+            have g := fun y => f (c + ↑s • y);
+            have t := ↑s / ↑r;
+            ‖g x‖ ≤ U ∧
+              (∀ u ∈ {v, w}, ‖(fderiv ℝ g x) u‖ ≤ t * U) ∧
+                ‖CriticalEmbedding.Installation.NativeCircleAcceleration.hessian g x v w‖ ≤ t * U
+'CriticalEmbedding.Installation.NativePhysicalCircleShape.native_column_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativePhysicalCircleShape.physical_circle_shape : ∀ {n N : ℕ}
+  (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (a φ : EuclideanSpace ℝ (Fin n) → ℝ)
+  (e p : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (c x v w : EuclideanSpace ℝ (Fin n))
+  (s r : { b // 0 < b }),
+  ↑s ≤ ↑r →
+    ∀ (Ω O : Set (EuclideanSpace ℝ (Fin n))),
+      IsOpen Ω →
+        IsOpen O →
+          x ∈ O →
+            (∀ y ∈ O, c + ↑s • y ∈ Ω) →
+              ContDiffOn ℝ 2 F Ω →
+                ContDiffOn ℝ 2 a Ω →
+                  ContDiffOn ℝ 2 φ Ω →
+                    ContDiffOn ℝ 2 e Ω →
+                      ContDiffOn ℝ 2 p Ω →
+                        ‖v‖ ≤ 1 →
+                          ‖w‖ ≤ 1 →
+                            ∀ (L b R H old U A : ℝ),
+                              0 < L →
+                                0 < b →
+                                  0 ≤ R →
+                                    ∀ (M : EuclideanSpace ℝ (Fin N)),
+                                      have point := fun y => c + ↑s • y;
+                                      have z := point x;
+                                      have μ := L * ↑s;
+                                      have t := ↑s / ↑r;
+                                      have P := CriticalEmbedding.Installation.nativePosition F c s;
+                                      have θ := CriticalEmbedding.Installation.nativePhase φ c s;
+                                      have aₙ := a ∘ point;
+                                      have eₙ := e ∘ point;
+                                      have pₙ := p ∘ point;
+                                      have Z :=
+                                        CriticalEmbedding.Installation.NativeCircleStage.circlePosition aₙ θ eₙ pₙ μ;
+                                      let K := CriticalEmbedding.Installation.PolarGap.firstJetNormal (fderiv ℝ P x);
+                                      let N_1 :=
+                                        CriticalEmbedding.Installation.PolarGap.firstJetNormal (fderiv ℝ (P + Z) x);
+                                      have B :=
+                                        (μ * a z * (fderiv ℝ φ z) v * (fderiv ℝ φ z) w) •
+                                          CriticalEmbedding.Reference.primitiveCircle (θ x) (e z) (p z);
+                                      (∀ (u : EuclideanSpace ℝ (Fin n)), b * ‖u‖ ≤ ‖(fderiv ℝ F z) u‖) →
+                                        ‖fderiv ℝ
+                                                (CriticalEmbedding.Installation.NativeCircleStage.circlePosition aₙ θ eₙ
+                                                  pₙ 1)
+                                                x‖ ≤
+                                            R →
+                                          μ * R ≤ b / 6 →
+                                            ↑r *
+                                                  ‖CriticalEmbedding.Installation.NativeCircleLeakage.oldTangential F z
+                                                      v w‖ ≤
+                                                H →
+                                              M ∈ K →
+                                                e z ∈ K →
+                                                  p z ∈ K →
+                                                    ‖CriticalEmbedding.Installation.NativeCircleStage.oldProjected P x v
+                                                              w -
+                                                            M‖ ≤
+                                                        μ * old →
+                                                      ‖M‖ ≤ μ * A →
+                                                        CriticalEmbedding.Installation.WeightedJetBound 2 r {z} a U →
+                                                          CriticalEmbedding.Installation.WeightedJetBound 2 r {z} e U →
+                                                            CriticalEmbedding.Installation.WeightedJetBound 2 r {z} p
+                                                                U →
+                                                              ⋯ ≤ U → ⋯ → ⋯
+'CriticalEmbedding.Installation.NativePhysicalCircleShape.physical_circle_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.le : ∀ {X : Type u_1} {G : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup G] [inst_3 : NormedSpace ℝ G]
+  {J : ℕ} {r : { t // 0 < t }} {O S : Set X} {f : X → G} {a b : ℝ},
+  CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J r O S f a →
+    a ≤ b → CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J r O S f b
+'CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.bilinear : ∀ {X : Type u_1} {G : Type u_2}
+  {A : Type u_3} {B : Type u_4} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup G]
+  [inst_3 : NormedSpace ℝ G] [inst_4 : NormedAddCommGroup A] [inst_5 : NormedSpace ℝ A] [inst_6 : NormedAddCommGroup B]
+  [inst_7 : NormedSpace ℝ B] {J : ℕ} {r : { t // 0 < t }} {O S : Set X},
+  IsOpen O →
+    S ⊆ O →
+      ∀ (L : A →L[ℝ] B →L[ℝ] G),
+        ‖L‖ ≤ 1 →
+          ∀ {f : X → A} {g : X → B} {a b : ℝ},
+            CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J r O S f a →
+              CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J r O S g b →
+                CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J r O S (fun y => (L (f y)) (g y))
+                  (2 ^ J * a * b)
+'CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.bilinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.smul : ∀ {X : Type u_1} {G : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup G] [inst_3 : NormedSpace ℝ G]
+  {J : ℕ} {r : { t // 0 < t }} {O S : Set X},
+  IsOpen O →
+    S ⊆ O →
+      ∀ {f : X → ℝ} {g : X → G} {a b : ℝ},
+        CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J r O S f a →
+          CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J r O S g b →
+            CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J r O S (fun y => f y • g y) (2 ^ J * a * b)
+'CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.add : ∀ {X : Type u_1} {G : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup G] [inst_3 : NormedSpace ℝ G]
+  {J : ℕ} {r : { t // 0 < t }} {O S : Set X},
+  IsOpen O →
+    S ⊆ O →
+      ∀ {f g : X → G} {a b : ℝ},
+        CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J r O S f a →
+          CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J r O S g b →
+            CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J r O S (f + g) (a + b)
+'CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.const_smul : ∀ {X : Type u_1} {G : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup G] [inst_3 : NormedSpace ℝ G]
+  {J : ℕ} {r : { t // 0 < t }} {O S : Set X},
+  IsOpen O →
+    S ⊆ O →
+      ∀ (c : ℝ) {f : X → G} {a : ℝ},
+        CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J r O S f a →
+          CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J r O S (c • f) (|c| * a)
+'CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.const_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeAccelerationJets.hessian_slot_jets : ∀ {n : ℕ} {G : Type u_1}
+  [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G] (J : ℕ) (O S : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen O →
+    S ⊆ O →
+      ∀ (f : EuclideanSpace ℝ (Fin n) → G) (v w : EuclideanSpace ℝ (Fin n)),
+        ‖v‖ ≤ 1 →
+          ‖w‖ ≤ 1 →
+            ∀ (K : ℝ),
+              0 ≤ K →
+                ContDiffOn ℝ (↑(J + 2)) f O →
+                  (∀ j ≤ J, ∀ y ∈ S, ‖iteratedFDeriv ℝ (j + 2) f y‖ ≤ K) →
+                    CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                      CriticalEmbedding.Installation.DonorGramJets.nativeScale O S
+                      (fun y => CriticalEmbedding.Installation.NativeCircleAcceleration.hessian f y v w) K
+'CriticalEmbedding.Installation.NativeAccelerationJets.hessian_slot_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeAccelerationJets.first_slot_jets : ∀ {n : ℕ} {G : Type u_1}
+  [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G] (J : ℕ) (O S : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen O →
+    S ⊆ O →
+      ∀ (f : EuclideanSpace ℝ (Fin n) → G) (v : EuclideanSpace ℝ (Fin n)),
+        ‖v‖ ≤ 1 →
+          ∀ (K : ℝ),
+            ContDiffOn ℝ (↑(J + 1)) f O →
+              CriticalEmbedding.Installation.NativeCircleJets.positiveJets J S f K →
+                CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                  CriticalEmbedding.Installation.DonorGramJets.nativeScale O S (fun y => (fderiv ℝ f y) v) K
+'CriticalEmbedding.Installation.NativeAccelerationJets.first_slot_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeAccelerationJets.angularSlow_jets : ∀ {n N : ℕ} (J : ℕ)
+  (O S : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen O →
+    S ⊆ O →
+      ∀ (q dq : ℝ → ℝ) (θ : EuclideanSpace ℝ (Fin n) → ℝ) (E : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N))
+        (v w : EuclideanSpace ℝ (Fin n)),
+        ‖v‖ ≤ 1 →
+          ‖w‖ ≤ 1 →
+            ∀ (R T t : ℝ),
+              0 ≤ t →
+                CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                    CriticalEmbedding.Installation.DonorGramJets.nativeScale O S (q ∘ θ) R →
+                  CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                      CriticalEmbedding.Installation.DonorGramJets.nativeScale O S (dq ∘ θ) R →
+                    ContDiffOn ℝ (↑(J + 2)) θ O →
+                      CriticalEmbedding.Installation.NativeCircleJets.positiveJets J S θ R →
+                        (∀ j ≤ J, ∀ y ∈ S, ‖iteratedFDeriv ℝ (j + 2) θ y‖ ≤ t * R) →
+                          ContDiffOn ℝ (↑(J + 2)) E O →
+                            CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                                CriticalEmbedding.Installation.DonorGramJets.nativeScale O S E T →
+                              CriticalEmbedding.Installation.NativeCircleJets.positiveJets (J + 1) S E (t * T) →
+                                CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                                  CriticalEmbedding.Installation.DonorGramJets.nativeScale O S
+                                  (fun y =>
+                                    CriticalEmbedding.Installation.NativeCircleAcceleration.angularSlow q dq θ E y v w)
+                                  (t * (3 * (2 ^ J) ^ 2 * R ^ 2 * T + 2 ^ J * R * T))
+'CriticalEmbedding.Installation.NativeAccelerationJets.angularSlow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget : {X : Type u_1} →
+  {G : Type u_2} →
+    [inst : NormedAddCommGroup X] →
+      [NormedSpace ℝ X] →
+        [inst : NormedAddCommGroup G] → [NormedSpace ℝ G] → ℕ → { t // 0 < t } → Set X → Set X → (X → G) → ℝ → Prop
+'CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeRadialTensorJets.radialError_apply : ∀ {n N : ℕ}
+  (a θ : EuclideanSpace ℝ (Fin n) → ℝ) (e p : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (μ : ℝ)
+  (x v w : EuclideanSpace ℝ (Fin n)),
+  ((CriticalEmbedding.Installation.NativeRadialTensorJets.radialError a θ e p μ x) v) w =
+    CriticalEmbedding.Installation.NativeCircleAcceleration.hessian
+        (CriticalEmbedding.Installation.NativeCircleStage.circlePosition a θ e p μ) x v w -
+      (μ * a x * (fderiv ℝ θ x) v * (fderiv ℝ θ x) w) • CriticalEmbedding.Reference.primitiveCircle (θ x) (e x) (p x)
+'CriticalEmbedding.Installation.NativeRadialTensorJets.radialError_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeRadialTensorJets.radialError_contDiffOn : ∀ {n N : ℕ} (J : ℕ)
+  (O : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen O →
+    ∀ (a θ : EuclideanSpace ℝ (Fin n) → ℝ) (e p : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (μ : ℝ),
+      ContDiffOn ℝ (↑(J + 2)) a O →
+        ContDiffOn ℝ (↑(J + 2)) θ O →
+          ContDiffOn ℝ (↑(J + 2)) e O →
+            ContDiffOn ℝ (↑(J + 2)) p O →
+              ContDiffOn ℝ (↑J) (CriticalEmbedding.Installation.NativeRadialTensorJets.radialError a θ e p μ) O
+'CriticalEmbedding.Installation.NativeRadialTensorJets.radialError_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeRadialTensorJets.vector_tensor_jet_bound : ∀ {n N : ℕ} (J : ℕ)
+  (O S : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen O →
+    S ⊆ O →
+      ∀
+        (f :
+          EuclideanSpace ℝ (Fin n) →
+            EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)),
+        ContDiffOn ℝ (↑J) f O →
+          ∀ (C : ℝ),
+            0 ≤ C →
+              (∀ (v w : EuclideanSpace ℝ (Fin n)),
+                  ‖v‖ ≤ 1 →
+                    ‖w‖ ≤ 1 →
+                      CriticalEmbedding.Installation.WeightedJetBound J
+                        CriticalEmbedding.Installation.DonorGramJets.nativeScale S (fun x => ((f x) v) w) C) →
+                CriticalEmbedding.Installation.WeightedJetBound J
+                  CriticalEmbedding.Installation.DonorGramJets.nativeScale S f C
+'CriticalEmbedding.Installation.NativeRadialTensorJets.vector_tensor_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeRadialTensorJets.radialError_jets : ∀ {n N : ℕ} (J : ℕ) (R T : ℝ),
+  0 ≤ R →
+    0 ≤ T →
+      ∃ K > 0,
+        ∀ (μ t : ℝ),
+          0 ≤ t →
+            ∀ (O S : Set (EuclideanSpace ℝ (Fin n))),
+              IsOpen O →
+                S ⊆ O →
+                  ∀ (a θ : EuclideanSpace ℝ (Fin n) → ℝ) (e p : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)),
+                    ContDiffOn ℝ (↑(J + 2)) a O →
+                      ContDiffOn ℝ (↑(J + 2)) θ O →
+                        ContDiffOn ℝ (↑(J + 2)) e O →
+                          ContDiffOn ℝ (↑(J + 2)) p O →
+                            CriticalEmbedding.Installation.WeightedJetBound J
+                                CriticalEmbedding.Installation.DonorGramJets.nativeScale S (fun y => Real.cos (θ y)) R →
+                              CriticalEmbedding.Installation.WeightedJetBound J
+                                  CriticalEmbedding.Installation.DonorGramJets.nativeScale S (fun y => Real.sin (θ y))
+                                  R →
+                                CriticalEmbedding.Installation.NativeCircleJets.positiveJets J S θ R →
+                                  (∀ j ≤ J, ∀ y ∈ S, ‖iteratedFDeriv ℝ (j + 2) θ y‖ ≤ t * R) →
+                                    have E := fun y => a y • e y;
+                                    have Q := fun y => a y • p y;
+                                    CriticalEmbedding.Installation.WeightedJetBound J
+                                        CriticalEmbedding.Installation.DonorGramJets.nativeScale S E T →
+                                      CriticalEmbedding.Installation.WeightedJetBound J
+                                          CriticalEmbedding.Installation.DonorGramJets.nativeScale S Q T →
+                                        CriticalEmbedding.Installation.NativeCircleJets.positiveJets (J + 1) S E
+                                            (t * T) →
+                                          CriticalEmbedding.Installation.NativeCircleJets.positiveJets (J + 1) S Q
+                                              (t * T) →
+                                            CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                                              CriticalEmbedding.Installation.DonorGramJets.nativeScale O S
+                                              (CriticalEmbedding.Installation.NativeRadialTensorJets.radialError a θ e p
+                                                μ)
+                                              (|μ| * K * t)
+'CriticalEmbedding.Installation.NativeRadialTensorJets.radialError_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeRadialTensorJets.radialError : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) → ℝ) →
+    (EuclideanSpace ℝ (Fin n) → ℝ) →
+      (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+        (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+          ℝ →
+            EuclideanSpace ℝ (Fin n) →
+              EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)
+'CriticalEmbedding.Installation.NativeRadialTensorJets.radialError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativePhysicalRadialJets.prior_field : ∀ {n N : ℕ} (J : ℕ)
+  (c : EuclideanSpace ℝ (Fin n)) (s r : { t // 0 < t }),
+  ↑s ≤ ↑r →
+    ∀ (S : Set (EuclideanSpace ℝ (Fin n))) (E : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (T : ℝ),
+      CriticalEmbedding.Installation.WeightedJetBound (J + 2) r ((fun y => c + ↑s • y) '' S) E T →
+        have e := fun y => E (c + ↑s • y);
+        CriticalEmbedding.Installation.WeightedJetBound J CriticalEmbedding.Installation.DonorGramJets.nativeScale S e
+            T ∧
+          CriticalEmbedding.Installation.NativeCircleJets.positiveJets (J + 1) S e (↑s / ↑r * T)
+'CriticalEmbedding.Installation.NativePhysicalRadialJets.prior_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativePhysicalRadialJets.physical_phase_cost : ∀ {n : ℕ} (J : ℕ)
+  (φ : EuclideanSpace ℝ (Fin n) → ℝ) (c : EuclideanSpace ℝ (Fin n)) (s r : { t // 0 < t }),
+  ↑s ≤ ↑r →
+    ∀ (Ω S : Set (EuclideanSpace ℝ (Fin n))),
+      IsOpen Ω →
+        (∀ y ∈ S, c + ↑s • y ∈ Ω) →
+          ContDiffOn ℝ (↑⊤) φ Ω →
+            ∀ (R : ℝ),
+              0 ≤ R →
+                (∀ j ≤ J + 1, ∀ y ∈ S, ↑r ^ j * ‖iteratedFDeriv ℝ (j + 1) φ (c + ↑s • y)‖ ≤ R) →
+                  CriticalEmbedding.Installation.NativeCircleJets.positiveJets J S
+                      (CriticalEmbedding.Installation.nativePhase φ c s) R ∧
+                    ∀ j ≤ J,
+                      ∀ y ∈ S,
+                        ‖iteratedFDeriv ℝ (j + 2) (CriticalEmbedding.Installation.nativePhase φ c s) y‖ ≤ ↑s / ↑r * R
+'CriticalEmbedding.Installation.NativePhysicalRadialJets.physical_phase_cost' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativePhysicalRadialJets.exists_physical_radial_tensor_bound : ∀ {n N : ℕ} (J : ℕ)
+  (φ : EuclideanSpace ℝ (Fin n) → ℝ) {K Ω : Set (EuclideanSpace ℝ (Fin n))},
+  IsCompact K →
+    IsOpen Ω →
+      K ⊆ Ω →
+        ContDiffOn ℝ (↑⊤) φ Ω →
+          ∀ (R : ℝ),
+            0 ≤ R →
+              ∃ C > 0,
+                ∀ (μ : ℝ) (c : EuclideanSpace ℝ (Fin n)) (s r : { t // 0 < t }),
+                  ↑s ≤ 1 →
+                    ↑s ≤ ↑r →
+                      ∀ (O S : Set (EuclideanSpace ℝ (Fin n))),
+                        IsOpen O →
+                          S ⊆ O →
+                            ∀ (a : EuclideanSpace ℝ (Fin n) → ℝ)
+                              (e p : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)),
+                              have point := fun y => c + ↑s • y;
+                              (∀ y ∈ O, point y ∈ K) →
+                                ContDiffOn ℝ (↑(J + 2)) a Ω →
+                                  ContDiffOn ℝ (↑(J + 2)) e Ω →
+                                    ContDiffOn ℝ (↑(J + 2)) p Ω →
+                                      CriticalEmbedding.Installation.WeightedJetBound (J + 2) r (point '' S) a R →
+                                        CriticalEmbedding.Installation.WeightedJetBound (J + 2) r (point '' S) e R →
+                                          CriticalEmbedding.Installation.WeightedJetBound (J + 2) r (point '' S) p R →
+                                            (∀ j ≤ J + 1,
+                                                ∀ y ∈ S, ↑r ^ j * ‖iteratedFDeriv ℝ (j + 1) φ (point y)‖ ≤ R) →
+                                              CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                                                CriticalEmbedding.Installation.DonorGramJets.nativeScale O S
+                                                (CriticalEmbedding.Installation.NativeRadialTensorJets.radialError
+                                                  (a ∘ point) (CriticalEmbedding.Installation.nativePhase φ c s)
+                                                  (e ∘ point) (p ∘ point) μ)
+                                                (|μ| * C * (↑s / ↑r))
+'CriticalEmbedding.Installation.NativePhysicalRadialJets.exists_physical_radial_tensor_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeTangentialFactor.normal_of_old_tangent : ∀ {n N : ℕ}
+  (A W : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)) (μ : ℝ) (z : EuclideanSpace ℝ (Fin N)),
+  Function.Injective ⇑A →
+    (CriticalEmbedding.Installation.PolarGap.firstJetNormal (A + μ • W)).starProjection ((↑A).range.starProjection z) =
+      -μ • (CriticalEmbedding.Installation.NativeTangentialFactor.tiltOperator A W μ) z
+'CriticalEmbedding.Installation.NativeTangentialFactor.normal_of_old_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeTangentialFactor.exists_tilt_operator_jets : ∀ {n N : ℕ} (J : ℕ) (a M : ℝ),
+  0 < a →
+    0 ≤ M →
+      ∃ K > 0,
+        ∀ (μ : ℝ),
+          0 ≤ μ →
+            μ ≤ 1 →
+              μ * M ≤ a / 2 →
+                ∀ (O : Set (EuclideanSpace ℝ (Fin n))),
+                  IsOpen O →
+                    ∀ (A W : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)),
+                      ContDiffOn ℝ (↑⊤) A O →
+                        ContDiffOn ℝ (↑⊤) W O →
+                          (∀ x ∈ O, ∀ (v : EuclideanSpace ℝ (Fin n)), a * ‖v‖ ≤ ‖(A x) v‖) →
+                            CriticalEmbedding.Installation.WeightedJetBound J
+                                CriticalEmbedding.Installation.DonorGramJets.nativeScale O A M →
+                              CriticalEmbedding.Installation.WeightedJetBound J
+                                  CriticalEmbedding.Installation.DonorGramJets.nativeScale O W M →
+                                CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                                  CriticalEmbedding.Installation.DonorGramJets.nativeScale O O
+                                  (fun x =>
+                                    CriticalEmbedding.Installation.NativeTangentialFactor.tiltOperator (A x) (W x) μ)
+                                  K
+'CriticalEmbedding.Installation.NativeTangentialFactor.exists_tilt_operator_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeTangentialFactor.tangentCoordinates : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)) → EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin n)
+'CriticalEmbedding.Installation.NativeTangentialFactor.tangentCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeTangentialFactor.tiltOperator : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)) →
+    (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)) →
+      ℝ → EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)
+'CriticalEmbedding.Installation.NativeTangentialFactor.tiltOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeTangentialLeakageJets.norm_postTensor_le : ∀ {n N : ℕ},
+  ‖CriticalEmbedding.Installation.NativeTangentialLeakageJets.postTensor‖ ≤ 1
+'CriticalEmbedding.Installation.NativeTangentialLeakageJets.norm_postTensor_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage_apply : ∀ {n N : ℕ}
+  (F Z : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (c : EuclideanSpace ℝ (Fin n)) (s : { t // 0 < t })
+  (L : ℝ) (x v w : EuclideanSpace ℝ (Fin n)),
+  ((CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage F Z c s L x) v) w =
+    L⁻¹ •
+      (CriticalEmbedding.Installation.PolarGap.firstJetNormal
+            (fderiv ℝ (CriticalEmbedding.Installation.nativePosition F c s + (L * ↑s) • Z) x)).starProjection
+        (CriticalEmbedding.Installation.NativeCircleLeakage.oldTangential F (c + ↑s • x) v w)
+'CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeTangentialLeakageJets.old_physical_budgets : ∀ {n N : ℕ} (J : ℕ)
+  (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (c : EuclideanSpace ℝ (Fin n)) (s r : { t // 0 < t }),
+  ↑s ≤ ↑r →
+    ∀ (O Ω : Set (EuclideanSpace ℝ (Fin n))),
+      IsOpen Ω →
+        ∀ (M : ℝ),
+          0 ≤ M →
+            ContDiffOn ℝ (↑⊤) F Ω →
+              (∀ x ∈ O, c + ↑s • x ∈ Ω) →
+                (∀ j ≤ J + 1, ∀ x ∈ O, ↑r ^ j * ‖iteratedFDeriv ℝ (j + 1) F (c + ↑s • x)‖ ≤ M) →
+                  have point := fun y => c + ↑s • y;
+                  have A := fderiv ℝ F ∘ point;
+                  have H := ↑r • fderiv ℝ (fderiv ℝ F) ∘ point;
+                  ContDiffOn ℝ (↑⊤) A O ∧
+                    ContDiffOn ℝ (↑⊤) H O ∧
+                      CriticalEmbedding.Installation.WeightedJetBound J
+                          CriticalEmbedding.Installation.DonorGramJets.nativeScale O A M ∧
+                        CriticalEmbedding.Installation.WeightedJetBound J
+                          CriticalEmbedding.Installation.DonorGramJets.nativeScale O H M
+'CriticalEmbedding.Installation.NativeTangentialLeakageJets.old_physical_budgets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeTangentialLeakageJets.exists_physical_leakage_jets : ∀ {n N : ℕ} (J : ℕ)
+  (a M : ℝ),
+  0 < a →
+    0 ≤ M →
+      ∃ K > 0,
+        ∀ (L : ℝ),
+          0 < L →
+            ∀ (c : EuclideanSpace ℝ (Fin n)) (s r : { t // 0 < t }),
+              ↑s ≤ ↑r →
+                L * ↑s ≤ 1 →
+                  L * ↑s * M ≤ a / 2 →
+                    ∀ (O Ω : Set (EuclideanSpace ℝ (Fin n))),
+                      IsOpen O →
+                        IsOpen Ω →
+                          ∀ (F Z : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)),
+                            ContDiffOn ℝ (↑⊤) F Ω →
+                              ContDiffOn ℝ (↑⊤) Z O →
+                                (∀ x ∈ O, c + ↑s • x ∈ Ω) →
+                                  (∀ x ∈ O, ∀ (v : EuclideanSpace ℝ (Fin n)), a * ‖v‖ ≤ ‖(fderiv ℝ F (c + ↑s • x)) v‖) →
+                                    (∀ j ≤ J + 1, ∀ x ∈ O, ↑r ^ j * ‖iteratedFDeriv ℝ (j + 1) F (c + ↑s • x)‖ ≤ M) →
+                                      CriticalEmbedding.Installation.WeightedJetBound (J + 1)
+                                          CriticalEmbedding.Installation.DonorGramJets.nativeScale O Z M →
+                                        CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                                          CriticalEmbedding.Installation.DonorGramJets.nativeScale O O
+                                          (CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage F Z c s L)
+                                          (K * (↑s / ↑r))
+'CriticalEmbedding.Installation.NativeTangentialLeakageJets.exists_physical_leakage_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeTangentialLeakageJets.postTensor : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)) →L[ℝ]
+    (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)) →L[ℝ]
+      EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)
+'CriticalEmbedding.Installation.NativeTangentialLeakageJets.postTensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+    (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+      EuclideanSpace ℝ (Fin n) →
+        { t // 0 < t } →
+          ℝ →
+            EuclideanSpace ℝ (Fin n) →
+              EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)
+'CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeCircleTiltJets.circle_leakage_apply : ∀ {n N : ℕ}
+  (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (a θ : EuclideanSpace ℝ (Fin n) → ℝ)
+  (e p : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (c : EuclideanSpace ℝ (Fin n)) (s : { t // 0 < t })
+  (L : ℝ) (x v w : EuclideanSpace ℝ (Fin n)),
+  ((CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage F
+          (CriticalEmbedding.Installation.NativeCircleStage.circlePosition a θ e p 1) c s L x)
+        v)
+      w =
+    L⁻¹ •
+      (CriticalEmbedding.Installation.PolarGap.firstJetNormal
+            (fderiv ℝ
+              (CriticalEmbedding.Installation.nativePosition F c s +
+                CriticalEmbedding.Installation.NativeCircleStage.circlePosition a θ e p (L * ↑s))
+              x)).starProjection
+        (CriticalEmbedding.Installation.NativeCircleLeakage.oldTangential F (c + ↑s • x) v w)
+'CriticalEmbedding.Installation.NativeCircleTiltJets.circle_leakage_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeCircleTiltJets.exists_physical_circle_leakage_jets : ∀ {n N : ℕ} (J : ℕ)
+  (φ : EuclideanSpace ℝ (Fin n) → ℝ) {S Ω : Set (EuclideanSpace ℝ (Fin n))},
+  IsCompact S →
+    IsOpen Ω →
+      S ⊆ Ω →
+        ContDiffOn ℝ (↑⊤) φ Ω →
+          ∀ (b R : ℝ),
+            0 < b →
+              0 ≤ R →
+                ∃ K > 0,
+                  ∃ δ > 0,
+                    ∀ (L : ℝ),
+                      0 < L →
+                        ∀ (c : EuclideanSpace ℝ (Fin n)) (s r : { t // 0 < t }),
+                          ↑s ≤ 1 →
+                            ↑s ≤ ↑r →
+                              L * ↑s ≤ δ →
+                                ∀ (O : Set (EuclideanSpace ℝ (Fin n))),
+                                  IsOpen O →
+                                    ∀ (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N))
+                                      (a : EuclideanSpace ℝ (Fin n) → ℝ)
+                                      (e p : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)),
+                                      have point := fun y => c + ↑s • y;
+                                      (∀ y ∈ O, point y ∈ S) →
+                                        ContDiffOn ℝ (↑⊤) F Ω →
+                                          ContDiffOn ℝ (↑⊤) a Ω →
+                                            ContDiffOn ℝ (↑⊤) e Ω →
+                                              ContDiffOn ℝ (↑⊤) p Ω →
+                                                (∀ y ∈ O,
+                                                    ∀ (v : EuclideanSpace ℝ (Fin n)),
+                                                      b * ‖v‖ ≤ ‖(fderiv ℝ F (point y)) v‖) →
+                                                  (∀ j ≤ J + 1,
+                                                      ∀ y ∈ O, ↑r ^ j * ‖iteratedFDeriv ℝ (j + 1) F (point y)‖ ≤ R) →
+                                                    CriticalEmbedding.Installation.WeightedJetBound (J + 1) r
+                                                        (point '' O) a R →
+                                                      CriticalEmbedding.Installation.WeightedJetBound (J + 1) r
+                                                          (point '' O) e R →
+                                                        CriticalEmbedding.Installation.WeightedJetBound (J + 1) r
+                                                            (point '' O) p R →
+                                                          have Z :=
+                                                            CriticalEmbedding.Installation.NativeCircleStage.circlePosition
+                                                              (a ∘ point)
+                                                              (CriticalEmbedding.Installation.nativePhase φ c s)
+                                                              (e ∘ point) (p ∘ point) 1;
+                                                          CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget
+                                                            J CriticalEmbedding.Installation.DonorGramJets.nativeScale O
+                                                            O
+                                                            (CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage
+                                                              F Z c s L)
+                                                            (K * (↑s / ↑r))
+'CriticalEmbedding.Installation.NativeCircleTiltJets.exists_physical_circle_leakage_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeSlopeJetDifference.spatial_slice : ∀ {X : Type u_1} {V : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V]
+  (j : ℕ) (F : ℝ × X → V) (U : Set (ℝ × X)),
+  IsOpen U →
+    ContDiffOn ℝ (↑j) F U →
+      ∀ (t : ℝ) (x : X),
+        (t, x) ∈ U →
+          iteratedFDeriv ℝ j (fun y => F (t, y)) x =
+            (iteratedFDeriv ℝ j F (t, x)).compContinuousLinearMap fun x => ContinuousLinearMap.inr ℝ ℝ X
+'CriticalEmbedding.Installation.NativeSlopeJetDifference.spatial_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeSlopeJetDifference.norm_spatial_slice_sub : ∀ {X : Type u_1} {V : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V]
+  (j : ℕ) (F : ℝ × X → V) (U : Set (ℝ × X)),
+  IsOpen U →
+    ContDiffOn ℝ (↑(j + 1)) F U →
+      ∀ (μ C : ℝ),
+        0 ≤ μ →
+          ∀ (x : X),
+            (∀ t ∈ Set.Icc 0 μ, (t, x) ∈ U) →
+              (∀ t ∈ Set.Icc 0 μ, ‖iteratedFDeriv ℝ (j + 1) F (t, x)‖ ≤ C) →
+                ‖iteratedFDeriv ℝ j (fun y => F (μ, y)) x - iteratedFDeriv ℝ j (fun y => F (0, y)) x‖ ≤ C * μ
+'CriticalEmbedding.Installation.NativeSlopeJetDifference.norm_spatial_slice_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeJointFrameJets.local_comp_bound : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup Y] [inst_3 : NormedSpace ℝ Y]
+  [inst_4 : NormedAddCommGroup Z] [inst_5 : NormedSpace ℝ Z] (j : ℕ) (g : Y → Z) (f : X → Y) (x : X) (C D : ℝ),
+  ContDiffAt ℝ (↑j) g (f x) →
+    ContDiffAt ℝ (↑j) f x →
+      (∀ i ≤ j, ‖iteratedFDeriv ℝ i g (f x)‖ ≤ C) →
+        (∀ (i : ℕ), 1 ≤ i → i ≤ j → ‖iteratedFDeriv ℝ i f x‖ ≤ D ^ i) →
+          ‖iteratedFDeriv ℝ j (g ∘ f) x‖ ≤ ↑j.factorial * C * D ^ j
+'CriticalEmbedding.Installation.NativeJointFrameJets.local_comp_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativeJointFrameJets.joint_frame_jets : ∀ {X : Type u_1} {Y : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup Y] [inst_3 : NormedSpace ℝ Y]
+  (J : ℕ) (O : Set X),
+  IsOpen O →
+    ∀ (I : Set ℝ),
+      IsOpen I →
+        (∀ t ∈ I, |t| ≤ 1) →
+          ∀ (A W : X → Y),
+            ContDiffOn ℝ (↑⊤) A O →
+              ContDiffOn ℝ (↑⊤) W O →
+                ∀ (M : ℝ),
+                  CriticalEmbedding.Installation.WeightedJetBound J
+                      CriticalEmbedding.Installation.DonorGramJets.nativeScale O A M →
+                    CriticalEmbedding.Installation.WeightedJetBound J
+                        CriticalEmbedding.Installation.DonorGramJets.nativeScale O W M →
+                      CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                        CriticalEmbedding.Installation.DonorGramJets.nativeScale (I ×ˢ O) (I ×ˢ O)
+                        (fun q => (A q.2, q.1 • W q.2)) (M + 2 ^ J * M)
+'CriticalEmbedding.Installation.NativeJointFrameJets.joint_frame_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativePolarDifferenceJets.exists_spatial_polar_difference_jets : ∀ {n N : ℕ} (J : ℕ)
+  (b M : ℝ),
+  0 < b →
+    0 ≤ M →
+      ∃ K > 0,
+        ∃ δ > 0,
+          ∀ (μ : ℝ),
+            0 ≤ μ →
+              μ ≤ δ →
+                ∀ (O : Set (EuclideanSpace ℝ (Fin n))),
+                  IsOpen O →
+                    ∀ (A W : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)),
+                      ContDiffOn ℝ (↑⊤) A O →
+                        ContDiffOn ℝ (↑⊤) W O →
+                          (∀ x ∈ O, ∀ (v : EuclideanSpace ℝ (Fin n)), b * ‖v‖ ≤ ‖(A x) v‖) →
+                            CriticalEmbedding.Installation.WeightedJetBound (J + 1)
+                                CriticalEmbedding.Installation.DonorGramJets.nativeScale O A M →
+                              CriticalEmbedding.Installation.WeightedJetBound (J + 1)
+                                  CriticalEmbedding.Installation.DonorGramJets.nativeScale O W M →
+                                CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                                  CriticalEmbedding.Installation.DonorGramJets.nativeScale O O
+                                  (fun x =>
+                                    CriticalEmbedding.Installation.UniformPolar.transportRemainder (A x, μ • W x))
+                                  (K * μ)
+'CriticalEmbedding.Installation.NativePolarDifferenceJets.exists_spatial_polar_difference_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativePolarDifferenceJets.projectionPolarDifference_eq : ∀ {n N : ℕ}
+  (A W : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)),
+  CriticalEmbedding.Installation.NativePolarDifferenceJets.projectionPolarDifference (A, W) =
+    (CriticalEmbedding.Installation.PolarGap.firstJetNormal (A + W)).starProjection -
+      GlobalEmbedding.NormalPolar.actualPolarOperator
+        (CriticalEmbedding.Installation.PolarGap.firstJetNormal (A + W)).starProjection
+        (CriticalEmbedding.Installation.PolarGap.firstJetNormal A).starProjection
+'CriticalEmbedding.Installation.NativePolarDifferenceJets.projectionPolarDifference_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativePolarDifferenceJets.exists_projection_polar_difference_jets : ∀ {n N : ℕ} (J : ℕ)
+  (b M : ℝ),
+  0 < b →
+    0 ≤ M →
+      ∃ K > 0,
+        ∃ δ > 0,
+          ∀ (μ : ℝ),
+            0 ≤ μ →
+              μ ≤ δ →
+                ∀ (O : Set (EuclideanSpace ℝ (Fin n))),
+                  IsOpen O →
+                    ∀ (A W : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)),
+                      ContDiffOn ℝ (↑⊤) A O →
+                        ContDiffOn ℝ (↑⊤) W O →
+                          (∀ x ∈ O, ∀ (v : EuclideanSpace ℝ (Fin n)), b * ‖v‖ ≤ ‖(A x) v‖) →
+                            CriticalEmbedding.Installation.WeightedJetBound (J + 1)
+                                CriticalEmbedding.Installation.DonorGramJets.nativeScale O A M →
+                              CriticalEmbedding.Installation.WeightedJetBound (J + 1)
+                                  CriticalEmbedding.Installation.DonorGramJets.nativeScale O W M →
+                                CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget J
+                                  CriticalEmbedding.Installation.DonorGramJets.nativeScale O O
+                                  (fun x =>
+                                    CriticalEmbedding.Installation.NativePolarDifferenceJets.projectionPolarDifference
+                                      (A x, μ • W x))
+                                  (K * μ)
+'CriticalEmbedding.Installation.NativePolarDifferenceJets.exists_projection_polar_difference_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.NativePolarDifferenceJets.projectionPolarDifference : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)) ×
+      (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin N)) →
+    EuclideanSpace ℝ (Fin N) →L[ℝ] EuclideanSpace ℝ (Fin N)
+'CriticalEmbedding.Installation.NativePolarDifferenceJets.projectionPolarDifference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseRotation.denominator_pos : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] (p k : V), ‖p‖ = 1 → ‖k‖ = 1 → k ≠ -p → 0 < 1 + inner ℝ p k
+'CriticalEmbedding.Installation.PulseRotation.denominator_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseRotation.rotation_eq_lineRotation : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] (p k : V),
+  ‖p‖ = 1 →
+    ‖k‖ = 1 →
+      1 + inner ℝ p k ≠ 0 →
+        CriticalEmbedding.Installation.PulseRotation.rotation p k =
+          ↑↑(CriticalEmbedding.Installation.PulseRotation.lineRotation p k)
+'CriticalEmbedding.Installation.PulseRotation.rotation_eq_lineRotation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseRotation.rotation_sends_held : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] (p k : V),
+  ‖p‖ = 1 → ‖k‖ = 1 → 1 + inner ℝ p k ≠ 0 → (CriticalEmbedding.Installation.PulseRotation.rotation p k) p = k
+'CriticalEmbedding.Installation.PulseRotation.rotation_sends_held' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseRotation.rotation_image_orthogonal : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] (p k : V),
+  ‖p‖ = 1 →
+    ‖k‖ = 1 →
+      1 + inner ℝ p k ≠ 0 → ⇑(CriticalEmbedding.Installation.PulseRotation.rotation p k) '' ↑(ℝ ∙ p)ᗮ = ↑(ℝ ∙ k)ᗮ
+'CriticalEmbedding.Installation.PulseRotation.rotation_image_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseRotation.rotation_fixes_common_orthogonal : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (p k x : V),
+  inner ℝ p x = 0 → inner ℝ k x = 0 → (CriticalEmbedding.Installation.PulseRotation.rotation p k) x = x
+'CriticalEmbedding.Installation.PulseRotation.rotation_fixes_common_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseRotation.rotation_contDiffAt : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] {X : Type u_2} [inst_2 : NormedAddCommGroup X] [inst_3 : NormedSpace ℝ X]
+  {p k : X → V} {x : X} {n : WithTop ℕ∞},
+  ContDiffAt ℝ n p x →
+    ContDiffAt ℝ n k x →
+      1 + inner ℝ (p x) (k x) ≠ 0 →
+        ContDiffAt ℝ n (fun y => CriticalEmbedding.Installation.PulseRotation.rotation (p y) (k y)) x
+'CriticalEmbedding.Installation.PulseRotation.rotation_contDiffAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseRotation.skew : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] → [inst_1 : InnerProductSpace ℝ V] → V → V → V →L[ℝ] V
+'CriticalEmbedding.Installation.PulseRotation.skew' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulseRotation.rotation : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] → [inst_1 : InnerProductSpace ℝ V] → V → V → V →L[ℝ] V
+'CriticalEmbedding.Installation.PulseRotation.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulseRotation.lineRotation : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] → [inst_1 : InnerProductSpace ℝ V] → V → V → V ≃ₗᵢ[ℝ] V
+'CriticalEmbedding.Installation.PulseRotation.lineRotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulseWindowRotation.norm_unitDirection : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] {v : V},
+  v ≠ 0 → ‖CriticalEmbedding.Installation.PulseWindowRotation.unitDirection v‖ = 1
+'CriticalEmbedding.Installation.PulseWindowRotation.norm_unitDirection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseWindowRotation.unitDirection_contDiffAt : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] {X : Type u_2} [inst_2 : NormedAddCommGroup X]
+  [inst_3 : NormedSpace ℝ X] {v : X → V} {x : X} {n : WithTop ℕ∞},
+  ContDiffAt ℝ n v x →
+    v x ≠ 0 → ContDiffAt ℝ n (fun y => CriticalEmbedding.Installation.PulseWindowRotation.unitDirection (v y)) x
+'CriticalEmbedding.Installation.PulseWindowRotation.unitDirection_contDiffAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseWindowRotation.acceleration_contDiffAt_weighted : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] {X : Type u_2} [inst_2 : NormedAddCommGroup X]
+  [inst_3 : NormedSpace ℝ X] {m : ℕ} {p : X → V} {w : Fin m → X → ℝ} {v : Fin m → X → V} {θ : X → ℝ} {x : X} {n : ℕ∞},
+  ContDiffAt ℝ (↑n) p x →
+    ContDiffAt ℝ (↑n) θ x →
+      (∀ (i : Fin m), ContDiffAt ℝ (↑n) (w i) x) →
+        (∀ (i : Fin m), ContDiffAt ℝ (↑n) (fun y => w i y • v i y) x) →
+          ContDiffAt ℝ (↑n)
+            (fun y =>
+              CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration (p y) (fun i => w i y)
+                (fun i => v i y) (θ y))
+            x
+'CriticalEmbedding.Installation.PulseWindowRotation.acceleration_contDiffAt_weighted' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseWindowRotation.actual_window_rotation_natural : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] {m : ℕ} {F : Type u_2} [inst_2 : NormedAddCommGroup F]
+  [inst_3 : InnerProductSpace ℝ F] (J : V →ₗᵢ[ℝ] F) (p : V) (w : Fin m → ℝ) (v : Fin m → V) (θ : ℝ) (z : V),
+  J
+      ((CriticalEmbedding.Installation.PulseRotation.rotation p
+          (CriticalEmbedding.Installation.PulseWindowRotation.unitDirection
+            (CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration p w v θ)))
+        z) =
+    (CriticalEmbedding.Installation.PulseRotation.rotation (J p)
+        (CriticalEmbedding.Installation.PulseWindowRotation.unitDirection
+          (CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration (J p) w (fun i => J (v i)) θ)))
+      (J z)
+'CriticalEmbedding.Installation.PulseWindowRotation.actual_window_rotation_natural' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Installation.PulseWindowRotation.exists_uniform_window_rotation : ∀ (m : ℕ),
+  ∃ c > 0,
+    ∃ η > 0,
+      ∀ (X : Type u_1) (V : Type u_2) [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+        [inst_2 : NormedAddCommGroup V] [inst_3 : InnerProductSpace ℝ V] (p : X → V) (w : Fin m → X → ℝ)
+        (v : Fin m → X → V) (θ : X → ℝ) (x : X) (n : ℕ∞),
+        ContDiffAt ℝ (↑n) p x →
+          ContDiffAt ℝ (↑n) θ x →
+            (∀ (i : Fin m), ContDiffAt ℝ (↑n) (w i) x) →
+              (∀ (i : Fin m), ContDiffAt ℝ (↑n) (fun y => w i y • v i y) x) →
+                inner ℝ (p x) (p x) = 1 →
+                  (∀ (i : Fin m), |w i x| ≤ 1) →
+                    (∀ (i : Fin m), w i x ≠ 0 → inner ℝ (p x) (v i x) = 0 ∧ inner ℝ (v i x) (v i x) = 1) →
+                      have K := fun y =>
+                        CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration (p y) (fun i => w i y)
+                          (fun i => v i y) (θ y);
+                      have k := fun y => CriticalEmbedding.Installation.PulseWindowRotation.unitDirection (K y);
+                      c ≤ ‖K x‖ ∧
+                        η ≤ 1 + inner ℝ (p x) (k x) ∧
+                          ContDiffAt ℝ (↑n) (fun y => CriticalEmbedding.Installation.PulseRotation.rotation (p y) (k y))
+                              x ∧
+                            CriticalEmbedding.Installation.PulseRotation.rotation (p x) (k x) =
+                                ↑↑(CriticalEmbedding.Installation.PulseRotation.lineRotation (p x) (k x)) ∧
+                              (CriticalEmbedding.Installation.PulseRotation.rotation (p x) (k x)) (p x) = k x ∧
+                                ⇑(CriticalEmbedding.Installation.PulseRotation.rotation (p x) (k x)) '' ↑(ℝ ∙ p x)ᗮ =
+                                  ↑(ℝ ∙ k x)ᗮ
+'CriticalEmbedding.Installation.PulseWindowRotation.exists_uniform_window_rotation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseWindowRotation.unitDirection : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] → [InnerProductSpace ℝ V] → V → V
+'CriticalEmbedding.Installation.PulseWindowRotation.unitDirection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseRotationBudget.modelAcceleration_actual : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] {m : ℕ} (p : V) (w : Fin m → ℝ) (v : Fin m → V)
+  (θ : ℝ),
+  CriticalEmbedding.Installation.PulseRotationBudget.modelAcceleration (p, w, fun i => w i • v i, θ) =
+    CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration p w v θ
+'CriticalEmbedding.Installation.PulseRotationBudget.modelAcceleration_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Installation.PulseRotationBudget.exists_model_jet_ceiling : ∀ (V : Type u_1)
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (m : ℕ) [FiniteDimensional ℝ V] (J : ℕ),
+  ∃ C > 0,
+    ∀ (p : V) (w : Fin m → ℝ) (v : Fin m → V),
+      inner ℝ p p = 1 →
+        (∀ (i : Fin m), |w i| ≤ 1) →
+          (∀ (i : Fin m), w i ≠ 0 → inner ℝ p (v i) = 0 ∧ inner ℝ (v i) (v i) = 1) →
+            ∀ (θ : ℝ),
+              ∀ j ≤ J,
+                ‖iteratedFDeriv ℝ j CriticalEmbedding.Installation.PulseRotationBudget.model
+                      (p, w, fun i => w i • v i, θ)‖ ≤
+                  C
+'CriticalEmbedding.Installation.PulseRotationBudget.exists_model_jet_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Installation.PulseRotationBudget.exists_actual_rotation_budget : ∀ (V : Type u_1)
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (m : ℕ) [FiniteDimensional ℝ V] (J : ℕ) (D : ℝ),
+  1 ≤ D →
+    ∃ H > 0,
+      ∀ (X : Type u_2) [inst_3 : NormedAddCommGroup X] [inst_4 : NormedSpace ℝ X] (O : Set X),
+        IsOpen O →
+          ∀ (p : X → V) (w : Fin m → X → ℝ) (v : Fin m → X → V) (θ : X → ℝ),
+            have raw := fun x => (p x, fun i => w i x, fun i => w i x • v i x, θ x);
+            ContDiffOn ℝ (↑J) raw O →
+              (∀ x ∈ O,
+                  inner ℝ (p x) (p x) = 1 ∧
+                    (∀ (i : Fin m), |w i x| ≤ 1) ∧
+                      ∀ (i : Fin m), w i x ≠ 0 → inner ℝ (p x) (v i x) = 0 ∧ inner ℝ (v i x) (v i x) = 1) →
+                ∀ x ∈ O,
+                  (∀ (i : ℕ), 1 ≤ i → i ≤ J → ‖iteratedFDeriv ℝ i raw x‖ ≤ D ^ i) →
+                    ∀ j ≤ J,
+                      ‖iteratedFDeriv ℝ j
+                            (fun y =>
+                              CriticalEmbedding.Installation.PulseRotation.rotation (p y)
+                                (CriticalEmbedding.Installation.PulseWindowRotation.unitDirection
+                                  (CriticalEmbedding.Installation.PulseWindowAcceleration.acceleration (p y)
+                                    (fun i => w i y) (fun i => v i y) (θ y))))
+                            x‖ ≤
+                        H
+'CriticalEmbedding.Installation.PulseRotationBudget.exists_actual_rotation_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.Installation.PulseRotationBudget.Inputs : Type u_1 → ℕ → Type u_1
+'CriticalEmbedding.Installation.PulseRotationBudget.Inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulseRotationBudget.modelAcceleration : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [InnerProductSpace ℝ V] → {m : ℕ} → CriticalEmbedding.Installation.PulseRotationBudget.Inputs V m → V
+'CriticalEmbedding.Installation.PulseRotationBudget.modelAcceleration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseRotationBudget.model : {V : Type u_1} →
+  [inst : NormedAddCommGroup V] →
+    [inst_1 : InnerProductSpace ℝ V] →
+      {m : ℕ} → CriticalEmbedding.Installation.PulseRotationBudget.Inputs V m → V →L[ℝ] V
+'CriticalEmbedding.Installation.PulseRotationBudget.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative_eq : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] (H : E × ℝ → ℝ) (θ : E → ℝ) (x : E),
+  DifferentiableAt ℝ H (x, θ x) →
+    CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative H θ x = (fderiv ℝ H (x, θ x)) (0, 1)
+'CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.ParameterizedTangent.reading_fderiv : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] (H : E × ℝ → ℝ) (θ : E → ℝ) (x v : E),
+  DifferentiableAt ℝ H (x, θ x) →
+    DifferentiableAt ℝ θ x →
+      (fderiv ℝ (CriticalEmbedding.Installation.ParameterizedTangent.reading H θ) x) v =
+        CriticalEmbedding.Installation.ParameterizedTangent.spatialDerivative H θ x v +
+          CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative H θ x * (fderiv ℝ θ x) v
+'CriticalEmbedding.Installation.ParameterizedTangent.reading_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.ParameterizedTangent.position_fderiv : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F] [inst_5 : CompleteSpace F] (P : E → F)
+  (ξ : E → StrongDual ℝ E) (H : E × ℝ → ℝ) (θ : E → ℝ) (x v : E),
+  ContDiffAt ℝ 2 P x →
+    DifferentiableAt ℝ ξ x →
+      DifferentiableAt ℝ H (x, θ x) →
+        DifferentiableAt ℝ θ x →
+          Function.Injective ⇑(fderiv ℝ P x) →
+            (fderiv ℝ (CriticalEmbedding.Installation.ParameterizedTangent.position P ξ H θ) x) v =
+              CriticalEmbedding.Installation.ParameterizedTangent.reading H θ x •
+                  (fderiv ℝ (CriticalEmbedding.Installation.TangentPrimitive.coefficient P ξ) x) v +
+                (CriticalEmbedding.Installation.ParameterizedTangent.spatialDerivative H θ x v +
+                    CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative H θ x * (fderiv ℝ θ x) v) •
+                  CriticalEmbedding.Installation.TangentPrimitive.coefficient P ξ x
+'CriticalEmbedding.Installation.ParameterizedTangent.position_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.ParameterizedTangent.position_mixed_strain : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : NormedAddCommGroup F] [inst_4 : InnerProductSpace ℝ F] [inst_5 : CompleteSpace F] (P : E → F)
+  (ξ : E → StrongDual ℝ E) (H : E × ℝ → ℝ) (θ : E → ℝ) (x v w : E),
+  ContDiffAt ℝ 2 P x →
+    DifferentiableAt ℝ ξ x →
+      DifferentiableAt ℝ H (x, θ x) →
+        DifferentiableAt ℝ θ x →
+          Function.Injective ⇑(fderiv ℝ P x) →
+            inner ℝ ((fderiv ℝ P x) v)
+                  ((fderiv ℝ (CriticalEmbedding.Installation.ParameterizedTangent.position P ξ H θ) x) w) +
+                inner ℝ ((fderiv ℝ (CriticalEmbedding.Installation.ParameterizedTangent.position P ξ H θ) x) v)
+                  ((fderiv ℝ P x) w) =
+              CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative H θ x *
+                  ((fderiv ℝ θ x) v * (ξ x) w + (fderiv ℝ θ x) w * (ξ x) v) +
+                CriticalEmbedding.Installation.ParameterizedTangent.slowStrain P ξ H θ x v w
+'CriticalEmbedding.Installation.ParameterizedTangent.position_mixed_strain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.ParameterizedTangent.actual_metric_increment : ∀ {n N : ℕ}
+  (P : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N))
+  (ξ : EuclideanSpace ℝ (Fin n) → StrongDual ℝ (EuclideanSpace ℝ (Fin n))) (H : EuclideanSpace ℝ (Fin n) × ℝ → ℝ)
+  (θ : EuclideanSpace ℝ (Fin n) → ℝ) (μ : ℝ) (x v w : EuclideanSpace ℝ (Fin n)),
+  ContDiffAt ℝ 2 P x →
+    DifferentiableAt ℝ ξ x →
+      DifferentiableAt ℝ H (x, θ x) →
+        DifferentiableAt ℝ θ x →
+          Function.Injective ⇑(fderiv ℝ P x) →
+            have Z := CriticalEmbedding.Installation.ParameterizedTangent.position P ξ H θ;
+            CriticalEmbedding.Installation.NormalStrain.coordinateGram (P + μ ^ 2 • Z) x v w -
+                CriticalEmbedding.Installation.NormalStrain.coordinateGram P x v w =
+              μ ^ 2 *
+                  (CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative H θ x *
+                      ((fderiv ℝ θ x) v * (ξ x) w + (fderiv ℝ θ x) w * (ξ x) v) +
+                    CriticalEmbedding.Installation.ParameterizedTangent.slowStrain P ξ H θ x v w) +
+                μ ^ 4 * CriticalEmbedding.Installation.NormalStrain.coordinateGram Z x v w
+'CriticalEmbedding.Installation.ParameterizedTangent.actual_metric_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.ParameterizedTangent.full_divided_metric_increment : ∀ {n N : ℕ}
+  (P Z : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N))
+  (ξ : EuclideanSpace ℝ (Fin n) → StrongDual ℝ (EuclideanSpace ℝ (Fin n))) (H : EuclideanSpace ℝ (Fin n) × ℝ → ℝ)
+  (θ : EuclideanSpace ℝ (Fin n) → ℝ) (μ : ℝ),
+  μ ≠ 0 →
+    ∀ (x v w : EuclideanSpace ℝ (Fin n)),
+      ContDiffAt ℝ 2 P x →
+        DifferentiableAt ℝ Z x →
+          DifferentiableAt ℝ ξ x →
+            DifferentiableAt ℝ H (x, θ x) →
+              DifferentiableAt ℝ θ x →
+                Function.Injective ⇑(fderiv ℝ P x) →
+                  have W := CriticalEmbedding.Installation.ParameterizedTangent.position P ξ H θ;
+                  (CriticalEmbedding.Installation.NormalStrain.coordinateGram (P + μ • Z + μ ^ 2 • W) x v w -
+                        CriticalEmbedding.Installation.NormalStrain.coordinateGram (P + μ • Z) x v w) /
+                      μ ^ 2 =
+                    CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative H θ x *
+                          ((fderiv ℝ θ x) v * (ξ x) w + (fderiv ℝ θ x) w * (ξ x) v) +
+                        CriticalEmbedding.Installation.ParameterizedTangent.slowStrain P ξ H θ x v w +
+                      inner ℝ v ((CriticalEmbedding.Installation.TangentGramJets.dividedChange Z W μ x) w)
+'CriticalEmbedding.Installation.ParameterizedTangent.full_divided_metric_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.ParameterizedTangent.pulse_angularDerivative : ∀ {X : Type u_1} {V : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [CompleteSpace V] (T : ℝ),
+  T ≠ 0 →
+    ∀ (K : X × ℝ → V) (a θ : X → ℝ) (x : X),
+      (Continuous fun t => K (x, t)) →
+        Function.Periodic (fun t => K (x, t)) T →
+          CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative
+              (fun q =>
+                CriticalEmbedding.Installation.PulseCompanion.tangentProfile T (fun t => K (q.1, t)) (a q.1) q.2)
+              θ x =
+            -a x ^ 2 / 2 *
+              (CriticalEmbedding.Installation.PulseCompanion.speedSquare T (fun t => K (x, t)) (θ x) -
+                CriticalEmbedding.Installation.PulseCompanion.energy T fun t => K (x, t))
+'CriticalEmbedding.Installation.ParameterizedTangent.pulse_angularDerivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.ParameterizedTangent.pulse_leading_cancellation : ∀ {X : Type u_1} {V : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [CompleteSpace V] (T : ℝ),
+  T ≠ 0 →
+    ∀ (K : X × ℝ → V) (a θ : X → ℝ) (x : X),
+      (Continuous fun t => K (x, t)) →
+        Function.Periodic (fun t => K (x, t)) T →
+          (CriticalEmbedding.Installation.PulsePrimitive.periodMean T fun t => K (x, t)) = 0 →
+            ∀ (μ ξv ξw : ℝ),
+              have U := CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive T fun t => K (x, t);
+              have H := fun q =>
+                CriticalEmbedding.Installation.PulseCompanion.tangentProfile T (fun t => K (q.1, t)) (a q.1) q.2;
+              inner ℝ ((μ * a x * ξv) • deriv U (θ x)) ((μ * a x * ξw) • deriv U (θ x)) +
+                  μ ^ 2 * CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative H θ x *
+                    (ξv * ξw + ξw * ξv) =
+                (μ ^ 2 * a x ^ 2 * CriticalEmbedding.Installation.PulseCompanion.energy T fun t => K (x, t)) * ξv * ξw
+'CriticalEmbedding.Installation.ParameterizedTangent.pulse_leading_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.ParameterizedTangent.reading : {E : Type u_1} → (E × ℝ → ℝ) → (E → ℝ) → E → ℝ
+'CriticalEmbedding.Installation.ParameterizedTangent.reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.ParameterizedTangent.spatialDerivative : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] → [InnerProductSpace ℝ E] → (E × ℝ → ℝ) → (E → ℝ) → E → E → ℝ
+'CriticalEmbedding.Installation.ParameterizedTangent.spatialDerivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative : {E : Type u_1} → (E × ℝ → ℝ) → (E → ℝ) → E → ℝ
+'CriticalEmbedding.Installation.ParameterizedTangent.angularDerivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.ParameterizedTangent.position : {E : Type u_1} →
+  {F : Type u_2} →
+    [inst : NormedAddCommGroup E] →
+      [inst_1 : InnerProductSpace ℝ E] →
+        [FiniteDimensional ℝ E] →
+          [inst_3 : NormedAddCommGroup F] →
+            [InnerProductSpace ℝ F] → [CompleteSpace F] → (E → F) → (E → StrongDual ℝ E) → (E × ℝ → ℝ) → (E → ℝ) → E → F
+'CriticalEmbedding.Installation.ParameterizedTangent.position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.ParameterizedTangent.slowStrain : {E : Type u_1} →
+  {F : Type u_2} →
+    [inst : NormedAddCommGroup E] →
+      [inst_1 : InnerProductSpace ℝ E] →
+        [FiniteDimensional ℝ E] →
+          [inst_3 : NormedAddCommGroup F] →
+            [InnerProductSpace ℝ F] →
+              [CompleteSpace F] → (E → F) → (E → StrongDual ℝ E) → (E × ℝ → ℝ) → (E → ℝ) → E → E → E → ℝ
+'CriticalEmbedding.Installation.ParameterizedTangent.slowStrain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseStage.profiles_contDiff : ∀ {E : Type} {V : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : NormedAddCommGroup V] [inst_3 : InnerProductSpace ℝ V] [CompleteSpace V]
+  [FiniteDimensional ℝ E] (T : ℝ),
+  T ≠ 0 →
+    ∀ (K : E × ℝ → V),
+      ContDiff ℝ (↑⊤) K →
+        ∀ (a : E → ℝ),
+          ContDiff ℝ (↑⊤) a →
+            ContDiff ℝ (↑⊤) (CriticalEmbedding.Installation.PulseStage.profile T K) ∧
+              ContDiff ℝ (↑⊤) (CriticalEmbedding.Installation.PulseStage.companion T K a)
+'CriticalEmbedding.Installation.PulseStage.profiles_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulseStage.profile_mem_submodule : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [CompleteSpace V] (T : ℝ) (K : ℝ → V) (S : Submodule ℝ V) [CompleteSpace ↥S],
+  (∀ (t : ℝ), K t ∈ S) → ∀ (θ : ℝ), CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive T K θ ∈ S
+'CriticalEmbedding.Installation.PulseStage.profile_mem_submodule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseStage.profile_vertical_derivative : ∀ {E : Type} {V : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] [CompleteSpace V] (T : ℝ),
+  T ≠ 0 →
+    ∀ (K : E × ℝ → V) (x : E) (θ : ℝ),
+      DifferentiableAt ℝ (CriticalEmbedding.Installation.PulseStage.profile T K) (x, θ) →
+        (Continuous fun t => K (x, t)) →
+          Function.Periodic (fun t => K (x, t)) T →
+            (CriticalEmbedding.Installation.PulsePrimitive.periodMean T fun t => K (x, t)) = 0 →
+              (fderiv ℝ (CriticalEmbedding.Installation.PulseStage.profile T K) (x, θ)) (0, 1) =
+                CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive T (fun t => K (x, t)) θ
+'CriticalEmbedding.Installation.PulseStage.profile_vertical_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseStage.normalPosition_differentiableAt : ∀ {E : Type} {V : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] (T : ℝ) (K : E × ℝ → V) (a θ : E → ℝ) (x : E),
+  DifferentiableAt ℝ (CriticalEmbedding.Installation.PulseStage.profile T K) (x, θ x) →
+    DifferentiableAt ℝ a x →
+      DifferentiableAt ℝ θ x → DifferentiableAt ℝ (CriticalEmbedding.Installation.PulseStage.normalPosition T K a θ) x
+'CriticalEmbedding.Installation.PulseStage.normalPosition_differentiableAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseStage.normalPosition_fderiv : ∀ {E : Type} {V : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] [CompleteSpace V] (T : ℝ),
+  T ≠ 0 →
+    ∀ (K : E × ℝ → V) (a θ : E → ℝ) (x v : E),
+      DifferentiableAt ℝ (CriticalEmbedding.Installation.PulseStage.profile T K) (x, θ x) →
+        DifferentiableAt ℝ a x →
+          DifferentiableAt ℝ θ x →
+            (Continuous fun t => K (x, t)) →
+              Function.Periodic (fun t => K (x, t)) T →
+                (CriticalEmbedding.Installation.PulsePrimitive.periodMean T fun t => K (x, t)) = 0 →
+                  (fderiv ℝ (CriticalEmbedding.Installation.PulseStage.normalPosition T K a θ) x) v =
+                    CriticalEmbedding.Installation.PulseStage.fastVelocity T K a θ x v +
+                      CriticalEmbedding.Installation.PulseStage.slowVelocity T K a θ x v
+'CriticalEmbedding.Installation.PulseStage.normalPosition_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseStage.normalPosition_gram : ∀ {E : Type} {V : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : NormedAddCommGroup V]
+  [inst_3 : InnerProductSpace ℝ V] [CompleteSpace V] (T : ℝ),
+  T ≠ 0 →
+    ∀ (K : E × ℝ → V) (a θ : E → ℝ) (x v w : E),
+      DifferentiableAt ℝ (CriticalEmbedding.Installation.PulseStage.profile T K) (x, θ x) →
+        DifferentiableAt ℝ a x →
+          DifferentiableAt ℝ θ x →
+            (Continuous fun t => K (x, t)) →
+              Function.Periodic (fun t => K (x, t)) T →
+                (CriticalEmbedding.Installation.PulsePrimitive.periodMean T fun t => K (x, t)) = 0 →
+                  inner ℝ ((fderiv ℝ (CriticalEmbedding.Installation.PulseStage.normalPosition T K a θ) x) v)
+                      ((fderiv ℝ (CriticalEmbedding.Installation.PulseStage.normalPosition T K a θ) x) w) =
+                    a x ^ 2 * CriticalEmbedding.Installation.PulseCompanion.speedSquare T (fun t => K (x, t)) (θ x) *
+                          (fderiv ℝ θ x) v *
+                        (fderiv ℝ θ x) w +
+                      CriticalEmbedding.Installation.PulseStage.slowGram T K a θ x v w
+'CriticalEmbedding.Installation.PulseStage.normalPosition_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseStage.profile : {E : Type} →
+  {V : Type u_1} → [inst : NormedAddCommGroup V] → [InnerProductSpace ℝ V] → ℝ → (E × ℝ → V) → E × ℝ → V
+'CriticalEmbedding.Installation.PulseStage.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulseStage.companion : {E : Type} →
+  {V : Type u_1} → [inst : NormedAddCommGroup V] → [InnerProductSpace ℝ V] → ℝ → (E × ℝ → V) → (E → ℝ) → E × ℝ → ℝ
+'CriticalEmbedding.Installation.PulseStage.companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulseStage.normalPosition : {E : Type} →
+  {V : Type u_1} → [inst : NormedAddCommGroup V] → [InnerProductSpace ℝ V] → ℝ → (E × ℝ → V) → (E → ℝ) → (E → ℝ) → E → V
+'CriticalEmbedding.Installation.PulseStage.normalPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulseStage.slowVelocity : {E : Type} →
+  {V : Type u_1} →
+    [inst : NormedAddCommGroup E] →
+      [InnerProductSpace ℝ E] →
+        [inst : NormedAddCommGroup V] → [InnerProductSpace ℝ V] → ℝ → (E × ℝ → V) → (E → ℝ) → (E → ℝ) → E → E → V
+'CriticalEmbedding.Installation.PulseStage.slowVelocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulseStage.fastVelocity : {E : Type} →
+  {V : Type u_1} →
+    [inst : NormedAddCommGroup E] →
+      [InnerProductSpace ℝ E] →
+        [inst : NormedAddCommGroup V] → [InnerProductSpace ℝ V] → ℝ → (E × ℝ → V) → (E → ℝ) → (E → ℝ) → E → E → V
+'CriticalEmbedding.Installation.PulseStage.fastVelocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulseStage.slowGram : {E : Type} →
+  {V : Type u_1} →
+    [inst : NormedAddCommGroup E] →
+      [InnerProductSpace ℝ E] →
+        [inst : NormedAddCommGroup V] → [InnerProductSpace ℝ V] → ℝ → (E × ℝ → V) → (E → ℝ) → (E → ℝ) → E → E → E → ℝ
+'CriticalEmbedding.Installation.PulseStage.slowGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulseMetric.normalPosition_normal : ∀ {n N : ℕ}
+  (P : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (T : ℝ)
+  (K : EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) (a θ : EuclideanSpace ℝ (Fin n) → ℝ)
+  (x : EuclideanSpace ℝ (Fin n)),
+  (∀ᶠ (y : EuclideanSpace ℝ (Fin n)) in nhds x, ∀ (t : ℝ), K (y, t) ∈ (↑(fderiv ℝ P y)).rangeᗮ) →
+    ∀ᶠ (y : EuclideanSpace ℝ (Fin n)) in nhds x,
+      CriticalEmbedding.Installation.PulseStage.normalPosition T K a θ y ∈ (↑(fderiv ℝ P y)).rangeᗮ
+'CriticalEmbedding.Installation.PulseMetric.normalPosition_normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseMetric.complete_metric_identity : ∀ {n N : ℕ}
+  (P : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (T : ℝ),
+  T ≠ 0 →
+    ∀ (K : EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) (a θ : EuclideanSpace ℝ (Fin n) → ℝ) (μ : ℝ)
+      (x v w : EuclideanSpace ℝ (Fin n)),
+      ContDiffAt ℝ 2 P x →
+        Function.Injective ⇑(fderiv ℝ P x) →
+          ContDiff ℝ (↑⊤) K →
+            ContDiff ℝ (↑⊤) a →
+              ContDiff ℝ (↑⊤) θ →
+                Function.Periodic (fun t => K (x, t)) T →
+                  (CriticalEmbedding.Installation.PulsePrimitive.periodMean T fun t => K (x, t)) = 0 →
+                    (∀ᶠ (y : EuclideanSpace ℝ (Fin n)) in nhds x, ∀ (t : ℝ), K (y, t) ∈ (↑(fderiv ℝ P y)).rangeᗮ) →
+                      have Z := CriticalEmbedding.Installation.PulseStage.normalPosition T K a θ;
+                      have W := CriticalEmbedding.Installation.PulseMetric.tangentPosition P T K a θ;
+                      have H := CriticalEmbedding.Installation.PulseStage.companion T K a;
+                      CriticalEmbedding.Installation.NormalStrain.coordinateGram
+                            (CriticalEmbedding.Installation.PulseMetric.stageMap P T K a θ μ) x v w -
+                          CriticalEmbedding.Installation.NormalStrain.coordinateGram P x v w =
+                        (μ ^ 2 * a x ^ 2 * CriticalEmbedding.Installation.PulseCompanion.energy T fun t => K (x, t)) *
+                                    (fderiv ℝ θ x) v *
+                                  (fderiv ℝ θ x) w -
+                                2 * μ * inner ℝ (((fderiv ℝ (fderiv ℝ P) x) v) w) (Z x) +
+                              μ ^ 2 *
+                                (CriticalEmbedding.Installation.PulseStage.slowGram T K a θ x v w +
+                                  CriticalEmbedding.Installation.ParameterizedTangent.slowStrain P (fderiv ℝ θ) H θ x v
+                                    w) +
+                            μ ^ 3 *
+                              (inner ℝ ((fderiv ℝ Z x) v) ((fderiv ℝ W x) w) +
+                                inner ℝ ((fderiv ℝ W x) v) ((fderiv ℝ Z x) w)) +
+                          μ ^ 4 * CriticalEmbedding.Installation.NormalStrain.coordinateGram W x v w
+'CriticalEmbedding.Installation.PulseMetric.complete_metric_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseMetric.tangentPosition : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+    ℝ →
+      (EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) →
+        (EuclideanSpace ℝ (Fin n) → ℝ) →
+          (EuclideanSpace ℝ (Fin n) → ℝ) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)
+'CriticalEmbedding.Installation.PulseMetric.tangentPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulseMetric.stageMap : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+    ℝ →
+      (EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) →
+        (EuclideanSpace ℝ (Fin n) → ℝ) →
+          (EuclideanSpace ℝ (Fin n) → ℝ) → ℝ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)
+'CriticalEmbedding.Installation.PulseMetric.stageMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulsePhysicalStage.dual_coefficient_matches : ∀ {n N : ℕ}
+  (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (ψ : EuclideanSpace ℝ (Fin n) → ℝ)
+  (c : EuclideanSpace ℝ (Fin n)) (r : { b // 0 < b }) (y : EuclideanSpace ℝ (Fin n)),
+  CriticalEmbedding.Installation.TangentPrimitive.coefficient (CriticalEmbedding.Installation.nativePosition F c r)
+      (fderiv ℝ (CriticalEmbedding.Installation.nativePhase ψ c r)) y =
+    CriticalEmbedding.Installation.TangentPrimitive.coefficient F (fderiv ℝ ψ) (c + ↑r • y)
+'CriticalEmbedding.Installation.PulsePhysicalStage.dual_coefficient_matches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePhysicalStage.physical_from_old_center : ∀ {n N : ℕ}
+  (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (T : ℝ)
+  (K : EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) (a ψ : EuclideanSpace ℝ (Fin n) → ℝ)
+  (c : EuclideanSpace ℝ (Fin n)) (r : { b // 0 < b }) (μ : ℝ) (y : EuclideanSpace ℝ (Fin n)),
+  CriticalEmbedding.Installation.PulsePhysicalStage.physicalMap F T K a ψ r μ (c + ↑r • y) =
+    F c + ↑r • CriticalEmbedding.Installation.PulsePhysicalStage.localMap F T K a ψ c r μ y
+'CriticalEmbedding.Installation.PulsePhysicalStage.physical_from_old_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePhysicalStage.native_new_center : ∀ {n N : ℕ}
+  (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (T : ℝ)
+  (K : EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) (a ψ : EuclideanSpace ℝ (Fin n) → ℝ)
+  (c : EuclideanSpace ℝ (Fin n)) (r : { b // 0 < b }) (μ : ℝ),
+  CriticalEmbedding.Installation.nativePosition
+      (CriticalEmbedding.Installation.PulsePhysicalStage.physicalMap F T K a ψ r μ) c r =
+    fun y =>
+    CriticalEmbedding.Installation.PulsePhysicalStage.localMap F T K a ψ c r μ y -
+      CriticalEmbedding.Installation.PulsePhysicalStage.localMap F T K a ψ c r μ 0
+'CriticalEmbedding.Installation.PulsePhysicalStage.native_new_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePhysicalStage.native_positive_jets : ∀ {n N : ℕ}
+  (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (T : ℝ)
+  (K : EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) (a ψ : EuclideanSpace ℝ (Fin n) → ℝ)
+  (c : EuclideanSpace ℝ (Fin n)) (r : { b // 0 < b }) (μ : ℝ) (j : ℕ) (y : EuclideanSpace ℝ (Fin n)),
+  iteratedFDeriv ℝ (j + 1)
+      (CriticalEmbedding.Installation.nativePosition
+        (CriticalEmbedding.Installation.PulsePhysicalStage.physicalMap F T K a ψ r μ) c r)
+      y =
+    iteratedFDeriv ℝ (j + 1) (CriticalEmbedding.Installation.PulsePhysicalStage.localMap F T K a ψ c r μ) y
+'CriticalEmbedding.Installation.PulsePhysicalStage.native_positive_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePhysicalStage.physical_gram_increment : ∀ {n N : ℕ}
+  (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (T : ℝ)
+  (K : EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) (a ψ : EuclideanSpace ℝ (Fin n) → ℝ)
+  (c : EuclideanSpace ℝ (Fin n)) (r : { b // 0 < b }) (μ : ℝ) (y v w : EuclideanSpace ℝ (Fin n)),
+  CriticalEmbedding.Installation.NormalStrain.coordinateGram
+        (CriticalEmbedding.Installation.PulsePhysicalStage.physicalMap F T K a ψ r μ) (c + ↑r • y) v w -
+      CriticalEmbedding.Installation.NormalStrain.coordinateGram F (c + ↑r • y) v w =
+    CriticalEmbedding.Installation.NormalStrain.coordinateGram
+        (CriticalEmbedding.Installation.PulsePhysicalStage.localMap F T K a ψ c r μ) y v w -
+      CriticalEmbedding.Installation.NormalStrain.coordinateGram (CriticalEmbedding.Installation.nativePosition F c r) y
+        v w
+'CriticalEmbedding.Installation.PulsePhysicalStage.physical_gram_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePhysicalStage.same_stage_on_overlap : ∀ {n N : ℕ}
+  (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (T : ℝ)
+  (K : EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) (a ψ : EuclideanSpace ℝ (Fin n) → ℝ)
+  (r : { b // 0 < b }) (μ : ℝ) (c d y z : EuclideanSpace ℝ (Fin n)),
+  c + ↑r • y = d + ↑r • z →
+    F c + ↑r • CriticalEmbedding.Installation.PulsePhysicalStage.localMap F T K a ψ c r μ y =
+      F d + ↑r • CriticalEmbedding.Installation.PulsePhysicalStage.localMap F T K a ψ d r μ z
+'CriticalEmbedding.Installation.PulsePhysicalStage.same_stage_on_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePhysicalStage.physicalMap : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+    ℝ →
+      (EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) →
+        (EuclideanSpace ℝ (Fin n) → ℝ) →
+          (EuclideanSpace ℝ (Fin n) → ℝ) → { b // 0 < b } → ℝ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)
+'CriticalEmbedding.Installation.PulsePhysicalStage.physicalMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePhysicalStage.localMap : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+    ℝ →
+      (EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) →
+        (EuclideanSpace ℝ (Fin n) → ℝ) →
+          (EuclideanSpace ℝ (Fin n) → ℝ) →
+            EuclideanSpace ℝ (Fin n) → { b // 0 < b } → ℝ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)
+'CriticalEmbedding.Installation.PulsePhysicalStage.localMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulsePrimitiveUniqueness.eq_of_deriv_eq_of_mean_eq : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [CompleteSpace V] (T : ℝ) (f g : ℝ → V),
+  Differentiable ℝ f →
+    Differentiable ℝ g →
+      (∀ (t : ℝ), deriv f t = deriv g t) →
+        CriticalEmbedding.Installation.PulsePrimitive.periodMean T f =
+            CriticalEmbedding.Installation.PulsePrimitive.periodMean T g →
+          f = g
+'CriticalEmbedding.Installation.PulsePrimitiveUniqueness.eq_of_deriv_eq_of_mean_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePrimitiveUniqueness.periodicPrimitive_eq_of_hasDerivAt : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [CompleteSpace V] (T : ℝ),
+  T ≠ 0 →
+    ∀ (f g : ℝ → V),
+      Continuous f →
+        Function.Periodic f T →
+          CriticalEmbedding.Installation.PulsePrimitive.periodMean T f = 0 →
+            (∀ (t : ℝ), HasDerivAt g (f t) t) →
+              CriticalEmbedding.Installation.PulsePrimitive.periodMean T g = 0 →
+                CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive T f = g
+'CriticalEmbedding.Installation.PulsePrimitiveUniqueness.periodicPrimitive_eq_of_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePrimitiveUniqueness.twicePrimitive_eq_of_two_derivatives : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [CompleteSpace V] (T : ℝ),
+  T ≠ 0 →
+    ∀ (f h g : ℝ → V),
+      Continuous f →
+        Function.Periodic f T →
+          CriticalEmbedding.Installation.PulsePrimitive.periodMean T f = 0 →
+            (∀ (t : ℝ), HasDerivAt h (f t) t) →
+              CriticalEmbedding.Installation.PulsePrimitive.periodMean T h = 0 →
+                (∀ (t : ℝ), HasDerivAt g (h t) t) →
+                  CriticalEmbedding.Installation.PulsePrimitive.periodMean T g = 0 →
+                    CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive T f = g
+'CriticalEmbedding.Installation.PulsePrimitiveUniqueness.twicePrimitive_eq_of_two_derivatives' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePrimitiveBounds.periodMean_norm_le : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] (T B : ℝ) (K : ℝ → V),
+  (∀ (t : ℝ), ‖K t‖ ≤ B) → ‖CriticalEmbedding.Installation.PulsePrimitive.periodMean T K‖ ≤ B
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.periodMean_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePrimitiveBounds.unitPrimitive_norm_le : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] (B : ℝ),
+  0 ≤ B →
+    ∀ (K : ℝ → V),
+      (∀ (t : ℝ), ‖K t‖ ≤ B) → ∀ (θ : ℝ), ‖CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive K θ‖ ≤ B
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.unitPrimitive_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePrimitiveBounds.periodicPrimitive_norm_le : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] (T B : ℝ),
+  0 ≤ B →
+    ∀ (K : ℝ → V),
+      (∀ (t : ℝ), ‖K t‖ ≤ B) →
+        ∀ (θ : ℝ), ‖CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive T K θ‖ ≤ |T| * B
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.periodicPrimitive_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePrimitiveBounds.twicePrimitive_norm_le : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] (T B : ℝ),
+  0 ≤ B →
+    ∀ (K : ℝ → V),
+      (∀ (t : ℝ), ‖K t‖ ≤ B) →
+        ∀ (θ : ℝ), ‖CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive T K θ‖ ≤ |T| ^ 2 * B
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.twicePrimitive_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePrimitiveBounds.speedSquare_le : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] (T B : ℝ),
+  0 ≤ B →
+    ∀ (K : ℝ → V),
+      (∀ (t : ℝ), ‖K t‖ ≤ B) →
+        ∀ (θ : ℝ), CriticalEmbedding.Installation.PulseCompanion.speedSquare T K θ ≤ |T| ^ 2 * B ^ 2
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.speedSquare_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePrimitiveBounds.energy_le : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] (T B : ℝ),
+  0 ≤ B →
+    ∀ (K : ℝ → V), (∀ (t : ℝ), ‖K t‖ ≤ B) → CriticalEmbedding.Installation.PulseCompanion.energy T K ≤ |T| ^ 2 * B ^ 2
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.energy_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePrimitiveBounds.centeredSpeed_norm_le : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (T B : ℝ),
+  0 ≤ B →
+    ∀ (K : ℝ → V),
+      (∀ (t : ℝ), ‖K t‖ ≤ B) →
+        ∀ (θ : ℝ),
+          ‖CriticalEmbedding.Installation.PulseCompanion.centered T
+                (CriticalEmbedding.Installation.PulseCompanion.speedSquare T K) θ‖ ≤
+            2 * (|T| ^ 2 * B ^ 2)
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.centeredSpeed_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulsePrimitiveBounds.tangentProfile_norm_le : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (T B : ℝ),
+  0 ≤ B →
+    ∀ (K : ℝ → V),
+      (∀ (t : ℝ), ‖K t‖ ≤ B) →
+        ∀ (a θ : ℝ), ‖CriticalEmbedding.Installation.PulseCompanion.tangentProfile T K a θ‖ ≤ a ^ 2 * |T| ^ 3 * B ^ 2
+'CriticalEmbedding.Installation.PulsePrimitiveBounds.tangentProfile_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseLinearTransport.unitPrimitive_clm : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [CompleteSpace V] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : NormedSpace ℝ W] [CompleteSpace W] (L : V →L[ℝ] W) (K : ℝ → V),
+  Continuous K →
+    ∀ (θ : ℝ),
+      CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive (fun t => L (K t)) θ =
+        L (CriticalEmbedding.Installation.PulsePrimitive.unitPrimitive K θ)
+'CriticalEmbedding.Installation.PulseLinearTransport.unitPrimitive_clm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseLinearTransport.periodicPrimitive_clm : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [CompleteSpace V] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : NormedSpace ℝ W] [CompleteSpace W] (L : V →L[ℝ] W) (T : ℝ) (K : ℝ → V),
+  Continuous K →
+    ∀ (θ : ℝ),
+      CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive T (fun t => L (K t)) θ =
+        L (CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive T K θ)
+'CriticalEmbedding.Installation.PulseLinearTransport.periodicPrimitive_clm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseLinearTransport.twicePrimitive_clm : ∀ {V : Type u_1} {W : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [CompleteSpace V] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : NormedSpace ℝ W] [CompleteSpace W] (L : V →L[ℝ] W) (T : ℝ),
+  T ≠ 0 →
+    ∀ (K : ℝ → V),
+      Continuous K →
+        Function.Periodic K T →
+          ∀ (θ : ℝ),
+            CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive T (fun t => L (K t)) θ =
+              L (CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive T K θ)
+'CriticalEmbedding.Installation.PulseLinearTransport.twicePrimitive_clm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseLinearTransport.inner_twicePrimitive : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [CompleteSpace V] (v : V) (T : ℝ),
+  T ≠ 0 →
+    ∀ (K : ℝ → V),
+      Continuous K →
+        Function.Periodic K T →
+          ∀ (θ : ℝ),
+            inner ℝ v (CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive T K θ) =
+              CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive T (fun t => inner ℝ v (K t)) θ
+'CriticalEmbedding.Installation.PulseLinearTransport.inner_twicePrimitive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseLinearTransport.inner_twicePrimitive_bound : ∀ {V : Type u_1}
+  [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] [CompleteSpace V] (v : V) (T B : ℝ),
+  T ≠ 0 →
+    0 ≤ B →
+      ∀ (K : ℝ → V),
+        Continuous K →
+          Function.Periodic K T →
+            (∀ (t : ℝ), |inner ℝ v (K t)| ≤ B) →
+              ∀ (θ : ℝ), |inner ℝ v (CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive T K θ)| ≤ |T| ^ 2 * B
+'CriticalEmbedding.Installation.PulseLinearTransport.inner_twicePrimitive_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseNormalCharge.charge_eq : ∀ {n N : ℕ}
+  (P : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (T : ℝ),
+  T ≠ 0 →
+    ∀ (K : EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) (a θ : EuclideanSpace ℝ (Fin n) → ℝ) (μ : ℝ)
+      (x v w : EuclideanSpace ℝ (Fin n)),
+      ContDiffAt ℝ 2 P x →
+        ContDiff ℝ (↑⊤) K →
+          DifferentiableAt ℝ a x →
+            DifferentiableAt ℝ θ x →
+              (∀ᶠ (y : EuclideanSpace ℝ (Fin n)) in nhds x, ∀ (t : ℝ), K (y, t) ∈ (↑(fderiv ℝ P y)).rangeᗮ) →
+                CriticalEmbedding.Installation.PulseNormalCharge.charge P T K a θ μ x v w =
+                  -2 * μ * a x *
+                    inner ℝ (((fderiv ℝ (fderiv ℝ P) x) v) w)
+                      (CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive T (fun t => K (x, t)) (θ x))
+'CriticalEmbedding.Installation.PulseNormalCharge.charge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.Installation.PulseNormalCharge.charge_bound : ∀ {n N : ℕ}
+  (P : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) (T : ℝ),
+  T ≠ 0 →
+    ∀ (K : EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) (a θ : EuclideanSpace ℝ (Fin n) → ℝ) (μ err : ℝ),
+      0 ≤ err →
+        ∀ (x v w : EuclideanSpace ℝ (Fin n)),
+          ContDiffAt ℝ 2 P x →
+            ContDiff ℝ (↑⊤) K →
+              DifferentiableAt ℝ a x →
+                DifferentiableAt ℝ θ x →
+                  Function.Periodic (fun t => K (x, t)) T →
+                    (∀ᶠ (y : EuclideanSpace ℝ (Fin n)) in nhds x, ∀ (t : ℝ), K (y, t) ∈ (↑(fderiv ℝ P y)).rangeᗮ) →
+                      (∀ (t : ℝ), |inner ℝ (((fderiv ℝ (fderiv ℝ P) x) v) w) (K (x, t))| ≤ |μ| * err) →
+                        |CriticalEmbedding.Installation.PulseNormalCharge.charge P T K a θ μ x v w| ≤
+                          μ ^ 2 * (2 * |a x| * |T| ^ 2) * err
+'CriticalEmbedding.Installation.PulseNormalCharge.charge_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.Installation.PulseNormalCharge.charge : {n N : ℕ} →
+  (EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)) →
+    ℝ →
+      (EuclideanSpace ℝ (Fin n) × ℝ → EuclideanSpace ℝ (Fin N)) →
+        (EuclideanSpace ℝ (Fin n) → ℝ) →
+          (EuclideanSpace ℝ (Fin n) → ℝ) →
+            ℝ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ
+'CriticalEmbedding.Installation.PulseNormalCharge.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.StageChecks", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/StageChecks.lean", "source_blob": "f6d77b6e4e3950a6569c73d4d445864ab3cb3ac3", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/StageChecks.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/StageChecks.lean"], "exit": 0, "seconds": 4.48}

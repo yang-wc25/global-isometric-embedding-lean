@@ -1,0 +1,64 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativeTangentialFactor"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:23:05.122170+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Smoothing/WeightedActualProjection.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis/Smoothing/WeightedActualProjection.lean"]
+/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis/Smoothing/WeightedActualProjection.lean:24:0: warning: automatically included section variable(s) unused in theorem `GlobalEmbedding.Continuation.actual_frame_injective_of_reserve`:
+  [FiniteDimensional ℝ E]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'GlobalEmbedding.Continuation.actual_normal_projection_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "Smoothing.WeightedActualProjection", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis/Smoothing/WeightedActualProjection.lean", "source_blob": "7eadf6bf45566093ce7ec72ef506c2e8e7369c77", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Smoothing/WeightedActualProjection.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis/Smoothing/WeightedActualProjection.lean"], "exit": 0, "seconds": 4.457}
+
+LEAN_BEGIN 2026-12-04T23:23:09.579780+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeTangentialFactor.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean:11:45: error: unknown namespace `CriticalEmbedding.Installation.UniformPolar`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean:24:3: error(lean.unknownIdentifier): Unknown identifier `firstJetNormal`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean:29:5: error: Function expected at
+  firstJetNormal
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  (A + μ • W)
+
+Hint: The identifier `firstJetNormal` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean:38:12: error: Function expected at
+  firstJetNormal
+but this term has type
+  x✝
+
+Note: Expected a function because this term is being applied to the argument
+  B
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean:30:39: error: unsolved goals
+n N : ℕ
+x✝ : Sort u_1
+firstJetNormal : x✝
+A W : D →L[ℝ] V
+μ : ℝ
+z : V
+ha : Function.Injective ⇑A
+B : D →L[ℝ] V := A + μ • W
+u : D := (tangentCoordinates A) z
+ht : (↑A).range.starProjection z = A u
+⊢ sorry = -μ • (tiltOperator A W μ) z
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean:86:4: error: Type mismatch
+  add_le_add_left (mul_le_of_le_one_left hM hμ1) ?m.603
+has type
+  μ * M + ?m.603 ≤ M + ?m.603
+but is expected to have type
+  M + μ * M ≤ M'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean:92:15: error(lean.unknownIdentifier): Unknown identifier `perturbed_frame_lower`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean:106:51: error(lean.unknownIdentifier): Unknown identifier `firstJetNormal`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean:55:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeTangentialFactor", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean", "source_blob": "55350db3b5220f5194a9734b42fce5a8070869d8", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeTangentialFactor.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialFactor.lean"], "exit": 1, "seconds": 21.195}

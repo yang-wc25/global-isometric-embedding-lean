@@ -1,0 +1,27 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 ef794785400317475eb57f89ddb74d4b8e6abd3486a2f7ad163e591fcdad0413 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJointFrameJets.lean
+SHA256 815bcee8ba5cb7bfb9197e522af302b1d70c1be077d7653f9bfc320fc581dda9 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-joint-frame-jets-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-joint-frame-jets-consumer.lean']
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-joint-frame-jets-consumer.lean:18:4: error: unsolved goals
+case «2»
+j : ℕ
+x : ℝ
+hx : x ∈ Set.Ioo (-1) 1
+hx' : |x| ≤ 1
+hj : 2 ≤ 2
+⊢ ‖fderiv ℝ (fderiv ℝ id) x‖ ≤ 1
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-joint-frame-jets-consumer.lean:19:12: error: This simp argument is unused:
+  fderiv_id
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Installation.NativeJointFrameJets.local_comp_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeJointFrameJets.joint_frame_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 1

@@ -1,0 +1,90 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativeJointFrameJets", "CriticalEmbedding.Installation.NativePolarDifferenceJets"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:35:37.191098+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeJointFrameJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJointFrameJets.lean"]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeJointFrameJets", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJointFrameJets.lean", "source_blob": "624e7470a99607ce5a20ce0524f19e1a598f7d7b", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeJointFrameJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJointFrameJets.lean"], "exit": 0, "seconds": 4.253}
+
+LEAN_BEGIN 2026-12-04T23:35:41.445081+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativePolarDifferenceJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePolarDifferenceJets.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePolarDifferenceJets.lean:37:83: error: No goals to be solved
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePolarDifferenceJets.lean:37:20: error: unsolved goals
+n N J : ℕ
+b M : ℝ
+hb : 0 < b
+hM : 0 ≤ M
+C : ℕ → ℝ
+hC : ∀ (j : ℕ), 0 < C j
+core : ∀ (j : ℕ), ∀ p ∈ transportClass M b, ‖iteratedFDeriv ℝ j transportRemainder p‖ ≤ C j
+T : ℝ := ∑ i ∈ Finset.range (J + 2), C i
+htC : ∀ i ≤ J + 1, C i ≤ T
+hT : 0 < T
+D0 : ℝ := M + 2 ^ (J + 1) * M + 1
+h : 0 ≤ 2 ^ (J + 1) * M
+⊢ 1 ≤ M + 2 ^ (J + 1) * M + 1
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePolarDifferenceJets.lean:90:55: error: unsolved goals
+n N J : ℕ
+b M : ℝ
+hb : 0 < b
+hM : 0 ≤ M
+C : ℕ → ℝ
+hC : ∀ (j : ℕ), 0 < C j
+core : ∀ (j : ℕ), ∀ p ∈ transportClass M b, ‖iteratedFDeriv ℝ j transportRemainder p‖ ≤ C j
+T : ℝ := ∑ i ∈ Finset.range (J + 2), C i
+htC : ∀ i ≤ J + 1, C i ≤ T
+hT : 0 < T
+D0 : ℝ := M + 2 ^ (J + 1) * M + 1
+hD : 1 ≤ D0
+K : ℝ := ↑(J + 1).factorial * T * D0 ^ (J + 1)
+hK : 0 < K
+δ : ℝ := min (1 / 2) (b / 12 / (M + 1))
+hδ : 0 < δ
+μ : ℝ
+hμ : 0 ≤ μ
+hμδ : μ ≤ δ
+O : Set D
+hO : IsOpen O
+A W : D → D →L[ℝ] V
+hA : ContDiffOn ℝ ∞ A O
+hW : ContDiffOn ℝ ∞ W O
+hl : ∀ x ∈ O, ∀ (v : D), b * ‖v‖ ≤ ‖(A x) v‖
+ba : WeightedJetBound (J + 1) nativeScale O A M
+bw : WeightedJetBound (J + 1) nativeScale O W M
+I : Set ℝ := Ioo (-2 * δ) (2 * δ)
+U : Set (ℝ × D) := I ×ˢ O
+data : ℝ × D → (D →L[ℝ] V) × (D →L[ℝ] V) := fun q => (A q.2, q.1 • W q.2)
+G : ℝ × D → V →L[ℝ] V := transportRemainder ∘ data
+hI : IsOpen I
+hU : IsOpen U
+hδ1 : δ ≤ 1 / 2
+ht : ∀ t ∈ I, |t| ≤ 2 * δ
+h1 : ∀ t ∈ I, |t| ≤ 1
+hseg : ∀ t ∈ Icc 0 μ, t ∈ I
+hm : 2 * δ * M ≤ b / 6
+bnorm : ∀ (f : D → D →L[ℝ] V), WeightedJetBound (J + 1) nativeScale O f M → ∀ x ∈ O, ‖f x‖ ≤ M
+classBound : ∀ q ∈ U, data q ∈ transportClass M b
+hs : ContDiffOn ℝ ∞ data U
+houter : ∀ q ∈ U, ContDiffAt ℝ ∞ transportRemainder (data q)
+hG : ContDiffOn ℝ ∞ G U
+left✝¹ : ContDiffOn ℝ (↑(J + 1)) (fun q => (A q.2, q.1 • W q.2)) (I ×ˢ O)
+left✝ : 0 ≤ M + 2 ^ (J + 1) * M
+bound :
+  ∀ j ≤ J + 1,
+    ∀ x ∈ I ×ˢ O, ↑nativeScale ^ j * ‖iteratedFDeriv ℝ j (fun q => (A q.2, q.1 • W q.2)) x‖ ≤ M + 2 ^ (J + 1) * M
+joint : ∀ j ≤ J + 1, ∀ q ∈ U, ‖iteratedFDeriv ℝ j G q‖ ≤ K
+hslice : ContDiffOn ℝ ∞ (fun x => G (μ, x)) O
+j : ℕ
+hj : j ≤ J
+x : D
+hx : x ∈ O
+x✝ : D
+⊢ transportRemainder (A x✝, 0 • W x✝) = 0
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePolarDifferenceJets.lean:94:14: error(lean.unknownIdentifier): Unknown identifier `iteratedFDeriv_zero_fun`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePolarDifferenceJets.lean:94:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ‖iteratedFDeriv ℝ j (fun y => G (μ, y)) x - iteratedFDeriv ℝ j 0 x‖ ≤ K * μ
+but is expected to have type
+  ‖iteratedFDeriv ℝ j (fun x => transportRemainder (A x, μ • W x)) x‖ ≤ K * μ
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativePolarDifferenceJets", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePolarDifferenceJets.lean", "source_blob": "c67678780541eb18810b1d6e203499e0aeb354b7", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativePolarDifferenceJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePolarDifferenceJets.lean"], "exit": 1, "seconds": 10.132}

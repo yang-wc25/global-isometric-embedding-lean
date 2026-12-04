@@ -1,0 +1,177 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseRotationBudget"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:30:30.920326+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseRotationBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:31:25: error(lean.unknownIdentifier): Unknown identifier `i`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:31:45: error(lean.unknownIdentifier): Unknown identifier `i`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:35:16: error: declaration uses `sorry`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:45:8: error: declaration uses `sorry`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:66:61: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?m.78 * ?m.85 + ?m.77) / ?m.85
+in the target expression
+  0 < 1 + inner ℝ z.1 (modelAcceleration z) / ‖modelAcceleration z‖
+
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : InnerProductSpace ℝ V
+m : ℕ
+z : Inputs V m
+hz : z ∈ regular
+hne : modelAcceleration z ≠ 0
+⊢ 0 < 1 + inner ℝ z.1 (modelAcceleration z) / ‖modelAcceleration z‖
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:66:76: error: Application type mismatch: The argument
+  ne_of_gt hz.left
+has type
+  ‖modelAcceleration z‖ ≠ 0
+of sort `Prop` but is expected to have type
+  ?m.75
+of sort `Type ?u.44` in the application
+  add_div' ?m.77 ?m.78 (ne_of_gt hz.left)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:89:51: error: unsolved goals
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : InnerProductSpace ℝ V
+m : ℕ
+k : ℤ
+z : Inputs V m
+ha : ∀ (i : Fin m), PulseWindows.profile i (z.2.2.2 + k • (2 * Real.pi)) = PulseWindows.profile i z.2.2.2
+⊢ rotation z.1 (unitDirection (sorry (z + (0, 0, 0, ↑k * (2 * Real.pi))))) = rotation z.1 (unitDirection (sorry z))
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:91:14: error: declaration uses `sorry`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:91:32: error: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [model, modelAcceleration]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:141:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?m.659 * ?m.664 + ?m.658) / ?m.664
+in the target expression
+  η ≤ 1 + inner ℝ p K / ‖K‖
+
+V : Type u_1
+inst✝² : NormedAddCommGroup V
+inst✝¹ : InnerProductSpace ℝ V
+m : ℕ
+inst✝ : FiniteDimensional ℝ V
+J : ℕ
+c : ℝ
+hc : c > 0
+w✝ : ℝ
+left✝¹ : w✝ > 0
+η : ℝ
+hη : η > 0
+hreserve :
+  ∀ (V : Type u_1) [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V] (p : V) (weight : Fin m → ℝ)
+    (v : Fin m → V),
+    inner ℝ p p = 1 →
+      (∀ (i : Fin m), |weight i| ≤ 1) →
+        (∀ (i : Fin m), weight i ≠ 0 → inner ℝ p (v i) = 0 ∧ inner ℝ (v i) (v i) = 1) →
+          ∀ (θ : ℝ),
+            have K := PulseWindowAcceleration.acceleration p weight v θ;
+            (∀ t ≤ 0, c ≤ ‖K - t • p‖) ∧ ‖K‖ ≤ w✝ ∧ η ≤ 1 + inner ℝ p K / ‖K‖
+B : ℕ → ℝ
+hB : ∀ (j : ℕ), B j > 0
+hbound : ∀ (j : ℕ), ∀ z ∈ guard c η, ‖iteratedFDeriv ℝ j model z‖ ≤ B j
+C : ℝ := 1 + ∑ i ∈ Finset.range (J + 1), B i
+hsum : 0 ≤ ∑ i ∈ Finset.range (J + 1), B i
+p : V
+w : Fin m → ℝ
+v : Fin m → V
+hp : inner ℝ p p = 1
+hw : ∀ (i : Fin m), |w i| ≤ 1
+hv : ∀ (i : Fin m), w i ≠ 0 → inner ℝ p (v i) = 0 ∧ inner ℝ (v i) (v i) = 1
+θ : ℝ
+j : ℕ
+hj : j ≤ J
+τ : ℝ := 2 * Real.pi
+hτ : 0 < τ
+t : ℝ := toIcoMod hτ 0 θ
+b : Fin m → V := fun i => w i • v i
+z : Inputs V m := (p, w, b, t)
+hgap : ∀ t_1 ≤ 0, c ≤ ‖PulseWindowAcceleration.acceleration p w v t - t_1 • p‖
+left✝ : ‖PulseWindowAcceleration.acceleration p w v t‖ ≤ w✝
+hden : η ≤ 1 + inner ℝ p (PulseWindowAcceleration.acceleration p w v t) / ‖PulseWindowAcceleration.acceleration p w v t‖
+K : V := PulseWindowAcceleration.acceleration p w v t
+hK : c ≤ ‖K‖
+hn : 0 < ‖K‖
+hpm : ‖p‖ = 1
+hwm : ‖w‖ ≤ 1
+hbm : ‖b‖ ≤ 1
+ht : toIcoMod hτ 0 θ ∈ Ico 0 τ
+h : η ≤ 1 + inner ℝ p K / ‖K‖
+⊢ η * ‖K‖ ≤ ‖K‖ + inner ℝ p K
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:141:25: error: Application type mismatch: The argument
+  LT.lt.ne' hn
+has type
+  ‖K‖ ≠ 0
+of sort `Prop` but is expected to have type
+  ?m.656
+of sort `Type ?u.277` in the application
+  add_div' ?m.658 ?m.659 (LT.lt.ne' hn)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:152:18: error: This simp argument is unused:
+  toIcoMod_add_toIcoDiv_zsmul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [z, a, t, k]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Installation.PulseRotationBudget.modelAcceleration_actual' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseRotationBudget.exists_model_jet_ceiling' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseRotationBudget", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean", "source_blob": "37ac31e94ba1cc4b12e8809ca0cac45ea34ce72f", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseRotationBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean"], "exit": 1, "seconds": 5.345}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseRotationBudget"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:31:25.777229+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseRotationBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:147:6: error: Type mismatch: After simplification, term
+  hK
+ has type
+  c ≤ ‖PulseWindowAcceleration.acceleration p w v t‖
+but is expected to have type
+  (p, w, fun i => w i • v i, t) ∈ {z | c ≤ ‖modelAcceleration z‖}
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean:148:6: error: Type mismatch: After simplification, term
+  hnum
+ has type
+  η * ‖PulseWindowAcceleration.acceleration p w v t‖ ≤
+    ‖PulseWindowAcceleration.acceleration p w v t‖ + inner ℝ p (PulseWindowAcceleration.acceleration p w v t)
+but is expected to have type
+  (p, w, fun i => w i • v i, t) ∈
+    {z | η * ‖modelAcceleration z‖ ≤ ‖modelAcceleration z‖ + inner ℝ z.1 (modelAcceleration z)}
+'CriticalEmbedding.Installation.PulseRotationBudget.exists_actual_rotation_budget' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseRotationBudget.modelAcceleration_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseRotationBudget.exists_model_jet_ceiling' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseRotationBudget", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean", "source_blob": "42480d5d9a751d862160c38aa8266b59cae3a442", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseRotationBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean"], "exit": 1, "seconds": 7.089}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseRotationBudget"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:31:57.402495+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseRotationBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean"]
+'CriticalEmbedding.Installation.PulseRotationBudget.exists_actual_rotation_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseRotationBudget.modelAcceleration_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseRotationBudget.exists_model_jet_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseRotationBudget", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean", "source_blob": "a57459d455ceb11464e922c4ac88ad7a04d6c7b7", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseRotationBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseRotationBudget.lean"], "exit": 0, "seconds": 6.615}

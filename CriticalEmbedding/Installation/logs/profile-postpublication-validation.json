@@ -1,0 +1,171 @@
+{
+  "utc": "2026-12-04T23:23:14.145664+00:00",
+  "published_commit": "184933d88140d84ae08d323611bd2459cbeb8ae1",
+  "parent": "63b9bea3214627f7e748c430a89ce6a1db8ee07d",
+  "theorem1_proved": false,
+  "all_remote_files_readback": 152,
+  "commands": 26,
+  "all_commands_exit_zero": true,
+  "strict_sources": 24,
+  "published_source_blobs_match": true,
+  "public_theorems": 137,
+  "data_declarations": 63,
+  "all_200_queries_standard_axioms_only": true,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "build_completions": [
+    "Build completed successfully (4122 jobs).",
+    "Build completed successfully (2608 jobs)."
+  ],
+  "raw_log": "profile-postpublication.log",
+  "raw_log_sha256": "91a1940788e511e54a4b81bc9dc92dc06bbf0a39ba57146593501adfeba2dd74",
+  "records": [
+    {
+      "path": "CriticalEmbedding/Installation/FourPartMean.lean",
+      "published_blob": "14b4fc735c03d6ac3cafd7620d9a7babedc42eea",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/FourPartMeanInitialGraph.lean",
+      "published_blob": "5ff9fa813fd934be3fff972ce2a4b04b5a383748",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ElectedHarmonics.lean",
+      "published_blob": "3e5d06f1a23907ce38bc565e22a6b7b8c1d6b0fd",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/TerminalHaar.lean",
+      "published_blob": "e5f8c8674834888656696da5876c71860205e9c5",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleRowJets.lean",
+      "published_blob": "bc861bcc98984581db94a247cec1ea49aa149402",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleJets.lean",
+      "published_blob": "a5f6a0d3ab6f72431a6dad76c1d236e79f57a836",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleTensor.lean",
+      "published_blob": "03ca5344b957f4e5020dc15469576db74f39078f",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativePhysicalCircleJets.lean",
+      "published_blob": "82ba7fbd6b9f6fbac8192f5f896f69d8c359354c",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleAcceleration.lean",
+      "published_blob": "41869d679da87dfe183982f17dfcdff414c671da",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleAccelerationCost.lean",
+      "published_blob": "8a4ba57cd9b41e8d2efd0a6e53901122bbe854af",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleLeakage.lean",
+      "published_blob": "d5b5d89c014033119ac67f8ad1321e4276f11e4f",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleShapeStep.lean",
+      "published_blob": "92683201e83458e096dbd1f784c6096a1f3b2172",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulsePrimitive.lean",
+      "published_blob": "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseCompanion.lean",
+      "published_blob": "91edbd4f450183fa3d1cff72a6c47206887fa63e",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseParameter.lean",
+      "published_blob": "cf48766d578bcfdcfde70b5f5153d97a7b455d6a",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseEnergy.lean",
+      "published_blob": "2353c3ba12b41ca0cf7bd1d2727d2464885ba331",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseTransport.lean",
+      "published_blob": "c48a2e7eaa685e6b72eb8c06b37b77725e53a38f",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseNativeTransport.lean",
+      "published_blob": "9b3ce8636e5d39c419ffa0c76bf3b528ed17b12c",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseDebit.lean",
+      "published_blob": "7a3049bd5d1bc8a7e6a45783dca9e98f3413df4b",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseWindows.lean",
+      "published_blob": "f367f417869a19e34a6f4e27afdb49b935a1e060",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseWindowAcceleration.lean",
+      "published_blob": "17351a4b468225ef10b1841b366aa1c580bb6aa4",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/MasterSeparationWindow.lean",
+      "published_blob": "ba80a3f1b61470e85c72603b03e7a45d9b1f2c82",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseWindowReserve.lean",
+      "published_blob": "69567f8baed516e6e2fb717ab35be70148c4f66d",
+      "exit": 0,
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ProfileChecks.lean",
+      "published_blob": "bd66f34847d64c1b373372ec451df70db480bc74",
+      "exit": 0,
+      "unchanged": true
+    }
+  ]
+}

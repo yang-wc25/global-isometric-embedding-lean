@@ -1,0 +1,103 @@
+BEGIN 2026-12-04T23:36:16.555819+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean"]
+source_sha256 7d9cd91e373e156a36b09e17b72b154d6ccb1393e735970509bcd7d01d9df98d
+source_blob b40f0d4e3556df47c6636af0df4c0b88c4eb2fc5
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:27:30: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_cos_sq`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:23:88: error: unsolved goals
+⊢ ∫ (x : ℝ) in 0..2 * Real.pi, Real.cos x ^ 2 = Real.pi
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:28:4: error: This simp argument is unused:
+  Real.cos_two_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_zero, mul_one, intervalIntegral.integral_cos_sq, Real.sin_two_pi, Real.cos_zero, Real.sin_zero,
+    mul_zero, sub_zero, zero_sub, zero_add, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:28:20: error: This simp argument is unused:
+  Real.sin_two_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_zero, mul_one, intervalIntegral.integral_cos_sq, Real.cos_two_pi, Real.cos_zero, Real.sin_zero,
+    mul_zero, sub_zero, zero_sub, zero_add, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:28:36: error: This simp argument is unused:
+  Real.cos_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_zero, mul_one, intervalIntegral.integral_cos_sq, Real.cos_two_pi, Real.sin_two_pi,
+    Real.sin_zero, mul_zero, sub_zero, zero_sub, zero_add, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:28:50: error: This simp argument is unused:
+  Real.sin_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_zero, mul_one, intervalIntegral.integral_cos_sq, Real.cos_two_pi, Real.sin_two_pi,
+    Real.cos_zero, mul_zero, sub_zero, zero_sub, zero_add, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:29:13: error: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_zero, mul_one, intervalIntegral.integral_cos_sq, Real.cos_two_pi, Real.sin_two_pi,
+    Real.cos_zero, Real.sin_zero, mul_zero, zero_sub, zero_add, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:29:22: error: This simp argument is unused:
+  zero_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_zero, mul_one, intervalIntegral.integral_cos_sq, Real.cos_two_pi, Real.sin_two_pi,
+    Real.cos_zero, Real.sin_zero, mul_zero, sub_zero, zero_add, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:29:31: error: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_zero, mul_one, intervalIntegral.integral_cos_sq, Real.cos_two_pi, Real.sin_two_pi,
+    Real.cos_zero, Real.sin_zero, mul_zero, sub_zero, zero_sub, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:47:48: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:83:63: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:84:23: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:103:70: error: unsolved goals
+case e'_12
+he : PulseStage.profile (2 * Real.pi) changingK = fun q => -(1 + q.1) * Real.sin q.2
+q : ℝ × ℝ
+e_4✝ : Prod.instAddCommGroup = Prod.normedAddCommGroup.toAddCommGroup
+he✝¹ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+e_8✝ : Real.instAddCommGroup = Real.normedCommRing.toCommRing.toAddCommGroup
+he✝ : Semiring.toModule = (NormedAlgebra.toNormedSpace ℝ).toModule
+⊢ -Real.sin q.2 • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      (-(q.1 * Real.cos q.2) - Real.cos q.2) • ContinuousLinearMap.snd ℝ ℝ ℝ =
+    (-((fun x => 1) + ⇑(ContinuousLinearMap.fst ℝ ℝ ℝ))) q • Real.cos q.2 • ContinuousLinearMap.snd ℝ ℝ ℝ +
+      (Real.sin ∘ Prod.snd) q • -(0 + ContinuousLinearMap.fst ℝ ℝ ℝ)
+'CriticalEmbedding.Installation.PulseMetricConsumer.canonical_sine' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMetricConsumer.nonconstant_material_velocity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMetric.complete_metric_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+END {"exit": 1, "source_unchanged": true, "seconds": 4.358}

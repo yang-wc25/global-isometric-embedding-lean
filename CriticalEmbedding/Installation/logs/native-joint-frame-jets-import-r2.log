@@ -1,0 +1,23 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 ef794785400317475eb57f89ddb74d4b8e6abd3486a2f7ad163e591fcdad0413 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJointFrameJets.lean
+SHA256 a4f95e99849e132a46bd64ff1bd56c7f1d5bce12b535188dcbef78f69bd37faf /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-joint-frame-jets-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-joint-frame-jets-consumer.lean']
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-joint-frame-jets-consumer.lean:19:96: error: `fderiv_id'` has been deprecated: Use `fderiv_fun_id` instead
+
+Hint: Replace the deprecated name:
+  f̵d̵e̵r̵i̵v̵_̵i̵d̵'̵f̲d̲e̲r̲i̲v̲_̲f̲u̲n̲_̲i̲d̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-joint-frame-jets-consumer.lean:19:96: error: Function expected at
+  fderiv_id'
+but this term has type
+  fderiv ?m.220 (fun x => x) ?m.226 = ContinuousLinearMap.id ?m.220 ?m.222
+
+Note: Expected a function because this term is being applied to the argument
+  x
+'CriticalEmbedding.Installation.NativeJointFrameJets.local_comp_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeJointFrameJets.joint_frame_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 1

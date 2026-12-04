@@ -1,0 +1,33 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeAccelerationJets.lean
+SHA256 0248220691aafd3e0049e60d5503fb7256594c0ad98454b91d5ed373af6e10af /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-acceleration-jets-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-acceleration-jets-consumer.lean']
+'CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.bilinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.const_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeAccelerationJets.hessian_slot_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeAccelerationJets.first_slot_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeAccelerationJets.angularSlow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

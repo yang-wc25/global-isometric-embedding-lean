@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 ef794785400317475eb57f89ddb74d4b8e6abd3486a2f7ad163e591fcdad0413 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJointFrameJets.lean
+SHA256 b1d9af9f1d87bde3b66fbac7083f6122c8752af61bd1d3b645bb82e636d5350e /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-joint-frame-jets-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-joint-frame-jets-consumer.lean']
+'CriticalEmbedding.Installation.NativeJointFrameJets.local_comp_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeJointFrameJets.joint_frame_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

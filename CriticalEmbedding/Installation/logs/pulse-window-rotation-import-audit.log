@@ -1,0 +1,232 @@
+2026-12-04 23:23:58.892624+00:00 waiting
+2026-12-04 23:24:14.556754+00:00 acquired
+Reuse: Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, Apache-2.0, InnerProductSpace.rankOne and Submodule.reflection, reflection_singleton_apply. Pinned GlobalEmbedding 3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b contains planar angle decomposition; it supplied no rotation theorem used here.
+PulseRotation ba0635417e6856d8a4eab51f954519436e0d53acd0449359583d5a78fc6016fa
+PulseWindowRotation edeb549c13bf7796dd2af33bbad750e661890eefaee1c564f9ce22fd0d1142b1
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseWindowRotation
+set_option autoImplicit false
+noncomputable section
+open scoped BigOperators ContDiff
+namespace CriticalEmbedding.Installation.PulseRotationAudit
+open PulseRotation PulseWindowRotation PulseWindowAcceleration PulseWindows
+
+local notation "E" => EuclideanSpace ℝ (Fin 3)
+def p : E := PiLp.single 2 (0:Fin 3) (1:ℝ)
+def q : E := PiLp.single 2 (1:Fin 3) (1:ℝ)
+def z : E := PiLp.single 2 (2:Fin 3) (1:ℝ)
+
+theorem quarter_turn_orientation :
+    rotation p q p = q ∧ rotation p q q = -p ∧ rotation p q z = z :=
+  by
+    have hp : ‖p‖ = 1 := by simp [p]
+    have hq : ‖q‖ = 1 := by simp [q]
+    have hpq : inner ℝ p q = 0 := by simp [p,q,EuclideanSpace.inner_single_left]
+    have hqp : inner ℝ q p = 0 := (real_inner_comm _ _).trans hpq
+    have hpp : inner ℝ p p = 1 := inner_self_eq_one_of_norm_eq_one hp
+    have hqq : inner ℝ q q = 1 := inner_self_eq_one_of_norm_eq_one hq
+    refine ⟨rotation_sends_held _ _ hp hq (by simp [hpq]),?_,
+      rotation_fixes_common_orthogonal _ _ _
+       (by simp [p,z,EuclideanSpace.inner_single_left]) (by simp [q,z,EuclideanSpace.inner_single_left])⟩
+    simp [rotation,skew,hpq,hqp,hpp,hqq]
+
+private def K : ℝ → E := acceleration p (fun _ : Fin 1 => 1) (fun _ => q)
+private def k (t : ℝ) := unitDirection (K t)
+
+theorem actual_window_moves_its_held_axis :
+    ∃ c > (0:ℝ), ∃ η > (0:ℝ),
+      ContDiff ℝ ∞ (fun t : ℝ => rotation p (k t)) ∧
+      (∀ t : ℝ, c ≤ ‖K t‖ ∧ η ≤ 1+inner ℝ p (k t) ∧
+        (rotation p (k t)) '' ((ℝ ∙ p)ᗮ : Set E) = ((ℝ ∙ (k t))ᗮ : Set E)) ∧
+      ∃ t : ℝ, rotation p (k t) p ≠ p := by
+  obtain ⟨c,hc,η,hη,h⟩ := exists_uniform_window_rotation 1
+  have hp : inner ℝ p p = 1 := by simp [p]
+  have hq : inner ℝ q q = 1 := by simp [q]
+  have hpq : inner ℝ p q = 0 := by simp [p,q,EuclideanSpace.inner_single_left]
+  have hfull (t : ℝ) := h ℝ E (fun _ => p) (fun _ _ => 1) (fun _ _ => q) id t ⊤
+    contDiffAt_const contDiffAt_id (fun _ => contDiffAt_const) (fun _ => contDiffAt_const)
+    hp (fun _ => by simp) (fun _ _ => ⟨hpq,hq⟩)
+  refine ⟨c,hc,η,hη,contDiff_iff_contDiffAt.mpr (fun t => (hfull t).2.2.1),
+    fun t => ⟨(hfull t).1,(hfull t).2.1,(hfull t).2.2.2.2.2⟩,?_⟩
+  obtain ⟨t,_,ht⟩ := exists_positive (0 : Fin 1)
+  refine ⟨t,?_⟩
+  have hnon : 0 < ‖K t‖ := hc.trans_le (hfull t).1
+  have hact : inner ℝ (K t) q = profile (0:Fin 1) t := by
+    rw [K,acceleration_of_active_window p _ _ ht.ne']
+    simp [inner_add_left,real_inner_smul_left,hpq,hq]
+  intro heq
+  have hk : k t = p := (hfull t).2.2.2.2.1.symm.trans heq
+  have hbad := congrArg (fun v => inner ℝ v q) hk
+  change inner ℝ (‖K t‖⁻¹ • K t) q = inner ℝ p q at hbad
+  rw [real_inner_smul_left,hact,hpq] at hbad
+  exact (mul_pos (inv_pos.mpr hnon) ht).ne' hbad
+
+#print axioms quarter_turn_orientation
+#print axioms actual_window_moves_its_held_axis
+end CriticalEmbedding.Installation.PulseRotationAudit
+
+<stdin>:15:2: error: unsolved goals
+hp : ‖p‖ = 1
+hq : ‖q‖ = 1
+hpq : inner ℝ p q = 0
+hqp : inner ℝ q p = 0
+hpp : inner ℝ p p = 1
+hqq : inner ℝ q q = 1
+⊢ q + -(‖q‖ ^ 2 • p) + -(‖q‖ ^ 2 • ‖p‖ ^ 2 • q) = -p
+<stdin>:25:32: error: This simp argument is unused:
+  hpp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rotation, skew, hpq, hqp, hqq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:25:36: error: This simp argument is unused:
+  hqq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rotation, skew, hpq, hqp, hpp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:48:55: error: unsolved goals
+c : ℝ
+hc : c > 0
+η : ℝ
+hη : η > 0
+h :
+  ∀ (X V : Type) [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]
+    [inst_3 : InnerProductSpace ℝ V] (p : X → V) (w : Fin 1 → X → ℝ) (v : Fin 1 → X → V) (θ : X → ℝ) (x : X) (n : ℕ∞),
+    ContDiffAt ℝ (↑n) p x →
+      ContDiffAt ℝ (↑n) θ x →
+        (∀ (i : Fin 1), ContDiffAt ℝ (↑n) (w i) x) →
+          (∀ (i : Fin 1), ContDiffAt ℝ (↑n) (fun y => w i y • v i y) x) →
+            inner ℝ (p x) (p x) = 1 →
+              (∀ (i : Fin 1), |w i x| ≤ 1) →
+                (∀ (i : Fin 1), w i x ≠ 0 → inner ℝ (p x) (v i x) = 0 ∧ inner ℝ (v i x) (v i x) = 1) →
+                  have K := fun y => acceleration (p y) (fun i => w i y) (fun i => v i y) (θ y);
+                  have k := fun y => unitDirection (K y);
+                  c ≤ ‖K x‖ ∧
+                    η ≤ 1 + inner ℝ (p x) (k x) ∧
+                      ContDiffAt ℝ (↑n) (fun y => rotation (p y) (k y)) x ∧
+                        rotation (p x) (k x) = ↑↑(lineRotation (p x) (k x)) ∧
+                          (rotation (p x) (k x)) (p x) = k x ∧ ⇑(rotation (p x) (k x)) '' ↑(ℝ ∙ p x)ᗮ = ↑(ℝ ∙ k x)ᗮ
+hp : inner ℝ p p = 1
+hq : inner ℝ q q = 1
+hpq : inner ℝ p q = 0
+hfull :
+  ∀ (t : ℝ),
+    have K := fun y => acceleration p (fun i => 1) (fun i => q) (id y);
+    have k := fun y => unitDirection (K y);
+    c ≤ ‖K t‖ ∧
+      η ≤ 1 + inner ℝ p (k t) ∧
+        ContDiffAt ℝ ∞ (fun y => rotation p (k y)) t ∧
+          rotation p (k t) = ↑↑(lineRotation p (k t)) ∧
+            (rotation p (k t)) p = k t ∧ ⇑(rotation p (k t)) '' ↑(ℝ ∙ p)ᗮ = ↑(ℝ ∙ k t)ᗮ
+t : ℝ
+left✝ : t ∈ Set.Ioo 0 (2 * Real.pi)
+ht : 0 < profile 0 t
+hnon : 0 < ‖K t‖
+⊢ profile 0 t * ‖q‖ ^ 2 = profile 0 t
+<stdin>:50:50: error: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [inner_add_left, real_inner_smul_left, hpq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Installation.PulseRotationAudit.quarter_turn_orientation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseRotationAudit.actual_window_moves_its_held_axis' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT 1 2026-12-04 23:24:18.812298+00:00
+2026-12-04 23:24:44.875784+00:00 waiting
+2026-12-04 23:25:17.168820+00:00 acquired
+Reuse: Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, Apache-2.0, InnerProductSpace.rankOne and Submodule.reflection, reflection_singleton_apply. Pinned GlobalEmbedding 3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b contains planar angle decomposition; it supplied no rotation theorem used here.
+PulseRotation ba0635417e6856d8a4eab51f954519436e0d53acd0449359583d5a78fc6016fa
+PulseWindowRotation edeb549c13bf7796dd2af33bbad750e661890eefaee1c564f9ce22fd0d1142b1
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseWindowRotation
+set_option autoImplicit false
+noncomputable section
+open scoped BigOperators ContDiff
+namespace CriticalEmbedding.Installation.PulseRotationAudit
+open PulseRotation PulseWindowRotation PulseWindowAcceleration PulseWindows
+
+local notation "E" => EuclideanSpace ℝ (Fin 3)
+def p : E := PiLp.single 2 (0:Fin 3) (1:ℝ)
+def q : E := PiLp.single 2 (1:Fin 3) (1:ℝ)
+def z : E := PiLp.single 2 (2:Fin 3) (1:ℝ)
+
+theorem quarter_turn_orientation :
+    rotation p q p = q ∧ rotation p q q = -p ∧ rotation p q z = z :=
+  by
+    have hp : ‖p‖ = 1 := by simp [p]
+    have hq : ‖q‖ = 1 := by simp [q]
+    have hpq : inner ℝ p q = 0 := by simp [p,q,EuclideanSpace.inner_single_left]
+    have hqp : inner ℝ q p = 0 := (real_inner_comm _ _).trans hpq
+    refine ⟨rotation_sends_held _ _ hp hq (by simp [hpq]),?_,
+      rotation_fixes_common_orthogonal _ _ _
+       (by simp [p,z,EuclideanSpace.inner_single_left]) (by simp [q,z,EuclideanSpace.inner_single_left])⟩
+    calc rotation p q q = q + -p + -q := by simp [rotation,skew,hpq,hqp,hp,hq]
+         _ = -p := by abel
+
+private def K : ℝ → E := acceleration p (fun _ : Fin 1 => 1) (fun _ => q)
+private def k (t : ℝ) := unitDirection (K t)
+
+theorem actual_window_moves_its_held_axis :
+    ∃ c > (0:ℝ), ∃ η > (0:ℝ),
+      ContDiff ℝ ∞ (fun t : ℝ => rotation p (k t)) ∧
+      (∀ t : ℝ, c ≤ ‖K t‖ ∧ η ≤ 1+inner ℝ p (k t) ∧
+        (rotation p (k t)) '' ((ℝ ∙ p)ᗮ : Set E) = ((ℝ ∙ (k t))ᗮ : Set E)) ∧
+      ∃ t : ℝ, rotation p (k t) p ≠ p := by
+  obtain ⟨c,hc,η,hη,h⟩ := exists_uniform_window_rotation 1
+  have hp : inner ℝ p p = 1 := by simp [p]
+  have hq : inner ℝ q q = 1 := by simp [q]
+  have hpq : inner ℝ p q = 0 := by simp [p,q,EuclideanSpace.inner_single_left]
+  have hfull (t : ℝ) := h ℝ E (fun _ => p) (fun _ _ => 1) (fun _ _ => q) id t ⊤
+    contDiffAt_const contDiffAt_id (fun _ => contDiffAt_const) (fun _ => contDiffAt_const)
+    hp (fun _ => by simp) (fun _ _ => ⟨hpq,hq⟩)
+  refine ⟨c,hc,η,hη,contDiff_iff_contDiffAt.mpr (fun t => (hfull t).2.2.1),
+    fun t => ⟨(hfull t).1,(hfull t).2.1,(hfull t).2.2.2.2.2⟩,?_⟩
+  obtain ⟨t,_,ht⟩ := exists_positive (0 : Fin 1)
+  refine ⟨t,?_⟩
+  have hnon : 0 < ‖K t‖ := hc.trans_le (hfull t).1
+  have hact : inner ℝ (K t) q = profile (0:Fin 1) t := by
+    rw [K,acceleration_of_active_window p _ _ ht.ne']
+    simp only [one_smul,inner_add_left,real_inner_smul_left,hpq,hq,mul_zero,mul_one,zero_add]
+  intro heq
+  have hk : k t = p := (hfull t).2.2.2.2.1.symm.trans heq
+  have hbad := congrArg (fun v => inner ℝ v q) hk
+  change inner ℝ (‖K t‖⁻¹ • K t) q = inner ℝ p q at hbad
+  rw [real_inner_smul_left,hact,hpq] at hbad
+  exact (mul_pos (inv_pos.mpr hnon) ht).ne' hbad
+
+theorem reflected_window (t : ℝ) (y : E) :
+    let S := (ℝ ∙ p).reflection
+    S (rotation p (k t) y) =
+      rotation p (unitDirection (acceleration p (fun _ : Fin 1 => 1) (fun _ => -q) t)) (S y) := by
+  intro S
+  have hSp : S p = p := Submodule.reflection_mem_subspace_eq_self (Submodule.mem_span_singleton_self p)
+  have hSq : S q = -q := Submodule.reflection_mem_subspace_orthogonalComplement_eq_neg
+    (Submodule.mem_orthogonal_singleton_iff_inner_right.mpr (by simp [p,q,EuclideanSpace.inner_single_left]))
+  have h := actual_window_rotation_natural S.toLinearIsometry p (fun _ : Fin 1 => 1) (fun _ => q) t y
+  simpa only [LinearIsometryEquiv.coe_toLinearIsometry,hSp,hSq,k,K] using h
+
+#print axioms reflected_window
+#print axioms quarter_turn_orientation
+#print axioms actual_window_moves_its_held_axis
+end CriticalEmbedding.Installation.PulseRotationAudit
+
+'CriticalEmbedding.Installation.PulseRotationAudit.reflected_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseRotationAudit.quarter_turn_orientation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseRotationAudit.actual_window_moves_its_held_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0 2026-12-04 23:25:21.748883+00:00

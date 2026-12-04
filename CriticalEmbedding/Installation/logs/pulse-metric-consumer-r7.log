@@ -1,0 +1,20 @@
+BEGIN 2026-12-04T23:42:34.111211+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean"]
+source_sha256 b590ed3b1314b4376cdf46e8eadfbeb46ee7b0298baed131e210972a1711cece
+source_blob c311e8d0b5baa11bdaaadcbd67d684364c7fd48c
+'CriticalEmbedding.Installation.PulseMetricConsumer.actual_nonisometric_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMetricConsumer.actual_sine_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMetricConsumer.canonical_sine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMetricConsumer.nonconstant_material_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMetric.complete_metric_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+END {"exit": 0, "source_unchanged": true, "seconds": 3.578}

@@ -1,0 +1,18 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 a99c8e6c9d8413f3b5c94fb93f3e18e1b44e828cb2d85936e3cfcaa5d0ee3541 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeSlopeJetDifference.lean
+SHA256 b26db79dbdee5dbef09275e587e3bdc8041e933565014d1fa3eb099419ff5623 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-slope-jet-difference-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-slope-jet-difference-consumer.lean']
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-slope-jet-difference-consumer.lean:17:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.fderiv (HasFDerivAt.const_smul (ContinuousLinearMap.hasFDerivAt k) t)
+ has type
+  @Eq (E →L[ℝ] ℝ) (fderiv ℝ (t • ⇑k) x) (t • k)
+but is expected to have type
+  @Eq (E →L[ℝ] ℝ) (fderiv ℝ (fun y => t * k y) x) (t • k)
+'CriticalEmbedding.Installation.NativeSlopeJetDifference.spatial_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeSlopeJetDifference.norm_spatial_slice_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 1

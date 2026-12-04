@@ -1,0 +1,22 @@
+BEGIN 2026-12-04T23:38:47.750329+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean"]
+source_sha256 562d58bb40e98e9801f5a70fbfdd1aeb93e0355d8e05af01db2fc16b4b926e1a
+source_blob fa38476a40b35ba8da30c60d2997f864eab405ab
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:109:4: error: 'change' tactic failed, pattern
+  (fderiv ℝ (fun p => -(1 + p.1) * Real.sin p.2) q) (1, 0) = -(1 + q.1) * (Real.cos q.2 * 0) + Real.sin q.2 * -(0 + 1)
+is not definitionally equal to target
+  (fderiv ℝ ((-fun x => 1 + (ContinuousLinearMap.fst ℝ ℝ ℝ) x) * Real.sin ∘ Prod.snd) q) (1, 0) =
+    ((-fun x => 1 + (ContinuousLinearMap.fst ℝ ℝ ℝ) x) q • Real.cos q.2 • ContinuousLinearMap.snd ℝ ℝ ℝ +
+        (Real.sin ∘ Prod.snd) q • -ContinuousLinearMap.fst ℝ ℝ ℝ)
+      (1, 0)
+'CriticalEmbedding.Installation.PulseMetricConsumer.canonical_sine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMetricConsumer.nonconstant_material_velocity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMetric.complete_metric_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+END {"exit": 1, "source_unchanged": true, "seconds": 3.569}

@@ -1,0 +1,70 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativeJointFrameJets"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:33:15.160952+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeJointFrameJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJointFrameJets.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJointFrameJets.lean:40:47: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedFDerivWithin ?m.195 j ?m.204 O q.2
+in the target expression
+  iteratedFDeriv ℝ j (f ∘ ⇑P) q = (iteratedFDerivWithin ℝ j f O (P q)).compContinuousLinearMap fun x => P
+
+X : Type u_1
+Y : Type u_2
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup Y
+inst✝ : NormedSpace ℝ Y
+J : ℕ
+O : Set X
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+I : Set ℝ
+hI : IsOpen I
+f : X → Y
+hf : ContDiffOn ℝ ∞ f O
+M : ℝ
+bf : WeightedJetBound J nativeScale O f M
+P : ℝ × X →L[ℝ] X := ContinuousLinearMap.snd ℝ ℝ X
+j : ℕ
+hj : j ≤ J
+q : ℝ × X
+hq : q ∈ I ×ˢ O
+ho : IsOpen[instTopologicalSpaceProd] (⇑P ⁻¹' O)
+he : iteratedFDeriv ℝ j (f ∘ ⇑P) q = (iteratedFDerivWithin ℝ j f O (P q)).compContinuousLinearMap fun x => P
+⊢ ↑nativeScale ^ j * ‖iteratedFDeriv ℝ j (fun q => f q.2) q‖ ≤ M
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJointFrameJets.lean:74:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedFDeriv ℝ ?m.448 (fun x => (A x.2, P x • W x.2)) q
+in the target expression
+  ↑nativeScale ^ j * ‖iteratedFDeriv ℝ j (fun q => (A q.2, q.1 • W q.2)) q‖ ≤ M + 2 ^ J * M
+
+X : Type u_1
+Y : Type u_2
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup Y
+inst✝ : NormedSpace ℝ Y
+J : ℕ
+O : Set X
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+I : Set ℝ
+hI : IsOpen I
+ht : ∀ t ∈ I, |t| ≤ 1
+A W : X → Y
+hA : ContDiffOn ℝ ∞ A O
+hW : ContDiffOn ℝ ∞ W O
+M : ℝ
+bA : WeightedJetBound J nativeScale O A M
+bW : WeightedJetBound J nativeScale O W M
+P : ℝ × X →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ X
+bp : JetBudget J nativeScale (I ×ˢ O) (I ×ˢ O) (⇑P) 1
+a : JetBudget J nativeScale (I ×ˢ O) (I ×ˢ O) (fun q => A q.2) M
+w : JetBudget J nativeScale (I ×ˢ O) (I ×ˢ O) (fun y => P y • W y.2) (2 ^ J * 1 * M)
+hM : 0 ≤ M
+hm : 0 ≤ M + 2 ^ J * M
+j : ℕ
+hj : j ≤ J
+q : ℝ × X
+hq : q ∈ I ×ˢ O
+hx : I ×ˢ O ∈ 𝓝 q
+⊢ ↑nativeScale ^ j * ‖iteratedFDeriv ℝ j (fun q => (A q.2, q.1 • W q.2)) q‖ ≤ M + 2 ^ J * M
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeJointFrameJets", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJointFrameJets.lean", "source_blob": "36b67cb405a9fd98d3590181b31691c4db73f081", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeJointFrameJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJointFrameJets.lean"], "exit": 1, "seconds": 3.464}

@@ -146,3 +146,7 @@ pulse primitives and uniform pulse margins, finite-grade ordinary metric jets,
 and the zero-grade actual polar shape step. [ProfileValidation.json](ProfileValidation.json)
 records all 200 theorem/data axiom queries and exact source blobs. The full
 arbitrary-manifold endpoint and its explicitly identified producers remain open.
+
+## 同一图的实际阶段与 H1 局部生产
+
+[Stages.md](Stages.md) 记录 `184933d` 之后的 107 条实际证明：同一原图的局部法向二架和固定高度更新、完整脉冲 Gram 与物理居中、全阶普通圈 Hessian/泄漏/polar 响应及实际角色菜单。源码和公理闭包由 [StageValidation.json](StageValidation.json)、[StageChecks.lean](StageChecks.lean) 以及 `Verification/verify_stages.py` 核验。完整 Theorem 1、同一 g′ 的 H2 producer 和联合安装 section 仍未闭合。

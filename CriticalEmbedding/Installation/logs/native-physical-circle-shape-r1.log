@@ -1,0 +1,85 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativePhysicalCircleShape"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:06:19.842151+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativePhysicalCircleShape.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean:45:39: error: Type mismatch: After simplification, term
+  hp1
+ has type
+  ‖iteratedFDeriv ℝ (0 + 1) (fun y => f (c + ↑s • y)) x‖ ≤ ↑s / ↑r * U
+but is expected to have type
+  ‖fderiv ℝ g x‖ ≤ t * U
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean:107:48: error: unsolved goals
+n N✝ : ℕ
+F : D → EuclideanSpace ℝ (Fin N✝)
+a φ : D → ℝ
+e p : D → EuclideanSpace ℝ (Fin N✝)
+c x v w : D
+s r : { b // 0 < b }
+hs : ↑s ≤ ↑r
+Ω O : Set D
+hΩ : IsOpen Ω
+hO : IsOpen O
+hx : x ∈ O
+hwO : ∀ y ∈ O, c + ↑s • y ∈ Ω
+hF : ContDiffOn ℝ 2 F Ω
+ha : ContDiffOn ℝ 2 a Ω
+hφ : ContDiffOn ℝ 2 φ Ω
+he : ContDiffOn ℝ 2 e Ω
+hp : ContDiffOn ℝ 2 p Ω
+hv : ‖v‖ ≤ 1
+hw : ‖w‖ ≤ 1
+L b R H old U A : ℝ
+hL : 0 < L
+hb : 0 < b
+hR : 0 ≤ R
+M : EuclideanSpace ℝ (Fin N✝)
+point : D → D := fun y => c + ↑s • y
+z : D := point x
+μ : ℝ := L * ↑s
+t : ℝ := ↑s / ↑r
+P : D → EuclideanSpace ℝ (Fin N✝) := nativePosition F c s
+θ : D → ℝ := nativePhase φ c s
+aₙ : D → ℝ := a ∘ point
+eₙ : D → EuclideanSpace ℝ (Fin N✝) := e ∘ point
+pₙ : D → EuclideanSpace ℝ (Fin N✝) := p ∘ point
+Z : D → EuclideanSpace ℝ (Fin N✝) := circlePosition aₙ θ eₙ pₙ μ
+K : Submodule ℝ (EuclideanSpace ℝ (Fin N✝)) := firstJetNormal (fderiv ℝ P x)
+N : Submodule ℝ (EuclideanSpace ℝ (Fin N✝)) := firstJetNormal (fderiv ℝ (P + Z) x)
+B : E N✝ := (μ * a z * (fderiv ℝ φ z) v * (fderiv ℝ φ z) w) • primitiveCircle (θ x) (e z) (p z)
+floor : ∀ (u : D), b * ‖u‖ ≤ ‖(fderiv ℝ F z) u‖
+vel : ‖fderiv ℝ (circlePosition aₙ θ eₙ pₙ 1) x‖ ≤ R
+small : μ * R ≤ b / 6
+hT : ↑r * ‖oldTangential F z v w‖ ≤ H
+hM : M ∈ K
+hE : e z ∈ K
+hQ : p z ∈ K
+hOld : ‖oldProjected P x v w - M‖ ≤ μ * old
+hSize : ‖M‖ ≤ μ * A
+ba : WeightedJetBound 2 r {z} a U
+be : WeightedJetBound 2 r {z} e U
+bp : WeightedJetBound 2 r {z} p U
+dk : ‖fderiv ℝ φ z‖ ≤ U
+ddk : ↑r * ‖iteratedFDeriv ℝ 2 φ z‖ ≤ U
+az :
+  ‖a (c + ↑s • x)‖ ≤ U ∧
+    (∀ u ∈ {v, w}, ‖(fderiv ℝ (fun y => a (c + ↑s • y)) x) u‖ ≤ ↑s / ↑r * U) ∧
+      ‖hessian (fun y => a (c + ↑s • y)) x v w‖ ≤ ↑s / ↑r * U
+ez :
+  ‖e (c + ↑s • x)‖ ≤ U ∧
+    (∀ u ∈ {v, w}, ‖(fderiv ℝ (fun y => e (c + ↑s • y)) x) u‖ ≤ ↑s / ↑r * U) ∧
+      ‖hessian (fun y => e (c + ↑s • y)) x v w‖ ≤ ↑s / ↑r * U
+pz :
+  ‖p (c + ↑s • x)‖ ≤ U ∧
+    (∀ u ∈ {v, w}, ‖(fderiv ℝ (fun y => p (c + ↑s • y)) x) u‖ ≤ ↑s / ↑r * U) ∧
+      ‖hessian (fun y => p (c + ↑s • y)) x v w‖ ≤ ↑s / ↑r * U
+hpt : ContDiffOn ℝ 2 point O
+hθ : ContDiffOn ℝ 2 θ O
+hzO : c + ↑s • x ∈ Ω
+kd : fderiv ℝ θ x = fderiv ℝ φ z
+dθ : ∀ u ∈ {v, w}, |(fderiv ℝ θ x) u| ≤ U
+h₂ : |hessian φ z v w| ≤ ‖iteratedFDeriv ℝ 2 φ z‖
+⊢ ↑s * ‖iteratedFDeriv ℝ 2 φ z‖ = ↑s * ‖iteratedFDeriv ℝ 2 φ z‖ * ↑r / ↑r
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean:113:2: error: `dsimp` made no progress
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativePhysicalCircleShape", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean", "source_blob": "ffcdec14868ca4fbf812fa6fe80e8a60f1f3c6d7", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativePhysicalCircleShape.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePhysicalCircleShape.lean"], "exit": 1, "seconds": 6.949}

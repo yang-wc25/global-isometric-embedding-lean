@@ -1,0 +1,24 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 68ad64c9c825e9c592a6a97ee47cee80daa6da79585c4de3bf4143204906fceb /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentialLeakageJets.lean
+SHA256 a1306a0bb93ba4092f1a68d97a7cfb1c8f13c54eb7c7f308810024b6ec970ab0 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-tangential-leakage-jets-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-tangential-leakage-jets-consumer.lean']
+'CriticalEmbedding.Installation.NativeTangentialLeakageJets.postTensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentialLeakageJets.norm_postTensor_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentialLeakageJets.leakage_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentialLeakageJets.old_physical_budgets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentialLeakageJets.exists_physical_leakage_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

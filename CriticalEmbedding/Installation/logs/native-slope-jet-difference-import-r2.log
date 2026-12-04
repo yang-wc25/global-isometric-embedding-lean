@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 a99c8e6c9d8413f3b5c94fb93f3e18e1b44e828cb2d85936e3cfcaa5d0ee3541 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeSlopeJetDifference.lean
+SHA256 de3f22972e00cc0db31cff4ca3d15a484b94b8b11b2e5385ae9cab89bb5ca740 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-slope-jet-difference-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-slope-jet-difference-consumer.lean']
+'CriticalEmbedding.Installation.NativeSlopeJetDifference.spatial_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeSlopeJetDifference.norm_spatial_slice_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

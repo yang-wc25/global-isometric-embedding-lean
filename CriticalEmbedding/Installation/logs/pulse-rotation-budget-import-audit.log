@@ -1,0 +1,338 @@
+2026-12-04 23:32:43.522200+00:00 waiting
+2026-12-04 23:32:43.817390+00:00 acquired
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679; compact model pricing, angular shifts by an unrestricted offset; zero-dimensional source has a single zero vector.
+PulseRotationBudget 034383ba4f8345dbc5c0484d1ba25edff0240aff95cfe190b800a5205254574c
+ParameterizedTangent 7c109ece658af9528ae674e5feef161643ed0501846481cfa174ede5c7a6a59e
+NativeAccelerationJets 839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d
+NativeRadialTensorJets e3aa79b23f7760c626489fe509ed331482ac8c4f49c6077c8d3557367a2fbcec
+NativePhysicalRadialJets 7b5c82418687849bde1f01ed44575d11beaec35c479c38d6a6fbdf7036208dad
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseRotationBudget
+import CriticalEmbedding.Installation.ParameterizedTangent
+import CriticalEmbedding.Installation.NativePhysicalRadialJets
+set_option autoImplicit false
+noncomputable section
+open Set Metric
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.Installation.PulseBudgetAudit
+open NormalStrain PulseRotationBudget PulseRotation PulseWindowRotation PulseWindowAcceleration
+local notation "Y" => EuclideanSpace ℝ (Fin 2)
+private def p : Y := PiLp.single 2 (0:Fin 2) (1:ℝ)
+private def q : Y := PiLp.single 2 (1:Fin 2) (1:ℝ)
+private def L : ℝ →L[ℝ] Inputs Y 1 :=
+  (0:ℝ →L[ℝ] Y).prod ((0:ℝ →L[ℝ] (Fin 1 → ℝ)).prod
+    ((0:ℝ →L[ℝ] (Fin 1 → Y)).prod (ContinuousLinearMap.id ℝ ℝ)))
+private def raw (b t : ℝ) : Inputs Y 1 := (p,fun _ => 1,fun _ => q,b+t)
+private theorem raw_deriv (b t : ℝ) : HasFDerivAt (raw b) L t := by
+  have h := L.hasFDerivAt.const_add (p,(fun _ => 1),(fun _ => q),b)
+  convert h using 1
+  funext x
+  simp [raw,L]
+
+/-- One budget for all orders through J and all angle lifts b, without a bound on b. -/
+theorem uniform_for_translated_real_windows (J : ℕ) :
+    ∃ H > (0:ℝ), ∀ b t : ℝ, ∀ j ≤ J, ‖iteratedFDeriv ℝ j (fun s : ℝ =>
+      rotation p (unitDirection (acceleration p (fun _ : Fin 1 => 1) (fun _ => q) (b+s)))) t‖ ≤ H := by
+  let D := max 1 ‖L‖
+  have hD : (1:ℝ) ≤ D := le_max_left _ _
+  obtain ⟨H,hH,price⟩ := exists_actual_rotation_budget Y 1 J D hD
+  refine ⟨H,hH,?_⟩
+  intro b t j hj
+  have hs : ContDiffOn ℝ J (raw b) univ := by
+    unfold raw
+    fun_prop
+  have hv (x : ℝ) (hx : x ∈ (univ : Set ℝ)) :
+      inner ℝ p p = 1 ∧ (∀ _ : Fin 1, |(1:ℝ)| ≤ 1) ∧
+        (∀ _ : Fin 1, (1:ℝ) ≠ 0 → inner ℝ p q = 0 ∧ inner ℝ q q = 1) := by
+    simp [p,q,EuclideanSpace.inner_single_left]
+  have hraw (i : ℕ) (hi : 1 ≤ i) (_ : i ≤ J) : ‖iteratedFDeriv ℝ i (raw b) t‖ ≤ D^i := by
+    obtain ⟨i,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : i ≠ 0)
+    have hdf : fderiv ℝ (raw b) = fun _ => L := funext (fun s => (raw_deriv b s).fderiv)
+    rw [← norm_iteratedFDeriv_fderiv,hdf]
+    cases i with
+    | zero => simpa only [norm_iteratedFDeriv_zero,pow_one] using le_max_right (1:ℝ) ‖L‖
+    | succ i => simp only [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero i),Pi.zero_apply,norm_zero]
+                positivity
+  have h := price ℝ univ isOpen_univ (fun _ => p) (fun _ _ => 1) (fun _ _ => q) (fun x => b+x)
+  simpa only [one_smul] using h (by simpa only [one_smul] using hs) hv t (mem_univ _)
+    (by simpa only [one_smul] using hraw) j hj
+
+/-- With a zero-dimensional tangent space the radial error still has both zero-order slots. -/
+theorem empty_domain_radial_zero (a θ : EuclideanSpace ℝ (Fin 0) → ℝ)
+    (e p : EuclideanSpace ℝ (Fin 0) → Y) (μ : ℝ) (x : EuclideanSpace ℝ (Fin 0)) :
+    NativeRadialTensorJets.radialError a θ e p μ x = 0 := by
+  ext v w
+  have hv : v = 0 := Subsingleton.elim _ _
+  simp [hv]
+
+/-- The literal no-division Gram formula covers zero amplitude on a zero-dimensional source. -/
+theorem zero_amplitude_on_zero_dimensional_graph
+    (P : EuclideanSpace ℝ (Fin 0) → Y) (ξ : EuclideanSpace ℝ (Fin 0) → StrongDual ℝ (EuclideanSpace ℝ (Fin 0)))
+    (H : EuclideanSpace ℝ (Fin 0) × ℝ → ℝ) (θ : EuclideanSpace ℝ (Fin 0) → ℝ)
+    (x v w : EuclideanSpace ℝ (Fin 0)) (hP : ContDiffAt ℝ 2 P x)
+    (hξ : DifferentiableAt ℝ ξ x) (hH : DifferentiableAt ℝ H (x,θ x)) (hθ : DifferentiableAt ℝ θ x) :
+    coordinateGram (P+(0:ℝ)^2 • ParameterizedTangent.position P ξ H θ) x v w -
+      coordinateGram P x v w = 0 := by
+  have h := ParameterizedTangent.actual_metric_increment P ξ H θ 0 x v w hP hξ hH hθ
+    (fun _ _ _ => Subsingleton.elim _ _)
+  simpa only [zero_pow (by decide : 2 ≠ 0),zero_pow (by decide : 4 ≠ 0),zero_mul,add_zero] using h
+
+#print axioms uniform_for_translated_real_windows
+#print axioms empty_domain_radial_zero
+#print axioms zero_amplitude_on_zero_dimensional_graph
+end CriticalEmbedding.Installation.PulseBudgetAudit
+
+<stdin>:18:12: error: don't know how to synthesize implicit argument `x`
+  @HasFDerivAt.const_add ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace (Y × (Fin 1 → ℝ) × (Fin 1 → Y) × ℝ) Prod.normedAddCommGroup
+    Prod.normedSpace (⇑L) L ?m.34 (p, fun x => 1, fun x => q, b) (ContinuousLinearMap.hasFDerivAt L)
+context:
+b t : ℝ
+⊢ ℝ
+<stdin>:18:12: error: don't know how to synthesize implicit argument `x`
+  @ContinuousLinearMap.hasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup
+    Semiring.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace (Inputs Y 1) Prod.instAddCommGroup
+    Prod.instModule instTopologicalSpaceProd L ?m.34
+context:
+b t : ℝ
+⊢ ℝ
+<stdin>:18:7: error: failed to infer `have` declaration type
+<stdin>:17:65: error: unsolved goals
+b t : ℝ
+⊢ HasFDerivAt (raw b) L t
+<stdin>:48:36: error: Type mismatch: After simplification, term
+  hs
+ has type
+  @ContDiffOn ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace (Inputs Y 1) Prod.normedAddCommGroup Prod.normedSpace (↑J) (raw b) univ
+but is expected to have type
+  @ContDiffOn ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace (Y × (Fin 1 → ℝ) × (Fin 1 → Y) × ℝ) Prod.normedAddCommGroup
+    Prod.normedSpace (↑J) (fun x => (p, fun i => 1, fun i => q, b + x)) univ
+<stdin>:49:8: error: Type mismatch: After simplification, term
+  hraw
+ has type
+  ∀ (i : ℕ), 1 ≤ i → i ≤ J → @LE.le ℝ Real.instLE ‖iteratedFDeriv ℝ i (raw b) t‖ (D ^ i)
+but is expected to have type
+  ∀ (i : ℕ),
+    1 ≤ i → i ≤ J → @LE.le ℝ Real.instLE ‖iteratedFDeriv ℝ i (fun x => (p, fun i => 1, fun i => q, b + x)) t‖ (D ^ i)
+'CriticalEmbedding.Installation.PulseBudgetAudit.uniform_for_translated_real_windows' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseBudgetAudit.empty_domain_radial_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseBudgetAudit.zero_amplitude_on_zero_dimensional_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 1 2026-12-04 23:32:47.950236+00:00
+2026-12-04 23:33:06.301464+00:00 waiting
+2026-12-04 23:33:09.106188+00:00 acquired
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679; compact model pricing, angular shifts by an unrestricted offset; zero-dimensional source has a single zero vector.
+PulseRotationBudget 034383ba4f8345dbc5c0484d1ba25edff0240aff95cfe190b800a5205254574c
+ParameterizedTangent 7c109ece658af9528ae674e5feef161643ed0501846481cfa174ede5c7a6a59e
+NativeAccelerationJets 839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d
+NativeRadialTensorJets e3aa79b23f7760c626489fe509ed331482ac8c4f49c6077c8d3557367a2fbcec
+NativePhysicalRadialJets 7b5c82418687849bde1f01ed44575d11beaec35c479c38d6a6fbdf7036208dad
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseRotationBudget
+import CriticalEmbedding.Installation.ParameterizedTangent
+import CriticalEmbedding.Installation.NativePhysicalRadialJets
+set_option autoImplicit false
+noncomputable section
+open Set Metric
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.Installation.PulseBudgetAudit
+open NormalStrain PulseRotationBudget PulseRotation PulseWindowRotation PulseWindowAcceleration
+local notation "Y" => EuclideanSpace ℝ (Fin 2)
+private def p : Y := PiLp.single 2 (0:Fin 2) (1:ℝ)
+private def q : Y := PiLp.single 2 (1:Fin 2) (1:ℝ)
+private def L : ℝ →L[ℝ] Inputs Y 1 :=
+  (0:ℝ →L[ℝ] Y).prod ((0:ℝ →L[ℝ] (Fin 1 → ℝ)).prod
+    ((0:ℝ →L[ℝ] (Fin 1 → Y)).prod (ContinuousLinearMap.id ℝ ℝ)))
+private def raw (b t : ℝ) : Inputs Y 1 := (p,fun _ => 1,fun _ => q,b+t)
+private theorem raw_deriv (b t : ℝ) : HasFDerivAt (raw b) L t := by
+  have h := (L.hasFDerivAt (x := t)).const_add (p,(fun _ => 1),(fun _ => q),b)
+  convert h using 1
+  funext x
+  simp [raw,L]
+
+/-- One budget for all orders through J and all angle lifts b, without a bound on b. -/
+theorem uniform_for_translated_real_windows (J : ℕ) :
+    ∃ H > (0:ℝ), ∀ b t : ℝ, ∀ j ≤ J, ‖iteratedFDeriv ℝ j (fun s : ℝ =>
+      rotation p (unitDirection (acceleration p (fun _ : Fin 1 => 1) (fun _ => q) (b+s)))) t‖ ≤ H := by
+  let D := max 1 ‖L‖
+  have hD : (1:ℝ) ≤ D := le_max_left _ _
+  obtain ⟨H,hH,price⟩ := exists_actual_rotation_budget Y 1 J D hD
+  refine ⟨H,hH,?_⟩
+  intro b t j hj
+  have hs : ContDiffOn ℝ J (raw b) univ := by
+    unfold raw
+    fun_prop
+  have hv (x : ℝ) (hx : x ∈ (univ : Set ℝ)) :
+      inner ℝ p p = 1 ∧ (∀ _ : Fin 1, |(1:ℝ)| ≤ 1) ∧
+        (∀ _ : Fin 1, (1:ℝ) ≠ 0 → inner ℝ p q = 0 ∧ inner ℝ q q = 1) := by
+    simp [p,q,EuclideanSpace.inner_single_left]
+  have hraw (i : ℕ) (hi : 1 ≤ i) (_ : i ≤ J) : ‖iteratedFDeriv ℝ i (raw b) t‖ ≤ D^i := by
+    obtain ⟨i,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : i ≠ 0)
+    have hdf : fderiv ℝ (raw b) = fun _ => L := funext (fun s => (raw_deriv b s).fderiv)
+    rw [← norm_iteratedFDeriv_fderiv,hdf]
+    cases i with
+    | zero => simpa only [norm_iteratedFDeriv_zero,pow_one] using le_max_right (1:ℝ) ‖L‖
+    | succ i => simp only [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero i),Pi.zero_apply,norm_zero]
+                positivity
+  have h := price ℝ univ isOpen_univ (fun _ => p) (fun _ _ => 1) (fun _ _ => q) (fun x => b+x)
+  simpa only [one_smul] using h (by simpa only [one_smul,raw] using hs) hv t (mem_univ _)
+    (by simpa only [one_smul,raw] using hraw) j hj
+
+/-- With a zero-dimensional tangent space the radial error still has both zero-order slots. -/
+theorem empty_domain_radial_zero (a θ : EuclideanSpace ℝ (Fin 0) → ℝ)
+    (e p : EuclideanSpace ℝ (Fin 0) → Y) (μ : ℝ) (x : EuclideanSpace ℝ (Fin 0)) :
+    NativeRadialTensorJets.radialError a θ e p μ x = 0 := by
+  ext v w
+  have hv : v = 0 := Subsingleton.elim _ _
+  simp [hv]
+
+/-- The literal no-division Gram formula covers zero amplitude on a zero-dimensional source. -/
+theorem zero_amplitude_on_zero_dimensional_graph
+    (P : EuclideanSpace ℝ (Fin 0) → Y) (ξ : EuclideanSpace ℝ (Fin 0) → StrongDual ℝ (EuclideanSpace ℝ (Fin 0)))
+    (H : EuclideanSpace ℝ (Fin 0) × ℝ → ℝ) (θ : EuclideanSpace ℝ (Fin 0) → ℝ)
+    (x v w : EuclideanSpace ℝ (Fin 0)) (hP : ContDiffAt ℝ 2 P x)
+    (hξ : DifferentiableAt ℝ ξ x) (hH : DifferentiableAt ℝ H (x,θ x)) (hθ : DifferentiableAt ℝ θ x) :
+    coordinateGram (P+(0:ℝ)^2 • ParameterizedTangent.position P ξ H θ) x v w -
+      coordinateGram P x v w = 0 := by
+  have h := ParameterizedTangent.actual_metric_increment P ξ H θ 0 x v w hP hξ hH hθ
+    (fun _ _ _ => Subsingleton.elim _ _)
+  simpa only [zero_pow (by decide : 2 ≠ 0),zero_pow (by decide : 4 ≠ 0),zero_mul,add_zero] using h
+
+#print axioms uniform_for_translated_real_windows
+#print axioms empty_domain_radial_zero
+#print axioms zero_amplitude_on_zero_dimensional_graph
+end CriticalEmbedding.Installation.PulseBudgetAudit
+
+<stdin>:48:36: error: Type mismatch: After simplification, term
+  hs
+ has type
+  @ContDiffOn ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace (Inputs Y 1) Prod.normedAddCommGroup Prod.normedSpace (↑J) (raw b) univ
+but is expected to have type
+  @ContDiffOn ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace (Y × (Fin 1 → ℝ) × (Fin 1 → Y) × ℝ) Prod.normedAddCommGroup
+    Prod.normedSpace (↑J) (fun x => (p, fun i => 1, fun i => q, b + x)) univ
+<stdin>:49:8: error: Type mismatch: After simplification, term
+  hraw
+ has type
+  ∀ (i : ℕ), 1 ≤ i → i ≤ J → @LE.le ℝ Real.instLE ‖iteratedFDeriv ℝ i (raw b) t‖ (D ^ i)
+but is expected to have type
+  ∀ (i : ℕ),
+    1 ≤ i → i ≤ J → @LE.le ℝ Real.instLE ‖iteratedFDeriv ℝ i (fun x => (p, fun i => 1, fun i => q, b + x)) t‖ (D ^ i)
+'CriticalEmbedding.Installation.PulseBudgetAudit.uniform_for_translated_real_windows' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseBudgetAudit.empty_domain_radial_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseBudgetAudit.zero_amplitude_on_zero_dimensional_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 1 2026-12-04 23:33:14.048229+00:00
+2026-12-04 23:33:39.057703+00:00 waiting
+2026-12-04 23:33:40.833843+00:00 acquired
+Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679; compact model pricing, angular shifts by an unrestricted offset; zero-dimensional source has a single zero vector.
+PulseRotationBudget 034383ba4f8345dbc5c0484d1ba25edff0240aff95cfe190b800a5205254574c
+ParameterizedTangent 7c109ece658af9528ae674e5feef161643ed0501846481cfa174ede5c7a6a59e
+NativeAccelerationJets 839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d
+NativeRadialTensorJets e3aa79b23f7760c626489fe509ed331482ac8c4f49c6077c8d3557367a2fbcec
+NativePhysicalRadialJets 7b5c82418687849bde1f01ed44575d11beaec35c479c38d6a6fbdf7036208dad
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseRotationBudget
+import CriticalEmbedding.Installation.ParameterizedTangent
+import CriticalEmbedding.Installation.NativePhysicalRadialJets
+set_option autoImplicit false
+noncomputable section
+open Set Metric
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.Installation.PulseBudgetAudit
+open NormalStrain PulseRotationBudget PulseRotation PulseWindowRotation PulseWindowAcceleration
+local notation "Y" => EuclideanSpace ℝ (Fin 2)
+private def p : Y := PiLp.single 2 (0:Fin 2) (1:ℝ)
+private def q : Y := PiLp.single 2 (1:Fin 2) (1:ℝ)
+private def L : ℝ →L[ℝ] Inputs Y 1 :=
+  (0:ℝ →L[ℝ] Y).prod ((0:ℝ →L[ℝ] (Fin 1 → ℝ)).prod
+    ((0:ℝ →L[ℝ] (Fin 1 → Y)).prod (ContinuousLinearMap.id ℝ ℝ)))
+private def raw (b t : ℝ) : Inputs Y 1 := (p,fun _ => 1,fun _ => q,b+t)
+private theorem raw_deriv (b t : ℝ) : HasFDerivAt (raw b) L t := by
+  have h := (L.hasFDerivAt (x := t)).const_add (p,(fun _ => 1),(fun _ => q),b)
+  convert h using 1
+  funext x
+  simp [raw,L]
+
+/-- One budget for all orders through J and all angle lifts b, without a bound on b. -/
+theorem uniform_for_translated_real_windows (J : ℕ) :
+    ∃ H > (0:ℝ), ∀ b t : ℝ, ∀ j ≤ J, ‖iteratedFDeriv ℝ j (fun s : ℝ =>
+      rotation p (unitDirection (acceleration p (fun _ : Fin 1 => 1) (fun _ => q) (b+s)))) t‖ ≤ H := by
+  let D := max 1 ‖L‖
+  have hD : (1:ℝ) ≤ D := le_max_left _ _
+  obtain ⟨H,hH,price⟩ := exists_actual_rotation_budget Y 1 J D hD
+  refine ⟨H,hH,?_⟩
+  intro b t j hj
+  have hs : ContDiffOn ℝ J (raw b) univ := by
+    unfold raw
+    fun_prop
+  have hv (x : ℝ) (hx : x ∈ (univ : Set ℝ)) :
+      inner ℝ p p = 1 ∧ (∀ _ : Fin 1, |(1:ℝ)| ≤ 1) ∧
+        (∀ _ : Fin 1, (1:ℝ) ≠ 0 → inner ℝ p q = 0 ∧ inner ℝ q q = 1) := by
+    simp [p,q,EuclideanSpace.inner_single_left]
+  have hraw (i : ℕ) (hi : 1 ≤ i) (_ : i ≤ J) : ‖iteratedFDeriv ℝ i (raw b) t‖ ≤ D^i := by
+    obtain ⟨i,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : i ≠ 0)
+    have hdf : fderiv ℝ (raw b) = fun _ => L := funext (fun s => (raw_deriv b s).fderiv)
+    rw [← norm_iteratedFDeriv_fderiv,hdf]
+    cases i with
+    | zero => simpa only [norm_iteratedFDeriv_zero,pow_one] using le_max_right (1:ℝ) ‖L‖
+    | succ i => simp only [iteratedFDeriv_const_of_ne (Nat.succ_ne_zero i),Pi.zero_apply,norm_zero]
+                positivity
+  have h := price ℝ univ isOpen_univ (fun _ => p) (fun _ _ => 1) (fun _ _ => q) (fun x => b+x)
+  have he : (fun y : ℝ => (p,(fun _ : Fin 1 => (1:ℝ)),(fun _ : Fin 1 => (1:ℝ) • q),b+y)) = raw b := by
+    funext y
+    simp [raw]
+  dsimp only at h
+  rw [he] at h
+  exact h hs hv t (mem_univ _) hraw j hj
+
+/-- With a zero-dimensional tangent space the radial error still has both zero-order slots. -/
+theorem empty_domain_radial_zero (a θ : EuclideanSpace ℝ (Fin 0) → ℝ)
+    (e p : EuclideanSpace ℝ (Fin 0) → Y) (μ : ℝ) (x : EuclideanSpace ℝ (Fin 0)) :
+    NativeRadialTensorJets.radialError a θ e p μ x = 0 := by
+  ext v w
+  have hv : v = 0 := Subsingleton.elim _ _
+  simp [hv]
+
+/-- The literal no-division Gram formula covers zero amplitude on a zero-dimensional source. -/
+theorem zero_amplitude_on_zero_dimensional_graph
+    (P : EuclideanSpace ℝ (Fin 0) → Y) (ξ : EuclideanSpace ℝ (Fin 0) → StrongDual ℝ (EuclideanSpace ℝ (Fin 0)))
+    (H : EuclideanSpace ℝ (Fin 0) × ℝ → ℝ) (θ : EuclideanSpace ℝ (Fin 0) → ℝ)
+    (x v w : EuclideanSpace ℝ (Fin 0)) (hP : ContDiffAt ℝ 2 P x)
+    (hξ : DifferentiableAt ℝ ξ x) (hH : DifferentiableAt ℝ H (x,θ x)) (hθ : DifferentiableAt ℝ θ x) :
+    coordinateGram (P+(0:ℝ)^2 • ParameterizedTangent.position P ξ H θ) x v w -
+      coordinateGram P x v w = 0 := by
+  have h := ParameterizedTangent.actual_metric_increment P ξ H θ 0 x v w hP hξ hH hθ
+    (fun _ _ _ => Subsingleton.elim _ _)
+  simpa only [zero_pow (by decide : 2 ≠ 0),zero_pow (by decide : 4 ≠ 0),zero_mul,add_zero] using h
+
+#print axioms uniform_for_translated_real_windows
+#print axioms empty_domain_radial_zero
+#print axioms zero_amplitude_on_zero_dimensional_graph
+end CriticalEmbedding.Installation.PulseBudgetAudit
+
+'CriticalEmbedding.Installation.PulseBudgetAudit.uniform_for_translated_real_windows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseBudgetAudit.empty_domain_radial_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseBudgetAudit.zero_amplitude_on_zero_dimensional_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0 2026-12-04 23:33:45.148479+00:00

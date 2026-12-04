@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-04T23:53:58.682540+00:00",
+  "main": "184933d88140d84ae08d323611bd2459cbeb8ae1",
+  "base_tree": "ca5f5892930c6d9a720955f4720a9c4ebd018e9b",
+  "all_changes_in_owned_path": true,
+  "verified_present_other_owned_files": 2069,
+  "changed_other_owned_files": [],
+  "public_entry_lake_dag_modified": false,
+  "strict_commands_passed": 27,
+  "first_unclosed_I04": "exists f : M → E (2*n-1), Reference.Draft.c1Realizes g_prime f ∧ Reference.Draft.approximationContract g_prime f",
+  "theorem1_proved": false
+}

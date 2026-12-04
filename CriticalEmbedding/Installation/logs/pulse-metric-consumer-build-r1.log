@@ -1,0 +1,74 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.logs.pulse-metric-consumer"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:35:32.806130+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/logs/pulse-metric-consumer.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:25:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (x : ℝ) in ?m.44..?m.45, ?m.47 (?m.46 * x)
+in the target expression
+  ∫ (t : ℝ) in 0..1, (fun t => Real.cos t ^ 2) (2 * Real.pi * t) = 1 / 2
+
+⊢ ∫ (t : ℝ) in 0..1, (fun t => Real.cos t ^ 2) (2 * Real.pi * t) = 1 / 2
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:46:4: error: Type mismatch: After simplification, term
+  HasDerivAt.neg (Real.hasDerivAt_cos t)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (-Real.cos)
+    (Real.sin t) t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun y => -Real.cos y) (Real.sin t) t
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:81:44: error: unsolved goals
+case e'_9
+x t : ℝ
+f : ℝ → ℝ := fun z => (1 + x) * Real.sin z
+h : ℝ → ℝ := fun z => -(1 + x) * Real.cos z
+g : ℝ → ℝ := fun z => -(1 + x) * Real.sin z
+hm : periodMean (2 * Real.pi) f = 0
+hhm : periodMean (2 * Real.pi) h = 0
+hgm : periodMean (2 * Real.pi) g = 0
+z : ℝ
+⊢ (1 + x) * Real.sin z = -((-x + -1) * Real.sin z)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:82:73: error: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:104:6: error: Application type mismatch: The argument
+  HasDerivAt.comp_hasFDerivAt q (Real.hasDerivAt_sin q.2)
+    (ContinuousLinearMap.hasFDerivAt (ContinuousLinearMap.snd ℝ ℝ ℝ))
+has type
+  HasFDerivAt (Real.sin ∘ Prod.snd) (Real.cos q.2 • ContinuousLinearMap.snd ℝ ℝ ℝ) q
+but is expected to have type
+  HasFDerivAt ?m.243 ?m.245 1
+in the application
+  HasFDerivAt.mul (HasFDerivAt.neg (HasFDerivAt.add (hasFDerivAt_const q 1) ?m.221))
+    (HasDerivAt.comp_hasFDerivAt q (Real.hasDerivAt_sin q.2)
+      (ContinuousLinearMap.hasFDerivAt (ContinuousLinearMap.snd ℝ ℝ ℝ)))
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean:119:78: error: unsolved goals
+case e'_8
+he : PulseStage.profile (2 * Real.pi) changingK = fun q => -(1 + q.1) * Real.sin q.2
+hf :
+  ∀ (q : ℝ × ℝ),
+    HasFDerivAt (fun p => -(1 + p.1) * Real.sin p.2)
+      (-Real.sin q.2 • ContinuousLinearMap.fst ℝ ℝ ℝ + (-(1 + q.1) * Real.cos q.2) • ContinuousLinearMap.snd ℝ ℝ ℝ) q
+hslow : PulseStage.slowVelocity (2 * Real.pi) changingK (fun x => 1) changingPhase 0 1 = -1
+hp :
+  PulseStage.normalPosition (2 * Real.pi) changingK (fun x => 1) changingPhase = fun x =>
+    -(1 + x) * Real.sin (x + Real.pi / 2)
+⊢ (fun x => (-x + -1) * Real.sin (x + Real.pi / 2)) = (-id + -fun x => 1) * fun x => Real.sin (x + Real.pi / 2)
+'CriticalEmbedding.Installation.PulseMetricConsumer.canonical_sine' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMetricConsumer.nonconstant_material_velocity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMetric.complete_metric_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.logs.pulse-metric-consumer", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean", "source_blob": "3b73de633d52433d272062f450488fbc2dfe4bf2", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/logs/pulse-metric-consumer.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-metric-consumer.lean"], "exit": 1, "seconds": 3.71}

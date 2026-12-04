@@ -1,0 +1,14 @@
+BEGIN 2026-12-04T23:30:12.482087+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/parameterized-tangent-consumer.lean"]
+source_sha256 923c8d0106b7db7b72011f652040ca9cc89ed9b4c3d1d5f88f61030760464195
+source_blob 472ca310057286e49882f3b6b50beab64b090356
+'CriticalEmbedding.Installation.ParameterizedTangentConsumer.nonaffine_slow_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ParameterizedTangent.full_divided_metric_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ParameterizedTangent.pulse_leading_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+END {"exit": 0, "source_unchanged": true, "seconds": 6.826}

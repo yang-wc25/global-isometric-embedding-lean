@@ -1,0 +1,18 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 aa3d664160982b74f157e280be74358c76b45cc1e1b8f9e060f333934b0ba141 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleTiltJets.lean
+SHA256 433af98ea6ba8897c9ac381eec764d3f5857cc2f4b9b930944c0c4e8252602f6 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-tilt-jets-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-tilt-jets-consumer.lean']
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-tilt-jets-consumer.lean:48:14: error: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'CriticalEmbedding.Installation.NativeCircleTiltJets.circle_leakage_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleTiltJets.exists_physical_circle_leakage_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 1
