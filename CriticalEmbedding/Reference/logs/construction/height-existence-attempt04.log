@@ -1,0 +1,57 @@
+{"cwd": "/workspace/scratch/27f9528f6c29/snapshot", "argv": ["lake", "build", "CriticalEmbedding.Reference.HeightExistence", "--fail-fast"], "LEAN_NUM_THREADS": "1", "runtime": "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin", "start_utc": "2026-12-04T20:22:05.662209+00:00", "reference_source_blobs_at_start": {"CriticalEmbedding/Reference/Checks/ContinuationAxioms.lean": "6f12d8d1b0dbb5d31de9e4066eb3dbd132d9d276", "CriticalEmbedding/Reference/Checks/Estimates.lean": "63795a8e2d9ea57f911d2860fd2cbf5088276435", "CriticalEmbedding/Reference/Checks/Inventory.lean": "6f67cba625ebb7ce3bbd0c3989e18013047b3006", "CriticalEmbedding/Reference/GraphEstimates.lean": "492dc761275dc5b849ed1a353917d4e5d4e5e331", "CriticalEmbedding/Reference/GraphSeed.lean": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec", "CriticalEmbedding/Reference/HeightCharts.lean": "74383e6cbc319d8ccb5ccc81274b66acbae66451", "CriticalEmbedding/Reference/HeightExistence.lean": "ef5f794c157b91e98190574eacbd6f6c70e4060a", "CriticalEmbedding/Reference/HeightPathControl.lean": "02f837a2ceb72818ff3dec1d3b9a3833ee3f7e91", "CriticalEmbedding/Reference/HeightStability.lean": "7f5720a8cd48776cc827ca07e6c99bbc865689a2", "CriticalEmbedding/Reference/InterfaceDraft.lean": "f87322759b8bb5121523bdc574a8dde7fd214a33", "CriticalEmbedding/Reference/MetricReserve.lean": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9", "CriticalEmbedding/Reference/NormalGraphBounds.lean": "3b97648fa0add6e988c94ba7abba897fc75dbe70", "CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean": "aba11c74eedc21508525518699a88fd6156ba140", "CriticalEmbedding/Reference/ReferenceSeed.lean": "de6f2c1c5741276588a93d0d181a215d8298ec32", "CriticalEmbedding/Reference/ReuseChecks.lean": "45b7d5cb898ac852b2c6e269dd55a26217c7daae"}}
+⚠ [2564/2597] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2656] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2734/2735] Replayed GlobalEmbedding.Paper.RegularLevelLocalGraph
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2752/2789] Replayed GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean:37:0: 'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2753/2789] Replayed GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean:78:0: 'GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2754/2789] Replayed GlobalEmbedding.Paper.AvoidanceManifoldChartRank
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean:74:0: 'GlobalEmbedding.Paper.avoidance_manifold_chart_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2755/2789] Replayed GlobalEmbedding.Paper.AvoidanceManifoldLocalNull
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldLocalNull.lean:68:0: 'GlobalEmbedding.Paper.avoidance_manifold_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2756/2789] Replayed GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2757/2789] Replayed GlobalEmbedding.Targets.FiniteParameterAvoidance
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean:201:0: 'GlobalEmbedding.Paper.finite_parameter_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean:202:0: 'GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2915/2915] Built CriticalEmbedding.Reference.HeightExistence (23s)
+warning: CriticalEmbedding/Reference/HeightExistence.lean: imports `Mathlib.Geometry.Manifold.WhitneyEmbedding` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightExistence.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightExistence.lean: imports `Mathlib.Analysis.LocallyConvex.SeparatingDual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2915 jobs).
+
+EXIT_CODE=0
+ELAPSED_SECONDS=30.51

@@ -1,0 +1,24 @@
+{
+  "observed_utc": "2026-12-04T21:14:15.383558+00:00",
+  "observation": "write_stdin session 81766: Unknown process id; shared Lean lock free",
+  "logs": [
+    {
+      "path": "logs/positive-square-attempt01.log",
+      "bytes": 11791,
+      "has_exit": false,
+      "state": "incomplete process interrupted"
+    },
+    {
+      "path": "logs/horizontal-projection-attempt03.log",
+      "bytes": 4299,
+      "has_exit": false,
+      "state": "incomplete process interrupted"
+    },
+    {
+      "path": "logs/normal-polar-mathlib-cache.log",
+      "bytes": 4293,
+      "has_exit": false,
+      "state": "incomplete process interrupted"
+    }
+  ]
+}

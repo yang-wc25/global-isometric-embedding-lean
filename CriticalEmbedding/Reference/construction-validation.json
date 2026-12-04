@@ -1,0 +1,1042 @@
+{
+  "base_main": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+  "paper_sha": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "lean_version": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_sha": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "global_embedding_sha": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "modules": [
+    {
+      "path": "CriticalEmbedding/Reference/HeightExistence.lean",
+      "sha": "ef5f794c157b91e98190574eacbd6f6c70e4060a",
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.ae_linear_projection_avoids_family"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.exists_linear_height_projection"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.heightExists_of_compact"
+        }
+      ],
+      "sha256": "c44f86609ab7f09d2fe4e51fe534a2a2e65bf00af9493f6378274465d3ea5bc3",
+      "compiled_log": "logs/construction/height-existence-attempt04.log",
+      "axioms": {
+        "CriticalEmbedding.Reference.ae_linear_projection_avoids_family": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.exists_linear_height_projection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.heightExists_of_compact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "path": "CriticalEmbedding/Reference/ReferenceSeed.lean",
+      "sha": "2c7857d2d1851586ba991c1327d3721da64389a1",
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.injective_mfderiv_referenceGraph"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.heightMargins_referenceGraph"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.exists_strictly_short_reference_graph"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.exists_strictly_short_reference_with_height"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.reserved_height_metric_at_smaller_scale"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.exists_height_metric_scale_cap"
+        }
+      ],
+      "sha256": "97a9cbbdb2d6265823689b0fec5807c487559b9c7a7048cf529237f1666891b8",
+      "compiled_log": "logs/construction/reference-seed-attempt02.log",
+      "axioms": {
+        "CriticalEmbedding.Reference.injective_mfderiv_referenceGraph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.heightMargins_referenceGraph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.exists_strictly_short_reference_graph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.exists_strictly_short_reference_with_height": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.reserved_height_metric_at_smaller_scale": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.exists_height_metric_scale_cap": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "path": "CriticalEmbedding/Reference/CriticalSeed.lean",
+      "sha": "084f8617de1b8f2c59991488bc188a5de1175c8a",
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.inducedMetric_linear_isometry"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.injective_mfderiv_linear_isometry"
+        },
+        {
+          "kind": "def",
+          "name": "CriticalEmbedding.Reference.criticalGraphCoordinates"
+        },
+        {
+          "kind": "def",
+          "name": "CriticalEmbedding.Reference.criticalHeightReadout"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.criticalHeightReadout_norm_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.criticalHeightReadout_graph"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.exists_strictly_short_critical_embedding_of_horizontalStart"
+        }
+      ],
+      "sha256": "1726be1c974f559adafd5722ed2fb9347adea345e4150097471a7250044eed07",
+      "compiled_log": "logs/construction/critical-seed-attempt01.log",
+      "axioms": {
+        "CriticalEmbedding.Reference.inducedMetric_linear_isometry": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.injective_mfderiv_linear_isometry": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.criticalGraphCoordinates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.criticalHeightReadout": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.criticalHeightReadout_norm_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.criticalHeightReadout_graph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.exists_strictly_short_critical_embedding_of_horizontalStart": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "path": "CriticalEmbedding/Reference/FiniteChartReserves.lean",
+      "sha": "09de3c3f39b1b7582edf2f35d5d9496943f741c6",
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.contDiffOn_height_in_chart"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.exists_compact_chart_jet_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.exists_finite_chart_jet_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.fixed_referenceGraph_has_all_finite_chart_bounds"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.exists_height_scale_for_finite_charts"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.exists_height_metric_with_finite_chart_reserves"
+        }
+      ],
+      "sha256": "405ae0c9a28c8f0e68fdcee683838d6f20f6a254b5fcb2dccb26cc80af53c373",
+      "compiled_log": "logs/construction/finite-chart-reserves-attempt01.log",
+      "axioms": {
+        "CriticalEmbedding.Reference.contDiffOn_height_in_chart": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.exists_compact_chart_jet_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.exists_finite_chart_jet_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.fixed_referenceGraph_has_all_finite_chart_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.exists_height_scale_for_finite_charts": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.exists_height_metric_with_finite_chart_reserves": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "path": "CriticalEmbedding/Reference/NormalGraphBounds.lean",
+      "sha": "3b97648fa0add6e988c94ba7abba897fc75dbe70",
+      "public_declarations": [
+        {
+          "kind": "def",
+          "name": "CriticalEmbedding.Reference.graphTangentLift"
+        },
+        {
+          "kind": "def",
+          "name": "CriticalEmbedding.Reference.graphTangentPlane"
+        },
+        {
+          "kind": "def",
+          "name": "CriticalEmbedding.Reference.graphVerticalNormal"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.vertical_to_graph_norm_sq"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.graphVerticalNormal_norm_sq_isLeast"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.graphVerticalNormal_lower"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.graphVerticalNormal_injective"
+        },
+        {
+          "kind": "def",
+          "name": "CriticalEmbedding.Reference.graphNormalColumns"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.graphNormalColumns_linearIndependent"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.graphNormalColumns_polar"
+        },
+        {
+          "kind": "def",
+          "name": "CriticalEmbedding.Reference.slopeOfHorizontalInjection"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.graphTangentPlane_eq_range_of_components"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.graphTangentPlane_referenceGraph"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.inner_graphVerticalNormal_of_normal"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.normal_orthogonal_to_vertical_iff"
+        }
+      ],
+      "sha256": "8102eef53d117b84358856cfff77b59f29b9e09fb5875fd13aa263de6c175f4d",
+      "compiled_log": "logs/construction/normal-graph-attempt03.log",
+      "axioms": {
+        "CriticalEmbedding.Reference.graphTangentLift": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.graphTangentPlane": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.graphVerticalNormal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.vertical_to_graph_norm_sq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.graphVerticalNormal_norm_sq_isLeast": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.graphVerticalNormal_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.graphVerticalNormal_injective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.graphNormalColumns": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.graphNormalColumns_linearIndependent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.graphNormalColumns_polar": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.slopeOfHorizontalInjection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.graphTangentPlane_eq_range_of_components": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.graphTangentPlane_referenceGraph": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.inner_graphVerticalNormal_of_normal": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.normal_orthogonal_to_vertical_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "path": "CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean",
+      "sha": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5",
+      "public_declarations": [
+        {
+          "kind": "def",
+          "name": "CriticalEmbedding.Reference.primitiveCircle"
+        },
+        {
+          "kind": "def",
+          "name": "CriticalEmbedding.Reference.primitiveTangent"
+        },
+        {
+          "kind": "def",
+          "name": "CriticalEmbedding.Reference.primitiveCorrection"
+        },
+        {
+          "kind": "def",
+          "name": "CriticalEmbedding.Reference.primitiveRemainder"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.mvfderiv_primitiveCorrection"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.primitive_circle_frame_unit"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.inducedMetric_primitiveCorrection"
+        },
+        {
+          "kind": "def",
+          "name": "CriticalEmbedding.Reference.primitiveRemainderBound"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.primitiveRemainder_norm_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.primitiveCorrection_norm_bounds"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.eventually_primitiveCorrection_estimates"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.exists_bound_mvfderiv_on_compact"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.primitiveCorrection_eventually_zero_of_notMem_tsupport"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.contMDiff_primitiveCorrection_of_tsupport"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.primitiveCorrection_outside_tsupport"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.eventually_primitiveCorrection_of_compact_support"
+        }
+      ],
+      "sha256": "280fb51dba4e4e0007f8d27ec4f7df068ee96ac8189036abc3eef80f2c639065",
+      "compiled_log": "logs/construction/primitive-metric-attempt10.log",
+      "axioms": {
+        "CriticalEmbedding.Reference.primitiveCircle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.primitiveTangent": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.primitiveCorrection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.primitiveRemainder": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.mvfderiv_primitiveCorrection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.primitive_circle_frame_unit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.inducedMetric_primitiveCorrection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.primitiveRemainderBound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.primitiveRemainder_norm_le": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.primitiveCorrection_norm_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.eventually_primitiveCorrection_estimates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.exists_bound_mvfderiv_on_compact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.primitiveCorrection_eventually_zero_of_notMem_tsupport": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.contMDiff_primitiveCorrection_of_tsupport": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.primitiveCorrection_outside_tsupport": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.eventually_primitiveCorrection_of_compact_support": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    },
+    {
+      "path": "CriticalEmbedding/Reference/NearbyPlanePolar.lean",
+      "sha": "25ad840a1ca478945eac4520afcdf3013a4d8a87",
+      "public_declarations": [
+        {
+          "kind": "def",
+          "name": "CriticalEmbedding.Reference.planeProjection"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.nearby_planeProjection_lower"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.nearby_planeProjection_injective"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.nearby_starProjection_injective_on_plane"
+        },
+        {
+          "kind": "theorem",
+          "name": "CriticalEmbedding.Reference.nearby_planeProjection_bijective"
+        }
+      ],
+      "sha256": "c6886b93460e7015d8fad383c3a5f080fe3e96138a6acd1e3c4d9cf61798c336",
+      "compiled_log": "logs/construction/nearby-plane-attempt01.log",
+      "axioms": {
+        "CriticalEmbedding.Reference.planeProjection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.nearby_planeProjection_lower": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.nearby_planeProjection_injective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.nearby_starProjection_injective_on_plane": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Reference.nearby_planeProjection_bijective": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    }
+  ],
+  "checks": [
+    {
+      "path": "CriticalEmbedding/Reference/Checks/ConstructionAxioms.lean",
+      "git_blob_sha": "e5189314b4b0f3f872d8be1d3225aeecc43f525b",
+      "sha256": "21b6d100a79dd39172d9d51f5718e8546d238e67c43e28200e52622aed7749ee"
+    },
+    {
+      "path": "CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean",
+      "git_blob_sha": "f1e56d11d46d83bcaa0d94ea998db14277e42ca4",
+      "sha256": "3e597ebbeb6b8936d8ac2d984f14c971b80f07afb57107fd259c85494e17b2c7"
+    }
+  ],
+  "public_declarations": 58,
+  "theorems": 45,
+  "definitions": 13,
+  "all_expected_axiom_queries_found": true,
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "forbidden_proof_tokens": [],
+  "axiom_check_log": "logs/construction/construction-batch-axioms-recovery01.log",
+  "source_blobs_match_compilation_start": true,
+  "logs": [
+    {
+      "path": "logs/construction/construction-axioms-attempt01.log",
+      "sha256": "c538c9e68455ddb9fa4b30854921e37399d0451531c9e7ae5ee62663036b0640",
+      "exit_code": 0,
+      "elapsed_seconds": 259.38,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.Checks.ConstructionAxioms",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:46:11.675580+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/construction-batch-axioms-recovery01.log",
+      "sha256": "c86088cfcdd61440dcb8e34f10dbed3ca25a307b16e50f59817d753378772155",
+      "exit_code": 0,
+      "elapsed_seconds": 22.69,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.Checks.ConstructionBatchAxioms",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T21:14:15.927160+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/construction-presubmit-root-recovery01.log",
+      "sha256": "f37d5ae1225db17774ab585c45a5ffa6b6aae51a85e7fddff85c9ae83fe4a284",
+      "exit_code": 0,
+      "elapsed_seconds": 5.45,
+      "argv": [
+        "lake",
+        "build",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T21:15:05.222015+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/critical-seed-attempt01.log",
+      "sha256": "d4300ba76c487dc84e6f8b7713512f2c3dee9c2e94e7ee8ab02ae9c5d344252f",
+      "exit_code": 0,
+      "elapsed_seconds": 23.54,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.CriticalSeed",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:25:06.170620+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/finite-chart-reserves-attempt01.log",
+      "sha256": "cdb5338bc5a80464bb63cfe8d1b81c64d1237b77fc4452ae99f540fa87398695",
+      "exit_code": 0,
+      "elapsed_seconds": 176.05,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.FiniteChartReserves",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:26:14.588369+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/height-existence-attempt01.log",
+      "sha256": "511c663957bb8b6fcfc85a4b6de04c49444e145cf3bcea640efb19d42d763c06",
+      "exit_code": 1,
+      "elapsed_seconds": 45.37,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.HeightExistence",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:16:50.245263+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/height-existence-attempt02.log",
+      "sha256": "978fdf0f42fcae89566c7fec9db124c26bbbed2971c7ead6deb7b96a22af5f70",
+      "exit_code": 1,
+      "elapsed_seconds": 9.0,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.HeightExistence",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:18:50.700543+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/height-existence-attempt03.log",
+      "sha256": "97ee39cedeebf3f3d0295102ff13bf1d100663922c5658778df306fece0d8a14",
+      "exit_code": 1,
+      "elapsed_seconds": 16.29,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.HeightExistence",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:19:39.784992+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/height-existence-attempt04.log",
+      "sha256": "b5293c70a3681142b9b3ab543b2b19c4fe0b2c407af69a13612d526ef201c3a0",
+      "exit_code": 0,
+      "elapsed_seconds": 30.51,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.HeightExistence",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:22:05.662209+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/height-existence-axioms.log",
+      "sha256": "5ef41b592e217fa0a879a4089f0ec0d4359bf45c014bddb6307e6c80bac4e653",
+      "exit_code": 0,
+      "elapsed_seconds": 19.86,
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "--stdin"
+      ],
+      "started_utc": "2026-12-04T20:24:09.229527+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/nearby-plane-attempt01.log",
+      "sha256": "cbb181a7964df6bbb4a3fb4724a7048e39f525bb3da2ef2b47d90cd126175cab",
+      "exit_code": 0,
+      "elapsed_seconds": 41.28,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.NearbyPlanePolar",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:45:30.399324+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/normal-graph-attempt01.log",
+      "sha256": "efe58e03a1c92886405e815e5459ec732a64430128e613468f632b1046fc3403",
+      "exit_code": null,
+      "elapsed_seconds": null,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.NormalGraphBounds",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:17:35.605518+00:00",
+      "state": "interrupted_or_incomplete"
+    },
+    {
+      "path": "logs/construction/normal-graph-attempt02.log",
+      "sha256": "693ef352016e5442ae16f4770bfd4b4a1e2df2ac1b5a4167f59264312d5216bc",
+      "exit_code": 1,
+      "elapsed_seconds": 48.9,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.NormalGraphBounds",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:20:37.037445+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/normal-graph-attempt03.log",
+      "sha256": "1e4e168e457c3b6ee90cb93a9cedcf7d092f705062e3d9ae723602210a9529e3",
+      "exit_code": 0,
+      "elapsed_seconds": 20.45,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.NormalGraphBounds",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:22:48.046307+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/normal-graph-axioms.log",
+      "sha256": "6599a4584bb453e9efd648dc2efd1a68ffd3a55607f0a807486a3f7189448573",
+      "exit_code": 0,
+      "elapsed_seconds": 16.91,
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "--stdin"
+      ],
+      "started_utc": "2026-12-04T20:24:49.257625+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/normal-graph-cache.log",
+      "sha256": "17dc182de360ad677bafea5b68d2d5cf5620ade8b5829ec6a58f17c2b647ca9b",
+      "exit_code": 0,
+      "elapsed_seconds": 3.95,
+      "argv": [
+        "lake",
+        "exe",
+        "cache",
+        "get",
+        "Mathlib.Analysis.Matrix.Order",
+        "Mathlib.Analysis.InnerProductSpace.GramMatrix"
+      ],
+      "started_utc": "2026-12-04T20:18:59.700362+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/primitive-metric-attempt01.log",
+      "sha256": "acaf790cc478f8ab9546f213a2d7c4845c5803a4170d1c94cccd5c2ea35d8f7e",
+      "exit_code": 1,
+      "elapsed_seconds": 28.24,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:15:04.243760+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/primitive-metric-attempt02.log",
+      "sha256": "b020570e987377a3ae576e2a692fa253950a4229ab61f8c5ee54d9bbee812ed2",
+      "exit_code": 1,
+      "elapsed_seconds": 15.99,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:16:00.165289+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/primitive-metric-attempt03.log",
+      "sha256": "f26724748ee29032db8cbdcb5be8463825ba5c951889d2473ebfe354367661b5",
+      "exit_code": 1,
+      "elapsed_seconds": 10.98,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:16:39.253384+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/primitive-metric-attempt04.log",
+      "sha256": "4aa81d932260b33b3ceac9ed494b935776422de8c5eeb3bef3e36ecfd0c68ae9",
+      "exit_code": 1,
+      "elapsed_seconds": 14.24,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:18:36.461994+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/primitive-metric-attempt05.log",
+      "sha256": "7e78fc86aaed8e92e0535712f3943ea05625e2bb1b823c7a35fc3f388a019611",
+      "exit_code": 1,
+      "elapsed_seconds": 7.01,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:19:14.731394+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/primitive-metric-attempt06.log",
+      "sha256": "9949b4675db4405a3ec2ccc9ec2508b51bd98f86a87dcaf904992d835ecb627b",
+      "exit_code": 0,
+      "elapsed_seconds": 18.72,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:21:46.985369+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/primitive-metric-attempt07.log",
+      "sha256": "1b06a97dbdd9ed44c3a9f883ff9545d4a39c06ebcf482cf0aa10176607ba8b93",
+      "exit_code": 1,
+      "elapsed_seconds": 24.39,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:23:44.849465+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/primitive-metric-attempt08.log",
+      "sha256": "3c4025460d99508f419ef96e289a4781b5ec8b0bc57d741cadafc21f9847f91d",
+      "exit_code": 1,
+      "elapsed_seconds": 17.94,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:25:29.710509+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/primitive-metric-attempt09.log",
+      "sha256": "31969c1cb0704415b018efa36d5200913a7ea7dbd44665206f10df54040eb2e9",
+      "exit_code": 1,
+      "elapsed_seconds": 246.18,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:30:14.924220+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/primitive-metric-attempt10.log",
+      "sha256": "84d8c7adb8ffd22a21c2dc7967bd4f6a11d56e9f24287a1fece9de70daa16e7c",
+      "exit_code": 0,
+      "elapsed_seconds": 24.4,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:41:08.754171+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/reference-seed-attempt01.log",
+      "sha256": "d2e1b00bf3e05173150eea37057ca8d362e825a85c251295ed5b34d81001f26e",
+      "exit_code": 1,
+      "elapsed_seconds": 20.99,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.ReferenceSeed",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:21:25.940770+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/reference-seed-attempt02.log",
+      "sha256": "d2dad3b0d6038946d49f975f73504457b824b3d5f0c3b95ac0a1c9d3e1286e1b",
+      "exit_code": 0,
+      "elapsed_seconds": 36.35,
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Reference.ReferenceSeed",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T20:23:08.491835+00:00",
+      "state": "finished"
+    },
+    {
+      "path": "logs/construction/construction-presubmit-03f02c5.log",
+      "sha256": "74f1acd6394ee1dcab00ad5cd19c88cd9a5ec269bc92c0cf107230217da8e0e9",
+      "exit_code": 0,
+      "elapsed_seconds": 6.89,
+      "argv": [
+        "lake",
+        "build",
+        "--fail-fast"
+      ],
+      "started_utc": "2026-12-04T21:20:14.155283+00:00",
+      "state": "finished"
+    }
+  ],
+  "root_build_log": "logs/construction/construction-presubmit-03f02c5.log",
+  "shared_dag_frozen": false,
+  "shared_root_modified": false,
+  "main_theorem_proved": false,
+  "first_open_producer": "TeX 95–174: actual smooth injection TM → M × R^(2n−1), followed by its holonomic realization; later finite H1/H2 construction remains open.",
+  "postpublication_verification": "To be recorded after CAS publication; no future result asserted."
+}

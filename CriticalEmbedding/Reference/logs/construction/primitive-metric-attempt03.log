@@ -1,0 +1,119 @@
+{"cwd": "/workspace/scratch/27f9528f6c29/snapshot", "argv": ["lake", "build", "CriticalEmbedding.Reference.PrimitiveMetricIdentity", "--fail-fast"], "LEAN_NUM_THREADS": "1", "runtime": "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin", "start_utc": "2026-12-04T20:16:39.253384+00:00", "reference_source_blobs_at_start": {"CriticalEmbedding/Reference/Checks/ContinuationAxioms.lean": "6f12d8d1b0dbb5d31de9e4066eb3dbd132d9d276", "CriticalEmbedding/Reference/Checks/Estimates.lean": "63795a8e2d9ea57f911d2860fd2cbf5088276435", "CriticalEmbedding/Reference/Checks/Inventory.lean": "6f67cba625ebb7ce3bbd0c3989e18013047b3006", "CriticalEmbedding/Reference/GraphEstimates.lean": "492dc761275dc5b849ed1a353917d4e5d4e5e331", "CriticalEmbedding/Reference/GraphSeed.lean": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec", "CriticalEmbedding/Reference/HeightCharts.lean": "74383e6cbc319d8ccb5ccc81274b66acbae66451", "CriticalEmbedding/Reference/HeightPathControl.lean": "02f837a2ceb72818ff3dec1d3b9a3833ee3f7e91", "CriticalEmbedding/Reference/HeightStability.lean": "7f5720a8cd48776cc827ca07e6c99bbc865689a2", "CriticalEmbedding/Reference/InterfaceDraft.lean": "f87322759b8bb5121523bdc574a8dde7fd214a33", "CriticalEmbedding/Reference/MetricReserve.lean": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9", "CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean": "dcd716a5b7ece28bccd99416abe4765c50ecc444", "CriticalEmbedding/Reference/ReuseChecks.lean": "45b7d5cb898ac852b2c6e269dd55a26217c7daae"}}
+⚠ [2565/2638] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2638] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2638/2638] Building CriticalEmbedding.Reference.PrimitiveMetricIdentity (5.7s)
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/27f9528f6c29/snapshot/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean -o /workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean/CriticalEmbedding/Reference/PrimitiveMetricIdentity.olean -i /workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean/CriticalEmbedding/Reference/PrimitiveMetricIdentity.ilean -c /workspace/scratch/27f9528f6c29/snapshot/.lake/build/ir/CriticalEmbedding/Reference/PrimitiveMetricIdentity.c --setup /workspace/scratch/27f9528f6c29/snapshot/.lake/build/ir/CriticalEmbedding/Reference/PrimitiveMetricIdentity.setup.json --json
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean:83:39: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean:83:43: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean:83:43: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+error: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean:123:44: unsolved goals
+n m : ℕ
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace (E n) M
+freq : ℝ
+hfreq : freq ≠ 0
+P : M → E m
+a φ : M → ℝ
+e₁ e₂ : M → E m
+x : M
+hP : MDiffAt P x
+ha : MDiffAt a x
+hφ : MDiffAt φ x
+he₁ : MDiffAt e₁ x
+he₂ : MDiffAt e₂ x
+h₁ : inner ℝ (e₁ x) (e₁ x) = 1
+h₂ : inner ℝ (e₂ x) (e₂ x) = 1
+h₁₂ : inner ℝ (e₁ x) (e₂ x) = 0
+hn₁ : ∀ (v : TangentSpace 𝓘(ℝ, E n) x), inner ℝ ((d% P x) v) (e₁ x) = 0
+hn₂ : ∀ (v : TangentSpace 𝓘(ℝ, E n) x), inner ℝ ((d% P x) v) (e₂ x) = 0
+v w : TangentSpace 𝓘(ℝ, E n) x
+T : E m := primitiveTangent (freq * φ x) (e₁ x) (e₂ x)
+ξ : TangentSpace 𝓘(ℝ, E n) x →L[ℝ] ℝ := d% φ x
+J : TangentSpace 𝓘(ℝ, E n) x → E m := fun z => (d% P x) z + (a x * ξ z) • T
+B : TangentSpace 𝓘(ℝ, E n) x → E m := primitiveRemainder freq a φ e₁ e₂ x
+D : TangentSpace 𝓘(ℝ, E n) x →L[ℝ] E m := d% P x
+hT : inner ℝ (primitiveTangent (freq * φ x) (e₁ x) (e₂ x)) (primitiveTangent (freq * φ x) (e₁ x) (e₂ x)) = 1
+z : TangentSpace 𝓘(ℝ, E n) x
+⊢ -inner ℝ ((d% P x) z) (Real.sin (freq * φ x) • e₁ x) + inner ℝ ((d% P x) z) (Real.cos (freq * φ x) • e₂ x) = 0
+info: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean:130:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean:126:80: unsolved goals
+n m : ℕ
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace (E n) M
+freq : ℝ
+hfreq : freq ≠ 0
+P : M → E m
+a φ : M → ℝ
+e₁ e₂ : M → E m
+x : M
+hP : MDiffAt P x
+ha : MDiffAt a x
+hφ : MDiffAt φ x
+he₁ : MDiffAt e₁ x
+he₂ : MDiffAt e₂ x
+h₁ : inner ℝ (e₁ x) (e₁ x) = 1
+h₂ : inner ℝ (e₂ x) (e₂ x) = 1
+h₁₂ : inner ℝ (e₁ x) (e₂ x) = 0
+hn₁ : ∀ (v : TangentSpace 𝓘(ℝ, E n) x), inner ℝ ((d% P x) v) (e₁ x) = 0
+hn₂ : ∀ (v : TangentSpace 𝓘(ℝ, E n) x), inner ℝ ((d% P x) v) (e₂ x) = 0
+v w : TangentSpace 𝓘(ℝ, E n) x
+T : E m := primitiveTangent (freq * φ x) (e₁ x) (e₂ x)
+ξ : TangentSpace 𝓘(ℝ, E n) x →L[ℝ] ℝ := d% φ x
+J : TangentSpace 𝓘(ℝ, E n) x → E m := fun z => (d% P x) z + (a x * ξ z) • T
+B : TangentSpace 𝓘(ℝ, E n) x → E m := primitiveRemainder freq a φ e₁ e₂ x
+D : TangentSpace 𝓘(ℝ, E n) x →L[ℝ] E m := d% P x
+hT : inner ℝ (primitiveTangent (freq * φ x) (e₁ x) (e₂ x)) (primitiveTangent (freq * φ x) (e₁ x) (e₂ x)) = 1
+hnormal : ∀ (z : TangentSpace 𝓘(ℝ, E n) x), inner ℝ (D z) T = 0
+hnormal' : ∀ (z : TangentSpace 𝓘(ℝ, E n) x), inner ℝ T (D z) = 0
+⊢ inner ℝ (D v) (D w) + a x ^ 2 * ξ v * ξ w * inner ℝ T T = inner ℝ (D v) (D w) + a x ^ 2 * ξ v * ξ w
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean:124:51: This simp argument is unused:
+  hn₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [D, T, primitiveTangent, inner_add_right, hn₂]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean:124:56: This simp argument is unused:
+  hn₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [D, T, primitiveTangent, inner_add_right, hn₁]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean:129:25: This simp argument is unused:
+  hT
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hnormal, hnormal']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Some required targets logged failures:
+- CriticalEmbedding.Reference.PrimitiveMetricIdentity
+error: build failed
+
+EXIT_CODE=1
+ELAPSED_SECONDS=10.98

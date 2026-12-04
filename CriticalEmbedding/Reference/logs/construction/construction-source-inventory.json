@@ -1,0 +1,276 @@
+[
+  {
+    "path": "CriticalEmbedding/Reference/HeightExistence.lean",
+    "sha": "ef5f794c157b91e98190574eacbd6f6c70e4060a",
+    "public_declarations": [
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.ae_linear_projection_avoids_family"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.exists_linear_height_projection"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.heightExists_of_compact"
+      }
+    ]
+  },
+  {
+    "path": "CriticalEmbedding/Reference/ReferenceSeed.lean",
+    "sha": "2c7857d2d1851586ba991c1327d3721da64389a1",
+    "public_declarations": [
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.injective_mfderiv_referenceGraph"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.heightMargins_referenceGraph"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.exists_strictly_short_reference_graph"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.exists_strictly_short_reference_with_height"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.reserved_height_metric_at_smaller_scale"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.exists_height_metric_scale_cap"
+      }
+    ]
+  },
+  {
+    "path": "CriticalEmbedding/Reference/CriticalSeed.lean",
+    "sha": "084f8617de1b8f2c59991488bc188a5de1175c8a",
+    "public_declarations": [
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.inducedMetric_linear_isometry"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.injective_mfderiv_linear_isometry"
+      },
+      {
+        "kind": "def",
+        "name": "CriticalEmbedding.Reference.criticalGraphCoordinates"
+      },
+      {
+        "kind": "def",
+        "name": "CriticalEmbedding.Reference.criticalHeightReadout"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.criticalHeightReadout_norm_le"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.criticalHeightReadout_graph"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.exists_strictly_short_critical_embedding_of_horizontalStart"
+      }
+    ]
+  },
+  {
+    "path": "CriticalEmbedding/Reference/FiniteChartReserves.lean",
+    "sha": "09de3c3f39b1b7582edf2f35d5d9496943f741c6",
+    "public_declarations": [
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.contDiffOn_height_in_chart"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.exists_compact_chart_jet_bound"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.exists_finite_chart_jet_bound"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.fixed_referenceGraph_has_all_finite_chart_bounds"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.exists_height_scale_for_finite_charts"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.exists_height_metric_with_finite_chart_reserves"
+      }
+    ]
+  },
+  {
+    "path": "CriticalEmbedding/Reference/NormalGraphBounds.lean",
+    "sha": "3b97648fa0add6e988c94ba7abba897fc75dbe70",
+    "public_declarations": [
+      {
+        "kind": "def",
+        "name": "CriticalEmbedding.Reference.graphTangentLift"
+      },
+      {
+        "kind": "def",
+        "name": "CriticalEmbedding.Reference.graphTangentPlane"
+      },
+      {
+        "kind": "def",
+        "name": "CriticalEmbedding.Reference.graphVerticalNormal"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.vertical_to_graph_norm_sq"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.graphVerticalNormal_norm_sq_isLeast"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.graphVerticalNormal_lower"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.graphVerticalNormal_injective"
+      },
+      {
+        "kind": "def",
+        "name": "CriticalEmbedding.Reference.graphNormalColumns"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.graphNormalColumns_linearIndependent"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.graphNormalColumns_polar"
+      },
+      {
+        "kind": "def",
+        "name": "CriticalEmbedding.Reference.slopeOfHorizontalInjection"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.graphTangentPlane_eq_range_of_components"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.graphTangentPlane_referenceGraph"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.inner_graphVerticalNormal_of_normal"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.normal_orthogonal_to_vertical_iff"
+      }
+    ]
+  },
+  {
+    "path": "CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean",
+    "sha": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5",
+    "public_declarations": [
+      {
+        "kind": "def",
+        "name": "CriticalEmbedding.Reference.primitiveCircle"
+      },
+      {
+        "kind": "def",
+        "name": "CriticalEmbedding.Reference.primitiveTangent"
+      },
+      {
+        "kind": "def",
+        "name": "CriticalEmbedding.Reference.primitiveCorrection"
+      },
+      {
+        "kind": "def",
+        "name": "CriticalEmbedding.Reference.primitiveRemainder"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.mvfderiv_primitiveCorrection"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.primitive_circle_frame_unit"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.inducedMetric_primitiveCorrection"
+      },
+      {
+        "kind": "def",
+        "name": "CriticalEmbedding.Reference.primitiveRemainderBound"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.primitiveRemainder_norm_le"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.primitiveCorrection_norm_bounds"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.eventually_primitiveCorrection_estimates"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.exists_bound_mvfderiv_on_compact"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.primitiveCorrection_eventually_zero_of_notMem_tsupport"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.contMDiff_primitiveCorrection_of_tsupport"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.primitiveCorrection_outside_tsupport"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.eventually_primitiveCorrection_of_compact_support"
+      }
+    ]
+  },
+  {
+    "path": "CriticalEmbedding/Reference/NearbyPlanePolar.lean",
+    "sha": "25ad840a1ca478945eac4520afcdf3013a4d8a87",
+    "public_declarations": [
+      {
+        "kind": "def",
+        "name": "CriticalEmbedding.Reference.planeProjection"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.nearby_planeProjection_lower"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.nearby_planeProjection_injective"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.nearby_starProjection_injective_on_plane"
+      },
+      {
+        "kind": "theorem",
+        "name": "CriticalEmbedding.Reference.nearby_planeProjection_bijective"
+      }
+    ]
+  }
+]

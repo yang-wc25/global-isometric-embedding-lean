@@ -1,0 +1,250 @@
+{"cwd": "/workspace/scratch/27f9528f6c29/snapshot", "argv": ["lake", "build", "CriticalEmbedding.Reference.Checks.ConstructionBatchAxioms", "--fail-fast"], "LEAN_NUM_THREADS": "1", "runtime": "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin", "start_utc": "2026-12-04T21:14:15.927160+00:00", "reference_source_blobs_at_start": {"CriticalEmbedding/Reference/Checks/ConstructionAxioms.lean": "e5189314b4b0f3f872d8be1d3225aeecc43f525b", "CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean": "f1e56d11d46d83bcaa0d94ea998db14277e42ca4", "CriticalEmbedding/Reference/Checks/ContinuationAxioms.lean": "6f12d8d1b0dbb5d31de9e4066eb3dbd132d9d276", "CriticalEmbedding/Reference/Checks/Estimates.lean": "63795a8e2d9ea57f911d2860fd2cbf5088276435", "CriticalEmbedding/Reference/Checks/Inventory.lean": "6f67cba625ebb7ce3bbd0c3989e18013047b3006", "CriticalEmbedding/Reference/CompactMetricCone.lean": "3e646efa804abe6b7cc93f89fae9e4d6f8a49f5f", "CriticalEmbedding/Reference/CriticalSeed.lean": "084f8617de1b8f2c59991488bc188a5de1175c8a", "CriticalEmbedding/Reference/FiniteChartReserves.lean": "09de3c3f39b1b7582edf2f35d5d9496943f741c6", "CriticalEmbedding/Reference/GlobalChartReserves.lean": "3b87e82cef9a44472e47e5e3d27471650335604a", "CriticalEmbedding/Reference/GraphEstimates.lean": "492dc761275dc5b849ed1a353917d4e5d4e5e331", "CriticalEmbedding/Reference/GraphSeed.lean": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec", "CriticalEmbedding/Reference/HeightCharts.lean": "74383e6cbc319d8ccb5ccc81274b66acbae66451", "CriticalEmbedding/Reference/HeightExistence.lean": "ef5f794c157b91e98190574eacbd6f6c70e4060a", "CriticalEmbedding/Reference/HeightOnlySeed.lean": "615fcda7b99ce5ab045653e378a221d4391c75b6", "CriticalEmbedding/Reference/HeightPathControl.lean": "02f837a2ceb72818ff3dec1d3b9a3833ee3f7e91", "CriticalEmbedding/Reference/HeightStability.lean": "7f5720a8cd48776cc827ca07e6c99bbc865689a2", "CriticalEmbedding/Reference/HorizontalHolonomic.lean": "474bd24752e663d0916a7583aaffd2c80bf9c697", "CriticalEmbedding/Reference/HorizontalProjection.lean": "990cd416e3cffdbaf397a0688ee168470ca63933", "CriticalEmbedding/Reference/InterfaceDraft.lean": "f87322759b8bb5121523bdc574a8dde7fd214a33", "CriticalEmbedding/Reference/LocalNormalPairs.lean": "5053051e7be2cdedb5f213435b2fff2200f38432", "CriticalEmbedding/Reference/MetricChartRecipes.lean": "2e5edfe266f0acf0390e6b94ce38cafb53e87023", "CriticalEmbedding/Reference/MetricReserve.lean": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9", "CriticalEmbedding/Reference/NearbyPlanePolar.lean": "25ad840a1ca478945eac4520afcdf3013a4d8a87", "CriticalEmbedding/Reference/NormalGraphBounds.lean": "3b97648fa0add6e988c94ba7abba897fc75dbe70", "CriticalEmbedding/Reference/NormalGraphFrame.lean": "57e49272aeab1ccdd9ace6b908db905cd6f3e9b2", "CriticalEmbedding/Reference/NormalPlanePolarCoordinates.lean": "9cf48325d1f724a767a58dfbcd44e9547b1de358", "CriticalEmbedding/Reference/NormalPlanePolarFactor.lean": "a195e462c06bc2cf679772059be49fcb143920b8", "CriticalEmbedding/Reference/NormalizedConeBounds.lean": "2a57775fffb0564fa8c27c2bd5c6f667ec7e3ea3", "CriticalEmbedding/Reference/PositiveConeCompact.lean": "0ed6035ded3ed6ff72d6ad19c394b82c740944ef", "CriticalEmbedding/Reference/PositiveConeCompactBounds.lean": "51c34eecf7679a2e4b40b68ed14bf8ae4fbb995b", "CriticalEmbedding/Reference/PositiveSquareFormula.lean": "88fafbd9e82b427d2feb84bafd9131e65353e5df", "CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5", "CriticalEmbedding/Reference/ReferenceSeed.lean": "2c7857d2d1851586ba991c1327d3721da64389a1", "CriticalEmbedding/Reference/ReflectionPlaneTransport.lean": "4eb2f2ff4b50296b3240f8dbecff3e52ae6f7db0", "CriticalEmbedding/Reference/ReuseChecks.lean": "45b7d5cb898ac852b2c6e269dd55a26217c7daae", "CriticalEmbedding/Reference/SourceSquarePartition.lean": "c54398ac35a04a33c7e601245b3dbcd654c10b55", "CriticalEmbedding/Reference/SquareFormulaGluing.lean": "46e9ed860f03c24cb66e115f0ad472d3bf79a386", "CriticalEmbedding/Reference/SquareRecipeBounds.lean": "3a73d8a66d76a4c0888fb978f6a34b4f96f5ecdd", "CriticalEmbedding/Reference/SupportedPhase.lean": "f4d7e784daa435aa32def291eaae04b852210271", "CriticalEmbedding/Reference/UniformSquareDictionary.lean": "b0b21d30283aa8c792dda9894c42b23b50c72b3e"}}
+⚠ [2564/2602] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2666] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2734/2777] Replayed GlobalEmbedding.Paper.RegularLevelLocalGraph
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2752/2777] Replayed GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean:37:0: 'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2753/2777] Replayed GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean:78:0: 'GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2754/2777] Replayed GlobalEmbedding.Paper.AvoidanceManifoldChartRank
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean:74:0: 'GlobalEmbedding.Paper.avoidance_manifold_chart_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2755/2777] Replayed GlobalEmbedding.Paper.AvoidanceManifoldLocalNull
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldLocalNull.lean:68:0: 'GlobalEmbedding.Paper.avoidance_manifold_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2756/2777] Replayed GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2757/2777] Replayed GlobalEmbedding.Targets.FiniteParameterAvoidance
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean:201:0: 'GlobalEmbedding.Paper.finite_parameter_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean:202:0: 'GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2914/2961] Replayed CriticalEmbedding.Reference.HeightExistence
+warning: CriticalEmbedding/Reference/HeightExistence.lean: imports `Mathlib.Geometry.Manifold.WhitneyEmbedding` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightExistence.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightExistence.lean: imports `Mathlib.Analysis.LocallyConvex.SeparatingDual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2915/2961] Replayed CriticalEmbedding.Reference.GraphSeed
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Analysis.InnerProductSpace.ProdL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2916/2961] Replayed CriticalEmbedding.Reference.GraphEstimates
+warning: CriticalEmbedding/Reference/GraphEstimates.lean: imports `Mathlib.Analysis.Normed.Group.Bounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2917/2961] Replayed CriticalEmbedding.Reference.Checks.Inventory
+info: CriticalEmbedding/Reference/Checks/Inventory.lean:29:0: 'CriticalEmbedding.Reference.Phase1Check.reference_inventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2960/3026] Replayed CriticalEmbedding.Reference.HeightCharts
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Topology.MetricSpace.Antilipschitz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Geometry.Manifold.Riemannian.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2961/3026] Replayed CriticalEmbedding.Reference.HeightStability
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Analysis.Normed.Group.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Topology.Separation.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2962/3026] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2969/3026] Replayed CriticalEmbedding.Reference.MetricReserve
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Analysis.LocallyConvex.Bounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2970/3026] Replayed CriticalEmbedding.Reference.ReferenceSeed
+warning: CriticalEmbedding/Reference/ReferenceSeed.lean:115:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2971/3026] Replayed CriticalEmbedding.Reference.CriticalSeed
+warning: CriticalEmbedding/Reference/CriticalSeed.lean:92:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2972/3026] Replayed CriticalEmbedding.Reference.FiniteChartReserves
+warning: CriticalEmbedding/Reference/FiniteChartReserves.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/FiniteChartReserves.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2973/3026] Replayed CriticalEmbedding.Reference.Checks.Estimates
+warning: CriticalEmbedding/Reference/Checks/Estimates.lean: imports `Mathlib.Analysis.Normed.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/Checks/Estimates.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Reference/Checks/Estimates.lean:54:0: 'CriticalEmbedding.Reference.Phase1Check.stable_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/Estimates.lean:55:0: 'CriticalEmbedding.Reference.Phase1Check.endpoint_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/Estimates.lean:56:0: 'CriticalEmbedding.Reference.Phase1Check.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3185/3192] Replayed GlobalEmbedding.Paper.PositiveRootOrthonormalization
+warning: src/Foundations/GlobalEmbedding/Paper/PositiveRootOrthonormalization.lean: imports `Mathlib.Analysis.InnerProductSpace.GramMatrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/PositiveRootOrthonormalization.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/PositiveRootOrthonormalization.lean:77:0: 'GlobalEmbedding.Paper.positive_root_orthonormalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3186/3192] Replayed CriticalEmbedding.Reference.NormalGraphBounds
+warning: CriticalEmbedding/Reference/NormalGraphBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3190/3192] Replayed CriticalEmbedding.Reference.PrimitiveMetricIdentity
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3191/3192] Replayed CriticalEmbedding.Reference.NearbyPlanePolar
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/NearbyPlanePolar.lean:23:6: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+ℹ [3192/3192] Built CriticalEmbedding.Reference.Checks.ConstructionBatchAxioms (15s)
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:11:0: 'CriticalEmbedding.Reference.ae_linear_projection_avoids_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:12:0: 'CriticalEmbedding.Reference.exists_linear_height_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:13:0: 'CriticalEmbedding.Reference.heightExists_of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:14:0: 'CriticalEmbedding.Reference.injective_mfderiv_referenceGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:15:0: 'CriticalEmbedding.Reference.heightMargins_referenceGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:16:0: 'CriticalEmbedding.Reference.exists_strictly_short_reference_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:17:0: 'CriticalEmbedding.Reference.exists_strictly_short_reference_with_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:18:0: 'CriticalEmbedding.Reference.reserved_height_metric_at_smaller_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:19:0: 'CriticalEmbedding.Reference.exists_height_metric_scale_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:20:0: 'CriticalEmbedding.Reference.inducedMetric_linear_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:21:0: 'CriticalEmbedding.Reference.injective_mfderiv_linear_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:22:0: 'CriticalEmbedding.Reference.criticalGraphCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:23:0: 'CriticalEmbedding.Reference.criticalHeightReadout' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:24:0: 'CriticalEmbedding.Reference.criticalHeightReadout_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:25:0: 'CriticalEmbedding.Reference.criticalHeightReadout_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:26:0: 'CriticalEmbedding.Reference.exists_strictly_short_critical_embedding_of_horizontalStart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:27:0: 'CriticalEmbedding.Reference.contDiffOn_height_in_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:28:0: 'CriticalEmbedding.Reference.exists_compact_chart_jet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:29:0: 'CriticalEmbedding.Reference.exists_finite_chart_jet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:30:0: 'CriticalEmbedding.Reference.fixed_referenceGraph_has_all_finite_chart_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:31:0: 'CriticalEmbedding.Reference.exists_height_scale_for_finite_charts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:32:0: 'CriticalEmbedding.Reference.exists_height_metric_with_finite_chart_reserves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:33:0: 'CriticalEmbedding.Reference.graphTangentLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:34:0: 'CriticalEmbedding.Reference.graphTangentPlane' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:35:0: 'CriticalEmbedding.Reference.graphVerticalNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:36:0: 'CriticalEmbedding.Reference.vertical_to_graph_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:37:0: 'CriticalEmbedding.Reference.graphVerticalNormal_norm_sq_isLeast' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:38:0: 'CriticalEmbedding.Reference.graphVerticalNormal_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:39:0: 'CriticalEmbedding.Reference.graphVerticalNormal_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:40:0: 'CriticalEmbedding.Reference.graphNormalColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:41:0: 'CriticalEmbedding.Reference.graphNormalColumns_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:42:0: 'CriticalEmbedding.Reference.graphNormalColumns_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:43:0: 'CriticalEmbedding.Reference.slopeOfHorizontalInjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:44:0: 'CriticalEmbedding.Reference.graphTangentPlane_eq_range_of_components' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:45:0: 'CriticalEmbedding.Reference.graphTangentPlane_referenceGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:46:0: 'CriticalEmbedding.Reference.inner_graphVerticalNormal_of_normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:47:0: 'CriticalEmbedding.Reference.normal_orthogonal_to_vertical_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:48:0: 'CriticalEmbedding.Reference.primitiveCircle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:49:0: 'CriticalEmbedding.Reference.primitiveTangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:50:0: 'CriticalEmbedding.Reference.primitiveCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:51:0: 'CriticalEmbedding.Reference.primitiveRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:52:0: 'CriticalEmbedding.Reference.mvfderiv_primitiveCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:53:0: 'CriticalEmbedding.Reference.primitive_circle_frame_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:54:0: 'CriticalEmbedding.Reference.inducedMetric_primitiveCorrection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:55:0: 'CriticalEmbedding.Reference.primitiveRemainderBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:56:0: 'CriticalEmbedding.Reference.primitiveRemainder_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:57:0: 'CriticalEmbedding.Reference.primitiveCorrection_norm_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:58:0: 'CriticalEmbedding.Reference.eventually_primitiveCorrection_estimates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:59:0: 'CriticalEmbedding.Reference.exists_bound_mvfderiv_on_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:60:0: 'CriticalEmbedding.Reference.primitiveCorrection_eventually_zero_of_notMem_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:61:0: 'CriticalEmbedding.Reference.contMDiff_primitiveCorrection_of_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:62:0: 'CriticalEmbedding.Reference.primitiveCorrection_outside_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:63:0: 'CriticalEmbedding.Reference.eventually_primitiveCorrection_of_compact_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:64:0: 'CriticalEmbedding.Reference.planeProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:65:0: 'CriticalEmbedding.Reference.nearby_planeProjection_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:66:0: 'CriticalEmbedding.Reference.nearby_planeProjection_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:67:0: 'CriticalEmbedding.Reference.nearby_starProjection_injective_on_plane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Reference/Checks/ConstructionBatchAxioms.lean:68:0: 'CriticalEmbedding.Reference.nearby_planeProjection_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3192 jobs).
+
+EXIT_CODE=0
+ELAPSED_SECONDS=22.69

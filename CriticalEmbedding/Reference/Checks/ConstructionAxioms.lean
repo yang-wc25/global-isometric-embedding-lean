@@ -1,0 +1,45 @@
+import CriticalEmbedding.Reference.HeightExistence
+import CriticalEmbedding.Reference.ReferenceSeed
+import CriticalEmbedding.Reference.CriticalSeed
+import CriticalEmbedding.Reference.FiniteChartReserves
+import CriticalEmbedding.Reference.NormalGraphBounds
+
+/-! Kernel axiom closure for the stable construction batch. Not imported by the public entry. -/
+
+#print axioms CriticalEmbedding.Reference.ae_linear_projection_avoids_family
+#print axioms CriticalEmbedding.Reference.exists_linear_height_projection
+#print axioms CriticalEmbedding.Reference.heightExists_of_compact
+#print axioms CriticalEmbedding.Reference.injective_mfderiv_referenceGraph
+#print axioms CriticalEmbedding.Reference.heightMargins_referenceGraph
+#print axioms CriticalEmbedding.Reference.exists_strictly_short_reference_graph
+#print axioms CriticalEmbedding.Reference.exists_strictly_short_reference_with_height
+#print axioms CriticalEmbedding.Reference.reserved_height_metric_at_smaller_scale
+#print axioms CriticalEmbedding.Reference.exists_height_metric_scale_cap
+#print axioms CriticalEmbedding.Reference.inducedMetric_linear_isometry
+#print axioms CriticalEmbedding.Reference.injective_mfderiv_linear_isometry
+#print axioms CriticalEmbedding.Reference.criticalGraphCoordinates
+#print axioms CriticalEmbedding.Reference.criticalHeightReadout
+#print axioms CriticalEmbedding.Reference.criticalHeightReadout_norm_le
+#print axioms CriticalEmbedding.Reference.criticalHeightReadout_graph
+#print axioms CriticalEmbedding.Reference.exists_strictly_short_critical_embedding_of_horizontalStart
+#print axioms CriticalEmbedding.Reference.contDiffOn_height_in_chart
+#print axioms CriticalEmbedding.Reference.exists_compact_chart_jet_bound
+#print axioms CriticalEmbedding.Reference.exists_finite_chart_jet_bound
+#print axioms CriticalEmbedding.Reference.fixed_referenceGraph_has_all_finite_chart_bounds
+#print axioms CriticalEmbedding.Reference.exists_height_scale_for_finite_charts
+#print axioms CriticalEmbedding.Reference.exists_height_metric_with_finite_chart_reserves
+#print axioms CriticalEmbedding.Reference.graphTangentLift
+#print axioms CriticalEmbedding.Reference.graphTangentPlane
+#print axioms CriticalEmbedding.Reference.graphVerticalNormal
+#print axioms CriticalEmbedding.Reference.vertical_to_graph_norm_sq
+#print axioms CriticalEmbedding.Reference.graphVerticalNormal_norm_sq_isLeast
+#print axioms CriticalEmbedding.Reference.graphVerticalNormal_lower
+#print axioms CriticalEmbedding.Reference.graphVerticalNormal_injective
+#print axioms CriticalEmbedding.Reference.graphNormalColumns
+#print axioms CriticalEmbedding.Reference.graphNormalColumns_linearIndependent
+#print axioms CriticalEmbedding.Reference.graphNormalColumns_polar
+#print axioms CriticalEmbedding.Reference.slopeOfHorizontalInjection
+#print axioms CriticalEmbedding.Reference.graphTangentPlane_eq_range_of_components
+#print axioms CriticalEmbedding.Reference.graphTangentPlane_referenceGraph
+#print axioms CriticalEmbedding.Reference.inner_graphVerticalNormal_of_normal
+#print axioms CriticalEmbedding.Reference.normal_orthogonal_to_vertical_iff

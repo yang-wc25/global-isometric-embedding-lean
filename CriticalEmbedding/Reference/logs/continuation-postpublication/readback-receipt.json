@@ -1,0 +1,273 @@
+{
+  "commit": "63c2e913b473876c1bbf22be22d35852e18e70cf",
+  "parent": "2734904cf1c66bfe4403bc1f542aadd75517e29f",
+  "expected_sha": "2734904cf1c66bfe4403bc1f542aadd75517e29f",
+  "force": false,
+  "files": [
+    {
+      "path": "CriticalEmbedding/Reference/HeightStability.lean",
+      "git_blob_sha": "7f5720a8cd48776cc827ca07e6c99bbc865689a2",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/HeightCharts.lean",
+      "git_blob_sha": "74383e6cbc319d8ccb5ccc81274b66acbae66451",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/MetricReserve.lean",
+      "git_blob_sha": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/GraphSeed.lean",
+      "git_blob_sha": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/GraphEstimates.lean",
+      "git_blob_sha": "492dc761275dc5b849ed1a353917d4e5d4e5e331",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/HeightPathControl.lean",
+      "git_blob_sha": "02f837a2ceb72818ff3dec1d3b9a3833ee3f7e91",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/Checks/ContinuationAxioms.lean",
+      "git_blob_sha": "6f12d8d1b0dbb5d31de9e4066eb3dbd132d9d276",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/README.md",
+      "git_blob_sha": "6b083a34b7e08dc0cc6a36b209385517fdaaff57",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/CONTINUATION.md",
+      "git_blob_sha": "3617a765507a366b8fb3ce24c025c0a7973fa18f",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/continuation-axioms-build.log",
+      "git_blob_sha": "ca1b1c4d0c18827858e4030b0f4f035d6ba85415",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/continuation-axioms-receipt.json",
+      "git_blob_sha": "dacb11ffeaed148cae1e4963a2673a7a102f3a06",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/continuation-presubmit-build.log",
+      "git_blob_sha": "d05abf582579607816c254536cc6747d018629ab",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/continuation-root-build.log",
+      "git_blob_sha": "c77f93cc160a97619eac5ea10d811cdebcb91590",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/continuation-source-inventory.json",
+      "git_blob_sha": "4cd6da8c201a316d843826ea75f9f185c5182bb3",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-estimates-attempt01.log",
+      "git_blob_sha": "b47b920085e1bd9d2ed0f4060fde4b778e3c0135",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-estimates-attempt02.log",
+      "git_blob_sha": "42b4f58c94d223a7cbcd52254002f9c0ce0519ae",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-seed-attempt01.log",
+      "git_blob_sha": "e00997df00fd8294e2cf79b78494695a87ea41ba",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-seed-attempt02.log",
+      "git_blob_sha": "4acbeafdc16b04007bbe93c0218bdd93f1e2e488",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-seed-attempt03.log",
+      "git_blob_sha": "77a5282fe675b546e351d4788d734f12ab11bb4f",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-seed-attempt04.log",
+      "git_blob_sha": "4bfef235dbf96f9e79ee4a7c1d23b4be2fd061e4",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-seed-attempt05.log",
+      "git_blob_sha": "7356e471bc3fe2e1a4ca7baafc12409d14aaa515",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt01.log",
+      "git_blob_sha": "b12facf588aa1f943e23f206f29796688105ac08",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt02.log",
+      "git_blob_sha": "9cc1084971478c5793ac78a1ce2036f681019fbf",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt03.log",
+      "git_blob_sha": "9f0a00faf8a7ffc871c9eaff1d8730a939b317c5",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt04.log",
+      "git_blob_sha": "29bc334f5a65a1ab6ec139bf8714a950b887b1df",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt05.log",
+      "git_blob_sha": "d839c4f3fc3252ddf03936ac97eec6c464b0106f",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt06.log",
+      "git_blob_sha": "d11ae5d0e71e83df549a66b4ae68871c94a3e0fa",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt07.log",
+      "git_blob_sha": "f6bed4da36c001cee4129855fb4edb10dc4aa5a5",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt08.log",
+      "git_blob_sha": "e127d8345f7bff5f555e3efae18e33d78e805d2a",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt09.log",
+      "git_blob_sha": "65801c8e74314878f91fd110ee362c1ebad99270",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-axioms.log",
+      "git_blob_sha": "96da09e591d16541f5feda8139fd5ac2a9115f7f",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-attempt01.log",
+      "git_blob_sha": "d0dc28034e67e15205f1fffdc6b0255bd2df8f35",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-attempt02.log",
+      "git_blob_sha": "3c88206980f87b723f8b0b409f1c6fab2a646f6e",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-attempt03.log",
+      "git_blob_sha": "b7dc0cbbd9822d22ede2dbafbe067f3e34e9cd44",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-attempt04.log",
+      "git_blob_sha": "7680d992d634bf956d40e3567a50185cd98e32c8",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-attempt05.log",
+      "git_blob_sha": "fa1dcc5cc4d9ac61da3a7699a2774f565e4aa96a",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-axioms.log",
+      "git_blob_sha": "61687097e353aa3e16dd587580462b1883803200",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-finalbuild.log",
+      "git_blob_sha": "9d466b895ba8effbe92546e79a6e9070dd6adda8",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-stability-attempt01.log",
+      "git_blob_sha": "fa3f317e5d9701901dae7b45a1f5e23301570a02",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-stability-attempt02.log",
+      "git_blob_sha": "5230adf0aab0917d56d8bf6dc3c4657e271a1a83",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-stability-axioms.log",
+      "git_blob_sha": "1844f83757011b19954348671fe20bbfea01cbc4",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-stability-finalbuild.log",
+      "git_blob_sha": "bbe27e345607602bcc27d4d8b5aa09bd1e31d605",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt01.log",
+      "git_blob_sha": "45c910b670489c8b76829f70b6edf8721092e225",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt02.log",
+      "git_blob_sha": "0b958320fbc9ff7b62a18202e3220e0945b87cc4",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt03.log",
+      "git_blob_sha": "f69614536b121bc09fd710a790f99806d01acf4f",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt04.log",
+      "git_blob_sha": "4cccb221bbbf06c96e95ee7c48ef24fcb35847e3",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt05.log",
+      "git_blob_sha": "52fbbaff762b3a70bdd5ef37937afb046e71d0e9",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt06.log",
+      "git_blob_sha": "aaabcafbf0b7f7e0bc255a05da1930cccb1605b5",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt07.log",
+      "git_blob_sha": "8231b8f90c1170f3fac3be0b178ec2478e3ef3cd",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt08.log",
+      "git_blob_sha": "f4d4001e663f58825ea6b2c4856e94cd39eb5f56",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-axioms.log",
+      "git_blob_sha": "b3e0f0d85280de8508e7adbd914b4e8fdcadaf6c",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/recovered-dependency-sources.json",
+      "git_blob_sha": "dbb1fa2239a215441de31716f15f3981e707e73a",
+      "readback_identical": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/continuation-validation.json",
+      "git_blob_sha": "0276bd9baebfc99dcd956c0be0120de2c857c648",
+      "readback_identical": true
+    }
+  ]
+}

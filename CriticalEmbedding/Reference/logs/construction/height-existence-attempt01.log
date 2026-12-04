@@ -1,0 +1,199 @@
+{"cwd": "/workspace/scratch/27f9528f6c29/snapshot", "argv": ["lake", "build", "CriticalEmbedding.Reference.HeightExistence", "--fail-fast"], "LEAN_NUM_THREADS": "1", "runtime": "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin", "start_utc": "2026-12-04T20:16:50.245263+00:00", "reference_source_blobs_at_start": {"CriticalEmbedding/Reference/Checks/ContinuationAxioms.lean": "6f12d8d1b0dbb5d31de9e4066eb3dbd132d9d276", "CriticalEmbedding/Reference/Checks/Estimates.lean": "63795a8e2d9ea57f911d2860fd2cbf5088276435", "CriticalEmbedding/Reference/Checks/Inventory.lean": "6f67cba625ebb7ce3bbd0c3989e18013047b3006", "CriticalEmbedding/Reference/GraphEstimates.lean": "492dc761275dc5b849ed1a353917d4e5d4e5e331", "CriticalEmbedding/Reference/GraphSeed.lean": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec", "CriticalEmbedding/Reference/HeightCharts.lean": "74383e6cbc319d8ccb5ccc81274b66acbae66451", "CriticalEmbedding/Reference/HeightExistence.lean": "84301d7d98f6eef33a2fc9c9d26ea8f890c9ccaf", "CriticalEmbedding/Reference/HeightPathControl.lean": "02f837a2ceb72818ff3dec1d3b9a3833ee3f7e91", "CriticalEmbedding/Reference/HeightStability.lean": "7f5720a8cd48776cc827ca07e6c99bbc865689a2", "CriticalEmbedding/Reference/InterfaceDraft.lean": "f87322759b8bb5121523bdc574a8dde7fd214a33", "CriticalEmbedding/Reference/MetricReserve.lean": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9", "CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean": "dcd716a5b7ece28bccd99416abe4765c50ecc444", "CriticalEmbedding/Reference/ReuseChecks.lean": "45b7d5cb898ac852b2c6e269dd55a26217c7daae"}}
+⚠ [2564/2620] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2620] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2734/2758] Built GlobalEmbedding.Paper.RegularLevelLocalGraph (3.6s)
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2749/2758] Built GlobalEmbedding.Paper.AvoidanceManifoldChartRank (2.8s)
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean:74:0: 'GlobalEmbedding.Paper.avoidance_manifold_chart_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2753/2758] Built GlobalEmbedding.Paper.AvoidanceCountableLocalNull (2.3s)
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2754/2758] Built GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull (3.0s)
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean:37:0: 'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2755/2759] Built GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull (5.0s)
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean:78:0: 'GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2756/2760] Built GlobalEmbedding.Paper.AvoidanceManifoldLocalNull (4.8s)
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldLocalNull.lean:68:0: 'GlobalEmbedding.Paper.avoidance_manifold_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2758/2769] Built GlobalEmbedding.Targets.FiniteParameterAvoidance (5.1s)
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean:201:0: 'GlobalEmbedding.Paper.finite_parameter_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean:202:0: 'GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2915/2915] Building CriticalEmbedding.Reference.HeightExistence (13s)
+warning: CriticalEmbedding/Reference/HeightExistence.lean: imports `Mathlib.Geometry.Manifold.WhitneyEmbedding` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightExistence.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightExistence.lean: imports `Mathlib.Analysis.LocallyConvex.SeparatingDual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/27f9528f6c29/snapshot/CriticalEmbedding/Reference/HeightExistence.lean -o /workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightExistence.olean -i /workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightExistence.ilean -c /workspace/scratch/27f9528f6c29/snapshot/.lake/build/ir/CriticalEmbedding/Reference/HeightExistence.c --setup /workspace/scratch/27f9528f6c29/snapshot/.lake/build/ir/CriticalEmbedding/Reference/HeightExistence.setup.json --json
+error: CriticalEmbedding/Reference/HeightExistence.lean:57:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv% D (t, y) ∘SL mfderiv% j t
+in the target expression
+  (mfderiv% D (t, y) ∘SL mfderiv% j t) s = w
+
+p k N : ℕ
+V : Type u_1
+Y : Type u_2
+inst✝⁶ : NormedAddCommGroup V
+inst✝⁵ : NormedSpace ℝ V
+inst✝⁴ : FiniteDimensional ℝ V
+inst✝³ : TopologicalSpace Y
+inst✝² : ChartedSpace V Y
+inst✝¹ : IsManifold 𝓘(ℝ, V) ∞ Y
+inst✝ : SecondCountableTopology Y
+e : (Fin p → ℝ) ≃L[ℝ] E N →L[ℝ] Fin k → ℝ
+v : Y → E N
+hv : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, E N) ∞ v
+hdim : Module.finrank ℝ V < k
+D : (Fin p → ℝ) × Y → Fin k → ℝ := fun z => (e z.1) (v z.2)
+R : Set ((Fin p → ℝ) × Y) := {z | v z.2 ≠ 0 ∧ D z = 0}
+I : ModelWithCorners ℝ ((Fin p → ℝ) × V) (ModelProd (Fin p → ℝ) V) := 𝓘(ℝ, Fin p → ℝ).prod 𝓘(ℝ, V)
+hD : ContMDiff I 𝓘(ℝ, Fin k → ℝ) ∞ D
+t : Fin p → ℝ
+y : Y
+hvy : v (t, y).2 ≠ 0
+right✝ : D (t, y) = 0
+j : (Fin p → ℝ) → (Fin p → ℝ) × Y := fun s => (s, y)
+hj : ContMDiff 𝓘(ℝ, Fin p → ℝ) I ∞ j
+L : (Fin p → ℝ) →L[ℝ] Fin k → ℝ := (ContinuousLinearMap.apply ℝ (Fin k → ℝ)) (v y) ∘SL ↑e
+hslice : mfderiv% D (t, y) ∘SL mfderiv% j t = L
+w : TangentSpace 𝓘(ℝ, Fin k → ℝ) (D (t, y))
+φ : StrongDual ℝ (E N)
+hφ : φ (v (t, y).2) = 1
+s : Fin p → ℝ := e.symm (ContinuousLinearMap.smulRight φ w)
+⊢ (mfderiv% D (t, y) ∘SL mfderiv% j t) s = w
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    instModuleTangentSpace 𝓘(ℝ, Fin p → ℝ) t
+  has type
+    @Module ℝ (TangentSpace 𝓘(ℝ, Fin p → ℝ) t) Field.toSemifield.toSemiring
+      (instAddCommGroupTangentSpace 𝓘(ℝ, Fin p → ℝ) t).toAddCommMonoid
+  but is expected to have type
+    @Module ℝ (Fin p → ℝ) Field.toSemifield.toSemiring Pi.addCommMonoid
+  in the application
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ) (Fin p → ℝ)
+      Pi.topologicalSpace Pi.addCommMonoid (TangentSpace 𝓘(ℝ, Fin k → ℝ) (D (t, y)))
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, Fin k → ℝ) (D (t, y)))
+      (instAddCommGroupTangentSpace 𝓘(ℝ, Fin k → ℝ) (D (t, y))).toAddCommMonoid
+      (instModuleTangentSpace 𝓘(ℝ, Fin p → ℝ) t)
+error: CriticalEmbedding/Reference/HeightExistence.lean:40:45: unsolved goals
+p k N : ℕ
+V : Type u_1
+Y : Type u_2
+inst✝⁶ : NormedAddCommGroup V
+inst✝⁵ : NormedSpace ℝ V
+inst✝⁴ : FiniteDimensional ℝ V
+inst✝³ : TopologicalSpace Y
+inst✝² : ChartedSpace V Y
+inst✝¹ : IsManifold 𝓘(ℝ, V) ∞ Y
+inst✝ : SecondCountableTopology Y
+e : (Fin p → ℝ) ≃L[ℝ] E N →L[ℝ] Fin k → ℝ
+v : Y → E N
+hv : ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, E N) ∞ v
+hdim : Module.finrank ℝ V < k
+D : (Fin p → ℝ) × Y → Fin k → ℝ := fun z => (e z.1) (v z.2)
+R : Set ((Fin p → ℝ) × Y) := {z | v z.2 ≠ 0 ∧ D z = 0}
+I : ModelWithCorners ℝ ((Fin p → ℝ) × V) (ModelProd (Fin p → ℝ) V) := 𝓘(ℝ, Fin p → ℝ).prod 𝓘(ℝ, V)
+hD : ContMDiff I 𝓘(ℝ, Fin k → ℝ) ∞ D
+t : Fin p → ℝ
+y : Y
+hvy : v (t, y).2 ≠ 0
+right✝ : D (t, y) = 0
+j : (Fin p → ℝ) → (Fin p → ℝ) × Y := fun s => (s, y)
+hj : ContMDiff 𝓘(ℝ, Fin p → ℝ) I ∞ j
+L : (Fin p → ℝ) →L[ℝ] Fin k → ℝ := (ContinuousLinearMap.apply ℝ (Fin k → ℝ)) (v y) ∘SL ↑e
+hslice : mfderiv% D (t, y) ∘SL mfderiv% j t = L
+hsurj : Surjective ⇑(mfderiv% D (t, y))
+⊢ k ≤ Module.finrank ℝ (TangentSpace 𝓘(ℝ, Fin k → ℝ) (D (t, y)))
+error: CriticalEmbedding/Reference/HeightExistence.lean:71:8: failed to synthesize instance of type class
+  SecondCountableTopology (ModelProd (E n) (E n))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Reference/HeightExistence.lean:73:2: No goals to be solved
+warning: CriticalEmbedding/Reference/HeightExistence.lean:93:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/HeightExistence.lean:94:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Reference/HeightExistence.lean:97:9: failed to synthesize instance of type class
+  ChartedSpace (E n × E n) (M × M)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+warning: CriticalEmbedding/Reference/HeightExistence.lean:97:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Reference/HeightExistence.lean:100:14: failed to synthesize instance of type class
+  ChartedSpace (E n × E n) (M × M)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Reference/HeightExistence.lean:104:9: failed to synthesize instance of type class
+  ChartedSpace (E n × E n) (TangentBundle 𝓘(ℝ, E n) M)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+warning: CriticalEmbedding/Reference/HeightExistence.lean:104:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Reference/HeightExistence.lean:107:14: failed to synthesize instance of type class
+  ChartedSpace (E n × E n) (TangentBundle 𝓘(ℝ, E n) M)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Reference/HeightExistence.lean:111:32: failed to synthesize instance of type class
+  ChartedSpace (E n × E n) (M × M)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Reference/HeightExistence.lean:111:9: Tactic `rcases` failed: `x✝ : ?m.458` is not an inductive datatype
+Some required targets logged failures:
+- CriticalEmbedding.Reference.HeightExistence
+error: build failed
+
+EXIT_CODE=1
+ELAPSED_SECONDS=45.37

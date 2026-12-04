@@ -1,0 +1,1795 @@
+{
+  "head": "84fb1f0627186052588e09b84fd6b19a1d57de97",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/ContinuationNextAxioms.lean",
+      "sha": "ee90c33f1e1a569f405d1b6f61c0e44599fe0764",
+      "bytes": 7336
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/ContinuationNext.md",
+      "sha": "78542a2dedd038f2cf08043435f453e488637204",
+      "bytes": 11736
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/ErrorTransferJets.lean",
+      "sha": "bcff43ee1c3db59e3f3dd036dca77243d7893bc3",
+      "bytes": 16226
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/GradientTable.lean",
+      "sha": "db565a54fd94e43fb5bef10ab379c51e4b0591f5",
+      "bytes": 4972
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-approximation-01.log",
+      "sha": "011a3c33876d8be51981ac20f296df9571b56a7d",
+      "bytes": 5876
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/ContinuationNextManifest.json",
+      "sha": "0b46aa7484b06ef5532260c4005b90ac93fe72c2",
+      "bytes": 21086
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-displacement-02.log",
+      "sha": "e7b43e1c3232b436617ffd214bf88d13a06ec0e8",
+      "bytes": 6078
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-approximation-02.log",
+      "sha": "07a83bb79a52ae6846ad74f2305c7ba2e0e8b9bc",
+      "bytes": 6058
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-displacement-03.log",
+      "sha": "1fb1491ad36908b1b1237e394891dad73b4888d8",
+      "bytes": 6765
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-displacement-01.log",
+      "sha": "6895c46697e4d26471b40f1cda4a150c0bfbdf05",
+      "bytes": 6058
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-displacement-04.log",
+      "sha": "db9a333bd59aecb5a28c9835944a715f472796c0",
+      "bytes": 5489
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-displacement-05.log",
+      "sha": "2bb6bfa59b181f35f119d15979bd7d470a744fcf",
+      "bytes": 5049
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/continuation-next-prepublication.log",
+      "sha": "c39c70fa6de32e9d8015380fcae05732cc4cc838",
+      "bytes": 22125
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/error-transfer-jets-02.log",
+      "sha": "7134e513716a913d050194b7f0432f0a50626274",
+      "bytes": 6242
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-tensor-frames-2.log",
+      "sha": "665038e1ef554762242e633204413a718b18d2de",
+      "bytes": 3162
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-tensor-frames-1.log",
+      "sha": "6f41a604219f6075144c41a72e840e9e90ed41e0",
+      "bytes": 4079
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/error-transfer-jets-03.log",
+      "sha": "f790ae5031d0f556b1995d063e4a9dfa2617545f",
+      "bytes": 6373
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/error-transfer-jets-05.log",
+      "sha": "2493258991bdfb27240ec87ea9dfe6a091d4ba68",
+      "bytes": 10514
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/error-transfer-jets-06.log",
+      "sha": "c4657c83abfb7cd54b619c7abc4f78c32a25dd74",
+      "bytes": 7620
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/error-transfer-jets-final.log",
+      "sha": "9a0e879b85c05c1b96672ff18272430c3f31206d",
+      "bytes": 7402
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/error-transfer-jets-04.log",
+      "sha": "0c875559b04749e4e1774913399583b1adddda52",
+      "bytes": 7016
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/finite-higher-cost-1.log",
+      "sha": "5b8acac96d4e314f0d2d6fd198e5433e55372123",
+      "bytes": 4177
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/finite-higher-cost-2.log",
+      "sha": "3e942e8a2d66afb77ba29dbb6e55c71c1c5860bb",
+      "bytes": 3275
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/installed-position-jets-1.log",
+      "sha": "c5adaf571774f5e0f9c0617fc21d1ea66e70d3e8",
+      "bytes": 3792
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/installed-position-jets-3.log",
+      "sha": "59ca628b6dbd9cad3eeb90dd5da7694eca0fd67d",
+      "bytes": 3588
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/installed-position-jets-2.log",
+      "sha": "7085cd4e6468c1ddf0f16295ec76924033a1afd5",
+      "bytes": 5263
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/next-490bbbf0-lake-build.log",
+      "sha": "a3ce66fdbb46e06f30512c01b62a9bdef2a5234f",
+      "bytes": 1963
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/next-62a0825d-lake-build.log",
+      "sha": "62858acadcafb2b8bc52abd82886ac1dca7614b9",
+      "bytes": 1963
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/installed-position-jets-4.log",
+      "sha": "4ef63dd8eccb1e3f20a29773c8ba3466652f8316",
+      "bytes": 3187
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/physical-residual-bounds-01.log",
+      "sha": "4415f9290aecaa86a5b0a3185f5d072d50581f28",
+      "bytes": 8207
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/physical-residual-bounds-02.log",
+      "sha": "7d67fb381fdb3f7987902585c28c65e645de313c",
+      "bytes": 6694
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/physical-residual-bounds-final.log",
+      "sha": "9acf6a6bf56378f539b8d7e516ae57ed0c731bbf",
+      "bytes": 6829
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/published-b3592065-all-files.log",
+      "sha": "8cf8ebdf42c0f28a41fab9566fab471e62e4f1e9",
+      "bytes": 44160
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/published-b3592065-lake-build.log",
+      "sha": "dd45441e9b9e88a49cb5bcb7cdf20554a5955e53",
+      "bytes": 1997
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/published-b3592065-readback.json",
+      "sha": "5f96fd758cf3abf63c4f70010f5559e6d9c8f9ed",
+      "bytes": 19828
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/scale-decay-1.log",
+      "sha": "d399124a5d9ac68fc012281748918ec79e2d6073",
+      "bytes": 3784
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/prefix-actual-amplitude-1.log",
+      "sha": "8158de8fe21dc5d75299330ce16040f3fd0b7c47",
+      "bytes": 2219
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/published-b3592065-validation.json",
+      "sha": "cb223889d08d57eb75a23449d786b8e032ab57df",
+      "bytes": 3236
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-bounds-14.log",
+      "sha": "9de3b6cb7c525610e1c97f48a1c836ae5c638450",
+      "bytes": 5801
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-bounds-16.log",
+      "sha": "0d2613447e08ee56c1f3ca504ae1e2e21903db64",
+      "bytes": 6099
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/scale-decay-2.log",
+      "sha": "6cd865ad2fc83414776a89e854d90a6db6dd2d06",
+      "bytes": 3158
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-bounds-17.log",
+      "sha": "dd63ab8004c90c6725444a3d9ba48008651e197f",
+      "bytes": 6174
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-bounds-15.log",
+      "sha": "627efd3ffef8d4dff286aaded73ad9adfff089a6",
+      "bytes": 12439
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-bounds-18.log",
+      "sha": "904b75a15050009c6f2eb2524fdbe8a027fc9f93",
+      "bytes": 6022
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-bounds-19.log",
+      "sha": "018c65b9c1dafb739cfa8bed2f42242eccca0650",
+      "bytes": 6348
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/PhysicalResidualBounds.lean",
+      "sha": "7eff55c7f5992afb8a093f0bf3e90a8384e088e0",
+      "bytes": 8967
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/uniform-gradient-table-1.log",
+      "sha": "13319eb486e1f9188b2e3d5d7335361e440ad683",
+      "bytes": 3341
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-jet-evaluation-02.log",
+      "sha": "6b2e3bb53b52b480c3405c679c93b61d7fa5b62d",
+      "bytes": 2186
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/PositionHistory.lean",
+      "sha": "7d89bbbfedc7d23ae1f941c799ba47c7fd4554b5",
+      "bytes": 6307
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/PrefixBudget.lean",
+      "sha": "ce684a1990487b1f70fd05cc871ecb1978ab72bb",
+      "bytes": 6210
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartApproximation.lean",
+      "sha": "b747f4904bb7e42be7c6484c921d2f6e17b457f6",
+      "bytes": 9865
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/ScaleDecay.lean",
+      "sha": "82550221f7366a605f2eeb909564a4982e64514f",
+      "bytes": 7708
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartApproximationBounds.lean",
+      "sha": "3a9d284aa51422088ed5ba5ff5ee758430b55215",
+      "bytes": 7324
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean",
+      "sha": "be5b5404143df24f0f768ecc89c03dae6772f500",
+      "bytes": 11446
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean",
+      "sha": "1bb481321f3b8890984514bd5b1555987ed2de3d",
+      "bytes": 33812
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorLowBounds.lean",
+      "sha": "54be57d8cc0d2d931e4bd42de67c933231129022",
+      "bytes": 7332
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean",
+      "sha": "94b401601107dfb182d90dab4d37c1236b3ee608",
+      "bytes": 4591
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-jet-evaluation-01.log",
+      "sha": "af466f299351a8f7b5b400eca7b4ad4ff68664bb",
+      "bytes": 3486
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ContinuationChecks.lean",
+      "sha": "6a7ff9effa1968bc77897f6ebd486a2dd3724a5f",
+      "bytes": 4648
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/AUDIT.md",
+      "sha": "62844c43d5cfd5723b9ee9439035abeee233cba6",
+      "bytes": 21342
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/CONTINUATION.md",
+      "sha": "fc6a41187e6c29da892315913e9a76ad4bdad34d",
+      "bytes": 15003
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/DerivativeSeries.lean",
+      "sha": "71131db65c6c65e4e9cd036c8ba29b724170cd19",
+      "bytes": 6345
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/GradeControl.lean",
+      "sha": "c03eb77f6f92e4b53dd0ff3bd2e1f8a30b40aa82",
+      "bytes": 4031
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/HeightSeparation.lean",
+      "sha": "e8fc726e3de76a1de2600605d4f94672d2f0001c",
+      "bytes": 3326
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/IncrementBudgets.lean",
+      "sha": "bd8b75038d9976309301e4ed92c298313f2951fc",
+      "bytes": 5486
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PhysicalScaling.lean",
+      "sha": "41aa2bfa132f071d21fac102ca30ea2e6a66a671",
+      "bytes": 3084
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/InstalledHeight.lean",
+      "sha": "86ebe50d18a3f3bc2428e261831b6f946930dae8",
+      "bytes": 2902
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PathHeight.lean",
+      "sha": "313c1ad59e6826279e0c954f13b5868eec62abfd",
+      "bytes": 8528
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/README.md",
+      "sha": "0dae8d72f8c06fc63a713d432f2e5932d420a221",
+      "bytes": 6537
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PhysicalSeries.lean",
+      "sha": "6611aa233539dfa9e5df3c43ca751d69d1097021",
+      "bytes": 4093
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ReferenceInstallationBridge.lean",
+      "sha": "3395d18eb330e4876af42c5e61073963ab97092e",
+      "bytes": 4240
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/SequenceIdentity.lean",
+      "sha": "64182670f359bcb75a716eb4cc282d8a99ac1cb5",
+      "bytes": 10239
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/SeriesEndpoint.lean",
+      "sha": "40ca83f710d3efabf3a3237b72883d08f844ffc9",
+      "bytes": 5218
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-chart-cache.log",
+      "sha": "1532bea3131f4f0865d1eca4cfcc56af7d513c41",
+      "bytes": 681
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/UniformThreshold.lean",
+      "sha": "3037a6df59f0cbf0ae98365dfe75be6b2d4106ab",
+      "bytes": 14438
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-derivative-series.log",
+      "sha": "6f0d439df8b35da3c2a5358039fa8825bab96d9b",
+      "bytes": 49196
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-checkpoint-build.log",
+      "sha": "07d6f978621b0675ef23990e734b6af76b229c25",
+      "bytes": 91573
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-height-build.log",
+      "sha": "1afd3a056f417e0e6c4a3b4ed50bd5c1afef5c05",
+      "bytes": 3319
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-increment.log",
+      "sha": "7bab5a4f71a7789879c37af6ad31dd3e0e154555",
+      "bytes": 20185
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-height-verified.log",
+      "sha": "d09a2eb97c6c68fd9b49ab3629c63dadfbe2e7eb",
+      "bytes": 3506
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-manifest.json",
+      "sha": "829e7f2d9e3201ecd6f73228ab493edb9142a388",
+      "bytes": 24898
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-pathheight-attempt1.log",
+      "sha": "1222bbd9675a4ef0cc3c4945ec4f8b374ee27763",
+      "bytes": 7918
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-pathheight-attempt2.log",
+      "sha": "63d6c01ff10e62894f65eae8678fa2b9c05a5cd0",
+      "bytes": 4135
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-path-cache.log",
+      "sha": "8cf99e55ec09431a5b3e55f291dfa63dfad02863",
+      "bytes": 2594
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-physical-scaling.log",
+      "sha": "6d7f1595f2f49b08d80dc8dfc18943655fa70162",
+      "bytes": 10431
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-pathheight-verified.log",
+      "sha": "deff4d412805ad2e638462ff45459d92efe8e885",
+      "bytes": 4870
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-reference-installation-verified.log",
+      "sha": "49b2a7dceb7183474d67f519161bc22dcf4eb622",
+      "bytes": 1330
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-series.log",
+      "sha": "aee8385606b402f05c3fdfac45b85460f18c0b04",
+      "bytes": 21542
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-threshold.log",
+      "sha": "ad5e18c0506a77e50372fb49288f25c956c8f82a",
+      "bytes": 6942
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Continuation3.md",
+      "sha": "f30ba83e2def88d14e2d0c510e13bc3e771d2597",
+      "bytes": 7613
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-sequence.log",
+      "sha": "eaa6ace7213e50f792f236861270624911f40b35",
+      "bytes": 12851
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/ActualGeometryChecks.lean",
+      "sha": "45da8a78932ea89efe61f2568576eabd1e9630f9",
+      "bytes": 6962
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/CovectorReading.lean",
+      "sha": "6f5d00a3c394b6027aa49473654f7ea372383875",
+      "bytes": 5048
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelLift.lean",
+      "sha": "d35287772137295745ffe73082429163b1705761",
+      "bytes": 5202
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Continuation3Manifest.json",
+      "sha": "5288467ca0d2487377bc0aa52283614d62526feb",
+      "bytes": 17151
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelReadings.lean",
+      "sha": "4a1186cf6d4ff6563048ee3464b5d15554231006",
+      "bytes": 4927
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelMetric.lean",
+      "sha": "9a59c046c3cb96f9aa3bef0e67b3de93f0df98ed",
+      "bytes": 4676
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelRank.lean",
+      "sha": "32cf3de859f485ea04828caf9cc2e796ab37324b",
+      "bytes": 3953
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean",
+      "sha": "6bd183c9ef89af9faf3229bb241bce28f9e7902e",
+      "bytes": 5052
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelUniform.lean",
+      "sha": "3f73c92c84a10c40b4ab5d5e568540cd751d93ec",
+      "bytes": 6999
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-actual-geometry-checks-01.log",
+      "sha": "c596ee525609262f184421b67750769ee1b06fdf",
+      "bytes": 97647
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-covector-reading-build-01.log",
+      "sha": "5adf94e182cac4e916dd3e443f98ba737ebc0511",
+      "bytes": 10397
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-lift-build-01.log",
+      "sha": "924378c9e134fe00800fde55f436da0db4f19486",
+      "bytes": 24905
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-metric-build-02.log",
+      "sha": "ec1c99f319f017a94eb7784e7142868031a1028a",
+      "bytes": 22257
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-metric-build-01.log",
+      "sha": "e361ff4158586f63583072d1d803a129ce68fe9c",
+      "bytes": 24150
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-readings-build-01.log",
+      "sha": "232020d3032213267d05db388ad40f328063d152",
+      "bytes": 14042
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-rank-build-01.log",
+      "sha": "e90fb1a020f28159b593978a1a7fc565752d4361",
+      "bytes": 26069
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-readings-build-02.log",
+      "sha": "e5db2ee1a7f4f44659545777057f3c8825cda763",
+      "bytes": 11223
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-subbundle-build-02.log",
+      "sha": "1d8ae5f1bb84f1ea2123185d4ad73f3d5b34a409",
+      "bytes": 18730
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-subbundle-build-01.log",
+      "sha": "776f7e3c837afc18c720befacb31904bab7fc022",
+      "bytes": 20430
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-uniform-build-01.log",
+      "sha": "b9f62a3754d74da8964ff4868171d6f42b5a74df",
+      "bytes": 22282
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-subbundle-build-03.log",
+      "sha": "26efe21949fda4b6f3731c6e741641fd751aa908",
+      "bytes": 21747
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-rank-build-02.log",
+      "sha": "16c2e9a38898d807998647a052b72f57b2f92bf3",
+      "bytes": 20079
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-metric-projection-build-01.log",
+      "sha": "3d4204939d47d6ff509d20348037abd88ab6a07d",
+      "bytes": 5557
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-kernel-uniform-build-02.log",
+      "sha": "a6fc3871e003e492ae89fcf6309ee2849f43e4b7",
+      "bytes": 18605
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-metric-projection-build-02.log",
+      "sha": "45ea159ee8b0b278ee0cb56f737dae390cc16567",
+      "bytes": 11380
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-metric-projection-build-03.log",
+      "sha": "31b918d07369bcb6030926af55c77e9a1077be69",
+      "bytes": 9447
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-normal-bundle-build-02.log",
+      "sha": "997f305fc095c9e03a1878ca13685dbe7def7984",
+      "bytes": 20555
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-normal-bundle-build-01.log",
+      "sha": "bfce3eab57373087ec2bc64cde99483f5bffd39c",
+      "bytes": 26950
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-normal-geometry-build-01.log",
+      "sha": "67b3ad7c90a83538895ea0f729e13cf80023a561",
+      "bytes": 49753
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-normal-geometry-build-02.log",
+      "sha": "f8a1361cf9a8c2ad4b77fed54ffc4c7e85a3a092",
+      "bytes": 47834
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-physical-reading-build-02.log",
+      "sha": "844cad621cfa34ef05032bddaeec441818f15aab",
+      "bytes": 12957
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-physical-reading-build-01.log",
+      "sha": "13595286f16095c64336c128468f28698a81d2ba",
+      "bytes": 13748
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-physical-reading-build-03.log",
+      "sha": "1e7226ad5fda9d7eff51940298c43d28c8577d50",
+      "bytes": 10967
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-publish2-post.log",
+      "sha": "6a2a0b75ff91dd14237418a9d05096e5ef55c827",
+      "bytes": 14668
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-projection-build-01.log",
+      "sha": "1cb38ddea4547a0412f59bd1ff14a8ef97877ac7",
+      "bytes": 34868
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-projection-build-02.log",
+      "sha": "ff10ec3d46cc834b1bbcbc8b8faf3c0e20237732",
+      "bytes": 22744
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-stress-projection-build-03.log",
+      "sha": "5a6d9d335e41f3765b180da96c2cf962931fc7b1",
+      "bytes": 21221
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-true-form-build-01.log",
+      "sha": "29155f5739e9f14a3e4f1f8ebb33caab69b136e0",
+      "bytes": 26183
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/Logs/continuation-true-form-build-02.log",
+      "sha": "29524283ec4c2b689f8c8b93275a35282108197e",
+      "bytes": 22835
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/MetricProjection.lean",
+      "sha": "46ca6a62fe194543458fbf838da46ed028f68409",
+      "bytes": 12573
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/NormalGeometry.lean",
+      "sha": "9ddf508e26f1280486a34a8551a893ec699b9eec",
+      "bytes": 4944
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/NormalBundle.lean",
+      "sha": "3808fc3964eb0c7e934359a421fdba27e5101b73",
+      "bytes": 10040
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean",
+      "sha": "f753aa2070d9316f2ee05919d99865fa80a644df",
+      "bytes": 5393
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/ActualMasterRows.lean",
+      "sha": "1e2dcc071a4bfef3625f1bc08ee35f00cae658f1",
+      "bytes": 6077
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/TrueFormBundle.lean",
+      "sha": "0bc329011ddf705fa981ed4e410600f84aef55c0",
+      "bytes": 6862
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/StressProjection.lean",
+      "sha": "8a2b6186f09c57d5420e755fa3b286c66391b62a",
+      "bytes": 13863
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/JointJetFamily.lean",
+      "sha": "1a22e99583909a989db937d936c2332e1dbc809e",
+      "bytes": 9789
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/GoodCopyDerivative.lean",
+      "sha": "0fd148298aada6beecd7087076aa5f5360779e7d",
+      "bytes": 2504
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/NestedSelectors.lean",
+      "sha": "9d85abc286e4a4e284f3c4bd2c2a6c7b803ad229",
+      "bytes": 3888
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/OldGraphSparsity.lean",
+      "sha": "47842806210cea051e71658538387a97dedf5961",
+      "bytes": 5009
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/MeasuringCoupling.lean",
+      "sha": "8382227db39bdf0127ab2d19081d44e80e2acf3b",
+      "bytes": 12733
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/OldRowSynthesis.lean",
+      "sha": "bdd9fc77049b037a73616ec168781910ca9990c8",
+      "bytes": 14872
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/README.md",
+      "sha": "50a5848442242db8d6f31632ed676f5618a74cee",
+      "bytes": 13667
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/StandaloneAudit.lean",
+      "sha": "fd5de02415d1c32395e8210769fcba25cd7d60c1",
+      "bytes": 12767
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/SecondContinuation.md",
+      "sha": "24203e9a68620dd55342590cd2975bf4f915bdd9",
+      "bytes": 8146
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/SiteCost.lean",
+      "sha": "9feb4fbfa2bd915616272e0ef66d118e6ee49aa1",
+      "bytes": 3358
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/actual-master-first.log",
+      "sha": "cc32d25f53d4d94f09b0e12eadfe8a2b6b8d18e8",
+      "bytes": 4962
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/actual-master-build.log",
+      "sha": "3f97414134ad08ca14368ba821bf6c103eb74442",
+      "bytes": 2343
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/continuation-postpublish-df343ac.json",
+      "sha": "1faebacc7f010d7db832e455a077bc016c8c0ee8",
+      "bytes": 47865
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/good-copy-derivative-axioms.lean.txt",
+      "sha": "effa7527ba41d8291bf72db407fee1e33c535052",
+      "bytes": 369
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/good-copy-derivative-build.log",
+      "sha": "1abbe07bb368efe97e3b074e64fefbfee14c519b",
+      "bytes": 3212
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/joint-jet-family.log",
+      "sha": "ec5f58e0a1b0ca1d329e9a4e4f0d5bb1638be4cf",
+      "bytes": 10211
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/measuring-coupling-axioms.lean.txt",
+      "sha": "d99ee226d3725a3c50507bd27b6a88e762303341",
+      "bytes": 470
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/measuring-coupling-build.log",
+      "sha": "d33758e50dd3c95f1e1edd1ffcf415c8d3771d0a",
+      "bytes": 7628
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/nested-selectors-axioms.lean.txt",
+      "sha": "db8839d210facc337f2c8b1914b750fe927cec57",
+      "bytes": 741
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/nested-selectors-build.log",
+      "sha": "5b28be4e90a674064f9829841224fbe58a671385",
+      "bytes": 5467
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/old-row-axioms.lean.txt",
+      "sha": "b2651546c9483a97e6df48bb99319adb51797734",
+      "bytes": 909
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/old-graph-axioms.lean.txt",
+      "sha": "17a8b1fc5a59d9d14cc86058576e2cdcb6f1ee1f",
+      "bytes": 347
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/second-synced-490bbbf-build.log",
+      "sha": "c1b3539114cbcac086a59bcef1ea078e5597f8e5",
+      "bytes": 64679
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/old-row-check.json",
+      "sha": "200a7813bcf1719c46710df27b43c2dce92d3d45",
+      "bytes": 4086
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/old-graph-check.json",
+      "sha": "da8e76c7374351f2d8f3b1572e5165d7b0155010",
+      "bytes": 3549
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/second-synced-3499352-build.log",
+      "sha": "ba3e6f3790fb0ed0d66c3f53eb2306b245f6afe9",
+      "bytes": 64567
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/site-cost-build.log",
+      "sha": "384f67a6b2e2c7de6935e89f63bb602ebd82d05e",
+      "bytes": 2979
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/site-cost-first.log",
+      "sha": "671be73c76410c8f8fd6bfbdd0204e613351bc0e",
+      "bytes": 4749
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Continuation.md",
+      "sha": "08c53eb25d21c95ff1d7b1d097d74ee92cb37c4b",
+      "bytes": 13632
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ContinuationChecks.lean",
+      "sha": "66f764067be3cd3cc8ab702776195f50ee27cac5",
+      "bytes": 5860
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ContinuationValidation.json",
+      "sha": "6498d9afa19b0472c98b5ca116a1c86a590cdcbf",
+      "bytes": 13957
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/standalone-audit-second.log",
+      "sha": "1831c83698f454b234c72d20b1bdb9da19b67818",
+      "bytes": 67292
+    },
+    {
+      "path": "CriticalEmbedding/Installation/FirstJetClass.lean",
+      "sha": "7244acf526f8129dfa3603b443edf4d9bdd30526",
+      "bytes": 5390
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DividedResponse.lean",
+      "sha": "159e4b7361cf0cb8e24f54d1ba4ebef670a98d3b",
+      "bytes": 6933
+    },
+    {
+      "path": "CriticalEmbedding/Installation/H2SingleWitness.lean",
+      "sha": "4485bfd1c284d0f4fcc3d5abd3828374bc57dafa",
+      "bytes": 18787
+    },
+    {
+      "path": "CriticalEmbedding/Installation/MetricDebit.lean",
+      "sha": "241666df7ef2c01ec4cadd3d155e206ac304348a",
+      "bytes": 5566
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeJets.lean",
+      "sha": "e08ffb67366489a5eec5ada8facee548b0c22b89",
+      "bytes": 8767
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NormalResponse.lean",
+      "sha": "1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c",
+      "bytes": 5566
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NormalStrain.lean",
+      "sha": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "bytes": 13779
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeResidual.lean",
+      "sha": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+      "bytes": 5211
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NormalColumns.lean",
+      "sha": "acc9f89cddecd803f02e2881559a0f64262abcb5",
+      "bytes": 6041
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PolarGap.lean",
+      "sha": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+      "bytes": 6728
+    },
+    {
+      "path": "CriticalEmbedding/Installation/README.md",
+      "sha": "d03ef572c7e4ac4595fccfd0eb7c06bbb1f85660",
+      "bytes": 8661
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformMargins.lean",
+      "sha": "7d8ee88370eb268351262a23f4637fdd74438130",
+      "bytes": 6163
+    },
+    {
+      "path": "CriticalEmbedding/Installation/SlowRadius.lean",
+      "sha": "494d779ee883bc285db9ae3d899c67bb51f74345",
+      "bytes": 8036
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Verification/replay.sh",
+      "sha": "943f9fc606af9d83f84ae02aabe3e64036f8da95",
+      "bytes": 698
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformPolar.lean",
+      "sha": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+      "bytes": 7195
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-import-check.log",
+      "sha": "dea32470704343d6a66ffa940d68962661ac247f",
+      "bytes": 10411
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-pins.json",
+      "sha": "539f2d9d71a52a0ab09409d5f928b2252b4c63b5",
+      "bytes": 2804
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-main-build.log",
+      "sha": "d90172b9f25499f86298304ae305b5b060674131",
+      "bytes": 2200
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-import-check.json",
+      "sha": "13d8f15d1910f6878122b97afe63e0974b40abfc",
+      "bytes": 9704
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/h2-witness-check.log",
+      "sha": "4ff6136ae916766946cdbb8e95ef52d9ad0b1fae",
+      "bytes": 3215
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/metric-debit-check.log",
+      "sha": "7202905d265294a600f178480769d8d4a2a81a86",
+      "bytes": 6768
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/independent-consumer.log",
+      "sha": "d036b348216094fce331eb5b70e38764ed05070c",
+      "bytes": 9019
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/first-jet-class.log",
+      "sha": "bbe2276ce4bfcfb8214cd48acd2b79e384096068",
+      "bytes": 3615
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/metric-debit-elaboration.log",
+      "sha": "35c4bf5715760fdc71f9b57ea8aca7568ac2f3bd",
+      "bytes": 1777
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/divided-response.log",
+      "sha": "1bf5480a70755bf3237258e77efcd4c50f64866d",
+      "bytes": 3044
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-jets-proof.log",
+      "sha": "bb33e16faea5c5fd982cd68d302092f6c59be363",
+      "bytes": 5846
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/normal-columns.log",
+      "sha": "26063c852566fe0e795b3ee63650d046f7b482fe",
+      "bytes": 3490
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-residual-proof.log",
+      "sha": "3a5a681539f45281961e3256cfbc8a911b852964",
+      "bytes": 3106
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/polar-gap-dependencies.json",
+      "sha": "e6f1338cef9458b99f9631d8b910420772155ba7",
+      "bytes": 2539
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/slow-radius-proof.log",
+      "sha": "0b83f833a824dbe92938a4ad10062744b897d82c",
+      "bytes": 4485
+    },
+    {
+      "path": "CriticalEmbedding/Stress/All.lean",
+      "sha": "eb330c90fc2c4a50386d210f782c3c02f3e9b68a",
+      "bytes": 1021
+    },
+    {
+      "path": "CriticalEmbedding/Stress/AxiomChecks.lean",
+      "sha": "2a010b0c5960ef0ee56a5c76024527062693a681",
+      "bytes": 7332
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/uniform-margins.log",
+      "sha": "214d6eb6ffa3fe5f2b9210cafa87b74f69f4ef09",
+      "bytes": 3890
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/polar-gap-dependencies.log",
+      "sha": "99c968943c59b205505e8bbffbae3a5410345b7f",
+      "bytes": 134436
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Continuation.md",
+      "sha": "42eb16aa7c4e5f57e1472b2ba1d98ec7e471ca4d",
+      "bytes": 15915
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelGraphDifferential.lean",
+      "sha": "4942b5b13e25958c69f856ccf88a1de76929e37b",
+      "bytes": 6963
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelPersistenceLocal.lean",
+      "sha": "87e3b6685cac0ea9bb3a27791e68354924dedf11",
+      "bytes": 2640
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelPersistence.lean",
+      "sha": "7d673419a7df615e54505f1dbcfa527eccd533e1",
+      "bytes": 5554
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelSurjectivity.lean",
+      "sha": "c3722abbfa214e303b9342bad9dbd2b2f817078b",
+      "bytes": 3520
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelOverlapEstimates.lean",
+      "sha": "b2a2dfb78d0770e4bb9b3e2b5dd2da8b2008f7f6",
+      "bytes": 4610
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean",
+      "sha": "e5e1f814fedc447814ceffac47632d0bdd76d91a",
+      "bytes": 7007
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelTransport.lean",
+      "sha": "97f6d4da997d6d55328213945a28a28cce6129b6",
+      "bytes": 7044
+    },
+    {
+      "path": "CriticalEmbedding/Stress/LocalKernelSurjectivity.lean",
+      "sha": "4a3416cd5ea91847e25c9c3e2b04d0b9f2e4b840",
+      "bytes": 5472
+    },
+    {
+      "path": "CriticalEmbedding/Stress/LocalSphereSpan.lean",
+      "sha": "46c959389040a66d3b68f07d85d4880934bfb6c0",
+      "bytes": 10155
+    },
+    {
+      "path": "CriticalEmbedding/Stress/LocalSphereVariations.lean",
+      "sha": "e657d3ca57626fa04b77a4516295b18e0eceacbb",
+      "bytes": 8998
+    },
+    {
+      "path": "CriticalEmbedding/Stress/MovingKernelAdjointFloor.lean",
+      "sha": "6e25dad035087ec80e200d50defa3221da63591a",
+      "bytes": 3094
+    },
+    {
+      "path": "CriticalEmbedding/Stress/NamedRowEstimates.lean",
+      "sha": "98e2eaab39393fbcb5820645404d6e64b54ae4c0",
+      "bytes": 6229
+    },
+    {
+      "path": "CriticalEmbedding/Stress/NamedRowDetection.lean",
+      "sha": "38b418e7f421dad361d4ea6ef692482be29123ee",
+      "bytes": 2903
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Interfaces.lean.md",
+      "sha": "b6b28ae068f9ca84f5958d599e7cba6fe8cb8138",
+      "bytes": 12579
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Nodes.json",
+      "sha": "09df8aff933d0c8a5cd1846f8e47f6e5d65483aa",
+      "bytes": 29157
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/normal-strain-check.log",
+      "sha": "8f468839f01d8d07b56c181aef245d52c221280d",
+      "bytes": 3313
+    },
+    {
+      "path": "CriticalEmbedding/Stress/QuantitativeKernelSurjectivity.lean",
+      "sha": "b6cebf1cbef739f4b712b6376e2d9e264e7f12ea",
+      "bytes": 6369
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/UpstreamAlignment.md",
+      "sha": "ec56cf3e85298d7a8008ca63df74199a1fddcef1",
+      "bytes": 10162
+    },
+    {
+      "path": "CriticalEmbedding/Stress/README.md",
+      "sha": "3db01c434bc4de1f88979a6f95fd98f7f047d092",
+      "bytes": 9152
+    },
+    {
+      "path": "CriticalEmbedding/Stress/SphereCompressionPath.lean",
+      "sha": "e185d6c7f8699e73b80dab79fafe4a41220bcfda",
+      "bytes": 2515
+    },
+    {
+      "path": "CriticalEmbedding/Stress/SphereEvaluation.lean",
+      "sha": "d82399d384fbb856b52a5a44f4c257ce3f8cc303",
+      "bytes": 10465
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/All.prepublish.json",
+      "sha": "68842fa944e06a1c99ef1db23a6dcab5b2689867",
+      "bytes": 701
+    },
+    {
+      "path": "CriticalEmbedding/Stress/SphereRankWindow.lean",
+      "sha": "7ebbe10e4060284782c5863ada2c1b54a69f809b",
+      "bytes": 8465
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/AxiomChecks.prepublish.json",
+      "sha": "a4d29214fb23af7b25da93a5e630943f137b1437",
+      "bytes": 716
+    },
+    {
+      "path": "CriticalEmbedding/Stress/SpherePaths.lean",
+      "sha": "8686819d0487518e6455513ac1e5c7bfa2229a81",
+      "bytes": 7530
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/All.prepublish.log",
+      "sha": "37f085327c5327dbb31aa31f1452cfc67e273ac1",
+      "bytes": 35162
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/AxiomChecks.prepublish.log",
+      "sha": "9382ae88e61786180d77627cd77580ec6736c821",
+      "bytes": 52938
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/AxiomChecks.synchronized-prepublish.json",
+      "sha": "8619ee7cc78e4e546c015ebdbde704959cdcef63",
+      "bytes": 716
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/AxiomChecks.synchronized-prepublish.log",
+      "sha": "91738c2deabd0112c1090df466bc9810fb2d1a08",
+      "bytes": 52562
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/CheckedDeclarations.json",
+      "sha": "85f685b18fa90c015302bc79600014a2e0f54fb2",
+      "bytes": 15782
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/FirstBatchPublicationPaths.json",
+      "sha": "d1edc713635ee43e57d9aa0fff60fb480e1feaf2",
+      "bytes": 11547
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt02.json",
+      "sha": "32bb148f90db7f5e0c6bc43b45db49113429ed87",
+      "bytes": 741
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/ContinuationReview.md",
+      "sha": "88600e17f60a176b3a871ee48e6e67ddd2f3e519",
+      "bytes": 23827
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt02.log",
+      "sha": "ba0cc88a50664a3224d45a3a5f69f48be28baeb0",
+      "bytes": 15675
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/ContinuationManifest.json",
+      "sha": "dde080f62cdcd115aaad658c378e315e5c475f83",
+      "bytes": 37432
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt04.log",
+      "sha": "20944eda2bc16e73e688d0f57c15c82e11de790b",
+      "bytes": 13385
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt03.json",
+      "sha": "d70a68898286a7e01f3a6933bba7b2022fea00ef",
+      "bytes": 741
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt03.log",
+      "sha": "c0d4ac5261f21462e8f826480dd013892574449e",
+      "bytes": 15403
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt05.json",
+      "sha": "c4cda8a117b1ff4adab8402d80f306e58fd50f3c",
+      "bytes": 741
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.presubmit.log",
+      "sha": "7e912d63821c492e72e21fbc490582d3cca26c04",
+      "bytes": 1256
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.presubmit.json",
+      "sha": "200201087da641d514c744ba26c7ab40ed2e7cb2",
+      "bytes": 804
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.presubmit2.log",
+      "sha": "5310019f0d51c33f89e4871d2e7bb3482f7b7af9",
+      "bytes": 349
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt04.json",
+      "sha": "8ed859ddd5fbb71e9b9b7d3db8004b0ce107771b",
+      "bytes": 741
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.presubmit2.json",
+      "sha": "21c2b9875ff16d6b90e5297e1adc131d54436b46",
+      "bytes": 804
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt05.log",
+      "sha": "08970cd143a91aee78f90fbfe0fb906fdbc0f763",
+      "bytes": 12474
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelOverlapEstimates.attempt04.log",
+      "sha": "1be65cb3f59710419b3fe047bd75f1612983c652",
+      "bytes": 7019
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelOverlapEstimates.attempt04.json",
+      "sha": "371127954c589cac7b4a6866dfb9084bbdeaeb48",
+      "bytes": 738
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelOverlapEstimates.presubmit.json",
+      "sha": "2d45ae75d32dad71987a29964fb13403ad90b736",
+      "bytes": 801
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelOverlapEstimates.presubmit.log",
+      "sha": "44adb2fe1cace9869023d865e6b3ab3bb68c5653",
+      "bytes": 366
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.attempt01.log",
+      "sha": "e27ac656a56c858fa1c1fbf37d6b9f7120a69ee3",
+      "bytes": 8150
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.attempt02.json",
+      "sha": "a40b96cf9b123e64bc10f93e5040bf6fe4fed8a3",
+      "bytes": 576
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.attempt01.json",
+      "sha": "aae63be629a658ab58e76177b70bcd0ab03af1db",
+      "bytes": 576
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.attempt02.log",
+      "sha": "b59d1801b46ebbf07a7ed87fc9694291a0187c99",
+      "bytes": 5053
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.attempt03.json",
+      "sha": "97f56d3fd527c418bfd4b87f7e8edad11a2afdcb",
+      "bytes": 575
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.attempt03.log",
+      "sha": "871e420380e722492560f35a6d74ad0d557d47aa",
+      "bytes": 3056
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.presubmit.log",
+      "sha": "c40188c7c209627d6ac45465e1dbf982008afc9f",
+      "bytes": 341
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.attempt02.json",
+      "sha": "1b15bff10b000e3cb49168b99b103e707978f292",
+      "bytes": 581
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.attempt03.json",
+      "sha": "93442914ff4c56296723986d505d99459a8735ee",
+      "bytes": 581
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.presubmit.json",
+      "sha": "2e3479b1fc02410527fb24f299acef237fbf2cd6",
+      "bytes": 791
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.attempt02.log",
+      "sha": "9464210f6bb4e605788fc64e2b290651a8f448ac",
+      "bytes": 5053
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.attempt03.log",
+      "sha": "17bb7d5d0768ba6f26edc7f94d23d67abdf43d10",
+      "bytes": 3327
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.presubmit.json",
+      "sha": "96a680d6f6c6e3a3ba3a93c575adfdf93b2c47c0",
+      "bytes": 801
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.presubmit.log",
+      "sha": "6608ee876cc3d65fc611ae1ef404f6479ed887c0",
+      "bytes": 133
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivity.attempt01.log",
+      "sha": "563a8ccd8f5eeb8153f3b5b1f2828213bed59714",
+      "bytes": 2677
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivity.presubmit.json",
+      "sha": "2782e5de76a317e1794824723b44789bd697c13c",
+      "bytes": 793
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivity.attempt01.json",
+      "sha": "85dd48989307b00067beb4097ee5356c89476584",
+      "bytes": 577
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivity.presubmit.log",
+      "sha": "9ab49fd360105181208c90c9812a545781c4bef5",
+      "bytes": 341
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt03.json",
+      "sha": "750ded3090fa52913792a0635100d1544b1c7f40",
+      "bytes": 752
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt04.json",
+      "sha": "8d14ec2d1498aa31577b55765f81375705fc8bca",
+      "bytes": 752
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt04.log",
+      "sha": "e77974524e8f275c255bf57bf96d35d355867b2a",
+      "bytes": 5971
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt03.log",
+      "sha": "7977886ac9b756a9b4cff86418da153e2c4308e2",
+      "bytes": 12043
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt05.json",
+      "sha": "4b4624838f91608cbf8b2d5e6de12ba37d2726a1",
+      "bytes": 752
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.presubmit.json",
+      "sha": "1d4d3898866fdd67f68e850e745293244781f30d",
+      "bytes": 815
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt05.log",
+      "sha": "718ad565f75a2c7ec6ee77d48651de1b81521fa5",
+      "bytes": 4098
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.presubmit.log",
+      "sha": "c178c7d44f7de06001b22e399c1fc53124352aee",
+      "bytes": 375
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelTransport.attempt02.json",
+      "sha": "86936d22b2f560ff3f28b53a7eacf134937e1579",
+      "bytes": 574
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelTransport.attempt01.log",
+      "sha": "0224dcbb9258230b82dc959161378dd6f4b45c83",
+      "bytes": 9763
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelTransport.presubmit.log",
+      "sha": "2807e690c3a37d12bb53eb4b330321917f6520d7",
+      "bytes": 555
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelTransport.attempt02.log",
+      "sha": "6c0ab37848f21da1843007c4d1ecf7f00decf43d",
+      "bytes": 7931
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelTransport.presubmit.json",
+      "sha": "94ff8c5459039df2b65586d8621cc3d8cbf3eb34",
+      "bytes": 787
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelTransport.attempt01.json",
+      "sha": "b2312a470f38bbf560a09a91ff1f8d043c0dac61",
+      "bytes": 575
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalKernelSurjectivity.attempt01.log",
+      "sha": "149d264857a96b8f69886c9205624ed9e5b690ec",
+      "bytes": 4582
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalKernelSurjectivity.attempt01.json",
+      "sha": "6223b842e2a2124e5cf568821581d996bab90c92",
+      "bytes": 740
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalKernelSurjectivity.presubmit.json",
+      "sha": "544fe2d263796fe8bfc65cb2f4660d5de07f31de",
+      "bytes": 803
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalKernelSurjectivity.presubmit.log",
+      "sha": "e5ad1f0bc5651cd9bdec9c2865506057712d41ea",
+      "bytes": 276
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereSpan.attempt06.json",
+      "sha": "677313c3f268c98fdb6494a65c95d10f25bddf43",
+      "bytes": 725
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereSpan.prepublish-strict.log",
+      "sha": "3b3ff0a4e11c8ef5ef4d4903c7da7fbc4538f894",
+      "bytes": 1383
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereSpan.attempt06.log",
+      "sha": "e2f5fbdee39b2bbc59ff1a9b76fcfbb56eadf0b2",
+      "bytes": 9888
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereSpan.prepublish-strict.json",
+      "sha": "9fd9d4fe497afb763e58f7e62851afbe203238ea",
+      "bytes": 787
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereVariations.attempt04.log",
+      "sha": "462c573b3cf8f4b6ca1623bbe6cde7a2bc56cb6c",
+      "bytes": 9401
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereVariations.attempt05.json",
+      "sha": "857d056dd57c1e5213c128b77206dea0a02e4651",
+      "bytes": 737
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereVariations.attempt05.log",
+      "sha": "4cbb75bda0741ae675f5f241d61609a7567427f6",
+      "bytes": 7503
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereVariations.prepublish-strict.json",
+      "sha": "419c2372a6f6dcc141eb0e82aa3b5fe46f39137b",
+      "bytes": 799
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/MovingKernelAdjointFloor.attempt06.json",
+      "sha": "9c6758c32854ea876183507e9dd0259038803b6f",
+      "bytes": 743
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereVariations.attempt04.json",
+      "sha": "665592f81d98e751ad6deadfebf55e832b592ffd",
+      "bytes": 737
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereVariations.prepublish-strict.log",
+      "sha": "12ced6459c784dee528b2c7b08ebbc541fdd258f",
+      "bytes": 1250
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/MovingKernelAdjointFloor.attempt06.log",
+      "sha": "c538cbca7adbaed0f1d55ad4c4ca9d5269e51d5b",
+      "bytes": 5729
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/MovingKernelAdjointFloor.prepublish-strict.json",
+      "sha": "21a8b1437edc904b2a510938d69984ce4611411a",
+      "bytes": 804
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/MovingKernelAdjointFloor.prepublish-strict.log",
+      "sha": "da4f9339a6835164f714c5105b6e9b72f5db4397",
+      "bytes": 252
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.attempt06.json",
+      "sha": "44978716a6ced50931cd92afd70391d4ee133e90",
+      "bytes": 729
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.attempt05.log",
+      "sha": "3153044ee7bc9776b97084724f8e3b290d0f5c89",
+      "bytes": 3949
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.attempt05.json",
+      "sha": "b7e7cb0307f25d76a77afa6e23853de9d74d720c",
+      "bytes": 729
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.attempt06.log",
+      "sha": "d1ea65cdcfd9b58b81b521c7ff14779c9895f46c",
+      "bytes": 3953
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.prepublish-strict.log",
+      "sha": "0d6cbe3f0f0b06b546bfb70c1cbb35f1b5b277ff",
+      "bytes": 799
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.prepublish-strict.json",
+      "sha": "7589d82bc7122f87b16c44a24703141d62c12df7",
+      "bytes": 791
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.prepublish-strict2.log",
+      "sha": "cb66c10ede35fcb2446070cb93ae0880ac68b0aa",
+      "bytes": 363
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.presubmit2.json",
+      "sha": "f0859a2ac3526056a2c5a28e640f52d64ac7acdb",
+      "bytes": 792
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.presubmit2.log",
+      "sha": "d7fcebdb872684cebd8d2f133d84b03f29a320c0",
+      "bytes": 795
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt01.json",
+      "sha": "6cc19cc89d394a2ae60ff97714bc0a032fc1bb20",
+      "bytes": 728
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt01.log",
+      "sha": "bb1069547205fe9aafbbcb45ddda4500656dd726",
+      "bytes": 7773
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt02.json",
+      "sha": "6c7a32bbfe37ddcfc8ebf71542e915e45134cb23",
+      "bytes": 727
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt04.log",
+      "sha": "31310b16c516310d3f5274585942e6fa80e93a27",
+      "bytes": 4779
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.prepublish-strict2.json",
+      "sha": "0d097ac9158f902575f0926a76e8a5db38c91fe7",
+      "bytes": 791
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt02.log",
+      "sha": "69db242015b27aca75be889c35ca6d2be8f5a5e4",
+      "bytes": 6149
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt04.json",
+      "sha": "4beef8fa53b5f51a475afd9cabd0a9be89a5a56e",
+      "bytes": 729
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.presubmit.json",
+      "sha": "970f1724135dc179d4df19aca5d3ddb607c0210a",
+      "bytes": 791
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.presubmit2.log",
+      "sha": "2d20f2e26bea13ee79c1a6a0515531deae4b46c1",
+      "bytes": 594
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.presubmit2.json",
+      "sha": "62468e190587402e024985b671862e0269ae820b",
+      "bytes": 791
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/QuantitativeKernelSurjectivity.attempt05.log",
+      "sha": "ff260ea89d350ebef1224728732f82b2472ccd2e",
+      "bytes": 5024
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/QuantitativeKernelSurjectivity.attempt05.json",
+      "sha": "998546e01cdef611f745b013e755f093aa965cff",
+      "bytes": 755
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.presubmit.log",
+      "sha": "4709a5eb95aaee9c2738fffc8a5c1706468ea651",
+      "bytes": 1954
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/QuantitativeKernelSurjectivity.presubmit2.json",
+      "sha": "aa930e7b6f770ab468d5c4e7e967430a3151f052",
+      "bytes": 817
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/RootBuild.prepublish.json",
+      "sha": "b4654349211200496e5f7579bb2273a5c13b6474",
+      "bytes": 560
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/QuantitativeKernelSurjectivity.presubmit2.log",
+      "sha": "d3a521233b2d7cd1be9c0db9787857529f4e7678",
+      "bytes": 394
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt01.json",
+      "sha": "b1e3aac65d061e6e4c47b1fbcf129de2ee89a433",
+      "bytes": 580
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/RootBuild.prepublish.log",
+      "sha": "cd77226d39ae76f973aec72c6c39b4bec772fa76",
+      "bytes": 1910
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt01.log",
+      "sha": "3d5133bb2a873af7ead6a7f3988d01775976ffee",
+      "bytes": 8602
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt02.json",
+      "sha": "bc84aadc659a3ea331d19dcf899fdb9a6716aaae",
+      "bytes": 736
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt02.log",
+      "sha": "a8509e657c0affe64ab1c8d130440793a6079541",
+      "bytes": 6700
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereEvaluation.attempt01.json",
+      "sha": "fb057cc1aa208a5a8670eee729bafa7e1bdcda41",
+      "bytes": 575
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.presubmit.log",
+      "sha": "6db879e7681f3df4258ea2ff1d0f1cf9a18aa4af",
+      "bytes": 124
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.presubmit.json",
+      "sha": "d057c53f4f9de1ea9bc1ecd2f8490f720f4cf18f",
+      "bytes": 799
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt03.json",
+      "sha": "9d2dc10312c250b26c23ce7013977f281e2660bd",
+      "bytes": 736
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt03.log",
+      "sha": "08b990cc9311e95e0f121d45070000e1a038bd3b",
+      "bytes": 5302
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereEvaluation.presubmit.json",
+      "sha": "4ee2e15cf1c777c7c4f59e60d70627f3c2dbb714",
+      "bytes": 789
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereEvaluation.attempt02.log",
+      "sha": "c5066b5e6db8017f3a8516adf2921e11650e5e34",
+      "bytes": 2687
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereEvaluation.attempt02.json",
+      "sha": "95ad2addc5acacfa074d257b2d95fd0ba9baed15",
+      "bytes": 575
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.attempt01.json",
+      "sha": "ab07a1443b10130246b2e9ee641b7f3892079411",
+      "bytes": 570
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereEvaluation.attempt01.log",
+      "sha": "cb8b2c502a6368df5c64a6a4a715908a670c9ee6",
+      "bytes": 5095
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereEvaluation.presubmit.log",
+      "sha": "107f4116e0935b6cc44f2ec2394095f58f8fa7e2",
+      "bytes": 932
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.attempt01.log",
+      "sha": "d327081991fbbd1cce39d738fcc3048fc646dcd4",
+      "bytes": 8602
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.attempt02.json",
+      "sha": "e55d63479fbc90bdcf1291627ba69524d7b8dd64",
+      "bytes": 716
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.attempt02.log",
+      "sha": "f47471c63af923ffc93a45ba30b855433fb374f3",
+      "bytes": 6700
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.attempt03.json",
+      "sha": "78c866b0cfaf198b822fea5dad764ab68d05e0d7",
+      "bytes": 716
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.attempt03.log",
+      "sha": "4c7a1cb4c147864f737f00ddf38b7bcdef60dabe",
+      "bytes": 5042
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.presubmit.log",
+      "sha": "21993ead627380461fefbaf5f7c3f3a395a33b8f",
+      "bytes": 806
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.presubmit.json",
+      "sha": "938d56a9281a72cff7ef64c6368c0c85665a143e",
+      "bytes": 779
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereRankWindow.attempt01.json",
+      "sha": "06ebbf249329032d520f10f20f395f590f5f2d8f",
+      "bytes": 726
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereRankWindow.attempt02.json",
+      "sha": "92c451518ea3147501a900ce9dc603292503fb0c",
+      "bytes": 726
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereRankWindow.attempt01.log",
+      "sha": "719d81989a4861e76961c54f9d3023ce8625ecfa",
+      "bytes": 8956
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereRankWindow.attempt02.log",
+      "sha": "3e63413969f6474e8aca6effb5ab4afbd770ec0c",
+      "bytes": 7322
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/run_checks.py",
+      "sha": "432ecd1fbc7669c4430914aafc496e30e3ef0675",
+      "bytes": 3775
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereRankWindow.presubmit.json",
+      "sha": "32ef1d584445f0e8d4ea4250289913a43c67fe28",
+      "bytes": 789
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereRankWindow.presubmit.log",
+      "sha": "5f977f75c0e25f1851549d264c308c6c23d08e95",
+      "bytes": 843
+    }
+  ]
+}

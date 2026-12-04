@@ -1,0 +1,139 @@
+{"cwd": "/workspace/scratch/27f9528f6c29/snapshot", "argv": ["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Reference/Checks/ContinuationAxioms.lean"], "LEAN_NUM_THREADS": "1", "runtime": "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin", "start_utc": "2026-12-04T20:39:08.904986+00:00", "reference_source_blobs_at_start": {"CriticalEmbedding/Reference/Checks/ContinuationAxioms.lean": "6f12d8d1b0dbb5d31de9e4066eb3dbd132d9d276", "CriticalEmbedding/Reference/Checks/Estimates.lean": "63795a8e2d9ea57f911d2860fd2cbf5088276435", "CriticalEmbedding/Reference/Checks/Inventory.lean": "6f67cba625ebb7ce3bbd0c3989e18013047b3006", "CriticalEmbedding/Reference/CriticalSeed.lean": "084f8617de1b8f2c59991488bc188a5de1175c8a", "CriticalEmbedding/Reference/FiniteChartReserves.lean": "09de3c3f39b1b7582edf2f35d5d9496943f741c6", "CriticalEmbedding/Reference/GraphEstimates.lean": "492dc761275dc5b849ed1a353917d4e5d4e5e331", "CriticalEmbedding/Reference/GraphSeed.lean": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec", "CriticalEmbedding/Reference/HeightCharts.lean": "74383e6cbc319d8ccb5ccc81274b66acbae66451", "CriticalEmbedding/Reference/HeightExistence.lean": "ef5f794c157b91e98190574eacbd6f6c70e4060a", "CriticalEmbedding/Reference/HeightPathControl.lean": "02f837a2ceb72818ff3dec1d3b9a3833ee3f7e91", "CriticalEmbedding/Reference/HeightStability.lean": "7f5720a8cd48776cc827ca07e6c99bbc865689a2", "CriticalEmbedding/Reference/HorizontalProjection.lean": "9c0107ecfd3d967f5854e00be450ab4e3ddf2eb0", "CriticalEmbedding/Reference/InterfaceDraft.lean": "f87322759b8bb5121523bdc574a8dde7fd214a33", "CriticalEmbedding/Reference/LocalNormalPairs.lean": "5cbd5728cf2743039a0d5d57d16d59c940ea8406", "CriticalEmbedding/Reference/MetricReserve.lean": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9", "CriticalEmbedding/Reference/NormalGraphBounds.lean": "3b97648fa0add6e988c94ba7abba897fc75dbe70", "CriticalEmbedding/Reference/NormalGraphFrame.lean": "d97e926122a937d92d0e306a0a39e7753b63f94c", "CriticalEmbedding/Reference/PositiveConeCompact.lean": "0ed6035ded3ed6ff72d6ad19c394b82c740944ef", "CriticalEmbedding/Reference/PositiveSquareFormula.lean": "88fafbd9e82b427d2feb84bafd9131e65353e5df", "CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5", "CriticalEmbedding/Reference/ReferenceSeed.lean": "2c7857d2d1851586ba991c1327d3721da64389a1", "CriticalEmbedding/Reference/ReuseChecks.lean": "45b7d5cb898ac852b2c6e269dd55a26217c7daae", "CriticalEmbedding/Reference/SquareFormulaGluing.lean": "76e8937ffb12f5a564f6e81d6e88c2267ea8cbce"}}
+'CriticalEmbedding.Reference.heightMargins_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.injective_of_heightMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.injective_of_projected_heightMargins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.isClosedEmbedding_of_projected_heightMargins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.isClosedEmbedding_of_retained_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.heightMargins_of_linear_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.heightMargins_of_orthogonalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.retained_orthogonal_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.heightMargins_of_pointwise_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.heightMargins_of_hasSum_increments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.heightMargins_of_tendsto_increments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.retained_height_of_converging_maps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.exists_chart_antilipschitz_of_injective_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.exists_antilipschitz_of_compact_local_chords' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.exists_intrinsic_edist_le_chart_edist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.exists_local_intrinsic_height_chord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.exists_intrinsic_height_chord_of_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.exists_heightMargins_of_injective_immersion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.heightMargins_scaled_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.verticalHeightInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.verticalHeightInclusion_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_scaled_vertical_heightMargins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.bounded_metric_sublevel_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.metricOfLowerComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.subtractMetricDebit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_metric_for_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_scaled_debit_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_uniform_tensor_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_compact_scaled_debit_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.exists_smooth_height_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_reserved_height_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.differential_lower_of_reference_gram_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.h2_witness_for_smooth_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.mvfderiv_const_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_scaled_short_immersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_immersion_gram_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_uniform_immersion_gram_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.graphCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphConcat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphConcat_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphConcat_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphHorizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphHorizontal_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphHeight_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphHorizontal_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphHeight_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphLeft_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphRight_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.referenceGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.referenceGraph_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphHorizontal_referenceGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.graphHeight_referenceGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.contMDiff_referenceGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.injective_referenceGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.isClosedEmbedding_referenceGraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.mvfderiv_linear_postcomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.mvfderiv_scale_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.mvfderiv_referenceGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.inducedMetric_referenceGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.norm_iteratedFDeriv_referenceGraph_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.referenceGraph_sub_same_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.norm_iteratedFDeriv_referenceGraph_sub_same_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.norm_iteratedFDeriv_referenceGraph_sub_zero_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.exists_uniform_finite_jet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_uniform_jet_bounds_through' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.exists_height_scale_with_finite_jet_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.height_edist_le_path_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.height_edist_le_intrinsic_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.height_edist_le_intrinsic_of_finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.height_norm_sub_le_intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.heightMargins_add_of_mfderiv_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.retained_height_of_converging_maps_of_mfderiv_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_CODE=0
+ELAPSED_SECONDS=79.20

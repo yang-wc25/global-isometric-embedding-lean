@@ -7,6 +7,9 @@ definitions, Lake configuration and root DAG are unchanged. The coordinator's
 The actual continuation, exact declarations, first open nodes and reproducible
 commands are in [CONTINUATION.md](CONTINUATION.md). This adds proofs to the
 already published phase-one packet without replacing its reuse inventory.
+The next actual construction batch is recorded in [CONSTRUCTION.md](CONSTRUCTION.md):
+the height embedding is constructed, the same graph retains metric and height
+reserves, and the compactly supported H1 formula and graph-normal estimates are proved.
 
 ## Source and scope
 
@@ -47,6 +50,11 @@ already published phase-one packet without replacing its reuse inventory.
 | [MetricReserve.lean](MetricReserve.lean) | Actual smooth Gram tensors, positive reserved metrics, uniform compact bounds, and scaling of a selected immersion to a strictly short one. |
 | [GraphSeed.lean](GraphSeed.lean), [GraphEstimates.lean](GraphEstimates.lean) | One orthogonal Euclidean graph, its exact derivative and Gram identity, and finite-order reserves for the same map. |
 | [Checks/ContinuationAxioms.lean](Checks/ContinuationAxioms.lean), [continuation-validation.json](continuation-validation.json) | Transitive axiom audit of all 75 new declarations: 65 theorems and 10 data constructions. |
+| [HeightExistence.lean](HeightExistence.lean), [ReferenceSeed.lean](ReferenceSeed.lean), [CriticalSeed.lean](CriticalSeed.lean) | Actual 2n+1 height existence and the same strictly short graph in the exact critical ambient dimension; the horizontal start remains an explicit open input. |
+| [FiniteChartReserves.lean](FiniteChartReserves.lean) | Actual inverse-chart bounds with the map fixed before every finite order, and one positive scale simultaneously supplying a real reserved metric and the requested finite jet tolerance. |
+| [NormalGraphBounds.lean](NormalGraphBounds.lean), [NearbyPlanePolar.lean](NearbyPlanePolar.lean) | Actual normal graph least squares, vertical lower bound, pointwise polar columns, orthogonal complement, and the restricted projection isomorphism between nearby normal planes. |
+| [PrimitiveMetricIdentity.lean](PrimitiveMetricIdentity.lean) | Literal compactly supported oscillation, its exact derivative and complete H1 metric identity, and one uniform high frequency meeting all physical budgets from actual compactness. |
+| [Checks/ConstructionAxioms.lean](Checks/ConstructionAxioms.lean), [Checks/ConstructionBatchAxioms.lean](Checks/ConstructionBatchAxioms.lean), [construction-validation.json](construction-validation.json) | Exact current source blobs, raw builds, and all 58 public declaration closures for the seven construction modules. |
 
 ## Substantive dependency decisions
 
@@ -56,19 +64,21 @@ already published phase-one packet without replacing its reuse inventory.
    point. Apply it to the particular H5 debit only after the finite data are
    selected; then form the actual graph and its normal splitting. This separates
    a lemma's proof from the later selection of its witness.
-2. The first missing geometric adapter is the dimension-controlled matrix
-   projection at TeX 81–93. Existing finite-parameter avoidance handles tangency
-   and `2n+1`-dimensional secants. At dimension `2n`, use the explicit column
-   elimination and equal-dimensional critical-image theorem; the set of all
-   double-point parameters must not be declared null.
+2. `HeightExistence` now constructs the actual `2n+1`-dimensional height using
+   the same matrix parameter for all tangents and secants. The separate `2n`
+   transverse immersion uses normalized tangent pivots and equal-dimensional
+   critical-image nullity. The first remaining topological producer is the
+   smooth injection `TM → R^(2n−1)` at TeX 95–174; neither the height nor a `2n`
+   immersion is that endpoint. The set of all double-point parameters is not
+   declared null.
 3. H2's local input must be smooth and symmetric; actual H5 supplies this.
    Its arbitrary upper accuracy bound is proved at the endpoint, not at every
    partial slot. The corrected scalar endpoint estimate is kernel checked.
 4. The height contract explicitly requires positive distance between distinct
    points in one component. `HeightCharts` now derives this from the original
    prescribed metric, and `HeightPathControl` proves the derivative-to-distance
-   comparison. Existence of the initial height in exactly `2n+1` coordinates is
-   still a separate missing geometric construction.
+   comparison. `HeightExistence.heightExists_of_compact` supplies the actual
+   initial height in exactly `2n+1` coordinates, including empty and disconnected sources.
 5. Pointwise orthogonal transport preserves norm and scalar energy means even
    when it depends on the angle. It does not generally preserve the vector mean
    or commute with differentiating a profile. These are separate obligations.
@@ -83,7 +93,7 @@ proof placeholders or custom axioms. They are not imported by the public root.
 
 There is still no proved declaration inhabiting `PrescribedMetricTarget`, so
 there is no main-theorem axiom receipt. Formal injection in dimension `2n−1`,
-the complete H1/H2 construction, its C¹ limit, and smooth bundle transport
+the support-frame producer and finite H1/H2 iteration, its C¹ limit, and smooth bundle transport
 remain substantial obligations. The continuation proofs and their limits are
 reported separately below the original phase-one checks in `CONTINUATION.md`.
 
@@ -94,6 +104,6 @@ Foundations; the physical norm, bundle and component-distance interfaces;
 the fixed-reference versus actual-H2-witness dependency split above; and the
 G/C/Installation handoff for the full material–interval–angle family. The
 proposed inputs do not assume an unproved geometric theorem as a typeclass.
-After those shared decisions are approved, the first implementation frontier
-is the strict-dimensional projection adapters, followed by the equal-dimensional
-double-point adapter and the remaining normal-index construction.
+Independent leaves continue in the owned path while those shared decisions are
+pending. The current frontiers are the equal-dimensional double-point adapter,
+normal-index construction, fixed-support normal transport, and the finite positive-square/H1 assembly.

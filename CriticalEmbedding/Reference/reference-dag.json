@@ -1370,5 +1370,336 @@
     "Reference.L70"
   ],
   "checked_against_main": "9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed",
-  "leaf_id_note": "Reference.LNN is local to this packet and is not the shared Convergence LNN namespace."
+  "leaf_id_note": "Reference.LNN is local to this packet and is not the shared Convergence LNN namespace.",
+  "construction_evidence": {
+    "shared_integration": false,
+    "shared_dag_frozen": false,
+    "source_base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+    "description": "Incremental checked isolated constructions; coarse and leaf draft statuses above describe the original unfrozen proposal, not a completed target proof.",
+    "modules": [
+      {
+        "path": "CriticalEmbedding/Reference/HeightExistence.lean",
+        "sha": "ef5f794c157b91e98190574eacbd6f6c70e4060a",
+        "public_declarations": [
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.ae_linear_projection_avoids_family"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.exists_linear_height_projection"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.heightExists_of_compact"
+          }
+        ],
+        "related_leaves": [
+          "Reference.L04",
+          "Reference.L05",
+          "Reference.L08",
+          "Reference.L09"
+        ],
+        "note": "Actual height producer complete; L07 at the sharper 2n threshold remains separate."
+      },
+      {
+        "path": "CriticalEmbedding/Reference/ReferenceSeed.lean",
+        "sha": "2c7857d2d1851586ba991c1327d3721da64389a1",
+        "public_declarations": [
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.injective_mfderiv_referenceGraph"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.heightMargins_referenceGraph"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.exists_strictly_short_reference_graph"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.exists_strictly_short_reference_with_height"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.reserved_height_metric_at_smaller_scale"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.exists_height_metric_scale_cap"
+          }
+        ],
+        "related_leaves": [
+          "Reference.L36",
+          "Reference.L37",
+          "Reference.L38",
+          "Reference.L39"
+        ],
+        "note": "Actual same graph and scale, positive metric debit and original-metric height reserves; consumes a horizontal immersion."
+      },
+      {
+        "path": "CriticalEmbedding/Reference/CriticalSeed.lean",
+        "sha": "084f8617de1b8f2c59991488bc188a5de1175c8a",
+        "public_declarations": [
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.inducedMetric_linear_isometry"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.injective_mfderiv_linear_isometry"
+          },
+          {
+            "kind": "def",
+            "name": "CriticalEmbedding.Reference.criticalGraphCoordinates"
+          },
+          {
+            "kind": "def",
+            "name": "CriticalEmbedding.Reference.criticalHeightReadout"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.criticalHeightReadout_norm_le"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.criticalHeightReadout_graph"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.exists_strictly_short_critical_embedding_of_horizontalStart"
+          }
+        ],
+        "related_leaves": [
+          "Reference.L01",
+          "Reference.L09",
+          "Reference.L36",
+          "Reference.L37",
+          "Reference.L39"
+        ],
+        "note": "Exact critical ambient coordinates and actual height; horizontalStart is still an explicit open producer."
+      },
+      {
+        "path": "CriticalEmbedding/Reference/FiniteChartReserves.lean",
+        "sha": "09de3c3f39b1b7582edf2f35d5d9496943f741c6",
+        "public_declarations": [
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.contDiffOn_height_in_chart"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.exists_compact_chart_jet_bound"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.exists_finite_chart_jet_bound"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.fixed_referenceGraph_has_all_finite_chart_bounds"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.exists_height_scale_for_finite_charts"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.exists_height_metric_with_finite_chart_reserves"
+          }
+        ],
+        "related_leaves": [
+          "Reference.L03",
+          "Reference.L36",
+          "Reference.L69"
+        ],
+        "note": "Actual compact inverse-chart buffers are supplied here; map fixed before all finite grades, and one scale for each requested finite budget."
+      },
+      {
+        "path": "CriticalEmbedding/Reference/NormalGraphBounds.lean",
+        "sha": "3b97648fa0add6e988c94ba7abba897fc75dbe70",
+        "public_declarations": [
+          {
+            "kind": "def",
+            "name": "CriticalEmbedding.Reference.graphTangentLift"
+          },
+          {
+            "kind": "def",
+            "name": "CriticalEmbedding.Reference.graphTangentPlane"
+          },
+          {
+            "kind": "def",
+            "name": "CriticalEmbedding.Reference.graphVerticalNormal"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.vertical_to_graph_norm_sq"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.graphVerticalNormal_norm_sq_isLeast"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.graphVerticalNormal_lower"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.graphVerticalNormal_injective"
+          },
+          {
+            "kind": "def",
+            "name": "CriticalEmbedding.Reference.graphNormalColumns"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.graphNormalColumns_linearIndependent"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.graphNormalColumns_polar"
+          },
+          {
+            "kind": "def",
+            "name": "CriticalEmbedding.Reference.slopeOfHorizontalInjection"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.graphTangentPlane_eq_range_of_components"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.graphTangentPlane_referenceGraph"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.inner_graphVerticalNormal_of_normal"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.normal_orthogonal_to_vertical_iff"
+          }
+        ],
+        "related_leaves": [
+          "Reference.L59",
+          "Reference.L60",
+          "Reference.L61",
+          "Reference.L62",
+          "Reference.L63"
+        ],
+        "note": "Pointwise actual graph tangent, attained projection norm minimum, quantitative vertical injection and polar/complement. Global smooth frame remains separate."
+      },
+      {
+        "path": "CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean",
+        "sha": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5",
+        "public_declarations": [
+          {
+            "kind": "def",
+            "name": "CriticalEmbedding.Reference.primitiveCircle"
+          },
+          {
+            "kind": "def",
+            "name": "CriticalEmbedding.Reference.primitiveTangent"
+          },
+          {
+            "kind": "def",
+            "name": "CriticalEmbedding.Reference.primitiveCorrection"
+          },
+          {
+            "kind": "def",
+            "name": "CriticalEmbedding.Reference.primitiveRemainder"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.mvfderiv_primitiveCorrection"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.primitive_circle_frame_unit"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.inducedMetric_primitiveCorrection"
+          },
+          {
+            "kind": "def",
+            "name": "CriticalEmbedding.Reference.primitiveRemainderBound"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.primitiveRemainder_norm_le"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.primitiveCorrection_norm_bounds"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.eventually_primitiveCorrection_estimates"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.exists_bound_mvfderiv_on_compact"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.primitiveCorrection_eventually_zero_of_notMem_tsupport"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.contMDiff_primitiveCorrection_of_tsupport"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.primitiveCorrection_outside_tsupport"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.eventually_primitiveCorrection_of_compact_support"
+          }
+        ],
+        "related_leaves": [
+          "Reference.L45",
+          "Reference.L46",
+          "Reference.L47"
+        ],
+        "note": "Complete actual H1 formula and compact-support uniform frequency; the normal pair on the support is an explicit prerequisite, whose producer L31 is still separate."
+      },
+      {
+        "path": "CriticalEmbedding/Reference/NearbyPlanePolar.lean",
+        "sha": "25ad840a1ca478945eac4520afcdf3013a4d8a87",
+        "public_declarations": [
+          {
+            "kind": "def",
+            "name": "CriticalEmbedding.Reference.planeProjection"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.nearby_planeProjection_lower"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.nearby_planeProjection_injective"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.nearby_starProjection_injective_on_plane"
+          },
+          {
+            "kind": "theorem",
+            "name": "CriticalEmbedding.Reference.nearby_planeProjection_bijective"
+          }
+        ],
+        "related_leaves": [
+          "Reference.L64"
+        ],
+        "note": "Restricted actual orthogonal projection isomorphism under operator gap <1. C1-to-gap and canonical smooth polar are separate."
+      }
+    ],
+    "validation_manifest": "CriticalEmbedding/Reference/construction-validation.json",
+    "first_open_producer": "TeX 95–174: actual smooth bundle injection TM into trivial R^(2n−1).",
+    "theorem1_proved": false
+  }
 }
