@@ -1,0 +1,20 @@
+UTC 2026-12-04T20:16:45.059877+00:00
+SOURCE_SHA256=1f28e66a75f7259187c53dcb3ace6d1a297c4d3fcadad588424f7fd3c2417a07
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/QuarticExponents.lean
+'CriticalEmbedding.Correction.Phase1.correction_scale_exponent_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.quartic_velocity_exponent_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.quartic_metric_exponent_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.quartic_velocity_power_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.quartic_metric_power_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

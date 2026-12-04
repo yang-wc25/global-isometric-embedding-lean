@@ -1,0 +1,243 @@
+{
+  "base_main": "63c2e913b473876c1bbf22be22d35852e18e70cf",
+  "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "compiler": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "sources": [
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/PhysicalTransfer.lean",
+      "source_sha256": "58c243ff425a5e0fd3869e7387fc1313ab398ad591712562d3022404f0bc4f21",
+      "git_blob": "3cc376613793671e7137b72004c8e4c94a1ff037",
+      "declarations": [
+        "CriticalEmbedding.Correction.Phase1.physical_updated_metric_defect",
+        "CriticalEmbedding.Correction.Phase1.physical_metric_transfer_comparisonResidual",
+        "CriticalEmbedding.Correction.Phase1.physical_metric_transfer_scaled_arguments",
+        "CriticalEmbedding.Correction.Phase1.centered_source_pullback_metric_apply",
+        "CriticalEmbedding.Correction.Phase1.centered_source_pullback_defect_apply",
+        "CriticalEmbedding.Correction.Phase1.physical_metric_transfer_in_material_chart"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean",
+      "source_sha256": "aa0a30101281ac88d35e301b08453f2d4f16658eb38f00841546e08ebac7c9ee",
+      "git_blob": "76d5b31d432a7d5435644dd121cbe8016e575e0c",
+      "declarations": [
+        "CriticalEmbedding.Correction.Phase1.quarticPosition_velocity",
+        "CriticalEmbedding.Correction.Phase1.norm_quarticPosition_le",
+        "CriticalEmbedding.Correction.Phase1.norm_quarticPosition_velocity_le",
+        "CriticalEmbedding.Correction.Phase1.actual_quartic_strain_expansion",
+        "CriticalEmbedding.Correction.Phase1.comparisonResidual_quarticPosition",
+        "CriticalEmbedding.Correction.Phase1.abs_metricCrossTerm_apply_le",
+        "CriticalEmbedding.Correction.Phase1.abs_quarticRemainder_apply_le"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/QuarticExponents.lean",
+      "source_sha256": "1f28e66a75f7259187c53dcb3ace6d1a297c4d3fcadad588424f7fd3c2417a07",
+      "git_blob": "400eb75618d0df760b4a60bd62caf5a90223879e",
+      "declarations": [
+        "CriticalEmbedding.Correction.Phase1.correction_scale_exponent_small",
+        "CriticalEmbedding.Correction.Phase1.quartic_velocity_exponent_gap",
+        "CriticalEmbedding.Correction.Phase1.quartic_metric_exponent_gap",
+        "CriticalEmbedding.Correction.Phase1.quartic_velocity_power_bound",
+        "CriticalEmbedding.Correction.Phase1.quartic_metric_power_bound"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean",
+      "source_sha256": "93b2bf6a8ea082e52c1c0ea6c21fc87480917b606b6f4c56c57c2c83c12bab4f",
+      "git_blob": "ef36b8b38c40412e2182871a0f265664679aa142",
+      "declarations": [
+        "CriticalEmbedding.Correction.Phase1.occupationDivision_finite_degree",
+        "CriticalEmbedding.Correction.Phase1.occupationDivision_spec",
+        "CriticalEmbedding.Correction.Phase1.occupationDivision_weighted_square_sum"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean",
+      "source_sha256": "9a62dcdff6440e98b84814b9cbac0add374919c06abd11166ddb4c9908b55439",
+      "git_blob": "30194e7f3820daa020d073334fb15c7602e5150c",
+      "declarations": [
+        "CriticalEmbedding.Correction.Phase1.occupationLadders_number_operators",
+        "CriticalEmbedding.Correction.Phase1.occupationLadders_commutator",
+        "CriticalEmbedding.Correction.Phase1.occupationLadders_degree_support",
+        "CriticalEmbedding.Correction.Phase1.occupationLadders_weighted_square_sum"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean",
+      "source_sha256": "304738562f76ebe60f3d436e229c15859bd78be27ea33cd8e7af1856c7a04772",
+      "git_blob": "cfcdb2bcd3d272418977def9f196c30bec81a83b",
+      "declarations": [
+        "CriticalEmbedding.Correction.Phase1.occupationPrimitive_spec",
+        "CriticalEmbedding.Correction.Phase1.occupationPrimitive_grade_bound",
+        "CriticalEmbedding.Correction.Phase1.occupationPrimitive_weighted_square_sum",
+        "CriticalEmbedding.Correction.Phase1.gaussianOccupationPrimitive_spec"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean",
+      "source_sha256": "3d2d57835d3a8d21560ba0aa470606cab315935ba3c2835012741afe9e903024",
+      "git_blob": "fe61fe37738f8cba097be203bc3d8fd817b5cf47",
+      "declarations": [
+        "CriticalEmbedding.Correction.Phase1.weighted_inner_jet_le",
+        "CriticalEmbedding.Correction.Phase1.weighted_nativeVelocityOn_jet_le",
+        "CriticalEmbedding.Correction.Phase1.weighted_nativeMetricPairOn_jet_le",
+        "CriticalEmbedding.Correction.Phase1.weighted_nativeMetricCrossOn_jet_le"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/MaterialVelocity.lean",
+      "source_sha256": "525cacee28333a982db443bf74441992bde8c8b2d5855640e4245f802393c500",
+      "git_blob": "39742353fa127ce5df93fffc7cde2a08ddcd01cd",
+      "declarations": [
+        "CriticalEmbedding.Correction.Phase1.material_increment_velocity",
+        "CriticalEmbedding.Correction.Phase1.material_increment_directional_norm_le",
+        "CriticalEmbedding.Correction.Phase1.material_centered_velocity_change",
+        "CriticalEmbedding.Correction.Phase1.quartic_material_velocity_and_transfer"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "theorems": 37,
+  "global_target_proved": false,
+  "public_entry_integrated": false,
+  "logs": [
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/continuation-bridges-lake-build.log",
+      "sha256": "87535432144f0719ca8c59a4ad0c5e9a4e521c3290b6d51caec790f8bd7b159c",
+      "git_blob": "db18dd6b5aaf430ab14c963ab2d95abe479e0179",
+      "bytes": 37702
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/continuation-leaves-lake-build.log",
+      "sha256": "d6b6ae1998cd4b0d01f72f74c8c761125d7ae0ed615c7c68009c45cf63ef1591",
+      "git_blob": "5b0360d7322c4d52cf9c37b86a2fe6543aeda718",
+      "bytes": 39632
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/continuation-parent-63c2e913-build.log",
+      "sha256": "a97dfacda125d223f685348e1aa1a7d9a5376bb7df0ec1ea73225f821c68a66b",
+      "git_blob": "7ae59983fd79c8440d456712d896cd2613ca12f6",
+      "bytes": 42546
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/continuation-restore-build.log",
+      "sha256": "01f38840effd3959ba3db814d4531384dc762d8b25462a67c6e71a14c786f149",
+      "git_blob": "ad0940382ea8b538df96926e6b7163464432e6b6",
+      "bytes": 37314
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/material-velocity.log",
+      "sha256": "371a8b68379313bf1416cc71bcfa9650dd86d3f32cc53830e6c27f335feb5dde",
+      "git_blob": "a9f8800aa12150fae30986784ac6a18973288859",
+      "bytes": 908
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/native-derivative-bounds.log",
+      "sha256": "38b2081cab5de245d463f2b05c3762ae9b94eba75f916fd21fb25a1112ee92d0",
+      "git_blob": "74afc36f1d106426c04fb109f2ee6bf5c6941eb9",
+      "bytes": 848
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/occupation-division-direct-01.log",
+      "sha256": "c695711c673203f4c4e48f5bba51ae68852e280ee8102d4ae4f1136e2021614a",
+      "git_blob": "d143225b4e41e1701b0fe5b5e1434e2d630d8524",
+      "bytes": 1701
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/occupation-division-direct-02.log",
+      "sha256": "4622e874127662d1b37169978bde01b7b843b256bc88e255b4be28aead7ad09a",
+      "git_blob": "975f6dd6dd48555be1db4d86d4a7b00eafce3027",
+      "bytes": 3995
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/occupation-division-direct-03.log",
+      "sha256": "e49deb0cfb305c99b5991ed6bbad7deda9ae675a40244d256b1c6cb544a28607",
+      "git_blob": "c30eb098f226d4c02e24650fc77a9cdd7c1c07dc",
+      "bytes": 538
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/occupation-ladder-direct-01.log",
+      "sha256": "acb0fc520daf3eabc833967419ea8b4b955134a9efa30d7687faf3bf500f8760",
+      "git_blob": "0149abdf2257b01d0d2696bcdfeb3dc12e629623",
+      "bytes": 676
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/occupation-primitive-direct-01.log",
+      "sha256": "72566d2d0453b689823553501c2e26967239a2ac169602b3ec1d43e632d0a7dc",
+      "git_blob": "43d0a79871eda1ea4f7437fc3d319c404cab535a",
+      "bytes": 4449
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/occupation-primitive-direct-02.log",
+      "sha256": "ef4956d8f645cd149153f187f88bb578371deeff004776ca1e1f288f9c55cec4",
+      "git_blob": "9674090ab54d47a8fc90d4bc312821086aaaa38f",
+      "bytes": 2165
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/occupation-primitive-direct-03.log",
+      "sha256": "844b833dc048d4c67bc207fa137d3a108a945fb2959ed6f012d0d69068e489f0",
+      "git_blob": "547da6e695a9f2b0de37810c58bd4b4ae4c0196d",
+      "bytes": 769
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/physical-transfer.log",
+      "sha256": "157a71e061398807cb7d39db5072179f7248d348eb9195c64c221ac8ef6fd7b6",
+      "git_blob": "a04041c13da11c2486ceddeb1fb399963469cf82",
+      "bytes": 3739
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/quartic-correction.log",
+      "sha256": "d56a001db5baf2030a6be18b39c0803fc7d2b2afff2e68a5cb31695bdf68a3f4",
+      "git_blob": "bb131cc3683b822cc19731de48946ce76d82b3e6",
+      "bytes": 14840
+    },
+    {
+      "file": "CriticalEmbedding/Correction/Phase1/validation/quartic-exponents-direct-01.log",
+      "sha256": "90e6dd659e51acf2f5529457ce6cc61238cc0ab763c4f91c1229d3889eb81911",
+      "git_blob": "c6896c93b2c2a4dff01a409f9ec354126c4ae30f",
+      "bytes": 881
+    }
+  ],
+  "parent_build_exit": 0,
+  "parent_build_jobs": 3209
+}

@@ -1,0 +1,294 @@
+RESTORED_MAIN: 30676dd7be8eb291d098ab7e43e70dc29ea32e38
+COMMAND: LEAN_NUM_THREADS=1 lake build CriticalEmbedding.Correction.Phase1.AlgebraChecks CriticalEmbedding.Correction.Phase1.TransferChecks
+ℹ [1082/1198] Built CriticalEmbedding.Correction.Phase1.AlgebraChecks (1.5s)
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:66:0: 'CriticalEmbedding.Correction.Phase1.shiftedCurlFloor_of_diophantine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:67:0: 'CriticalEmbedding.Correction.Phase1.finiteCorrection_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2501/2504] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2503/2566] Built GlobalEmbedding.Paper.FrameGramInverseIdentities (3.1s)
+⚠ [2583/2600] Replayed GlobalEmbedding.Paper.SmoothFrameGramCoefficients
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameGramCoefficients.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2584/2600] Replayed GlobalEmbedding.Paper.FreeGramRightInverse
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:69:0: 'GlobalEmbedding.Paper.freeGramInverse_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:70:0: 'GlobalEmbedding.Paper.freeGramRightInverse_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:71:0: 'GlobalEmbedding.Paper.freeGramRightInverse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean:72:0: 'GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2590/2600] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2599/2612] Built Mathlib.Analysis.Analytic.IteratedFDeriv (3.8s)
+✔ [2611/2637] Built Mathlib.Analysis.Calculus.FDeriv.Symmetric (7.0s)
+⚠ [2630/2637] Built GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation (4.8s)
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateMetricVariation.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2631/2637] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2632/2639] Built GlobalEmbedding.Paper.SymmetricBilinearRelations (1.5s)
+✔ [2633/2639] Built GlobalEmbedding.Paper.SymmetricBilinearDescend (2.1s)
+⚠ [2634/2639] Built GlobalEmbedding.Paper.NormalSpace (2.6s)
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2635/2640] Built GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation (2.0s)
+⚠ [2636/2640] Built GlobalEmbedding.Paper.CenteredNormalHessian (4.1s)
+warning: src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessian.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessian.lean: imports `Mathlib.LinearAlgebra.BilinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2637/2643] Built GlobalEmbedding.Paper.SymmetricBilinearDescendUnique (1.4s)
+✔ [2639/2648] Built GlobalEmbedding.Paper.SecondFormSymmetricQuotient (1.6s)
+⚠ [2642/2648] Built GlobalEmbedding.Paper.GeneralMaximalChartRangeNeighborhood (2.6s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2643/2648] Built GlobalEmbedding.Paper.GeneralChartContDiff (2.5s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartContDiff.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartContDiff.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2644/2649] Built GlobalEmbedding.Paper.NormalProjectionTangent (2.6s)
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionTangent.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2645/2650] Built GlobalEmbedding.Paper.ProjectedHessianChain (2.5s)
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2646/2650] Built GlobalEmbedding.Paper.NormalProjectionGeneralChartDerivative (3.1s)
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2647/2650] Built GlobalEmbedding.Paper.GeneralChartTangentTransport (2.4s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartTangentTransport.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartTangentTransport.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2648/2650] Built GlobalEmbedding.Paper.TangentSectionExtensionGeneral (2.6s)
+warning: src/Foundations/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2649/2651] Built GlobalEmbedding.Paper.NormalProjectedGeneralMaximalChart (3.8s)
+⚠ [2650/2655] Built GlobalEmbedding.Paper.GeneralTangentCoordinates (2.7s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentCoordinates.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2651/2656] Built GlobalEmbedding.Paper.GeneralChartRangeNeighborhood (3.2s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2652/2657] Built GlobalEmbedding.Paper.GeneralTangentTrivialization (2.4s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentTrivialization.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentTrivialization.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2653/2657] Built GlobalEmbedding.Paper.GeneralChartPushforward (3.8s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2654/2657] Built GlobalEmbedding.Paper.GeneralTangentCenteredValue (2.4s)
+⚠ [2655/2658] Built GlobalEmbedding.Paper.ProjectedPushforwardDerivative (2.5s)
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2656/2659] Built GlobalEmbedding.Paper.GeneralPushedFieldCoordinates (3.2s)
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2658/2663] Built Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear (2.9s)
+✔ [2659/2663] Built Mathlib.Topology.Homeomorph.TransferInstance (998ms)
+✔ [2660/2663] Built Mathlib.Topology.VectorBundle.FiniteDimensional (1.5s)
+✔ [2661/2667] Built Mathlib.Topology.Instances.Shrink (888ms)
+✔ [2662/2677] Built Mathlib.Topology.Algebra.Module.TransferInstance (1.6s)
+✔ [2666/2677] Built Mathlib.Geometry.Manifold.VectorBundle.LocalFrame (7.8s)
+✔ [2667/2677] Built Mathlib.Geometry.Manifold.VectorBundle.Tensoriality (4.4s)
+✔ [2668/2682] Built Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic (7.1s)
+⚠ [2669/2682] Built GlobalEmbedding.Paper.NormalProjectedCovariantHessianGeneral (3.0s)
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2670/2682] Built GlobalEmbedding.Paper.SymmetricSquareLinearMap (1.8s)
+✔ [2671/2682] Built GlobalEmbedding.Paper.SecondFormChartInvarianceGeneral (3.1s)
+✔ [2672/2684] Built GlobalEmbedding.Paper.CenteredNormalHessianSymmetry (2.6s)
+✔ [2673/2684] Built GlobalEmbedding.Paper.TrueSecondForm (2.6s)
+✔ [2675/2684] Built GlobalEmbedding.Paper.GoodCovector (2.3s)
+✔ [2676/2684] Built GlobalEmbedding.Paper.TrueSecondFormEvaluation (2.2s)
+✔ [2678/2684] Built GlobalEmbedding.Paper.PhaseRegular (1.9s)
+✔ [2679/2685] Built GlobalEmbedding.Paper.TrueSecondFormConnection (2.7s)
+⚠ [2680/2685] Built GlobalEmbedding.Offline.ImmersionRescaling (3.9s)
+warning: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean: imports `Mathlib.Geometry.Manifold.Algebra.SMul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:276:0: 'GlobalEmbedding.Offline.contMDiff_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:277:0: 'GlobalEmbedding.Offline.ambientDerivative_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:278:0: 'GlobalEmbedding.Offline.mfderiv_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:279:0: 'GlobalEmbedding.Offline.inducedMetric_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:280:0: 'GlobalEmbedding.Offline.normalSpace_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:281:0: 'GlobalEmbedding.Offline.trueSecondForm_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:282:0: 'GlobalEmbedding.Offline.goodCovector_const_rescale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:283:0: 'GlobalEmbedding.Offline.phaseRegular_const_rescale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:284:0: 'GlobalEmbedding.Offline.immersion_const_rescale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:285:0: 'GlobalEmbedding.Offline.norm_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:286:0: 'GlobalEmbedding.Offline.phaseRegular_immersion_const_rescale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:287:0: 'GlobalEmbedding.Offline.inducedMetric_inverse_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:288:0: 'GlobalEmbedding.Offline.norm_inverse_rescale_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2681/2685] Built GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry (5.2s)
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/IncrementsCoordinateGramGeometry.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2683/2685] Built GlobalEmbedding.Offline.RepairMetricIdentity (4.0s)
+warning: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:246:0: 'GlobalEmbedding.Offline.ambientDerivative_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:247:0: 'GlobalEmbedding.Offline.ambientDerivative_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:248:0: 'GlobalEmbedding.Offline.inducedMetric_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:249:0: 'GlobalEmbedding.Offline.metricCrossTerm_sub_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:250:0: 'GlobalEmbedding.Offline.inducedMetric_actual_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:251:0: 'GlobalEmbedding.Offline.repair_defect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:252:0: 'GlobalEmbedding.Offline.repair_normalized_defect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:253:0: 'GlobalEmbedding.Offline.repair_initial_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:254:0: 'GlobalEmbedding.Offline.repair_initial_normalized_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2684/2758] Built GlobalEmbedding.Paper.IncrementsGramLinearizedMetric (5.7s)
+✔ [2840/2849] Built Mathlib.Data.List.GetD (625ms)
+✔ [2841/2849] Built Mathlib.Data.Nat.Factorial.DoubleFactorial (1.3s)
+✔ [2844/2852] Built Mathlib.Data.List.ToFinsupp (1.8s)
+✔ [2848/2852] Built Mathlib.Data.Nat.Choose.Multinomial (2.4s)
+✔ [2851/2865] Built Mathlib.Analysis.Calculus.ContDiff.Bounds (8.2s)
+✔ [2859/2865] Built Mathlib.Topology.ExtendFrom (1.1s)
+✔ [2861/2866] Built Mathlib.Topology.Order.ExtendFrom (1.6s)
+✔ [2862/2866] Built Mathlib.Topology.Order.Rolle (1.3s)
+✔ [2864/2870] Built Mathlib.Analysis.Calculus.LocalExtr.Rolle (1.7s)
+✔ [2865/2872] Built Mathlib.Analysis.Calculus.Deriv.MeanValue (2.9s)
+✔ [2869/2873] Built Mathlib.Analysis.Calculus.Deriv.ZPow (2.4s)
+✔ [2872/2880] Built Mathlib.Analysis.Calculus.LogDeriv (3.4s)
+✔ [2878/2883] Built Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousLinearMap (2.0s)
+✔ [2880/2886] Built Mathlib.Analysis.Calculus.FDeriv.Measurable (5.3s)
+✔ [2882/2897] Built Mathlib.Analysis.SpecialFunctions.Log.Deriv (7.9s)
+✔ [2896/2902] Built Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory (2.9s)
+✔ [2899/2903] Built Mathlib.MeasureTheory.Integral.Bochner.FundThmCalculus (2.1s)
+✔ [2909/2916] Built Mathlib.Analysis.Convex.Deriv (3.2s)
+✔ [2911/2916] Built Mathlib.Analysis.SpecialFunctions.Log.NegMulLog (2.1s)
+✔ [2912/2917] Built Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv (4.5s)
+✔ [2914/2918] Built Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus (5.6s)
+✔ [2915/2918] Built Mathlib.Analysis.Calculus.Deriv.Prod (3.2s)
+✔ [2916/2918] Built Mathlib.Analysis.SpecialFunctions.NonIntegrable (2.8s)
+✔ [2917/2928] Built Mathlib.Analysis.Calculus.FDeriv.Extend (3.1s)
+✔ [2920/2928] Built Mathlib.MeasureTheory.Integral.Layercake (2.8s)
+✔ [2922/2928] Built Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv (1.6s)
+✔ [2923/2929] Built Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv (1.8s)
+✔ [2924/2929] Built Mathlib.Analysis.SpecialFunctions.Pow.Deriv (5.7s)
+✔ [2926/2932] Built Mathlib.Analysis.SpecialFunctions.Integrability.Basic (2.6s)
+✔ [2927/2934] Built Mathlib.Analysis.SpecialFunctions.JapaneseBracket (2.7s)
+✔ [2929/2940] Built Mathlib.Analysis.Distribution.TemperateGrowth (8.7s)
+✔ [3134/3143] Built Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions (5.5s)
+✔ [3136/3144] Built Mathlib.MeasureTheory.Function.StronglyMeasurable.Inner (2.0s)
+✔ [3142/3148] Built Mathlib.Topology.ContinuousMap.ZeroAtInfty (8.0s)
+✔ [3144/3180] Built Mathlib.MeasureTheory.Function.L2Space (5.0s)
+✔ [3186/3195] Built Mathlib.MeasureTheory.Function.ContinuousMapDense (4.5s)
+✔ [3188/3195] Built Mathlib.Analysis.RCLike.Inner (4.4s)
+✔ [3190/3195] Built Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality (2.6s)
+✔ [3191/3195] Built Mathlib.Geometry.Manifold.SmoothApprox (2.9s)
+✔ [3192/3195] Built Mathlib.Analysis.Normed.Lp.SmoothApprox (2.7s)
+✔ [3193/3195] Built Mathlib.Analysis.Distribution.SchwartzSpace.Basic (38s)
+⚠ [3194/3195] Built CriticalEmbedding.Correction.Phase1.InterfaceChecks (3.7s)
+warning: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean: imports `Mathlib.Analysis.Distribution.SchwartzSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean: imports `Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:78:0: @GlobalEmbedding.Paper.frame_gram_inverse_identities : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] [inst_3 : NormedAddCommGroup F]
+  [inst_4 : InnerProductSpace ℝ F] [inst_5 : CompleteSpace F] (A : E →L[ℝ] F),
+  Function.Injective ⇑A →
+    ((ContinuousLinearMap.adjoint A ∘SL A).inverse ∘SL ContinuousLinearMap.adjoint A) ∘SL A =
+        ContinuousLinearMap.id ℝ E ∧
+      A ∘SL (ContinuousLinearMap.adjoint A ∘SL A).inverse ∘SL ContinuousLinearMap.adjoint A = (↑A).range.starProjection
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:79:0: @GlobalEmbedding.Paper.freeGramRightInverse_spec : ∀ {V : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : InnerProductSpace ℝ E] [inst_5 : CompleteSpace E] (B : V →L[ℝ] E),
+  Function.Injective ⇑B →
+    ContinuousLinearMap.adjoint B ∘SL GlobalEmbedding.Paper.freeGramRightInverse B = ContinuousLinearMap.id ℝ V
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:80:0: @GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn : ∀ {V : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : InnerProductSpace ℝ E] [inst_5 : CompleteSpace E] {P : Type u_3} {H : Type u_4} {M : Type u_5}
+  [inst_6 : NormedAddCommGroup P] [inst_7 : NormedSpace ℝ P] [inst_8 : TopologicalSpace H] {I : ModelWithCorners ℝ P H}
+  [inst_9 : TopologicalSpace M] [inst_10 : ChartedSpace H M] {s : Set M} (B : M → V →L[ℝ] E),
+  ContMDiffOn I 𝓘(ℝ, V →L[ℝ] E) ∞ B s →
+    (∀ x ∈ s, Function.Injective ⇑(B x)) →
+      ContMDiffOn I 𝓘(ℝ, V →L[ℝ] E) ∞ (fun x => GlobalEmbedding.Paper.freeGramRightInverse (B x)) s
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:81:0: @GlobalEmbedding.Paper.smooth_frame_gram_coefficients : ∀ {X : Type u_1} {H : Type u_2} {B : Type u_3} {E : Type u_4}
+  {F : Type u_5} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : TopologicalSpace H]
+  {I : ModelWithCorners ℝ X H} [inst_3 : TopologicalSpace B] [inst_4 : ChartedSpace H B] [inst_5 : NormedAddCommGroup E]
+  [inst_6 : InnerProductSpace ℝ E] [inst_7 : FiniteDimensional ℝ E] [inst_8 : NormedAddCommGroup F]
+  [inst_9 : InnerProductSpace ℝ F] [inst_10 : CompleteSpace F] {n : ℕ∞ω} {s : Set B} (A : B → E →L[ℝ] F),
+  ContMDiffOn I 𝓘(ℝ, E →L[ℝ] F) n A s →
+    (∀ x ∈ s, Function.Injective ⇑(A x)) →
+      ContMDiffOn I 𝓘(ℝ, F →L[ℝ] E) n
+        (fun x => (ContinuousLinearMap.adjoint (A x) ∘SL A x).inverse ∘SL ContinuousLinearMap.adjoint (A x)) s
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:82:0: @GlobalEmbedding.Paper.increments_gram_linearized_metric : ∀ {n N : ℕ} (Ω : Set (EuclideanSpace ℝ (Fin n))),
+  IsOpen Ω →
+    ∀ (F : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)),
+      ContDiffOn ℝ ∞ F Ω →
+        (∀ y ∈ Ω, Function.Injective ⇑(fderiv ℝ F y)) →
+          ∀ (u : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
+            (ν : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)),
+            (∀ y ∈ Ω, ν y ∈ (↑(fderiv ℝ F y)).rangeᗮ) →
+              ∀ x ∈ Ω,
+                DifferentiableAt ℝ u x →
+                  DifferentiableAt ℝ ν x →
+                    ∀ (v w : EuclideanSpace ℝ (Fin n)),
+                      let A := fderiv ℝ F x;
+                      have H := ((fderiv ℝ (fderiv ℝ F) x) v) w;
+                      have Z := fun y => (GlobalEmbedding.Paper.freeGramRightInverse (fderiv ℝ F y)) (u y) + ν y;
+                      HasDerivAt
+                        (fun s =>
+                          ((GlobalEmbedding.Paper.inducedMetric (fun y => F y + s • Z y) x)
+                              ((tangentSpaceCastModel 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm v))
+                            ((tangentSpaceCastModel 𝓘(ℝ, EuclideanSpace ℝ (Fin n)) x).symm w))
+                        (inner ℝ ((fderiv ℝ u x) v) w + inner ℝ ((fderiv ℝ u x) w) v -
+                            2 *
+                              inner ℝ
+                                ((ContinuousLinearMap.adjoint A ∘SL A).inverse ((ContinuousLinearMap.adjoint A) H))
+                                (u x) -
+                          2 * inner ℝ ((↑A).rangeᗮ.starProjection H) (ν x))
+                        0
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:83:0: @GlobalEmbedding.Offline.inducedMetric_add : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {N : ℕ} (F U : M → EuclideanSpace ℝ (Fin N)),
+  ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ F →
+    ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ U →
+      ∀ (x : M),
+        GlobalEmbedding.Paper.inducedMetric (F + U) x =
+          GlobalEmbedding.Paper.inducedMetric F x + GlobalEmbedding.Offline.metricCrossTerm F U x +
+            GlobalEmbedding.Paper.inducedMetric U x
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:84:0: @GlobalEmbedding.Offline.inducedMetric_actual_update : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {N : ℕ} (G S U : M → EuclideanSpace ℝ (Fin N)),
+  ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ G →
+    ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ S →
+      ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ U →
+        ∀ (x : M),
+          GlobalEmbedding.Paper.inducedMetric (G + U) x - GlobalEmbedding.Paper.inducedMetric G x -
+              (GlobalEmbedding.Paper.inducedMetric (S + U) x - GlobalEmbedding.Paper.inducedMetric S x) =
+            GlobalEmbedding.Offline.metricCrossTerm (G - S) U x
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:85:0: @SchwartzMap.one_add_le_sup_seminorm_apply : ∀ {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : NormedField 𝕜] [inst_5 : NormedSpace 𝕜 F] [inst_6 : SMulCommClass ℝ 𝕜 F] {m : ℕ × ℕ} {k n : ℕ},
+  k ≤ m.1 →
+    n ≤ m.2 →
+      ∀ (f : SchwartzMap E F) (x : E),
+        (1 + ‖x‖) ^ k * ‖iteratedFDeriv ℝ n (⇑f) x‖ ≤
+          2 ^ m.1 * ((Finset.Iic m).sup fun m => SchwartzMap.seminorm 𝕜 m.1 m.2) f
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:86:0: @AddChar.expect_eq_ite : ∀ {G : Type u_1} {R : Type u_2} [inst : AddGroup G] [inst_1 : Fintype G] [inst_2 : Semifield R]
+  [inst_3 : CharZero R] (ψ : AddChar G R), (Finset.univ.expect fun a => ψ a) = if ψ = 0 then 1 else 0
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:89:0: 'GlobalEmbedding.Paper.frame_gram_inverse_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:90:0: 'GlobalEmbedding.Paper.freeGramRightInverse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:91:0: 'GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:92:0: 'GlobalEmbedding.Paper.smooth_frame_gram_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:93:0: 'GlobalEmbedding.Paper.increments_gram_linearized_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:94:0: 'GlobalEmbedding.Offline.inducedMetric_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:95:0: 'GlobalEmbedding.Offline.inducedMetric_actual_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:96:0: 'SchwartzMap.one_add_le_sup_seminorm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean:97:0: 'AddChar.expect_eq_ite' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3195/3195] Built CriticalEmbedding.Correction.Phase1.TransferChecks (6.3s)
+info: CriticalEmbedding/Correction/Phase1/TransferChecks.lean:108:0: 'CriticalEmbedding.Correction.Phase1.normalized_actual_metric_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/TransferChecks.lean:109:0: 'CriticalEmbedding.Correction.Phase1.actual_metric_transfer_comparisonResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3195 jobs).
+
+PROCESS_EXIT=0

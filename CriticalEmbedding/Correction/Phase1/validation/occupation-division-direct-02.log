@@ -1,0 +1,79 @@
+CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:73:39: error(lean.unknownIdentifier): Unknown identifier `norm_mul`
+CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:75:10: error: Application type mismatch: The argument
+  mul_pos (abs_pos.mpr hm) (hnonzero p q)
+has type
+  0 < |m| * |(↑p + 1) * lambdaPlus + (↑q + 1) * lambdaMinus|
+but is expected to have type
+  0 < ‖Complex.I * ↑(m * ((↑p + 1) * lambdaPlus + (↑q + 1) * lambdaMinus))‖
+in the application
+  And.intro (mul_pos (abs_pos.mpr hm) (hnonzero p q))
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instLT ↦ 4
+CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:76:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * ?b * ?c
+in the target expression
+  |m| * (|lambdaMinus| * ε) ≤ ‖Complex.I * ↑(m * ((↑p + 1) * lambdaPlus + (↑q + 1) * lambdaMinus))‖ * (↑d + 1) ^ 2
+
+m ε r lambdaPlus lambdaMinus : ℝ
+hm : m ≠ 0
+hε : 0 < ε
+hneg : lambdaMinus < 0
+hr : r = lambdaPlus / |lambdaMinus|
+hA : ∀ (j : ℕ), 0 < j → ∀ (i : ℤ), ε / ↑j ^ 2 ≤ |↑j * r - ↑i|
+p q d : ℕ
+hpd : p ≤ d
+hfloor : ∀ (p q : ℕ), |lambdaMinus| * ε / (↑p + 1) ^ 2 ≤ |(↑p + 1) * lambdaPlus + (↑q + 1) * lambdaMinus|
+hnonzero : ∀ (p q : ℕ), 0 < |(↑p + 1) * lambdaPlus + (↑q + 1) * lambdaMinus|
+hfac : 0 < (↑p + 1) ^ 2
+hp : ↑p + 1 ≤ ↑d + 1
+hpow : (↑p + 1) ^ 2 ≤ (↑d + 1) ^ 2
+hscaled : |lambdaMinus| * ε ≤ |(↑p + 1) * lambdaPlus + (↑q + 1) * lambdaMinus| * (↑p + 1) ^ 2
+⊢ |m| * (|lambdaMinus| * ε) ≤ ‖Complex.I * ↑(m * ((↑p + 1) * lambdaPlus + (↑q + 1) * lambdaMinus))‖ * (↑d + 1) ^ 2
+CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:73:49: error: This simp argument is unused:
+  Complex.norm_I
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [occupationCurlMultiplier, norm_mul, one_mul, Complex.norm_real, Real.norm_eq_abs, abs_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:73:65: error: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [occupationCurlMultiplier, norm_mul, Complex.norm_I, Complex.norm_real, Real.norm_eq_abs, abs_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:74:4: error: This simp argument is unused:
+  Complex.norm_real
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [occupationCurlMultiplier, norm_mul, Complex.norm_I, one_mul, Real.norm_eq_abs, abs_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:74:23: error: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [occupationCurlMultiplier, norm_mul, Complex.norm_I, one_mul, Complex.norm_real, abs_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:74:41: error: This simp argument is unused:
+  abs_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [occupationCurlMultiplier, norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Correction.Phase1.occupationDivision_finite_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_spec' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_weighted_square_sum' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1

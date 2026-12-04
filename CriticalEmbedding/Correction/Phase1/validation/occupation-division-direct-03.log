@@ -1,0 +1,9 @@
+'CriticalEmbedding.Correction.Phase1.occupationDivision_finite_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_weighted_square_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+93b2bf6a8ea082e52c1c0ea6c21fc87480917b606b6f4c56c57c2c83c12bab4f  CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean

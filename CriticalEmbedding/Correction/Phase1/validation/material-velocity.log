@@ -1,0 +1,17 @@
+Fri Dec  4 20:18:44 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+525cacee28333a982db443bf74441992bde8c8b2d5855640e4245f802393c500  CriticalEmbedding/Correction/Phase1/MaterialVelocity.lean
+lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/MaterialVelocity.lean
+'CriticalEmbedding.Correction.Phase1.material_increment_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.material_increment_directional_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.material_centered_velocity_change' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.quartic_material_velocity_and_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0

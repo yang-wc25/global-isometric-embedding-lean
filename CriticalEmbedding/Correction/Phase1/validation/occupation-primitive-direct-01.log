@@ -1,0 +1,51 @@
+UTC 2026-12-04T20:14:58.763952+00:00
+SOURCE_SHA256=0404092ec514f89bf3de7c1e5855116bce7c3069f25e3a74860cd31d12cf9fb1
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:45:60: error: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_assoc, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:51:60: error: This simp argument is unused:
+  mul_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_assoc, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:60:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Module ℂ ((ℕ → ℕ → ι → ℂ) × (ℕ → ℕ → ι → ℂ))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:74:7: error(lean.inferBinderTypeFailed): Failed to infer type of binder `r`
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:118:6: error: typeclass instance problem is stuck
+  Norm (?m.103 p q r)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Norm` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:168:8: error: typeclass instance problem is stuck
+  Norm (?m.354 i)
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `Norm` contains metavariables. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:230:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Module ℂ ((ℕ → ℕ → ι → ℂ) × (ℕ → ℕ → ι → ℂ))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:242:7: error(lean.inferBinderTypeFailed): Failed to infer type of binder `r`
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:246:26: error(lean.unknownIdentifier): Unknown identifier `occupationPrimitive_spec`
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:246:9: error: Tactic `rcases` failed: `x✝ : ℕ → ℕ → ι → ℂ` is not an inductive datatype
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:256:14: error(lean.unknownIdentifier): Unknown constant `occupationPrimitive_spec`
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:257:14: error(lean.unknownIdentifier): Unknown constant `occupationPrimitive_grade_bound`
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:258:14: error(lean.unknownIdentifier): Unknown constant `occupationPrimitive_weighted_square_sum`
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:259:14: error(lean.unknownIdentifier): Unknown constant `gaussianOccupationPrimitive_spec`
+
+PROCESS_EXIT=1

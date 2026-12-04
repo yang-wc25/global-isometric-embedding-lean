@@ -1,0 +1,15 @@
+UTC 2026-12-04T20:18:09Z
+leanprover/lean4:v4.35.0
+3d2d57835d3a8d21560ba0aa470606cab315935ba3c2835012741afe9e903024  CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean
+COMMAND: LEAN_NUM_THREADS=1 lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean
+'CriticalEmbedding.Correction.Phase1.weighted_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_nativeVelocityOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0

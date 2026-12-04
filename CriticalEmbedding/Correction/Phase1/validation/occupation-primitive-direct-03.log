@@ -1,0 +1,17 @@
+UTC 2026-12-04T20:15:28.847706+00:00
+SOURCE_SHA256=304738562f76ebe60f3d436e229c15859bd78be27ea33cd8e7af1856c7a04772
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean
+'CriticalEmbedding.Correction.Phase1.occupationPrimitive_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationPrimitive_grade_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationPrimitive_weighted_square_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.gaussianOccupationPrimitive_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

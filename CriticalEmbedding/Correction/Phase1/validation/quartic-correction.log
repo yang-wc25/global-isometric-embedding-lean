@@ -1,0 +1,241 @@
+UTC 2026-12-04T20:12:40Z
+leanprover/lean4:v4.35.0
+1ecf09c7fdd91d753f2703dc2821a2ac0008604c09f2479a230c7d02d0441d59  CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean
+COMMAND: LEAN_NUM_THREADS=1 lake env lean -j 1 CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:49:8: error: unexpected token '|*'; expected '|' or '|ₘ'
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:59:8: error: unexpected token '|*'; expected '|' or '|ₘ'
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:66:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] Ambient)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:67:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] Ambient)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:67:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] Ambient)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:68:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] Ambient)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:68:54: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] Ambient)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:90:68: error: unexpected identifier; expected ':=', 'where' or '|'
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:95:68: error: unexpected identifier; expected ':=', 'where' or '|'
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:103:91: error: unsolved goals
+E : Type uE
+H : Type uH
+M : Type uM
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace H M
+N : ℕ
+t μ : ℝ
+F A B C D : M → Ambient
+hA : ContMDiff I 𝓘(ℝ, Ambient) ∞ A
+hB : ContMDiff I 𝓘(ℝ, Ambient) ∞ B
+hC : ContMDiff I 𝓘(ℝ, Ambient) ∞ C
+hD : ContMDiff I 𝓘(ℝ, Ambient) ∞ D
+x : M
+u v : TangentSpace I x
+⊢ μ⁻¹ * t * ⟪(actualVelocity F x) u, (actualVelocity A x) v⟫ +
+                                          μ⁻¹ * t ^ 2 * ⟪(actualVelocity F x) u, (actualVelocity B x) v⟫ +
+                                        μ⁻¹ * t ^ 3 * ⟪(actualVelocity F x) u, (actualVelocity C x) v⟫ +
+                                      μ⁻¹ * t ^ 4 * ⟪(actualVelocity F x) u, (actualVelocity D x) v⟫ +
+                                    t ^ 2 * ⟪(actualVelocity A x) u, (actualVelocity A x) v⟫ +
+                                  t ^ 3 * ⟪(actualVelocity B x) u, (actualVelocity A x) v⟫ +
+                                t ^ 3 * ⟪(actualVelocity A x) u, (actualVelocity B x) v⟫ +
+                              t ^ 4 * ⟪(actualVelocity C x) u, (actualVelocity A x) v⟫ +
+                            t ^ 4 * ⟪(actualVelocity B x) u, (actualVelocity B x) v⟫ +
+                          t ^ 4 * ⟪(actualVelocity A x) u, (actualVelocity C x) v⟫ +
+                        t ^ 5 * ⟪(actualVelocity D x) u, (actualVelocity A x) v⟫ +
+                      t ^ 5 * ⟪(actualVelocity C x) u, (actualVelocity B x) v⟫ +
+                    t ^ 5 * ⟪(actualVelocity B x) u, (actualVelocity C x) v⟫ +
+                  t ^ 5 * ⟪(actualVelocity A x) u, (actualVelocity D x) v⟫ +
+                t ^ 6 * ⟪(actualVelocity D x) u, (actualVelocity B x) v⟫ +
+              t ^ 6 * ⟪(actualVelocity C x) u, (actualVelocity C x) v⟫ +
+            t ^ 6 * ⟪(actualVelocity B x) u, (actualVelocity D x) v⟫ +
+          t ^ 7 * ⟪(actualVelocity D x) u, (actualVelocity C x) v⟫ +
+        t ^ 7 * ⟪(actualVelocity C x) u, (actualVelocity D x) v⟫ +
+      t ^ 8 * ⟪(actualVelocity D x) u, (actualVelocity D x) v⟫ =
+    μ⁻¹ * t * ⟪(actualVelocity F x) u, (actualVelocity A x) v⟫ +
+                              μ⁻¹ * t ^ 2 * ⟪(actualVelocity F x) u, (actualVelocity B x) v⟫ +
+                            μ⁻¹ * t ^ 3 * ⟪(actualVelocity F x) u, (actualVelocity C x) v⟫ +
+                          μ⁻¹ * t ^ 4 * ⟪(actualVelocity F x) u, (actualVelocity D x) v⟫ +
+                        t ^ 2 * ⟪(actualVelocity A x) u, (actualVelocity A x) v⟫ +
+                      t ^ 3 * ⟪(actualVelocity A x) u, (actualVelocity B x) v⟫ +
+                    t ^ 4 * ⟪(actualVelocity B x) u, (actualVelocity B x) v⟫ +
+                  t ^ 4 * ⟪(actualVelocity A x) u, (actualVelocity C x) v⟫ +
+                t ^ 5 * ⟪(actualVelocity B x) u, (actualVelocity C x) v⟫ +
+              t ^ 5 * ⟪(actualVelocity A x) u, (actualVelocity D x) v⟫ +
+            t ^ 6 * ⟪(actualVelocity C x) u, (actualVelocity C x) v⟫ +
+          t ^ 6 * ⟪(actualVelocity B x) u, (actualVelocity D x) v⟫ +
+        t ^ 7 * ⟪(actualVelocity C x) u, (actualVelocity D x) v⟫ +
+      t ^ 8 * ⟪(actualVelocity D x) u, (actualVelocity D x) v⟫
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:105:63: warning: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [quarticLowStrain, quarticRemainder, linearStrain, LinearMap.smul_apply, LinearMap.add_apply,
+    smul_eq_mul, actual_cross_apply, actual_gram_apply, quarticPosition_velocity t A B C D hA hB hC hD, add_apply,
+    smul_apply, inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:129:67: error: unexpected identifier; expected '|' or '|ₘ'
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:141:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] Ambient)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:141:42: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] Ambient)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:141:75: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:141:81: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:145:4: error: invalid 'calc' step, failed to synthesize `Trans` instance
+  Trans LE.le LE.le ?m.159
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:155:8: error: invalid 'calc' step, failed to synthesize `Trans` instance
+  Trans LE.le LE.le ?m.319
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:165:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] Ambient)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:166:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] Ambient)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:167:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] Ambient)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:168:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x →L[ℝ] Ambient)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:171:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:171:47: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (TangentSpace I x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'CriticalEmbedding.Correction.Phase1.quarticPosition_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.norm_quarticPosition_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.norm_quarticPosition_velocity_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.actual_quartic_strain_expansion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.comparisonResidual_quarticPosition' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.abs_metricCrossTerm_apply_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.abs_quarticRemainder_apply_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+UTC 2026-12-04T20:13:30Z
+leanprover/lean4:v4.35.0
+1f2594ef456c289e64efe669458b7c9e1faff1cbf9a0b6b59f06652c799976a5  CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean
+COMMAND: LEAN_NUM_THREADS=1 lake env lean -j 1 CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:59:16: error: `simp` made no progress
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:56:4: error: invalid 'calc' step, left-hand side is
+  ‖?m.166 + (?m.182 + (?m.206 + ?m.207))‖ : ℝ
+but is expected to be
+  ‖t • a + t ^ 2 • b + t ^ 3 • c + t ^ 4 • d‖ : ℝ
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:62:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.Correction.Phase1.norm_quarticPosition_le`:
+  [TopologicalSpace M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean:161:8: error: invalid 'calc' step, failed to synthesize `Trans` instance
+  Trans LE.le LE.le ?m.319
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'CriticalEmbedding.Correction.Phase1.quarticPosition_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.norm_quarticPosition_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.norm_quarticPosition_velocity_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.actual_quartic_strain_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.comparisonResidual_quarticPosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.abs_metricCrossTerm_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.abs_quarticRemainder_apply_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+UTC 2026-12-04T20:14:28Z
+leanprover/lean4:v4.35.0
+aa0a30101281ac88d35e301b08453f2d4f16658eb38f00841546e08ebac7c9ee  CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean
+COMMAND: LEAN_NUM_THREADS=1 lake env lean -j 1 CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean
+'CriticalEmbedding.Correction.Phase1.quarticPosition_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.norm_quarticPosition_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Correction.Phase1.norm_quarticPosition_velocity_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.actual_quartic_strain_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.comparisonResidual_quarticPosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.abs_metricCrossTerm_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.abs_quarticRemainder_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0

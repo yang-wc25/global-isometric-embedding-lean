@@ -1,0 +1,42 @@
+UTC 2026-12-04T20:15:15.021829+00:00
+SOURCE_SHA256=44cf0b9600a1008a80a2f5ae8eb44cdf123358bd7a4a29dc22fc118bf186752b
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:205:8: error: Type mismatch: After simplification, term
+  hs2
+ has type
+  ((↑q + (↑(spectatorDegree r) + 1) + 1) ^ k) ^ 2 * (‖b 0 q r‖ / ‖occupationStep q‖) ^ 2 ≤
+    (2 ^ k) ^ 2 * (((↑q + ↑(spectatorDegree r) + 1) ^ k) ^ 2 * ‖b 0 q r‖ ^ 2)
+but is expected to have type
+  ((↑q + 1 + ↑(spectatorDegree r) + 1) ^ k) ^ 2 * (‖b 0 q r‖ / ‖occupationStep q‖) ^ 2 ≤
+    (2 ^ k) ^ 2 * (((↑q + ↑(spectatorDegree r) + 1) ^ k) ^ 2 * ‖b 0 q r‖ ^ 2)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instAdd ↦ 2
+  Real.instLE ↦ 4
+CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean:211:6: error: Type mismatch: After simplification, term
+  hs2
+ has type
+  ((↑q + (↑p + (↑(spectatorDegree r) + 1)) + 1) ^ k) ^ 2 * (‖a p q r‖ / ‖occupationStep p‖) ^ 2 ≤
+    (2 ^ k) ^ 2 * (((↑q + (↑p + ↑(spectatorDegree r)) + 1) ^ k) ^ 2 * ‖a p q r‖ ^ 2)
+but is expected to have type
+  ((↑p + 1 + (↑q + ↑(spectatorDegree r)) + 1) ^ k) ^ 2 * (‖a p q r‖ / ‖occupationStep p‖) ^ 2 ≤
+    (2 ^ k) ^ 2 * (((↑p + (↑q + ↑(spectatorDegree r)) + 1) ^ k) ^ 2 * ‖a p q r‖ ^ 2)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instAdd ↦ 2
+  Real.instLE ↦ 4
+'CriticalEmbedding.Correction.Phase1.occupationPrimitive_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationPrimitive_grade_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationPrimitive_weighted_square_sum' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.gaussianOccupationPrimitive_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

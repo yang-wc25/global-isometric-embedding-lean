@@ -1,0 +1,41 @@
+CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:70:41: error: Type mismatch
+  add_le_add_right (Nat.cast_le.mpr hpd) 1
+has type
+  1 + ↑p ≤ 1 + ↑d
+but is expected to have type
+  ↑p + 1 ≤ ↑d + 1
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instLE ↦ 2
+CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:101:6: error(lean.unknownIdentifier): Unknown identifier `norm_div`
+CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:91:75: error: unsolved goals
+ι : Type u_1
+m ε r lambdaPlus lambdaMinus : ℝ
+hm : m ≠ 0
+hε : 0 < ε
+hneg : lambdaMinus < 0
+hr : r = lambdaPlus / |lambdaMinus|
+hA : ∀ (j : ℕ), 0 < j → ∀ (i : ℤ), ε / ↑j ^ 2 ≤ |↑j * r - ↑i|
+p q degree : ι → ℕ
+hp : ∀ (i : ι), p i ≤ degree i
+f : ι → ℂ
+i : ι
+z : ℂ := occupationCurlMultiplier m lambdaPlus lambdaMinus (p i) (q i)
+a : ℝ := |m| * (|lambdaMinus| * ε)
+n : ℝ := (↑(degree i) + 1) ^ 2
+ha : 0 < a
+hz : 0 < ‖occupationCurlMultiplier m lambdaPlus lambdaMinus (p i) (q i)‖
+hd : |m| * (|lambdaMinus| * ε) ≤ ‖occupationCurlMultiplier m lambdaPlus lambdaMinus (p i) (q i)‖ * (↑(degree i) + 1) ^ 2
+⊢ ‖f i / z‖ ≤ a⁻¹ * (n * ‖f i‖)
+'CriticalEmbedding.Correction.Phase1.occupationDivision_finite_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_spec' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_weighted_square_sum' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1

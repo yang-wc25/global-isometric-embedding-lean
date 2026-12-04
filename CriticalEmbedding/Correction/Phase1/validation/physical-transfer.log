@@ -1,0 +1,77 @@
+Fri Dec  4 20:11:43 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+5b877e9d6864491c9e6d3ac20113291b99fefc7b2038c79994cc17b104141286  CriticalEmbedding/Correction/Phase1/PhysicalTransfer.lean
+lake env lean -j1 CriticalEmbedding/Correction/Phase1/PhysicalTransfer.lean
+CriticalEmbedding/Correction/Phase1/PhysicalTransfer.lean:34:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?r • (?x - ?y)
+in the target expression
+  s ^ 2 • g - s ^ 2 • inducedMetric (F + μ • V) x = s ^ 2 • (g - inducedMetric (F + μ • V) x)
+
+E : Type u_1
+H : Type u_2
+M : Type u_3
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : NormedSpace ℝ E
+inst✝² : TopologicalSpace H
+I : ModelWithCorners ℝ E H
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace H M
+N : ℕ
+F V : M → EuclideanSpace ℝ (Fin N)
+hF : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ F
+hV : ContMDiff I 𝓘(ℝ, EuclideanSpace ℝ (Fin N)) ∞ V
+s μ : ℝ
+x : M
+g : LinearMap.BilinForm ℝ (TangentSpace I x)
+hmap : s • F + (s * μ) • V = s • (F + μ • V)
+⊢ s ^ 2 • g - s ^ 2 • inducedMetric (F + μ • V) x = s ^ 2 • (g - inducedMetric (F + μ • V) x)
+CriticalEmbedding/Correction/Phase1/PhysicalTransfer.lean:111:13: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+'CriticalEmbedding.Correction.Phase1.physical_updated_metric_defect' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_metric_transfer_comparisonResidual' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_metric_transfer_scaled_arguments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.centered_source_pullback_metric_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.centered_source_pullback_defect_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_metric_transfer_in_material_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+Fri Dec  4 20:12:06 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+58c243ff425a5e0fd3869e7387fc1313ab398ad591712562d3022404f0bc4f21  CriticalEmbedding/Correction/Phase1/PhysicalTransfer.lean
+lake env lean -j1 CriticalEmbedding/Correction/Phase1/PhysicalTransfer.lean
+'CriticalEmbedding.Correction.Phase1.physical_updated_metric_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_metric_transfer_comparisonResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_metric_transfer_scaled_arguments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.centered_source_pullback_metric_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.centered_source_pullback_defect_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_metric_transfer_in_material_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
