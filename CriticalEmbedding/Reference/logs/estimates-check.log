@@ -1,0 +1,8 @@
+CWD /workspace/scratch/27f9528f6c29/snapshot
+COMMAND ['lake', 'env', 'lean', '-j', '1', 'CriticalEmbedding/Reference/Checks/Estimates.lean']
+LEAN_NUM_THREADS=1
+'CriticalEmbedding.Reference.Phase1Check.stable_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.Phase1Check.endpoint_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.Phase1Check.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+ELAPSED 3.59 seconds

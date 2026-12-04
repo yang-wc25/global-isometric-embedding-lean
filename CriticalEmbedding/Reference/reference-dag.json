@@ -1,0 +1,1374 @@
+{
+  "phase": 1,
+  "frozen": false,
+  "scope": "CriticalEmbedding/Reference/",
+  "base_sha": "349ac48fa159f454cdab696d10c332cbfcc2e09e",
+  "paper_sha": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "tex_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "nodes": [
+    {
+      "id": "R01.a",
+      "tex_locations": "44–52",
+      "requires": [
+        "F01"
+      ],
+      "dependency_obligations": "F01",
+      "statement_draft": "Absolute count. `∀ n : ℕ, 7 ≤ n → m+q=N ∧ n+q+h=N ∧ 2*n+1≤q ∧ 2≤h`.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R01.b",
+      "tex_locations": "45–52, 72–75",
+      "requires": [
+        "F02",
+        "F03",
+        "F04"
+      ],
+      "dependency_obligations": "F02–04",
+      "statement_draft": "Local compact chart geometry. `∃ B : BufferedFiniteAtlas M, CoversPositiveCutoffs B ∧ HasConvexShrinks B`; independently `Finite (ConnectedComponents M)`. A buffered chart has the support of its cutoff compactly inside a larger coordinate patch. The positivity opens cover. Convex shrinks are used for coordinate-segment estimates.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R01.c",
+      "tex_locations": "72–79",
+      "requires": [
+        "R01.b",
+        "F03"
+      ],
+      "dependency_obligations": "R01.b, F03",
+      "statement_draft": "Finite chart-block embedding. `∃ L : ℕ, ∃ b₀ : M → Y L, Cmap ∞ b₀ ∧ IsEmbedding b₀ ∧ InjD b₀`. Use division by the same positive chart cutoff at both points.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R02.a",
+      "tex_locations": "81–93",
+      "requires": [
+        "R01.b",
+        "R01.c"
+      ],
+      "dependency_obligations": "R01.c, second countability, strict-rank avoidance and equal-dimensional Jacobian singular-image nullity",
+      "statement_draft": "Starting from the same `b₀`, choose ambient linear projections (i) to `Y (2*n+1)` yielding a smooth embedding `b`, and (ii) to `Y (2*n)` yielding a smooth immersion `i` with transverse, finite ordered double pairs. Candidate `∃ Pb Pi, HeightEmbedding (Pb ∘ b₀) ∧ TransverseFiniteDoubles (Pi ∘ b₀)`. Linear maps in this expression have the displayed codomains.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R02.b",
+      "tex_locations": "95–109",
+      "requires": [
+        "R02.a"
+      ],
+      "dependency_obligations": "R02.a, tangent/normal splitting, relative transversality",
+      "statement_draft": "For a component and its normal bundle `ν=Normal i`, construct `∃ s, TransverseSection ν s` and prove `∃ e : ℤ, (∀ s, TransverseSection ν s → signedZeroSum s = e) ∧ (Odd n → e=0)`. Use the base/fiber orientation local-system isomorphism induced by the ambient orientation.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R02.c",
+      "tex_locations": "111–125",
+      "requires": [
+        "R02.a",
+        "R02.b"
+      ],
+      "dependency_obligations": "R02.a–b, tubes, inverse function theorem, compact relative cobordism",
+      "statement_draft": "`Even (signedZeroSum s)` for each transverse section `s` of this `ν`. The translated-map mod-two intersection count includes *ordered* pairs; their reversal involution has no fixed point.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R02.d",
+      "tex_locations": "127–166",
+      "requires": [
+        "R02.b",
+        "R02.c"
+      ],
+      "dependency_obligations": "R02.b–c, local degree, relative smoothing",
+      "statement_draft": "`∃ E₀ : EuclideanBundle M (n-1), BundleIso (TM ⊕ᵇ E₀ ⊕ᵇ triv 2) (triv (2*n+1))`. Modify one stabilized unit over a disk by an arbitrary integral degree in even dimension, then remove opposite-index zeros in pairs. `⊕ᵇ` denotes the fiberwise sum.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R02.e",
+      "tex_locations": "167–174",
+      "requires": [
+        "R02.d"
+      ],
+      "dependency_obligations": "R02.d, Sard, stereographic trivialization",
+      "statement_draft": "`r>n → BundleIso (H ⊕ᵇ triv 1) (triv (r+1)) → Nonempty (BundleIso H (triv r))` for smooth rank-`r` bundle `H`. Cancel twice at ranks `2n` and `2n−1`; conclude `Nonempty (Mono m)`.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R02.f",
+      "tex_locations": "176–186",
+      "requires": [
+        "R01.b",
+        "F04"
+      ],
+      "dependency_obligations": "R01.b, F04",
+      "statement_draft": "For `F : Mono a` and smooth `f : M → Y a`, `∃ S : FinitePrimitives M a, F.toForm - D f = S.sum`. Entries are `A dφ` with `A=ηB`, nonnegative compactly supported smooth `η`, and `φ` a scalar coordinate on a support buffer.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R02.g",
+      "tex_locations": "187–215",
+      "requires": [
+        "R02.e",
+        "R02.f"
+      ],
+      "dependency_obligations": "R02.e–f, local Euclidean normal pair, compact injectivity margin",
+      "statement_draft": "`n+2 ≤ a → Nonempty (Mono a) → ∃ u : M → Y a, Cmap ∞ u ∧ InjD u`. In the one-slot lemma the evolving formal map is exactly `D f + current + sumRest`. Its successor is exactly `D f' + sumRest`.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R03.a",
+      "tex_locations": "217–223, 236–239",
+      "requires": [
+        "R02.a",
+        "R02.g",
+        "F02"
+      ],
+      "dependency_obligations": "R02.a,g, F02",
+      "statement_draft": "`∃ δ t c : ℝ, 0<δ ∧ 0<t ∧ 0<c ∧ Pos g' ∧ Le (c • g') D₀`, where `g' = flat g - δ^2 • Gram b`, `uSh = t • u`, `D₀ = g' - Gram uSh`. The same scaled height is used everywhere else.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R03.b",
+      "tex_locations": "223–231, 327–336",
+      "requires": [
+        "R01.b",
+        "R02.a",
+        "R03.a"
+      ],
+      "dependency_obligations": "R01.b, R02.a, R03.a",
+      "statement_draft": "For `height = inq ∘ (δ • b)`, `∃ cb db : ℝ, 0<cb ∧ 0<db ∧ (∀ x y, Component x y → x≠y → 0<d x y) ∧ (∀ x y, Component x y → cb*d x y ≤ ‖height x-height y‖) ∧ (∀ x y, ¬ Component x y → db ≤ ‖height x-height y‖)`. `inq` is the fixed coordinate linear isometry from `Y (2*n+1)` into `Y q`.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R03.c",
+      "tex_locations": "328–336, 3688–3715",
+      "requires": [
+        "R03.b"
+      ],
+      "dependency_obligations": "R03.b",
+      "statement_draft": "`(∀ x y, Component x y → ‖e x-e y‖ ≤ (cb/2)*d x y) → (∀ x, ‖e x‖ < db/3) → Function.Injective (fun x => height x + e x)`. A derivative bound measured on the component integration paths suffices for the first input.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R02.h",
+      "tex_locations": "241–255",
+      "requires": [
+        "R01.a",
+        "R01.b",
+        "F04"
+      ],
+      "dependency_obligations": "R01.b, F04, `n≥2`",
+      "statement_draft": "Fixed normalized positive interval and finite atlas give a *single* finite list of scalar phases for a whole class. `∃ L, ∃ φ : Fin L → M → ℝ, ∃ C>0, ∀ D ∈ smoothPositiveClass, ∃ a, PositiveSquareExpansion D φ a C`. The expansion has smooth amplitudes compactly supported in buffered charts, `D = Σ aᵢ²(dφᵢ)²`, `‖aᵢ‖∞ ≤ C`.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R02.i",
+      "tex_locations": "257–275, H1",
+      "requires": [
+        "R02.h",
+        "F03"
+      ],
+      "dependency_obligations": "R02.h, smooth immersion, support-local orthonormal pair",
+      "statement_draft": "`∀ ε>0, ∀ τ>0, ∃ Z, Cmap ∞ Z ∧ op g' (Gram (P+Z)-Gram P-a²dφ²) ≤ ε ∧ supNorm (D Z) ≤ supNorm (a • D φ)+τ ∧ supNorm Z ≤ τ`. Exact bilinear identity H1 precedes these estimates.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R02.j",
+      "tex_locations": "277–293",
+      "requires": [
+        "R03.a",
+        "R02.h",
+        "R02.i"
+      ],
+      "dependency_obligations": "R03.a, R02.h–i, C¹ convergence and smooth approximation in charts",
+      "statement_draft": "`∃ f : M → Y m, Cmap 1 f ∧ InjD f ∧ Gram f = g'`. Also fix smooth immersive `fRef` sufficiently close in physical C¹ and keep `Eref := Normal fRef`. Accuracy is chosen before pulse/row choices.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R02.k",
+      "tex_locations": "295–315, H2; 2080–2095; 2278–2287",
+      "requires": [
+        "R02.h",
+        "R02.i",
+        "R02.j",
+        "F04"
+      ],
+      "dependency_obligations": "R02.h–j, F04, actual H5 smoothness at application",
+      "statement_draft": "`∀ L₀ ≥ 0, ∃ A₀>0, ∃ C>0, ∀ A, 0<A → A<A₀ → ∀ H, Sym H → SmoothTensor H → op g' H ≤ L₀*A^2 → ∀ η>0, ∃ u : M → Y m, Cmap ∞ u ∧ InjD u ∧ Lt 0 (g'-H-Gram u) ∧ Lt (g'-H-Gram u) (η • g') ∧ C1dist u f ≤ C*A`. Constants depend on the fixed data and `L₀`, not `η` or higher derivatives of `H`.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R04.a",
+      "tex_locations": "317–323",
+      "requires": [
+        "R01.a",
+        "R02.k",
+        "R03.a"
+      ],
+      "dependency_obligations": "R01.a, R02.k, R03.a; graph linear algebra",
+      "statement_draft": "At each point and every vertical vector, `‖v‖^2 ≤ (1+‖T‖^2)*‖J v‖^2`, with `Jv` the orthogonal projection of `(0,v)` to `Normal (u,height)`. `T=(D height) ∘ (D u : T x ≃ range (D u x))⁻¹`.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R04.b",
+      "tex_locations": "323–327",
+      "requires": [
+        "R02.j",
+        "R02.k",
+        "R04.a"
+      ],
+      "dependency_obligations": "R02.j–k, R04.a, smooth positive square root on positive definite operators",
+      "statement_draft": "Construct `BundleIsometry (triv q ⊕ᵇ Eref) (Normal (u,height))`. Its first summand is the exact polar of `J` and its second is the polar of projection between the two nearby horizontal normals. Same `u` and `height` as the graph.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R04.c",
+      "tex_locations": "339; 2043–2065",
+      "requires": [
+        "R02.j",
+        "R01.b"
+      ],
+      "dependency_obligations": "R02.j, R01.b, local units in `Eref`, the elementary fixed-bundle pulse formula",
+      "statement_draft": "`∃ dLo dHi, 0<dLo ∧ dLo<dHi ∧ ∀ x θ, dLo<‖K x θ‖ ∧ ‖K x θ‖<dHi`; mean `K=0` on the phase circle. Return the smooth reading of `‖K‖` in `[0,1]` and preserve its full phase for orthogonal transport.",
+      "status": "phase_one_unintegrated"
+    },
+    {
+      "id": "R04.d",
+      "tex_locations": "343–344; 349–365, 387–398, 577–638, 720–780, 1198–1249, 1303–1392",
+      "requires": [
+        "R04.c"
+      ],
+      "dependency_obligations": "R04.c interval for the pulse; subsequent combinatorial/jet witnesses belong to G/C",
+      "statement_draft": "Handoff of the immutable `M,Eref,I` and test order. Schematic signature `universalTests : ∀ layout ∈ layouts, ∀ deletion ∈ allowed layout, RawTest data layout deletion`; specialize only after actual sites/detectors have been chosen. Full row independence and `finrank W=N-q` require the later G/C proofs.",
+      "status": "phase_one_unintegrated"
+    }
+  ],
+  "topological_order": [
+    "R01.a",
+    "R01.b",
+    "R01.c",
+    "R02.a",
+    "R02.b",
+    "R02.c",
+    "R02.d",
+    "R02.e",
+    "R02.f",
+    "R02.g",
+    "R03.a",
+    "R03.b",
+    "R03.c",
+    "R02.h",
+    "R02.i",
+    "R02.j",
+    "R02.k",
+    "R04.a",
+    "R04.b",
+    "R04.c",
+    "R04.d"
+  ],
+  "application_edges": [
+    {
+      "from": "Installation.H5",
+      "to": "R02.k application",
+      "note": "The universal H2 contract is proved independently; actual H5 data are used only when selecting u."
+    },
+    {
+      "from": "R02.j",
+      "to": "R04.c",
+      "note": "The pulse interval is constructed on the fixed Eref before physical installation."
+    },
+    {
+      "from": "R04.d",
+      "to": "G01/C01/S01/P01",
+      "note": "The fixed bundle and interval feed the subsequent finite elections; no completed physical graph is assumed."
+    }
+  ],
+  "external_high_fanout": [
+    "R01.b",
+    "R02.j",
+    "R02.k",
+    "R03.b",
+    "R03.c",
+    "R04.b",
+    "R04.c"
+  ],
+  "verification": "Dependency ordering has been checked for local directed cycles. This is not a Lean proof and not the coordinator-frozen DAG.",
+  "leaf_nodes": [
+    {
+      "id": "Reference.L01",
+      "coarse_node": "R01.a",
+      "tex_locations": "44–52",
+      "requires": [
+        "F01"
+      ],
+      "direct_inputs_text": "F01",
+      "mathematical_type_draft": "`7 ≤ n → m+q=N ∧ n+q+h=N ∧ 2*n+1≤q ∧ 2≤h` for the exact natural-number formulas at line 48.",
+      "reuse_or_type_design_gap": "Arithmetic stdin check in proof analysis.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated",
+      "isolated_check": "CriticalEmbedding.Reference.Phase1Check.reference_inventory"
+    },
+    {
+      "id": "Reference.L02",
+      "coarse_node": "R01.b",
+      "tex_locations": "51–52, 221–223",
+      "requires": [
+        "F02"
+      ],
+      "direct_inputs_text": "F02",
+      "mathematical_type_draft": "Closed smooth source → finite open-and-closed connected components, compact individually. The empty branch satisfies the endpoint with the empty function; keep it outside all minimum constructions.",
+      "reuse_or_type_design_gap": "CO; F03 for the vacuous endpoint.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L03",
+      "coarse_node": "R01.b",
+      "tex_locations": "45–46, 72–75, 183–186",
+      "requires": [
+        "F02",
+        "F03",
+        "F04"
+      ],
+      "direct_inputs_text": "F02–04",
+      "mathematical_type_draft": "Compact source → finite buffered coordinate family with inner cover, compact cutoff supports, outer smooth phase extensions and convex coordinate shrinks. Derive second countability in Euclidean charts.",
+      "reuse_or_type_design_gap": "AT gives finite buffers; atlas for cutoff/convex refinements.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L04",
+      "coarse_node": "R01.c",
+      "tex_locations": "72–79",
+      "requires": [
+        "Reference.L03",
+        "F03"
+      ],
+      "direct_inputs_text": "L03, F03",
+      "mathematical_type_draft": "`∃ L b₀, smooth b₀ ∧ IsEmbedding b₀ ∧ ∀x, Injective (Db₀ x)`. For the chart-block proof use the same positive `χ_i` in the position and derivative arguments.",
+      "reuse_or_type_design_gap": "WH supplies the existential output directly.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L05",
+      "coarse_node": "R02.a",
+      "tex_locations": "81–86",
+      "requires": [
+        "F04"
+      ],
+      "direct_inputs_text": "F04",
+      "mathematical_type_draft": "For `0≠z∈ℝ^L`, linear evaluation `ΔP ↦ ΔP z` from `a×L` matrices onto `ℝ^a` is surjective: put any required output divided by `z_j` in one column.",
+      "reuse_or_type_design_gap": "Elementary linear algebra; reindex parameter coordinates via `Fin (a*L)`.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L06",
+      "coarse_node": "R02.a",
+      "tex_locations": "81–84",
+      "requires": [
+        "Reference.L03",
+        "Reference.L04"
+      ],
+      "direct_inputs_text": "L03–04",
+      "mathematical_type_draft": "On a coordinate patch and pivot component of a nonzero tangent vector, normalize that component to one. The free variables are `(x,w) ∈ open subset of ℝⁿ×ℝⁿ⁻¹`; `z=Db₀(x)(1,w)` is smooth and nonzero. Every nonzero tangent line is tested.",
+      "reuse_or_type_design_gap": "Atlas; fixed insert-reindex map on each pivot.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L07",
+      "coarse_node": "R02.a",
+      "tex_locations": "81–89",
+      "requires": [
+        "Reference.L05",
+        "Reference.L06"
+      ],
+      "direct_inputs_text": "L05–06",
+      "mathematical_type_draft": "`2n≤a → vol {P : ∃x v≠0, P Db₀(x)v=0}=0`. Apply AV with `d=2n−1,k=a` on each normalized chart and take the union.",
+      "reuse_or_type_design_gap": "AV; matrix/finite-function adapter.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L08",
+      "coarse_node": "R02.a",
+      "tex_locations": "84–89",
+      "requires": [
+        "Reference.L03",
+        "Reference.L04",
+        "Reference.L05"
+      ],
+      "direct_inputs_text": "L03–05",
+      "mathematical_type_draft": "On chart-pair domains with `x≠y`, `z=b₀(x)−b₀(y)≠0`. For `a=2n+1`, `vol {P : ∃x≠y, Pz=0}=0`. Countable union handles the open noncompact pair space.",
+      "reuse_or_type_design_gap": "AV with `d=2n,k=2n+1`.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L09",
+      "coarse_node": "R02.a",
+      "tex_locations": "58–70, 87–89",
+      "requires": [
+        "Reference.L07",
+        "Reference.L08",
+        "Reference.L01"
+      ],
+      "direct_inputs_text": "L07–08, L01 for padding",
+      "mathematical_type_draft": "Choose one matrix outside both null sets → the same `b=P b₀ : M→E_(2n+1)` is smooth, injective and immersive, hence topologically embedded by compactness. Isometric coordinate inclusion into `E_q` preserves its Gram and all chords.",
+      "reuse_or_type_design_gap": "WH supplies only the original `b₀`; F03 and compact-to-Hausdorff embedding for this `b`.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L10",
+      "coarse_node": "R02.a",
+      "tex_locations": "84–91",
+      "requires": [
+        "Reference.L03",
+        "Reference.L04",
+        "Reference.L05"
+      ],
+      "direct_inputs_text": "L03–05",
+      "mathematical_type_draft": "At `a=2n`, fix `z_j≠0` for a secant `z`. A solution of `Pz=0` is uniquely parameterized by its other columns `Q` and `P_j=−Σ_{k≠j}Q_k z_k/z_j`. Map is smooth on its open material domain.",
+      "reuse_or_type_design_gap": "Elementary chart formula; atlas.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L11",
+      "coarse_node": "R02.a",
+      "tex_locations": "86–91",
+      "requires": [
+        "Reference.L10"
+      ],
+      "direct_inputs_text": "L10",
+      "mathematical_type_draft": "Differential of the projection `(Q,x,y)↦P` has identity first block and material block `−P D_(x,y)z/z_j`. Its determinant vanishes exactly when `(v,w)↦P(Db₀(x)v−Db₀(y)w)` fails surjectivity at this zero.",
+      "reuse_or_type_design_gap": "Matrix block linear algebra; identify both `aL`-dimensional coordinate spaces.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L12",
+      "coarse_node": "R02.a",
+      "tex_locations": "86–91",
+      "requires": [
+        "Reference.L07",
+        "Reference.L10",
+        "Reference.L11"
+      ],
+      "direct_inputs_text": "L07, L10–11",
+      "mathematical_type_draft": "Apply EQ to the critical subset of each pivot chart; take the union and choose an immersive parameter outside it → `i=P b₀ : M→E_(2n)` with every off-diagonal intersection transverse.",
+      "reuse_or_type_design_gap": "EQ uses a within-derivative on the critical subset. The entire incidence can have full-measure image.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L13",
+      "coarse_node": "R02.a",
+      "tex_locations": "89–93",
+      "requires": [
+        "Reference.L02",
+        "Reference.L03",
+        "Reference.L12"
+      ],
+      "direct_inputs_text": "L02–03, L12",
+      "mathematical_type_draft": "Immersion gives an open neighborhood of the diagonal free of distinct coincidences; transversality makes the remaining zero pairs isolated by the inverse function theorem. The set is closed in a compact complement → finitely many ordered pairs.",
+      "reuse_or_type_design_gap": "CH for local injectivity; compact/discrete finite-set proof.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L14",
+      "coarse_node": "R02.b",
+      "tex_locations": "95–102",
+      "requires": [
+        "Reference.L12",
+        "F04"
+      ],
+      "direct_inputs_text": "L12, F04",
+      "mathematical_type_draft": "`ν=(Di(TM))⊥` is smooth of rank `n`, `TM⊕ν ≃ triv(2n)`. The ambient orientation gives an isomorphism of the orientation local systems of `TM` and `ν`, hence a well-defined relative sign at a simple zero.",
+      "reuse_or_type_design_gap": "NP for smooth projection; bundle and index for determinant orientations.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L15",
+      "coarse_node": "R02.b",
+      "tex_locations": "100–107",
+      "requires": [
+        "Reference.L03",
+        "Reference.L14"
+      ],
+      "direct_inputs_text": "L03, L14",
+      "mathematical_type_draft": "`∃ smooth section s of ν, every zero has invertible vertical derivative`; compactness makes its zero set finite. Produce actual section by bump value/first-jet spanning and avoiding each singular-jet stratum (`codim ≥ n+1`).",
+      "reuse_or_type_design_gap": "AV applies after chartwise jet rank/stratification proof; bundle/index.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L16",
+      "coarse_node": "R02.b",
+      "tex_locations": "102–107, 122–124",
+      "requires": [
+        "Reference.L03",
+        "Reference.L15"
+      ],
+      "direct_inputs_text": "L03, L15",
+      "mathematical_type_draft": "Given two transverse endpoint sections and their smooth homotopy constant on end collars, perturb relative to collars to be transverse on the entire product. For intersection parity, perturb the entire difference map on the product relative to its endpoints; its intermediate values need not remain a difference of two separately parameterized maps.",
+      "reuse_or_type_design_gap": "AV and jets on interior. For `d≥r`, bad value/first-jet strata cost at least `r+(d−r+1)=d+1`; bundle/index. Restricting perturbations to the second immersion alone would require a separate quotient-rank argument.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L17",
+      "coarse_node": "R02.b",
+      "tex_locations": "100–107",
+      "requires": [
+        "Reference.L14",
+        "Reference.L15",
+        "Reference.L16"
+      ],
+      "direct_inputs_text": "L14–16",
+      "mathematical_type_draft": "Two transverse sections on the component → their signed counts agree, by the oriented compact zero 1-manifold and its signed boundary. With the section from L15 define the integer `e`.",
+      "reuse_or_type_design_gap": "Index: regular zero manifolds on collars, relative bundle orientation, boundary count.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L18",
+      "coarse_node": "R02.b",
+      "tex_locations": "108–109",
+      "requires": [
+        "Reference.L17"
+      ],
+      "direct_inputs_text": "L17",
+      "mathematical_type_draft": "For transverse `s`, `index_x(−s)=(−1)^n index_x(s)`; for odd `n`, invariance gives `e=−e → e=0` in ℤ.",
+      "reuse_or_type_design_gap": "Determinant elementary once index is typed.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L19",
+      "coarse_node": "R02.c",
+      "tex_locations": "111–116, 118–120",
+      "requires": [
+        "Reference.L03",
+        "Reference.L12",
+        "Reference.L15"
+      ],
+      "direct_inputs_text": "L03, L12, L15",
+      "mathematical_type_draft": "For sufficiently small `ε>0`, in one common diagonal neighborhood all solutions of `i(x)=i(y)+εs(y)` are `x=y` with `s(y)=0`. They are simple intersections.",
+      "reuse_or_type_design_gap": "Bundle tubular chart for each locally embedded sheet; compact buffered shrinking, index.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L20",
+      "coarse_node": "R02.c",
+      "tex_locations": "116–121",
+      "requires": [
+        "Reference.L13",
+        "Reference.L19"
+      ],
+      "direct_inputs_text": "L13, L19",
+      "mathematical_type_draft": "Each transverse ordered off-diagonal zero continues uniquely for small `ε`. A compact complement of the diagonal and those finitely many neighborhoods excludes more solutions. Reversal pairs the original off-diagonal parameter coincidences without fixed points.",
+      "reuse_or_type_design_gap": "Inverse function theorem with parameter; compactness; finite involution.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L21",
+      "coarse_node": "R02.c",
+      "tex_locations": "111–125",
+      "requires": [
+        "Reference.L16",
+        "Reference.L17",
+        "Reference.L19",
+        "Reference.L20"
+      ],
+      "direct_inputs_text": "L16–17, L19–20",
+      "mathematical_type_draft": "Translate the pushed map to disjoint compact images. The relative transverse homotopy has compact 1D zero locus with empty terminal end and the possibly empty initial solution set. Even boundary cardinality, plus L20 reversal, gives `Even e` without orientation of `M`.",
+      "reuse_or_type_design_gap": "Index: unoriented compact 1-manifold boundary parity, including an empty zero locus.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L22",
+      "coarse_node": "R02.d",
+      "tex_locations": "127–135",
+      "requires": [
+        "Reference.L14",
+        "Reference.L15"
+      ],
+      "direct_inputs_text": "L14–15",
+      "mathematical_type_draft": "Pick an embedded disk disjoint from the finite zero set, trivialize `ν⊕1`, and deform the old section to a fixed unit `a` on a smaller disk without adding zeros, fixed outside and on an intervening collar.",
+      "reuse_or_type_design_gap": "Atlas, bundle; local ball of nonzero fiber values.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L23",
+      "coarse_node": "R02.d",
+      "tex_locations": "136–141",
+      "requires": [
+        "Reference.L22"
+      ],
+      "direct_inputs_text": "L22",
+      "mathematical_type_draft": "For every integer `k`, produce a smooth `N':Dⁿ→Sⁿ`, equal to the old last unit near the boundary, with collapsed-boundary degree `k` and both `±a` regular.",
+      "reuse_or_type_design_gap": "Index: oriented small disks/pinch map, or explicit smooth degree-k gluing with designated regular values.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L24",
+      "coarse_node": "R02.d",
+      "tex_locations": "141–148",
+      "requires": [
+        "Reference.L22",
+        "Reference.L23"
+      ],
+      "direct_inputs_text": "L22–23",
+      "mathematical_type_draft": "The new section `a−⟨a,N'⟩N'` of `(N')⊥` agrees with the previous section on the collar. At zeros count the two regular values using `−id` and `id`; total change is `±k(1+(−1)^n)`.",
+      "reuse_or_type_design_gap": "Index: local degree composition and relative orientation; finite-dimensional derivative computation.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L25",
+      "coarse_node": "R02.d",
+      "tex_locations": "147–152",
+      "requires": [
+        "Reference.L18",
+        "Reference.L21",
+        "Reference.L22",
+        "Reference.L23",
+        "Reference.L24"
+      ],
+      "direct_inputs_text": "L18, L21–24",
+      "mathematical_type_draft": "On odd-dimensional component keep `N`; on even-dimensional component choose integer `k` making the new count zero. Output one unit `N'` and a transverse section of its perpendicular with zero signed count.",
+      "reuse_or_type_design_gap": "Integer parity; index.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L26",
+      "coarse_node": "R02.d",
+      "tex_locations": "151–157",
+      "requires": [
+        "Reference.L25"
+      ],
+      "direct_inputs_text": "L25",
+      "mathematical_type_draft": "For two opposite simple zeros on the same component, construct an embedded connecting arc avoiding all other zeros, with a disk neighborhood containing precisely the two and a relative trivialization. Boundary degree equals the sum of the two signs.",
+      "reuse_or_type_design_gap": "Index: arc avoidance (here `n≥3`), disk neighborhood and relative degree additivity.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L27",
+      "coarse_node": "R02.d",
+      "tex_locations": "156–161",
+      "requires": [
+        "Reference.L26"
+      ],
+      "direct_inputs_text": "L26",
+      "mathematical_type_draft": "Degree-zero map `S^(n−1)→S^(n−1)` is null-homotopic. Extend the normalized section nonvanishingly over the disk, preserving the old collar; smooth relatively. Repeat over a finite, decreasing zero count → second unit orthogonal to `N'`.",
+      "reuse_or_type_design_gap": "Index: degree classification, relative approximation, finite induction.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L28",
+      "coarse_node": "R02.d",
+      "tex_locations": "160–166",
+      "requires": [
+        "Reference.L14",
+        "Reference.L25",
+        "Reference.L27"
+      ],
+      "direct_inputs_text": "L14, L25, L27",
+      "mathematical_type_draft": "Two orthonormal unit sections of `ν⊕1` give a smooth rank-`n−1` complement `E₀` and `TM⊕E₀⊕triv 2 ≃ triv(2n+1)`.",
+      "reuse_or_type_design_gap": "Bundle and orthogonal complements. `E₀` need not be globally framed.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L29",
+      "coarse_node": "R02.e",
+      "tex_locations": "167–174",
+      "requires": [
+        "Reference.L28",
+        "Reference.L02"
+      ],
+      "direct_inputs_text": "L28, L02",
+      "mathematical_type_draft": "For rank `r>n`: an isometric trivialization of `H⊕1` gives a map to `S^r` omitting a point by strict dimension; pull back the stereographic tangent frame to trivialize `H`. Apply at `r=2n,2n−1` and restrict to `TM` → smooth fiberwise injection `TM→E_(2n−1)` on all components.",
+      "reuse_or_type_design_gap": "AV/Hausdorff dimension for omitted point in charts, NP for isometrization; bundle for stereographic pullback and component gluing.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L30",
+      "coarse_node": "R02.f",
+      "tex_locations": "176–186",
+      "requires": [
+        "Reference.L03",
+        "F04"
+      ],
+      "direct_inputs_text": "L03, F04",
+      "mathematical_type_draft": "For an arbitrary smooth `f:M→E_a` and smooth form `F:TM→E_a`, write `F−df=Σ A_i dφ_i` with `A_i=η_i B_i`, `η_i≥0` supported compactly in one chart and `φ_i` equal to a coordinate on a support buffer.",
+      "reuse_or_type_design_gap": "AT plus partition-of-unity form expansion; atlas/bundle.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L31",
+      "coarse_node": "R02.g",
+      "tex_locations": "187–191, 257–258",
+      "requires": [
+        "Reference.L03",
+        "F04"
+      ],
+      "direct_inputs_text": "L03, F04",
+      "mathematical_type_draft": "For any smooth fiberwise-injective `F` with `a−n≥2`, on a contractible coordinate patch choose two smooth orthonormal units in `F(TM)⊥`. For H1 use this with `F=dP` for the current immersion.",
+      "reuse_or_type_design_gap": "Bundle; smooth local isometric frame over the specified patch or a finite refinement before the primitive list is fixed.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L32",
+      "coarse_node": "R02.g",
+      "tex_locations": "187–200",
+      "requires": [
+        "Reference.L30",
+        "Reference.L31"
+      ],
+      "direct_inputs_text": "L30–31",
+      "mathematical_type_draft": "Given `F=df+A dφ+Rrest`, define `F_t=F+[Cη(cos t w₁+sin t w₂)−A]dφ`. If `C>2 sup_suppη ‖B‖`, every `F_t` is injective by restriction to the kernel or its nonzero normal component.",
+      "reuse_or_type_design_gap": "Elementary fiberwise linear algebra; norm.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L33",
+      "coarse_node": "R02.g",
+      "tex_locations": "196–202",
+      "requires": [
+        "Reference.L32",
+        "Reference.L02"
+      ],
+      "direct_inputs_text": "L32, L02",
+      "mathematical_type_draft": "Joint continuity on compact unit tangent bundle times the angle circle and pointwise injectivity → `∃c>0, ∀x,t,v, ‖F_t(x)v‖ ≥ c‖v‖`. It holds across the boundary where `η=0`.",
+      "reuse_or_type_design_gap": "Norm, compactness of unit sphere bundle of a finite-rank metric bundle.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L34",
+      "coarse_node": "R02.g",
+      "tex_locations": "202–213",
+      "requires": [
+        "Reference.L30",
+        "Reference.L31",
+        "Reference.L32",
+        "Reference.L33"
+      ],
+      "direct_inputs_text": "L30–33",
+      "mathematical_type_draft": "The given smooth zero-extended position corrugation defines `f'`. Direct differentiation gives `F'=df'+Rrest` and `‖F'−F_(λφ)‖∞≤C'/λ`; choose `λ` with this error below L33. Result is an injective formal map with one fewer term.",
+      "reuse_or_type_design_gap": "Atlas, norm, product/chain rule; zero extension on the buffer.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L35",
+      "coarse_node": "R02.g",
+      "tex_locations": "212–223",
+      "requires": [
+        "Reference.L29",
+        "Reference.L30",
+        "Reference.L34"
+      ],
+      "direct_inputs_text": "L29–30, L34",
+      "mathematical_type_draft": "Start from the resulting formal injection and `f=0`, iterate on list length. The last `F'=df'` → one smooth immersion into `E_(2n−1)`. Choose each frequency after the previous frame; source components need no compatible orientation.",
+      "reuse_or_type_design_gap": "IN; finite well-founded induction.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L36",
+      "coarse_node": "R03.a",
+      "tex_locations": "217–220, 236–237",
+      "requires": [
+        "Reference.L09",
+        "F02",
+        "F03",
+        "F04"
+      ],
+      "direct_inputs_text": "L09, F02–04",
+      "mathematical_type_draft": "On the unit tangent family bound `Γ(b)≤Cg`; choose `δ>0` with `δ²C<1`. Deduct the original prescribed metric to obtain smooth positive `g'=g−δ²Γ(b)`.",
+      "reuse_or_type_design_gap": "GR, tensor, norm; L02 handles empty.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L37",
+      "coarse_node": "R03.a",
+      "tex_locations": "219–220, 237–239",
+      "requires": [
+        "Reference.L35",
+        "Reference.L36"
+      ],
+      "direct_inputs_text": "L35–36",
+      "mathematical_type_draft": "Bound `Γ(u)≤C'g'` and choose `t>0` small → same smoothly immersive `uSh=t u` with `D₀=g'−Γ(uSh)≥c g'` for fixed `c>0`.",
+      "reuse_or_type_design_gap": "GR; tensor, norm.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L38",
+      "coarse_node": "R03.b",
+      "tex_locations": "223–227, 327–331, 3694–3698",
+      "requires": [
+        "Reference.L03",
+        "Reference.L09",
+        "Reference.L36"
+      ],
+      "direct_inputs_text": "L03, L09, L36",
+      "mathematical_type_draft": "In a convex coordinate shrink, fix a left inverse at the center and bound the derivative variation. Then `‖δb(x)−δb(y)‖≥κ‖chart x−chart y‖`. A straight coordinate segment has length ≤ a fixed multiple of this coordinate distance ⇒ `≥κ' d_g(x,y)`.",
+      "reuse_or_type_design_gap": "CH + DS, atlas/path/norm.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L39",
+      "coarse_node": "R03.b",
+      "tex_locations": "223–231, 328–333, 3698–3702",
+      "requires": [
+        "Reference.L02",
+        "Reference.L09",
+        "Reference.L38"
+      ],
+      "direct_inputs_text": "L02, L09, L38",
+      "mathematical_type_draft": "Cover the diagonal by finitely many such neighborhoods. Compact off-diagonal same-component pairs and compact cross-component images yield `cb,db>0` satisfying `heightMargins` for the padded height; use arbitrary positive constants for empty pair families.",
+      "reuse_or_type_design_gap": "DS, compact/disjoint separation, true distance positive at distinct same-component points.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L40",
+      "coarse_node": "R03.c",
+      "tex_locations": "333–336, 3704–3714",
+      "requires": [
+        "Reference.L39"
+      ],
+      "direct_inputs_text": "L39",
+      "mathematical_type_draft": "Height Lipschitz discrepancy ≤`cb/2` on a component and sup discrepancy <`db/3` → `x↦δb(x)+e(x)` injective. A bound on `De` implies the Lipschitz hypothesis by paths whose lengths approach the intrinsic distance.",
+      "reuse_or_type_design_gap": "CH, DS; path/norm for integration. See standalone `stable_height` in proof analysis for the final norm argument.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated",
+      "isolated_check": "CriticalEmbedding.Reference.Phase1Check.stable_height; only the norm argument"
+    },
+    {
+      "id": "Reference.L41",
+      "coarse_node": "R02.h",
+      "tex_locations": "241–245",
+      "requires": [
+        "F04"
+      ],
+      "direct_inputs_text": "F04",
+      "mathematical_type_draft": "For `n≥2`, the listed `e_i²,(e_i±e_j)²` with coefficients `1/2,1/[4(n−1)]` sum to `I_n`. Axis terms give the diagonal span; plus/minus differences give all off-diagonal generators.",
+      "reuse_or_type_design_gap": "Explicit finite matrix identity. SQ supplies a general positive basis route.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L42",
+      "coarse_node": "R02.h",
+      "tex_locations": "246–248",
+      "requires": [
+        "Reference.L41"
+      ],
+      "direct_inputs_text": "L41",
+      "mathematical_type_draft": "Congruence by the positive square root of a center `D*>0` transports the spanning dictionary and its positive weights. For the onto reconstruction map choose a linear right inverse `B`; coefficients `c*+B(D−D*)` reconstruct exactly and stay positive on an open neighborhood.",
+      "reuse_or_type_design_gap": "SQ, NP for finite matrices; tensor.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L43",
+      "coarse_node": "R02.h",
+      "tex_locations": "241–242, 248–251",
+      "requires": [
+        "Reference.L03",
+        "Reference.L42"
+      ],
+      "direct_inputs_text": "L03, L42",
+      "mathematical_type_draft": "Compact normalized matrix class → finite cone cover. Choose smooth nonnegative cutoffs on cone patches and source charts; normalize each family by `(Σρ_i²)^(1/2)` to obtain masks whose squares sum to one, with supports inside formula domains.",
+      "reuse_or_type_design_gap": "AT, SQ; atlas/tensor, compact shrinking.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L44",
+      "coarse_node": "R02.h",
+      "tex_locations": "249–255",
+      "requires": [
+        "Reference.L42",
+        "Reference.L43"
+      ],
+      "direct_inputs_text": "L42–43",
+      "mathematical_type_draft": "All smooth tensors in that normalized class share a finite buffered scalar phase list. Multiplying masks by positive square roots gives `D=Σ a_i²(dφ_i)²`, with each amplitude smoothly zero-extended, phases linear near its support, cardinality and amplitude suprema independent of the selected tensor.",
+      "reuse_or_type_design_gap": "SQ handles the local square roots; atlas/tensor/norm handle global patches and compact bounds.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L45",
+      "coarse_node": "R02.i",
+      "tex_locations": "257–265",
+      "requires": [
+        "Reference.L31",
+        "Reference.L44"
+      ],
+      "direct_inputs_text": "L31, L44",
+      "mathematical_type_draft": "For the frame on the current `P`, define `U,T,Z=aU/λ` as written. Differentiate all finite factors to get the exact equality `dZ=aT dφ+B/λ` including derivatives of both frame vectors.",
+      "reuse_or_type_design_gap": "Atlas/bundle, chain rule in Euclidean target; physical extend-by-zero.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L46",
+      "coarse_node": "R02.i",
+      "tex_locations": "259–269",
+      "requires": [
+        "Reference.L45",
+        "F03"
+      ],
+      "direct_inputs_text": "L45, F03",
+      "mathematical_type_draft": "With `J=dP+aT dφ`, `JᵗJ=Γ(P)+a²dφ²`; expand `(J+B/λ)ᵗ(J+B/λ)`. This is H1 at every point including the buffer, with both bilinear arguments.",
+      "reuse_or_type_design_gap": "GR; finite-dimensional polarization/tensor pointwise.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L47",
+      "coarse_node": "R02.i",
+      "tex_locations": "271–275",
+      "requires": [
+        "Reference.L45",
+        "Reference.L46"
+      ],
+      "direct_inputs_text": "L45–46",
+      "mathematical_type_draft": "Freeze amplitude and current frame first. Compact bounds for the slow derivatives give `sup ‖B‖≤K` independently of `λ`. For all `ε,τ>0` choose one frequency achieving a tensor error ≤`ε`, sup displacement ≤`τ`, and sup derivative ≤`sup‖a dφ‖+τ`.",
+      "reuse_or_type_design_gap": "Norm; H1 and elementary estimates. No control uniform in future frames is needed.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L48",
+      "coarse_node": "R02.j",
+      "tex_locations": "277–281",
+      "requires": [
+        "Reference.L37",
+        "Reference.L44"
+      ],
+      "direct_inputs_text": "L37, L44",
+      "mathematical_type_draft": "Under the invariant `D_j=d_j(D₀+E_j), ‖E_j‖≤c/8`, set `d_(j+1)=d_j/4`. The normalized payable remainder `3D₀/4+E_j≥(5c/8)g'` has a fixed upper bound. Use L44 at scale `d_j` to give `sup ‖a_i‖≤C√d_j`.",
+      "reuse_or_type_design_gap": "Tensor/norm; explicit order inequalities, initially `E₀=0` where this letter denotes the stage error.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L49",
+      "coarse_node": "R02.j",
+      "tex_locations": "281–288",
+      "requires": [
+        "Reference.L47",
+        "Reference.L48"
+      ],
+      "direct_inputs_text": "L47–48",
+      "mathematical_type_draft": "At a partial stage, deficit = reserve + remaining positive squares − accumulated error. Bound total error below `min(c d_(j+1)/8, λ_min(Γ(P_j))/4)` to keep both strict shortness and positive Gram of every intermediate map.",
+      "reuse_or_type_design_gap": "GR, tensor/norm, induction over the finite list.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L50",
+      "coarse_node": "R02.j",
+      "tex_locations": "277–288",
+      "requires": [
+        "Reference.L48",
+        "Reference.L49"
+      ],
+      "direct_inputs_text": "L48–49",
+      "mathematical_type_draft": "On the last slot the unpaid list is empty. Thus `‖D_(j+1)/d_(j+1)−D₀‖≤c/8`; a next smooth stage exists for every completed stage. Iteration produces one sequence of actual immersions.",
+      "reuse_or_type_design_gap": "Elementary rescaling and recursive choice of witnesses; norm.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L51",
+      "coarse_node": "R02.j",
+      "tex_locations": "273–275, 289–291",
+      "requires": [
+        "Reference.L44",
+        "Reference.L47",
+        "Reference.L50"
+      ],
+      "direct_inputs_text": "L44, L47, L50",
+      "mathematical_type_draft": "Uniformly bounded phase gradients and fixed list cardinality give `‖P_(j+1)−P_j‖C¹≤C√d_j` after setting the sum of extra tolerances ≤`√d_j`. The geometric series converges ⇒ in the finite physical atlas `P_j→f` in C¹, with derivative equal to the uniform derivative limit.",
+      "reuse_or_type_design_gap": "Atlas/norm: C¹ derivative-limit theorem in compatible chart shrinks; compact completeness.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L52",
+      "coarse_node": "R02.j",
+      "tex_locations": "239, 290–292",
+      "requires": [
+        "Reference.L50",
+        "Reference.L51"
+      ],
+      "direct_inputs_text": "L50–51",
+      "mathematical_type_draft": "From the invariant `Γ(P_j)→g'`; by C¹ continuity of the bilinear pairing, `Γ(f)=g'`. A kernel vector would have zero `g'` norm, hence `Df` is injective. This yields the same `f` in `c1Realizes`.",
+      "reuse_or_type_design_gap": "GR and positive definiteness of the independent debit-adjusted metric; norm.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L53",
+      "coarse_node": "R02.j",
+      "tex_locations": "291–293, 323–326",
+      "requires": [
+        "Reference.L03",
+        "Reference.L51",
+        "Reference.L52"
+      ],
+      "direct_inputs_text": "L03, L51–52",
+      "mathematical_type_draft": "Approximate the fixed `f` by one smooth `fRef` sufficiently close in physical C¹ to remain immersive. Fix `Eref=Normal fRef` of rank `n−1`, with a definite projector-neighborhood allowance for later transport.",
+      "reuse_or_type_design_gap": "NP for smooth normal projector after approximation; atlas/norm/bundle for smoothing and immersion openness.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L54",
+      "coarse_node": "R02.k",
+      "tex_locations": "295–303",
+      "requires": [
+        "Reference.L03",
+        "Reference.L52"
+      ],
+      "direct_inputs_text": "L03, L52",
+      "mathematical_type_draft": "For each small `A>0`, a possibly different smoothing `f̂` has `‖f̂−f‖C¹≤A²`. Since `Γ(f)=g'` and first derivatives stay bounded, `‖Γ(f̂)−g'‖≤C₀A²` with `C₀` fixed. The symmetric smooth debit `H` has independent bound `L₀A²`.",
+      "reuse_or_type_design_gap": "GR, atlas/norm/tensor. `f̂` is distinct in role from the fixed `fRef`.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L55",
+      "coarse_node": "R02.k",
+      "tex_locations": "304–310",
+      "requires": [
+        "Reference.L54"
+      ],
+      "direct_inputs_text": "L54",
+      "mathematical_type_draft": "Expand `D=g'−H−Γ((1−KA²)f̂)` exactly as at 307. Choose `K` after `C₀,L₀`, then a uniform small-`A` threshold: `c₁ g'≤D/A²≤c₂ g'` and the contracted Gram remains uniformly positive.",
+      "reuse_or_type_design_gap": "GR; tensor/norm, strict spectral gap of the original `g'`.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L56",
+      "coarse_node": "R02.k",
+      "tex_locations": "310–313",
+      "requires": [
+        "Reference.L44",
+        "Reference.L47",
+        "Reference.L55"
+      ],
+      "direct_inputs_text": "L44, L47, L55",
+      "mathematical_type_draft": "For arbitrary `η>0`, `σ=min(1/4,η/(4c₂A²))>0`. Install `(1−σ)D`; its normalized class stays in fixed compact positive bounds since `1−σ≥3/4`. Set total Gram error ≤`σ c₁ A²/4`, total extra C¹ price ≤`A`.",
+      "reuse_or_type_design_gap": "Tensor/norm, finite successive use of H1 on updated actual immersions.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L57",
+      "coarse_node": "R02.k",
+      "tex_locations": "311–315",
+      "requires": [
+        "Reference.L49",
+        "Reference.L55",
+        "Reference.L56"
+      ],
+      "direct_inputs_text": "L49, L55–56",
+      "mathematical_type_draft": "Reserve `σD` leaves positive deficit at every partial step; choose tolerances to keep every Gram positive. Only at the end deficit = `σD−E`, with strict positivity and upper bound `(5/16)ηg'<ηg'`. The arbitrary upper accuracy bound is an endpoint property.",
+      "reuse_or_type_design_gap": "Tensor/norm; scalar `endpoint_reserve` check source in proof analysis.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated",
+      "isolated_check": "CriticalEmbedding.Reference.Phase1Check.endpoint_reserve; only the scalar endpoint estimate"
+    },
+    {
+      "id": "Reference.L58",
+      "coarse_node": "R02.k",
+      "tex_locations": "295–302, 311–315",
+      "requires": [
+        "Reference.L44",
+        "Reference.L47",
+        "Reference.L54",
+        "Reference.L55",
+        "Reference.L56",
+        "Reference.L57"
+      ],
+      "direct_inputs_text": "L44, L47, L54–57",
+      "mathematical_type_draft": "Sum the finite principal increments ≤`C A`, their extra tolerances ≤`A`, and initial smoothing/contraction cost `O(A²)`. Thus `∃C A₀, ∀A,H,η, ∃u` with the H2 inequalities, same `u` smooth and immersive, and `‖u−f‖C¹≤CA`. `C,A₀` are independent of `η` and higher derivatives of `H`.",
+      "reuse_or_type_design_gap": "Concrete `approximationContract`; tensor/norm. No physical H5 selection in this universal lemma.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L59",
+      "coarse_node": "R04.a",
+      "tex_locations": "317–319",
+      "requires": [
+        "Reference.L01",
+        "Reference.L09",
+        "F03"
+      ],
+      "direct_inputs_text": "L01, L09, F03",
+      "mathematical_type_draft": "For any smoothly immersive horizontal `u`, `V=range Du(x)` and `T=D(height)(Du:T_x≃V)⁻¹` make the graph tangent exactly `{(y,Ty):y∈V}`. This is a statement for each given `u`, usable before any physical H5 choice.",
+      "reuse_or_type_design_gap": "Bundle/physical orthogonal product model, GR.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L60",
+      "coarse_node": "R04.a",
+      "tex_locations": "317–322",
+      "requires": [
+        "Reference.L59"
+      ],
+      "direct_inputs_text": "L59",
+      "mathematical_type_draft": "Let `Jv` be normal projection of the ambient vector `(0,v)`. Orthogonal least-squares projection gives `‖Jv‖²=min_(y∈V)(‖y‖²+‖v−Ty‖²)`, with an attained minimum at the tangent projection.",
+      "reuse_or_type_design_gap": "NP for ambient projection, elementary orthogonal decomposition.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L61",
+      "coarse_node": "R04.a",
+      "tex_locations": "319–322",
+      "requires": [
+        "Reference.L60"
+      ],
+      "direct_inputs_text": "L60",
+      "mathematical_type_draft": "Triangle inequality and `(1+L²)(a²+b²)−(a+Lb)²=(La−b)²` for `a=‖v−Ty‖, b=‖y‖, L=‖T‖` imply `‖v‖²≤(1+‖T‖²)‖Jv‖²`. In particular `J` is injective on the entire fixed vertical space.",
+      "reuse_or_type_design_gap": "Elementary; scalar `graph_bound` check source in proof analysis.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated",
+      "isolated_check": "CriticalEmbedding.Reference.Phase1Check.graph_bound; only the scalar inequality"
+    },
+    {
+      "id": "Reference.L62",
+      "coarse_node": "R04.b",
+      "tex_locations": "323–324",
+      "requires": [
+        "Reference.L59",
+        "Reference.L61"
+      ],
+      "direct_inputs_text": "L59, L61",
+      "mathematical_type_draft": "`J*J` is positive definite; `J(J*J)^(−1/2)` is smooth, isometric, has range `range J`, and its values on the fixed standard basis give exactly `q` globally defined normal columns.",
+      "reuse_or_type_design_gap": "NP, bundle for smooth matrix fields.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L63",
+      "coarse_node": "R04.b",
+      "tex_locations": "323–325",
+      "requires": [
+        "Reference.L59",
+        "Reference.L62"
+      ],
+      "direct_inputs_text": "L59, L62",
+      "mathematical_type_draft": "For a graph-normal vector `w`, `⟨w,Jv⟩=⟨w,(0,v)⟩`. Orthogonality to `range J` is equivalent to `w=(z,0), z⊥V`. This identifies the rank-`n−1` remaining bundle with the horizontal normal of this particular `u`.",
+      "reuse_or_type_design_gap": "Elementary linear algebra in the orthogonal product, bundle.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L64",
+      "coarse_node": "R04.b",
+      "tex_locations": "292–293, 323–327",
+      "requires": [
+        "Reference.L53",
+        "Reference.L58",
+        "Reference.L63"
+      ],
+      "direct_inputs_text": "L53, L58, L63",
+      "mathematical_type_draft": "On a compact closed tube of first-derivative jets over the compact base, the horizontal projectors vary continuously; no compactness of a bounded C¹ function-space neighborhood is asserted. Choose `A` small and use `‖u−f‖C¹≤CA` to make the projectors of `u,fRef` less than one apart. Their restriction is an isomorphism; take its polar → isometric `triv q⊕Eref ≃ Normal (u,height)` for this H2 witness.",
+      "reuse_or_type_design_gap": "NP, norm, bundle for equal rank and global identification. No movement of `fRef`.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L65",
+      "coarse_node": "R04.c",
+      "tex_locations": "339; 2043–2047",
+      "requires": [
+        "Reference.L03",
+        "Reference.L53"
+      ],
+      "direct_inputs_text": "L03, L53",
+      "mathematical_type_draft": "On `triv 1⊕Eref` choose finite subordinate weights `ω_j≥0, Σω_j=1`, local units `v_j` and smooth nonzero mean-zero angular functions `a_j` with disjoint supports. Derivatives of nonconstant bumps in disjoint arcs give such `a_j`.",
+      "reuse_or_type_design_gap": "Atlas, bundle, phase. Only local units of `Eref` are needed.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L66",
+      "coarse_node": "R04.c",
+      "tex_locations": "339; 2047–2054",
+      "requires": [
+        "Reference.L65"
+      ],
+      "direct_inputs_text": "L65",
+      "mathematical_type_draft": "For the displayed `K=p+Σω_j(−a_j²/mean(a_j²)p+a_jv_j)`, if the transverse component is zero then each potentially active `ω_j a_j` is zero, since at most one is active; hence `K=p`. Thus `K` misses the entire nonpositive `p`-axis.",
+      "reuse_or_type_design_gap": "Elementary coefficient identity; denominators positive from each nonzero smooth profile.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L67",
+      "coarse_node": "R04.c",
+      "tex_locations": "339; 2045–2057, 2063–2065",
+      "requires": [
+        "Reference.L65",
+        "Reference.L66"
+      ],
+      "direct_inputs_text": "L65–66",
+      "mathematical_type_draft": "In the original fixed bundle, `mean_θ K=0` follows from normalization of `a_j²`, zero means of `a_j`, and `Σω_j=1`. A pointwise common isometry preserves norms, pairings and their scalar energy means, even if it depends on the angle. This does not assert preservation of the vector mean under angle-dependent transport, or identify the derivative of a transported profile with the transported derivative.",
+      "reuse_or_type_design_gap": "Phase; finite integration and pointwise linear isometry. Any claim about a transported vector mean or a differentiated moving frame needs its own identity.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L68",
+      "coarse_node": "R04.c",
+      "tex_locations": "339; 2052–2056",
+      "requires": [
+        "Reference.L02",
+        "Reference.L66",
+        "Reference.L67"
+      ],
+      "direct_inputs_text": "L02, L66–67",
+      "mathematical_type_draft": "Compact nonempty `M×S¹` gives `0<dLo<‖K‖<dHi` at every mark and `inf(1+⟨p,K/‖K‖⟩)>0`. The smooth interval reading is `(‖K‖−dLo)/(dHi−dLo)`. The separate full angle determines frame rotation.",
+      "reuse_or_type_design_gap": "Phase, compact extrema. Established on the fixed bundle before any coefficient election.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L69",
+      "coarse_node": "R02.k / R04.b actual use",
+      "tex_locations": "295–300, 317–326; 2080–2095, 2249–2287",
+      "requires": [
+        "Reference.L36",
+        "Reference.L53",
+        "Reference.L58",
+        "Reference.L64",
+        "Reference.L68"
+      ],
+      "direct_inputs_text": "L36, L53, L58, L64, L68; **external elected finite data and H5**",
+      "mathematical_type_draft": "Once Installation supplies its smooth symmetric `H_A` and fixed bound `K_C A²` independently of `u,r₀`, apply universal H2 for the requested `η`; specialize L64 to that very `u`. Fix `u` before shrinking `r₀` for its higher derivatives.",
+      "reuse_or_type_design_gap": "Application boundary. Installation produces the actual H5; the universal L58 and pulse L68 have no dependency on this node.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    },
+    {
+      "id": "Reference.L70",
+      "coarse_node": "R04.d",
+      "tex_locations": "343–344; 360–365, 387–393, 577–638, 720–780, 1198–1249, 1303–1392",
+      "requires": [
+        "Reference.L68"
+      ],
+      "direct_inputs_text": "L68; **external G/C universal deletion and jet tests**",
+      "mathematical_type_draft": "Before selecting physical sites/masks, prove `∀ allowed layout/deletion, Test(data,layout,deletion)`; then specialize at the chosen deletion. Transfer the same material/interval/angle parameters. Proofs of the tests and row-rank conclusions belong to the named G/C packets.",
+      "reuse_or_type_design_gap": "Phase and external row types; shared public interface must freeze permitted layouts/deletions.",
+      "signature_elaboration_status": "mathematical_draft; see InterfaceDraft.lean for checked contract types",
+      "proof_status": "not_integrated"
+    }
+  ],
+  "leaf_topological_order": [
+    "Reference.L01",
+    "Reference.L02",
+    "Reference.L03",
+    "Reference.L04",
+    "Reference.L05",
+    "Reference.L06",
+    "Reference.L07",
+    "Reference.L08",
+    "Reference.L09",
+    "Reference.L10",
+    "Reference.L11",
+    "Reference.L12",
+    "Reference.L13",
+    "Reference.L14",
+    "Reference.L15",
+    "Reference.L16",
+    "Reference.L17",
+    "Reference.L18",
+    "Reference.L19",
+    "Reference.L20",
+    "Reference.L21",
+    "Reference.L22",
+    "Reference.L23",
+    "Reference.L24",
+    "Reference.L25",
+    "Reference.L26",
+    "Reference.L27",
+    "Reference.L28",
+    "Reference.L29",
+    "Reference.L30",
+    "Reference.L31",
+    "Reference.L32",
+    "Reference.L33",
+    "Reference.L34",
+    "Reference.L35",
+    "Reference.L36",
+    "Reference.L37",
+    "Reference.L38",
+    "Reference.L39",
+    "Reference.L40",
+    "Reference.L41",
+    "Reference.L42",
+    "Reference.L43",
+    "Reference.L44",
+    "Reference.L45",
+    "Reference.L46",
+    "Reference.L47",
+    "Reference.L48",
+    "Reference.L49",
+    "Reference.L50",
+    "Reference.L51",
+    "Reference.L52",
+    "Reference.L53",
+    "Reference.L54",
+    "Reference.L55",
+    "Reference.L56",
+    "Reference.L57",
+    "Reference.L58",
+    "Reference.L59",
+    "Reference.L60",
+    "Reference.L61",
+    "Reference.L62",
+    "Reference.L63",
+    "Reference.L64",
+    "Reference.L65",
+    "Reference.L66",
+    "Reference.L67",
+    "Reference.L68",
+    "Reference.L69",
+    "Reference.L70"
+  ],
+  "checked_against_main": "9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed",
+  "leaf_id_note": "Reference.LNN is local to this packet and is not the shared Convergence LNN namespace."
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "package": "LeanSearchClient",
+    "sha": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "source": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient",
+    "exit": 0
+  },
+  {
+    "package": "Qq",
+    "sha": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "source": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq",
+    "exit": 0
+  },
+  {
+    "package": "aesop",
+    "sha": "4a174c490d8707121c4a9290800489f105d85e07",
+    "source": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop",
+    "exit": 0
+  },
+  {
+    "package": "batteries",
+    "sha": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "source": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries",
+    "exit": 0
+  },
+  {
+    "package": "importGraph",
+    "sha": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "source": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph",
+    "exit": 0
+  },
+  {
+    "package": "mathlib",
+    "sha": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib",
+    "exit": 0
+  },
+  {
+    "package": "plausible",
+    "sha": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "source": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible",
+    "exit": 0
+  },
+  {
+    "package": "proofwidgets",
+    "sha": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "source": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets",
+    "exit": 0
+  }
+]

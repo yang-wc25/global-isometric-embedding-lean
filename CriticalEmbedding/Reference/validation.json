@@ -1,0 +1,182 @@
+{
+  "phase": 1,
+  "shared_dag_frozen": false,
+  "baseline_sha": "9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed",
+  "main_theorem_proved": false,
+  "reference_construction_proved": false,
+  "interface_elaborated": true,
+  "upstream_declarations_checked": 14,
+  "isolated_estimates_checked": 4,
+  "axiom_receipts": [
+    {
+      "declaration": "exists_embedding_euclidean_of_compact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Initialization.exists_compact_smooth_buffered_atlas",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.inducedMetric_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.finite_parameter_avoidance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.smooth_immersion_normal_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.normal_projection_gram_formula",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.positive_root_orthonormalization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.smooth_positive_matrix_root",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Offline.coefficient_common_positive_neighborhood",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Offline.dictionary_positive_square_root_amplitudes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Offline.positive_continuous_rank_one_basis",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "AntilipschitzWith.add_lipschitzWith",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "reuse-checks-build.log"
+    },
+    {
+      "declaration": "CriticalEmbedding.Reference.Phase1Check.reference_inventory",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "inventory-check.log"
+    },
+    {
+      "declaration": "CriticalEmbedding.Reference.Phase1Check.stable_height",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "estimates-check.log"
+    },
+    {
+      "declaration": "CriticalEmbedding.Reference.Phase1Check.endpoint_reserve",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "estimates-check.log"
+    },
+    {
+      "declaration": "CriticalEmbedding.Reference.Phase1Check.graph_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "estimates-check.log"
+    }
+  ],
+  "scope": "CriticalEmbedding/Reference/",
+  "synchronized_main_before_publication": "7c99b985a69323ae05c52f1eee903bcb1fd18e6b",
+  "rebased_lake_build": {
+    "exit_code": 0,
+    "jobs": 2608,
+    "seconds": 3.56,
+    "log": "prepublication-rebased-build.log"
+  }
+}

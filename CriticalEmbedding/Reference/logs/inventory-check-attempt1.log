@@ -1,0 +1,6 @@
+CWD /workspace/scratch/27f9528f6c29/snapshot
+COMMAND ['lake', 'env', 'lean', '-j', '1', 'CriticalEmbedding/Reference/Checks/Inventory.lean']
+LEAN_NUM_THREADS=1
+CriticalEmbedding/Reference/Checks/Inventory.lean:9:0: error: invalid 'import' command, it must be used in the beginning of the file
+EXIT 1
+ELAPSED 2.87 seconds

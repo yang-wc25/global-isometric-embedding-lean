@@ -1,0 +1,56 @@
+import GlobalEmbedding.Paper.InducedMetric
+import GlobalEmbedding.Targets.FiniteParameterAvoidance
+import GlobalEmbedding.Paper.SmoothImmersionNormalProjection
+import GlobalEmbedding.Paper.NormalProjectionGramFormula
+import Initialization.Geometry.CompactChartPreparation
+import GlobalEmbedding.Paper.PositiveRootOrthonormalization
+import GlobalEmbedding.Paper.SmoothPositiveMatrixRoot
+import GlobalEmbedding.Offline.GoodRankOneDictionary
+import GlobalEmbedding.Offline.ContinuousRankOneBasis
+import Mathlib.Geometry.Manifold.WhitneyEmbedding
+import Mathlib.MeasureTheory.Function.Jacobian
+import Mathlib.Topology.Connected.LocallyConnected
+import Mathlib.Analysis.Normed.Group.Uniform
+
+/-!
+# Phase-one checks of reusable declarations
+
+This file checks existing upstream proofs. It introduces no new theorem,
+does not prove the reference construction, and is not imported by the public
+project entry point. The source revisions and licenses are in REUSE_AUDIT.md.
+-/
+
+#check exists_embedding_euclidean_of_compact
+#check GlobalEmbedding.Initialization.exists_compact_smooth_buffered_atlas
+#check GlobalEmbedding.Paper.inducedMetric_apply
+#check GlobalEmbedding.Paper.finite_parameter_avoidance
+#check GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold
+#check GlobalEmbedding.Paper.smooth_immersion_normal_projection
+#check GlobalEmbedding.Paper.normal_projection_gram_formula
+#check GlobalEmbedding.Paper.positive_root_orthonormalization
+#check GlobalEmbedding.Paper.smooth_positive_matrix_root
+#check GlobalEmbedding.Offline.coefficient_common_positive_neighborhood
+#check GlobalEmbedding.Offline.dictionary_positive_square_root_amplitudes
+#check GlobalEmbedding.Offline.positive_continuous_rank_one_basis
+#check MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero
+#check AntilipschitzWith.add_lipschitzWith
+
+section ConnectedComponents
+variable (X : Type*) [TopologicalSpace X] [CompactSpace X] [LocallyConnectedSpace X]
+#synth Finite (ConnectedComponents X)
+end ConnectedComponents
+
+#print axioms exists_embedding_euclidean_of_compact
+#print axioms GlobalEmbedding.Initialization.exists_compact_smooth_buffered_atlas
+#print axioms GlobalEmbedding.Paper.inducedMetric_apply
+#print axioms GlobalEmbedding.Paper.finite_parameter_avoidance
+#print axioms GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold
+#print axioms GlobalEmbedding.Paper.smooth_immersion_normal_projection
+#print axioms GlobalEmbedding.Paper.normal_projection_gram_formula
+#print axioms GlobalEmbedding.Paper.positive_root_orthonormalization
+#print axioms GlobalEmbedding.Paper.smooth_positive_matrix_root
+#print axioms GlobalEmbedding.Offline.coefficient_common_positive_neighborhood
+#print axioms GlobalEmbedding.Offline.dictionary_positive_square_root_amplitudes
+#print axioms GlobalEmbedding.Offline.positive_continuous_rank_one_basis
+#print axioms MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero
+#print axioms AntilipschitzWith.add_lipschitzWith

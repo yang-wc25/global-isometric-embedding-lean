@@ -1,0 +1,54 @@
+[
+  {
+    "asset": "export",
+    "job": 125277361726,
+    "sha": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "source": "verified GitHub Actions job log excerpts",
+    "lines": [
+      "2026-11-02T12:33:39.6484532Z ##[group]Run lake build --fail-fast",
+      "2026-11-02T12:33:39.6485201Z lake build --fail-fast",
+      "2026-11-02T12:33:39.6485586Z lake env lean MainTheorem.lean",
+      "2026-11-02T17:54:10.5402525Z info: MainTheorem.lean:50:0: 'GlobalEmbedding.small_image_isometric_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "2026-11-02T17:54:18.4536090Z Build completed successfully (7846 jobs).",
+      "2026-11-02T17:54:25.6266883Z 'GlobalEmbedding.small_image_isometric_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  {
+    "asset": "archive",
+    "job": 125209740020,
+    "sha": "e81c8183cb1d6c7ccd6ef7643fa292ec31afe991",
+    "source": "verified GitHub Actions job log excerpts",
+    "lines": [
+      "2026-11-02T10:19:23.1507397Z   File \"/home/runner/work/global-embedding/global-embedding/tools/ci/continuation_build.py\", line 237, in compile",
+      "2026-11-02T10:19:23.1508194Z     raise RuntimeError('Compilation failed: ' + module)",
+      "2026-11-02T10:19:23.1508768Z RuntimeError: Compilation failed: verification.ContinuationAudit037",
+      "2026-11-02T10:19:23.2046052Z ##[error]Process completed with exit code 1."
+    ]
+  },
+  {
+    "asset": "sphere",
+    "job": 119156161906,
+    "sha": "33ab3d626854a0f0f04ed5772e3102d652e96475",
+    "source": "verified GitHub Actions job log excerpts",
+    "lines": [
+      "2026-10-21T09:54:08.4425924Z ##[group]Run ~/.elan/bin/lake build SphereEversion",
+      "2026-10-21T09:54:08.4426609Z ~/.elan/bin/lake build SphereEversion",
+      "2026-10-21T09:56:39.7605919Z Build completed successfully (3029 jobs).",
+      "2026-10-21T09:59:02.3050349Z ✔ [3/4] Built Main:c.o (206ms)",
+      "2026-10-21T09:59:04.4085521Z ✔ [4/4] Built checkdecls:exe (2.2s)",
+      "2026-10-21T09:59:04.4554237Z Could not find declaration list blueprint/lean_decls.",
+      "2026-10-21T09:59:04.5089900Z ##[error]Process completed with exit code 1."
+    ]
+  },
+  {
+    "asset": "mathlib",
+    "job": 115374261961,
+    "sha": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "source": "verified GitHub Actions job log excerpts",
+    "lines": [
+      "2026-10-13T15:12:38.0191571Z Build completed successfully (71 jobs).",
+      "2026-10-13T15:13:44.3410963Z Build completed successfully (9046 jobs).",
+      "2026-10-13T15:13:59.6336938Z Build completed successfully (4875 jobs)."
+    ]
+  }
+]

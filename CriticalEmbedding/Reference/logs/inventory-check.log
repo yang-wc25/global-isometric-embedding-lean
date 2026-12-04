@@ -1,0 +1,6 @@
+CWD /workspace/scratch/27f9528f6c29/snapshot
+COMMAND ['lake', 'env', 'lean', '-j', '1', 'CriticalEmbedding/Reference/Checks/Inventory.lean']
+LEAN_NUM_THREADS=1
+'CriticalEmbedding.Reference.Phase1Check.reference_inventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+ELAPSED 3.94 seconds
