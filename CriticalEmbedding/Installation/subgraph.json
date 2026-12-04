@@ -29,7 +29,7 @@
       "needs": [
         "R04.referenceNormalBundle"
       ],
-      "statement": "Construct the reference pulse, its positive magnitude interval, and its mean-zero periodic primitives on the given normal bundle before the interval-dependent elections.",
+      "statement": "Construct the reference pulse, positive magnitude interval, and mean-zero periodic primitives on the fixed reference normal bundle before interval-dependent elections. The pre-pulse transport Q_i(x,theta_old) is a single fiber linear isometry independent of theta_current; only this transport commutes with vector means and periodic primitives. Pulse means and primitives are circle integrals of smooth periodic functions; finite Fourier convolution belongs only to the terminal trigonometric packets.",
       "status": "geometric_obligation"
     },
     {
@@ -151,8 +151,9 @@
         "I01.measuringCoupling",
         "I01.residualPrimitive"
       ],
-      "statement": "Compute all four formal zero-mode debits, with each shared-axis z_i squared as a whole, and prove a smooth O_C(A^2) tensor independent of the later horizontal placement and absolute radius.",
-      "status": "analytic_obligation"
+      "statement": "For every fixed finite recipe, C and ratios, produce the genuine smooth symmetric tensor family H_A and a constant K_C >= 0 before future A, eta, u or r0. Prove the four formal zero-character terms, every shared-axis z_i squared as a whole, and the diagonal bound abs(H_A(x)(v,v)) <= K_C*A^2*g_prime.inner(x)(v,v). Preserve exact tensor equality with the scalar totalDebit at the same stage samples. H_A is not the full physical Gram increment.",
+      "status": "analytic_obligation",
+      "quantifierRole": "universal_tensor_family_and_bound_before_H2_application"
     },
     {
       "id": "I02.ordinaryConstruction",
@@ -167,8 +168,9 @@
         "I01.measuringCoupling",
         "R04.actualNormalTransport"
       ],
-      "statement": "Define each ordinary displacement on the same actual map and transport the old companion and entire normal bundle by the isometric polar to the new tangent complement.",
-      "status": "geometric_obligation"
+      "statement": "For every admissible horizontal u, positive r0 and finite recipe, define the ordinary stage displacement and actual normal polar on that input. Prove domain and transport properties uniformly under named low/weighted hypotheses. This is a universal constructor, not selection of an H2 witness. Separate early uniform constants from later weighted slow jets of u.",
+      "status": "geometric_obligation",
+      "quantifierRole": "universal_constructor"
     },
     {
       "id": "I02.pulseConstruction",
@@ -183,8 +185,9 @@
         "I00.pulseSlot",
         "I02.ordinaryConstruction"
       ],
-      "statement": "Install the pulse primitive, tangent companion and common fiber rotation followed by actual old-to-new polar transport.",
-      "status": "geometric_obligation"
+      "statement": "For every admissible stage input, apply the pre-pulse isometry Q_i(x,theta_old), independent of the current angle, to the reference profile and its primitives. Then form the current-angle-dependent p-to-k rotation and actual new-normal polar. Do not commute the latter rotation or polar through the current-angle vector mean/primitive. Material derivatives of Q_i are charged by H6.",
+      "status": "geometric_obligation",
+      "quantifierRole": "universal_constructor"
     },
     {
       "id": "I02.terminalConstruction",
@@ -204,8 +207,9 @@
         "I01.residualPrimitive",
         "G05.fullStrengthBuffers"
       ],
-      "statement": "Install the simultaneous residual/master waves, real conjugate tangent primitives and genuine strong donors; retain every same-axis Gram cross term.",
-      "status": "geometric_obligation"
+      "statement": "For every admissible stage input, define simultaneous residual/master waves, real conjugate tangent primitives and genuine strong donors; retain every same-axis Gram cross term. These are universal formulas before H2; all stages are instantiated on one selected u,r0 only in horizontalAndRadius.",
+      "status": "geometric_obligation",
+      "quantifierRole": "universal_constructor"
     },
     {
       "id": "I02.H6",
@@ -220,8 +224,9 @@
         "I02.pulseConstruction",
         "F04.weightedJetCalculus"
       ],
-      "statement": "Prove simultaneous actual shape and finite Gram error bounds through the specified finite grade with six earlier derivative orders reserved per stage.",
-      "status": "analytic_obligation"
+      "statement": "For every admissible u,r0 and finite recipe, prove simultaneous actual shape and finite Gram error bounds through the finite grade, reserving six earlier derivative orders per stage. Expose weighted slow-jet terms instead of assuming high derivatives of a not-yet-selected H2 witness have a uniform bound.",
+      "status": "analytic_obligation",
+      "quantifierRole": "universal_conditional_estimate_with_explicit_slow_jets"
     },
     {
       "id": "I02.H7",
@@ -236,8 +241,9 @@
         "I02.terminalConstruction",
         "I01.meanDebit"
       ],
-      "statement": "Prove divided terminal Gram and normalized shape errors with K_epsilon,J/C^2 plus K_epsilon,C,J times the old error, ratio and slope; distinguish the extra O(1/C) left-multiplier comparison.",
-      "status": "analytic_obligation"
+      "statement": "For every admissible u,r0 and recipe, prove divided terminal Gram and normalized shape errors with K_epsilon,J/C^2 plus K_epsilon,C,J times the explicit old error, ratio and slope; distinguish the O(1/C) multiplier comparison. No actual H2 witness is selected in this estimate.",
+      "status": "analytic_obligation",
+      "quantifierRole": "universal_conditional_estimate_with_explicit_slow_jets"
     },
     {
       "id": "I02.backwardScales",
@@ -250,9 +256,11 @@
       "needs": [
         "I02.H6",
         "I02.H7",
-        "I02.entryTolerance"
+        "I02.entryTolerance",
+        "I01.meanDebit",
+        "R02.H2"
       ],
-      "statement": "For the already chosen h0 and strict model margins, first choose C for the C^(-2) and C^(-1) terms, then ratios backwards and A; charge the finite recurrence with P_i^(-2). H6/H7 above are estimates for a variable finite recipe, not existence of a previously installed graph.",
+      "statement": "After h0 and strict margins are fixed, choose C then ratios backwards. Obtain the H5 constant K_C for this recipe and the universal H2 constants A0,C_app for L0=K_C before choosing A. Choose A<A0 with K_C*A^2<1 and the derivative/value height budgets. Charge the finite recurrence with P_i^(-2); the preceding H6/H7 are universal estimates, not an already installed graph.",
       "status": "quantitative_obligation"
     },
     {
@@ -278,7 +286,7 @@
         "F04.actualJetAndTensorTypes",
         "R01.uniformScaledAtlases"
       ],
-      "statement": "Specify the numerical raw-jet and normalized-jet bounds, ellipticity, window/pivot/sign/speed/angular floors and universal buffered-atlas constants through the finite orders selected by Q.requiredOrders. Do not select the final admissible low perturbation radius here. Include 0<s,mu<=1, symmetric forcing and symmetry-preserving smoothing. First constants must be independent of late mu^(-1), s^(-1), norm(A^(-1)), and total chart count.",
+      "statement": "Specify numerical raw/normalized jets, ellipticity, window/pivot/sign/speed/angular floors and buffered-chart constants at Q.requiredOrders. Measure them on the coarse all-scale atlas or universally over qualified buffered test charts, before choosing the refined native menu. Include 0<s,mu<=1, symmetric forcing and symmetry-preserving smoothing. No final low perturbation radius is selected here; first constants are independent of late inverse scales, inverse strength and total chart count.",
       "status": "shared_type_and_uniformity_obligation"
     },
     {
@@ -307,8 +315,9 @@
         "P04",
         "F04.actualNormalPolar"
       ],
-      "statement": "For every actual graph satisfying the preassigned bounds, prove the uniform anchored-polar divided difference and continuation of the full ordinary hosts, Gaussian roots, sign/speed floors and finite angular derivative tests.",
-      "status": "analytic_obligation"
+      "statement": "For every fixed admissible numerical record B, choose rho_geom(B)>0 before the actual graph. For every graph satisfying B and every perturbation inside that same geometric radius, prove the anchored-polar divided difference and continuation of ordinary hosts, Gaussian roots, sign/speed floors and finite angular tests. Actual refined charts are used only in the later application.",
+      "status": "analytic_obligation",
+      "uniformQuantifiers": "forall numerical B, exists rho_geom > 0, forall actual F satisfying B, forall U with normC3(U) <= rho_geom, geometric conclusions"
     },
     {
       "id": "I04.genericMaterialBounds",
@@ -326,8 +335,9 @@
         "I04.genericLowStability",
         "L01.signedSmoothingJetBounds"
       ],
-      "statement": "For every smoothed perturbation in the low radius, prove refined b^(1-p) principal-symbol bounds and b^(-p) low-data/moving-center bounds through each named finite order.",
-      "status": "analytic_obligation"
+      "statement": "For each fixed numerical class and named finite grade, choose constants before F and W. For every admitted actual F, every unsmoothed W with normC3(W)<=1 and U=S_b W with normC3(U)<=rho_geom(B), prove the refined b^(1-p) principal-symbol and b^(-p) low-data/moving-center bounds. The independent higher smoothing estimates retain normC3(W); no converse bound from U to W is used. This does not consume the later final radius.",
+      "status": "analytic_obligation",
+      "uniformQuantifiers": "forall fixed B and grade, exists material constants, forall F satisfying B, forall W with normC3(W)<=1 and normC3(S_b W)<=rho_geom(B), material conclusions"
     },
     {
       "id": "I02.entryTolerance",
@@ -348,7 +358,7 @@
         "Q.uniformFiniteReturn",
         "R03.heightBudgets"
       ],
-      "statement": "Choose the final low C^3 radius from generic geometric stability, the uniform signed-smoothing low norm and the two height budgets; then choose h0 from Q's uniform estimates and strict power inequalities before C, ratios, A, u and r0.",
+      "statement": "From rho_geom(B) and an independent signed-smoothing C3 bound K3>=1, choose 0<rho<=1 with K3*rho<=rho_geom(B) and both physical height budgets. K3 is independent of the high moment grade. Then choose h0 from the uniform Q estimate and strict power inequalities, before C, ratios, A, u and r0.",
       "status": "cross_window_uniformity_obligation"
     },
     {
@@ -364,10 +374,12 @@
         "I02.backwardScales",
         "I01.meanDebit",
         "R02.H2",
-        "R03.heightBudgets"
+        "R03.heightBudgets",
+        "I02.terminalConstruction"
       ],
-      "statement": "After C, ratios and A are fixed, choose one horizontal u at the required accuracy, then shrink r0 to pay all positive weighted slow jets and the initial shape error.",
-      "status": "geometric_obligation"
+      "statement": "After C, ratios and the H2-compatible A are fixed, construct the actual smooth positive metric t_A=g_prime-H_A, choose one eta<<mu^2*h0, and apply H2 with c1Realizes(g_prime,f) to obtain one u for that eta. Shrink r0 to pay all explicit weighted slow jets and initial shape error. Only now instantiate every universal stage constructor and actual normal transport on this one u,r0 and obtain the same full physical stage list.",
+      "status": "geometric_obligation",
+      "quantifierRole": "single_actual_H2_witness_then_stage_instantiation"
     },
     {
       "id": "I02.exactResidual",
@@ -383,7 +395,7 @@
         "I01.meanDebit",
         "F03.inducedMetric"
       ],
-      "statement": "Obtain the full original prescribed-metric residual on the same final map; use the orthogonal initial height split and retain all scale-weighted stage errors.",
+      "statement": "For that one instantiated physical stage list and every x,v,w, identify the tensor H_A with Candidates.totalDebit of its actual Gram samples, identify the initial orthogonal height split, and apply the checked scalar identity to g-gamma(F_phys). Retain every scale-weighted stage error and prove the physical/native s^(-2) pullback conversion.",
       "status": "scalar_telescoping_kernel_checked_geometric_instantiation_pending",
       "declarations": [
         "CriticalEmbedding.Installation.MetricAudit.finite_metric_balance",
@@ -414,7 +426,7 @@
         "I02.exactResidual",
         "I03.preassignedClass"
       ],
-      "statement": "Prove the numerical raw/normalized jet and low-data bounds for the single installed map before assembling the actual native atlas. This node alone does not assert membership in a class that includes that actual atlas.",
+      "statement": "Prove numerical raw/normalized jet and low-data bounds for the same installed map on the coarse all-scale atlas or every admissible buffered test chart. These bounds are defined before the eventual refined menu or chart count. This node alone does not assert membership in a class containing the not-yet-selected actual native atlas.",
       "status": "analytic_obligation"
     },
     {
@@ -460,7 +472,7 @@
     {
       "id": "R04.actualNormalTransport",
       "owner": 2,
-      "note": "Universal transport lemma for any qualifying later horizontal u; not an already selected installation."
+      "note": "Universal transport for each qualifying later horizontal u and stage history; pre-pulse Q_i depends on x and old angles but is independent of the current profile angle. Its actual instance is selected only after H2."
     },
     {
       "id": "G01.finiteInventory",
@@ -495,7 +507,7 @@
           3250
         ]
       ],
-      "note": "Prove uniformly for every actual comparison satisfying I03.preassignedClass and the generic stability bounds before physical installation; do not depend on I04.actualMovingWindows to establish the uniform constants.",
+      "note": "Prove uniformly on the preassigned actual comparison class and generic geometric/material ceilings, with reusable sites/linear response chosen before forcing. One symmetric forcing and one comparison must yield one actual displacement satisfying both estimates. Do not consume the attained final radius, the installed witness or I04.actualMovingWindows when establishing early constants.",
       "needs": [
         "Q.requiredOrders",
         "I03.preassignedClass",
@@ -512,7 +524,7 @@
           3455
         ]
       ],
-      "note": "Isolate the signed smoothing construction and low operator norm from convergence, so I04 can use it without a cycle.",
+      "note": "Isolate signed smoothing from convergence. Supply K3>=1 for the low C3 operator norm independently of the high moment grade, plus separately graded higher-jet bounds, symmetry preservation and buffered support. The final perturbation radius is chosen only after this bound.",
       "needs": [
         "R01.uniformScaledAtlases",
         "F04.actualJetAndTensorTypes"
@@ -532,7 +544,7 @@
           315
         ]
       ],
-      "note": "Smooth horizontal approximation for the independently chosen slow debit and every accuracy."
+      "note": "Pair approximationContract(g_prime,f) with c1Realizes(g_prime,f) for the same f. Its quantifiers are forall L0>=0, exists A0,C_app>0, forall 0<A<A0 and positive smooth t satisfying the diagonal bound, forall eta>0, exists u. Use L0=K_C before A selection, construct t_A, then fix one eta and use its one u throughout."
     },
     {
       "id": "R03.heightBudgets",
@@ -611,6 +623,18 @@
       "comment": 7415840822,
       "owner": 3,
       "applied": "The coefficient audit duplicates only for independent checking; reuse the shared G05 result after coordinator freeze, rather than importing two producers."
+    },
+    {
+      "owner": 2,
+      "commit": "c299e54707b63d5bfbba31b79ceec759b50e8ce1",
+      "path": "CriticalEmbedding/Reference/COORDINATOR_HANDOFF.md#6-installation-packet-cross-check",
+      "applied": "Universal constructors before H2; H_A-family constants and H2 A0 before A; one eta and u; pre-pulse transport independent of current angle."
+    },
+    {
+      "owner": "coordinator",
+      "commit": "62a455e528d6780822d5c4f66cdec69dae439cee",
+      "path": "COORDINATOR_REVIEW.md",
+      "applied": "The same actual physical map and target, actual two-null-space frames and overlap, joint Q witness, symmetric physical residual and preserved height budgets; no freeze inferred."
     }
   ],
   "requestedExternalEdges": [
@@ -663,6 +687,14 @@
     "Reference pulse/slot are explicit external inputs to subsequent elections.",
     "Q finite required orders precede epsilon and class bounds; uniform finite-return is separate.",
     "Numeric class membership precedes actual atlas; full comparison-class membership follows it.",
-    "Final low radius includes height and smoothing budgets."
+    "Final low radius includes height and smoothing budgets.",
+    "H2 witness selection is separated from universally quantified stage constructors and estimates.",
+    "H5 K_C and H2 A0,C_app precede A; t_A is a proved metric record and one eta selects one u.",
+    "Pre-pulse transport is independent of the current angle; later angle-dependent rotations are not moved through primitives.",
+    "Geometric rho_geom and moment-grade-independent K3 precede the final low radius and h0.",
+    "Numerical membership is measured before refinement, without reference to future chart menus or count.",
+    "The numerical record precedes the geometric radius, which precedes all actual graphs in its class.",
+    "Generic material bounds include a preset normC3(W)<=1 as well as the smoothed geometric bound; the final rho is <=1.",
+    "Pulse bumps need not have finite Fourier support; finite convolution is restricted to terminal packets."
   ]
 }

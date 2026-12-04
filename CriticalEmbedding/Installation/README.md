@@ -22,6 +22,7 @@ scheduled tasks were created.
 
 | File | Scope and status |
 |---|---|
+| [COORDINATOR_HANDOFF.md](COORDINATOR_HANDOFF.md) | Exact H5/H2 quantifiers, universal-versus-actual constructor order, pulse transport, and geometric/smoothing radius choices after cross-window review. |
 | [Blueprint.md](Blueprint.md) | The I01–I04 leaf statements, exact source locations, scale and derivative budgets, proposed Lean signatures, and unresolved geometric interfaces. |
 | [subgraph.json](subgraph.json) | 22 proposed internal nodes, explicitly requested external splits and same-witness edges. This is an owned proposal, not a frozen replacement for the root DAG. |
 | [Reuse.md](Reuse.md) | Actual declaration names, source pins, license status, imports, scoped local checks and upstream CI evidence. The local JanetCartan source is located; its local endpoint does not provide a global installation. |
@@ -32,6 +33,7 @@ scheduled tasks were created.
 | [MetricAudit.lean](MetricAudit.lean) | Four proved finite-sum identities retaining every stage error and its terminal weight. |
 | [IdentityAudit.lean](IdentityAudit.lean) | The complete divided finite residual identity for an arbitrary list of actual Gram samples, including the height subtraction and nonzero slope denominators. |
 | [Checks.lean](Checks.lean) | Explicit real-field specialization checks and axiom reports for the nine algebraic declarations. It is isolated from the public entry. |
+| [BUILD_RECEIPT.md](BUILD_RECEIPT.md) | Immutable source publication, full readback, serial postpublication builds and the explicit proof boundary. |
 | [logs](logs) | Actual compiler commands, exit codes, source digests and validation scope. Interrupted and successful builds are distinguished. |
 
 The nine public algebraic declarations (including the finite-sum helper
@@ -85,7 +87,10 @@ after shared interfaces are frozen; these identities are independent audits.
    the low radius and h0, followed by C, ratios, A, the one horizontal map and
    the absolute radius. I04 subsequently proves membership for every actual
    comparison. A map-dependent threshold chosen after installation is not the
-   required input.
+   required input. The generic geometric radius and an independent low C3
+   smoothing norm precede the final radius. Universal stage constructors and
+   H6/H7 estimates precede H2; their actual instances use its one selected u.
+   Obtain the H5 constant K_C and H2 constants A0,C_app before choosing A.
 4. **Keep the analytic data exact.** Carry `0 < s, mu <= 1`, the actual
    derivative and normal reconstruction, all n stress rows, symmetric forcing,
    and symmetry-preserving smoothing. Initial constants must not depend on
