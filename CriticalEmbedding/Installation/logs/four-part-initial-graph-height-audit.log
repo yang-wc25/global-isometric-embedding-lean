@@ -1,0 +1,83 @@
+2026-12-04 22:38:18.545137+00:00 waiting
+2026-12-04 22:43:24.776374+00:00 acquired
+producer source sha256 cbd51d8c3d01f89142cdbac5746f55017cf95016b97d17b573e15d12bbf79779
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.FourPartInitialGraph
+
+set_option autoImplicit false
+noncomputable section
+open Bundle Manifold Topology Set GlobalEmbedding.Paper
+open scoped ContDiff Manifold
+namespace CriticalEmbedding.Installation.H5Audit
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+def heightPulse (I : Type*) (φ : M → ℝ) (q : ℝ) :
+    SlowDebit.FourPartData I I I I I M where
+  ordinary := ∅
+  residual := ∅
+  axes := ∅
+  modes := ∅
+  sites := fun _ => ∅
+  ordinaryRatio := fun _ => 0
+  pulseRatio := 1
+  terminalRatio := 0
+  masterAmplitude := 0
+  ordinaryWeight := fun _ _ => 0
+  ordinaryPhase := fun _ _ => 0
+  pulseAmplitude := fun _ => q
+  pulseEnergy := fun _ => 1
+  pulsePhase := φ
+  residualMask := fun _ _ => 0
+  residualEnergy := fun _ _ => 0
+  residualPhase := fun _ _ => 0
+  cutoff := fun _ _ => 0
+  code := fun _ _ => 0
+  primaryU := fun _ _ => 0
+  primaryV := fun _ _ => 0
+
+set_option maxHeartbeats 900000 in
+set_option synthInstance.maxHeartbeats 180000 in
+theorem physical_height_phases_after_same_reserve (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M),
+      IsEmbedding b ∧ 0 < δ ∧
+      (∀ x v w, g'.inner x v w = g.inner x v w -
+        δ^2 * inducedMetric (I := 𝓘(ℝ,E n)) b x v w) ∧
+      ∀ T : E (2*n+1) →L[ℝ] ℝ, ∃ L > (0:ℝ), ∀ A x v,
+        |A^2 * δ^2 * (mvfderiv 𝓘(ℝ,E n) (T ∘ b) x v)^2| ≤ L*A^2*g'.inner x v v := by
+  obtain ⟨b, hb, hemb, _, δ, hδ, g', _, _, _, _, hbase, _, _, _, _, _, _, _, _, _,
+    _, _, _, _, hmenu⟩ := exists_initialGraph_for_fourPartDebit hn g
+  refine ⟨b,δ,g',hemb,hδ,hbase,?_⟩
+  intro T
+  let I := {q : ℝ // 0 < q ∧ q < δ}
+  let D := heightPulse I (T ∘ b) δ
+  have hD : D.Smooth (n := n) := by
+    constructor
+    · simp [D,heightPulse]
+    · simp [D,heightPulse]
+    · exact contMDiff_const
+    · exact contMDiff_const
+    · exact T.contMDiff.comp hb
+    · simp [D,heightPulse]
+    · simp [D,heightPulse]
+    · simp [D,heightPulse]
+    · simp [D,heightPulse]
+    · simp [D,heightPulse]
+    · simp [D,heightPulse]
+  obtain ⟨L,hL,hprice,_⟩ := hmenu I I I I I D hD
+  refine ⟨L,hL,?_⟩
+  intro A x v
+  have eq : D.family A x v v = A^2 * δ^2 * (mvfderiv 𝓘(ℝ,E n) (T ∘ b) x v)^2 := by
+    rw [SlowDebit.FourPartData.family_apply]
+    simp [D,heightPulse]
+    ring
+  rw [← eq]
+  exact (hprice A).2 x v
+
+#print axioms physical_height_phases_after_same_reserve
+end CriticalEmbedding.Installation.H5Audit
+'CriticalEmbedding.Installation.H5Audit.physical_height_phases_after_same_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 0

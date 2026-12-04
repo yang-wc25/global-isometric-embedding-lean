@@ -15,6 +15,13 @@ cover, full actual shape-array norms and the finite-order slow discrepancy.
 Its isolated proof target is `I04Checks.lean`; publication receipts retain
 the complete source and axiom-check boundaries.
 
+The [preparation continuation](Preparation.md) fixes the geometric data
+before all later scalar installation data, constructs the actual four-part
+slow tensor, and retains one initial graph for every finite coupled-scale
+grade. It also proves the real tangent primitive, full Fourier zero-character
+payments, and the pointwise ordinary-circle metric estimate. The isolated
+target `PreparationChecks.lean` checks 87 new theorems and 30 data declarations.
+
 Source: [fixed manuscript](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex),
 commit `60a95780c6dbbfca98a43b67b6837965cf17ff1d`, Git blob
 `c823daa54a9eac94ac2c2fc5926082c84ab415ab`, primary lines 1968–2507.

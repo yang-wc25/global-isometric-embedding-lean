@@ -1,0 +1,256 @@
+2026-12-04 22:21:05.146137+00:00 waiting
+2026-12-04 22:21:05.146199+00:00 acquired
+producer source sha256 f31ef70c2a08cf36e905e4feeb8166a5923774a217212015e03631571c346256
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.UniformInitialShape
+import CriticalEmbedding.Installation.InitialPositionScale
+
+noncomputable section
+open Bundle Manifold Set GlobalEmbedding.Paper
+open scoped ContDiff Manifold
+
+namespace CriticalEmbedding.Installation.InitialShapeConsumer
+variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+
+theorem empty_menu_position (F : M → E N) (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ F)
+    (A ε : ℝ) (hA : 0<A) (hε : 0<ε) (J : ℕ) :
+    let e : Fin 0 → OpenPartialHomeomorph M (E n) := Fin.elim0
+    let K : Fin 0 → Set (E n) := Fin.elim0
+    ∃ rmax > (0:ℝ), ∀ r : ℝ, ∀ hr : 0 < r, r ≤ rmax → ∀ τ : ℝ, ∀ hτ : 0 < τ, τ ≤ 1 →
+      ∀ i : Fin 0, ∀ c y : E n, c+(r*τ)•y ∈ K i → ∀ j≤J,
+      let s : {v:ℝ // 0<v} := ⟨r*τ, mul_pos hr hτ⟩
+      ‖iteratedFDeriv ℝ (j+2) (nativePosition (F ∘ ((e i).symm : E n → M)) c s) y‖ / (A*τ) ≤ ε := by
+  intro e K
+  exact exists_finite_coupled_initial_position_radius F hF e (fun i => i.elim0) K
+    (fun i => i.elim0) (fun i => i.elim0) A ε hA hε J
+
+variable [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ, E n) ∞ M] [IsEmpty M]
+
+theorem empty_source_chart_choice_and_radii (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M),
+      IsEmbedding b ∧ 0 < δ ∧ ∃ (t : Finset M), t = ∅ ∧
+      ∃ (chartFor : M → t) (r : ℝ), (∀ x : M, (chartFor x : M) ∈ t) ∧ 0 < r ∧
+      ∀ f : M → E (2*n-1), Reference.Draft.c1Realizes g' f →
+        Reference.Draft.approximationContract g' f → ∀ L : ℝ, 0 ≤ L →
+      ∃ A₀ > (0:ℝ), ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A : ℝ),
+        0<A → A<A₀ → L*A^2 ≤ 1/4 → Phase1.IsSmoothSymmetricTensor (H A) →
+        (∀ x v, |H A x v v| ≤ L*A^2*g'.inner x v v) →
+        ∀ μ ε : ℝ, 0<μ → 0<ε → ∃ η > (0:ℝ), η ≤ 1/4 ∧ ∃ u : M → E (2*n-1),
+        IsEmbedding (initialCriticalGraph hn δ u b) ∧ ∀ J : ℕ, ∃ s₀ > (0:ℝ), s₀ ≤ r := by
+  obtain ⟨b, _, hi, _, δ, hδ, g', _, _, _, _, _, _, t, _, _, _, chartFor, r,
+    hr, _, _, _, _, _, hH2⟩ := exists_initialGraph_all_orders_coupled_shape hn g
+  refine ⟨b, δ, g', hi, hδ, t, Finset.eq_empty_of_forall_notMem (fun x _ => isEmptyElim x),
+    chartFor, r, fun x => (chartFor x).property, hr, ?_⟩
+  intro f hf hcontract L hL
+  obtain ⟨A₀, _, hA₀, _, hpick⟩ := hH2 f hf hcontract L hL
+  refine ⟨A₀, hA₀, ?_⟩
+  intro H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  obtain ⟨η, hη, hquarter', u, _, _, _, hemb, _, _, _, _, _, horders⟩ :=
+    hpick H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  refine ⟨η, hη, hquarter', u, hemb, ?_⟩
+  intro J
+  obtain ⟨s₀, hs₀, hle, _⟩ := horders J
+  exact ⟨s₀, hs₀, hle⟩
+
+#print axioms coupled_weighted_physical_position_norm
+#print axioms exists_finite_coupled_initial_position_radius
+#print axioms exists_initialGraph_all_orders_coupled_shape
+#print axioms empty_menu_position
+#print axioms empty_source_chart_choice_and_radii
+end CriticalEmbedding.Installation.InitialShapeConsumer
+<stdin>:27:6: error: Function expected at
+  IsEmbedding
+but this term has type
+  ?m.19
+
+Note: Expected a function because this term is being applied to the argument
+  b
+
+Hint: The identifier `IsEmbedding` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+<stdin>:35:8: error: Function expected at
+  IsEmbedding
+but this term has type
+  ?m.19
+
+Note: Expected a function because this term is being applied to the argument
+  (initialCriticalGraph hn δ u b)
+
+Hint: The identifier `IsEmbedding` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+'CriticalEmbedding.Installation.coupled_weighted_physical_position_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_coupled_initial_position_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_initialGraph_all_orders_coupled_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialShapeConsumer.empty_menu_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialShapeConsumer.empty_source_chart_choice_and_radii' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 22:21:27.292560+00:00 waiting
+2026-12-04 22:21:27.292634+00:00 acquired
+producer source sha256 f31ef70c2a08cf36e905e4feeb8166a5923774a217212015e03631571c346256
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.UniformInitialShape
+import CriticalEmbedding.Installation.InitialPositionScale
+
+noncomputable section
+open Bundle Manifold Topology Set GlobalEmbedding.Paper
+open scoped ContDiff Manifold
+
+namespace CriticalEmbedding.Installation.InitialShapeConsumer
+variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+
+theorem empty_menu_position (F : M → E N) (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ F)
+    (A ε : ℝ) (hA : 0<A) (hε : 0<ε) (J : ℕ) :
+    let e : Fin 0 → OpenPartialHomeomorph M (E n) := Fin.elim0
+    let K : Fin 0 → Set (E n) := Fin.elim0
+    ∃ rmax > (0:ℝ), ∀ r : ℝ, ∀ hr : 0 < r, r ≤ rmax → ∀ τ : ℝ, ∀ hτ : 0 < τ, τ ≤ 1 →
+      ∀ i : Fin 0, ∀ c y : E n, c+(r*τ)•y ∈ K i → ∀ j≤J,
+      let s : {v:ℝ // 0<v} := ⟨r*τ, mul_pos hr hτ⟩
+      ‖iteratedFDeriv ℝ (j+2) (nativePosition (F ∘ ((e i).symm : E n → M)) c s) y‖ / (A*τ) ≤ ε := by
+  intro e K
+  exact exists_finite_coupled_initial_position_radius F hF e (fun i => i.elim0) K
+    (fun i => i.elim0) (fun i => i.elim0) A ε hA hε J
+
+variable [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ, E n) ∞ M] [IsEmpty M]
+
+theorem empty_source_chart_choice_and_radii (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M),
+      IsEmbedding b ∧ 0 < δ ∧ ∃ (t : Finset M), t = ∅ ∧
+      ∃ (chartFor : M → t) (r : ℝ), (∀ x : M, (chartFor x : M) ∈ t) ∧ 0 < r ∧
+      ∀ f : M → E (2*n-1), Reference.Draft.c1Realizes g' f →
+        Reference.Draft.approximationContract g' f → ∀ L : ℝ, 0 ≤ L →
+      ∃ A₀ > (0:ℝ), ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A : ℝ),
+        0<A → A<A₀ → L*A^2 ≤ 1/4 → Phase1.IsSmoothSymmetricTensor (H A) →
+        (∀ x v, |H A x v v| ≤ L*A^2*g'.inner x v v) →
+        ∀ μ ε : ℝ, 0<μ → 0<ε → ∃ η > (0:ℝ), η ≤ 1/4 ∧ ∃ u : M → E (2*n-1),
+        IsEmbedding (initialCriticalGraph hn δ u b) ∧ ∀ J : ℕ, ∃ s₀ > (0:ℝ), s₀ ≤ r := by
+  obtain ⟨b, _, hi, _, δ, hδ, g', _, _, _, _, _, _, t, _, _, _, chartFor, r,
+    hr, _, _, _, _, _, hH2⟩ := exists_initialGraph_all_orders_coupled_shape hn g
+  refine ⟨b, δ, g', hi, hδ, t, Finset.eq_empty_of_forall_notMem (fun x _ => isEmptyElim x),
+    chartFor, r, fun x => (chartFor x).property, hr, ?_⟩
+  intro f hf hcontract L hL
+  obtain ⟨A₀, _, hA₀, _, hpick⟩ := hH2 f hf hcontract L hL
+  refine ⟨A₀, hA₀, ?_⟩
+  intro H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  obtain ⟨η, hη, hquarter', u, _, _, _, hemb, _, _, _, _, _, horders⟩ :=
+    hpick H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  refine ⟨η, hη, hquarter', u, hemb, ?_⟩
+  intro J
+  obtain ⟨s₀, hs₀, hle, _⟩ := horders J
+  exact ⟨s₀, hs₀, hle⟩
+
+#print axioms coupled_weighted_physical_position_norm
+#print axioms exists_finite_coupled_initial_position_radius
+#print axioms exists_initialGraph_all_orders_coupled_shape
+#print axioms empty_menu_position
+#print axioms empty_source_chart_choice_and_radii
+end CriticalEmbedding.Installation.InitialShapeConsumer
+<stdin>:35:56: error: Variable name `J` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _J
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'CriticalEmbedding.Installation.coupled_weighted_physical_position_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_coupled_initial_position_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_initialGraph_all_orders_coupled_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialShapeConsumer.empty_menu_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialShapeConsumer.empty_source_chart_choice_and_radii' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 22:22:52.125873+00:00 waiting
+2026-12-04 22:23:11.041280+00:00 acquired
+producer source sha256 f31ef70c2a08cf36e905e4feeb8166a5923774a217212015e03631571c346256
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.UniformInitialShape
+import CriticalEmbedding.Installation.InitialPositionScale
+
+noncomputable section
+open Bundle Manifold Topology Set GlobalEmbedding.Paper
+open scoped ContDiff Manifold
+
+namespace CriticalEmbedding.Installation.InitialShapeConsumer
+variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+
+theorem empty_menu_position (F : M → E N) (hF : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ F)
+    (A ε : ℝ) (hA : 0<A) (hε : 0<ε) (J : ℕ) :
+    let e : Fin 0 → OpenPartialHomeomorph M (E n) := Fin.elim0
+    let K : Fin 0 → Set (E n) := Fin.elim0
+    ∃ rmax > (0:ℝ), ∀ r : ℝ, ∀ hr : 0 < r, r ≤ rmax → ∀ τ : ℝ, ∀ hτ : 0 < τ, τ ≤ 1 →
+      ∀ i : Fin 0, ∀ c y : E n, c+(r*τ)•y ∈ K i → ∀ j≤J,
+      let s : {v:ℝ // 0<v} := ⟨r*τ, mul_pos hr hτ⟩
+      ‖iteratedFDeriv ℝ (j+2) (nativePosition (F ∘ ((e i).symm : E n → M)) c s) y‖ / (A*τ) ≤ ε := by
+  intro e K
+  exact exists_finite_coupled_initial_position_radius F hF e (fun i => i.elim0) K
+    (fun i => i.elim0) (fun i => i.elim0) A ε hA hε J
+
+variable [T2Space M] [CompactSpace M] [IsManifold 𝓘(ℝ, E n) ∞ M] [IsEmpty M]
+
+theorem empty_source_chart_choice_and_radii (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M),
+      IsEmbedding b ∧ 0 < δ ∧ ∃ (t : Finset M), t = ∅ ∧
+      ∃ (chartFor : M → t) (r : ℝ), (∀ x : M, (chartFor x : M) ∈ t) ∧ 0 < r ∧
+      ∀ f : M → E (2*n-1), Reference.Draft.c1Realizes g' f →
+        Reference.Draft.approximationContract g' f → ∀ L : ℝ, 0 ≤ L →
+      ∃ A₀ > (0:ℝ), ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A : ℝ),
+        0<A → A<A₀ → L*A^2 ≤ 1/4 → Phase1.IsSmoothSymmetricTensor (H A) →
+        (∀ x v, |H A x v v| ≤ L*A^2*g'.inner x v v) →
+        ∀ μ ε : ℝ, 0<μ → 0<ε → ∃ η > (0:ℝ), η ≤ 1/4 ∧ ∃ u : M → E (2*n-1),
+        IsEmbedding (initialCriticalGraph hn δ u b) ∧ ∀ _J : ℕ, ∃ s₀ > (0:ℝ), s₀ ≤ r := by
+  obtain ⟨b, _, hi, _, δ, hδ, g', _, _, _, _, _, _, t, _, _, _, chartFor, r,
+    hr, _, _, _, _, _, hH2⟩ := exists_initialGraph_all_orders_coupled_shape hn g
+  refine ⟨b, δ, g', hi, hδ, t, Finset.eq_empty_of_forall_notMem (fun x _ => isEmptyElim x),
+    chartFor, r, fun x => (chartFor x).property, hr, ?_⟩
+  intro f hf hcontract L hL
+  obtain ⟨A₀, _, hA₀, _, hpick⟩ := hH2 f hf hcontract L hL
+  refine ⟨A₀, hA₀, ?_⟩
+  intro H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  obtain ⟨η, hη, hquarter', u, _, _, _, hemb, _, _, _, _, _, horders⟩ :=
+    hpick H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  refine ⟨η, hη, hquarter', u, hemb, ?_⟩
+  intro J
+  obtain ⟨s₀, hs₀, hle, _⟩ := horders J
+  exact ⟨s₀, hs₀, hle⟩
+
+#print axioms coupled_weighted_physical_position_norm
+#print axioms exists_finite_coupled_initial_position_radius
+#print axioms exists_initialGraph_all_orders_coupled_shape
+#print axioms empty_menu_position
+#print axioms empty_source_chart_choice_and_radii
+end CriticalEmbedding.Installation.InitialShapeConsumer
+'CriticalEmbedding.Installation.coupled_weighted_physical_position_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_coupled_initial_position_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_initialGraph_all_orders_coupled_shape' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialShapeConsumer.empty_menu_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialShapeConsumer.empty_source_chart_choice_and_radii' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 0

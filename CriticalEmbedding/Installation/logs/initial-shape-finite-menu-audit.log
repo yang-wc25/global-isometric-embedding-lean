@@ -1,0 +1,42 @@
+2026-12-04 22:04:24.310193+00:00 waiting
+2026-12-04 22:04:48.166407+00:00 acquired
+producer source sha256 693b9250aa8aa95e2b9f4b091673f8454d51065f16912be3fda3a15366407ba7
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.InitialShapeRadius
+import CriticalEmbedding.Installation.UniformInitialNativeBalls
+set_option autoImplicit false
+
+noncomputable section
+open Bundle Manifold Topology Set GlobalEmbedding.Paper
+open scoped ContDiff Manifold
+
+namespace CriticalEmbedding.Installation
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+
+
+set_option synthInstance.maxHeartbeats 180000 in
+omit [T2Space M] [CompactSpace M] in
+theorem audit_finite_menu_recentered {ι : Type*} [Finite ι]
+    (F : M → E n) (hf : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E n) ∞ F)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E n) F x))
+    (e : ι → OpenPartialHomeomorph M (E n))
+    (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M)
+    (K : ι → Set (E n)) (hK : ∀ i, IsCompact (K i)) (hKe : ∀ i, K i ⊆ (e i).target)
+    (μ ε : ℝ) (hμ : 0 < μ) (hε : 0 < ε) (J : ℕ) :
+    ∃ r > (0:ℝ), ∀ i, ∀ z ∈ K i, ∀ s : {v : ℝ // 0 < v}, (s:ℝ) ≤ r → ∀ y : E n,
+      ∀ j≤J, ‖iteratedFDeriv ℝ j (nativeSecondFormArray
+        (nativePosition (F ∘ ((e i).symm : E n → M)) (z - (s:ℝ)•y) s)) y‖ / μ ≤ ε := by
+  obtain ⟨r, hr, hbound⟩ := exists_finite_native_initial_shape_radius F hf hi e he K hK hKe μ ε hμ hε J
+  refine ⟨r, hr, ?_⟩
+  intro i z hz s hs y
+  apply hbound i s hs (z - (s:ℝ)•y) y
+  simpa only [sub_add_cancel] using hz
+#print axioms audit_finite_menu_recentered
+
+end CriticalEmbedding.Installation
+
+'CriticalEmbedding.Installation.audit_finite_menu_recentered' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+independent-consumer EXIT 0

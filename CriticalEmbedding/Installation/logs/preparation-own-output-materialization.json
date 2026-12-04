@@ -1,0 +1,486 @@
+{
+  "utc": "2026-12-04T22:33:33.611833+00:00",
+  "purpose": "Materialize own CriticalEmbedding artifacts before Lake writes; no source edits",
+  "records": [
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir.sig",
+      "bytes": 176,
+      "sha256": "59dc0b6de232c8b695d0f999b10208681c4937ff41c3aeb4725514eaf41f76bf"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.olean",
+      "bytes": 14632,
+      "sha256": "492103232f804a1b763634c2b1dab820f6bbc7d15393ef680be6185929207999"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.olean.server",
+      "bytes": 3864,
+      "sha256": "46a5b45dd15d261e2e2f1aaf0d901692962c55894f132fa7b7fe514c5eec7975"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.ir",
+      "bytes": 5368,
+      "sha256": "a00adedb82ef78a072b4755f4f59b173f52d1b047f3bc21432a6e367b1fb017e"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.olean.server",
+      "bytes": 2528,
+      "sha256": "be2f7d42fce284abf570169e41c4391987f9e978b3fe8cd6aa1e0d2c3302aa8b"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir",
+      "bytes": 1592,
+      "sha256": "811440c7ea978b12b8ad781c0a2b4a6701f08f65d5f1a11d533f3905458df228"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.server",
+      "bytes": 2184,
+      "sha256": "09ecea35c38937bc2a3079d6459262dce53b30834043aa3e218f3ba1bf0acece"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean",
+      "bytes": 13560,
+      "sha256": "d86ec5436dfcac41b4bb84d2805f3bbab74775cced0f1a9aa77dca4162704ed1"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.private",
+      "bytes": 390016,
+      "sha256": "f7a69b5c2f270c3cb2564056e74b2d4436660b8e1517289a8f6f549c5767d1cf"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.olean.server",
+      "bytes": 1600,
+      "sha256": "418041e7c90f4a609d80af60ad3c31ccdfac7fd1a81aa5446a75a1c8917cc750"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.olean.private",
+      "bytes": 84024,
+      "sha256": "8d184b9049cc619dc5367681c95f27eeb34108d26e5e42ea0eedade1606c21f9"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean.server",
+      "bytes": 1968,
+      "sha256": "c51dc5cb3e1db696cb9b615ba812da2ee93f17c006446f15a8c29eeb55766480"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.olean.private",
+      "bytes": 148032,
+      "sha256": "a2c8eb39b534f00c45cabd0a028a09640c92f451f936c8793b8ace57cfa6d535"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.ir",
+      "bytes": 7328,
+      "sha256": "9849fefbe7fbc798ba19a25f3f4f44e6a4c897729050656a0ece9d87238ec875"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir.sig",
+      "bytes": 176,
+      "sha256": "1befb3feb599759c687b47bc9e0b772d8ea1c5d01d57eb8897391c7a84df7b44"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.ir",
+      "bytes": 2248,
+      "sha256": "b07cf59e459f076543ee0453d076730591822ad80f84e4f4e547b3882232c372"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.olean.server",
+      "bytes": 3232,
+      "sha256": "9f7333c587da81c9e5ee2cfee23d0b948326ee2b3e4ee0d78be30c93601fc36a"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.olean.private",
+      "bytes": 314848,
+      "sha256": "2e8e2718a75f853b037de54880d15e1c2b85e1a84f991a345e76430aaf8a0845"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.ir.sig",
+      "bytes": 176,
+      "sha256": "23af9b1ed8fbef5f60a89973bca0f76a38f459340d58a620b316586f5dd74ffb"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.olean.private",
+      "bytes": 598208,
+      "sha256": "7a515dad691b54c1d2814e7e1b6c0e033f2db4e6090dea79dabf6ca5aa339371"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean",
+      "bytes": 27224,
+      "sha256": "d31e786db7d04fe27e619c8b8ccc554f8380aa9c127a502294fc63cf8f92694a"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir",
+      "bytes": 2456,
+      "sha256": "6f473645572c7be40298c87a1dd3d7cd635d5029d43260a4d749c3a30b50cf03"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir.sig",
+      "bytes": 176,
+      "sha256": "a466a022717d6e42efe0dafac0496b61e6ff0b507f6a1f07ece0ba462a1c2e51"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.olean",
+      "bytes": 55832,
+      "sha256": "9462cc5e5febae4351404df0c53ec1a8b917d4ce0b15b771fab1515795bc07bf"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ResidueLattice.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ResidueLattice.ir",
+      "bytes": 2848,
+      "sha256": "67c566795ef7cd1603a2f6537f603d196b1bb2dc223a4e6ef67f0ac239f713a2"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.ir.sig",
+      "bytes": 176,
+      "sha256": "2ec2b6fa6a937cd8eab1776305cc2b72fc49361c669f26d449d4de018b2c3618"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean",
+      "bytes": 21104,
+      "sha256": "684f8afb264aedb811a21c99dc871b9171ef5d8bf3af2294db0bdf18b8d8263a"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.private",
+      "bytes": 99504,
+      "sha256": "f8d0521954cf9ad6687e328679a26071720b67ffb54d42c76e43613bf9eb6988"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.olean",
+      "bytes": 28944,
+      "sha256": "a4366ea9d31b3b2d3b41bc2e0ed02725c5bf6f84989ac114833334d807eadb67"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.olean",
+      "bytes": 101944,
+      "sha256": "5ce2fb757e82262095f62e97ca34a4ec5af24afda001dbd0ab0da50334be80fc"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.ir",
+      "bytes": 1744,
+      "sha256": "b0cdb642db93aba0421cbbcca20e7d55792771edd68da9ad0005b9e2a4562df9"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.private",
+      "bytes": 54936,
+      "sha256": "1474ac8375dbd95c05582e8333936a07d9c13f8afe0e6488d44b6ce0f7486a34"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.ir",
+      "bytes": 2320,
+      "sha256": "bbeb2d37017fffe353e4256eb9610fcaa5b4a36396ddb8f404d8bbf5f3e61a53"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.ir.sig",
+      "bytes": 176,
+      "sha256": "bcc6237a0bbbe98ae31d18a4a41ef005a2c64f65b4ea328d8d66c6b563fd6547"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.ir",
+      "bytes": 1624,
+      "sha256": "275f9f210dbc2d9dae912c47209571ae7c97921f22993947eb29bcc0ac41beeb"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.olean",
+      "bytes": 33768,
+      "sha256": "ffb51d9c38bcf39abfdb9bc6992b81d4c94b6ad76dbc9264ebd500aae15a6217"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean.private",
+      "bytes": 158960,
+      "sha256": "5028c971f283590d7e9c376aacac5d478ef13e2fe51a7601d3eb498e5d0aa6ae"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.ir",
+      "bytes": 1864,
+      "sha256": "fe678a6d7aed1c23b6593815fbc240bb04b8d398643dfda5d6d026e69ba48187"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.ir.sig",
+      "bytes": 176,
+      "sha256": "981a5444d99f29b94ce7cc8984099e02f00bd7ee03072439ce5ad61ebd6eb910"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ResidueLattice.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ResidueLattice.olean.server",
+      "bytes": 3368,
+      "sha256": "e8d8dfad5f59d9d4ff9659b76013793d561419308cdd1858615b8e531b609bcc"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.ir.sig",
+      "bytes": 176,
+      "sha256": "a240c7196272252726ed1a4c0c24fad987047d6dd1ed56bca12c78562fef84fb"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.olean",
+      "bytes": 40416,
+      "sha256": "daeceace7749fe62f6670af703e4692b10d7be2af4c94d345ae2786f4cf4dd0d"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.private",
+      "bytes": 170240,
+      "sha256": "d78a77661b703fd6304674cad0ad402b074fe503ae66f02463a6c37f7271f170"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir",
+      "bytes": 1984,
+      "sha256": "a9c1751922d3cf3519eac44e093d74f17247602ddbe275150107cd25bf2fd772"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.ir.sig",
+      "bytes": 176,
+      "sha256": "74752e5372e987306ce1c1fbe20c9ac96b77ecabffddfa1451f4cffedba673a5"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean.server",
+      "bytes": 4048,
+      "sha256": "604e27eb6b9630b12914eafeaeab7653d1d1ea8ad504cb0242d1c3fc4982afcd"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.olean.private",
+      "bytes": 162712,
+      "sha256": "22054d41959be2774bb9736add869c935f86bf3499b5f2d063c0b51ddfcb676e"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.server",
+      "bytes": 2304,
+      "sha256": "78d2eca9a932c76df603edf65e5dce5baad55ade0de8cc5755f46c5e6a5b02e0"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.ir.sig",
+      "bytes": 176,
+      "sha256": "e416d588824f4d8607cbfaa39b9fb7578432db816480b8919e468374ca7f0395"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.olean.server",
+      "bytes": 2688,
+      "sha256": "fe88b1915dc01b22480a46515335c74c2c4e67b9df6b019fb3cb56d8e0213f9e"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.ir.sig",
+      "bytes": 176,
+      "sha256": "9e255fdbe25c59392ff0d76b9eba2e25a55af3836c71c79bd71f05a8d8a75d10"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean",
+      "bytes": 82632,
+      "sha256": "222961b2555680613fc5a5ff8c65795d7af4dc3585d55b221dd935ba6ff1591d"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.server",
+      "bytes": 6144,
+      "sha256": "5860664d55033380984b504839d9ce767c20bb4db73fa70538e469d7ddce832b"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.ir.sig",
+      "bytes": 176,
+      "sha256": "43f81ab83c24ff6459de519bd9c8c9fc5e1a3175ba1dc3d02eef00dd66f16f65"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.olean",
+      "bytes": 19152,
+      "sha256": "72375867a8b3adc9ea04dfeacdc9c8f8559dbfb12d1327363d4e9fc31e37bc8a"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.olean.private",
+      "bytes": 116648,
+      "sha256": "e85fe0467c9ded8c9db0d7c23acebfa85b1a652c8b5ab2cf7b0ec4412a2f62c5"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.olean.private",
+      "bytes": 85216,
+      "sha256": "7f2c3b91f4a9b686a389c1cb9935de5ab8c4c6a696c5ba5bca47a1f9c2e0906b"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.ir.sig",
+      "bytes": 176,
+      "sha256": "953a0d56d75c019c4f690bdef2d56bdb41a13686f7e0b879b31562dadd2de2c6"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.ir",
+      "bytes": 2104,
+      "sha256": "6b51456d5cd2c9929f722f35f933eb8a335e43c2d39d8a99b3cb514b1f62dd18"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ResidueLattice.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ResidueLattice.olean",
+      "bytes": 32936,
+      "sha256": "d35778bcdab8537da5ce0ce1bfaea453de29430c25043ca6d472d2e2df4f8c98"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean",
+      "bytes": 38096,
+      "sha256": "15fdfbd3d5cb9aa4894954d8cac10ace0feee9674c9c247f3754296dd5aa43b8"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.olean.private",
+      "bytes": 146888,
+      "sha256": "101a42ba5c16ded5adf28c9017873bfe50b2a91cf470745d2aeb4aef8fabc674"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.olean.server",
+      "bytes": 3712,
+      "sha256": "35ac4c4bc322704c8efb65b97a5fbe6dc60b9fdc779232ef9fe7e1211dceb715"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.server",
+      "bytes": 3008,
+      "sha256": "583751cbf7770dd33618aebd64e334c3bc03fe576bcfada08f08e3565c4bb2bd"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir.sig",
+      "bytes": 176,
+      "sha256": "758cf6da7935c6d79f81fcac674b7cac05c49f7638785783855c8c6a131dc03b"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ResidueLattice.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ResidueLattice.ir.sig",
+      "bytes": 176,
+      "sha256": "dea4506be5ef846b881edaf21471ba6a3f89d4d2ad3aa3c623cdbf580dafb57a"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir",
+      "bytes": 2104,
+      "sha256": "ba87a306669cfd1716e94acaaaaa5c1170970d914e502a2a6add6c09ef81d9d6"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean.private",
+      "bytes": 165280,
+      "sha256": "0c8db2166d151224b95a777c9a54ecc107ec76b8df4429785c4329bfca7977b2"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ResidueLattice.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/ResidueLattice.olean.private",
+      "bytes": 244008,
+      "sha256": "505c86bd7b4414f982abc81e8aa9607f3c6839948dd22380ae657619d0e05f65"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.ir",
+      "bytes": 2016,
+      "sha256": "21e7e57f869f00740166c4c58e25c988927577bd1945f09aaf6d2b5227044697"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.olean.server",
+      "bytes": 5232,
+      "sha256": "eb194105c099d7d828153a82df902b0012a454076e82c46024190fc21b70df2f"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.olean.server",
+      "bytes": 1624,
+      "sha256": "d2dc1a190e3f71f422ce6a529746cd41f46ad4ee0e02198262bac00bab2d3fe1"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.ir",
+      "bytes": 1744,
+      "sha256": "1152ab74368a88f4668ebe3c813f59aeb91ea2e2599363067896aae885d59175"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.olean",
+      "bytes": 40936,
+      "sha256": "cdc9a156c1f41fd0f23b52a0140eaa37bae0dafea864fd27ddb595b2825be548"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean",
+      "bytes": 29800,
+      "sha256": "4b024b35694d8e746496e84474d80bcc864ebe13eb27193d58d5261f15042f4d"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.olean",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.olean",
+      "bytes": 45976,
+      "sha256": "38c847edb69cec24af6c642301545d0833912c5bbfef2ac9a5af3e6d8e63d356"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.ir.sig",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.ir.sig",
+      "bytes": 176,
+      "sha256": "67e903211719ec85b8e4514c39dc9912ff9609c63159278e228bcb12ca504019"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.olean.server",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.olean.server",
+      "bytes": 2032,
+      "sha256": "ebaca3ccf7954ecb6ffff021be681cb3cda5e2125be9b5ef2a1f8fb18a88dd6c"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.olean.private",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.olean.private",
+      "bytes": 167472,
+      "sha256": "3c62e551769c51839fed8e758bc0cb194c642295b87c0a284a76f6cad2d795bf"
+    },
+    {
+      "artifact": "repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.ir",
+      "source": "/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.ir",
+      "bytes": 2264,
+      "sha256": "032aaa81b9ce85247b509df1573557549f69a59146995e4ff1fe395c1c3cb23e"
+    }
+  ]
+}

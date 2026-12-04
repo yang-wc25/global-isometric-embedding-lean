@@ -1,0 +1,29 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativeCircleStage"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:24:33.261153+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/PrimitiveMetricIdentity.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean"]
+
+LEAN_END {"module": "CriticalEmbedding.Reference.PrimitiveMetricIdentity", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean", "source_blob": "38ab39f6c58e7a02de7342bac4ec3dc55bff11a5", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/PrimitiveMetricIdentity.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean"], "exit": 0, "seconds": 12.004}
+
+LEAN_BEGIN 2026-12-04T22:24:45.266309+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleStage.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean:67:2: error: Type mismatch: After simplification, term
+  hd
+ has type
+  @Eq (E N) ((fderiv ℝ (primitiveCorrection 1 a θ e p) x ∘SL ↑(NormedSpace.fromTangentSpace x)) v)
+    ((a x * (fderiv ℝ θ x ∘SL ↑(NormedSpace.fromTangentSpace x)) v) • primitiveTangent (θ x) (e x) (p x) +
+      primitiveRemainder 1 a θ e p x v)
+but is expected to have type
+  @Eq V ((fderiv ℝ (primitiveCorrection 1 a θ e p) x) v)
+    ((a x * (fderiv ℝ θ x) v) • primitiveTangent (θ x) (e x) (p x) + primitiveRemainder 1 a θ e p x v)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean:146:29: error: Application type mismatch: The argument
+  add_le_add_right (abs_add_le ?m.243 ?m.244) ?m.245
+has type
+  ?m.245 + |?m.243 + ?m.244| ≤ ?m.245 + (|?m.243| + |?m.244|)
+but is expected to have type
+  |inner ℝ a v + inner ℝ u b| + |inner ℝ u v| ≤ |inner ℝ a v| + |inner ℝ u b| + |inner ℝ u v|
+in the application
+  LE.le.trans (abs_add_le (inner ℝ a v + inner ℝ u b) (inner ℝ u v))
+    (add_le_add_right (abs_add_le ?m.243 ?m.244) ?m.245)
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeCircleStage", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean", "source_blob": "fba8f87cdbc616a9d8928c2e8ca15de78fdae214", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleStage.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean"], "exit": 1, "seconds": 5.772}

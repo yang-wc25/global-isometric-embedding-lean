@@ -1,0 +1,80 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.TangentGramJets"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:02:38.590425+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TangentGramJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentGramJets.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentGramJets.lean:38:28: error: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentGramJets.lean:38:60: error: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentGramJets.lean:54:48: error: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentGramJets.lean:55:4: error: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentGramJets.lean:55:35: error: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentGramJets.lean:138:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedFDeriv ℝ j (?m.547 • fun x => f x + g x) x
+in the target expression
+  ↑nativeScale ^ j * ‖iteratedFDeriv ℝ j (μ • (f + g)) x + iteratedFDeriv ℝ j (μ ^ 2 • q) x‖ ≤
+    μ * (2 ^ J * (2 * A * B + B ^ 2))
+
+n N J : ℕ
+O S : Set D
+hO : IsOpen O
+hSO : S ⊆ O
+P W : D → V
+A B μ : ℝ
+hμ : 0 < μ
+hμ1 : μ ≤ 1
+hP : ContDiffOn ℝ (↑(J + 1)) P O
+hW : ContDiffOn ℝ (↑(J + 1)) W O
+hA : WeightedJetBound (J + 1) nativeScale S P A
+hB : WeightedJetBound (J + 1) nativeScale S W B
+hs₁ : ContDiffOn ℝ (↑J) (orderedGram P W) O
+hb₁ : WeightedJetBound J nativeScale S (orderedGram P W) (2 ^ J * A * B)
+hs₂ : ContDiffOn ℝ (↑J) (orderedGram W P) O
+hb₂ : WeightedJetBound J nativeScale S (orderedGram W P) (2 ^ J * B * A)
+hs₃ : ContDiffOn ℝ (↑J) (orderedGram W W) O
+hb₃ : WeightedJetBound J nativeScale S (orderedGram W W) (2 ^ J * B * B)
+hA0 : 0 ≤ A
+hB0 : 0 ≤ B
+j : ℕ
+hj : j ≤ J
+x : D
+hx : x ∈ S
+nx : O ∈ 𝓝 x
+f : D → D →L[ℝ] D := orderedGram P W
+g : D → D →L[ℝ] D := orderedGram W P
+q : D → D →L[ℝ] D := orderedGram W W
+hj' : ↑j ≤ ↑J
+hf : ContDiffAt ℝ (↑j) f x
+hg : ContDiffAt ℝ (↑j) g x
+hq : ContDiffAt ℝ (↑j) q x
+hs : ContDiffAt ℝ (↑j) (μ • (f + g)) x
+ht : ContDiffAt ℝ (↑j) (μ ^ 2 • q) x
+he : dividedChange P W μ =ᶠ[𝓝 x] μ • (f + g) + μ ^ 2 • q
+⊢ ↑nativeScale ^ j * ‖iteratedFDeriv ℝ j (μ • (f + g)) x + iteratedFDeriv ℝ j (μ ^ 2 • q) x‖ ≤
+    μ * (2 ^ J * (2 * A * B + B ^ 2))
+
+LEAN_END {"module": "CriticalEmbedding.Installation.TangentGramJets", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentGramJets.lean", "source_blob": "f199cfee0a8351ac4f2c6d869803c5299ef9e804", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TangentGramJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentGramJets.lean"], "exit": 1, "seconds": 8.09}

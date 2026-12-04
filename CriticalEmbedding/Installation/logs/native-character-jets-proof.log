@@ -1,0 +1,142 @@
+Native jets of real Fourier sums of the actual integer characters on the physical torus
+Exact imports: CriticalEmbedding.Installation.NativePhaseJets and CriticalEmbedding.Coefficients.Continuation.PhysicalCharacterReadings. The latter uses the genuine physical period-2π additive torus and returns the quotient of the real scalar reading. The finite Fourier sum uses the actual periodic sine/cosine lifts on that torus.
+All labelled rows are retained in the differentiated finite sum. Its price is chosen before every per-mode angular offset, torus origin, native center and positive radius at most one. The maximal-chart version starts from one global smooth real vector lift on the manifold.
+The independently imported consumer checks duplicate row contributions, two nonlinear physical components, negative and zero coefficients and noncollinear rows, arbitrary origin and offsets, and an empty family on a zero-dimensional torus.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Algebra/Ring/Periodic.lean
+100644 blob da0d781c541d8d17d265b1df03de96646361433b	Mathlib/Algebra/Ring/Periodic.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Analysis/Calculus/ContDiff/Operations.lean
+100644 blob c36d516222b580b03d899cddcf972f6447575dc9	Mathlib/Analysis/Calculus/ContDiff/Operations.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean
+100644 blob 38e6bf74c9c9aef6c21f79a4a5f83fb8781556d1	Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean
+exit 0
+Exact in-window source blobs of the project dependencies which matched the precompiled peer /workspace/scratch/bd408fec0173/repo byte for byte. The workspace uses readonly compiled dependency links.
+$ python /tmp/installation-character-overlay.py
+CriticalEmbedding.Coefficients.Continuation.TorsionCharacterDetection 236cfc9cebf5c7de2e2d6a5dfa8a5da607c37711
+CriticalEmbedding.Coefficients.Continuation.TorusCharacterDetection 5878faa81cd9da043623e47fc944d9b26c510e73
+CriticalEmbedding.Coefficients.Continuation.DetectorConcentration ba980c78c2f51585e59ad0c839901268db62ec5a
+CriticalEmbedding.Coefficients.Continuation.FiniteFieldDetection 26bf1e528a770023a896f1edf8d4fc029d9644dc
+CriticalEmbedding.Coefficients.Continuation.SmallPrimeBudget 06e1605e82a2086144f6d13a21ab4dd33ef4a574
+CriticalEmbedding.Coefficients.Continuation.SmallPrimeDetection 1300703bf19ed74b0406bb8f3d33be2cc60c01e9
+CriticalEmbedding.Coefficients.Continuation.LargePrimeDetection dcfd536ac1f05753dbc96ae2d88861bf7bb2c55b
+CriticalEmbedding.Coefficients.Continuation.ResidueLattice bf85d9a7f72b9648ffaa324bc445f66ba50d6f34
+CriticalEmbedding.Coefficients.Continuation.FiniteResidueCRT 606636ca5ac8d486bb471c13d1f050353f72f93f
+CriticalEmbedding.Coefficients.Continuation.FullSparkDensity 5d699871dc2d7baa290758eccdd5b0eac7f77dc9
+CriticalEmbedding.Coefficients.Continuation.PrimeResidueFullSpark 9d04dd928a3bb3d004f22f3c391cd4951b85d4b4
+CriticalEmbedding.Coefficients.Continuation.PrimeMinorDetection 661e34d9cf50110d77d9ff6c1fc9fbd8524fe322
+CriticalEmbedding.Coefficients.Continuation.PrimeDetectionTransfer 6c967724a2278bd79db9b2cd3b1909a5d5a4cb93
+CriticalEmbedding.Coefficients.Continuation.TwoBatchIntegerElection 491191b34b246c7c1245f380a6369b26dc47acf4
+CriticalEmbedding.Coefficients.Continuation.TangentCharacterDetection 52d2736e5a15625cbdc23bf2e3d6fb83d0bcb21c
+CriticalEmbedding.Coefficients.Continuation.PhysicalCharacterReadings 78d455a77596b52515fb2fa95d6d67ffddec5591
+exit 0
+$ git hash-object CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean
+78d455a77596b52515fb2fa95d6d67ffddec5591
+exit 0
+$ git hash-object CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean
+236cfc9cebf5c7de2e2d6a5dfa8a5da607c37711
+exit 0
+$ git hash-object CriticalEmbedding/Installation/NativePhaseJets.lean
+f9d7c0c2965e8ea583ce806c849d056e0f6725d0
+exit 0
+$ git hash-object CriticalEmbedding/Installation/NativeCharacterJets.lean
+2237e6f3386ad5fef26cfabfcb8cf46b57fe66c7
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCharacterJets.olean CriticalEmbedding/Installation/NativeCharacterJets.lean
+'CriticalEmbedding.Installation.nativePhase_integerRowCharacter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.physicalIntegerCharacter_eq_nativePhase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.finiteTorusFourierProfile_physical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_torusFourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_maximalChart_native_torusFourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.NativeCharacterJets
+
+noncomputable section
+open Set
+open scoped ContDiff
+open CriticalEmbedding.Installation
+open CriticalEmbedding.Coefficients.Continuation
+
+private def rows : Fin 4 → Fin 2 → ℤ := ![![1,-2], ![1,-2], ![0,0], ![0,3]]
+private def slowMap (x : ℝ) (i : Fin 2) := if i = 0 then x^2+1 else Real.sin x
+
+private theorem smooth_slow (i : Fin 2) : ContDiff ℝ ∞ (fun x => slowMap x i) := by
+  by_cases hi : i = 0 <;> simp [slowMap, hi] <;> fun_prop
+
+-- Duplicated rows survive as two separately labelled summands.
+example : rows 0 = rows 1 := by decide
+example : finiteTorusFourierProfile ({0, 1} : Finset (Fin 4)) rows (fun _ => 1) (fun _ => 0)
+    (fun _ => 0) 0 = 2 := by
+  have hcos : Real.cos_periodic.lift (0 : AddCircle (2 * Real.pi)) = 1 := Real.cos_zero
+  norm_num [finiteTorusFourierProfile, hcos]
+
+-- Two physical phases, a row with a negative component, two coincident rows,
+-- a DC term and another non-collinear row; offsets and torus origin vary after C.
+example (J : ℕ) : ∃ C > (0 : ℝ), ∀ (offset : Fin 4 → AddCircle (2 * Real.pi)) (origin : Fin 2 → AddCircle (2 * Real.pi))
+    (c : ℝ) (s : {t : ℝ // 0 < t}), (s : ℝ) ≤ 1 → ∀ y : ℝ,
+    c + (s : ℝ) • y ∈ Icc (-1 : ℝ) 1 → ∀ j ≤ J, ‖iteratedFDeriv ℝ j
+      (fun z => finiteTorusFourierProfile Finset.univ rows (fun _ => 2) (fun i => (i.val : ℝ) - 3)
+        offset (origin + physicalTorusPhase slowMap (s : ℝ) (c + (s : ℝ) • z))) y‖ ≤ C :=
+  exists_native_torusFourier_jet_bound _ _ _ _ slowMap isCompact_Icc isOpen_univ
+    (subset_univ _) (fun i => (smooth_slow i).contDiffOn) J
+
+-- Zero-dimensional torus and no modes.
+example (J : ℕ) : ∃ C > (0 : ℝ), ∀ (offset : Fin 0 → AddCircle (2 * Real.pi)) (origin : Fin 0 → AddCircle (2 * Real.pi))
+    (c : ℝ) (s : {t : ℝ // 0 < t}), (s : ℝ) ≤ 1 → ∀ y : ℝ, c + (s : ℝ) • y ∈ Icc (-1 : ℝ) 1 →
+    ∀ j ≤ J, ‖iteratedFDeriv ℝ j (fun z => finiteTorusFourierProfile (∅ : Finset (Fin 0))
+      (fun _ _ => 0) (fun _ => 0) (fun _ => 0) offset
+      (origin + physicalTorusPhase (fun _ _ => 0) (s : ℝ) (c + (s : ℝ) • z))) y‖ ≤ C :=
+  exists_native_torusFourier_jet_bound _ _ _ _ _ isCompact_Icc isOpen_univ
+    (subset_univ _) (fun _ => contDiffOn_const) J
+
+#print axioms nativePhase_integerRowCharacter
+#print axioms physicalIntegerCharacter_eq_nativePhase
+#print axioms finiteTorusFourierProfile_physical
+#print axioms exists_native_torusFourier_jet_bound
+#print axioms exists_maximalChart_native_torusFourier_jet_bound
+#print axioms CriticalEmbedding.Coefficients.Continuation.physicalIntegerCharacter
+-- stdin ends
+'CriticalEmbedding.Installation.nativePhase_integerRowCharacter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.physicalIntegerCharacter_eq_nativePhase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.finiteTorusFourierProfile_physical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_torusFourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_maximalChart_native_torusFourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.physicalIntegerCharacter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

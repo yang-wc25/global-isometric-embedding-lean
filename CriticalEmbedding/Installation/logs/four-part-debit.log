@@ -1,0 +1,299 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.FourPartDebit"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:27:26.969684+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartDebit.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:89:66: error: unsolved goals
+O : Type u_1
+R : Type u_2
+I : Type u_3
+L : Type u_4
+S : Type u_5
+M : Type u_6
+D : FourPartData O R I L S M
+n : ℕ
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace (E n) M
+A : ℝ
+x : M
+v w : TangentSpace 𝓘(ℝ, E n) x
+⊢ A ^ 2 *
+            ∑ i ∈ D.ordinary,
+              D.ordinaryRatio i ^ 2 * D.ordinaryWeight i x ^ 2 *
+                ((d% (D.ordinaryPhase i) x) v * (d% (D.ordinaryPhase i) x) w) +
+          A ^ 2 *
+            (D.pulseRatio ^ 2 * D.pulseAmplitude x ^ 2 * D.pulseEnergy x *
+              ((d% D.pulsePhase x) v * (d% D.pulsePhase x) w)) +
+        A ^ 2 *
+          ∑ i ∈ D.residual,
+            D.terminalRatio ^ 2 * D.residualMask i x ^ 2 * D.residualEnergy i x *
+              ((d% (D.residualPhase i) x) v * (d% (D.residualPhase i) x) w) +
+      A ^ 2 *
+        ∑ x_1 ∈ D.axes,
+          ∑ i ∈ D.modes ×ˢ Finset.univ,
+            D.terminalRatio ^ 2 * D.masterAmplitude ^ 2 / 2 * D.siteSum x_1 x ^ 2 * D.code x_1 i.1 ^ 2 *
+              ((d% (D.masterPhase i.1 i.2) x) v * (d% (D.masterPhase i.1 i.2) x) w) =
+    A ^ 2 *
+      (∑ i ∈ D.ordinary,
+              D.ordinaryRatio i ^ 2 * D.ordinaryWeight i x ^ 2 *
+                ((d% (D.ordinaryPhase i) x) v * (d% (D.ordinaryPhase i) x) w) +
+            D.pulseRatio ^ 2 * D.pulseAmplitude x ^ 2 * D.pulseEnergy x *
+              ((d% D.pulsePhase x) v * (d% D.pulsePhase x) w) +
+          ∑ i ∈ D.residual,
+            D.terminalRatio ^ 2 * D.residualMask i x ^ 2 * D.residualEnergy i x *
+              ((d% (D.residualPhase i) x) v * (d% (D.residualPhase i) x) w) +
+        ∑ i ∈ D.axes,
+          ∑ lb ∈ D.modes ×ˢ Finset.univ,
+            D.terminalRatio ^ 2 * D.masterAmplitude ^ 2 / 2 * D.siteSum i x ^ 2 * D.code i lb.1 ^ 2 *
+              ((d% (D.masterPhase lb.1 lb.2) x) v * (d% (D.masterPhase lb.1 lb.2) x) w))
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:113:4: error: Type mismatch: After simplification, term
+  h.primaryU l hl
+ has type
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField (E n) (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) (E n) PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, E n) M inst✝¹ inst✝
+    ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace ℝ
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ) ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (chartedSpaceSelf ℝ) ∞ (D.primaryU l)
+but is expected to have type
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField (E n) (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) (E n) PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, E n) M inst✝¹ inst✝
+    ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace ℝ
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ) ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (chartedSpaceSelf ℝ) ∞ (D.masterPhase l 0)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:114:4: error: Type mismatch: After simplification, term
+  h.primaryV l hl
+ has type
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField (E n) (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) (E n) PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, E n) M inst✝¹ inst✝
+    ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace ℝ
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ) ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (chartedSpaceSelf ℝ) ∞ (D.primaryV l)
+but is expected to have type
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField (E n) (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) (E n) PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, E n) M inst✝¹ inst✝
+    ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace ℝ
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ) ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (chartedSpaceSelf ℝ) ∞ (D.masterPhase l 1)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:115:4: error: Type mismatch: After simplification, term
+  ContMDiff.add (h.primaryU l hl) (h.primaryV l hl)
+ has type
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField (E n) (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) (E n) PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, E n) M inst✝¹ inst✝
+    ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace ℝ
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ) ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (chartedSpaceSelf ℝ) ∞ (D.primaryU l + D.primaryV l)
+but is expected to have type
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField (E n) (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) (E n) PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, E n) M inst✝¹ inst✝
+    ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace ℝ
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ) ℝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (chartedSpaceSelf ℝ) ∞ (D.masterPhase l 2)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:123:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffMul 𝓘(ℝ, ℝ) ∞ ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:123:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffMul 𝓘(ℝ, ℝ) ∞ ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:127:26: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffMul 𝓘(ℝ, ℝ) ∞ ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:127:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffMul 𝓘(ℝ, ℝ) ∞ ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:131:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffMul 𝓘(ℝ, ℝ) ∞ ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:131:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffMul 𝓘(ℝ, ℝ) ∞ ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:138:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffMul 𝓘(ℝ, ℝ) ∞ ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:138:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffMul 𝓘(ℝ, ℝ) ∞ ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:142:21: error: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:142:52: error: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:143:6: error: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:144:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (RingHom.id ℝ)
+    (((ContinuousLinearMap.toLinearMap₁₂
+          (weightedPhaseSum D.ordinary (fun i y => D.ordinaryRatio i ^ 2 * D.ordinaryWeight i y ^ 2) D.ordinaryPhase x))
+        v)
+      w)
+in the target expression
+  ((weightedPhaseSum D.ordinary (fun i y => D.ordinaryRatio i ^ 2 * D.ordinaryWeight i y ^ 2) D.ordinaryPhase x) v) w +
+          D.pulseRatio ^ 2 * D.pulseAmplitude x ^ 2 * D.pulseEnergy x * ((phaseSquare D.pulsePhase x) v) w +
+        ((weightedPhaseSum D.residual (fun j y => D.terminalRatio ^ 2 * D.residualMask j y ^ 2 * D.residualEnergy j y)
+              D.residualPhase x)
+            v)
+          w +
+      ∑ i ∈ D.axes,
+        ((weightedPhaseSum (D.modes ×ˢ Finset.univ)
+              (fun lb y => D.terminalRatio ^ 2 * D.masterAmplitude ^ 2 / 2 * D.siteSum i y ^ 2 * D.code i lb.1 ^ 2)
+              (fun lb => D.masterPhase lb.1 lb.2) x)
+            v)
+          w =
+    ((weightedPhaseSum D.ordinary (fun i y => D.ordinaryRatio i ^ 2 * D.ordinaryWeight i y ^ 2) D.ordinaryPhase x) w)
+            v +
+          D.pulseRatio ^ 2 * D.pulseAmplitude x ^ 2 * D.pulseEnergy x * ((phaseSquare D.pulsePhase x) w) v +
+        ((weightedPhaseSum D.residual (fun j y => D.terminalRatio ^ 2 * D.residualMask j y ^ 2 * D.residualEnergy j y)
+              D.residualPhase x)
+            w)
+          v +
+      ∑ i ∈ D.axes,
+        ((weightedPhaseSum (D.modes ×ˢ Finset.univ)
+              (fun lb y => D.terminalRatio ^ 2 * D.masterAmplitude ^ 2 / 2 * D.siteSum i y ^ 2 * D.code i lb.1 ^ 2)
+              (fun lb => D.masterPhase lb.1 lb.2) x)
+            w)
+          v
+
+case refine_1
+O : Type u_1
+R : Type u_2
+I : Type u_3
+L : Type u_4
+S : Type u_5
+M : Type u_6
+D : FourPartData O R I L S M
+n : ℕ
+inst✝² : TopologicalSpace M
+inst✝¹ : ChartedSpace (E n) M
+inst✝ : IsManifold 𝓘(ℝ, E n) ∞ M
+h : D.Smooth
+ho :
+  Phase1.IsSmoothSymmetricTensor
+    (weightedPhaseSum D.ordinary (fun i y => D.ordinaryRatio i ^ 2 * D.ordinaryWeight i y ^ 2) D.ordinaryPhase)
+hp : Phase1.IsSmoothSymmetricTensor (phaseSquare D.pulsePhase)
+hw : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, ℝ) ∞ fun x => D.pulseRatio ^ 2 * D.pulseAmplitude x ^ 2 * D.pulseEnergy x
+hr :
+  Phase1.IsSmoothSymmetricTensor
+    (weightedPhaseSum D.residual (fun j y => D.terminalRatio ^ 2 * D.residualMask j y ^ 2 * D.residualEnergy j y)
+      D.residualPhase)
+hm :
+  ∀ i ∈ D.axes,
+    Phase1.IsSmoothSymmetricTensor
+      (weightedPhaseSum (D.modes ×ˢ Finset.univ)
+        (fun lb y => D.terminalRatio ^ 2 * D.masterAmplitude ^ 2 / 2 * D.siteSum i y ^ 2 * D.code i lb.1 ^ 2) fun lb =>
+        D.masterPhase lb.1 lb.2)
+x : M
+v w : TangentSpace 𝓘(ℝ, E n) x
+⊢ ((weightedPhaseSum D.ordinary (fun i y => D.ordinaryRatio i ^ 2 * D.ordinaryWeight i y ^ 2) D.ordinaryPhase x) v) w +
+          D.pulseRatio ^ 2 * D.pulseAmplitude x ^ 2 * D.pulseEnergy x * ((phaseSquare D.pulsePhase x) v) w +
+        ((weightedPhaseSum D.residual (fun j y => D.terminalRatio ^ 2 * D.residualMask j y ^ 2 * D.residualEnergy j y)
+              D.residualPhase x)
+            v)
+          w +
+      ∑ i ∈ D.axes,
+        ((weightedPhaseSum (D.modes ×ˢ Finset.univ)
+              (fun lb y => D.terminalRatio ^ 2 * D.masterAmplitude ^ 2 / 2 * D.siteSum i y ^ 2 * D.code i lb.1 ^ 2)
+              (fun lb => D.masterPhase lb.1 lb.2) x)
+            v)
+          w =
+    ((weightedPhaseSum D.ordinary (fun i y => D.ordinaryRatio i ^ 2 * D.ordinaryWeight i y ^ 2) D.ordinaryPhase x) w)
+            v +
+          D.pulseRatio ^ 2 * D.pulseAmplitude x ^ 2 * D.pulseEnergy x * ((phaseSquare D.pulsePhase x) w) v +
+        ((weightedPhaseSum D.residual (fun j y => D.terminalRatio ^ 2 * D.residualMask j y ^ 2 * D.residualEnergy j y)
+              D.residualPhase x)
+            w)
+          v +
+      ∑ i ∈ D.axes,
+        ((weightedPhaseSum (D.modes ×ˢ Finset.univ)
+              (fun lb y => D.terminalRatio ^ 2 * D.masterAmplitude ^ 2 / 2 * D.siteSum i y ^ 2 * D.code i lb.1 ^ 2)
+              (fun lb => D.masterPhase lb.1 lb.2) x)
+            w)
+          v
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:158:56: error: typeclass instance problem is stuck
+  ChartedSpace (E (?m.122 L₀ A)) M
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and second type arguments to `ChartedSpace` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.family_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.siteSum_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.masterPhase_smooth' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.base_smooth' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:174:14: error(lean.unknownIdentifier): Unknown constant `amplitude_family`
+
+LEAN_END {"module": "CriticalEmbedding.Installation.FourPartDebit", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean", "source_blob": "5b28c93a9e16d5f88d08fba835ddc0c0be1f23d9", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartDebit.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean"], "exit": 1, "seconds": 13.835}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.FourPartDebit"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:28:42.379538+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartDebit.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean:91:65: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.family_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.siteSum_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.masterPhase_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.base_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.amplitude_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.FourPartDebit", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean", "source_blob": "608fd87bc46980153b269af9546d77fd3a7b6da7", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartDebit.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean"], "exit": 1, "seconds": 16.965}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.FourPartDebit"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:30:40.976281+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartDebit.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean"]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.family_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.siteSum_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.masterPhase_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.base_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.amplitude_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.FourPartDebit", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean", "source_blob": "1c69197df2c0994a5b2553be667e91df597126ec", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartDebit.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FourPartDebit.lean"], "exit": 0, "seconds": 17.227}

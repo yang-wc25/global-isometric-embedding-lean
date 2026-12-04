@@ -1,0 +1,84 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativeCircleStage"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:29:04.830804+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleStage.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean:191:74: error: Application type mismatch: The argument
+  hφ
+has type
+  norm.{0} (fderiv ℝ θ x) ≤ R
+but is expected to have type
+  norm.{u_1} (fderiv ℝ ?m.780 x) ≤ ?m.785
+in the application
+  LE.le.trans (op (fderiv ℝ ?m.780 x) u hu) hφ
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean:199:74: error: Application type mismatch: The argument
+  hda
+has type
+  norm.{0} (fderiv ℝ a x) ≤ t * R
+but is expected to have type
+  norm.{u_1} (fderiv ℝ ?m.909 x) ≤ ?m.914
+in the application
+  LE.le.trans (op (fderiv ℝ ?m.909 x) u hu) hda
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean:204:34: error: No goals to be solved
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean:201:6: error: invalid 'calc' step, left-hand side is
+  |(fderiv ℝ a x) u| + |a x| * (norm.{u_1} ((fderiv ℝ ?m.995 x) u) + ‖(fderiv ℝ ?m.1015 x) u‖) : ℝ
+but is expected to be
+  |(fderiv ℝ a x) u| + |a x| * (norm.{0} ((fderiv ℝ e x) u) + ‖(fderiv ℝ p x) u‖) : ℝ
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean:204:6: error: invalid 'calc' step, right-hand side is
+  t * R + R * (t * R + t * R) : ℝ
+but is expected to be
+  t * S : ℝ
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean:228:6: error: Tactic `apply` failed: could not unify the type of `mul_le_mul_of_nonneg_left ?m.1555 (sq_nonneg μ)`
+  μ ^ 2 * ?m.1552 ≤ μ ^ 2 * ?m.1553
+with the goal
+  μ ^ 2 * (4 * (R * old) + (2 * R ^ 2 * S + S ^ 2) * t) ≤ μ ^ 2 * (4 * R + 2 * R ^ 2 * S + S ^ 2) * (old + t)
+
+n N : ℕ
+P : D → V
+a θ : D → ℝ
+e p : D → V
+μ R t old : ℝ
+hR : 0 ≤ R
+ht : 0 ≤ t
+ht1 : t ≤ 1
+ho : 0 ≤ old
+x v w : D
+hv : ‖v‖ ≤ 1
+hw : ‖w‖ ≤ 1
+hP : ContDiffAt ℝ 2 P x
+ha : DifferentiableAt ℝ a x
+hθ : DifferentiableAt ℝ θ x
+he : DifferentiableAt ℝ e x
+hp : DifferentiableAt ℝ p x
+hee : inner ℝ (e x) (e x) = 1
+hpp : inner ℝ (p x) (p x) = 1
+hep : inner ℝ (e x) (p x) = 0
+hn : ∀ᶠ (y : D) in 𝓝 x, e y ∈ (↑(fderiv ℝ P y)).rangeᗮ ∧ p y ∈ (↑(fderiv ℝ P y)).rangeᗮ
+hA : |a x| ≤ R
+hφ : ‖fderiv ℝ θ x‖ ≤ R
+hda : ‖fderiv ℝ a x‖ ≤ t * R
+hde : ‖fderiv ℝ e x‖ ≤ t * R
+hdp : ‖fderiv ℝ p x‖ ≤ t * R
+hrowE : |inner ℝ (oldProjected P x v w) (e x)| ≤ |μ| * old
+hrowP : |inner ℝ (oldProjected P x v w) (p x)| ≤ |μ| * old
+Z : D → V := circlePosition a θ e p μ
+S : ℝ := R + 2 * R ^ 2
+hS : 0 ≤ S
+op :
+  ∀ {G : Type u_1} [inst : NormedAddCommGroup G] [inst_1 : NormedSpace ℝ G] (L : D →L[ℝ] G) (u : D),
+    ‖u‖ ≤ 1 → ‖L u‖ ≤ ‖L‖
+hT : ‖primitiveTangent (θ x) (e x) (p x)‖ ^ 2 = 1
+hTn : ‖primitiveTangent (θ x) (e x) (p x)‖ = 1
+hfast : ∀ (u : D), ‖u‖ ≤ 1 → ‖principal a θ e p x u‖ ≤ R ^ 2
+hslow : ∀ (u : D), ‖u‖ ≤ 1 → ‖remainder a θ e p x u‖ ≤ t * S
+H : V := oldProjected P x v w
+hsquare :
+  |inner ℝ (principal a θ e p x v + remainder a θ e p x v) (principal a θ e p x w + remainder a θ e p x w) -
+        inner ℝ (principal a θ e p x v) (principal a θ e p x w)| ≤
+    (2 * R ^ 2 * S + S ^ 2) * t
+hold : |Real.cos (θ x) * inner ℝ H (e x) + Real.sin (θ x) * inner ℝ H (p x)| ≤ |μ| * old + |μ| * old
+⊢ μ ^ 2 * (4 * (R * old) + (2 * R ^ 2 * S + S ^ 2) * t) ≤ μ ^ 2 * (4 * R + 2 * R ^ 2 * S + S ^ 2) * (old + t)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean:159:0: error: AddConstAsyncResult.commitConst: constant has level params [u_1] but expected []
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean:251:8: error: (kernel) unknown constant 'CriticalEmbedding.Installation.NativeCircleStage.circle_metric_error_bound'
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeCircleStage", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean", "source_blob": "a4cc5fa9b843bbbce314e6a1a26ca98a7bfdadc1", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeCircleStage.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean"], "exit": 1, "seconds": 49.201}

@@ -1,0 +1,20 @@
+2026-12-04 22:06:12.782802+00:00 waiting
+2026-12-04 22:06:12.782884+00:00 acquired
+source ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '-o', '/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialShapeScale.olean', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeScale.lean'] source-sha256=38b60d01223bcd84853a4f8d5e47fb146ab57245ddcaa4691e51a6fed740de4a
+'CriticalEmbedding.Installation.coupled_weighted_physical_shape_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_coupled_initial_shape_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+source EXIT 0
+independent-import ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin'] source-sha256=38b60d01223bcd84853a4f8d5e47fb146ab57245ddcaa4691e51a6fed740de4a
+'CriticalEmbedding.Installation.coupled_weighted_physical_shape_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_coupled_initial_shape_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-import EXIT 0

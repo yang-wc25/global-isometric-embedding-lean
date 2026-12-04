@@ -1,0 +1,93 @@
+2026-12-04 21:56:59.528239+00:00 waiting
+2026-12-04 21:57:11.523403+00:00 acquired
+producer source sha256 6d4cab7c5c32aaf82f81626808c7b2d7e2184f2d48886ca29fbf17957cd62468
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.NativeShapeTransform
+open ContinuousLinearMap
+namespace CriticalEmbedding.Installation.InitialShapeAudit
+private theorem jet_norm_smul {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {j : ℕ}
+    (a : ℝ) (T : ContinuousMultilinearMap ℝ (fun _ : Fin j => X) W) :
+    ‖a • T‖ = ‖a‖ * ‖T‖ := norm_smul a T
+theorem actual_shape_jet_norm_smul {n N j : ℕ} (a : ℝ)
+    (T : ContinuousMultilinearMap ℝ (fun _ : Fin j => E n) (E n →L[ℝ] E n →L[ℝ] E N)) :
+    ‖a • T‖ = ‖a‖ * ‖T‖ :=
+  jet_norm_smul (W := E n →L[ℝ] E n →L[ℝ] E N) a T
+#print axioms actual_shape_jet_norm_smul
+end CriticalEmbedding.Installation.InitialShapeAudit
+
+<stdin>:10:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (E n [×j]→L[ℝ] E n →L[ℝ] E n →L[ℝ] E N)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:10:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (E n [×j]→L[ℝ] E n →L[ℝ] E n →L[ℝ] E N)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'CriticalEmbedding.Installation.InitialShapeAudit.actual_shape_jet_norm_smul' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 21:57:26.727854+00:00 waiting
+2026-12-04 21:57:47.911194+00:00 acquired
+producer source sha256 6d4cab7c5c32aaf82f81626808c7b2d7e2184f2d48886ca29fbf17957cd62468
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.NativeShapeTransform
+open ContinuousLinearMap
+namespace CriticalEmbedding.Installation.InitialShapeAudit
+private theorem jet_norm_smul {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {j : ℕ}
+    (a : ℝ) (T : ContinuousMultilinearMap ℝ (fun _ : Fin j => X) W) :
+    ‖a • T‖ = ‖a‖ * ‖T‖ := norm_smul a T
+private local instance jet1Group {n N : ℕ} : NormedAddCommGroup (E n →L[ℝ] E N) := inferInstance
+private local instance jet1Space {n N : ℕ} : NormedSpace ℝ (E n →L[ℝ] E N) := inferInstance
+private local instance jet2Group {n N : ℕ} : NormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] E N) := inferInstance
+private local instance jet2Space {n N : ℕ} : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] E N) := inferInstance
+set_option synthInstance.maxHeartbeats 160000 in
+theorem actual_shape_jet_norm_smul {n N j : ℕ} (a : ℝ)
+    (T : ContinuousMultilinearMap ℝ (fun _ : Fin j => E n) (E n →L[ℝ] E n →L[ℝ] E N)) :
+    ‖a • T‖ = ‖a‖ * ‖T‖ :=
+  jet_norm_smul (W := E n →L[ℝ] E n →L[ℝ] E N) a T
+#print axioms actual_shape_jet_norm_smul
+end CriticalEmbedding.Installation.InitialShapeAudit
+
+<stdin>:8:23: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'toNormedAddCommGroup', which is 'noncomputable'
+<stdin>:9:23: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'toNormedSpace', which is 'noncomputable'
+<stdin>:10:23: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'toNormedAddCommGroup', which is 'noncomputable'
+<stdin>:11:23: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'toNormedSpace', which is 'noncomputable'
+'CriticalEmbedding.Installation.InitialShapeAudit.actual_shape_jet_norm_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 21:57:56.882374+00:00 waiting
+2026-12-04 21:57:56.882445+00:00 acquired
+producer source sha256 6d4cab7c5c32aaf82f81626808c7b2d7e2184f2d48886ca29fbf17957cd62468
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.NativeShapeTransform
+noncomputable section
+open ContinuousLinearMap
+namespace CriticalEmbedding.Installation.InitialShapeAudit
+private theorem jet_norm_smul {X W : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {j : ℕ}
+    (a : ℝ) (T : ContinuousMultilinearMap ℝ (fun _ : Fin j => X) W) :
+    ‖a • T‖ = ‖a‖ * ‖T‖ := norm_smul a T
+private local instance jet1Group {n N : ℕ} : NormedAddCommGroup (E n →L[ℝ] E N) := inferInstance
+private local instance jet1Space {n N : ℕ} : NormedSpace ℝ (E n →L[ℝ] E N) := inferInstance
+private local instance jet2Group {n N : ℕ} : NormedAddCommGroup (E n →L[ℝ] E n →L[ℝ] E N) := inferInstance
+private local instance jet2Space {n N : ℕ} : NormedSpace ℝ (E n →L[ℝ] E n →L[ℝ] E N) := inferInstance
+set_option synthInstance.maxHeartbeats 160000 in
+theorem actual_shape_jet_norm_smul {n N j : ℕ} (a : ℝ)
+    (T : ContinuousMultilinearMap ℝ (fun _ : Fin j => E n) (E n →L[ℝ] E n →L[ℝ] E N)) :
+    ‖a • T‖ = ‖a‖ * ‖T‖ :=
+  jet_norm_smul (W := E n →L[ℝ] E n →L[ℝ] E N) a T
+#print axioms actual_shape_jet_norm_smul
+end CriticalEmbedding.Installation.InitialShapeAudit
+
+'CriticalEmbedding.Installation.InitialShapeAudit.actual_shape_jet_norm_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 0

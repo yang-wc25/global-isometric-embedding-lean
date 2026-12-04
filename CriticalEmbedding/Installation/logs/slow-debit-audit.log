@@ -1,0 +1,101 @@
+2026-12-04 22:29:50.947342+00:00 waiting
+2026-12-04 22:30:00.374199+00:00 acquired
+producer source sha256 54e50766a2fefc77eaa3c28a2aa5bb7d8bb2e14ab085e1594edd3004ee96ae42
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.SlowDebit
+
+noncomputable section
+set_option autoImplicit false
+open Bundle Manifold Topology Set
+open scoped BigOperators ContDiff
+
+namespace CriticalEmbedding.Installation.DebitAudit
+open SlowDebit Phase1
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+
+theorem repeated_phase_signed_pair (φ a b : M → ℝ) (x : M) (v w : TangentSpace 𝓘(ℝ,E n) x)
+    (A : ℝ) :
+    let c := fun i : Fin 2 => if i = 0 then a else fun y => -b y
+    (A^2 • weightedPhaseSum (n := n) Finset.univ c (fun _ => φ)) x v w =
+      A^2*(a x-b x)*(mvfderiv 𝓘(ℝ,E n) φ x v * mvfderiv 𝓘(ℝ,E n) φ x w) := by
+  intro c
+  change A^2 * weightedPhaseSum (n := n) Finset.univ c (fun _ => φ) x v w = _
+  rw [weightedPhaseSum_apply, Fin.sum_univ_two]
+  simp [c]
+  ring
+
+theorem negative_diagonal_witness (φ : M → ℝ) (x : M) (v : TangentSpace 𝓘(ℝ,E n) x)
+    (hφ : mvfderiv 𝓘(ℝ,E n) φ x v ≠ 0) :
+    weightedPhaseSum (n := n) Finset.univ
+      (fun i : Fin 2 => if i=0 then fun _ => (0:ℝ) else fun _ => -1)
+      (fun _ => φ) x v v < 0 := by
+  rw [weightedPhaseSum_apply, Fin.sum_univ_two]
+  simp
+  nlinarith [sq_pos_of_ne_zero hφ]
+
+variable [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M]
+
+theorem signed_covector_family_uniform (g : Reference.Draft.Metric n M)
+    (φ a b : M → ℝ) (hφ : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ φ)
+    (ha : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ a) (hb : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ b) :
+    let c := fun i : Fin 2 => if i=0 then a else fun y => -b y
+    ∃ L > (0:ℝ), ∀ A : ℝ,
+      IsSmoothSymmetricTensor (A^2 • weightedPhaseSum (n := n) Finset.univ c (fun _ => φ)) ∧
+      ∀ x v, |A^2*(a x-b x)*(mvfderiv 𝓘(ℝ,E n) φ x v)^2| ≤ L*A^2*g.inner x v v := by
+  intro c
+  have hc (i : Fin 2) : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (c i) := by
+    by_cases hi : i=0
+    · simpa [c,hi] using ha
+    · simpa [c,hi] using hb.neg
+  obtain ⟨L, hL, hs⟩ := weightedPhaseSum_amplitude_family g Finset.univ c (fun _ => φ)
+    (fun i _ => hc i) (fun _ _ => hφ)
+  refine ⟨L, hL, fun A => ⟨(hs A).1, ?_⟩⟩
+  intro x v
+  have h := (hs A).2 x v
+  rw [repeated_phase_signed_pair φ a b x v v A] at h
+  simpa only [sq] using h
+
+theorem empty_family_zero_with_positive_budget (g : Reference.Draft.Metric n M)
+    {ι : Type*} (c φ : ι → M → ℝ) :
+    ∃ L > (0:ℝ), ∀ A : ℝ,
+      IsSmoothSymmetricTensor (A^2 • weightedPhaseSum (n := n) ∅ c φ) ∧
+      (∀ x v w, (A^2 • weightedPhaseSum (n := n) ∅ c φ) x v w = 0) ∧
+      ∀ x v, |(A^2 • weightedPhaseSum (n := n) ∅ c φ) x v v| ≤ L*A^2*g.inner x v v := by
+  obtain ⟨L, hL, h⟩ := weightedPhaseSum_amplitude_family g ∅ c φ (by simp) (by simp)
+  refine ⟨L, hL, fun A => ⟨(h A).1, ?_, (h A).2⟩⟩
+  intro x v w
+  change A^2 * weightedPhaseSum (n := n) ∅ c φ x v w = _
+  simp
+
+theorem empty_source_all_labels [IsEmpty M] (g : Reference.Draft.Metric n M)
+    {ι : Type*} (s : Finset ι) (c φ : ι → M → ℝ) :
+    ∃ L > (0:ℝ), ∀ A : ℝ,
+      IsSmoothSymmetricTensor (A^2 • weightedPhaseSum (n := n) s c φ) ∧
+      ∀ x v, |(A^2 • weightedPhaseSum (n := n) s c φ) x v v| ≤ L*A^2*g.inner x v v :=
+  weightedPhaseSum_amplitude_family g s c φ
+    (fun _ _ x => isEmptyElim x) (fun _ _ x => isEmptyElim x)
+
+#print axioms repeated_phase_signed_pair
+#print axioms negative_diagonal_witness
+#print axioms signed_covector_family_uniform
+#print axioms empty_family_zero_with_positive_budget
+#print axioms empty_source_all_labels
+end CriticalEmbedding.Installation.DebitAudit
+'CriticalEmbedding.Installation.DebitAudit.repeated_phase_signed_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DebitAudit.negative_diagonal_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DebitAudit.signed_covector_family_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DebitAudit.empty_family_zero_with_positive_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DebitAudit.empty_source_all_labels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 0

@@ -1,0 +1,40 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.TangentPrimitive"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:08:36.328643+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TangentPrimitive.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentPrimitive.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentPrimitive.lean:44:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.Installation.TangentPrimitive.0.CriticalEmbedding.Installation.TangentPrimitive.firstJet_diff`:
+  [FiniteDimensional ℝ E]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentPrimitive.lean:111:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ℝ ((fderiv ℝ P x) w) ((fderiv ℝ (sinePosition P ξ θ) x) v)
+in the target expression
+  inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (sinePosition P ξ θ) x) w) +
+      inner ℝ ((fderiv ℝ (sinePosition P ξ θ) x) v) ((fderiv ℝ P x) w) =
+    Real.cos (θ x) * ((fderiv ℝ θ x) v * (ξ x) w + (fderiv ℝ θ x) w * (ξ x) v) + slowStrain P ξ θ x v w
+
+E : Type u_1
+F : Type u_2
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : InnerProductSpace ℝ F
+inst✝ : CompleteSpace F
+P : E → F
+ξ : E → StrongDual ℝ E
+θ : E → ℝ
+x v w : E
+hP : ContDiffAt ℝ 2 P x
+hξ : DifferentiableAt ℝ ξ x
+hθ : DifferentiableAt ℝ θ x
+hinj : Function.Injective ⇑(fderiv ℝ P x)
+⊢ inner ℝ ((fderiv ℝ P x) v) ((fderiv ℝ (sinePosition P ξ θ) x) w) +
+      inner ℝ ((fderiv ℝ (sinePosition P ξ θ) x) v) ((fderiv ℝ P x) w) =
+    Real.cos (θ x) * ((fderiv ℝ θ x) v * (ξ x) w + (fderiv ℝ θ x) w * (ξ x) v) + slowStrain P ξ θ x v w
+
+LEAN_END {"module": "CriticalEmbedding.Installation.TangentPrimitive", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentPrimitive.lean", "source_blob": "8f548dd31c3941db9079f69ca708ed8632f62451", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TangentPrimitive.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentPrimitive.lean"], "exit": 1, "seconds": 6.582}

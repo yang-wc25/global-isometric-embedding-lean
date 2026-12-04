@@ -1,0 +1,45 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SHA256 4a1198bcd9b6b1433c139924ae0c20cb691e7afa99393e536d7518eb9ba9c09b /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentGramJets.lean
+SHA256 089aad14f1d1c160cc2c8108a76dfbb36946ea64e94b1714f329d05c0fe2adc6 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/tangent-gram-jets-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/tangent-gram-jets-consumer.lean"]
+'CriticalEmbedding.Installation.TangentGramJets.orderedGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TangentGramJets.dividedChange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentGramJets.dividedChange_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentGramJets.dividedChange_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentGramJets.orderedGram_native_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentGramJets.dividedChange_native_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentGramJets.dividedMetric_native_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/tangent-gram-jets-consumer.lean:23:68: error: unsolved goals
+x v : E
+hv : ‖v‖ = 1
+μ : ℝ
+hμ : 0 < μ
+⊢ μ * inner ℝ v ((ContinuousLinearMap.adjoint (ContinuousLinearMap.id ℝ E)) v) * 2 +
+      μ ^ 2 * inner ℝ v ((ContinuousLinearMap.adjoint (ContinuousLinearMap.id ℝ E)) v) =
+    μ * 2 + μ ^ 2
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/tangent-gram-jets-consumer.lean:25:61: error: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [orderedGram, inner_add_right, real_inner_smul_right]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+exit 1

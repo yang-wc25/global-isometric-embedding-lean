@@ -1,0 +1,1229 @@
+{
+  "commit": "f4df7a0906e9ad65e3eaf9b00fa2869b379adcef",
+  "parent": "7c87af783eb40ece65e29c1cc7613d656a7ad982",
+  "tree": "ed52f75e3687040625425d3fcde660d178244391",
+  "files": 122,
+  "all_full_contents_equal": true,
+  "records": [
+    {
+      "path": "CriticalEmbedding/Installation/ActualMetricHistory.lean",
+      "expected_blob": "5574632c331f76a01febb447eae7cb8ef551b2dc",
+      "remote_blob": "5574632c331f76a01febb447eae7cb8ef551b2dc",
+      "expected_bytes": 8192,
+      "source_sha256": "b1abe6a0fd19fe93afb4f39f87c09381b65630c8bb8fcf849852a800aed6ebc2",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DonorGramJets.lean",
+      "expected_blob": "97dee1bec7480f333c73b917f69c924e166e820c",
+      "remote_blob": "97dee1bec7480f333c73b917f69c924e166e820c",
+      "expected_bytes": 13044,
+      "source_sha256": "7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DonorJets.lean",
+      "expected_blob": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "remote_blob": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "expected_bytes": 13795,
+      "source_sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/GlobalConsistency.lean",
+      "expected_blob": "1b6bf1ff28cd06e87df741a263fad7651e89c02e",
+      "remote_blob": "1b6bf1ff28cd06e87df741a263fad7651e89c02e",
+      "expected_bytes": 7167,
+      "source_sha256": "edec3029a6c52aea5df06883cc7d1e870088c69bad7d7224066d9eb6e42b7933",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/I04.md",
+      "expected_blob": "03a92e32090d6a881641ae2b6c3158497e8ea95e",
+      "remote_blob": "03a92e32090d6a881641ae2b6c3158497e8ea95e",
+      "expected_bytes": 16707,
+      "source_sha256": "00303d5ee530a9ca3a493077c6b26674b7d140a7b2af867c0a460a1803f3ffb3",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/I04Checks.lean",
+      "expected_blob": "3e3052d8318b064d250513dc747e379da15f4301",
+      "remote_blob": "3e3052d8318b064d250513dc747e379da15f4301",
+      "expected_bytes": 10133,
+      "source_sha256": "52c020d938c1596166713ea3d6b4256305403422739a2f6e9d325276aa75c376",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/I04ConsumerChecks.lean",
+      "expected_blob": "9436dffe4ae07010d68d0304734c17bf3bdfafc6",
+      "remote_blob": "9436dffe4ae07010d68d0304734c17bf3bdfafc6",
+      "expected_bytes": 4294,
+      "source_sha256": "4ed2b0114a8d0eef055e271aaaf6f1f642ae09798a296ed3ab658c45969b0f37",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/I04Validation.json",
+      "expected_blob": "6f3f4cc62381df78e1125e25189799ef7fb37241",
+      "remote_blob": "6f3f4cc62381df78e1125e25189799ef7fb37241",
+      "expected_bytes": 19517,
+      "source_sha256": "077f6555d1270f4e6774cae19e6618b92810b3ad90468fc47de24e28e1704b29",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeBallBounds.lean",
+      "expected_blob": "c3b2a5945475335f5c04d5bfbede01e70846abbf",
+      "remote_blob": "c3b2a5945475335f5c04d5bfbede01e70846abbf",
+      "expected_bytes": 6176,
+      "source_sha256": "11e5888a7fad09c522ecc478498265edb9971fc7d4f07c64a753b2fa1f44fb61",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeEllipticity.lean",
+      "expected_blob": "4675460a61e6ab210b42e4a17aaab9b9bf0603a9",
+      "remote_blob": "4675460a61e6ab210b42e4a17aaab9b9bf0603a9",
+      "expected_bytes": 8172,
+      "source_sha256": "ed763f1c8df5d5eed383f2d52c08f2fe4df5fa18236d26885e2caff09927eeff",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeMetricBounds.lean",
+      "expected_blob": "f0d8cc24c358341583f28ab52aa6965e2243ab0c",
+      "remote_blob": "f0d8cc24c358341583f28ab52aa6965e2243ab0c",
+      "expected_bytes": 6978,
+      "source_sha256": "cf7f2d85759b1f752e90e70b7d74e0cc1ff36b681d0e154bf2807fc3901d2fc5",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeMetricCover.lean",
+      "expected_blob": "cd7d61cd653e06aa5e2900aa0ee7c6f376f9909d",
+      "remote_blob": "cd7d61cd653e06aa5e2900aa0ee7c6f376f9909d",
+      "expected_bytes": 2881,
+      "source_sha256": "6f00db44803aab7eacc627dcad8266398699464f9a8ab965eaf64df2484c9528",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeNaturality.lean",
+      "expected_blob": "e4a484cb44d842410bfb50ae10bb39c7336c93c4",
+      "remote_blob": "e4a484cb44d842410bfb50ae10bb39c7336c93c4",
+      "expected_bytes": 10161,
+      "source_sha256": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeResidualJets.lean",
+      "expected_blob": "04e1609bd8762885ddbf7902c9fbc920ee5e878a",
+      "remote_blob": "04e1609bd8762885ddbf7902c9fbc920ee5e878a",
+      "expected_bytes": 5630,
+      "source_sha256": "7e002ce528e3a597ba96b4a9610f45097ce22979fa4c8fcd7e360d0e2cdf75d1",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeResidualNorm.lean",
+      "expected_blob": "2464c250cf9372a3b51fb829b91928cf21e4eff0",
+      "remote_blob": "2464c250cf9372a3b51fb829b91928cf21e4eff0",
+      "expected_bytes": 7591,
+      "source_sha256": "8347fb8321ecb65f219d6554fd4782da5b212ee14c8d2a172d1be159c2d2cf43",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeShapeTransform.lean",
+      "expected_blob": "e0e82b29972b2467250b7a925808c89d2b90d0ef",
+      "remote_blob": "e0e82b29972b2467250b7a925808c89d2b90d0ef",
+      "expected_bytes": 8047,
+      "source_sha256": "6d4cab7c5c32aaf82f81626808c7b2d7e2184f2d48886ca29fbf17957cd62468",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/README.md",
+      "expected_blob": "a472e32c2f477bd92cd2c66ce3d7900759d8e102",
+      "remote_blob": "a472e32c2f477bd92cd2c66ce3d7900759d8e102",
+      "expected_bytes": 9012,
+      "source_sha256": "0ea3c206fbae040430e0e520062ee0763279a52626fcc9ba1d2add15eaf7bc9c",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/RadiusReserve.lean",
+      "expected_blob": "926bdadcb35235fe00c550d66c6708617d876fbd",
+      "remote_blob": "926bdadcb35235fe00c550d66c6708617d876fbd",
+      "expected_bytes": 3167,
+      "source_sha256": "222f9882953097e3f9f0a5facd094e7dbd947320cc576b68e5ae499ac359a728",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ReserveInitialGraph.lean",
+      "expected_blob": "50362cbca2f89bbbb4219bee83e4a63130286519",
+      "remote_blob": "50362cbca2f89bbbb4219bee83e4a63130286519",
+      "expected_bytes": 7169,
+      "source_sha256": "b4dc7bdbfb395a7fb74c30bf493b6962ec950d0ca58eddee11452a1fdc49ab68",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ShapeArray.lean",
+      "expected_blob": "f6e53fb7ae6bef907511e1c8d54810c1e5eb6612",
+      "remote_blob": "f6e53fb7ae6bef907511e1c8d54810c1e5eb6612",
+      "expected_bytes": 6732,
+      "source_sha256": "3df245cffa404c080efb742e7f8f7e4bbecf30a2b85820b586ab680e740d864f",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ShapeOperator.lean",
+      "expected_blob": "460c621b7dc14993fb30fd4610ea04883d4c54c4",
+      "remote_blob": "460c621b7dc14993fb30fd4610ea04883d4c54c4",
+      "expected_bytes": 10490,
+      "source_sha256": "b3427171379a971b9fc9a48086faec9075f33545c96382e516de62b3072558c7",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ShapeResponse.lean",
+      "expected_blob": "7a17ee19ebf224cfc03a92d97366811fc6c2a068",
+      "remote_blob": "7a17ee19ebf224cfc03a92d97366811fc6c2a068",
+      "expected_bytes": 21978,
+      "source_sha256": "6b0166d3cc851af3d855b1234f14845b1f66739b3d7b108e718be2c53189043c",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/SmoothedArray.lean",
+      "expected_blob": "2c431015b145d94247c376d8b79057db5b236ed2",
+      "remote_blob": "2c431015b145d94247c376d8b79057db5b236ed2",
+      "expected_bytes": 4745,
+      "source_sha256": "286301316e2b467acfe15e0e90db1b3553a55201e0f5de210e1d7266db0be9e1",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/SmoothedShape.lean",
+      "expected_blob": "3d8b0c66259f932a0800327324cd06c03d85aaff",
+      "remote_blob": "3d8b0c66259f932a0800327324cd06c03d85aaff",
+      "expected_bytes": 5794,
+      "source_sha256": "80eb603446644ae60121a739cd21308cce77b216dba8c70f35715ffd1a839ee0",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialChartRadius.lean",
+      "expected_blob": "5fde0ea65a6d903959db00bd5402f90a7f5acf1c",
+      "remote_blob": "5fde0ea65a6d903959db00bd5402f90a7f5acf1c",
+      "expected_bytes": 6769,
+      "source_sha256": "a6e45e9fd71d64ae09928c580d593d9a06eb282738f0a111c644dd7259299507",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialGraph.lean",
+      "expected_blob": "c762b77f8268a99589a39f5bc7a7ec21eb4b1536",
+      "remote_blob": "c762b77f8268a99589a39f5bc7a7ec21eb4b1536",
+      "expected_bytes": 5559,
+      "source_sha256": "a0703b02eb8064e17b6a191ba270234423479f916676b8c64808820586ce46b7",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialJets.lean",
+      "expected_blob": "e4863265c2b5e5219a27d8a35080ce4ce0eb341a",
+      "remote_blob": "e4863265c2b5e5219a27d8a35080ce4ce0eb341a",
+      "expected_bytes": 7499,
+      "source_sha256": "b60165bd387d807a9f296f18570c4a745a7e5945925a301e38affef6256b6f29",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialNativeBalls.lean",
+      "expected_blob": "562de1f2df115a620281c8e61eacb9dc819874f2",
+      "remote_blob": "562de1f2df115a620281c8e61eacb9dc819874f2",
+      "expected_bytes": 5852,
+      "source_sha256": "204ae1b0d8fb35fa980ad69c5d9cfcc34b1a939a60473feddd36873ec5c0a087",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Verification/verify_i04.py",
+      "expected_blob": "48f22b443f40dc5b74eaa39a75dc194389c5404d",
+      "remote_blob": "48f22b443f40dc5b74eaa39a75dc194389c5404d",
+      "expected_bytes": 4808,
+      "source_sha256": "95c324823c26a0b4895f662aac4eadf887b2588781ccc927fe7fa7baaab1786d",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/actual-metric-history.json",
+      "expected_blob": "34aa581d48f8788b1523d14eb7b168bb5356ab0d",
+      "remote_blob": "34aa581d48f8788b1523d14eb7b168bb5356ab0d",
+      "expected_bytes": 2589,
+      "source_sha256": "1df256e6ad19ca2433e01bbde483d9c4913621bb98ebf4be251ad11d4083bd4d",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/actual-metric-history.log",
+      "expected_blob": "78ce6f306177841cffb6405a024d11eea4f5f5c2",
+      "remote_blob": "78ce6f306177841cffb6405a024d11eea4f5f5c2",
+      "expected_bytes": 7452,
+      "source_sha256": "3401d90083a0afc5b404dc532aed3a58d25fdca3dce1accd64046283416f4d34",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-cache-refresh.json",
+      "expected_blob": "fd621b9683e423442e1947b0a64fec8d16677f6a",
+      "remote_blob": "fd621b9683e423442e1947b0a64fec8d16677f6a",
+      "expected_bytes": 644194,
+      "source_sha256": "a16359ae0c999024cb8869ef256cb40af4033809936dcb4647b9c297ef3e3ecc",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-postpublish-files.json",
+      "expected_blob": "ce0c85eb70ca4997192d5c1c8964af42a513001b",
+      "remote_blob": "ce0c85eb70ca4997192d5c1c8964af42a513001b",
+      "expected_bytes": 12001,
+      "source_sha256": "eca79045482fde361eb2eb372080872d1d30d5d4161e5819484e7428f0429a76",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-postpublish-files.log",
+      "expected_blob": "b471745bfb161e67d29a44616269f83fe785dc8d",
+      "remote_blob": "b471745bfb161e67d29a44616269f83fe785dc8d",
+      "expected_bytes": 23847,
+      "source_sha256": "e83fbdf7f7450393f4d4c0b7b3027b4b2e405f835829bc9af19b779d0beddfb9",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-postpublish-root.log",
+      "expected_blob": "7fb4b0b2a7e394d535ce183ae877ede55a4f9feb",
+      "remote_blob": "7fb4b0b2a7e394d535ce183ae877ede55a4f9feb",
+      "expected_bytes": 2134,
+      "source_sha256": "516c57485d8bf770efcc6bfe6dd14abec6cd2eeca7ac8ccd506a7dc5985ff487",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-postpublish-validation.json",
+      "expected_blob": "72f88a288e332f1d2e5e63f6d0224e643b61d4d5",
+      "remote_blob": "72f88a288e332f1d2e5e63f6d0224e643b61d4d5",
+      "expected_bytes": 20718,
+      "source_sha256": "c2af6e25b6e1a0a9943dc665978b3693601c7179ef6dcf9e245e6618f7709c03",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-published-readback.json",
+      "expected_blob": "21bbd0ba0b64dc33c5b6ca8cc175ec1fdc9ba51b",
+      "remote_blob": "21bbd0ba0b64dc33c5b6ca8cc175ec1fdc9ba51b",
+      "expected_bytes": 9845,
+      "source_sha256": "6b548d6c2b64a4e9e239d0de3b5f2dc29e5dee77b394e6888106103e629751ef",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean",
+      "expected_blob": "fbd6e149e385b249066ca90f3c987a4c5ae9fa86",
+      "remote_blob": "fbd6e149e385b249066ca90f3c987a4c5ae9fa86",
+      "expected_bytes": 2530,
+      "source_sha256": "1143b4ba500478d193a57e82716ba8c292bf2dfc5b4414575fa2d711df002ad1",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-gram-jets-import-r1.log",
+      "expected_blob": "a4e258e1fe9e290ae80c1e32998575ab089435f0",
+      "remote_blob": "a4e258e1fe9e290ae80c1e32998575ab089435f0",
+      "expected_bytes": 2949,
+      "source_sha256": "3222c15cb320eea42e19b7df7e4f89ab751513a6f64d17443a83f46bce9219c7",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-gram-jets-import-r2.log",
+      "expected_blob": "05002c5abc9d2b446c440c0f7d6859b041b4a937",
+      "remote_blob": "05002c5abc9d2b446c440c0f7d6859b041b4a937",
+      "expected_bytes": 4382,
+      "source_sha256": "2a7d2b2d90ca560fd1a2d73440e5c7ac9419159b287904a489661d13abcd27ac",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-gram-jets-import.log",
+      "expected_blob": "2e4c25acb0f3aaa511f84ee6c22ac5e3f7fecd24",
+      "remote_blob": "2e4c25acb0f3aaa511f84ee6c22ac5e3f7fecd24",
+      "expected_bytes": 1666,
+      "source_sha256": "d1a16d35e4420b414b8db53d4f04a840db8753aed94624ac12e3ec494232eb00",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-gram-jets-r1.json",
+      "expected_blob": "9fa8e7ba3096c34db3b45c82dfbf16bf993f6a79",
+      "remote_blob": "9fa8e7ba3096c34db3b45c82dfbf16bf993f6a79",
+      "expected_bytes": 2565,
+      "source_sha256": "a4738d2b3d7e0379728a6228ba677fe345de07ea3c9b5a2f834c1ef2930ce0c1",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-gram-jets-r1.log",
+      "expected_blob": "0cb718d19fa9cfeff0e217f8ba69f5cb4a75d177",
+      "remote_blob": "0cb718d19fa9cfeff0e217f8ba69f5cb4a75d177",
+      "expected_bytes": 4749,
+      "source_sha256": "579b78dae1627967c6050034b1365161840ef1788a47206c08d61d4bf77a0e39",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-gram-jets-r2.json",
+      "expected_blob": "e9efe792072ed57bc191c87d7244420ef2f5392b",
+      "remote_blob": "e9efe792072ed57bc191c87d7244420ef2f5392b",
+      "expected_bytes": 2566,
+      "source_sha256": "b4347735bb7b23e21981bd4d4f5def909c03b01d4ad792521701990c66ae0255",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-gram-jets-r2.log",
+      "expected_blob": "7d92c4c301e13103a86d5d3b63b04dcc7f760adb",
+      "remote_blob": "7d92c4c301e13103a86d5d3b63b04dcc7f760adb",
+      "expected_bytes": 3363,
+      "source_sha256": "5b8cfbe7ee0fcfb3e6d350600962bfb928375bef326a0744df583269d801595e",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-gram-jets-r3.json",
+      "expected_blob": "c3e726eb688c1cba90cf0f7610d9c266cde22fb2",
+      "remote_blob": "c3e726eb688c1cba90cf0f7610d9c266cde22fb2",
+      "expected_bytes": 2566,
+      "source_sha256": "54f9a9d393370edcf658cbfe5ad2a9c8d2b88183b4a50b75d6bca98f8a37fb42",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-gram-jets-r3.log",
+      "expected_blob": "42e38a087b9437a8f1d60e1b9e30e87aedc21448",
+      "remote_blob": "42e38a087b9437a8f1d60e1b9e30e87aedc21448",
+      "expected_bytes": 3571,
+      "source_sha256": "e29a606c72bef94f19dad5de60719da1111bff1d4d8634806624a06a108ee212",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-gram-jets-strict.json",
+      "expected_blob": "4186f4401d82bdfbe688927916ea642869fbd46f",
+      "remote_blob": "4186f4401d82bdfbe688927916ea642869fbd46f",
+      "expected_bytes": 2566,
+      "source_sha256": "d9fbec3ebc4eb22ab1e89d883f10821f0170da0ab6014a695c28b7255e779192",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-gram-jets-strict.log",
+      "expected_blob": "527929532996183ac9de2d6b1a2e86579b2f86ad",
+      "remote_blob": "527929532996183ac9de2d6b1a2e86579b2f86ad",
+      "expected_bytes": 2910,
+      "source_sha256": "f35ee59ea14465235b4e1458b7c59d3f582a1bc19d737bbd5e142ef07d758955",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-jets-import.log",
+      "expected_blob": "b237d00dadd0815bb6f732c421ebd5880ac26bdd",
+      "remote_blob": "b237d00dadd0815bb6f732c421ebd5880ac26bdd",
+      "expected_bytes": 4020,
+      "source_sha256": "9305790507ac7523c44d0f0886b75741b15989942616047464cba1c1ff634087",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-jets-r1.json",
+      "expected_blob": "2d9b670c7589ab5511e71d982c50e747cc60bed1",
+      "remote_blob": "2d9b670c7589ab5511e71d982c50e747cc60bed1",
+      "expected_bytes": 2550,
+      "source_sha256": "11fb7cf05e3e3ba9aada844f28692f28d089d44b1ed6f771b196b04f5b5fbce4",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-jets-r1.log",
+      "expected_blob": "6ee37b28862c8c36fa0ba72af0d63f5209891065",
+      "remote_blob": "6ee37b28862c8c36fa0ba72af0d63f5209891065",
+      "expected_bytes": 3159,
+      "source_sha256": "de980ef1652ae6bcb97796b1d1ada87a161afa71ea838467608c2c54c3ccbed8",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-jets-r2.json",
+      "expected_blob": "f21064aec36366559d118fc77e708ad660d0c7b6",
+      "remote_blob": "f21064aec36366559d118fc77e708ad660d0c7b6",
+      "expected_bytes": 2550,
+      "source_sha256": "dea5baf7cf78136fb6fa40816b2cafe1fe1f7e563b483c2f3c60694020caf8f3",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-jets-r2.log",
+      "expected_blob": "19dc0fa33b5f3519c04644de65cf81b8e4ae90c1",
+      "remote_blob": "19dc0fa33b5f3519c04644de65cf81b8e4ae90c1",
+      "expected_bytes": 4685,
+      "source_sha256": "42a211dbf6c4421552f5b1021b5c36a09dc7f07e2fb5bd0adafe290f6a8db031",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-jets-r3.json",
+      "expected_blob": "4144e2986082402906e0dbe49a657869aae683a6",
+      "remote_blob": "4144e2986082402906e0dbe49a657869aae683a6",
+      "expected_bytes": 2549,
+      "source_sha256": "32ed0399b8245a1b27d53dbc67eaa1b55d8c9127aba482db30cd59d601384904",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-jets-r3.log",
+      "expected_blob": "a2d571f92bebc75f9bbf552e202bbee69f5110ea",
+      "remote_blob": "a2d571f92bebc75f9bbf552e202bbee69f5110ea",
+      "expected_bytes": 3273,
+      "source_sha256": "d300315797361d3f1b7118f3055f66048e2517445ec5e30e10037ad088ca8029",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-jets-r4.json",
+      "expected_blob": "f9d12df273884604e11e3ce71118caf8021dbec8",
+      "remote_blob": "f9d12df273884604e11e3ce71118caf8021dbec8",
+      "expected_bytes": 2550,
+      "source_sha256": "a4af763566cd69273fb2940ea2b7c763542b1c42dd5fb7a9d50eb6ceead14f39",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-jets-r4.log",
+      "expected_blob": "30adbc918ab09e933d37ee4491eaa7ba47557964",
+      "remote_blob": "30adbc918ab09e933d37ee4491eaa7ba47557964",
+      "expected_bytes": 2882,
+      "source_sha256": "e34f1343b7dcccc60606a1c299c68be46a9ebdcd7072e30d6ad397565e31d129",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-jets-strict.json",
+      "expected_blob": "0698ddcf2fcd4369529bf6385c1b5858947010e0",
+      "remote_blob": "0698ddcf2fcd4369529bf6385c1b5858947010e0",
+      "expected_bytes": 2549,
+      "source_sha256": "8ec218cc25bc338f9f22dfdb5a16d9d525a9da5d3b04d9933a045d21b3c1613e",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/donor-jets-strict.log",
+      "expected_blob": "ca59da7c2a9fe75f416e12ede1fc88243945140f",
+      "remote_blob": "ca59da7c2a9fe75f416e12ede1fc88243945140f",
+      "expected_bytes": 2881,
+      "source_sha256": "25a96e4e60c3da4039659bb9cbf3cef6e380fc53e891952a496e188a4fdb2cca",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/executor-agent-recovery-2140.json",
+      "expected_blob": "a392455738bf0e798af5d178e22ca4af9e5ff2cf",
+      "remote_blob": "a392455738bf0e798af5d178e22ca4af9e5ff2cf",
+      "expected_bytes": 654,
+      "source_sha256": "e905ad2bd677b235eb149771a88f87fed6f80ea6d44154ef9e9ad0bb5a4a3777",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/executor-interruption-2113.json",
+      "expected_blob": "82d23431ffad9a16d3dbf9be7e5d4219bc78091d",
+      "remote_blob": "82d23431ffad9a16d3dbf9be7e5d4219bc78091d",
+      "expected_bytes": 750,
+      "source_sha256": "9f727205ce9f894b96e9245c83177a7b906eec95bd31f6c600885e983e667ed7",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/global-consistency.log",
+      "expected_blob": "850a70e7852989fbf1a8a182e224b79652d3adc8",
+      "remote_blob": "850a70e7852989fbf1a8a182e224b79652d3adc8",
+      "expected_bytes": 4481,
+      "source_sha256": "f6b02e4801fc19849ef3d32b74f66fc2c6bd340f704a29be1321fc1da063c93f",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-actual-bridge.json",
+      "expected_blob": "fa638126315409aa5d1a9d9502240809b2c4903d",
+      "remote_blob": "fa638126315409aa5d1a9d9502240809b2c4903d",
+      "expected_bytes": 11290,
+      "source_sha256": "2f9d6e14458d3ecad2704d96bba0fe62292f4ee3ee12f98fb94b2bf9f41d4ee5",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-actual-bridge.log",
+      "expected_blob": "865d21397e70cc9da58a904669635c9acfde5c0b",
+      "remote_blob": "865d21397e70cc9da58a904669635c9acfde5c0b",
+      "expected_bytes": 26071,
+      "source_sha256": "ce98bfd16e23efa49880b55460e441f140ae07825999d508ee898b8e101ddb89",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-checks.json",
+      "expected_blob": "05e8aa9650acc78f17f7e8387827012c081d1ed0",
+      "remote_blob": "05e8aa9650acc78f17f7e8387827012c081d1ed0",
+      "expected_bytes": 2549,
+      "source_sha256": "b627bbf7f8623d04e61ab8d58463b5fa7aadc0c6231b8e7d444d79198d41528a",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-checks.log",
+      "expected_blob": "0b233eb59b1b43e6291a8497d31edb6bbfdba8ba",
+      "remote_blob": "0b233eb59b1b43e6291a8497d31edb6bbfdba8ba",
+      "expected_bytes": 14691,
+      "source_sha256": "5e9992638a316f88f0e9a3ed2a251b051b6ff5d10dd1735bde676146664d1c9d",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-combined-axiom-audit.json",
+      "expected_blob": "a278d74a61e3003a518c463674b5e50ab9906148",
+      "remote_blob": "a278d74a61e3003a518c463674b5e50ab9906148",
+      "expected_bytes": 26398,
+      "source_sha256": "47f38d6154154b57327282ed94e42d0bb5bcd927a2bdc5386704983382a9afa0",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-consumer-checks.log",
+      "expected_blob": "cf0efb2048ba2327c3d6762e34446f0a3c44ca7c",
+      "remote_blob": "cf0efb2048ba2327c3d6762e34446f0a3c44ca7c",
+      "expected_bytes": 8667,
+      "source_sha256": "4f72784396af39721fb728aea25a40a4b001cb93a6d24c717fc0ca55e34c8c3e",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-own-output-materialization.json",
+      "expected_blob": "70d169a7751fc81083f777b107c6bc5b5e9b8e7c",
+      "remote_blob": "70d169a7751fc81083f777b107c6bc5b5e9b8e7c",
+      "expected_bytes": 5408,
+      "source_sha256": "a4ae84688e46f5bb54a37550ed896b8b72c870ad2c373ec3e957afd12f1120db",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-prepublication-joined.json",
+      "expected_blob": "7cf37f2fb4bc2d7c70f284b7ca8a7186b294030f",
+      "remote_blob": "7cf37f2fb4bc2d7c70f284b7ca8a7186b294030f",
+      "expected_bytes": 4369,
+      "source_sha256": "5b47e92637fe49f0a67414b14f00c5d1107d496b5b7a16f64e27e5bbbdf6444e",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-prepublication-joined.log",
+      "expected_blob": "5d05b36894100c59b5dccdfbbf888a32c60e8a18",
+      "remote_blob": "5d05b36894100c59b5dccdfbbf888a32c60e8a18",
+      "expected_bytes": 152090,
+      "source_sha256": "3cb6c425b063047865d0721103a3e6a6c906bbf116ba6321fa26a56dfd1211a9",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-prepublication.json",
+      "expected_blob": "776a17c44fe4ad11b8f78717e8693f7ac9ce32ac",
+      "remote_blob": "776a17c44fe4ad11b8f78717e8693f7ac9ce32ac",
+      "expected_bytes": 17550,
+      "source_sha256": "f54940c1b75be58c958aedb8da3a9f44b8116611b6d0cb23d203a8a9e4495653",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-prepublication.log",
+      "expected_blob": "b5e39429b4e11ec447558e531fd46e24367097ed",
+      "remote_blob": "b5e39429b4e11ec447558e531fd46e24367097ed",
+      "expected_bytes": 169069,
+      "source_sha256": "02cf1df593038a2339a379b3c38b15f2ccdc6112394e4a7b675a49a0baa2bfda",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-recovery-2113.json",
+      "expected_blob": "b458854a0d11f73a343cb6fd608e5a8bfd0eed32",
+      "remote_blob": "b458854a0d11f73a343cb6fd608e5a8bfd0eed32",
+      "expected_bytes": 3391,
+      "source_sha256": "0f34cd75a6dd840af1432bb560c079a493d32574f7f50ab8fb68367fc137b04e",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-recovery-2113.log",
+      "expected_blob": "8edb51e119fc96bc40637579284131b134a816d9",
+      "remote_blob": "8edb51e119fc96bc40637579284131b134a816d9",
+      "expected_bytes": 6683,
+      "source_sha256": "f522433ee31ea4c67a04e924c75fe88b2a2e7c0bb9f7f7cf09d6b5f9a4219d2d",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-uniform-class.json",
+      "expected_blob": "60774d442889a4b897a11410e84960b6e3a5870c",
+      "remote_blob": "60774d442889a4b897a11410e84960b6e3a5870c",
+      "expected_bytes": 3382,
+      "source_sha256": "878cb8f65a69864f53e7a34ced43b3d2376aed3d720e7a7fe57409e45be2b145",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/i04-uniform-class.log",
+      "expected_blob": "d38805464741d33182120319c605e661bb0e895e",
+      "remote_blob": "d38805464741d33182120319c605e661bb0e895e",
+      "expected_bytes": 4946,
+      "source_sha256": "a45c9e95f06adbfd2b026bc157f8ee245bd18acffa320bbbca7793f40269cade",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-ball-bounds-proof.log",
+      "expected_blob": "239e003b4c0c9aa98a994dc7892eeaf885d4cae1",
+      "remote_blob": "239e003b4c0c9aa98a994dc7892eeaf885d4cae1",
+      "expected_bytes": 5432,
+      "source_sha256": "3043523306214a6cdaf603eabd5a082b95385df82f607f7a27c78afb9afbe910",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-ellipticity.json",
+      "expected_blob": "4318fa8ff77535f484e5b037ac2c8c48e7487645",
+      "remote_blob": "4318fa8ff77535f484e5b037ac2c8c48e7487645",
+      "expected_bytes": 2581,
+      "source_sha256": "e4a40719904ec147af54f36a1e3eb3ea86d1a0116dfafdc57914efc7f005aca4",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-ellipticity.log",
+      "expected_blob": "d48224db586d7f2dc80979093387f2c60200bbe8",
+      "remote_blob": "d48224db586d7f2dc80979093387f2c60200bbe8",
+      "expected_bytes": 3237,
+      "source_sha256": "6e4e579d8c80942ff962e7e46b148315a3e0aef9c4dc2fae915a39ad0cbb24cc",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-metric-bounds-proof.log",
+      "expected_blob": "bac1968e26584aab8df213392661b646e0a44fd8",
+      "remote_blob": "bac1968e26584aab8df213392661b646e0a44fd8",
+      "expected_bytes": 6415,
+      "source_sha256": "66980140ac278126274858ab75813c6ed76eb15b5fd99d395f715336c645cf9b",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-metric-cover-proof.log",
+      "expected_blob": "9c095f875592a7db38643c8a6ea8a19288886bc1",
+      "remote_blob": "9c095f875592a7db38643c8a6ea8a19288886bc1",
+      "expected_bytes": 4294,
+      "source_sha256": "8b1b64a4ba159f02a2cb5211af16de5577a4dabb90d4eb1ba5794178177e51a2",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-naturality-proof.log",
+      "expected_blob": "30d033fa920c751185e0db86c433f138ced803c7",
+      "remote_blob": "30d033fa920c751185e0db86c433f138ced803c7",
+      "expected_bytes": 5792,
+      "source_sha256": "58315850f63d0d1a58af00572e022da0f37607232d9820c3b2f7527cb1901fc9",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-residual-jets-proof.log",
+      "expected_blob": "922815eef8cbe088dad3df17c8cac2eef64ffc83",
+      "remote_blob": "922815eef8cbe088dad3df17c8cac2eef64ffc83",
+      "expected_bytes": 5858,
+      "source_sha256": "09b931fe88ec286e933851a9a3d5efd36b638e51a4b790a7acfd67b821d904c4",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-residual-norm-proof.log",
+      "expected_blob": "e723015c830186903a7f77614b9c85ee1c2d5f56",
+      "remote_blob": "e723015c830186903a7f77614b9c85ee1c2d5f56",
+      "expected_bytes": 6149,
+      "source_sha256": "3121d7fc0db260d297a10a2ccab4d2ed350325990f8d24dbcd64947d1f2a92cd",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-transform-proof.log",
+      "expected_blob": "5d0bfca0bcdeec34759d5d8450ddef158e89c9cf",
+      "remote_blob": "5d0bfca0bcdeec34759d5d8450ddef158e89c9cf",
+      "expected_bytes": 5410,
+      "source_sha256": "b2ba1b0c7cbe1b3c4b3e3d1824c8e9f59986bc7839d5926dc16ae1662571a48f",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/radius-reserve.log",
+      "expected_blob": "2d121a244976688d2161ddf62295f6823879a062",
+      "remote_blob": "2d121a244976688d2161ddf62295f6823879a062",
+      "expected_bytes": 1559,
+      "source_sha256": "4755b665aae494d179cfe00e2ceb4c4c6e1e34ec5420a1b8cb5ed3d96eff7b40",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/reserve-initial-graph.json",
+      "expected_blob": "c3a6b292d4e68d36a75d99c17fba1c2ed8b6162f",
+      "remote_blob": "c3a6b292d4e68d36a75d99c17fba1c2ed8b6162f",
+      "expected_bytes": 3229,
+      "source_sha256": "2e1f9a248d3875fdda14ee211d694a6aff57fe52242eeb39eb6c32ef9cdb3a19",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/reserve-initial-graph.log",
+      "expected_blob": "897866ab20155a34e32716e40c6cfb2b252df0c9",
+      "remote_blob": "897866ab20155a34e32716e40c6cfb2b252df0c9",
+      "expected_bytes": 10397,
+      "source_sha256": "839aac2eedf78e28921869a6246b30cee4773d89329d9e66feddded5efdbfe26",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/shape-array-import.log",
+      "expected_blob": "f2cfe9b7e17a0910207b9366e4045b7debb676ce",
+      "remote_blob": "f2cfe9b7e17a0910207b9366e4045b7debb676ce",
+      "expected_bytes": 1545,
+      "source_sha256": "faf4ffa6560606937d5f3f648a1f45c5dcc1e9084230f707080cd917c6676b92",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/shape-array-strict.json",
+      "expected_blob": "c17f90f5f9566873313dadcdec0680351b3be000",
+      "remote_blob": "c17f90f5f9566873313dadcdec0680351b3be000",
+      "expected_bytes": 2554,
+      "source_sha256": "d99d5e7c6924d4a4a55ef17d906ef84d71780a1ffc05a1bd1746c57e8562c6d2",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/shape-array-strict.log",
+      "expected_blob": "d71f440e87dad1cb57c112cdff4e727211ddedc5",
+      "remote_blob": "d71f440e87dad1cb57c112cdff4e727211ddedc5",
+      "expected_bytes": 2889,
+      "source_sha256": "8f10d205c01aa856e85ca4406e2800abf0c5ab528def3d264e558249776224cf",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/shape-operator-check.log",
+      "expected_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "remote_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "expected_bytes": 0,
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/shape-operator-import.log",
+      "expected_blob": "a1806b679d1a470d130d724ca09f0554862f3b24",
+      "remote_blob": "a1806b679d1a470d130d724ca09f0554862f3b24",
+      "expected_bytes": 2411,
+      "source_sha256": "bed5369a697c6e728ba53e469ce8ad1d9f4d8372f97de8e63b235481d6026688",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/shape-operator-strict.json",
+      "expected_blob": "1d2074cd1c35b1d4a3bbc39373dd6cae0d618a2c",
+      "remote_blob": "1d2074cd1c35b1d4a3bbc39373dd6cae0d618a2c",
+      "expected_bytes": 2566,
+      "source_sha256": "dbb814f757ab506cea1280b8600e3955cd80ecdc972b65d8da15c706a4af43e9",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/shape-operator-strict.log",
+      "expected_blob": "1525947c610c73095956468524aa6e8bef62df71",
+      "remote_blob": "1525947c610c73095956468524aa6e8bef62df71",
+      "expected_bytes": 2910,
+      "source_sha256": "e2d39c571d4501b1f2e92da88a6235ed74af34f49bb7cd10003f3b81ac64b297",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/shape-response-check.log",
+      "expected_blob": "d097ab9dc034f6ca319998051584f1a8fd985f43",
+      "remote_blob": "d097ab9dc034f6ca319998051584f1a8fd985f43",
+      "expected_bytes": 3392,
+      "source_sha256": "8baa77f9c61c93f089f34e5ae92eb560f2e5d79c315ebb9f63633e9430d1312d",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/shape-row-consumer.log",
+      "expected_blob": "33b7b120b15b9d6b0ca528f7e6992310651656a8",
+      "remote_blob": "33b7b120b15b9d6b0ca528f7e6992310651656a8",
+      "expected_bytes": 4351,
+      "source_sha256": "3d75506fd015a4aa43a6e457fbddada2ad0028d7e46b98a808757c7e77ad45ca",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/smoothed-array-consumer.lean",
+      "expected_blob": "22fda385dc0eac161b47ac4255ed5cd38cd7f975",
+      "remote_blob": "22fda385dc0eac161b47ac4255ed5cd38cd7f975",
+      "expected_bytes": 1942,
+      "source_sha256": "83184fa081f5495123dfc393e7a282d117308732b49425806d20599a328b3239",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/smoothed-array-import.log",
+      "expected_blob": "f40b75e2852dcb4d83c1c942495ccda6de71e151",
+      "remote_blob": "f40b75e2852dcb4d83c1c942495ccda6de71e151",
+      "expected_bytes": 809,
+      "source_sha256": "97ee7b94e1457e8d4f9f1e4488010aae7207086c22b2b6701fe8a175284733a2",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/smoothed-array-no-instances.log",
+      "expected_blob": "9cdf45605a3bc390aeb52c2208a25ca44a00dcca",
+      "remote_blob": "9cdf45605a3bc390aeb52c2208a25ca44a00dcca",
+      "expected_bytes": 5436,
+      "source_sha256": "8e0cbb042acd8a23d00d34a68b58d8357d0be1efd59f757ddd85523725d8a04c",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/smoothed-array-r1.json",
+      "expected_blob": "fff21461d5834644250aceaaefe192848e90a0d8",
+      "remote_blob": "fff21461d5834644250aceaaefe192848e90a0d8",
+      "expected_bytes": 2566,
+      "source_sha256": "a2af614b34fd48c9887d5fd24196ff2374bebe0ddd1bc4403fbf501cb8aae91e",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/smoothed-array-r1.log",
+      "expected_blob": "b340527d19eb9d03a13a26399ffaf40385672745",
+      "remote_blob": "b340527d19eb9d03a13a26399ffaf40385672745",
+      "expected_bytes": 4571,
+      "source_sha256": "4dd43f0744d2e15bbfc4ce3cc82399af93ba34a682a989f1d94ba7a184ee8918",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/smoothed-array-r2.json",
+      "expected_blob": "d8e8af416c391037d48665fabf1e3f9d69926f03",
+      "remote_blob": "d8e8af416c391037d48665fabf1e3f9d69926f03",
+      "expected_bytes": 2566,
+      "source_sha256": "e271d55fd220c73cfce9fd7cfdf4dacdb5354af2ad0cd7daa066d16f95fa252a",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/smoothed-array-r2.log",
+      "expected_blob": "5bcb2463200518e44bfb1397011e70ee8bb66e32",
+      "remote_blob": "5bcb2463200518e44bfb1397011e70ee8bb66e32",
+      "expected_bytes": 2910,
+      "source_sha256": "21d8d7630aac24b7ff9401fc79fe694f9348ba61a6114e1b587e24aa16075cfa",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/smoothed-array-strict.json",
+      "expected_blob": "34d9c3ac8885d2f06884ccc04a7dda09f8a37465",
+      "remote_blob": "34d9c3ac8885d2f06884ccc04a7dda09f8a37465",
+      "expected_bytes": 2566,
+      "source_sha256": "5b274991817e8ea69827fbf9a99b8da595a6413d9e62148eb74e1a8d12fc7155",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/smoothed-array-strict.log",
+      "expected_blob": "efff469bdc74b389d43fd63f881642ab560c266e",
+      "remote_blob": "efff469bdc74b389d43fd63f881642ab560c266e",
+      "expected_bytes": 2910,
+      "source_sha256": "a2637a45135249b9f9e0ce9177f4ef8d01f832912d68139b06d7618a65e3f0b8",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/smoothed-shape.json",
+      "expected_blob": "26d8fdf27cd3ac3d03533f01322d6aa63e233f8a",
+      "remote_blob": "26d8fdf27cd3ac3d03533f01322d6aa63e233f8a",
+      "expected_bytes": 2517,
+      "source_sha256": "8ad6e4f19b74631dff7ee8289f53a2c2bf6415cd4c594d6779db4b80951f0dbc",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/smoothed-shape.log",
+      "expected_blob": "9ac40815b5eb3231311f13f5bf27b405639de5dc",
+      "remote_blob": "9ac40815b5eb3231311f13f5bf27b405639de5dc",
+      "expected_bytes": 2758,
+      "source_sha256": "bb2e32b07c65e3f72b8a4f1796366bf5377f305690d65b571cc0e5087b8ee241",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/sync-main-336b.json",
+      "expected_blob": "8735bcf20b3ba6b19e901034bca352670992b2b6",
+      "remote_blob": "8735bcf20b3ba6b19e901034bca352670992b2b6",
+      "expected_bytes": 85040,
+      "source_sha256": "64e37c94b4048ac48668bf7c9b70c3fda68d832ff241e4360c6674cca7d79bfa",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/sync-main-490bb.json",
+      "expected_blob": "0c5462f39ef613d7e9287398cc0c3f220b6a7c75",
+      "remote_blob": "0c5462f39ef613d7e9287398cc0c3f220b6a7c75",
+      "expected_bytes": 79039,
+      "source_sha256": "ed490251ee5444151faadfaac32d7b4bc4be294ee02bf29df142e303e867f04f",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/sync-main-7c87.json",
+      "expected_blob": "853399042493033d7e0eb1d5f1892b8fb7c3875a",
+      "remote_blob": "853399042493033d7e0eb1d5f1892b8fb7c3875a",
+      "expected_bytes": 45443,
+      "source_sha256": "0c83dddce31f604ecbf878f6ae9fdbb0648843269efe788890960683b1252205",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/sync-main-84fb.json",
+      "expected_blob": "7def31ad7f86453a6028dd732ee31607fc3480c6",
+      "remote_blob": "7def31ad7f86453a6028dd732ee31607fc3480c6",
+      "expected_bytes": 67922,
+      "source_sha256": "2f2800ef6b49ee62bef170f11cf5d3ed0727ce3c4a96b6563fc3d6793bffb051",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/sync-main-a622.json",
+      "expected_blob": "c571821e0edddd36f5738ad95cb50d1d70da7a20",
+      "remote_blob": "c571821e0edddd36f5738ad95cb50d1d70da7a20",
+      "expected_bytes": 73493,
+      "source_sha256": "2c6ded9a83b78a7fd1e4afb4f3710ee8c526d59fe97db83b5c73945fa7b1a040",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/sync-main-ef570.json",
+      "expected_blob": "27a3b12dc83f1a9cafe88161a3d7db9d00cc8853",
+      "remote_blob": "27a3b12dc83f1a9cafe88161a3d7db9d00cc8853",
+      "expected_bytes": 22327,
+      "source_sha256": "23419ffaf4801688418dd2169d5f8b18940a05bd2a7e31b1a75e6fffdc7baa71",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/uniform-initial-chart-radius.log",
+      "expected_blob": "6bd03c5030d1e1df1d85dca92a3502d7ed971d63",
+      "remote_blob": "6bd03c5030d1e1df1d85dca92a3502d7ed971d63",
+      "expected_bytes": 2431,
+      "source_sha256": "e0bfe93cc812f33a00a6c1c309dc31aeb161a15a71ba426868dad8c84817d0c5",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/uniform-initial-graph.json",
+      "expected_blob": "cdaefd70e1015557670f02a66e592460ddeb187e",
+      "remote_blob": "cdaefd70e1015557670f02a66e592460ddeb187e",
+      "expected_bytes": 3331,
+      "source_sha256": "f83e4e395e6338adbbd0412bf976cae88297f44ec566d3ca1f9dbb7faba42a15",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/uniform-initial-graph.log",
+      "expected_blob": "c7a40c72da052af27a8f6493c9b481af29244597",
+      "remote_blob": "c7a40c72da052af27a8f6493c9b481af29244597",
+      "expected_bytes": 4148,
+      "source_sha256": "bf245ef8eedae6d0ef8ae35246ed30695c6fbec6438785da0014169070558ebf",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/uniform-initial-jets.json",
+      "expected_blob": "d0f4dfb4c1c1596a0ce403c288ddaf5586a7ae8a",
+      "remote_blob": "d0f4dfb4c1c1596a0ce403c288ddaf5586a7ae8a",
+      "expected_bytes": 2586,
+      "source_sha256": "844ddaf602412518c3326f5d8ae45bf666471f86675b2867c740da5bdbd0a054",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/uniform-initial-jets.log",
+      "expected_blob": "d5e2038c5f75ba5f3c34bebef57cfc8ce9690569",
+      "remote_blob": "d5e2038c5f75ba5f3c34bebef57cfc8ce9690569",
+      "expected_bytes": 6756,
+      "source_sha256": "673c6255f922bea9736925e90976cf47ff78e496ec14ec5c75bedeeba6bc75dd",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/uniform-initial-native-balls.log",
+      "expected_blob": "36bf836ebd3d8bc01340367533cea58bc5ee86b4",
+      "remote_blob": "36bf836ebd3d8bc01340367533cea58bc5ee86b4",
+      "expected_bytes": 3479,
+      "source_sha256": "84a5cdf5deccd9a7750de3e5f1b3b5ea6e2cc8ba5c526fb04e813f9f21d87ba9",
+      "content_equal": true,
+      "blob_equal": true,
+      "is_error": false
+    }
+  ]
+}

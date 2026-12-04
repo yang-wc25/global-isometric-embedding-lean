@@ -1,0 +1,24 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SHA256 de1fdd001ee3e3dbc5be489a4f950a3d9aee14f15d240efc7063578b8da756d7 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentProfileBudget.lean
+SHA256 2d530c80e2d95e4e8d3a38090fa3b2d15eed8fc6669b82b4cc954544ad17ad5f /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/tangent-profile-budget-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/tangent-profile-budget-consumer.lean"]
+'CriticalEmbedding.Installation.TangentProfileBudget.exists_uniform_sine_position_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentProfileBudget.exists_physical_sine_gram_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/tangent-profile-budget-consumer.lean:39:69: error: Application type mismatch: The argument
+  hy
+has type
+  y ∈ ball 0 1
+but is expected to have type
+  ‖y‖ < 1
+in the application
+  LT.lt.le hy
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/tangent-profile-budget-consumer.lean:28:81: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+exit 1

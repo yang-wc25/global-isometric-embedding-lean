@@ -1,0 +1,282 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.InitialShapeRadius"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T21:55:45.568952+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialShapeRadius.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:52:49: error: unsolved goals
+n N : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace (E n) M
+inst✝¹ : IsManifold 𝓘(ℝ, E n) ∞ M
+inst✝ : BoundarylessManifold 𝓘(ℝ, E n) M
+F : M → E N
+hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E N) ∞ F
+hi : ∀ (x : M), Function.Injective ⇑(mfderiv% F x)
+e : OpenPartialHomeomorph M (E n)
+he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M
+f : E n → E N := F ∘ ↑e.symm
+hf : ContDiffOn ℝ ∞ f e.target
+⊢ ¬?m.244 = ω
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:53:22: error: `simp` made no progress
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:48:58: error: unsolved goals
+n N : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace (E n) M
+inst✝¹ : IsManifold 𝓘(ℝ, E n) ∞ M
+inst✝ : BoundarylessManifold 𝓘(ℝ, E n) M
+F : M → E N
+hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E N) ∞ F
+hi : ∀ (x : M), Function.Injective ⇑(mfderiv% F x)
+e : OpenPartialHomeomorph M (E n)
+he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M
+f : E n → E N := F ∘ ↑e.symm
+hf : ContDiffOn ℝ ∞ f e.target
+⊢ ContDiffOn ℝ ∞ (chartSecondFormArray F e) e.target
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:79:2: error: 'change' tactic failed, pattern
+  (firstJetNormal (fderiv ℝ (nativePosition (F ∘ ↑e.symm) c s) y)).starProjection
+      (((fderiv ℝ (fderiv ℝ (nativePosition (F ∘ ↑e.symm) c s)) y) v) w) =
+    ?m.374
+is not definitionally equal to target
+  (((nativeSecondFormArray (nativePosition (F ∘ ↑e.symm) c s) y) v) w).ofLp i✝ =
+    (((↑s • chartSecondFormArray F e (c + ↑s • y)) v) w).ofLp i✝
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:109:51: error: Application type mismatch: The argument
+  ContDiffAt.smul contDiffAt_const contDiffAt_id
+has type
+  ContDiffAt ?m.480 ?m.485 ((fun x => ?m.461) • id) ?m.486
+but is expected to have type
+  ContDiffAt ℝ (↑j) (HSMul.hSMul ↑s) y
+in the application
+  ContDiffAt.add contDiffAt_const (ContDiffAt.smul contDiffAt_const contDiffAt_id)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:148:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormSMulClass ℝ (E n [×j]→L[ℝ] E n →L[ℝ] E n →L[ℝ] E N)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:129:71: error: unsolved goals
+n N : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace (E n) M
+inst✝¹ : IsManifold 𝓘(ℝ, E n) ∞ M
+inst✝ : BoundarylessManifold 𝓘(ℝ, E n) M
+F : M → E N
+hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E N) ∞ F
+hi : ∀ (x : M), Function.Injective ⇑(mfderiv% F x)
+e : OpenPartialHomeomorph M (E n)
+he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M
+K : Set (E n)
+hK : IsCompact K
+hKe : K ⊆ e.target
+μ ε : ℝ
+hμ : 0 < μ
+hε : 0 < ε
+J : ℕ
+C : ℕ → ℝ
+hC : ∀ (j : ℕ), 0 ≤ C j
+hbound : ∀ (j : ℕ), ∀ x ∈ K, ‖iteratedFDeriv ℝ j (chartSecondFormArray F e) x‖ ≤ C j
+B : ℝ := ∑ j ∈ Finset.range (J + 1), C j / μ
+hB : 0 ≤ B
+hBj : ∀ j ≤ J, C j / μ ≤ B
+s : { r // 0 < r }
+hs : ↑s ≤ min 1 (ε / (B + 1))
+c y : E n
+hy : c + ↑s • y ∈ K
+j : ℕ
+hj : j ≤ J
+hs1 : ↑s ≤ 1
+hsmall : ↑s * B ≤ ε
+hpow : ↑s ^ (j + 1) ≤ ↑s
+⊢ NormSMulClass ℝ (E n [×j]→L[ℝ] E n →L[ℝ] E n →L[ℝ] E N)
+'CriticalEmbedding.Installation.contDiffOn_chartSecondFormArray' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeSecondFormArray_eq_scaled' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.iteratedFDeriv_nativeSecondFormArray' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_initial_shape_radius' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_native_initial_shape_radius' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.InitialShapeRadius", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean", "source_blob": "a16b51b1dacf496f0b6c9acab2835b67ccc7cbd7", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialShapeRadius.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean"], "exit": 1, "seconds": 19.909}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.InitialShapeRadius"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T21:57:25.193058+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialShapeRadius.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:68:30: error: Type mismatch
+  ContinuousLinearMap.contDiff ?m.464
+has type
+  ContDiff ?m.455 ?m.463 ⇑?m.464
+but is expected to have type
+  ContDiff ℝ ∞ ⇑L
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:92:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    _a.starProjection (((fderiv ℝ (fderiv ℝ (nativePosition (F ∘ ↑e.symm) c s)) y) v) w) =
+      ((↑s • chartSecondFormArray F e (c + ↑s • y)) v) w
+Error: Application type mismatch: The argument
+  Submodule.instHasOrthogonalProjectionOrthogonal (↑(fderiv ℝ (nativePosition (F ∘ ↑e.symm) c s) y)).range
+has type
+  (↑(fderiv ℝ (nativePosition (F ∘ ↑e.symm) c s) y)).rangeᗮ.HasOrthogonalProjection
+but is expected to have type
+  _a.HasOrthogonalProjection
+in the application
+  @Submodule.starProjection ℝ (E N) Real.instRCLike (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.innerProductSpace fun x => ℝ) _a ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+n N : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace (E n) M
+inst✝¹ : IsManifold 𝓘(ℝ, E n) ∞ M
+inst✝ : BoundarylessManifold 𝓘(ℝ, E n) M
+F : M → E N
+hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E N) ∞ F
+e : OpenPartialHomeomorph M (E n)
+he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M
+c : E n
+s : { r // 0 < r }
+y : E n
+hy : c + ↑s • y ∈ e.target
+hf : ContDiffAt ℝ 2 (F ∘ ↑e.symm) (c + ↑s • y)
+hnormal : firstJetNormal (fderiv ℝ (nativePosition (F ∘ ↑e.symm) c s) y) = normalSpace F (↑e.symm (c + ↑s • y))
+v w : E n
+⊢ (firstJetNormal (fderiv ℝ (nativePosition (F ∘ ↑e.symm) c s) y)).starProjection
+      (((fderiv ℝ (fderiv ℝ (nativePosition (F ∘ ↑e.symm) c s)) y) v) w) =
+    ((↑s • chartSecondFormArray F e (c + ↑s • y)) v) w
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:120:25: error: Application type mismatch: The argument
+  ContDiffAt.smul contDiffAt_const contDiffAt_id
+has type
+  ContDiffAt ?m.465 ?m.470 ((fun x => ?m.446) • id) ?m.471
+but is expected to have type
+  ContDiffAt ℝ (↑j) (HSMul.hSMul ↑s) y
+in the application
+  ContDiffAt.add contDiffAt_const (ContDiffAt.smul contDiffAt_const contDiffAt_id)
+'CriticalEmbedding.Installation.contDiffOn_chartSecondFormArray' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeSecondFormArray_eq_scaled' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.iteratedFDeriv_nativeSecondFormArray' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_initial_shape_radius' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_native_initial_shape_radius' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.InitialShapeRadius", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean", "source_blob": "6d274eb1deb18f210d61290ab53f39fb29b74b89", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialShapeRadius.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean"], "exit": 1, "seconds": 22.718}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.InitialShapeRadius"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T21:58:41.531382+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialShapeRadius.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:75:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Installation.nativeSecondFormArray_eq_scaled`:
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+  [BoundarylessManifold 𝓘(ℝ, E n) M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, E n) ∞ M] [BoundarylessManifold 𝓘(ℝ, E n) M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:98:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:133:8: error: (kernel) unknown constant 'CriticalEmbedding.Installation.iteratedFDeriv_nativeSecondFormArray'
+'CriticalEmbedding.Installation.contDiffOn_chartSecondFormArray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeSecondFormArray_eq_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.iteratedFDeriv_nativeSecondFormArray' does not depend on any axioms
+'CriticalEmbedding.Installation.exists_native_initial_shape_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exists_native_initial_shape_radius]
+'CriticalEmbedding.Installation.exists_finite_native_initial_shape_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exists_native_initial_shape_radius]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.InitialShapeRadius", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean", "source_blob": "c80616875c90eca128e1b05cc2a054343f24ece2", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialShapeRadius.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean"], "exit": 1, "seconds": 33.798}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.InitialShapeRadius"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T21:59:45.129115+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialShapeRadius.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean:130:10: error: failed to synthesize
+  MulAction ℝ (E n [×j]→L[ℝ] E n →L[ℝ] E n →L[ℝ] E N)
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (160000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'CriticalEmbedding.Installation.contDiffOn_chartSecondFormArray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeSecondFormArray_eq_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.iteratedFDeriv_nativeSecondFormArray' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_initial_shape_radius' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_native_initial_shape_radius' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.InitialShapeRadius", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean", "source_blob": "c5af9d871fc65569d7e4a502952d66a52c5f07e5", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialShapeRadius.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean"], "exit": 1, "seconds": 36.083}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.InitialShapeRadius"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:01:30.538110+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialShapeRadius.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean"]
+'CriticalEmbedding.Installation.contDiffOn_chartSecondFormArray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeSecondFormArray_eq_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.iteratedFDeriv_nativeSecondFormArray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_initial_shape_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_native_initial_shape_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.InitialShapeRadius", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean", "source_blob": "cf0ceb413ae3766f8d357873b901fb4c843efab4", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialShapeRadius.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialShapeRadius.lean"], "exit": 0, "seconds": 16.381}

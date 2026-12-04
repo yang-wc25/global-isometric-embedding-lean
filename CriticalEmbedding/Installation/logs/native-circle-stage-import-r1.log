@@ -1,0 +1,72 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean
+SHA256 1a99362328f170a01c091548a5b44e2da5c2e8c9ba23940d96554d31d2e76399 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-stage-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-stage-consumer.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-stage-consumer.lean:26:40: error: unsolved goals
+L : D →L[ℝ] V
+k : D →L[ℝ] ℝ
+e p : V
+μ : ℝ
+x v w : D
+hee : inner ℝ e e = 1
+hpp : inner ℝ p p = 1
+hep : inner ℝ e p = 0
+hne : e ∈ (↑L).rangeᗮ
+hnp : p ∈ (↑L).rangeᗮ
+Z : D → V := circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) μ
+h :
+  have Z := circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) μ;
+  have A := NativeCircleStage.principal (fun x => 1) (⇑k) (fun x => e) (fun x => p) x;
+  have S := remainder (fun x => 1) (⇑k) (fun x => e) (fun x => p) x;
+  have H := oldProjected (⇑L) x v w;
+  coordinateGram (⇑L + Z) x v w - coordinateGram (⇑L) x v w -
+      μ ^ 2 * 1 ^ 2 * (fderiv ℝ (⇑k) x) v * (fderiv ℝ (⇑k) x) w =
+    2 * μ * 1 * (Real.cos (k x) * inner ℝ H e + Real.sin (k x) * inner ℝ H p) +
+      μ ^ 2 * (inner ℝ (A v + S v) (A w + S w) - inner ℝ (A v) (A w))
+⊢ ((fderiv ℝ (fderiv ℝ ⇑L) x) v) w - (↑L).range.starProjection (((fderiv ℝ (fderiv ℝ ⇑L) x) v) w) = 0
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-stage-consumer.lean:30:17: error(lean.unknownIdentifier): Unknown identifier `zero_inner`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-stage-consumer.lean:32:23: error: Application type mismatch: The argument
+  h
+has type
+  coordinateGram (⇑L + circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) μ) x v w - coordinateGram (⇑L) x v w -
+      μ ^ 2 * k v * k w =
+    2 * μ * (Real.cos (k x) * inner ℝ 0 e + Real.sin (k x) * inner ℝ 0 p)
+but is expected to have type
+  coordinateGram (⇑L + Z) x v w - coordinateGram (⇑L) x v w - μ ^ 2 * k v * k w = 0
+in the application
+  sub_eq_zero.mp h
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-stage-consumer.lean:44:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  (fderiv ℝ (circlePosition (fun y => k c + ↑s * k y) (nativePhase (fun x => 0) c s) (fun x => e) (fun x => p) μ) x) v =
+    -(μ • remainder (fun y => k c + ↑s * k y) (nativePhase (fun x => 0) c s) (fun x => e) (fun x => p) x v)
+but is expected to have type
+  (fderiv ℝ (circlePosition a θ (fun x => e) (fun x => p) μ) x) v = -(μ • remainder a θ (fun x => e) (fun x => p) x v)
+'CriticalEmbedding.Installation.NativeCircleStage.circlePosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.circle_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.velocity_at_native_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.oldProjected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.purchased_square_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.circle_metric_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.previous_scale_pullback_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.physical_circle_metric_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 1

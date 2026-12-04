@@ -1,0 +1,98 @@
+2026-12-04 22:19:31.400369+00:00 waiting
+2026-12-04 22:20:41.847933+00:00 acquired
+producer source sha256 d812f09361db5e1574f3e58c5e1d0af9f82cbdaa279a8de9dafc494757016247
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.InitialTangentBounds
+import CriticalEmbedding.Installation.TangentProfileBudget
+
+set_option autoImplicit false
+noncomputable section
+
+open Filter Set GlobalEmbedding.Paper
+open scoped ContDiff Topology
+
+namespace CriticalEmbedding.Installation.TangentBoundsAudit
+
+open FirstJetClass NormalStrain TangentGramJets TangentPrimitive DonorGramJets
+open InitialTangentBounds TangentProfileBudget
+
+variable {n N : ℕ}
+local notation "X" => EuclideanSpace ℝ (Fin n)
+local notation "V" => EuclideanSpace ℝ (Fin N)
+
+theorem coincident_profile (P : X → V) (ξ : X → StrongDual ℝ X) (θ : X → ℝ)
+    (x v w : X) {μ : ℝ} (hμ : 0 < μ) (hP : ContDiffAt ℝ 2 P x)
+    (hξ : DifferentiableAt ℝ ξ x) (hθ : DifferentiableAt ℝ θ x)
+    (hi : Function.Injective (fderiv ℝ P x)) :
+    let Y := sinePosition P ξ θ
+    (coordinateGram ((P + μ • Y) + μ^2 • Y) x v w - coordinateGram (P + μ • Y) x v w) / μ^2 =
+      Real.cos (θ x) * (fderiv ℝ θ x v * ξ x w + fderiv ℝ θ x w * ξ x v) +
+        slowStrain P ξ θ x v w + (2*μ+μ^2)*coordinateGram Y x v w := by
+  intro Y
+  have hY : DifferentiableAt ℝ Y x := hθ.sin.smul (coefficient_differentiableAt P ξ x hP hξ hi)
+  have h := full_divided_metric_increment P Y ξ θ hμ x v w hP hY hξ hθ hi
+  change _ = _ + inner ℝ v (dividedChange Y Y μ x w) at h
+  rw [h, dividedChange_eq _ _ hμ.ne' x hY hY]
+  simp only [smul_apply, add_apply, inner_add_right, real_inner_smul_right]
+  change _ + (μ * (_ + _) + μ^2 * _) = _ + (2*μ+μ^2)*coordinateGram Y x v w
+  rw [← gramOperator_pair Y x v w]
+  change _ + (μ * (inner ℝ v (gramOperator Y x w) + inner ℝ v (gramOperator Y x w)) +
+    μ^2 * inner ℝ v (gramOperator Y x w)) = _
+  ring
+
+set_option maxHeartbeats 650000 in
+theorem physical_profile_and_full_metric (J : ℕ) (φ : X → ℝ) {K Ω : Set X}
+    (hK : IsCompact K) (hΩ : IsOpen Ω) (hKΩ : K ⊆ Ω) (hφ : ContDiffOn ℝ ∞ φ Ω)
+    (B a M R A : ℝ) (ha : 0 < a) (hM : 0 ≤ M) (hR : 0 ≤ R) (hA : 0 ≤ A) :
+    ∃ H ≥ 0, ∀ (angle : ℝ) (c : X) (s : {t : ℝ // 0 < t}), (s : ℝ) ≤ 1 →
+      ∀ (P : X → V) (p : X → StrongDual ℝ X) (U : Set X), IsOpen U →
+      ContDiffOn ℝ ∞ P Ω → ContDiffOn ℝ ∞ p Ω → (∀ y ∈ U, c + (s : ℝ) • y ∈ K) →
+      (∀ y ∈ U, fderiv ℝ P (c + (s : ℝ) • y) ∈ firstJets B a) →
+      (∀ j ≤ J+1, ∀ y ∈ U, (s : ℝ)^j * ‖iteratedFDeriv ℝ j (fderiv ℝ P) (c + (s : ℝ) • y)‖ ≤ M) →
+      (∀ j ≤ J+1, ∀ y ∈ U, (s : ℝ)^j * ‖iteratedFDeriv ℝ j p (c + (s : ℝ) • y)‖ ≤ R) →
+      let Pₙ := nativePosition P c s
+      let ξ := fun y => p (c + (s : ℝ) • y)
+      let θ := fun y => angle + nativePhase φ c s y
+      let Y := sinePosition Pₙ ξ θ
+      ∀ (Z : X → V), WeightedJetBound (J+1) nativeScale U Z A →
+      ∀ μ > 0, ∀ x ∈ U, DifferentiableAt ℝ Z x → ∀ v w : X, ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+      ∀ d L C : ℝ, ‖fderiv ℝ ξ x‖ ≤ d*L →
+      ‖(LinearMap.range (fderiv ℝ Pₙ x).toLinearMap).starProjection
+        (fderiv ℝ (fderiv ℝ Pₙ) x v w)‖ ≤ d*C →
+      |(coordinateGram ((Pₙ + μ • Z) + μ^2 • Y) x v w - coordinateGram (Pₙ + μ • Z) x v w) / μ^2 -
+        Real.cos (θ x) * (fderiv ℝ θ x v * ξ x w + fderiv ℝ θ x w * ξ x v)| ≤
+        d * (2 * (L + C * (R/a))) + μ * (2*A*H) + μ^2 * H^2 := by
+  obtain ⟨H, hH, _, _, hpick⟩ := exists_physical_sine_gram_budget (N := N) J φ hK hΩ hKΩ hφ
+    B a M R A ha hM hR hA
+  refine ⟨H, hH, ?_⟩
+  intro angle c s hs P p U hU hP hp hbuf hclass hAjet hpjet Pₙ ξ θ Y Z hZjets μ hμ x hx hZ v w hv hw d L C hDξ hconn
+  have hY := hpick angle c s hs P p U hU hP hp hbuf hclass hAjet hpjet
+  let point := fun y : X => c + (s : ℝ) • y
+  have hpoint : ContDiff ℝ ∞ point := by dsimp [point]; fun_prop
+  have hmap : MapsTo point U Ω := fun y hy => hKΩ (hbuf y hy)
+  have hPP : ContDiffOn ℝ ∞ Pₙ U :=
+    ((hP.comp hpoint.contDiffOn hmap).sub (contDiffOn_const (c := P c))).const_smul ((s : ℝ)⁻¹)
+  have hξ : ContDiffOn ℝ ∞ ξ U := hp.comp hpoint.contDiffOn hmap
+  have hθ : ContDiffOn ℝ ∞ θ U := contDiffOn_const.add ((hφ.comp hpoint.contDiffOn hmap).const_smul ((s : ℝ)⁻¹))
+  have hT : fderiv ℝ Pₙ x ∈ firstJets B a := by
+    rw [show fderiv ℝ Pₙ x = fderiv ℝ P (point x) from fderiv_nativePosition P c s x
+      ((hP.contDiffAt (hΩ.mem_nhds (hmap hx))).differentiableAt (by simp))]
+    exact hclass x hx
+  have hp0 : ‖ξ x‖ ≤ R := by
+    simpa [ξ, norm_iteratedFDeriv_zero] using hpjet 0 (by omega) x hx
+  exact full_divided_remainder_of_profile_bounds a R L C A H ha Pₙ Z ξ θ U J hZjets hY.2.1 hμ
+    x v w hx hv hw ((hPP.contDiffAt (hU.mem_nhds hx)).of_le (by simp)) hZ
+    ((hξ.contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp))
+    ((hθ.contDiffAt (hU.mem_nhds hx)).differentiableAt (by simp)) hT hp0 hDξ hconn
+
+#print axioms coincident_profile
+#print axioms physical_profile_and_full_metric
+end CriticalEmbedding.Installation.TangentBoundsAudit
+'CriticalEmbedding.Installation.TangentBoundsAudit.coincident_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentBoundsAudit.physical_profile_and_full_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 0

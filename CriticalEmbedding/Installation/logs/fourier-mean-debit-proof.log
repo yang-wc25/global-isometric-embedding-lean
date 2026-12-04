@@ -1,0 +1,174 @@
+Formal zero-character debit of a finite real Fourier wave and its actual twice-primitive
+Direct reuse of Apache-2.0 Mathlib: Finsupp.single, Finsupp.lsum_single, Finsupp.linearCombination_single, Real.cos_add/sub and sin_add/sub, HasDerivAt.fun_sum/smul_const and inner-product finite-sum distributivity. The full product-to-sum polynomial and its real evaluation are both proved, with no material orbit averaging.
+Related published CriticalEmbedding.Stress.fourHarmonicColumn_hasDerivAt and CriticalEmbedding.Stress.fourHarmonic_energy_coordinates in the module CriticalEmbedding.Stress.FourHarmonicReadings concern the column and its independence. Neither supplies the zero-character extraction. The export PlanarOrbitFourier studies continuous orbit convolution and is not an imported premise. The pinned export tree has THIRD_PARTY notices and no root LICENSE file. Neither comparison is imported or copied. Git blob receipts below identify both sources.
+In a real Hilbert target the actual second derivative equals the four-mode acceleration. The velocity polynomial realizes its squared norm, with formal energy 1/2 sum_a (norm A_a squared + norm B_a squared)/a squared. Coincident, opposite and zero frequency pairs survive the exact general identity; separation is an explicit premise only in the diagonal corollary.
+The common-axis identity explicitly expands the square of the sum of the sites into all ordered site pairs. Independent tests consume mixed repeated/opposite/DC rows (mean 19/2), a constant physical sample versus a positive formal mean, all four active acceleration coefficients (energy 45/8), and overlapping sites with different tangent arguments (debit 27).
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD LICENSE
+100644 blob 8dada3edaf50dbc082c9a125058f25def75e625a	LICENSE
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean
+100644 blob b2f10b42abe6248a281a8479a270c323730b38d6	Mathlib/LinearAlgebra/Finsupp/LinearCombination.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/LinearAlgebra/Finsupp/LSum.lean
+100644 blob 7202a99b4cb0898079bf868a6a2e12d80b62abb9	Mathlib/LinearAlgebra/Finsupp/LSum.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Data/Finsupp/Defs.lean
+100644 blob a385b72d9643d5f42574c9475378bb901c4e68ff	Mathlib/Data/Finsupp/Defs.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Analysis/InnerProductSpace/Basic.lean
+100644 blob 09d06e9147bd79a1edd6ee7cfc2b8a6ef9a68770	Mathlib/Analysis/InnerProductSpace/Basic.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean
+100644 blob 38e6bf74c9c9aef6c21f79a4a5f83fb8781556d1	Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Analysis/SpecialFunctions/Trigonometric/Deriv.lean
+100644 blob fd3ed3cdf51891851228c19f493fa2d088f0697a	Mathlib/Analysis/SpecialFunctions/Trigonometric/Deriv.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Analysis/Calculus/Deriv/Add.lean
+100644 blob b1150cfcf54801bb39462fba066219824afd062f	Mathlib/Analysis/Calculus/Deriv/Add.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Analysis/Calculus/Deriv/Mul.lean
+100644 blob 40faa742a337d66ca4d56a9083b411290333584c	Mathlib/Analysis/Calculus/Deriv/Mul.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Foundations/GlobalEmbedding/Paper/PlanarOrbitFourier.lean
+100644 blob b37d11405d6d259b5546f0ec3a11be1f97e28fda	src/Foundations/GlobalEmbedding/Paper/PlanarOrbitFourier.lean
+exit 0
+$ git hash-object CriticalEmbedding/Stress/FourHarmonicReadings.lean
+790b4be8f8963e405daef373a9ab79daf9d14508
+exit 0
+$ git hash-object CriticalEmbedding/Installation/FourierMeanDebit.lean
+9fd1edcd504823fe47f61255fdf2e71530e31ff2
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourierMeanDebit.olean CriticalEmbedding/Installation/FourierMeanDebit.lean
+'CriticalEmbedding.Installation.trigWave_eq_coefficient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.trigRealize_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.formalTrigMean_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.formalTrigMean_gram_of_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.formalTrigMean_gram_injective_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.formalTrigMean_gram_integer_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.formalTrigMean_coefficients_of_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.harmonicWave_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.harmonicPrimitive_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.harmonicPrimitiveVelocity_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.harmonicWave_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.harmonicPrimitive_velocity_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.fourModePrimitive_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.sharedAxis_site_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.sharedAxis_zeroCharacter_debit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.FourierMeanDebit
+
+noncomputable section
+open scoped BigOperators InnerProductSpace
+open CriticalEmbedding.Installation
+
+-- The same, opposite and zero rows all occur. The physical wave is 3 - sin θ.
+-- Pairing the four labelled summands against themselves gives 9 + 1/2.
+example :
+    let k : Fin 4 → ℤ := ![1,1,-1,0]
+    let A : Fin 4 → ℝ := ![0,0,0,3]
+    let B : Fin 4 → ℝ := ![1,2,4,5]
+    formalTrigMean (trigGramCoefficients Finset.univ k A B A B) = 19/2 := by
+  classical
+  intro k A B
+  rw [formalTrigMean_gram]
+  norm_num [k,A,B,Fin.sum_univ_four,Real.inner_apply]
+
+-- The formal mean is positive even when the chosen physical angular reading
+-- is constant at zero, where this particular sine wave vanishes.
+example :
+    let S : Finset Unit := {()}
+    let k : Unit → ℤ := fun _ => 1
+    let C := trigGramCoefficients S k (fun _ => (0:ℝ)) (fun _ => 1) (fun _ => 0) (fun _ => 1)
+    formalTrigMean C = (1/2:ℝ) ∧ trigRealize (0 : ℤ →+ ℝ) C = 0 := by
+  classical
+  intro S k C
+  constructor
+  · norm_num [C,formalTrigMean_gram,S,k,Real.inner_apply]
+  · norm_num [C,trigRealize_gram,trigWave,S,k,Real.inner_apply]
+
+-- Independent four-mode acceleration, both frequencies active and all four
+-- coefficients nonzero. Its acceleration at zero is four and its energy is 45/8.
+example :
+    let k := fun i : Fin 2 => (i.val : ℤ)+1
+    let A : Fin 2 → ℝ := ![1,3]
+    let B : Fin 2 → ℝ := ![2,4]
+    let U := fun i => -((k i : ℝ)⁻¹) • B i
+    let W := fun i => ((k i : ℝ)⁻¹) • A i
+    deriv (deriv (harmonicPrimitive Finset.univ k A B)) 0 = 4 ∧
+      formalTrigMean (trigGramCoefficients Finset.univ k U W U W) = 45/8 := by
+  intro k A B U W
+  obtain ⟨_, _, _, hacc, henergy⟩ := fourModePrimitive_debit A B
+  constructor
+  · have h := hacc 0
+    norm_num [A,B,trigWave,Fin.sum_univ_two] at h
+    exact h
+  · convert henergy using 1
+    norm_num [A,B,k,Fin.sum_univ_two,Real.norm_eq_abs]
+
+-- Two active sites on a single axis add as 1+2. The two tangent arguments
+-- are deliberately different. Despite there being just one frequency the
+-- site cross terms produce the factor 9 in the resulting 27.
+example :
+    let χ : Fin 2 → ℝ := ![1,2]
+    let z := ∑ i, χ i
+    let b := fun (x : ℝ) (_ : Unit) => -(1*z*1*x)
+    formalTrigMean (trigGramCoefficients ({()} : Finset Unit) (fun _ => (1:ℤ))
+      (fun _ => (0:ℝ)) (b 2) (fun _ => 0) (b 3)) = 27 := by
+  intro χ z b
+  have h := sharedAxis_zeroCharacter_debit Finset.univ χ ({()} : Finset Unit) (fun _ => (1:ℤ))
+    1 (fun _ => 1) (fun _ => ContinuousLinearMap.id ℝ ℝ) 2 3
+    (fun _ _ _ _ _ => Subsingleton.elim _ _) (by intro i _ j _; norm_num)
+  convert h.1 using 1 <;> norm_num [b, z, χ, Fin.sum_univ_two]
+
+#print axioms trigRealize_gram
+#print axioms formalTrigMean_gram
+#print axioms formalTrigMean_gram_integer_row
+#print axioms harmonicPrimitive_velocity_gram
+#print axioms fourModePrimitive_debit
+#print axioms sharedAxis_site_velocity
+#print axioms sharedAxis_zeroCharacter_debit
+-- stdin ends
+'CriticalEmbedding.Installation.trigRealize_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.formalTrigMean_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.formalTrigMean_gram_integer_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.harmonicPrimitive_velocity_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.fourModePrimitive_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.sharedAxis_site_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.sharedAxis_zeroCharacter_debit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

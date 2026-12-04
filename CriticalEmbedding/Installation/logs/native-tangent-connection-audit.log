@@ -1,0 +1,676 @@
+2026-12-04 22:25:02.751935+00:00 waiting
+2026-12-04 22:25:02.752012+00:00 acquired
+producer source sha256 88ce3a997a5931adfb29da2b2d2aff52ba6d3a08dfc7089a5b6c6fa881c28b0a
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.NativeTangentConnection
+
+set_option autoImplicit false
+noncomputable section
+open Bundle Manifold Topology Set GlobalEmbedding.Paper
+open scoped ContDiff Manifold
+namespace CriticalEmbedding.Installation.NativeConnectionAudit
+open NativeTangentConnection FirstJetClass TangentPrimitive
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+set_option synthInstance.maxHeartbeats 160000 in
+theorem constant_covector_old_connection (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let d := fun x y : M => (riemannianEDist 𝓘(ℝ, E n) x y).toReal
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M) (cb db : ℝ),
+      0 < δ ∧ 0 < cb ∧ 0 < db ∧
+      (∀ x v w, g'.inner x v w = g.inner x v w - δ^2 * inducedMetric (I := 𝓘(ℝ,E n)) b x v w) ∧
+    ∃ (t : Finset M) (chartFor : M → t) (r B a : ℝ), 0 < r ∧ 0 < B ∧ 0 < a ∧
+      ∀ f : M → E (2*n-1), Reference.Draft.c1Realizes g' f →
+        Reference.Draft.approximationContract g' f → ∀ L : ℝ, 0 ≤ L →
+      ∃ A₀ C : ℝ, 0 < A₀ ∧ 0 < C ∧
+        ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A : ℝ),
+        0 < A → A < A₀ → L*A^2 ≤ 1/4 → Phase1.IsSmoothSymmetricTensor (H A) →
+        (∀ x v, |H A x v v| ≤ L*A^2*g'.inner x v v) →
+        ∀ μ ε : ℝ, 0 < μ → 0 < ε → ∃ η > (0:ℝ), η ≤ 1/4 ∧ ∃ u : M → E (2*n-1),
+          (∀ x, ‖u x-f x‖ ≤ C*A) ∧
+          let F := initialCriticalGraph hn δ u b
+          IsEmbedding F ∧ Reference.Draft.heightMargins F d cb db ∧
+          (∀ x v w, originalResidual g F x v w = g'.inner x v w -
+            inducedMetric (I := 𝓘(ℝ,E n)) u x v w) ∧
+          (∀ x v, v ≠ 0 → let err := originalResidual g F x v v - H A x v v
+            0 < err ∧ err < η*g'.inner x v v ∧ err < η*g.inner x v v) ∧
+          ∃ s₀ > (0 : ℝ), s₀ ≤ r ∧ ∀ x : M,
+            let e := chartAt (E n) ((chartFor x : t) : M)
+            ∀ R : ℝ, ∀ hR : 0 < R, R ≤ s₀ → ∀ τ : ℝ, ∀ hτ : 0 < τ, τ ≤ 1 →
+            let s : {v : ℝ // 0 < v} := ⟨R*τ, mul_pos hR hτ⟩
+            let P := nativePosition (F ∘ (e.symm : E n → M)) (e x) s
+            ∀ y : E n, ‖y‖ ≤ 1 →
+              let z := e x + (s : ℝ) • y
+              fderiv ℝ P y ∈ firstJets B a ∧
+              ‖(μ^2)⁻¹ • initialSlowDefectCoordinates g (H A) F e z‖ ≤ ε ∧
+              ∀ (q : StrongDual ℝ (E n)) (v w : E n), ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+                |inner ℝ (fderiv ℝ (fderiv ℝ P) y v w) (dualTangentLift (fderiv ℝ P y) q)| ≤
+                  τ*(A*ε*(‖q‖/a)) := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro d
+  obtain ⟨b, δ, g', cb, db, hδ, hcb, hdb, hbase, t, chartFor, r, B, a, hr, hB, ha, hH2⟩ :=
+    exists_initial_graph_slow_tangent_strain hn g
+  refine ⟨b, δ, g', cb, db, hδ, hcb, hdb, hbase, t, chartFor, r, B, a, hr, hB, ha, ?_⟩
+  intro f hf hcontract L hL
+  obtain ⟨A₀, C, hA₀, hC, hpick⟩ := hH2 f hf hcontract L hL
+  refine ⟨A₀, C, hA₀, hC, ?_⟩
+  intro H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  obtain ⟨η, hη, hηq, u, hclose, hemb, hmargins, hres, herr, s₀, hs₀, hle, hall⟩ :=
+    hpick H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  refine ⟨η, hη, hηq, u, hclose, hemb, hmargins, hres, herr, s₀, hs₀, hle, ?_⟩
+  intro x e R hR hRsmall τ hτ hτ1 s P y hy z
+  obtain ⟨hjet, hdefect, hslow⟩ := hall x R hR hRsmall τ hτ hτ1 y hy
+  refine ⟨hjet, hdefect, ?_⟩
+  intro q v w hv hw
+  have hh := hslow (fun _ => q) (fun _ => Real.pi/2) v w hv hw
+  simp only [slowStrain, sinePosition, coefficient, fderiv_const, ContinuousLinearMap.zero_apply,
+    Real.sin_pi_div_two, one_smul, add_zero, one_mul, zero_sub, abs_neg, abs_mul,
+    norm_zero, mul_zero, zero_add, abs_of_pos (by norm_num : (0:ℝ)<2)] at hh
+  change _ ≤ _ at hh
+  linarith
+#print axioms constant_covector_old_connection
+end CriticalEmbedding.Installation.NativeConnectionAudit
+<stdin>:62:66: error: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+<stdin>:66:2: error: linarith failed to find a contradiction
+n : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : CompactSpace M
+inst✝¹ : ChartedSpace (E n) M
+inst✝ : IsManifold 𝓘(ℝ, E n) ∞ M
+hn : 7 ≤ n
+g : Reference.Draft.Metric n M
+this : RiemannianBundle (TangentSpace 𝓘(ℝ, E n)) := { g := ContMDiffRiemannianMetric.toRiemannianMetric g }
+d : M → M → ℝ := fun x y => (riemannianEDist 𝓘(ℝ, E n) x y).toReal
+b : M → E (2 * n + 1)
+δ : ℝ
+g' : Reference.Draft.Metric n M
+cb db : ℝ
+hδ : 0 < δ
+hcb : 0 < cb
+hdb : 0 < db
+hbase :
+  ∀ (x : M) (v w : TangentSpace 𝓘(ℝ, E n) x), ((g'.inner x) v) w = ((g.inner x) v) w - δ ^ 2 * ((inducedMetric b x) v) w
+t : Finset M
+chartFor : M → ↥t
+r B a : ℝ
+hr : 0 < r
+hB : 0 < B
+ha : 0 < a
+hH2 :
+  ∀ (f : M → E (2 * n - 1)),
+    Reference.Draft.c1Realizes g' f →
+      Reference.Draft.approximationContract g' f →
+        ∀ (L : ℝ),
+          0 ≤ L →
+            ∃ A₀ C,
+              0 < A₀ ∧
+                0 < C ∧
+                  ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A : ℝ),
+                    0 < A →
+                      A < A₀ →
+                        L * A ^ 2 ≤ 1 / 4 →
+                          Phase1.IsSmoothSymmetricTensor (H A) →
+                            (∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x),
+                                |((H A x) v) v| ≤ L * A ^ 2 * ((g'.inner x) v) v) →
+                              ∀ (μ ε : ℝ),
+                                0 < μ →
+                                  0 < ε →
+                                    ∃ η > 0,
+                                      η ≤ 1 / 4 ∧
+                                        ∃ u,
+                                          (∀ (x : M), ‖u x - f x‖ ≤ C * A) ∧
+                                            have F := initialCriticalGraph hn δ u b;
+                                            IsEmbedding F ∧
+                                              Reference.Draft.heightMargins F
+                                                  (fun x y => (riemannianEDist 𝓘(ℝ, E n) x y).toReal) cb db ∧
+                                                (∀ (x : M) (v w : TangentSpace 𝓘(ℝ, E n) x),
+                                                    ((originalResidual g F x) v) w =
+                                                      ((g'.inner x) v) w - ((inducedMetric u x) v) w) ∧
+                                                  (∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x),
+                                                      v ≠ 0 →
+                                                        have err := ((originalResidual g F x) v) v - ((H A x) v) v;
+                                                        0 < err ∧
+                                                          err < η * ((g'.inner x) v) v ∧ err < η * ((g.inner x) v) v) ∧
+                                                    ∃ s₀ > 0,
+                                                      s₀ ≤ r ∧
+                                                        ∀ (x : M),
+                                                          have e := chartAt (E n) ↑(chartFor x);
+                                                          ∀ (R : ℝ) (hR : 0 < R),
+                                                            R ≤ s₀ →
+                                                              ∀ (τ : ℝ) (hτ : 0 < τ),
+                                                                τ ≤ 1 →
+                                                                  have s := ⟨R * τ, ⋯⟩;
+                                                                  have P := nativePosition (F ∘ ↑e.symm) (↑e x) s;
+                                                                  ∀ (y : E n),
+                                                                    ‖y‖ ≤ 1 →
+                                                                      have z := ↑e x + ↑s • y;
+                                                                      fderiv ℝ P y ∈ firstJets B a ∧
+                                                                        ‖(μ ^ 2)⁻¹ •
+                                                                                initialSlowDefectCoordinates g (H A) F e
+                                                                                  z‖ ≤
+                                                                            ε ∧
+                                                                          ∀ (p : E n → StrongDual ℝ (E n)) (θ : E n → ℝ)
+                                                                            (v w : E n), ⋯ → ⋯
+f : M → E (2 * n - 1)
+hf : Reference.Draft.c1Realizes g' f
+hcontract : Reference.Draft.approximationContract g' f
+L : ℝ
+hL : 0 ≤ L
+A₀ C : ℝ
+hA₀ : 0 < A₀
+hC : 0 < C
+hpick :
+  ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A : ℝ),
+    0 < A →
+      A < A₀ →
+        L * A ^ 2 ≤ 1 / 4 →
+          Phase1.IsSmoothSymmetricTensor (H A) →
+            (∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x), |((H A x) v) v| ≤ L * A ^ 2 * ((g'.inner x) v) v) →
+              ∀ (μ ε : ℝ),
+                0 < μ →
+                  0 < ε →
+                    ∃ η > 0,
+                      η ≤ 1 / 4 ∧
+                        ∃ u,
+                          (∀ (x : M), ‖u x - f x‖ ≤ C * A) ∧
+                            have F := initialCriticalGraph hn δ u b;
+                            IsEmbedding F ∧
+                              Reference.Draft.heightMargins F (fun x y => (riemannianEDist 𝓘(ℝ, E n) x y).toReal) cb
+                                  db ∧
+                                (∀ (x : M) (v w : TangentSpace 𝓘(ℝ, E n) x),
+                                    ((originalResidual g F x) v) w = ((g'.inner x) v) w - ((inducedMetric u x) v) w) ∧
+                                  (∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x),
+                                      v ≠ 0 →
+                                        have err := ((originalResidual g F x) v) v - ((H A x) v) v;
+                                        0 < err ∧ err < η * ((g'.inner x) v) v ∧ err < η * ((g.inner x) v) v) ∧
+                                    ∃ s₀ > 0,
+                                      s₀ ≤ r ∧
+                                        ∀ (x : M),
+                                          have e := chartAt (E n) ↑(chartFor x);
+                                          ∀ (R : ℝ) (hR : 0 < R),
+                                            R ≤ s₀ →
+                                              ∀ (τ : ℝ) (hτ : 0 < τ),
+                                                τ ≤ 1 →
+                                                  have s := ⟨R * τ, ⋯⟩;
+                                                  have P := nativePosition (F ∘ ↑e.symm) (↑e x) s;
+                                                  ∀ (y : E n),
+                                                    ‖y‖ ≤ 1 →
+                                                      have z := ↑e x + ↑s • y;
+                                                      fderiv ℝ P y ∈ firstJets B a ∧
+                                                        ‖(μ ^ 2)⁻¹ • initialSlowDefectCoordinates g (H A) F e z‖ ≤ ε ∧
+                                                          ∀ (p : E n → StrongDual ℝ (E n)) (θ : E n → ℝ) (v w : E n),
+                                                            ‖v‖ ≤ 1 →
+                                                              ‖w‖ ≤ 1 →
+                                                                |slowStrain P (fun q => p (↑e x + ↑s • q)) θ y v w| ≤
+                                                                  2 * τ * (R * ‖fderiv ℝ p z‖ + A * ε * (‖p z‖ / a))
+H : ℝ → Phase1.CovariantTwoTensorField n M
+A : ℝ
+hA : 0 < A
+hsmall : A < A₀
+hquarter : L * A ^ 2 ≤ 1 / 4
+hsym : Phase1.IsSmoothSymmetricTensor (H A)
+hdebit : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x), |((H A x) v) v| ≤ L * A ^ 2 * ((g'.inner x) v) v
+μ ε : ℝ
+hμ : 0 < μ
+hε : 0 < ε
+η : ℝ
+hη : η > 0
+hηq : η ≤ 1 / 4
+u : M → E (2 * n - 1)
+hclose : ∀ (x : M), ‖u x - f x‖ ≤ C * A
+hemb : IsEmbedding (initialCriticalGraph hn δ u b)
+hmargins :
+  Reference.Draft.heightMargins (initialCriticalGraph hn δ u b) (fun x y => (riemannianEDist 𝓘(ℝ, E n) x y).toReal) cb
+    db
+hres :
+  ∀ (x : M) (v w : TangentSpace 𝓘(ℝ, E n) x),
+    ((originalResidual g (initialCriticalGraph hn δ u b) x) v) w = ((g'.inner x) v) w - ((inducedMetric u x) v) w
+herr :
+  ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x),
+    v ≠ 0 →
+      have err := ((originalResidual g (initialCriticalGraph hn δ u b) x) v) v - ((H A x) v) v;
+      0 < err ∧ err < η * ((g'.inner x) v) v ∧ err < η * ((g.inner x) v) v
+s₀ : ℝ
+hs₀ : s₀ > 0
+hle : s₀ ≤ r
+hall :
+  ∀ (x : M),
+    have e := chartAt (E n) ↑(chartFor x);
+    ∀ (R : ℝ) (hR : 0 < R),
+      R ≤ s₀ →
+        ∀ (τ : ℝ) (hτ : 0 < τ),
+          τ ≤ 1 →
+            have s := ⟨R * τ, ⋯⟩;
+            have P := nativePosition (initialCriticalGraph hn δ u b ∘ ↑e.symm) (↑e x) s;
+            ∀ (y : E n),
+              ‖y‖ ≤ 1 →
+                have z := ↑e x + ↑s • y;
+                fderiv ℝ P y ∈ firstJets B a ∧
+                  ‖(μ ^ 2)⁻¹ • initialSlowDefectCoordinates g (H A) (initialCriticalGraph hn δ u b) e z‖ ≤ ε ∧
+                    ∀ (p : E n → StrongDual ℝ (E n)) (θ : E n → ℝ) (v w : E n),
+                      ‖v‖ ≤ 1 →
+                        ‖w‖ ≤ 1 →
+                          |slowStrain P (fun q => p (↑e x + ↑s • q)) θ y v w| ≤
+                            2 * τ * (R * ‖fderiv ℝ p z‖ + A * ε * (‖p z‖ / a))
+x : M
+e : OpenPartialHomeomorph M (E n) := chartAt (E n) ↑(chartFor x)
+R : ℝ
+hR : 0 < R
+hRsmall : R ≤ s₀
+τ : ℝ
+hτ : 0 < τ
+hτ1 : τ ≤ 1
+s : { v // 0 < v } := ⟨R * τ, ⋯⟩
+P : E n → E (criticalDim n) := nativePosition (initialCriticalGraph hn δ u b ∘ ↑e.symm) (↑e x) s
+y : E n
+hy : ‖y‖ ≤ 1
+z : E n := ↑e x + ↑s • y
+hjet :
+  fderiv ℝ
+      (nativePosition (initialCriticalGraph hn δ u b ∘ ↑(chartAt (E n) ↑(chartFor x)).symm)
+        (↑(chartAt (E n) ↑(chartFor x)) x) ⟨R * τ, ⋯⟩)
+      y ∈
+    firstJets B a
+hdefect :
+  ‖(μ ^ 2)⁻¹ •
+        initialSlowDefectCoordinates g (H A) (initialCriticalGraph hn δ u b) (chartAt (E n) ↑(chartFor x))
+          (↑(chartAt (E n) ↑(chartFor x)) x + ↑⟨R * τ, ⋯⟩ • y)‖ ≤
+    ε
+hslow :
+  ∀ (p : E n → StrongDual ℝ (E n)) (θ : E n → ℝ) (v w : E n),
+    ‖v‖ ≤ 1 →
+      ‖w‖ ≤ 1 →
+        |slowStrain
+              (nativePosition (initialCriticalGraph hn δ u b ∘ ↑(chartAt (E n) ↑(chartFor x)).symm)
+                (↑(chartAt (E n) ↑(chartFor x)) x) ⟨R * τ, ⋯⟩)
+              (fun q => p (↑(chartAt (E n) ↑(chartFor x)) x + ↑⟨R * τ, ⋯⟩ • q)) θ y v w| ≤
+          2 * τ *
+            (R * ‖fderiv ℝ p (↑(chartAt (E n) ↑(chartFor x)) x + ↑⟨R * τ, ⋯⟩ • y)‖ +
+              A * ε * (‖p (↑(chartAt (E n) ↑(chartFor x)) x + ↑⟨R * τ, ⋯⟩ • y)‖ / a))
+q : StrongDual ℝ (E n)
+v w : E n
+hv : ‖v‖ ≤ 1
+hw : ‖w‖ ≤ 1
+hh :
+  |((fderiv ℝ (fun q_1 => q) y) v) w + ((fderiv ℝ (fun q_1 => q) y) w) v -
+        2 *
+          inner ℝ
+            (((fderiv ℝ
+                  (fderiv ℝ
+                    (nativePosition (initialCriticalGraph hn δ u b ∘ ↑(chartAt (E n) ↑(chartFor x)).symm)
+                      (↑(chartAt (E n) ↑(chartFor x)) x) ⟨R * τ, ⋯⟩))
+                  y)
+                v)
+              w)
+            (dualTangentLift
+              (fderiv ℝ
+                (nativePosition (initialCriticalGraph hn δ u b ∘ ↑(chartAt (E n) ↑(chartFor x)).symm)
+                  (↑(chartAt (E n) ↑(chartFor x)) x) ⟨R * τ, ⋯⟩)
+                y)
+              q)| ≤
+    2 * τ * (R * ‖fderiv ℝ (fun q_1 => q) (↑(chartAt (E n) ↑(chartFor x)) x + (R * τ) • y)‖ + A * ε * (‖q‖ / a))
+a✝ : τ * (A * ε * (‖q‖ / a)) < |inner ℝ (((fderiv ℝ (fderiv ℝ P) y) v) w) (dualTangentLift (fderiv ℝ P y) q)|
+⊢ False
+failed
+<stdin>:62:52: error: This simp argument is unused:
+  fderiv_const
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [slowStrain, sinePosition, coefficient, ContinuousLinearMap.zero_apply, Real.sin_pi_div_two,
+    one_smul, add_zero, one_mul, zero_sub, abs_neg, abs_mul, norm_zero, mul_zero, zero_add,
+    abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:62:66: error: This simp argument is unused:
+  ContinuousLinearMap.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [slowStrain, sinePosition, coefficient, fderiv_const, Real.sin_pi_div_two, one_smul, add_zero,
+    one_mul, zero_sub, abs_neg, abs_mul, norm_zero, mul_zero, zero_add, abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:63:35: error: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [slowStrain, sinePosition, coefficient, fderiv_const, ContinuousLinearMap.zero_apply,
+    Real.sin_pi_div_two, one_smul, one_mul, zero_sub, abs_neg, abs_mul, norm_zero, mul_zero, zero_add,
+    abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:63:54: error: This simp argument is unused:
+  zero_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [slowStrain, sinePosition, coefficient, fderiv_const, ContinuousLinearMap.zero_apply,
+    Real.sin_pi_div_two, one_smul, add_zero, one_mul, abs_neg, abs_mul, norm_zero, mul_zero, zero_add,
+    abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:63:64: error: This simp argument is unused:
+  abs_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [slowStrain, sinePosition, coefficient, fderiv_const, ContinuousLinearMap.zero_apply,
+    Real.sin_pi_div_two, one_smul, add_zero, one_mul, zero_sub, abs_mul, norm_zero, mul_zero, zero_add,
+    abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:63:73: error: This simp argument is unused:
+  abs_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [slowStrain, sinePosition, coefficient, fderiv_const, ContinuousLinearMap.zero_apply,
+    Real.sin_pi_div_two, one_smul, add_zero, one_mul, zero_sub, abs_neg, norm_zero, mul_zero, zero_add,
+    abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:64:4: error: This simp argument is unused:
+  norm_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [slowStrain, sinePosition, coefficient, fderiv_const, ContinuousLinearMap.zero_apply,
+    Real.sin_pi_div_two, one_smul, add_zero, one_mul, zero_sub, abs_neg, abs_mul, mul_zero, zero_add,
+    abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:64:15: error: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [slowStrain, sinePosition, coefficient, fderiv_const, ContinuousLinearMap.zero_apply,
+    Real.sin_pi_div_two, one_smul, add_zero, one_mul, zero_sub, abs_neg, abs_mul, norm_zero, zero_add,
+    abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:64:25: error: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [slowStrain, sinePosition, coefficient, fderiv_const, ContinuousLinearMap.zero_apply,
+    Real.sin_pi_div_two, one_smul, add_zero, one_mul, zero_sub, abs_neg, abs_mul, norm_zero, mul_zero,
+    abs_of_pos (by norm_num : (0 : ℝ) < 2)] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:64:35: error: This simp argument is unused:
+  abs_of_pos (by norm_num : (0 : ℝ) < 2)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [slowStrain, sinePosition, coefficient, fderiv_const, ContinuousLinearMap.zero_apply,
+    Real.sin_pi_div_two, one_smul, add_zero, one_mul, zero_sub, abs_neg, abs_mul, norm_zero, mul_zero, zero_add] at hh
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Installation.NativeConnectionAudit.constant_covector_old_connection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 22:25:44.585585+00:00 waiting
+2026-12-04 22:25:44.585657+00:00 acquired
+producer source sha256 88ce3a997a5931adfb29da2b2d2aff52ba6d3a08dfc7089a5b6c6fa881c28b0a
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.NativeTangentConnection
+
+set_option autoImplicit false
+noncomputable section
+open Bundle Manifold Topology Set GlobalEmbedding.Paper
+open scoped ContDiff Manifold
+namespace CriticalEmbedding.Installation.NativeConnectionAudit
+open NativeTangentConnection FirstJetClass TangentPrimitive
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+set_option synthInstance.maxHeartbeats 160000 in
+theorem constant_covector_old_connection (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let d := fun x y : M => (riemannianEDist 𝓘(ℝ, E n) x y).toReal
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M) (cb db : ℝ),
+      0 < δ ∧ 0 < cb ∧ 0 < db ∧
+      (∀ x v w, g'.inner x v w = g.inner x v w - δ^2 * inducedMetric (I := 𝓘(ℝ,E n)) b x v w) ∧
+    ∃ (t : Finset M) (chartFor : M → t) (r B a : ℝ), 0 < r ∧ 0 < B ∧ 0 < a ∧
+      ∀ f : M → E (2*n-1), Reference.Draft.c1Realizes g' f →
+        Reference.Draft.approximationContract g' f → ∀ L : ℝ, 0 ≤ L →
+      ∃ A₀ C : ℝ, 0 < A₀ ∧ 0 < C ∧
+        ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A : ℝ),
+        0 < A → A < A₀ → L*A^2 ≤ 1/4 → Phase1.IsSmoothSymmetricTensor (H A) →
+        (∀ x v, |H A x v v| ≤ L*A^2*g'.inner x v v) →
+        ∀ μ ε : ℝ, 0 < μ → 0 < ε → ∃ η > (0:ℝ), η ≤ 1/4 ∧ ∃ u : M → E (2*n-1),
+          (∀ x, ‖u x-f x‖ ≤ C*A) ∧
+          let F := initialCriticalGraph hn δ u b
+          IsEmbedding F ∧ Reference.Draft.heightMargins F d cb db ∧
+          (∀ x v w, originalResidual g F x v w = g'.inner x v w -
+            inducedMetric (I := 𝓘(ℝ,E n)) u x v w) ∧
+          (∀ x v, v ≠ 0 → let err := originalResidual g F x v v - H A x v v
+            0 < err ∧ err < η*g'.inner x v v ∧ err < η*g.inner x v v) ∧
+          ∃ s₀ > (0 : ℝ), s₀ ≤ r ∧ ∀ x : M,
+            let e := chartAt (E n) ((chartFor x : t) : M)
+            ∀ R : ℝ, ∀ hR : 0 < R, R ≤ s₀ → ∀ τ : ℝ, ∀ hτ : 0 < τ, τ ≤ 1 →
+            let s : {v : ℝ // 0 < v} := ⟨R*τ, mul_pos hR hτ⟩
+            let P := nativePosition (F ∘ (e.symm : E n → M)) (e x) s
+            ∀ y : E n, ‖y‖ ≤ 1 →
+              let z := e x + (s : ℝ) • y
+              fderiv ℝ P y ∈ firstJets B a ∧
+              ‖(μ^2)⁻¹ • initialSlowDefectCoordinates g (H A) F e z‖ ≤ ε ∧
+              ∀ (q : StrongDual ℝ (E n)) (v w : E n), ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+                |inner ℝ (fderiv ℝ (fderiv ℝ P) y v w) (dualTangentLift (fderiv ℝ P y) q)| ≤
+                  τ*(A*ε*(‖q‖/a)) := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro d
+  obtain ⟨b, δ, g', cb, db, hδ, hcb, hdb, hbase, t, chartFor, r, B, a, hr, hB, ha, hH2⟩ :=
+    exists_initial_graph_slow_tangent_strain hn g
+  refine ⟨b, δ, g', cb, db, hδ, hcb, hdb, hbase, t, chartFor, r, B, a, hr, hB, ha, ?_⟩
+  intro f hf hcontract L hL
+  obtain ⟨A₀, C, hA₀, hC, hpick⟩ := hH2 f hf hcontract L hL
+  refine ⟨A₀, C, hA₀, hC, ?_⟩
+  intro H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  obtain ⟨η, hη, hηq, u, hclose, hemb, hmargins, hres, herr, s₀, hs₀, hle, hall⟩ :=
+    hpick H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  refine ⟨η, hη, hηq, u, hclose, hemb, hmargins, hres, herr, s₀, hs₀, hle, ?_⟩
+  intro x e R hR hRsmall τ hτ hτ1 s P y hy z
+  obtain ⟨hjet, hdefect, hslow⟩ := hall x R hR hRsmall τ hτ hτ1 y hy
+  refine ⟨hjet, hdefect, ?_⟩
+  intro q v w hv hw
+  have hh := hslow (fun _ => q) (fun _ => Real.pi/2) v w hv hw
+  simp [slowStrain, sinePosition, coefficient, abs_mul] at hh
+  change 2 * |inner ℝ (fderiv ℝ (fderiv ℝ P) y v w) (dualTangentLift (fderiv ℝ P y) q)| ≤
+    2*τ*(A*ε*(‖q‖/a)) at hh
+  linarith only [hh]
+#print axioms constant_covector_old_connection
+end CriticalEmbedding.Installation.NativeConnectionAudit
+<stdin>:63:2: error: 'change' tactic failed, pattern
+  2 * |inner ℝ (((fderiv ℝ (fderiv ℝ P) y) v) w) (dualTangentLift (fderiv ℝ P y) q)| ≤ 2 * τ * (A * ε * (‖q‖ / a))
+is not definitionally equal to target
+  2 *
+      |inner ℝ
+          (((fderiv ℝ
+                (fderiv ℝ
+                  (nativePosition (initialCriticalGraph hn δ u b ∘ ↑(chartAt (E n) ↑(chartFor x)).symm)
+                    (↑(chartAt (E n) ↑(chartFor x)) x) ⟨R * τ, ⋯⟩))
+                y)
+              v)
+            w)
+          (dualTangentLift
+            (fderiv ℝ
+              (nativePosition (initialCriticalGraph hn δ u b ∘ ↑(chartAt (E n) ↑(chartFor x)).symm)
+                (↑(chartAt (E n) ↑(chartFor x)) x) ⟨R * τ, ⋯⟩)
+              y)
+            q)| ≤
+    2 * τ * (R * ‖0‖ + A * ε * (‖q‖ / a))
+'CriticalEmbedding.Installation.NativeConnectionAudit.constant_covector_old_connection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 22:26:15.370400+00:00 waiting
+2026-12-04 22:26:15.370577+00:00 acquired
+producer source sha256 88ce3a997a5931adfb29da2b2d2aff52ba6d3a08dfc7089a5b6c6fa881c28b0a
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.NativeTangentConnection
+
+set_option autoImplicit false
+noncomputable section
+open Bundle Manifold Topology Set GlobalEmbedding.Paper
+open scoped ContDiff Manifold
+namespace CriticalEmbedding.Installation.NativeConnectionAudit
+open NativeTangentConnection FirstJetClass TangentPrimitive
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+set_option synthInstance.maxHeartbeats 160000 in
+theorem constant_covector_old_connection (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let d := fun x y : M => (riemannianEDist 𝓘(ℝ, E n) x y).toReal
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M) (cb db : ℝ),
+      0 < δ ∧ 0 < cb ∧ 0 < db ∧
+      (∀ x v w, g'.inner x v w = g.inner x v w - δ^2 * inducedMetric (I := 𝓘(ℝ,E n)) b x v w) ∧
+    ∃ (t : Finset M) (chartFor : M → t) (r B a : ℝ), 0 < r ∧ 0 < B ∧ 0 < a ∧
+      ∀ f : M → E (2*n-1), Reference.Draft.c1Realizes g' f →
+        Reference.Draft.approximationContract g' f → ∀ L : ℝ, 0 ≤ L →
+      ∃ A₀ C : ℝ, 0 < A₀ ∧ 0 < C ∧
+        ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A : ℝ),
+        0 < A → A < A₀ → L*A^2 ≤ 1/4 → Phase1.IsSmoothSymmetricTensor (H A) →
+        (∀ x v, |H A x v v| ≤ L*A^2*g'.inner x v v) →
+        ∀ μ ε : ℝ, 0 < μ → 0 < ε → ∃ η > (0:ℝ), η ≤ 1/4 ∧ ∃ u : M → E (2*n-1),
+          (∀ x, ‖u x-f x‖ ≤ C*A) ∧
+          let F := initialCriticalGraph hn δ u b
+          IsEmbedding F ∧ Reference.Draft.heightMargins F d cb db ∧
+          (∀ x v w, originalResidual g F x v w = g'.inner x v w -
+            inducedMetric (I := 𝓘(ℝ,E n)) u x v w) ∧
+          (∀ x v, v ≠ 0 → let err := originalResidual g F x v v - H A x v v
+            0 < err ∧ err < η*g'.inner x v v ∧ err < η*g.inner x v v) ∧
+          ∃ s₀ > (0 : ℝ), s₀ ≤ r ∧ ∀ x : M,
+            let e := chartAt (E n) ((chartFor x : t) : M)
+            ∀ R : ℝ, ∀ hR : 0 < R, R ≤ s₀ → ∀ τ : ℝ, ∀ hτ : 0 < τ, τ ≤ 1 →
+            let s : {v : ℝ // 0 < v} := ⟨R*τ, mul_pos hR hτ⟩
+            let P := nativePosition (F ∘ (e.symm : E n → M)) (e x) s
+            ∀ y : E n, ‖y‖ ≤ 1 →
+              let z := e x + (s : ℝ) • y
+              fderiv ℝ P y ∈ firstJets B a ∧
+              ‖(μ^2)⁻¹ • initialSlowDefectCoordinates g (H A) F e z‖ ≤ ε ∧
+              ∀ (q : StrongDual ℝ (E n)) (v w : E n), ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+                |inner ℝ (fderiv ℝ (fderiv ℝ P) y v w) (dualTangentLift (fderiv ℝ P y) q)| ≤
+                  τ*(A*ε*(‖q‖/a)) := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro d
+  obtain ⟨b, δ, g', cb, db, hδ, hcb, hdb, hbase, t, chartFor, r, B, a, hr, hB, ha, hH2⟩ :=
+    exists_initial_graph_slow_tangent_strain hn g
+  refine ⟨b, δ, g', cb, db, hδ, hcb, hdb, hbase, t, chartFor, r, B, a, hr, hB, ha, ?_⟩
+  intro f hf hcontract L hL
+  obtain ⟨A₀, C, hA₀, hC, hpick⟩ := hH2 f hf hcontract L hL
+  refine ⟨A₀, C, hA₀, hC, ?_⟩
+  intro H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  obtain ⟨η, hη, hηq, u, hclose, hemb, hmargins, hres, herr, s₀, hs₀, hle, hall⟩ :=
+    hpick H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  refine ⟨η, hη, hηq, u, hclose, hemb, hmargins, hres, herr, s₀, hs₀, hle, ?_⟩
+  intro x e R hR hRsmall τ hτ hτ1 s P y hy z
+  obtain ⟨hjet, hdefect, hslow⟩ := hall x R hR hRsmall τ hτ hτ1 y hy
+  refine ⟨hjet, hdefect, ?_⟩
+  intro q v w hv hw
+  have hh := hslow (fun _ => q) (fun _ => Real.pi/2) v w hv hw
+  simp [slowStrain, sinePosition, coefficient, abs_mul] at hh
+  have hz : ‖(0 : E n →L[ℝ] StrongDual ℝ (E n))‖ = 0 := norm_zero
+  rw [hz, mul_zero, zero_add] at hh
+  change 2 * |inner ℝ (fderiv ℝ (fderiv ℝ P) y v w) (dualTangentLift (fderiv ℝ P y) q)| ≤
+    2*τ*(A*ε*(‖q‖/a)) at hh
+  linarith only [hh]
+#print axioms constant_covector_old_connection
+end CriticalEmbedding.Installation.NativeConnectionAudit
+<stdin>:63:56: error: Type mismatch
+  norm_zero
+has type
+  ‖@OfNat.ofNat ?m.1623 0 (@Zero.toOfNat0 ?m.1623 SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.toZero)‖ = 0
+but is expected to have type
+  ‖@OfNat.ofNat (E n →L[ℝ] StrongDual ℝ (E n)) 0
+        (@Zero.toOfNat0 (E n →L[ℝ] StrongDual ℝ (E n)) ContinuousLinearMap.zero)‖ =
+    0
+'CriticalEmbedding.Installation.NativeConnectionAudit.constant_covector_old_connection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 22:26:36.301610+00:00 waiting
+2026-12-04 22:26:49.089536+00:00 acquired
+producer source sha256 88ce3a997a5931adfb29da2b2d2aff52ba6d3a08dfc7089a5b6c6fa881c28b0a
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.NativeTangentConnection
+
+set_option autoImplicit false
+noncomputable section
+open Bundle Manifold Topology Set GlobalEmbedding.Paper
+open scoped ContDiff Manifold
+namespace CriticalEmbedding.Installation.NativeConnectionAudit
+open NativeTangentConnection FirstJetClass TangentPrimitive
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ, E n) ∞ M]
+set_option synthInstance.maxHeartbeats 160000 in
+theorem constant_covector_old_connection (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let d := fun x y : M => (riemannianEDist 𝓘(ℝ, E n) x y).toReal
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M) (cb db : ℝ),
+      0 < δ ∧ 0 < cb ∧ 0 < db ∧
+      (∀ x v w, g'.inner x v w = g.inner x v w - δ^2 * inducedMetric (I := 𝓘(ℝ,E n)) b x v w) ∧
+    ∃ (t : Finset M) (chartFor : M → t) (r B a : ℝ), 0 < r ∧ 0 < B ∧ 0 < a ∧
+      ∀ f : M → E (2*n-1), Reference.Draft.c1Realizes g' f →
+        Reference.Draft.approximationContract g' f → ∀ L : ℝ, 0 ≤ L →
+      ∃ A₀ C : ℝ, 0 < A₀ ∧ 0 < C ∧
+        ∀ (H : ℝ → Phase1.CovariantTwoTensorField n M) (A : ℝ),
+        0 < A → A < A₀ → L*A^2 ≤ 1/4 → Phase1.IsSmoothSymmetricTensor (H A) →
+        (∀ x v, |H A x v v| ≤ L*A^2*g'.inner x v v) →
+        ∀ μ ε : ℝ, 0 < μ → 0 < ε → ∃ η > (0:ℝ), η ≤ 1/4 ∧ ∃ u : M → E (2*n-1),
+          (∀ x, ‖u x-f x‖ ≤ C*A) ∧
+          let F := initialCriticalGraph hn δ u b
+          IsEmbedding F ∧ Reference.Draft.heightMargins F d cb db ∧
+          (∀ x v w, originalResidual g F x v w = g'.inner x v w -
+            inducedMetric (I := 𝓘(ℝ,E n)) u x v w) ∧
+          (∀ x v, v ≠ 0 → let err := originalResidual g F x v v - H A x v v
+            0 < err ∧ err < η*g'.inner x v v ∧ err < η*g.inner x v v) ∧
+          ∃ s₀ > (0 : ℝ), s₀ ≤ r ∧ ∀ x : M,
+            let e := chartAt (E n) ((chartFor x : t) : M)
+            ∀ R : ℝ, ∀ hR : 0 < R, R ≤ s₀ → ∀ τ : ℝ, ∀ hτ : 0 < τ, τ ≤ 1 →
+            let s : {v : ℝ // 0 < v} := ⟨R*τ, mul_pos hR hτ⟩
+            let P := nativePosition (F ∘ (e.symm : E n → M)) (e x) s
+            ∀ y : E n, ‖y‖ ≤ 1 →
+              let z := e x + (s : ℝ) • y
+              fderiv ℝ P y ∈ firstJets B a ∧
+              ‖(μ^2)⁻¹ • initialSlowDefectCoordinates g (H A) F e z‖ ≤ ε ∧
+              ∀ (q : StrongDual ℝ (E n)) (v w : E n), ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+                |inner ℝ (fderiv ℝ (fderiv ℝ P) y v w) (dualTangentLift (fderiv ℝ P y) q)| ≤
+                  τ*(A*ε*(‖q‖/a)) := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ, E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro d
+  obtain ⟨b, δ, g', cb, db, hδ, hcb, hdb, hbase, t, chartFor, r, B, a, hr, hB, ha, hH2⟩ :=
+    exists_initial_graph_slow_tangent_strain hn g
+  refine ⟨b, δ, g', cb, db, hδ, hcb, hdb, hbase, t, chartFor, r, B, a, hr, hB, ha, ?_⟩
+  intro f hf hcontract L hL
+  obtain ⟨A₀, C, hA₀, hC, hpick⟩ := hH2 f hf hcontract L hL
+  refine ⟨A₀, C, hA₀, hC, ?_⟩
+  intro H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  obtain ⟨η, hη, hηq, u, hclose, hemb, hmargins, hres, herr, s₀, hs₀, hle, hall⟩ :=
+    hpick H A hA hsmall hquarter hsym hdebit μ ε hμ hε
+  refine ⟨η, hη, hηq, u, hclose, hemb, hmargins, hres, herr, s₀, hs₀, hle, ?_⟩
+  intro x e R hR hRsmall τ hτ hτ1 s P y hy z
+  obtain ⟨hjet, hdefect, hslow⟩ := hall x R hR hRsmall τ hτ hτ1 y hy
+  refine ⟨hjet, hdefect, ?_⟩
+  intro q v w hv hw
+  have hh := hslow (fun _ => q) (fun _ => Real.pi/2) v w hv hw
+  simp [slowStrain, sinePosition, coefficient, abs_mul] at hh
+  have hz : ‖(0 : E n →L[ℝ] StrongDual ℝ (E n))‖ = 0 := ContinuousLinearMap.opNorm_zero
+  rw [hz, mul_zero, zero_add] at hh
+  change 2 * |inner ℝ (fderiv ℝ (fderiv ℝ P) y v w) (dualTangentLift (fderiv ℝ P y) q)| ≤
+    2*τ*(A*ε*(‖q‖/a)) at hh
+  linarith only [hh]
+#print axioms constant_covector_old_connection
+end CriticalEmbedding.Installation.NativeConnectionAudit
+'CriticalEmbedding.Installation.NativeConnectionAudit.constant_covector_old_connection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 0

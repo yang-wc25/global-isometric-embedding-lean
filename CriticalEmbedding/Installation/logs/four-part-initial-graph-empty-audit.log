@@ -1,0 +1,298 @@
+2026-12-04 22:36:56.218936+00:00 waiting
+2026-12-04 22:42:53.638832+00:00 acquired
+producer source sha256 cbd51d8c3d01f89142cdbac5746f55017cf95016b97d17b573e15d12bbf79779
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.FourPartInitialGraph
+
+set_option autoImplicit false
+noncomputable section
+open Bundle Manifold Topology Set GlobalEmbedding.Paper
+open scoped ContDiff Manifold
+namespace CriticalEmbedding.Installation.H5Audit
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+set_option maxHeartbeats 900000 in
+set_option synthInstance.maxHeartbeats 180000 in
+theorem same_debit_in_half_threshold_graph (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M) (center : M → M),
+    0 < δ ∧ (∀ x v w, g'.inner x v w = g.inner x v w -
+      δ^2 * inducedMetric (I := 𝓘(ℝ, E n)) b x v w) ∧
+    ∀ (Ord Res Ax Mode Site : Type*) (D : SlowDebit.FourPartData Ord Res Ax Mode Site M),
+    D.Smooth (n := n) → ∃ L > (0 : ℝ), (∀ A x v, |D.family A x v v| ≤ L * A^2 * g'.inner x v v) ∧
+    ∀ f : M → E (2*n-1), Reference.Draft.c1Realizes g' f →
+      Reference.Draft.approximationContract g' f →
+      ∃ A > (0 : ℝ), ∀ μ ε : ℝ, 0 < μ → 0 < ε →
+      ∃ η > (0 : ℝ), ∃ u : M → E (2*n-1),
+        let F := initialCriticalGraph hn δ u b
+        IsEmbedding F ∧
+        (∀ x v w, originalResidual g F x v w =
+          g'.inner x v w - inducedMetric (I := 𝓘(ℝ, E n)) u x v w) ∧
+        (∀ x v, v ≠ 0 →
+          let err := originalResidual g F x v v - D.family A x v v
+          0 < err ∧ err < η * g'.inner x v v ∧ err < η * g.inner x v v) ∧
+        ∀ J : ℕ, ∃ s₀ > (0 : ℝ), ∀ x : M,
+          let e := chartAt (E n) (center x)
+          ∀ R : ℝ, 0 < R → R ≤ s₀ → ∀ τ : ℝ, 0 < τ → τ ≤ 1 →
+          ∀ y : E n, ‖y‖ ≤ 1 → ∀ j ≤ J,
+           ‖iteratedFDeriv ℝ j (fun z => (μ^2)⁻¹ •
+             initialSlowDefectCoordinates g (D.family A) F e (e x + (R*τ) • z)) y‖ ≤ ε := by
+  obtain ⟨b, _, _, _, δ, hδ, g', _, _, _, _, hbase, _, t, _, _, _, chartFor, _, _, _,
+    _, _, _, _, hdata⟩ := exists_initialGraph_for_fourPartDebit hn g
+  refine ⟨b, δ, g', fun x => ((chartFor x : t) : M), hδ, hbase, ?_⟩
+  intro Ord Res Ax Mode Site D hD
+  obtain ⟨L, hL, hfamily, hH2⟩ := hdata Ord Res Ax Mode Site D hD
+  refine ⟨L, hL, fun A => (hfamily A).2, ?_⟩
+  intro f hf hf2
+  obtain ⟨A₀, _, hA₀, _, hpick⟩ := hH2 f hf hf2
+  have hA : 0 < A₀ / 2 := by linarith
+  refine ⟨A₀/2, hA, ?_⟩
+  intro μ ε hμ hε
+  obtain ⟨η, hη, _, u, _, _, _, hemb, _, _, hres, herr, _, hall⟩ :=
+    hpick (A₀/2) hA (by linarith) μ ε hμ hε
+  refine ⟨η, hη, u, hemb, hres, herr, ?_⟩
+  intro J
+  obtain ⟨s₀, h₀, _, horders⟩ := hall J
+  refine ⟨s₀, h₀, ?_⟩
+  intro x e R hR hR₀ τ hτ hτ1 y hy
+  exact (horders x R hR hR₀ τ hτ hτ1 y hy).2.2.2.2
+
+#print axioms same_debit_in_half_threshold_graph
+
+local instance : ChartedSpace (E 7) (Fin 0) := ChartedSpace.empty _ _
+
+def chosenAfterHeight (I : Type*) (q : ℝ) :
+    SlowDebit.FourPartData I (Fin 0) Unit Unit Unit (Fin 0) where
+  ordinary := ∅
+  residual := ∅
+  axes := {()}
+  modes := {()}
+  sites := fun _ => {()}
+  ordinaryRatio := fun _ => 1
+  pulseRatio := q
+  terminalRatio := 1
+  masterAmplitude := 1
+  ordinaryWeight := fun _ _ => q
+  ordinaryPhase := fun _ _ => q
+  pulseAmplitude := fun _ => q
+  pulseEnergy := fun _ => -q
+  pulsePhase := fun _ => q
+  residualMask := Fin.elim0
+  residualEnergy := Fin.elim0
+  residualPhase := Fin.elim0
+  cutoff := fun _ _ => 1
+  code := fun _ _ => 1
+  primaryU := fun _ _ => q
+  primaryV := fun _ _ => q
+
+theorem empty_seven_two_post_geometry_menus :
+    ∃ (g g' : Reference.Draft.Metric 7 (Fin 0)) (b : Fin 0 → E (2*7+1)) (δ : ℝ), 0 < δ ∧
+      (∀ x v w, g'.inner x v w = g.inner x v w -
+        δ^2 * inducedMetric (I := 𝓘(ℝ,E 7)) b x v w) ∧
+      ∃ L₁ > (0:ℝ), ∃ L₂ > (0:ℝ),
+        (∀ A x v, |(chosenAfterHeight Bool δ).family A x v v| ≤ L₁*A^2*g'.inner x v v) ∧
+        (∀ A x v, |(chosenAfterHeight (Fin 4) (-δ)).family A x v v| ≤ L₂*A^2*g'.inner x v v) ∧
+        ∃ A > (0:ℝ), ∃ u : Fin 0 → E (2*7-1), IsEmbedding (initialCriticalGraph (by decide : 7≤7) δ u b) ∧
+        ∀ J : ℕ, ∃ r > (0:ℝ), ∀ x : Fin 0, ∀ j ≤ J,
+          ‖iteratedFDeriv ℝ j (fun z => initialSlowDefectCoordinates g
+            ((chosenAfterHeight Bool δ).family A) (initialCriticalGraph (by decide : 7≤7) δ u b)
+            (chartAt (E 7) x) (chartAt (E 7) x x + r • z)) (0 : E 7)‖ ≤ 1 := by
+  let g : Reference.Draft.Metric 7 (Fin 0) := {
+    inner := fun x => x.elim0
+    symm := fun x => x.elim0
+    pos := fun x => x.elim0
+    isVonNBounded := fun x => x.elim0
+    contMDiff := fun x => x.elim0 }
+  obtain ⟨b, δ, g', center, hδ, hbase, hmenu⟩ :=
+    same_debit_in_half_threshold_graph (by decide : 7≤7) g
+  have hs {I : Type*} (y : ℝ) : (chosenAfterHeight I y).Smooth (n := 7) := by
+    have allSmooth (f : Fin 0 → ℝ) : ContMDiff 𝓘(ℝ,E 7) 𝓘(ℝ,ℝ) ∞ f := fun x => x.elim0
+    constructor <;> first | exact allSmooth _ | exact fun _ _ => allSmooth _ |
+      exact fun _ _ _ _ => allSmooth _
+  obtain ⟨L₁,h₁,hprice₁,hpick₁⟩ :=
+    hmenu Bool (Fin 0) Unit Unit Unit (chosenAfterHeight Bool δ) (hs δ)
+  obtain ⟨L₂,h₂,hprice₂,_⟩ :=
+    hmenu (Fin 4) (Fin 0) Unit Unit Unit (chosenAfterHeight (Fin 4) (-δ)) (hs (-δ))
+  let f : Fin 0 → E (2*7-1) := fun _ => 0
+  have hf : Reference.Draft.c1Realizes g' f :=
+    ⟨contMDiff_const, fun x => x.elim0, funext (fun x => x.elim0)⟩
+  have hcontract : Reference.Draft.approximationContract g' f := by
+    intro L hL
+    refine ⟨1,1,zero_lt_one,zero_lt_one,?_⟩
+    intro A hA hsmall t hchange η hη
+    exact ⟨f,contMDiff_const,fun x => x.elim0,fun x => x.elim0,fun x => x.elim0,fun x => x.elim0⟩
+  obtain ⟨A,hA,hpick⟩ := hpick₁ f hf hcontract
+  obtain ⟨_,_,u,hemb,_,_,hall⟩ := hpick 1 1 zero_lt_one zero_lt_one
+  refine ⟨g,g',b,δ,hδ,hbase,L₁,h₁,L₂,h₂,hprice₁,hprice₂,A,hA,u,hemb,?_⟩
+  intro J
+  obtain ⟨r,hr,_⟩ := hall J
+  exact ⟨r,hr,fun x => x.elim0⟩
+#print axioms empty_seven_two_post_geometry_menus
+end CriticalEmbedding.Installation.H5Audit
+'CriticalEmbedding.Installation.H5Audit.same_debit_in_half_threshold_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+<stdin>:93:10: error: failed to synthesize
+  SeminormedAddCommGroup (Convergence.Smoothing.ChartForm (E 7))
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+<stdin>:109:65: error: Application type mismatch: The argument
+  hs δ
+has type
+  SlowDebit.FourPartData.Smooth.{u_2, 0, 0, 0, 0, 0} (chosenAfterHeight ?m.789 δ)
+but is expected to have type
+  SlowDebit.FourPartData.Smooth.{0, 0, 0, 0, 0, 0} (chosenAfterHeight Bool δ)
+in the application
+  hmenu Bool (Fin 0) Unit Unit Unit (chosenAfterHeight Bool δ) (hs δ)
+'CriticalEmbedding.Installation.H5Audit.empty_seven_two_post_geometry_menus' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 22:43:24.735701+00:00 waiting
+2026-12-04 22:43:42.306653+00:00 acquired
+producer source sha256 cbd51d8c3d01f89142cdbac5746f55017cf95016b97d17b573e15d12bbf79779
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.FourPartInitialGraph
+
+set_option autoImplicit false
+noncomputable section
+open Bundle Manifold Topology Set GlobalEmbedding.Paper
+open scoped ContDiff Manifold
+namespace CriticalEmbedding.Installation.H5Audit
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+  [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M]
+set_option maxHeartbeats 900000 in
+set_option synthInstance.maxHeartbeats 180000 in
+theorem same_debit_in_half_threshold_graph (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M) (center : M → M),
+    0 < δ ∧ (∀ x v w, g'.inner x v w = g.inner x v w -
+      δ^2 * inducedMetric (I := 𝓘(ℝ, E n)) b x v w) ∧
+    ∀ (Ord Res Ax Mode Site : Type*) (D : SlowDebit.FourPartData Ord Res Ax Mode Site M),
+    D.Smooth (n := n) → ∃ L > (0 : ℝ), (∀ A x v, |D.family A x v v| ≤ L * A^2 * g'.inner x v v) ∧
+    ∀ f : M → E (2*n-1), Reference.Draft.c1Realizes g' f →
+      Reference.Draft.approximationContract g' f →
+      ∃ A > (0 : ℝ), ∀ μ ε : ℝ, 0 < μ → 0 < ε →
+      ∃ η > (0 : ℝ), ∃ u : M → E (2*n-1),
+        let F := initialCriticalGraph hn δ u b
+        IsEmbedding F ∧
+        (∀ x v w, originalResidual g F x v w =
+          g'.inner x v w - inducedMetric (I := 𝓘(ℝ, E n)) u x v w) ∧
+        (∀ x v, v ≠ 0 →
+          let err := originalResidual g F x v v - D.family A x v v
+          0 < err ∧ err < η * g'.inner x v v ∧ err < η * g.inner x v v) ∧
+        ∀ J : ℕ, ∃ s₀ > (0 : ℝ), ∀ x : M,
+          let e := chartAt (E n) (center x)
+          ∀ R : ℝ, 0 < R → R ≤ s₀ → ∀ τ : ℝ, 0 < τ → τ ≤ 1 →
+          ∀ y : E n, ‖y‖ ≤ 1 → ∀ j ≤ J,
+           ‖iteratedFDeriv ℝ j (fun z => (μ^2)⁻¹ •
+             initialSlowDefectCoordinates g (D.family A) F e (e x + (R*τ) • z)) y‖ ≤ ε := by
+  obtain ⟨b, _, _, _, δ, hδ, g', _, _, _, _, hbase, _, t, _, _, _, chartFor, _, _, _,
+    _, _, _, _, hdata⟩ := exists_initialGraph_for_fourPartDebit hn g
+  refine ⟨b, δ, g', fun x => ((chartFor x : t) : M), hδ, hbase, ?_⟩
+  intro Ord Res Ax Mode Site D hD
+  obtain ⟨L, hL, hfamily, hH2⟩ := hdata Ord Res Ax Mode Site D hD
+  refine ⟨L, hL, fun A => (hfamily A).2, ?_⟩
+  intro f hf hf2
+  obtain ⟨A₀, _, hA₀, _, hpick⟩ := hH2 f hf hf2
+  have hA : 0 < A₀ / 2 := by linarith
+  refine ⟨A₀/2, hA, ?_⟩
+  intro μ ε hμ hε
+  obtain ⟨η, hη, _, u, _, _, _, hemb, _, _, hres, herr, _, hall⟩ :=
+    hpick (A₀/2) hA (by linarith) μ ε hμ hε
+  refine ⟨η, hη, u, hemb, hres, herr, ?_⟩
+  intro J
+  obtain ⟨s₀, h₀, _, horders⟩ := hall J
+  refine ⟨s₀, h₀, ?_⟩
+  intro x e R hR hR₀ τ hτ hτ1 y hy
+  exact (horders x R hR hR₀ τ hτ hτ1 y hy).2.2.2.2
+
+#print axioms same_debit_in_half_threshold_graph
+
+local instance : ChartedSpace (E 7) (Fin 0) := ChartedSpace.empty _ _
+
+def chosenAfterHeight (I : Type*) (q : ℝ) :
+    SlowDebit.FourPartData I (Fin 0) Unit Unit Unit (Fin 0) where
+  ordinary := ∅
+  residual := ∅
+  axes := {()}
+  modes := {()}
+  sites := fun _ => {()}
+  ordinaryRatio := fun _ => 1
+  pulseRatio := q
+  terminalRatio := 1
+  masterAmplitude := 1
+  ordinaryWeight := fun _ _ => q
+  ordinaryPhase := fun _ _ => q
+  pulseAmplitude := fun _ => q
+  pulseEnergy := fun _ => -q
+  pulsePhase := fun _ => q
+  residualMask := Fin.elim0
+  residualEnergy := Fin.elim0
+  residualPhase := Fin.elim0
+  cutoff := fun _ _ => 1
+  code := fun _ _ => 1
+  primaryU := fun _ _ => q
+  primaryV := fun _ _ => q
+
+set_option maxHeartbeats 1500000 in
+set_option synthInstance.maxHeartbeats 200000 in
+theorem empty_seven_two_post_geometry_menus :
+    ∃ (g g' : Reference.Draft.Metric 7 (Fin 0)) (b : Fin 0 → E (2*7+1)) (δ : ℝ), 0 < δ ∧
+      (∀ x v w, g'.inner x v w = g.inner x v w -
+        δ^2 * inducedMetric (I := 𝓘(ℝ,E 7)) b x v w) ∧
+      ∃ L₁ > (0:ℝ), ∃ L₂ > (0:ℝ),
+        (∀ A x v, |(chosenAfterHeight Bool δ).family A x v v| ≤ L₁*A^2*g'.inner x v v) ∧
+        (∀ A x v, |(chosenAfterHeight (Fin 4) (-δ)).family A x v v| ≤ L₂*A^2*g'.inner x v v) ∧
+        ∃ A > (0:ℝ), ∃ u : Fin 0 → E (2*7-1), IsEmbedding (initialCriticalGraph (by decide : 7≤7) δ u b) ∧
+        ∀ J : ℕ, ∃ r > (0:ℝ), ∀ x : Fin 0, ∀ j ≤ J,
+          ‖iteratedFDeriv ℝ j (fun z => initialSlowDefectCoordinates g
+            ((chosenAfterHeight Bool δ).family A) (initialCriticalGraph (by decide : 7≤7) δ u b)
+            (chartAt (E 7) x) (chartAt (E 7) x x + r • z)) (0 : E 7)‖ ≤ 1 := by
+  let g : Reference.Draft.Metric 7 (Fin 0) := {
+    inner := fun x => x.elim0
+    symm := fun x => x.elim0
+    pos := fun x => x.elim0
+    isVonNBounded := fun x => x.elim0
+    contMDiff := fun x => x.elim0 }
+  obtain ⟨b, δ, g', center, hδ, hbase, hmenu⟩ :=
+    same_debit_in_half_threshold_graph (by decide : 7≤7) g
+  have hs {I : Type} (y : ℝ) : (chosenAfterHeight I y).Smooth (n := 7) := by
+    have allSmooth (f : Fin 0 → ℝ) : ContMDiff 𝓘(ℝ,E 7) 𝓘(ℝ,ℝ) ∞ f := fun x => x.elim0
+    constructor <;> first | exact allSmooth _ | exact fun _ _ => allSmooth _ |
+      exact fun _ _ _ _ => allSmooth _
+  obtain ⟨L₁,h₁,hprice₁,hpick₁⟩ :=
+    hmenu Bool (Fin 0) Unit Unit Unit (chosenAfterHeight Bool δ) (hs (I := Bool) δ)
+  obtain ⟨L₂,h₂,hprice₂,_⟩ :=
+    hmenu (Fin 4) (Fin 0) Unit Unit Unit (chosenAfterHeight (Fin 4) (-δ)) (hs (I := Fin 4) (-δ))
+  let f : Fin 0 → E (2*7-1) := fun _ => 0
+  have hf : Reference.Draft.c1Realizes g' f :=
+    ⟨contMDiff_const, fun x => x.elim0, funext (fun x => x.elim0)⟩
+  have hcontract : Reference.Draft.approximationContract g' f := by
+    intro L hL
+    refine ⟨1,1,zero_lt_one,zero_lt_one,?_⟩
+    intro A hA hsmall t hchange η hη
+    exact ⟨f,contMDiff_const,fun x => x.elim0,fun x => x.elim0,fun x => x.elim0,fun x => x.elim0⟩
+  obtain ⟨A,hA,hpick⟩ := hpick₁ f hf hcontract
+  obtain ⟨_,_,u,hemb,_,_,hall⟩ := hpick 1 1 zero_lt_one zero_lt_one
+  refine ⟨g,g',b,δ,hδ,hbase,L₁,h₁,L₂,h₂,hprice₁,hprice₂,A,hA,u,hemb,?_⟩
+  intro J
+  obtain ⟨r,hr,_⟩ := hall J
+  exact ⟨r,hr,fun x => x.elim0⟩
+#print axioms empty_seven_two_post_geometry_menus
+end CriticalEmbedding.Installation.H5Audit
+'CriticalEmbedding.Installation.H5Audit.same_debit_in_half_threshold_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.H5Audit.empty_seven_two_post_geometry_menus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-consumer EXIT 0

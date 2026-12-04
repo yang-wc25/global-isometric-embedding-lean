@@ -1,0 +1,804 @@
+2026-12-04 22:31:09.618192+00:00 waiting
+2026-12-04 22:31:31.232771+00:00 acquired
+producer source sha256 65121fd0cfc8d51264e15aac72f1a751074f6fa9071364f7d520b336c5adb523
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.FourPartDebit
+
+set_option autoImplicit false
+noncomputable section
+open Bundle Manifold Topology Set
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.Installation.H5Audit
+open SlowDebit FourPartData Phase1
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+
+def testMaster (u v p q : M → ℝ) (ρ δ d : ℝ) : FourPartData (Fin 0) (Fin 0) Unit Unit (Fin 2) M where
+  ordinary := ∅
+  residual := ∅
+  axes := {()}
+  modes := {()}
+  sites := fun _ => Finset.univ
+  ordinaryRatio := Fin.elim0
+  pulseRatio := 0
+  terminalRatio := ρ
+  masterAmplitude := δ
+  ordinaryWeight := Fin.elim0
+  ordinaryPhase := Fin.elim0
+  pulseAmplitude := fun _ => 0
+  pulseEnergy := fun _ => 0
+  pulsePhase := fun _ => 0
+  residualMask := Fin.elim0
+  residualEnergy := Fin.elim0
+  residualPhase := Fin.elim0
+  cutoff := ![p,q]
+  code := fun _ _ => d
+  primaryU := fun _ => u
+  primaryV := fun _ => v
+
+theorem both_sites_all_three_readings (u v p q : M → ℝ) (ρ δ d A : ℝ) (x : M)
+    (hu : MDifferentiableAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) u x)
+    (hv : MDifferentiableAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) v x)
+    (w z : TangentSpace 𝓘(ℝ,E n) x) :
+    let U := mvfderiv 𝓘(ℝ,E n) u x
+    let V := mvfderiv 𝓘(ℝ,E n) v x
+    (testMaster u v p q ρ δ d).family A x w z =
+      (A^2 * ρ^2 * δ^2 * d^2/2) * (p x+q x)^2 *
+        (U w*U z + V w*V z + (U w+V w)*(U z+V z)) := by
+  intro U V
+  rw [FourPartData.family_apply]
+  simp [testMaster, siteSum, masterPhase, Fin.sum_univ_two, Fin.sum_univ_three,
+    Finset.sum_product, mvfderiv_fun_add hu hv]
+  dsimp only [U,V]
+  ring
+
+theorem equal_material_phases_share_terms (u p q : M → ℝ) (ρ δ d A : ℝ) (x : M)
+    (hu : MDifferentiableAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) u x)
+    (w z : TangentSpace 𝓘(ℝ,E n) x) :
+    (testMaster u u p q ρ δ d).family A x w z =
+      3*(A*ρ*δ*d)^2 * (p x^2+2*p x*q x+q x^2) *
+        (mvfderiv 𝓘(ℝ,E n) u x w * mvfderiv 𝓘(ℝ,E n) u x z) := by
+  rw [both_sites_all_three_readings u u p q ρ δ d A x hu hu]
+  ring
+
+variable [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M]
+
+theorem reduced_metric_price (g g' : Reference.Draft.Metric n M)
+    (hlower : ∀ x v, (1/2 : ℝ)*g.inner x v v ≤ g'.inner x v v)
+    {O R I L S : Type*} (D : FourPartData O R I L S M) (hD : D.Smooth (n := n)) :
+    ∃ C > (0:ℝ), ∀ A : ℝ, IsSmoothSymmetricTensor (D.family A) ∧
+      ∀ x v, |D.family A x v v| ≤ C*A^2*g'.inner x v v := by
+  obtain ⟨C,hC,hb⟩ := D.amplitude_family g hD
+  refine ⟨2*C, by positivity, fun A => ⟨(hb A).1, ?_⟩⟩
+  intro x v
+  apply ((hb A).2 x v).trans
+  have hcomp : g.inner x v v ≤ 2*g'.inner x v v := by linarith [hlower x v]
+  calc
+    _ ≤ (C*A^2)*(2*g'.inner x v v) := mul_le_mul_of_nonneg_left hcomp (by positivity)
+    _ = _ := by ring
+
+#print axioms both_sites_all_three_readings
+#print axioms equal_material_phases_share_terms
+#print axioms reduced_metric_price
+end CriticalEmbedding.Installation.H5Audit
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+<stdin>:43:53: error: unsolved goals
+n : ℕ
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace (E n) M
+u v p q : M → ℝ
+ρ δ d A : ℝ
+x : M
+hu : MDiffAt u x
+hv : MDiffAt v x
+w z : TangentSpace 𝓘(ℝ, E n) x
+U : TangentSpace 𝓘(ℝ, E n) x →L[ℝ] ℝ := d% u x
+V : TangentSpace 𝓘(ℝ, E n) x →L[ℝ] ℝ := d% v x
+⊢ A ^ 2 * ρ ^ 2 * δ ^ 2 * p x * q x * d ^ 2 *
+                        (d%
+                              ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()},
+                                    sites := fun x => Finset.univ, ordinaryRatio := Fin.elim0, pulseRatio := 0,
+                                    terminalRatio := ρ, masterAmplitude := δ, ordinaryWeight := Fin.elim0,
+                                    ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0, pulseEnergy := fun x => 0,
+                                    pulsePhase := fun x => 0, residualMask := Fin.elim0, residualEnergy := Fin.elim0,
+                                    residualPhase := Fin.elim0, cutoff := ![p, q], code := fun x x_1 => d,
+                                    primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                                () 0)
+                            x)
+                          w *
+                      (d%
+                            ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                                  ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                                  ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                                  pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                                  residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                                  code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                              () 0)
+                          x)
+                        z +
+                    A ^ 2 * ρ ^ 2 * δ ^ 2 * p x * q x * d ^ 2 *
+                        (d%
+                              ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()},
+                                    sites := fun x => Finset.univ, ordinaryRatio := Fin.elim0, pulseRatio := 0,
+                                    terminalRatio := ρ, masterAmplitude := δ, ordinaryWeight := Fin.elim0,
+                                    ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0, pulseEnergy := fun x => 0,
+                                    pulsePhase := fun x => 0, residualMask := Fin.elim0, residualEnergy := Fin.elim0,
+                                    residualPhase := Fin.elim0, cutoff := ![p, q], code := fun x x_1 => d,
+                                    primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                                () 1)
+                            x)
+                          w *
+                      (d%
+                            ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                                  ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                                  ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                                  pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                                  residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                                  code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                              () 1)
+                          x)
+                        z +
+                  A ^ 2 * ρ ^ 2 * δ ^ 2 * p x * q x * d ^ 2 *
+                      (d%
+                            ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                                  ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                                  ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                                  pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                                  residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                                  code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                              () 2)
+                          x)
+                        w *
+                    (d%
+                          ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                                ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                                ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                                pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                                residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                                code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                            () 2)
+                        x)
+                      z +
+                A ^ 2 * ρ ^ 2 * δ ^ 2 * p x ^ 2 * d ^ 2 *
+                      (d%
+                            ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                                  ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                                  ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                                  pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                                  residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                                  code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                              () 0)
+                          x)
+                        w *
+                    (d%
+                          ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                                ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                                ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                                pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                                residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                                code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                            () 0)
+                        x)
+                      z *
+                  (1 / 2) +
+              A ^ 2 * ρ ^ 2 * δ ^ 2 * p x ^ 2 * d ^ 2 *
+                    (d%
+                          ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                                ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                                ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                                pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                                residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                                code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                            () 1)
+                        x)
+                      w *
+                  (d%
+                        ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                              ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                              ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                              pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                              residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                              code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                          () 1)
+                      x)
+                    z *
+                (1 / 2) +
+            A ^ 2 * ρ ^ 2 * δ ^ 2 * p x ^ 2 * d ^ 2 *
+                  (d%
+                        ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                              ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                              ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                              pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                              residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                              code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                          () 2)
+                      x)
+                    w *
+                (d%
+                      ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                            ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                            ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                            pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                            residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                            code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                        () 2)
+                    x)
+                  z *
+              (1 / 2) +
+          A ^ 2 * ρ ^ 2 * δ ^ 2 * q x ^ 2 * d ^ 2 *
+                (d%
+                      ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                            ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                            ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                            pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                            residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                            code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                        () 0)
+                    x)
+                  w *
+              (d%
+                    ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                          ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                          ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                          pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                          residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                          code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                      () 0)
+                  x)
+                z *
+            (1 / 2) +
+        A ^ 2 * ρ ^ 2 * δ ^ 2 * q x ^ 2 * d ^ 2 *
+              (d%
+                    ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                          ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                          ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                          pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                          residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                          code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                      () 1)
+                  x)
+                w *
+            (d%
+                  ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                        ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                        ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                        pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                        residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                        code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                    () 1)
+                x)
+              z *
+          (1 / 2) +
+      A ^ 2 * ρ ^ 2 * δ ^ 2 * q x ^ 2 * d ^ 2 *
+            (d%
+                  ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                        ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                        ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                        pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                        residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                        code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                    () 2)
+                x)
+              w *
+          (d%
+                ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                      ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                      ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                      pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                      residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                      code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                  () 2)
+              x)
+            z *
+        (1 / 2) =
+    A ^ 2 * ρ ^ 2 * δ ^ 2 * p x * q x * d ^ 2 * (d% u x) w * (d% u x) z * 2 +
+                          A ^ 2 * ρ ^ 2 * δ ^ 2 * p x * q x * d ^ 2 * (d% u x) w * (d% v x) z +
+                        A ^ 2 * ρ ^ 2 * δ ^ 2 * p x * q x * d ^ 2 * (d% u x) z * (d% v x) w +
+                      A ^ 2 * ρ ^ 2 * δ ^ 2 * p x * q x * d ^ 2 * (d% v x) w * (d% v x) z * 2 +
+                    A ^ 2 * ρ ^ 2 * δ ^ 2 * p x ^ 2 * d ^ 2 * (d% u x) w * (d% u x) z +
+                  A ^ 2 * ρ ^ 2 * δ ^ 2 * p x ^ 2 * d ^ 2 * (d% u x) w * (d% v x) z * (1 / 2) +
+                A ^ 2 * ρ ^ 2 * δ ^ 2 * p x ^ 2 * d ^ 2 * (d% u x) z * (d% v x) w * (1 / 2) +
+              A ^ 2 * ρ ^ 2 * δ ^ 2 * p x ^ 2 * d ^ 2 * (d% v x) w * (d% v x) z +
+            A ^ 2 * ρ ^ 2 * δ ^ 2 * q x ^ 2 * d ^ 2 * (d% u x) w * (d% u x) z +
+          A ^ 2 * ρ ^ 2 * δ ^ 2 * q x ^ 2 * d ^ 2 * (d% u x) w * (d% v x) z * (1 / 2) +
+        A ^ 2 * ρ ^ 2 * δ ^ 2 * q x ^ 2 * d ^ 2 * (d% u x) z * (d% v x) w * (1 / 2) +
+      A ^ 2 * ρ ^ 2 * δ ^ 2 * q x ^ 2 * d ^ 2 * (d% v x) w * (d% v x) z
+<stdin>:46:29: error: This simp argument is unused:
+  masterPhase
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [testMaster, siteSum, Fin.sum_univ_two, Fin.sum_univ_three, Finset.sum_product, mvfderiv_fun_add hu hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:47:4: error: This simp argument is unused:
+  Finset.sum_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [testMaster, siteSum, masterPhase, Fin.sum_univ_two, Fin.sum_univ_three, mvfderiv_fun_add hu hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:47:24: error: This simp argument is unused:
+  mvfderiv_fun_add hu hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [testMaster, siteSum, masterPhase, Fin.sum_univ_two, Fin.sum_univ_three, Finset.sum_product]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+<stdin>:65:51: error: typeclass instance problem is stuck
+  ChartedSpace (E (?m.185 C A)) M
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and second type arguments to `ChartedSpace` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+'CriticalEmbedding.Installation.H5Audit.both_sites_all_three_readings' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.H5Audit.equal_material_phases_share_terms' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+<stdin>:78:14: error(lean.unknownIdentifier): Unknown constant `reduced_metric_price`
+
+independent-consumer EXIT 1
+2026-12-04 22:33:22.235482+00:00 waiting
+2026-12-04 22:33:23.991279+00:00 acquired
+producer source sha256 65121fd0cfc8d51264e15aac72f1a751074f6fa9071364f7d520b336c5adb523
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.FourPartDebit
+
+set_option autoImplicit false
+noncomputable section
+open Bundle Manifold Topology Set
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.Installation.H5Audit
+open SlowDebit FourPartData Phase1
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+
+def testMaster (u v p q : M → ℝ) (ρ δ d : ℝ) : FourPartData (Fin 0) (Fin 0) Unit Unit (Fin 2) M where
+  ordinary := ∅
+  residual := ∅
+  axes := {()}
+  modes := {()}
+  sites := fun _ => Finset.univ
+  ordinaryRatio := Fin.elim0
+  pulseRatio := 0
+  terminalRatio := ρ
+  masterAmplitude := δ
+  ordinaryWeight := Fin.elim0
+  ordinaryPhase := Fin.elim0
+  pulseAmplitude := fun _ => 0
+  pulseEnergy := fun _ => 0
+  pulsePhase := fun _ => 0
+  residualMask := Fin.elim0
+  residualEnergy := Fin.elim0
+  residualPhase := Fin.elim0
+  cutoff := ![p,q]
+  code := fun _ _ => d
+  primaryU := fun _ => u
+  primaryV := fun _ => v
+
+theorem both_sites_all_three_readings (u v p q : M → ℝ) (ρ δ d A : ℝ) (x : M)
+    (hu : MDifferentiableAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) u x)
+    (hv : MDifferentiableAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) v x)
+    (w z : TangentSpace 𝓘(ℝ,E n) x) :
+    let U := mvfderiv 𝓘(ℝ,E n) u x
+    let V := mvfderiv 𝓘(ℝ,E n) v x
+    (testMaster u v p q ρ δ d).family A x w z =
+      (A^2 * ρ^2 * δ^2 * d^2/2) * (p x+q x)^2 *
+        (U w*U z + V w*V z + (U w+V w)*(U z+V z)) := by
+  intro U V
+  have h0 : (testMaster u v p q ρ δ d).masterPhase () 0 = u := rfl
+  have h1 : (testMaster u v p q ρ δ d).masterPhase () 1 = v := rfl
+  have h2 : (testMaster u v p q ρ δ d).masterPhase () 2 = fun x => u x + v x := rfl
+  rw [FourPartData.family_apply]
+  simp [testMaster, siteSum, Fin.sum_univ_two, Fin.sum_univ_three,
+    Finset.sum_product]
+  rw [h0,h1,h2,mvfderiv_fun_add hu hv]
+  simp only [ContinuousLinearMap.add_apply]
+  dsimp only [U,V]
+  ring
+
+theorem equal_material_phases_share_terms (u p q : M → ℝ) (ρ δ d A : ℝ) (x : M)
+    (hu : MDifferentiableAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) u x)
+    (w z : TangentSpace 𝓘(ℝ,E n) x) :
+    (testMaster u u p q ρ δ d).family A x w z =
+      3*(A*ρ*δ*d)^2 * (p x^2+2*p x*q x+q x^2) *
+        (mvfderiv 𝓘(ℝ,E n) u x w * mvfderiv 𝓘(ℝ,E n) u x z) := by
+  rw [both_sites_all_three_readings u u p q ρ δ d A x hu hu]
+  ring
+
+variable [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M]
+
+theorem reduced_metric_price (g g' : Reference.Draft.Metric n M)
+    (hlower : ∀ x v, (1/2 : ℝ)*g.inner x v v ≤ g'.inner x v v)
+    {O R I L S : Type*} (D : FourPartData O R I L S M) (hD : D.Smooth (n := n)) :
+    ∃ C > (0:ℝ), ∀ A : ℝ, IsSmoothSymmetricTensor (D.family (n := n) A) ∧
+      ∀ x v, |D.family A x v v| ≤ C*A^2*g'.inner x v v := by
+  obtain ⟨C,hC,hb⟩ := D.amplitude_family g hD
+  refine ⟨2*C, by positivity, fun A => ⟨(hb A).1, ?_⟩⟩
+  intro x v
+  apply ((hb A).2 x v).trans
+  have hcomp : g.inner x v v ≤ 2*g'.inner x v v := by linarith [hlower x v]
+  calc
+    _ ≤ (C*A^2)*(2*g'.inner x v v) := mul_le_mul_of_nonneg_left hcomp (by positivity)
+    _ = _ := by ring
+
+#print axioms both_sites_all_three_readings
+#print axioms equal_material_phases_share_terms
+#print axioms reduced_metric_price
+end CriticalEmbedding.Installation.H5Audit
+<stdin>:51:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (testMaster u v p q ρ δ d).masterPhase () 0
+in the target expression
+  A ^ 2 *
+      (ρ ^ 2 * δ ^ 2 / 2 * (p x + q x) ^ 2 * d ^ 2 *
+            ((d%
+                    ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                          ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                          ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                          pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                          residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                          code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                      () 0)
+                  x)
+                w *
+              (d%
+                    ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                          ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                          ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                          pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                          residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                          code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                      () 0)
+                  x)
+                z) +
+          ρ ^ 2 * δ ^ 2 / 2 * (p x + q x) ^ 2 * d ^ 2 *
+            ((d%
+                    ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                          ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                          ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                          pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                          residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                          code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                      () 1)
+                  x)
+                w *
+              (d%
+                    ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                          ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                          ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                          pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                          residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                          code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                      () 1)
+                  x)
+                z) +
+        ρ ^ 2 * δ ^ 2 / 2 * (p x + q x) ^ 2 * d ^ 2 *
+          ((d%
+                  ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                        ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                        ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                        pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                        residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                        code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                    () 2)
+                x)
+              w *
+            (d%
+                  ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                        ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                        ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                        pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                        residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                        code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                    () 2)
+                x)
+              z)) =
+    A ^ 2 * ρ ^ 2 * δ ^ 2 * d ^ 2 / 2 * (p x + q x) ^ 2 * (U w * U z + V w * V z + (U w + V w) * (U z + V z))
+
+n : ℕ
+M : Type u_1
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace (E n) M
+u v p q : M → ℝ
+ρ δ d A : ℝ
+x : M
+hu : MDiffAt u x
+hv : MDiffAt v x
+w z : TangentSpace 𝓘(ℝ, E n) x
+U : TangentSpace 𝓘(ℝ, E n) x →L[ℝ] ℝ := d% u x
+V : TangentSpace 𝓘(ℝ, E n) x →L[ℝ] ℝ := d% v x
+h0 : (testMaster u v p q ρ δ d).masterPhase () 0 = u
+h1 : (testMaster u v p q ρ δ d).masterPhase () 1 = v
+h2 : (testMaster u v p q ρ δ d).masterPhase () 2 = fun x => u x + v x
+⊢ A ^ 2 *
+      (ρ ^ 2 * δ ^ 2 / 2 * (p x + q x) ^ 2 * d ^ 2 *
+            ((d%
+                    ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                          ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                          ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                          pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                          residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                          code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                      () 0)
+                  x)
+                w *
+              (d%
+                    ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                          ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                          ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                          pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                          residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                          code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                      () 0)
+                  x)
+                z) +
+          ρ ^ 2 * δ ^ 2 / 2 * (p x + q x) ^ 2 * d ^ 2 *
+            ((d%
+                    ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                          ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                          ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                          pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                          residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                          code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                      () 1)
+                  x)
+                w *
+              (d%
+                    ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                          ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                          ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                          pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                          residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                          code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                      () 1)
+                  x)
+                z) +
+        ρ ^ 2 * δ ^ 2 / 2 * (p x + q x) ^ 2 * d ^ 2 *
+          ((d%
+                  ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                        ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                        ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                        pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                        residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                        code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                    () 2)
+                x)
+              w *
+            (d%
+                  ({ ordinary := ∅, residual := ∅, axes := {()}, modes := {()}, sites := fun x => Finset.univ,
+                        ordinaryRatio := Fin.elim0, pulseRatio := 0, terminalRatio := ρ, masterAmplitude := δ,
+                        ordinaryWeight := Fin.elim0, ordinaryPhase := Fin.elim0, pulseAmplitude := fun x => 0,
+                        pulseEnergy := fun x => 0, pulsePhase := fun x => 0, residualMask := Fin.elim0,
+                        residualEnergy := Fin.elim0, residualPhase := Fin.elim0, cutoff := ![p, q],
+                        code := fun x x_1 => d, primaryU := fun x => u, primaryV := fun x => v }.masterPhase
+                    () 2)
+                x)
+              z)) =
+    A ^ 2 * ρ ^ 2 * δ ^ 2 * d ^ 2 / 2 * (p x + q x) ^ 2 * (U w * U z + V w * V z + (U w + V w) * (U z + V z))
+<stdin>:50:4: error: This simp argument is unused:
+  Finset.sum_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [testMaster, siteSum, Fin.sum_univ_two, Fin.sum_univ_three]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Installation.H5Audit.both_sites_all_three_readings' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.H5Audit.equal_material_phases_share_terms' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.H5Audit.reduced_metric_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 22:33:38.614493+00:00 waiting
+2026-12-04 22:33:38.614732+00:00 acquired
+producer source sha256 65121fd0cfc8d51264e15aac72f1a751074f6fa9071364f7d520b336c5adb523
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.FourPartDebit
+
+set_option autoImplicit false
+noncomputable section
+open Bundle Manifold Topology Set
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.Installation.H5Audit
+open SlowDebit FourPartData Phase1
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+
+def testMaster (u v p q : M → ℝ) (ρ δ d : ℝ) : FourPartData (Fin 0) (Fin 0) Unit Unit (Fin 2) M where
+  ordinary := ∅
+  residual := ∅
+  axes := {()}
+  modes := {()}
+  sites := fun _ => Finset.univ
+  ordinaryRatio := Fin.elim0
+  pulseRatio := 0
+  terminalRatio := ρ
+  masterAmplitude := δ
+  ordinaryWeight := Fin.elim0
+  ordinaryPhase := Fin.elim0
+  pulseAmplitude := fun _ => 0
+  pulseEnergy := fun _ => 0
+  pulsePhase := fun _ => 0
+  residualMask := Fin.elim0
+  residualEnergy := Fin.elim0
+  residualPhase := Fin.elim0
+  cutoff := ![p,q]
+  code := fun _ _ => d
+  primaryU := fun _ => u
+  primaryV := fun _ => v
+
+theorem both_sites_all_three_readings (u v p q : M → ℝ) (ρ δ d A : ℝ) (x : M)
+    (hu : MDifferentiableAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) u x)
+    (hv : MDifferentiableAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) v x)
+    (w z : TangentSpace 𝓘(ℝ,E n) x) :
+    let U := mvfderiv 𝓘(ℝ,E n) u x
+    let V := mvfderiv 𝓘(ℝ,E n) v x
+    (testMaster u v p q ρ δ d).family A x w z =
+      (A^2 * ρ^2 * δ^2 * d^2/2) * (p x+q x)^2 *
+        (U w*U z + V w*V z + (U w+V w)*(U z+V z)) := by
+  intro U V
+  rw [FourPartData.family_apply]
+  simp [testMaster, siteSum, Fin.sum_univ_two, Fin.sum_univ_three]
+  let k := ρ^2 * δ^2 / 2 * (p x + q x)^2 * d^2
+  let T := mvfderiv 𝓘(ℝ,E n) (fun y => u y + v y) x
+  change A^2 * (k*(U w*U z) + k*(V w*V z) + k*(T w*T z)) = _
+  dsimp only [T, k]
+  rw [mvfderiv_fun_add hu hv]
+  simp only [ContinuousLinearMap.add_apply]
+  dsimp only [U,V]
+  ring
+
+theorem equal_material_phases_share_terms (u p q : M → ℝ) (ρ δ d A : ℝ) (x : M)
+    (hu : MDifferentiableAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) u x)
+    (w z : TangentSpace 𝓘(ℝ,E n) x) :
+    (testMaster u u p q ρ δ d).family A x w z =
+      3*(A*ρ*δ*d)^2 * (p x^2+2*p x*q x+q x^2) *
+        (mvfderiv 𝓘(ℝ,E n) u x w * mvfderiv 𝓘(ℝ,E n) u x z) := by
+  rw [both_sites_all_three_readings u u p q ρ δ d A x hu hu]
+  ring
+
+variable [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M]
+
+theorem reduced_metric_price (g g' : Reference.Draft.Metric n M)
+    (hlower : ∀ x v, (1/2 : ℝ)*g.inner x v v ≤ g'.inner x v v)
+    {O R I L S : Type*} (D : FourPartData O R I L S M) (hD : D.Smooth (n := n)) :
+    ∃ C > (0:ℝ), ∀ A : ℝ, IsSmoothSymmetricTensor (D.family (n := n) A) ∧
+      ∀ x v, |D.family A x v v| ≤ C*A^2*g'.inner x v v := by
+  obtain ⟨C,hC,hb⟩ := D.amplitude_family g hD
+  refine ⟨2*C, by positivity, fun A => ⟨(hb A).1, ?_⟩⟩
+  intro x v
+  apply ((hb A).2 x v).trans
+  have hcomp : g.inner x v v ≤ 2*g'.inner x v v := by linarith [hlower x v]
+  calc
+    _ ≤ (C*A^2)*(2*g'.inner x v v) := mul_le_mul_of_nonneg_left hcomp (by positivity)
+    _ = _ := by ring
+
+#print axioms both_sites_all_three_readings
+#print axioms equal_material_phases_share_terms
+#print axioms reduced_metric_price
+end CriticalEmbedding.Installation.H5Audit
+<stdin>:52:13: error: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+'CriticalEmbedding.Installation.H5Audit.both_sites_all_three_readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.H5Audit.equal_material_phases_share_terms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.H5Audit.reduced_metric_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+independent-consumer EXIT 1
+2026-12-04 22:33:50.519926+00:00 waiting
+2026-12-04 22:33:55.106764+00:00 acquired
+producer source sha256 65121fd0cfc8d51264e15aac72f1a751074f6fa9071364f7d520b336c5adb523
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.FourPartDebit
+
+set_option autoImplicit false
+noncomputable section
+open Bundle Manifold Topology Set
+open scoped ContDiff BigOperators
+namespace CriticalEmbedding.Installation.H5Audit
+open SlowDebit FourPartData Phase1
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+
+def testMaster (u v p q : M → ℝ) (ρ δ d : ℝ) : FourPartData (Fin 0) (Fin 0) Unit Unit (Fin 2) M where
+  ordinary := ∅
+  residual := ∅
+  axes := {()}
+  modes := {()}
+  sites := fun _ => Finset.univ
+  ordinaryRatio := Fin.elim0
+  pulseRatio := 0
+  terminalRatio := ρ
+  masterAmplitude := δ
+  ordinaryWeight := Fin.elim0
+  ordinaryPhase := Fin.elim0
+  pulseAmplitude := fun _ => 0
+  pulseEnergy := fun _ => 0
+  pulsePhase := fun _ => 0
+  residualMask := Fin.elim0
+  residualEnergy := Fin.elim0
+  residualPhase := Fin.elim0
+  cutoff := ![p,q]
+  code := fun _ _ => d
+  primaryU := fun _ => u
+  primaryV := fun _ => v
+
+theorem both_sites_all_three_readings (u v p q : M → ℝ) (ρ δ d A : ℝ) (x : M)
+    (hu : MDifferentiableAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) u x)
+    (hv : MDifferentiableAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) v x)
+    (w z : TangentSpace 𝓘(ℝ,E n) x) :
+    let U := mvfderiv 𝓘(ℝ,E n) u x
+    let V := mvfderiv 𝓘(ℝ,E n) v x
+    (testMaster u v p q ρ δ d).family A x w z =
+      (A^2 * ρ^2 * δ^2 * d^2/2) * (p x+q x)^2 *
+        (U w*U z + V w*V z + (U w+V w)*(U z+V z)) := by
+  intro U V
+  rw [FourPartData.family_apply]
+  simp [testMaster, siteSum, Fin.sum_univ_two, Fin.sum_univ_three]
+  let k := ρ^2 * δ^2 / 2 * (p x + q x)^2 * d^2
+  let T := mvfderiv 𝓘(ℝ,E n) (fun y => u y + v y) x
+  change A^2 * (k*(U w*U z) + k*(V w*V z) + k*(T w*T z)) = _
+  dsimp only [T, k]
+  rw [mvfderiv_fun_add hu hv]
+  simp only [add_apply]
+  dsimp only [U,V]
+  ring
+
+theorem equal_material_phases_share_terms (u p q : M → ℝ) (ρ δ d A : ℝ) (x : M)
+    (hu : MDifferentiableAt 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) u x)
+    (w z : TangentSpace 𝓘(ℝ,E n) x) :
+    (testMaster u u p q ρ δ d).family A x w z =
+      3*(A*ρ*δ*d)^2 * (p x^2+2*p x*q x+q x^2) *
+        (mvfderiv 𝓘(ℝ,E n) u x w * mvfderiv 𝓘(ℝ,E n) u x z) := by
+  rw [both_sites_all_three_readings u u p q ρ δ d A x hu hu]
+  ring
+
+variable [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M]
+
+theorem reduced_metric_price (g g' : Reference.Draft.Metric n M)
+    (hlower : ∀ x v, (1/2 : ℝ)*g.inner x v v ≤ g'.inner x v v)
+    {O R I L S : Type*} (D : FourPartData O R I L S M) (hD : D.Smooth (n := n)) :
+    ∃ C > (0:ℝ), ∀ A : ℝ, IsSmoothSymmetricTensor (D.family (n := n) A) ∧
+      ∀ x v, |D.family A x v v| ≤ C*A^2*g'.inner x v v := by
+  obtain ⟨C,hC,hb⟩ := D.amplitude_family g hD
+  refine ⟨2*C, by positivity, fun A => ⟨(hb A).1, ?_⟩⟩
+  intro x v
+  apply ((hb A).2 x v).trans
+  have hcomp : g.inner x v v ≤ 2*g'.inner x v v := by linarith [hlower x v]
+  calc
+    _ ≤ (C*A^2)*(2*g'.inner x v v) := mul_le_mul_of_nonneg_left hcomp (by positivity)
+    _ = _ := by ring
+
+#print axioms both_sites_all_three_readings
+#print axioms equal_material_phases_share_terms
+#print axioms reduced_metric_price
+end CriticalEmbedding.Installation.H5Audit
+'CriticalEmbedding.Installation.H5Audit.both_sites_all_three_readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.H5Audit.equal_material_phases_share_terms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.H5Audit.reduced_metric_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+independent-consumer EXIT 0

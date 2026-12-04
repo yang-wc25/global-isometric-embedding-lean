@@ -1,0 +1,154 @@
+Native phase and periodic profile derivative bounds at a positive physical radius
+The full uncentered phase retains its central value divided by the radius. Exact positive-order jets use the pinned centered rescaling lemma. Finite periodic derivatives have compact ranges; local composition uses only positive-order inner derivatives and allows every starting angle.
+The pinned upstream fast-phase theorem addresses the complex exponential on an open physical chart; the present result gives a compact-physical uniform bound for arbitrary smooth periodic profiles, real Fourier sums and native weighted sine jets.
+The independent consumer proves an unbounded central angle for the non-affine phase x^2+1, verifies its second derivative factor, bounds a mixed Fourier polynomial with three signed integer harmonics and separately instantiates the scalar sine budget at all grades through J+1.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Initialization/Initialization/Geometry/CenteredRescaling.lean
+100644 blob 6f2ee96b8c6a3aa290261c6144e87381f7d87e6f	src/Initialization/Initialization/Geometry/CenteredRescaling.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Initialization/Initialization/Geometry/CoframeFreezing.lean
+100644 blob f1b958be48e7e66bd12c96620c8a38fa65f56d53	src/Initialization/Initialization/Geometry/CoframeFreezing.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Foundations/GlobalEmbedding/Paper/IncrementsFastPhaseJet.lean
+100644 blob bd9b425bfe7ccafc40a5b9bc4e435c5779f49d8b	src/Foundations/GlobalEmbedding/Paper/IncrementsFastPhaseJet.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Topology/Instances/Real/Lemmas.lean
+100644 blob 0193e983030ef37e427a8e6cd9393e2ba504f923	Mathlib/Topology/Instances/Real/Lemmas.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Analysis/Calculus/ContDiff/Bounds.lean
+100644 blob adac59ccb38760300d506eba9cd68b9e6b9ee483	Mathlib/Analysis/Calculus/ContDiff/Bounds.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean
+100644 blob 38e6bf74c9c9aef6c21f79a4a5f83fb8781556d1	Mathlib/Analysis/SpecialFunctions/Trigonometric/Basic.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Analysis/SpecialFunctions/Trigonometric/Deriv.lean
+100644 blob fd3ed3cdf51891851228c19f493fa2d088f0697a	Mathlib/Analysis/SpecialFunctions/Trigonometric/Deriv.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib ls-tree HEAD Mathlib/Geometry/Manifold/ContMDiff/Atlas.lean
+100644 blob a53e487ac5a111d4b27e8f5dd42d0cb21becb383	Mathlib/Geometry/Manifold/ContMDiff/Atlas.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/Bridges.lean
+b167aff72aa62aafe6e96b0430229a7e6eaa5da5
+exit 0
+$ git hash-object CriticalEmbedding/Installation/NativePhaseJets.lean
+f9d7c0c2965e8ea583ce806c849d056e0f6725d0
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativePhaseJets.olean CriticalEmbedding/Installation/NativePhaseJets.lean
+'CriticalEmbedding.Installation.nativePhase_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.fderiv_nativePhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.iteratedFDeriv_nativePhase_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_periodic_profile_jet_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_nativePhase_positive_jet_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_periodic_profile_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_finiteFourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_sin_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_maximalChart_native_fourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.NativePhaseJets
+
+noncomputable section
+
+open Set Manifold
+open scoped ContDiff
+open CriticalEmbedding.Installation
+
+private def quadraticPhase (x : ℝ) : ℝ := x^2 + 1
+private theorem quadraticPhase_smooth : ContDiff ℝ ∞ quadraticPhase := by
+  unfold quadraticPhase
+  fun_prop
+
+-- The native center angle is unbounded as the scale varies, even on one fixed block.
+example (L : ℝ) : ∃ s : {r : ℝ // 0 < r}, (s : ℝ) ≤ 1 ∧ L < nativePhase quadraticPhase 0 s 0 := by
+  let d := max 1 (L + 1)
+  have hd1 : 1 ≤ d := le_max_left _ _
+  have hd : 0 < d := zero_lt_one.trans_le hd1
+  have hL : L < d := (lt_add_one L).trans_le (le_max_right _ _)
+  refine ⟨⟨d⁻¹, inv_pos.mpr hd⟩, inv_le_one_of_one_le₀ hd1, ?_⟩
+  rw [nativePhase_at_zero]
+  simpa [quadraticPhase] using hL
+
+example (c y : ℝ) (s : {r : ℝ // 0 < r}) :
+    iteratedFDeriv ℝ 2 (nativePhase quadraticPhase c s) y =
+      (s : ℝ) • iteratedFDeriv ℝ 2 quadraticPhase (c + (s : ℝ) • y) := by
+  simpa only [pow_one] using iteratedFDeriv_nativePhase_succ quadraticPhase c s 1 y
+    (quadraticPhase_smooth.contDiffAt.of_le (by simp))
+
+-- Non-affine physical phase, positive and negative harmonics, DC, genuinely mixed mode amplitudes.
+example (J : ℕ) : ∃ C > (0 : ℝ), ∀ (α c : ℝ) (s : {r : ℝ // 0 < r}), (s : ℝ) ≤ 1 →
+    ∀ y : ℝ, c + (s : ℝ) • y ∈ Icc (-2 : ℝ) 2 → ∀ j ≤ J,
+      ‖iteratedFDeriv ℝ j (fun z => finiteRealFourierProfile ({-2, 0, 3} : Finset ℤ) id
+        (fun i => (i : ℝ)/7) (fun _ => 2) (fun _ => -1) (α + nativePhase quadraticPhase c s z)) y‖ ≤ C := by
+  exact exists_native_finiteFourier_jet_bound _ _ _ _ _ quadraticPhase isCompact_Icc isOpen_univ
+    (subset_univ _) quadraticPhase_smooth.contDiffOn J
+
+example (J : ℕ) : ∃ C > (0 : ℝ), ∀ (α c : ℝ) (s r : {t : ℝ // 0 < t}),
+    (s : ℝ) ≤ 1 → (r : ℝ) ≤ 1 → ∀ U : Set ℝ, (∀ z ∈ U, c + (s : ℝ) • z ∈ Icc (-2 : ℝ) 2) →
+    ContDiffOn ℝ ∞ (fun z => α + nativePhase quadraticPhase c s z) U ∧
+      WeightedJetBound (J+1) r U (fun z => Real.sin (α + nativePhase quadraticPhase c s z)) C :=
+  exists_native_sin_weightedJetBound _ isCompact_Icc isOpen_univ (subset_univ _)
+    quadraticPhase_smooth.contDiffOn (J+1)
+
+#print axioms fderiv_nativePhase
+#print axioms iteratedFDeriv_nativePhase_succ
+#print axioms exists_periodic_profile_jet_ceiling
+#print axioms exists_nativePhase_positive_jet_ceiling
+#print axioms exists_native_periodic_profile_jet_bound
+#print axioms exists_native_finiteFourier_jet_bound
+#print axioms exists_native_sin_weightedJetBound
+#print axioms exists_maximalChart_native_fourier_jet_bound
+#print axioms GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling
+-- stdin ends
+'CriticalEmbedding.Installation.fderiv_nativePhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.iteratedFDeriv_nativePhase_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_periodic_profile_jet_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_nativePhase_positive_jet_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_periodic_profile_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_finiteFourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_sin_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_maximalChart_native_fourier_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Initialization.iteratedFDeriv_centered_rescaling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

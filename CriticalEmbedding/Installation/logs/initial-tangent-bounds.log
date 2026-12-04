@@ -1,0 +1,172 @@
+2026-12-04 22:14:16.661474+00:00 waiting
+2026-12-04 22:17:02.131111+00:00 acquired
+source ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '-o', '/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialTangentBounds.olean', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialTangentBounds.lean'] source-sha256=30cec623c5e8a2d449dd63cae9097a33331cda5ed4d67d4d4e0b8f13eb6b3b2f
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialTangentBounds.lean:68:4: error: Type mismatch: After simplification, term
+  norm_dualTangentLift_le hjet ha (ξ x)
+ has type
+  @LE.le ℝ Real.instLE ‖dualTangentLift (fderiv ℝ P x) (ξ x)‖ (‖ξ x‖ / a)
+but is expected to have type
+  @LE.le ℝ Real.instPreorder.toLE ‖coefficient P ξ x‖ (‖ξ x‖ / a)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialTangentBounds.lean:79:25: error(lean.invalidField): Invalid field `trans`: The environment does not contain `Function.trans`, so it is not possible to project the field `trans` from an expression
+  abs_sub_le ?m.465 ?m.466
+of type
+  ∀ (c : ?m.461), |?m.465 - c| ≤ |?m.465 - ?m.466| + |?m.466 - c|
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialTangentBounds.lean:80:6: error: No goals to be solved
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialTangentBounds.lean:101:34: error: Application type mismatch: The argument
+  ?m.224
+has type
+  (2 : ℕ) ≠ 0
+but is expected to have type
+  (2 : ℕ∞ω) ≠ 0
+in the application
+  ContDiffAt.differentiableAt hP ?m.224
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialTangentBounds.lean:121:31: error: unexpected identifier; expected ')', ',' or ':'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialTangentBounds.lean:121:6: error: typeclass instance problem is stuck
+  PosMulMono ?m.161
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, third, and fourth type arguments to `PosMulMono` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialTangentBounds.lean:115:75: error: unsolved goals
+n N : ℕ
+P W : X → V
+x v w : X
+hv : ‖v‖ ≤ 1
+hw : ‖w‖ ≤ 1
+⊢ ‖(fderiv ℝ W x) w‖ ≤ ‖fderiv ℝ W x‖
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialTangentBounds.lean:150:13: error: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialTangentBounds.lean:150:44: error: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialTangentBounds.lean:154:2: error: Tactic `apply` failed: could not unify the conclusion of `LE.le.trans_eq
+  (add_le_add_left
+    (add_le_add
+      (mul_le_mul_of_nonneg_left
+        (LE.le.trans (abs_add_le (inner ℝ v ((orderedGram Z Y x) w)) (inner ℝ v ((orderedGram Y Z x) w)))
+          (add_le_add hp hq))
+        (LT.lt.le hμ))
+      (mul_le_mul_of_nonneg_left ht (sq_nonneg μ)))
+    ?m.684)`
+  μ * |inner ℝ v ((orderedGram Z Y x) w) + inner ℝ v ((orderedGram Y Z x) w)| +
+        μ ^ 2 * |inner ℝ v ((orderedGram Y Y x) w)| +
+      ?m.684 ≤
+    ?m.688
+with the goal
+  2 * (‖fderiv ℝ ξ x‖ + ‖(↑(fderiv ℝ P x)).range.starProjection (((fderiv ℝ (fderiv ℝ P) x) v) w)‖ * (‖ξ x‖ / a)) +
+      (μ * |inner ℝ v ((orderedGram Z Y x) w) + inner ℝ v ((orderedGram Y Z x) w)| +
+        μ ^ 2 * |inner ℝ v ((orderedGram Y Y x) w)|) ≤
+    2 * (‖fderiv ℝ ξ x‖ + ‖T.starProjection (((fderiv ℝ (fderiv ℝ P) x) v) w)‖ * (‖ξ x‖ / a)) +
+        μ * (2 * ‖fderiv ℝ Z x‖ * ‖fderiv ℝ Y x‖) +
+      μ ^ 2 * ‖fderiv ℝ Y x‖ ^ 2
+
+Note: The full type of `LE.le.trans_eq
+  (add_le_add_left
+    (add_le_add
+      (mul_le_mul_of_nonneg_left
+        (LE.le.trans (abs_add_le (inner ℝ v ((orderedGram Z Y x) w)) (inner ℝ v ((orderedGram Y Z x) w)))
+          (add_le_add hp hq))
+        (LT.lt.le hμ))
+      (mul_le_mul_of_nonneg_left ht (sq_nonneg μ)))
+    ?m.684)` is
+  μ * (‖fderiv ℝ Z x‖ * ‖fderiv ℝ Y x‖ + ‖fderiv ℝ Y x‖ * ‖fderiv ℝ Z x‖) + μ ^ 2 * (‖fderiv ℝ Y x‖ * ‖fderiv ℝ Y x‖) +
+        ?m.684 =
+      ?m.688 →
+    μ * |inner ℝ v ((orderedGram Z Y x) w) + inner ℝ v ((orderedGram Y Z x) w)| +
+          μ ^ 2 * |inner ℝ v ((orderedGram Y Y x) w)| +
+        ?m.684 ≤
+      ?m.688
+
+n N : ℕ
+P Z : X → V
+ξ : X → StrongDual ℝ X
+θ : X → ℝ
+μ B a : ℝ
+hμ : 0 < μ
+ha : 0 < a
+x v w : X
+hP : ContDiffAt ℝ 2 P x
+hZ : DifferentiableAt ℝ Z x
+hξ : DifferentiableAt ℝ ξ x
+hθ : DifferentiableAt ℝ θ x
+hjet : fderiv ℝ P x ∈ firstJets B a
+hv : ‖v‖ ≤ 1
+hw : ‖w‖ ≤ 1
+Y : X → V := sinePosition P ξ θ
+T : Submodule ℝ V := (↑(fderiv ℝ P x)).range
+hi : Function.Injective ⇑(fderiv ℝ P x)
+hdY : DifferentiableAt ℝ Y x
+hslow :
+  let T := (↑(fderiv ℝ P x)).range;
+  |slowStrain P ξ θ x v w| ≤ 2 * (‖fderiv ℝ ξ x‖ + ‖T.starProjection (((fderiv ℝ (fderiv ℝ P) x) v) w)‖ * (‖ξ x‖ / a))
+hp : |inner ℝ v ((orderedGram Z Y x) w)| ≤ ‖fderiv ℝ Z x‖ * ‖fderiv ℝ Y x‖
+hq : |inner ℝ v ((orderedGram Y Z x) w)| ≤ ‖fderiv ℝ Y x‖ * ‖fderiv ℝ Z x‖
+ht : |inner ℝ v ((orderedGram Y Y x) w)| ≤ ‖fderiv ℝ Y x‖ * ‖fderiv ℝ Y x‖
+⊢ 2 * (‖fderiv ℝ ξ x‖ + ‖(↑(fderiv ℝ P x)).range.starProjection (((fderiv ℝ (fderiv ℝ P) x) v) w)‖ * (‖ξ x‖ / a)) +
+      (μ * |inner ℝ v ((orderedGram Z Y x) w) + inner ℝ v ((orderedGram Y Z x) w)| +
+        μ ^ 2 * |inner ℝ v ((orderedGram Y Y x) w)|) ≤
+    2 * (‖fderiv ℝ ξ x‖ + ‖T.starProjection (((fderiv ℝ (fderiv ℝ P) x) v) w)‖ * (‖ξ x‖ / a)) +
+        μ * (2 * ‖fderiv ℝ Z x‖ * ‖fderiv ℝ Y x‖) +
+      μ ^ 2 * ‖fderiv ℝ Y x‖ ^ 2
+'CriticalEmbedding.Installation.InitialTangentBounds.slowStrain_eq_tangentHessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialTangentBounds.slowStrain_unit_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialTangentBounds.full_divided_metric_increment' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialTangentBounds.full_divided_remainder_unit_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+source EXIT 1
+2026-12-04 22:17:37.593356+00:00 waiting
+2026-12-04 22:17:40.103122+00:00 acquired
+source ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '-o', '/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/InitialTangentBounds.olean', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/InitialTangentBounds.lean'] source-sha256=d812f09361db5e1574f3e58c5e1d0af9f82cbdaa279a8de9dafc494757016247
+'CriticalEmbedding.Installation.InitialTangentBounds.full_divided_remainder_of_profile_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialTangentBounds.slowStrain_eq_tangentHessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialTangentBounds.slowStrain_unit_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialTangentBounds.full_divided_metric_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialTangentBounds.full_divided_remainder_unit_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+source EXIT 0
+independent-import ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin'] source-sha256=d812f09361db5e1574f3e58c5e1d0af9f82cbdaa279a8de9dafc494757016247
+'CriticalEmbedding.Installation.InitialTangentBounds.full_divided_remainder_of_profile_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialTangentBounds.slowStrain_eq_tangentHessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialTangentBounds.slowStrain_unit_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialTangentBounds.full_divided_metric_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.InitialTangentBounds.full_divided_remainder_unit_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-import EXIT 0

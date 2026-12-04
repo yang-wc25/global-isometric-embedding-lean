@@ -1,0 +1,20 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.TangentProfileBudget"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:17:33.532279+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TangentProfileBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentProfileBudget.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentProfileBudget.lean:60:8: error: Type mismatch: After simplification, term
+  hcb (j - i) (LE.le.trans (Nat.sub_le j i) hj) x hx
+ has type
+  @LE.le ℝ Real.instLE ‖iteratedFDeriv ℝ (j - i) (fun y => dualTangentLift (fderiv ℝ P y) (ξ y)) x‖ L
+but is expected to have type
+  @LE.le ℝ Real.instLE ‖iteratedFDeriv ℝ (j - i) (coefficient P ξ) x‖ L
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentProfileBudget.lean:120:4: error: Type mismatch
+  ContDiffOn.smul contDiffOn_const
+    (ContDiffOn.sub (ContDiffOn.comp hP (ContDiff.contDiffOn hpoint) hmap) contDiffOn_const)
+has type
+  ContDiffOn ℝ ∞ ((fun x => ?m.728) • fun x => (P ∘ point) x - ?m.796) U
+but is expected to have type
+  ContDiffOn ℝ ∞ Pₙ U
+
+LEAN_END {"module": "CriticalEmbedding.Installation.TangentProfileBudget", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentProfileBudget.lean", "source_blob": "9c0ae2dbe4d4c2348a48c06da6776f281f65676f", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TangentProfileBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentProfileBudget.lean"], "exit": 1, "seconds": 6.562}

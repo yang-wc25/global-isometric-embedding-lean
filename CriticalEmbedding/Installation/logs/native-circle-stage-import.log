@@ -1,0 +1,32 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleStage.lean
+SHA256 a1cc483e8eb2334eb10616c0fdb27414fb7a2155a142566b97344a80b98c57af /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-stage-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-stage-consumer.lean"]
+'CriticalEmbedding.Installation.NativeCircleStage.circlePosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.circle_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.velocity_at_native_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.oldProjected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.purchased_square_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.circle_metric_error_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.previous_scale_pullback_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleStage.physical_circle_metric_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

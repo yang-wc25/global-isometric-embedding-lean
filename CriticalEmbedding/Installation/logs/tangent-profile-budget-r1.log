@@ -1,0 +1,24 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.TangentProfileBudget"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T22:16:56.716624+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TangentProfileBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentProfileBudget.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentProfileBudget.lean:39:66: error: unexpected token ':='; expected ')', ',' or ':'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentProfileBudget.lean:39:64: error: Application type mismatch: The argument
+  D
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  ℝ
+of sort `Type` in the application
+  exists_dualTangentLift_field_jet_bound D
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentProfileBudget.lean:115:57: error: Application type mismatch: The argument
+  ContDiff.smul contDiff_const contDiff_id
+has type
+  ContDiff ?m.713 ?m.718 ((fun x => ?m.695) • id)
+but is expected to have type
+  ContDiff ℝ ∞ (HSMul.hSMul ↑s)
+in the application
+  ContDiff.add contDiff_const (ContDiff.smul contDiff_const contDiff_id)
+
+LEAN_END {"module": "CriticalEmbedding.Installation.TangentProfileBudget", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentProfileBudget.lean", "source_blob": "48865c7125e6f257f26c738b993617b75696a5cc", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TangentProfileBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentProfileBudget.lean"], "exit": 1, "seconds": 5.412}

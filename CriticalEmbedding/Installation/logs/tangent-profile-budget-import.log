@@ -1,0 +1,11 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SHA256 de1fdd001ee3e3dbc5be489a4f950a3d9aee14f15d240efc7063578b8da756d7 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentProfileBudget.lean
+SHA256 8410c01b37ff347d7fba796ad394762a545ba8998ed04618582bef50432da799 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/tangent-profile-budget-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/tangent-profile-budget-consumer.lean"]
+'CriticalEmbedding.Installation.TangentProfileBudget.exists_uniform_sine_position_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentProfileBudget.exists_physical_sine_gram_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

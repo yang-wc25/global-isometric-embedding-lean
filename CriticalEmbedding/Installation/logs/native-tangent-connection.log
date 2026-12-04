@@ -1,0 +1,96 @@
+2026-12-04 22:22:33.799260+00:00 waiting
+2026-12-04 22:22:33.799368+00:00 acquired
+source ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '-o', '/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeTangentConnection.olean', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentConnection.lean'] source-sha256=b018e7a148fb50fbb69fad21b87c6a30764c3595f9de857f8317eda14ad6fad1
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentConnection.lean:52:37: error: Type mismatch
+  hu ?m.284 v hv
+has type
+  norm.{u_1} (?m.284 v) ≤ ‖?m.284‖
+but is expected to have type
+  norm.{0} ((fderiv ℝ (fderiv ℝ P) y) v) ≤ ‖fderiv ℝ (fderiv ℝ P) y‖
+'CriticalEmbedding.Installation.NativeTangentConnection.rescaled_covector_derivative_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.tangentHessian_le_position_jet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.slowStrain_of_divided_position' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.full_metric_of_divided_position' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+source EXIT 1
+2026-12-04 22:22:52.116566+00:00 waiting
+2026-12-04 22:23:01.426130+00:00 acquired
+source ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '-o', '/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeTangentConnection.olean', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentConnection.lean'] source-sha256=27c1ce431ce3da485f23bda49e49db9a92e5316503b80f1483fbf6b1d0f97284
+'CriticalEmbedding.Installation.NativeTangentConnection.rescaled_covector_derivative_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.tangentHessian_le_position_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.slowStrain_of_divided_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.full_metric_of_divided_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+source EXIT 0
+independent-import ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin'] source-sha256=27c1ce431ce3da485f23bda49e49db9a92e5316503b80f1483fbf6b1d0f97284
+'CriticalEmbedding.Installation.NativeTangentConnection.rescaled_covector_derivative_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.tangentHessian_le_position_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.slowStrain_of_divided_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.full_metric_of_divided_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-import EXIT 0
+2026-12-04 22:23:57.789318+00:00 waiting
+2026-12-04 22:24:10.437441+00:00 acquired
+source ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '-o', '/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeTangentConnection.olean', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeTangentConnection.lean'] source-sha256=88ce3a997a5931adfb29da2b2d2aff52ba6d3a08dfc7089a5b6c6fa881c28b0a
+'CriticalEmbedding.Installation.NativeTangentConnection.exists_initial_graph_slow_tangent_strain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.rescaled_covector_derivative_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.tangentHessian_le_position_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.slowStrain_of_divided_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.full_metric_of_divided_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+source EXIT 0
+independent-import ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin'] source-sha256=88ce3a997a5931adfb29da2b2d2aff52ba6d3a08dfc7089a5b6c6fa881c28b0a
+'CriticalEmbedding.Installation.NativeTangentConnection.exists_initial_graph_slow_tangent_strain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.rescaled_covector_derivative_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.tangentHessian_le_position_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.slowStrain_of_divided_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeTangentConnection.full_metric_of_divided_position' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-import EXIT 0

@@ -1,0 +1,125 @@
+The actual tangent lift T(T* T)^(-1) sharp(ξ) on a numerical first-jet class
+FreeGramRightInverse defines the same Gram reconstruction, proves adjoint lowering, and proves smoothness on injective frames. WeightedActualGram prices scaled derivatives of its operator field. CoframeFreezing bounds ambient derivatives on an actual compact subset of an open smoothness domain.
+Foundations.ProjectionDerivative already uses a specialization of the same frame right inverse for row operators. Foundations.KernelUniform supplies a separate weighted right-inverse compact estimate. The lift here uses the given Euclidean source inner product, the real Riesz identification for covectors, and the actual measured first jet.
+Independent consumers evaluate this lift and μ² velocity at an actual centered chart derivative, instantiate the preselected finite derivative price at A=df of a smooth Euclidean map, and prove vanishing of the lift at zero source dimension.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean
+100644 blob 4f3af343033c50dd3842b36ab7a6a6f731c8972b	src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Analysis/Smoothing/WeightedActualGram.lean
+100644 blob a39da6d5fbd719f0a4c4ba13d1e5e4834e28fdcb	src/Analysis/Smoothing/WeightedActualGram.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Initialization/Initialization/Geometry/CoframeFreezing.lean
+100644 blob f1b958be48e7e66bd12c96620c8a38fa65f56d53	src/Initialization/Initialization/Geometry/CoframeFreezing.lean
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean
+100644 blob c80d991f4a520979192e92a915b4c5f0f932e378	src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean
+exit 0
+$ git hash-object CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean
+6fe2daf97f5e5dcd6e0c4b00b23a9fbeff2a3a1f
+exit 0
+$ git hash-object CriticalEmbedding/Foundations/Phase1/KernelUniform.lean
+3f73c92c84a10c40b4ab5d5e568540cd751d93ec
+exit 0
+$ git hash-object CriticalEmbedding/Installation/UniformPolar.lean
+4d3ba3fd12e532ac33cec943a949a066abe09da0
+exit 0
+$ git hash-object CriticalEmbedding/Installation/FirstJetClass.lean
+7244acf526f8129dfa3603b443edf4d9bdd30526
+exit 0
+$ git hash-object CriticalEmbedding/Installation/TangentLift.lean
+432ad3fee4c30cb785c4eb317ce86c9f479ec823
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TangentLift.olean CriticalEmbedding/Installation/TangentLift.lean
+'CriticalEmbedding.Installation.dualTangentLift_mem_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.dualTangentLift_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.norm_dualTangentLift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_dualTangentLift_field_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.contDiffOn_dualTangentLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_uniform_dualTangentLift_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.TangentLift
+import CriticalEmbedding.Installation.NativeResidual
+
+open Set Manifold
+open scoped ContDiff
+open CriticalEmbedding CriticalEmbedding.Installation
+open FirstJetClass
+
+#print axioms GlobalEmbedding.Paper.freeGramRightInverse_spec
+#print axioms GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn
+#print axioms GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets
+#print axioms dualTangentLift_mem_range
+#print axioms dualTangentLift_pair
+#print axioms norm_dualTangentLift_le
+#print axioms contDiffOn_dualTangentLift
+#print axioms exists_uniform_dualTangentLift_jet_bounds
+#print axioms exists_dualTangentLift_field_jet_bound
+
+-- Use the differential of one actual centered inverse-chart representative.
+example {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    (F : M → E N) (e : OpenPartialHomeomorph M (E n)) (c y : E n)
+    (s : {t : ℝ // 0 < t}) (ξ : StrongDual ℝ (E n)) {B a μ : ℝ} (ha : 0 < a) :
+    let T := fderiv ℝ (nativePosition (F ∘ (e.symm : E n → M)) c s) y
+    T ∈ firstJets B a →
+      let Z := dualTangentLift T ξ
+      Z ∈ T.range ∧ (∀ v, inner ℝ (T v) Z = ξ v) ∧ ‖μ^2 • Z‖ ≤ μ^2 * (‖ξ‖ / a) := by
+  intro T hT Z
+  refine ⟨dualTangentLift_mem_range _ _, fun v => (real_inner_comm _ _).trans (dualTangentLift_pair hT ha ξ v), ?_⟩
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg μ)]
+  exact mul_le_mul_of_nonneg_left (norm_dualTangentLift_le hT ha ξ) (sq_nonneg μ)
+
+-- Specialize the universal price before the genuine map, covector field,
+-- and native scale. The differentiability of the first jet follows from f.
+example {n N : ℕ} (B a M W : ℝ) (ha : 0 < a) (hM : 0 ≤ M) (hW : 0 ≤ W) (J : ℕ) :
+    ∃ C ≥ (0 : ℝ), ∀ (O : Set (E n)), IsOpen O →
+      ∀ (f : E n → E N) (ξ : E n → StrongDual ℝ (E n)), ContDiffOn ℝ ∞ f O → ContDiffOn ℝ ∞ ξ O →
+      (∀ x ∈ O, fderiv ℝ f x ∈ firstJets B a) → ∀ ell : ℝ, 0 < ell →
+      (∀ k ≤ J, ∀ x ∈ O, ell^k * ‖iteratedFDeriv ℝ k (fderiv ℝ f) x‖ ≤ M) →
+      (∀ k ≤ J, ∀ x ∈ O, ell^k * ‖iteratedFDeriv ℝ k ξ x‖ ≤ W) →
+      ∀ x ∈ O, ell^J * ‖iteratedFDeriv ℝ J (fun y => dualTangentLift (fderiv ℝ f y) (ξ y)) x‖ ≤ C := by
+  obtain ⟨C, hC, h⟩ := exists_dualTangentLift_field_jet_bound (D := E n) (X := E n) (Y := E N)
+    B a M W ha hM hW J
+  refine ⟨C, hC, ?_⟩
+  intro O hO f ξ hf hξ hT ell hell hj hcov
+  exact (h O hO (fderiv ℝ f) ξ (hf.fderiv_of_isOpen hO (by simp)) hξ hT ell hell hj hcov).2 J le_rfl
+
+example {N : ℕ} (T : E 0 →L[ℝ] E N) (ξ : StrongDual ℝ (E 0)) : dualTangentLift T ξ = 0 := by
+  obtain ⟨v, hv⟩ := dualTangentLift_mem_range T ξ
+  have hzero : v = 0 := Subsingleton.elim _ _
+  simpa only [hzero, map_zero] using hv.symm
+-- stdin ends
+'GlobalEmbedding.Paper.freeGramRightInverse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.freeGramRightInverse_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.dualTangentLift_mem_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.dualTangentLift_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.norm_dualTangentLift_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.contDiffOn_dualTangentLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_uniform_dualTangentLift_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_dualTangentLift_field_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

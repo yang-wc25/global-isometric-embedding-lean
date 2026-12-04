@@ -1,0 +1,34 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SHA256 4cd8f8917dd173dc9013a082233f9b1f1d8a407908e33b44f35adc1c0b8d777f /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/TangentPrimitive.lean
+SHA256 56d99382b0138a889ca4f94ac071877a84e1d83add451a9dd79c223dbfcefbe3 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/tangent-primitive-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/tangent-primitive-consumer.lean"]
+'CriticalEmbedding.Installation.TangentPrimitive.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TangentPrimitive.sinePosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentPrimitive.coefficient_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentPrimitive.coefficient_differentiableAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentPrimitive.coefficient_derivative_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentPrimitive.sinePosition_fderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentPrimitive.slowStrain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TangentPrimitive.sinePosition_mixed_strain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TangentPrimitive.actual_metric_increment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/tangent-primitive-consumer.lean:68:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.fderiv (HasFDerivAt.add (hasFDerivAt_id 0) (HasFDerivAt.smul_const hs e))
+ has type
+  @Eq (Xn →L[ℝ] Xn) (fderiv ℝ (id + fun y => inner ℝ e y ^ 2 • e) 0) (ContinuousLinearMap.id ℝ Xn)
+but is expected to have type
+  @Eq (Xn →L[ℝ] Xn) (fderiv ℝ (fun x => x + inner ℝ e x ^ 2 • e) 0) (ContinuousLinearMap.id ℝ Xn)
+exit 1

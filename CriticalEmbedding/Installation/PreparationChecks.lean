@@ -1,0 +1,171 @@
+import CriticalEmbedding.Installation.InitialShapeRadius
+import CriticalEmbedding.Installation.InitialShapeScale
+import CriticalEmbedding.Installation.InitialPositionScale
+import CriticalEmbedding.Installation.UniformInitialShape
+import CriticalEmbedding.Installation.TangentLift
+import CriticalEmbedding.Installation.TangentGramJets
+import CriticalEmbedding.Installation.TangentPrimitive
+import CriticalEmbedding.Installation.TangentProfileBudget
+import CriticalEmbedding.Installation.InitialTangentBounds
+import CriticalEmbedding.Installation.NativeTangentConnection
+import CriticalEmbedding.Installation.NativePhaseJets
+import CriticalEmbedding.Installation.NativeCharacterJets
+import CriticalEmbedding.Installation.SlowDebit
+import CriticalEmbedding.Installation.FourPartDebit
+import CriticalEmbedding.Installation.FourPartInitialGraph
+import CriticalEmbedding.Installation.FourierMeanDebit
+import CriticalEmbedding.Installation.NativeCircleStage
+
+/-! Explicit isolated proof and axiom audit; no change to the public entry. -/
+
+-- CriticalEmbedding.Installation.InitialShapeRadius
+#print axioms CriticalEmbedding.Installation.contDiffOn_chartSecondFormArray
+#print axioms CriticalEmbedding.Installation.nativeSecondFormArray_eq_scaled
+#print axioms CriticalEmbedding.Installation.iteratedFDeriv_nativeSecondFormArray
+#print axioms CriticalEmbedding.Installation.exists_native_initial_shape_radius
+#print axioms CriticalEmbedding.Installation.exists_finite_native_initial_shape_radius
+#print axioms CriticalEmbedding.Installation.nativeSecondFormArray
+#print axioms CriticalEmbedding.Installation.chartSecondFormArray
+
+-- CriticalEmbedding.Installation.InitialShapeScale
+#print axioms CriticalEmbedding.Installation.coupled_weighted_physical_shape_norm
+#print axioms CriticalEmbedding.Installation.exists_finite_coupled_initial_shape_radius
+
+-- CriticalEmbedding.Installation.InitialPositionScale
+#print axioms CriticalEmbedding.Installation.coupled_weighted_physical_position_norm
+#print axioms CriticalEmbedding.Installation.exists_finite_coupled_initial_position_radius
+
+-- CriticalEmbedding.Installation.UniformInitialShape
+#print axioms CriticalEmbedding.Installation.exists_initialGraph_all_orders_coupled_shape
+
+-- CriticalEmbedding.Installation.TangentLift
+#print axioms CriticalEmbedding.Installation.dualTangentLift_mem_range
+#print axioms CriticalEmbedding.Installation.dualTangentLift_pair
+#print axioms CriticalEmbedding.Installation.norm_dualTangentLift_le
+#print axioms CriticalEmbedding.Installation.contDiffOn_dualTangentLift
+#print axioms CriticalEmbedding.Installation.exists_uniform_dualTangentLift_jet_bounds
+#print axioms CriticalEmbedding.Installation.exists_dualTangentLift_field_jet_bound
+#print axioms CriticalEmbedding.Installation.dualTangentLift
+
+-- CriticalEmbedding.Installation.TangentGramJets
+#print axioms CriticalEmbedding.Installation.TangentGramJets.dividedChange_pair
+#print axioms CriticalEmbedding.Installation.TangentGramJets.dividedChange_eq
+#print axioms CriticalEmbedding.Installation.TangentGramJets.orderedGram_native_jets
+#print axioms CriticalEmbedding.Installation.TangentGramJets.dividedChange_native_jets
+#print axioms CriticalEmbedding.Installation.TangentGramJets.dividedMetric_native_jets
+#print axioms CriticalEmbedding.Installation.TangentGramJets.orderedGram
+#print axioms CriticalEmbedding.Installation.TangentGramJets.dividedChange
+
+-- CriticalEmbedding.Installation.TangentPrimitive
+#print axioms CriticalEmbedding.Installation.TangentPrimitive.coefficient_pair
+#print axioms CriticalEmbedding.Installation.TangentPrimitive.coefficient_differentiableAt
+#print axioms CriticalEmbedding.Installation.TangentPrimitive.coefficient_derivative_pair
+#print axioms CriticalEmbedding.Installation.TangentPrimitive.sinePosition_fderiv
+#print axioms CriticalEmbedding.Installation.TangentPrimitive.sinePosition_mixed_strain
+#print axioms CriticalEmbedding.Installation.TangentPrimitive.actual_metric_increment
+#print axioms CriticalEmbedding.Installation.TangentPrimitive.coefficient
+#print axioms CriticalEmbedding.Installation.TangentPrimitive.sinePosition
+#print axioms CriticalEmbedding.Installation.TangentPrimitive.slowStrain
+
+-- CriticalEmbedding.Installation.TangentProfileBudget
+#print axioms CriticalEmbedding.Installation.TangentProfileBudget.exists_uniform_sine_position_budget
+#print axioms CriticalEmbedding.Installation.TangentProfileBudget.exists_physical_sine_gram_budget
+
+-- CriticalEmbedding.Installation.InitialTangentBounds
+#print axioms CriticalEmbedding.Installation.InitialTangentBounds.slowStrain_eq_tangentHessian
+#print axioms CriticalEmbedding.Installation.InitialTangentBounds.slowStrain_unit_bound
+#print axioms CriticalEmbedding.Installation.InitialTangentBounds.full_divided_metric_increment
+#print axioms CriticalEmbedding.Installation.InitialTangentBounds.full_divided_remainder_unit_bound
+#print axioms CriticalEmbedding.Installation.InitialTangentBounds.full_divided_remainder_of_profile_bounds
+
+-- CriticalEmbedding.Installation.NativeTangentConnection
+#print axioms CriticalEmbedding.Installation.NativeTangentConnection.rescaled_covector_derivative_norm
+#print axioms CriticalEmbedding.Installation.NativeTangentConnection.tangentHessian_le_position_jet
+#print axioms CriticalEmbedding.Installation.NativeTangentConnection.slowStrain_of_divided_position
+#print axioms CriticalEmbedding.Installation.NativeTangentConnection.full_metric_of_divided_position
+#print axioms CriticalEmbedding.Installation.NativeTangentConnection.exists_initial_graph_slow_tangent_strain
+
+-- CriticalEmbedding.Installation.NativePhaseJets
+#print axioms CriticalEmbedding.Installation.nativePhase_at_zero
+#print axioms CriticalEmbedding.Installation.fderiv_nativePhase
+#print axioms CriticalEmbedding.Installation.iteratedFDeriv_nativePhase_succ
+#print axioms CriticalEmbedding.Installation.exists_periodic_profile_jet_ceiling
+#print axioms CriticalEmbedding.Installation.exists_nativePhase_positive_jet_ceiling
+#print axioms CriticalEmbedding.Installation.exists_native_periodic_profile_jet_bound
+#print axioms CriticalEmbedding.Installation.exists_native_finiteFourier_jet_bound
+#print axioms CriticalEmbedding.Installation.exists_native_sin_weightedJetBound
+#print axioms CriticalEmbedding.Installation.exists_maximalChart_native_fourier_jet_bound
+#print axioms CriticalEmbedding.Installation.nativePhase
+#print axioms CriticalEmbedding.Installation.finiteRealFourierProfile
+
+-- CriticalEmbedding.Installation.NativeCharacterJets
+#print axioms CriticalEmbedding.Installation.nativePhase_integerRowCharacter
+#print axioms CriticalEmbedding.Installation.physicalIntegerCharacter_eq_nativePhase
+#print axioms CriticalEmbedding.Installation.finiteTorusFourierProfile_physical
+#print axioms CriticalEmbedding.Installation.exists_native_torusFourier_jet_bound
+#print axioms CriticalEmbedding.Installation.exists_maximalChart_native_torusFourier_jet_bound
+#print axioms CriticalEmbedding.Installation.finiteTorusFourierProfile
+
+-- CriticalEmbedding.Installation.SlowDebit
+#print axioms CriticalEmbedding.Installation.SlowDebit.phaseSquare_apply
+#print axioms CriticalEmbedding.Installation.SlowDebit.phaseSquare_smooth
+#print axioms CriticalEmbedding.Installation.SlowDebit.weightedPhaseSum_apply
+#print axioms CriticalEmbedding.Installation.SlowDebit.weightedPhaseSum_smooth
+#print axioms CriticalEmbedding.Installation.SlowDebit.weightedPhaseSum_nonneg
+#print axioms CriticalEmbedding.Installation.SlowDebit.exists_uniform_tensor_absolute
+#print axioms CriticalEmbedding.Installation.SlowDebit.weightedPhaseSum_amplitude_family
+#print axioms CriticalEmbedding.Installation.SlowDebit.phaseSquare
+#print axioms CriticalEmbedding.Installation.SlowDebit.weightedPhaseSum
+
+-- CriticalEmbedding.Installation.FourPartDebit
+#print axioms CriticalEmbedding.Installation.SlowDebit.FourPartData.family_apply
+#print axioms CriticalEmbedding.Installation.SlowDebit.FourPartData.siteSum_smooth
+#print axioms CriticalEmbedding.Installation.SlowDebit.FourPartData.masterPhase_smooth
+#print axioms CriticalEmbedding.Installation.SlowDebit.FourPartData.base_smooth
+#print axioms CriticalEmbedding.Installation.SlowDebit.FourPartData.amplitude_family
+#print axioms CriticalEmbedding.Installation.SlowDebit.FourPartData
+#print axioms CriticalEmbedding.Installation.SlowDebit.FourPartData.siteSum
+#print axioms CriticalEmbedding.Installation.SlowDebit.FourPartData.masterPhase
+#print axioms CriticalEmbedding.Installation.SlowDebit.FourPartData.base
+#print axioms CriticalEmbedding.Installation.SlowDebit.FourPartData.family
+#print axioms CriticalEmbedding.Installation.SlowDebit.FourPartData.Smooth
+
+-- CriticalEmbedding.Installation.FourPartInitialGraph
+#print axioms CriticalEmbedding.Installation.exists_initialGraph_for_fourPartDebit
+
+-- CriticalEmbedding.Installation.FourierMeanDebit
+#print axioms CriticalEmbedding.Installation.trigWave_eq_coefficient_sum
+#print axioms CriticalEmbedding.Installation.trigRealize_gram
+#print axioms CriticalEmbedding.Installation.formalTrigMean_gram
+#print axioms CriticalEmbedding.Installation.formalTrigMean_gram_of_separated
+#print axioms CriticalEmbedding.Installation.formalTrigMean_gram_injective_reindex
+#print axioms CriticalEmbedding.Installation.formalTrigMean_gram_integer_row
+#print axioms CriticalEmbedding.Installation.formalTrigMean_coefficients_of_nonzero
+#print axioms CriticalEmbedding.Installation.harmonicWave_hasDerivAt
+#print axioms CriticalEmbedding.Installation.harmonicPrimitive_hasDerivAt
+#print axioms CriticalEmbedding.Installation.harmonicPrimitiveVelocity_hasDerivAt
+#print axioms CriticalEmbedding.Installation.harmonicWave_periodic
+#print axioms CriticalEmbedding.Installation.harmonicPrimitive_velocity_gram
+#print axioms CriticalEmbedding.Installation.fourModePrimitive_debit
+#print axioms CriticalEmbedding.Installation.sharedAxis_site_velocity
+#print axioms CriticalEmbedding.Installation.sharedAxis_zeroCharacter_debit
+#print axioms CriticalEmbedding.Installation.formalTrigMean
+#print axioms CriticalEmbedding.Installation.trigCoefficients
+#print axioms CriticalEmbedding.Installation.trigWave
+#print axioms CriticalEmbedding.Installation.trigRealize
+#print axioms CriticalEmbedding.Installation.trigGramCoefficients
+#print axioms CriticalEmbedding.Installation.harmonicPrimitive
+#print axioms CriticalEmbedding.Installation.harmonicPrimitiveVelocity
+
+-- CriticalEmbedding.Installation.NativeCircleStage
+#print axioms CriticalEmbedding.Installation.NativeCircleStage.circle_velocity
+#print axioms CriticalEmbedding.Installation.NativeCircleStage.velocity_at_native_phase
+#print axioms CriticalEmbedding.Installation.NativeCircleStage.purchased_square_identity
+#print axioms CriticalEmbedding.Installation.NativeCircleStage.circle_metric_error_bound
+#print axioms CriticalEmbedding.Installation.NativeCircleStage.previous_scale_pullback_derivative
+#print axioms CriticalEmbedding.Installation.NativeCircleStage.physical_circle_metric_bound
+#print axioms CriticalEmbedding.Installation.NativeCircleStage.circlePosition
+#print axioms CriticalEmbedding.Installation.NativeCircleStage.principal
+#print axioms CriticalEmbedding.Installation.NativeCircleStage.remainder
+#print axioms CriticalEmbedding.Installation.NativeCircleStage.oldProjected
+

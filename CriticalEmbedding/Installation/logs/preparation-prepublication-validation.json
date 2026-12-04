@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-04T22:45:37.455232+00:00",
+  "source_base": "f4df7a0906e9ad65e3eaf9b00fa2869b379adcef",
+  "theorem1_proved": false,
+  "command_count": 20,
+  "all_exit_zero": true,
+  "strict_source_count": 18,
+  "all_sources_match_manifest": true,
+  "theorem_queries": 87,
+  "data_queries": 30,
+  "all_queries_standard_axioms_only": true,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "build_completions": [
+    "Build completed successfully (4095 jobs).",
+    "Build completed successfully (2608 jobs)."
+  ],
+  "raw_log": "preparation-prepublication.log",
+  "raw_log_sha256": "fa9edf86e380b812b8c5755d209d9b8c8062bc0ec588d0e0948212c3af8d8baf"
+}
