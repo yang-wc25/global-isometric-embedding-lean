@@ -17,7 +17,7 @@
         25,
         35
       ],
-      "needed": "Covariant/contravariant symmetric tensors, chart congruence, bundle kernels and smoothness."
+      "needed": "Covariant/contravariant symmetric tensors, chart congruence, bundle kernels and smoothness. The fiber over (x,d,theta) is SymmetricSquare(T_x M), pulled back from M. A coordinate row-relation kernel is not the actual held kernel. Prove coordinate contraction, row independence to actual measurement surjectivity, and a smooth kernel bundle with the agreed pulse-endpoint convention."
     },
     {
       "id": "R04.MeasuringSlots",
@@ -26,7 +26,7 @@
         317,
         346
       ],
-      "needed": "q existing held axes, residual bundle, fixed positive pulse interval and stage order."
+      "needed": "Early fixed data: canonical q, the q distinct names Fin q with one designated pulse, fixed Eref, and one compact positive pulse interval I. G01.3.allocate uses only the indexed names and pulse designation. G04.3.global uses the same names and I on M times I times the full torus. Realization as normal columns by the polar splitting for the actual H5/H2 witness u (Reference.L62-64,L69) is a later Installation specialization, outside this port."
     },
     {
       "id": "C01.PrincipalPivot",
@@ -89,7 +89,16 @@
         1198,
         1248
       ],
-      "needed": "Realize genuine jets, transverse strata and common full-measure choices on the pretested countable layouts, with zero-pattern extensions. Include independent jets of the full original basic registers, not merely their short derived lists."
+      "needed": "The single actual raw tuple returned by Coefficients.choice after every registered raw test (including G04 M1, short corank-two exclusion, per-flag Morse, register losses and rank-stratum hosts) is proved generic, together with the countable conditional-layout selection. This is the later common election, not the generic selection method. No independent per-test tuples."
+    },
+    {
+      "id": "C03.JetSelectionMethod",
+      "owner": 4,
+      "source_lines": [
+        1198,
+        1248
+      ],
+      "needed": "Generic submersion/transversality, lower-dimensional parameter-image avoidance and countable conditional-layout selection methods, before the actual tuple is elected. They consume proved raw jet-map freedom at the required grade. The per-flag second-jet spray is an Incidence raw obligation; a first-order affine spray alone does not supply it. No selected scalar family, actual site cover, final code or full-rank W is an input."
     }
   ],
   "nodes": [
@@ -161,7 +170,7 @@
       "signature_status": "requires_geometric_or_layout_adapter",
       "proof_status": "open",
       "isolated_receipt": null,
-      "internal_fanout": 4
+      "internal_fanout": 5
     },
     {
       "id": "G01.1.tail",
@@ -215,7 +224,7 @@
       "signature_status": "candidate_elaboration",
       "proof_status": "open",
       "isolated_receipt": null,
-      "internal_fanout": 5
+      "internal_fanout": 7
     },
     {
       "id": "G01.3.degree",
@@ -261,17 +270,17 @@
         422,
         443
       ],
-      "name": "Allocate actual existing held names",
+      "name": "Allocate the early fixed held names",
       "requires": [
         "G01.3.tail",
         "R04.MeasuringSlots"
       ],
-      "mathematical_statement": "Embed the disjoint finite lists of old points, old edges, two types and two copies into the q existing held names, retaining the designated pulse and sufficiently many unrelated ordinary names. No new target coordinates are added.",
+      "mathematical_statement": "Embed the disjoint finite lists of old points, old edges, two types and two copies into the q existing held names, retaining the designated pulse and sufficiently many unrelated ordinary names. No new target coordinates are added. Only the early fixed name set and pulse designation are consumed; the later actual H2 normal polar realization is not an input. All strong donor names (old special and funded five-slot/triple names) exclude the designated pulse. The tail gives B<q, so embed the abstract B-name inventory into Fin q minus that index. Keep this one index through all raw tests and elections; it may still be a receiver.",
       "lean_signature": null,
       "signature_status": "requires_geometric_or_layout_adapter",
       "proof_status": "open",
       "isolated_receipt": null,
-      "internal_fanout": 3
+      "internal_fanout": 4
     },
     {
       "id": "G02.1.restriction",
@@ -337,7 +346,8 @@
       "name": "Unique short projective first kernel",
       "requires": [
         "C02.ShortFirstJets",
-        "C03.GenericScalarFields"
+        "C03.GenericScalarFields",
+        "G03.2.rawHosts"
       ],
       "mathematical_statement": "For dPrime=2*(expandedDegree+2), union lists have j<=2*dPrime. On the absolute tail n>4*dPrime-4, the rank-loss-two codimension 2*(n-j+2)>n excludes two independent short kernel vectors simultaneously everywhere.",
       "lean_signature": "Interfaces.lean: IsShortNull; UniqueShortNull",
@@ -447,6 +457,28 @@
       "internal_fanout": 2
     },
     {
+      "id": "G02.4.rawMorse",
+      "coarse_node": "G02",
+      "source_lines": [
+        388,
+        388
+      ],
+      "name": "Raw individual flag two-jet test",
+      "requires": [
+        "G01.1.restriction",
+        "G01.3.allocate",
+        "C03.IntegerReadings",
+        "C02.ShortFirstJets",
+        "C03.JetSelectionMethod"
+      ],
+      "mathematical_statement": "Enumerate the formal named candidate flags before the actual election. For each fixed flag separately, chart cutoffs times quadratic polynomials give a common finite-parameter family surjecting onto that flag scalar two-jet. Degenerate critical jets have codimension at least n+1, so their exclusion is generic. Register all such tests in the one later raw-tuple election. Shared flags are not asserted to have independent joint two-jets.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
       "id": "G02.4.morse",
       "coarse_node": "G02",
       "source_lines": [
@@ -458,9 +490,10 @@
         "G02.2.unique",
         "G02.3.small",
         "C03.GenericScalarFields",
-        "C03.IntegerReadings"
+        "C03.IntegerReadings",
+        "G02.4.rawMorse"
       ],
-      "mathematical_statement": "For each fixed named flag separately, the common finite spray surjects onto that flag potential's two-jet. Do not assert independent joint jets of all flags. Degenerate critical jets cost at least n+1; intersect finitely many generic sets. Compactness yields finite critical sets and short uniqueness prevents collisions.",
+      "mathematical_statement": "For each fixed named flag separately, the common finite spray surjects onto that flag potential's two-jet. Do not assert independent joint jets of all flags. Degenerate critical jets cost at least n+1; intersect finitely many generic sets. Compactness yields finite critical sets and short uniqueness prevents collisions. Apply the already registered rawMorse test to the same tuple from Coefficients.choice; the generic test was proved before the tuple, not retroactively.",
       "lean_signature": null,
       "signature_status": "requires_geometric_or_layout_adapter",
       "proof_status": "open",
@@ -540,6 +573,25 @@
       "internal_fanout": 2
     },
     {
+      "id": "G03.1.rawLoss",
+      "coarse_node": "G03",
+      "source_lines": [
+        456,
+        462
+      ],
+      "name": "Raw simultaneous original-register loss tests",
+      "requires": [
+        "G01.3.counts",
+        "C03.JetSelectionMethod"
+      ],
+      "mathematical_statement": "Before selecting actual scalar functions, use independent variations of all original basic functions in both ell-component registers to prove the rectangular rank-stratum codimensions and generic exclusions of loss two or simultaneous losses. This is joint full-register first-jet freedom; short derived-list freedom alone is insufficient. Register these tests in the common election.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 1
+    },
+    {
       "id": "G03.1.loss",
       "coarse_node": "G03",
       "source_lines": [
@@ -548,7 +600,8 @@
       ],
       "name": "Disjoint register rank-loss loci",
       "requires": [
-        "C03.GenericScalarFields"
+        "C03.GenericScalarFields",
+        "G03.1.rawLoss"
       ],
       "mathematical_statement": "The two independent ell-component registers have corank-one loci of dimension<=ell-1; loss two and simultaneous losses are excluded by their exact rectangular codimensions. This uses joint freedom of the two full original basic-register first jets, not only freedom of O(sqrt n) derived small lists.",
       "lean_signature": null,
@@ -640,6 +693,32 @@
       "internal_fanout": 2
     },
     {
+      "id": "G03.2.rawHosts",
+      "coarse_node": "G03",
+      "source_lines": [
+        361,
+        363
+      ],
+      "name": "Raw short-list rank-stratum transversality tests",
+      "requires": [
+        "G01.3.counts",
+        "C02.ShortFirstJets",
+        "C03.JetSelectionMethod"
+      ],
+      "mathematical_statement": "Before common scalar election, pretest two rectangular menus on every enumerated layout and conditional zero pattern: j<=d with all b<j for actual hosts, and j<=2*dPrime with b+2<=j for the union of two short supports. The exact-rank-b stratum has codimension (n-b)*(j-b). Prove the parameter-to-first-jet submersion and register all these transversality/avoidance tests. After the same common choice, the first menu gives countable hosts of dimension at most j-1; the second excludes rank-loss two using the absolute-tail codimension bound. No actual baseline or chosen cutoff layout is an input.",
+      "lean_signature": null,
+      "signature_status": "requires_geometric_or_layout_adapter",
+      "proof_status": "open",
+      "isolated_receipt": null,
+      "internal_fanout": 2,
+      "additional_source_lines": [
+        [
+          633,
+          636
+        ]
+      ]
+    },
+    {
       "id": "G03.2.hosts",
       "coarse_node": "G03",
       "source_lines": [
@@ -649,7 +728,8 @@
       "name": "Countable smooth hosts",
       "requires": [
         "G03.2.baseline",
-        "C03.GenericScalarFields"
+        "C03.GenericScalarFields",
+        "G03.2.rawHosts"
       ],
       "mathematical_statement": "For a dependent j-list, exact rank b<j has codimension (n-b)*(j-b)>=n-j+1. Transverse inverse images give countably many smooth hosts of dimension<=j-1<=d-1, also for zero-pattern extensions.",
       "lean_signature": null,
@@ -779,15 +859,15 @@
         579,
         631
       ],
-      "name": "Universal two-output large-support exclusion",
+      "name": "Raw universal two-output M1 test",
       "requires": [
-        "C03.GenericScalarFields",
+        "C03.JetSelectionMethod",
         "G01.3.counts",
         "G01.3.allocate",
         "C03.IntegerReadings",
         "G04.2.minors"
       ],
-      "mathematical_statement": "For M1 allow two independent R^m outputs, arbitrary projective t, pulse and angle. More than 3*n unrelated nonzero names leave 2*n free spanning firsts. Charge N-(q-1)-n-p-1-2*m=n-p-1-2*m>0 on an absolute tail.",
+      "mathematical_statement": "Before the actual scalar tuple is chosen, prove a generic raw M1 test: allow two independent R^m outputs, arbitrary projective t, pulse and angle, over every permitted layout. More than 3*n unrelated nonzero names leave 2*n free spanning firsts. Charge N-(q-1)-n-p-1-2*m=n-p-1-2*m>0 on an absolute tail. Send this generic exclusion to Coefficients.G.markTests and then choice. Its all-mark conclusion is used later only for that same selected tuple; it is not a prerequisite requiring the tuple before choice.",
       "lean_signature": null,
       "signature_status": "requires_geometric_or_layout_adapter",
       "proof_status": "open",
@@ -907,7 +987,7 @@
         "F04.TensorTransport",
         "R04.MeasuringSlots"
       ],
-      "mathematical_statement": "All q rows are independent on M times I times the full torus, for one code and the same table. Compactness gives a positive uniform bound, also formulate the empty-base case. The contravariant kernel bundle has rank N-q=2*n-1. It is not the one-dimensional space of baseline row relations.",
+      "mathematical_statement": "All q rows are independent on M times I times the full torus, for one code and the same table. Compactness gives a positive uniform bound, also formulate the empty-base case. The contravariant kernel bundle has rank N-q=2*n-1. It is not the one-dimensional space of baseline row relations. The tensor fibers at (x,d,theta) are pulled back from T_x M; one pulse index, one code, one delta and the same names work for all marks. The early R04 port does not require the later H5/H2 normal realization.",
       "lean_signature": "Interfaces.lean: AllRowsIndependent; coordinateMasterRows",
       "signature_status": "candidate_elaboration",
       "proof_status": "open",
@@ -945,7 +1025,7 @@
         "G05.1.inverse",
         "G04.3.global"
       ],
-      "mathematical_statement": "For any specified finite collection of strict open zero-coupling tests with compact parameter domains and finitely many derivative orders, use convergence of the inverse family to choose one positive epsilon preserving all of them. The actual application waits for Coefficients, Stress and SignedPencils windows and the finite Installation grade. Do not make those later actual choices prerequisites of the inverse-family lemma.",
+      "mathematical_statement": "For any specified finite collection of strict open zero-coupling tests with compact parameter domains and finitely many derivative orders, use convergence of the inverse family to choose one positive epsilon preserving all of them. The actual application waits for Coefficients, Stress and SignedPencils windows and the finite Installation grade. Do not make those later actual choices prerequisites of the inverse-family lemma. Compare actual kernels W^epsilon=ker Gamma^epsilon with W^0 by a proved smooth graph/polar transport over the same marked base, retaining the same named rows and final slow section A^0. Continue exact signed Schur zeros and roots using supplied transverse-root/inverse bounds in shrunken windows; openness alone only preserves strict margins and does not fix an exact zero at its old location.",
       "lean_signature": null,
       "signature_status": "requires_geometric_or_layout_adapter",
       "proof_status": "open",
@@ -1028,6 +1108,18 @@
     },
     {
       "before": [
+        "G02.4.rawMorse",
+        "G03.1.rawLoss",
+        "G03.2.rawHosts",
+        "G04.1.nuisance"
+      ],
+      "after": [
+        "C03.GenericScalarFields"
+      ],
+      "note": "These are graph-specific generic raw tests supplied to Coefficients.G.markTests and choice. C03.JetSelectionMethod is available beforehand. The selected common tuple cannot be an input to the raw tests used to select it."
+    },
+    {
+      "before": [
         "C03.IntegerReadings"
       ],
       "after": [
@@ -1060,5 +1152,6 @@
       "uses": "G05.1.persistence",
       "note": "The final epsilon is chosen here. This is distinct from the earlier generic inverse-family lemma."
     }
-  ]
+  ],
+  "cross_window_handoff": "coordinator-handoff.md"
 }

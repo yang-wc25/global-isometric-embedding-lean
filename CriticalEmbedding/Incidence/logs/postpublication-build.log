@@ -1,0 +1,61 @@
+PUBLISHED_COMMIT: 54a5bea694bb823489625c559856471fe29206f0
+ALL_PUBLISHED_FILES_READ_BACK_AND_LOCAL_BLOBS_RECHECKED: 35
+LEAN_NUM_THREADS: 1
+
+CHECK: root-build
+COMMAND: ["lake", "build"]
+⚠ [2565/2608] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2608] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2608 jobs).
+
+EXIT: 0
+ELAPSED_SECONDS: 1.959
+
+CHECK: owned-modules
+COMMAND: ["lake", "build", "CriticalEmbedding.Incidence.AlgebraTargets", "CriticalEmbedding.Incidence.Interfaces", "CriticalEmbedding.Incidence.PlaneOrderTarget"]
+⚠ [1237/1400] Replayed CriticalEmbedding.Incidence.AlgebraTargets
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/AlgebraTargets.lean: imports `Mathlib.Data.Matrix.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1899/2007] Replayed CriticalEmbedding.Incidence.Interfaces
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.Combinatorics.SimpleGraph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/Interfaces.lean: imports `Mathlib.LinearAlgebra.Matrix.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2275/2275] Replayed CriticalEmbedding.Incidence.PlaneOrderTarget
+warning: CriticalEmbedding/Incidence/PlaneOrderTarget.lean: imports `Mathlib.Combinatorics.Configuration` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Incidence/PlaneOrderTarget.lean: imports `Mathlib.FieldTheory.Finite.GaloisField` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2275 jobs).
+
+EXIT: 0
+ELAPSED_SECONDS: 1.754
+
+CHECK: root-entry
+COMMAND: ["lake", "env", "lean", "-j1", "CriticalEmbedding.lean"]
+
+EXIT: 0
+ELAPSED_SECONDS: 2.676
+
+CHECK: algebra-proofs
+COMMAND: ["lake", "env", "lean", "-j1", "--stdin"]
+STDIN_SHA256: c4e6689f33e648041fb2efae378037e2c0cee10d405a99e7e4f8eee36baf4c81
+'CriticalEmbedding.Incidence.Funded.fiveMoment_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.quintuple_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Incidence.Funded.triple_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT: 0
+ELAPSED_SECONDS: 2.62
+
+CHECK: independent-moments
+COMMAND: ["lake", "env", "lean", "-j1", "--stdin"]
+STDIN_SHA256: 05c53fc57c0601f1ad4cb4653e96a4c66e058fb99e0be97f1a001370977f1c1c
+'IncidenceAuditProbe.scaledMomentTable' does not depend on any axioms
+
+EXIT: 0
+ELAPSED_SECONDS: 1.046

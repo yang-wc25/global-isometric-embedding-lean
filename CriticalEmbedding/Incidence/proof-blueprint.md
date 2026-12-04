@@ -140,3 +140,18 @@ The earliest unresolved local algebra/geometry chain is G01.1's projective-plane
 The candidate algebra here does not construct the smooth graph, perform the raw generic elections, or close any global geometric or analytic theorem. In particular no bundle, topological restriction on the base, change of target dimension or previously known endpoint has been supplied as a substitute for these proof gates.
 
 
+
+## Cross-window pulse reservation refinement
+
+The published Installation blueprint exposes a finite-name obligation at TeX
+2124–2130 and 2210–2212: a strong donor has multiplier C and its correction
+is divided by 2C, while A_C acts as the identity on the pulse without
+strength-C rescaling; its positive measured factor D_pulse(d)=d remains.
+Exclude the pulse
+from every old special and funded donor name. The proved mathematical
+inventory bound `16*(q-B) >= 3*n^2 > 0` on the stated absolute tail gives
+`B < q`; allocate the abstract B-name inventory into `Fin q` minus a fixed
+pulse, or choose one unused pulse and then retain it through every raw test
+and election. The pulse can remain a receiving name. This finite allocation
+is still a Lean obligation, not an extra assumption. See the detailed early
+slot and late realization split in `coordinator-handoff.md`.

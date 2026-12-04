@@ -30,8 +30,9 @@ descendants and no schedules.
 | File | What it establishes or specifies |
 |---|---|
 | [proof-blueprint.md](proof-blueprint.md) | Eighteen intermediate obligations, precise source ranges, explicit hypotheses, the order of choices, full algebra proof inputs, and a sufficient integer inventory bound. |
-| [dependencies.json](dependencies.json) | Forty-eight smaller nodes, nine proposed external input interfaces, internal dependency edges and fanout, and cross-owner ordering constraints. The internal graph is acyclic; the common graph still needs coordinator review. |
+| [dependencies.json](dependencies.json) | Fifty-one smaller nodes, ten proposed external input interfaces, internal dependency edges and fanout, and cross-owner ordering constraints. The internal graph is acyclic; the common graph still needs coordinator review. |
 | [definitions-reuse.md](definitions-reuse.md) | Fixed revisions, actual upstream declaration names, licenses found or not found, interface differences, and actual declaration-probe receipts. |
+| [coordinator-handoff.md](coordinator-handoff.md) | Exact early/late slot split, actual tensor/kernel adapter, the zero-coupling Stress input correction, one final section and late parameter order. |
 | [independent-audit.md](independent-audit.md) | The first unclosed input, flag and erasure hypotheses, the empty-family correction, the public/private rank argument, and the limits of each checked result. |
 | [Interfaces.lean](Interfaces.lean) | Candidate coordinate predicates and constructors for formal support, evaluated rows, short nulls, baseline relations, codes, protected copies and the actual row table. |
 | [AlgebraTargets.lean](AlgebraTargets.lean) | Candidate proposition signatures for the five private moments and the two payment identities. |
@@ -173,9 +174,28 @@ from #2, and the downstream finite-window ports. Entries with no concrete
 Lean signature in the JSON are marked as requiring a layout or manifold
 adapter; they are not represented by unchecked hypotheses or custom instances.
 
+The later Coefficients handoff separates generic raw tests from the actual
+common scalar election. Three raw leaves cover individual flag second jets,
+original-register loss strata and short-list host strata; raw M1 uses the
+generic jet method and is supplied to that same election. See
+[coordinator-handoff.md](coordinator-handoff.md) for the seven Coefficients ports.
+
 The original final acceptance requirements remain: the same global smooth F,
 the independently supplied original metric, exact critical target dimension,
 an absolute threshold chosen before M and g, all allowed empty/disconnected/
 nonorientable cases, whole-project build, and an axiom audit of the **proved**
 endpoint. There is no proved endpoint in this packet on which that final axiom
 audit could be run.
+
+## Published packet and replay
+
+The first 35-file packet was published at
+`54a5bea694bb823489625c559856471fe29206f0`, based on synchronized main
+`7f50b0a152756c0968995a85207e984ce08666cf`, using a matching expected SHA and
+`force=false`. Every file was read back in full and matched by content and
+Git blob; see [logs/postpublication-readback.json](logs/postpublication-readback.json).
+The subsequent default build, explicit three-module build, public entry-point
+check, three algebra proofs and independent moment check all exited zero;
+see [logs/postpublication-build.log](logs/postpublication-build.log). The
+proofs and their axiom scope are unchanged. The later handoff refines
+cross-window dependencies before a freeze; it adds no shared proof integration.

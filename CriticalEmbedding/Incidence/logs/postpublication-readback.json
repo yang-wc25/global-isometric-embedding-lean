@@ -1,0 +1,188 @@
+{
+  "published_commit": "54a5bea694bb823489625c559856471fe29206f0",
+  "parent_commit": "7f50b0a152756c0968995a85207e984ce08666cf",
+  "ref_update": {
+    "expected_sha": "7f50b0a152756c0968995a85207e984ce08666cf",
+    "force": false,
+    "success": true
+  },
+  "file_count": 35,
+  "scope": "CriticalEmbedding/Incidence/",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Incidence/AlgebraTargets.lean",
+      "blob": "2873a8814fdb9c6c52fa5073432041064833ca4d",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/Interfaces.lean",
+      "blob": "b105a8d5bb797c170a80d11f243941eb083934cd",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/PlaneOrderTarget.lean",
+      "blob": "eadc14fcfb10d3b8ba4ef8102b70ddc16c87600f",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/README.md",
+      "blob": "45814a0307c84e364018a3002b591ce756e82862",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/definitions-reuse.md",
+      "blob": "1151b9531030703ee7c91c25a055d659e13a7c5a",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/dependencies.json",
+      "blob": "cbf3e3fe575aeaec3f495b74ce8eb6d005196d41",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/independent-audit.md",
+      "blob": "31aa12a3df3ed771168141dc7a3b3af3182a2119",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/algebra-check.log",
+      "blob": "6a6a03010fba5af964eaf16ad4a1fa1651cacb75",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/algebra-current.lean.txt",
+      "blob": "ba6a6d38b8814f64c923864aff013a20327b6de1",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/algebra-current.log",
+      "blob": "70945f8fd1b1f079c3c7a5590d2859c262bb9d70",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/algebra-stdin.lean.txt",
+      "blob": "c738c3c7d3e6d33ef2ea0f0a56af18a5ee63d078",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/audit-moment.lean.txt",
+      "blob": "dfcc48d532457330b63afc37e0875449e616a2f6",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/audit-moment.log",
+      "blob": "cd45836929f386bd9e0a5b24b5a9f2b74406e10e",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/cache-incidence.log",
+      "blob": "099d94c3aa697454bdb7700c4900e79b05e98609",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/cache-reuse.log",
+      "blob": "7adef26affc9eb3fca88399452ed7bcfb75e995d",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/interfaces-cancelled.log",
+      "blob": "c78bd7950100aae49ee19c79f770ee6715face19",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/interfaces-direct-timeout.log",
+      "blob": "6a170891d3a0fe3de3c0045fae036f0735b123c2",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/interfaces-final.log",
+      "blob": "5423a83d493640018a75782f501c6b324fd639a2",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/interfaces-initial.log",
+      "blob": "5c865efc0376f619b6cca007f0c2e32e11c1627a",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/interfaces-second.log",
+      "blob": "9a0b91c46d0396693d8d6a5ab6a0e59045f39adb",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/interfaces-serial.log",
+      "blob": "11b9d371dced6f60012848914f2841b98f2e667a",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/lake-build-final-base.log",
+      "blob": "45ce784ee4dd6ff26f9883cad7c126989a49d09a",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/lake-build-prepublish.log",
+      "blob": "b8691c0bae4301886d922c8569aa789c089ab7cd",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/lake-build-synced-base.log",
+      "blob": "e96876815079a3b4a3bf8c9508dc86deaba387ae",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/lean-source-scan.json",
+      "blob": "d358acf46c8c628861ed443c8247db5a9f2d0d69",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/owned-modules-final-base.log",
+      "blob": "03bafa93885ff5f9975bad3f633ee15cab45a7c1",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/owned-modules-prepublish.log",
+      "blob": "c43098a50a7b99f1f72ecbacb8adcd82c9d48fab",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/reuse-export-source.log",
+      "blob": "cc78a753430e58555b637052677ec1d15ecb3274",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/reuse-export.lean.txt",
+      "blob": "55d4da1e013ab2a32370a18eecb4122dd994b3cf",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/reuse-mathlib-source.log",
+      "blob": "e62c91193630c3bff261090f5b72ce24478100a9",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/reuse-mathlib.lean.txt",
+      "blob": "d101d06bf9cd139231aad71770cfe5966c6e2b10",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/reuse-mathlib.log",
+      "blob": "630eb49c3062c1ca596fec08150e02a047ee278d",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/source-receipt.json",
+      "blob": "bc53eee0dcae3b184f8289dbc2575fb21debc0c6",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/proof-blueprint.md",
+      "blob": "80635796b98058934288bc3f9ca920e146fb5490",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Incidence/logs/lake-build-publication-parent.log",
+      "blob": "d04c20ebbb4adb822143e89f1a7226d157a3736f",
+      "complete_content_equal": true
+    }
+  ]
+}
