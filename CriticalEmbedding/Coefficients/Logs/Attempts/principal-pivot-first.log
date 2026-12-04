@@ -1,0 +1,13 @@
+CriticalEmbedding/Coefficients/Checks/PrincipalPivot.lean:80:25: error: Type mismatch
+  hAU
+has type
+  A.rank ≤ @Matrix.rank (Fin v) (Fin r) K (Fin.fintype r) Field.toSemifield.toCommSemiring U
+but is expected to have type
+  A.rank ≤ @Matrix.rank (Fin v) (Fin A.rank) K (Fin.fintype A.rank) Field.toSemifield.toCommSemiring U
+'CriticalEmbedding.Coefficients.Phase1Check.existsPrincipalPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Phase1Check.eqOfPivotRows' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

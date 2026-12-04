@@ -1,0 +1,13 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.Coefficients.Checks.All"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "start_utc": "2026-12-04T15:45:41.063434+00:00",
+  "end_utc": "2026-12-04T15:46:00.163797+00:00",
+  "exit_code": 0,
+  "stdout_stderr_bytes": 20631,
+  "log": "/workspace/scratch/bd408fec0173/sources/coefficient-all-prepublish.log"
+}

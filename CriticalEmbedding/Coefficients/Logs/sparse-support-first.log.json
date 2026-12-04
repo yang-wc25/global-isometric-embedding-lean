@@ -1,0 +1,13 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.Coefficients.Checks.SparseSupport"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "start_utc": "2026-12-04T15:43:50.394552+00:00",
+  "end_utc": "2026-12-04T15:44:02.577230+00:00",
+  "exit_code": 0,
+  "stdout_stderr_bytes": 3375,
+  "log": "/workspace/scratch/bd408fec0173/sources/sparse-support-first.log"
+}

@@ -1,0 +1,62 @@
+{
+  "synchronized_main": "3afe2d784193f840f0797db830a23dc56455ca81",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "manifest_git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+  "source_files": [
+    {
+      "path": "CriticalEmbedding/Coefficients/Checks/All.lean",
+      "git_blob": "1a0117fa7a7868ac411f3134139c22e0a119ec0f",
+      "sha256": "5094c3015004fc4c645a839ea2382dee4e34d0962ec6767f55fe25d25864f55d",
+      "bytes": 871,
+      "forbidden_tokens": []
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean",
+      "git_blob": "1535f74062843d944c3379addfaa0cf508cd2320",
+      "sha256": "dc382bcac73004598403bae61c144686ace228d2a8b92041c6b6312fc350e2e4",
+      "bytes": 3301,
+      "forbidden_tokens": []
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Checks/FiveMoments.lean",
+      "git_blob": "a9fcd14bea1fc65c61dc410501f4afd27be28597",
+      "sha256": "b749075744eb9a5ae92fcf2529353635025f16016b83fd4faf8040c8a0a295ef",
+      "bytes": 579,
+      "forbidden_tokens": []
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Checks/GramDifferential.lean",
+      "git_blob": "025e1ff76c5a666726436c4b98977c106b27a0f1",
+      "sha256": "8c12e91aae70204e1f9eb6e69210bafb65e369f2363d9dc962635302405082fe",
+      "bytes": 1199,
+      "forbidden_tokens": []
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Checks/PrincipalPivot.lean",
+      "git_blob": "58e64a038d945a184bc5738519049d691f0e1377",
+      "sha256": "9679a9b177222f23487ecab660bcd0b2d9cb5773f4c8902c869a13e114200a0c",
+      "bytes": 7366,
+      "forbidden_tokens": []
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Checks/Reuse.lean",
+      "git_blob": "eb24e09e6fcf4d2fc1771dcb9b8f713719400563",
+      "sha256": "5dbd3a91c9c92da03257e9334a762a2d390df41e51a1c8dff1aa3ebef6432a47",
+      "bytes": 1365,
+      "forbidden_tokens": []
+    },
+    {
+      "path": "CriticalEmbedding/Coefficients/Checks/SparseSupport.lean",
+      "git_blob": "9b717ea6cc8100655b077ea2235d510666d0bdb1",
+      "sha256": "da59fa0629694a4950a128804a1556080992b4988b1904b9c491aafbd913cd00",
+      "bytes": 3122,
+      "forbidden_tokens": []
+    }
+  ],
+  "dag_nodes": 43,
+  "dag_edges": 108,
+  "dag_acyclic": true,
+  "shared_frozen": false
+}

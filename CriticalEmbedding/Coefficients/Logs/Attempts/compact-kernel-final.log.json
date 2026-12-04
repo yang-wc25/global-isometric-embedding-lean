@@ -1,0 +1,13 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.Coefficients.Checks.CompactKernelGap"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "start_utc": "2026-12-04T15:44:15.771332+00:00",
+  "end_utc": "2026-12-04T15:44:24.632338+00:00",
+  "exit_code": 1,
+  "stdout_stderr_bytes": 4643,
+  "log": "/workspace/scratch/bd408fec0173/sources/compact-kernel-final.log"
+}

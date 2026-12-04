@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/workspace/scratch/bd408fec0173/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j",
+    "1",
+    "CriticalEmbedding/Coefficients/Checks/GramDifferential.lean"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "start_utc": "2026-12-04T15:34:42.290929+00:00",
+  "end_utc": "2026-12-04T15:34:44.544105+00:00",
+  "exit_code": 0,
+  "stdout_stderr_bytes": 121,
+  "log": "/workspace/scratch/bd408fec0173/sources/gram-differential-final.log"
+}

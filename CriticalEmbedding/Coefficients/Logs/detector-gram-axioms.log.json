@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/workspace/scratch/bd408fec0173/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j",
+    "1",
+    "--root=/workspace/scratch/bd408fec0173/upstream-check",
+    "/workspace/scratch/bd408fec0173/upstream-check/DetectorGramAxioms.lean"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "start_utc": "2026-12-04T15:41:50.926540+00:00",
+  "end_utc": "2026-12-04T15:41:53.258195+00:00",
+  "exit_code": 0,
+  "stdout_stderr_bytes": 1056,
+  "log": "/workspace/scratch/bd408fec0173/sources/detector-gram-axioms.log"
+}

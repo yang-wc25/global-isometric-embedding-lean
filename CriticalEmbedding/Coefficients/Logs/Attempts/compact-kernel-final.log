@@ -1,0 +1,66 @@
+✖ [2416/2416] Building CriticalEmbedding.Coefficients.Checks.CompactKernelGap (4.2s)
+warning: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean: imports `Mathlib.Analysis.InnerProductSpace.Continuous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/bd408fec0173/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bd408fec0173/repo/CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean -o /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Checks/CompactKernelGap.olean -i /workspace/scratch/bd408fec0173/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Checks/CompactKernelGap.ilean -c /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Checks/CompactKernelGap.c --setup /workspace/scratch/bd408fec0173/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Checks/CompactKernelGap.setup.json --json
+warning: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean:22:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean:62:6: Tactic `rfl` failed: equality lhs
+  ‖v‖⁻¹ * (‖v‖⁻¹ * (‖v‖ * (‖v‖ * inner ℝ v ((G p) v))))
+is not definitionally equal to rhs
+  inner ℝ (‖v‖ • u) ((G p) (‖v‖ • u))
+
+P : Type u_1
+E : Type u_2
+F : Type u_3
+inst✝⁵ : TopologicalSpace P
+inst✝⁴ : NormedAddCommGroup E
+inst✝³ : InnerProductSpace ℝ E
+inst✝² : FiniteDimensional ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+K : Set P
+hK : IsCompact K
+B : P → E →L[ℝ] F
+G : P → E →L[ℝ] E
+hB : ContinuousOn B K
+hG : ContinuousOn G K
+hpos : ∀ p ∈ K, ∀ (v : E), (B p) v = 0 → v ≠ 0 → 0 < inner ℝ v ((G p) v)
+this : CompactSpace ↑K := isCompact_iff_compactSpace.mp hK
+S : Set (↑K × E) := univ ×ˢ sphere 0 1 ∩ {z | (B ↑z.1) z.2 = 0}
+evaluation : ↑K × E → ℝ := fun z => inner ℝ z.2 ((G ↑z.1) z.2)
+hBc : Continuous fun p => B ↑p
+hGc : Continuous fun p => G ↑p
+hzero : IsClosed {z | (B ↑z.1) z.2 = 0}
+hSc : IsCompact S
+hcontinuous : Continuous evaluation
+hpositive : ∀ z ∈ S, 0 < evaluation z
+c : ℝ
+hc : 0 < c
+hfloor : ∀ b ∈ S, c ≤ evaluation b
+p : P
+hp : p ∈ K
+v : E
+hv : (B p) v = 0
+hv0 : ¬v = 0
+u : E := ‖v‖⁻¹ • v
+hn : ‖v‖ ≠ 0
+hu : ‖u‖ = 1
+hBu : (B p) u = 0
+hmem : (⟨p, hp⟩, u) ∈ S
+hcu : c ≤ inner ℝ u ((G p) u)
+hscale : ‖v‖ • u = v
+⊢ ‖v‖⁻¹ * (‖v‖⁻¹ * (‖v‖ * (‖v‖ * inner ℝ v ((G p) v)))) = inner ℝ (‖v‖ • u) ((G p) (‖v‖ • u))
+info: CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean:65:0: 'CriticalEmbedding.Coefficients.Phase1Check.compactKernelGap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Coefficients.Checks.CompactKernelGap
+error: build failed

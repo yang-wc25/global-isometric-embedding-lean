@@ -1,0 +1,13 @@
+JanetCartan.DetectorGram.exists_uniform_weightedGram_lower_bound.{u_1, u_2, u_3} {ι : Type u_1} {E : Type u_2}
+  [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {P : Type u_3} [TopologicalSpace P]
+  {K : Set P} (hK : IsCompact K) (f : P → ι → E →L[ℝ] ℝ) (w : P → ι → ℝ)
+  (hf : ∀ (i : ι), ContinuousOn (fun p => f p i) K) (hw : ∀ (i : ι), ContinuousOn (fun p => w p i) K)
+  (hdet : ∀ p ∈ K, JanetCartan.DetectorGram.Detects (f p)) (hweight : ∀ p ∈ K, ∀ (i : ι), 0 < w p i) :
+  ∃ c, 0 < c ∧ ∀ p ∈ K, ∀ (x : E), c * ‖x‖ ^ 2 ≤ inner ℝ x ((JanetCartan.DetectorGram.weightedGram (f p) (w p)) x)
+'JanetCartan.DetectorGram.exists_uniform_weightedGram_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JanetCartan.DetectorGram.exists_uniform_weightedGram_perturbation_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'JanetCartan.DetectorGram.detects_of_span_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]

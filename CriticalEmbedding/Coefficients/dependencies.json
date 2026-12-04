@@ -1,0 +1,1083 @@
+{
+  "window": 4,
+  "owner_path": "CriticalEmbedding/Coefficients/",
+  "phase": 1,
+  "claim_base": "349ac48fa159f454cdab696d10c332cbfcc2e09e",
+  "review_base": "88a480c880f0e77c33557b1231b2a0d4f98f9d0a",
+  "manuscript": {
+    "repository": "yang-wc25/global-isometric-embedding",
+    "commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+    "packet": [
+      842,
+      1478
+    ]
+  },
+  "status": "proposed-unfrozen",
+  "notes": [
+    "All actual conclusions concern the same raw tuple and the same attained marked kernel.",
+    "exports_to identifies downstream rough-graph consumers; requires is the acyclic fine graph.",
+    "T.rankCharts records rectangular and Grassmannian primitives; symmetric charts also use C01.2 in callers.",
+    "G.raw is independent of full-rank G04 and the G05 harmonic identities.",
+    "C04.2.raw can purchase the fixed threshold floor(.9t)+1 on register ranks t and t−1 at the same quadratic cost, giving a uniform C05.4 singular value floor for each genuine p- or e-register. Audit rank strata or untouched ordinary rows for additional prescribed images."
+  ],
+  "nodes": [
+    {
+      "id": "F",
+      "tex_lines": [
+        [
+          20,
+          41
+        ]
+      ],
+      "claim": "Intrinsic smooth manifold, metric, dual/symmetric bundle, chart-transport and compactness interfaces",
+      "requires": [],
+      "kind": "external-input",
+      "status": "awaiting-coordination",
+      "exports_to": []
+    },
+    {
+      "id": "G.raw",
+      "tex_lines": [
+        [
+          349,
+          359
+        ],
+        [
+          396,
+          453
+        ]
+      ],
+      "claim": "Finite old graph and two formal templates with exact elementary index layout and absolute inventory; possible fallback patterns only",
+      "requires": [],
+      "kind": "external-input",
+      "status": "awaiting-coordination",
+      "exports_to": []
+    },
+    {
+      "id": "R.spray",
+      "tex_lines": [
+        [
+          56,
+          94
+        ],
+        [
+          234,
+          236
+        ]
+      ],
+      "claim": "Smooth Whitney embedding with injective derivative, or finite atlas spray",
+      "requires": [
+        "F"
+      ],
+      "kind": "external-input",
+      "status": "awaiting-coordination",
+      "exports_to": []
+    },
+    {
+      "id": "T.realDim",
+      "tex_lines": [
+        [
+          1051,
+          1077
+        ]
+      ],
+      "claim": "Real semialgebraic projection, closure, dimension and finite smooth stratification",
+      "requires": [],
+      "kind": "shared-tool",
+      "status": "unverified-interface",
+      "exports_to": []
+    },
+    {
+      "id": "T.complexDim",
+      "tex_lines": [
+        [
+          1051,
+          1077
+        ]
+      ],
+      "claim": "Complex constructible projection and Zariski-closure dimension",
+      "requires": [],
+      "kind": "shared-tool",
+      "status": "unverified-interface",
+      "exports_to": []
+    },
+    {
+      "id": "T.rankCharts",
+      "tex_lines": [
+        [
+          925,
+          935
+        ],
+        [
+          946,
+          966
+        ],
+        [
+          999,
+          1005
+        ],
+        [
+          1264,
+          1273
+        ]
+      ],
+      "claim": "Rectangular rank charts and Grassmann graph charts; symmetric rank charts to be derived using C01.2",
+      "requires": [],
+      "kind": "shared-tool",
+      "status": "unverified-interface",
+      "exports_to": []
+    },
+    {
+      "id": "T.Sard",
+      "tex_lines": [
+        [
+          1212,
+          1230
+        ]
+      ],
+      "claim": "Lower-dimensional smooth maps have null images; regular vertical equations give local sheets",
+      "requires": [],
+      "kind": "shared-tool",
+      "status": "unverified-interface",
+      "exports_to": []
+    },
+    {
+      "id": "T.Fubini",
+      "tex_lines": [
+        [
+          1232,
+          1248
+        ]
+      ],
+      "claim": "Joint co-null sets give countably simultaneous co-null fibers",
+      "requires": [],
+      "kind": "shared-tool",
+      "status": "unverified-interface",
+      "exports_to": []
+    },
+    {
+      "id": "T.compactKernel",
+      "tex_lines": [
+        [
+          1287,
+          1297
+        ],
+        [
+          1436,
+          1450
+        ],
+        [
+          1465,
+          1476
+        ]
+      ],
+      "claim": "Constant-rank orthogonal projections, unit-sphere compactness, polar transport",
+      "requires": [],
+      "kind": "shared-tool",
+      "status": "partially-checked-phase-one",
+      "exports_to": [],
+      "checked_declarations": [
+        "CriticalEmbedding.Coefficients.Phase1Check.compactKernelGap"
+      ],
+      "coverage": "In fixed finite-dimensional real ambient E and on a compact parameter set, pointwise strict positivity of a continuous quadratic evaluation on each nonzero kernel gives a uniform quadratic lower bound, without assuming constant kernel dimensions. Bundle charts and polar kernel transfer remain open."
+    },
+    {
+      "id": "T.fiber",
+      "tex_lines": [
+        [
+          1051,
+          1077
+        ],
+        [
+          1373,
+          1385
+        ]
+      ],
+      "claim": "Fiber bounds and generic fiber after eliminating witnesses",
+      "requires": [
+        "T.realDim",
+        "T.complexDim"
+      ],
+      "kind": "shared-tool",
+      "status": "unverified-interface",
+      "exports_to": []
+    },
+    {
+      "id": "T.realLocus",
+      "tex_lines": [
+        [
+          1065,
+          1073
+        ]
+      ],
+      "claim": "Real-locus dimension bounded by complex dimension of the real-defined closure",
+      "requires": [
+        "T.realDim",
+        "T.complexDim"
+      ],
+      "kind": "shared-tool",
+      "status": "unverified-interface",
+      "exports_to": []
+    },
+    {
+      "id": "T.jet",
+      "tex_lines": [
+        [
+          1198,
+          1210
+        ]
+      ],
+      "claim": "Surjective vertical genuine value and first-jet variations for independent inputs",
+      "requires": [
+        "R.spray"
+      ],
+      "kind": "shared-tool",
+      "status": "unverified-interface",
+      "exports_to": []
+    },
+    {
+      "id": "C01.1",
+      "tex_lines": [
+        [
+          842,
+          923
+        ]
+      ],
+      "claim": "Injectivity of named formal template coefficients via private moments and mixed entries",
+      "requires": [
+        "G.raw"
+      ],
+      "kind": "local",
+      "status": "partially-checked-phase-one",
+      "exports_to": [
+        "G02",
+        "G03",
+        "G04"
+      ],
+      "checked_declarations": [
+        "CriticalEmbedding.Coefficients.Phase1Check.fiveMoments"
+      ],
+      "coverage": "fiveMoments; remaining old-edge/private-triple and full named template injection need formalization."
+    },
+    {
+      "id": "C01.2",
+      "tex_lines": [
+        [
+          925,
+          935
+        ]
+      ],
+      "claim": "Existence of invertible principal rank minor, unique completion and column support bound",
+      "requires": [],
+      "kind": "local",
+      "status": "checked-phase-one-algebra",
+      "exports_to": [
+        "G02",
+        "G03"
+      ],
+      "checked_declarations": [
+        "CriticalEmbedding.Coefficients.Phase1Check.existsPrincipalPivot",
+        "CriticalEmbedding.Coefficients.Phase1Check.eqOfPivotRows",
+        "CriticalEmbedding.Coefficients.Phase1Check.existsPivotCoveringColumns",
+        "CriticalEmbedding.Coefficients.Phase1Check.nonzeroColumnCardBound"
+      ],
+      "coverage": "Full-rank principal pivot; uniqueness and reconstruction from pivot rows; same-pivot cover of all nonzero columns and r*(Δ+1) support-cardinality upper bound."
+    },
+    {
+      "id": "C01.3",
+      "tex_lines": [
+        [
+          925,
+          944
+        ]
+      ],
+      "claim": "Sparse linear subspace dimension and nonlinear rank-chart parameter count",
+      "requires": [
+        "C01.2",
+        "T.realDim",
+        "T.complexDim"
+      ],
+      "kind": "local",
+      "status": "partially-checked-phase-one",
+      "exports_to": [
+        "G02",
+        "G03"
+      ],
+      "checked_declarations": [
+        "CriticalEmbedding.Coefficients.Phase1Check.sparseFinrankBound"
+      ],
+      "coverage": "Complete linear-subspace finrank bound; nonlinear rank-chart parametrization and geometric dimension remain open."
+    },
+    {
+      "id": "C01.4",
+      "tex_lines": [
+        [
+          946,
+          966
+        ]
+      ],
+      "claim": "Homogeneous Gram codimension, isotropic sample ranks and three fee inequalities",
+      "requires": [
+        "T.rankCharts",
+        "T.fiber"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C02.1",
+      "tex_lines": [
+        [
+          970,
+          1009
+        ]
+      ],
+      "claim": "Finite generic small-list minors and unrestricted raw firsts at fixed numerical rows",
+      "requires": [
+        "G.raw",
+        "C01.2"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C02.2",
+      "tex_lines": [
+        [
+          1011,
+          1037
+        ]
+      ],
+      "claim": "Rectangular projection-rank loss and finite polynomial grid for large-rank joint variation",
+      "requires": [
+        "G.raw",
+        "T.rankCharts",
+        "C01.4"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C02.3",
+      "tex_lines": [
+        [
+          968,
+          1049
+        ]
+      ],
+      "claim": "Real prescribed-plane, complex all-planes and real positive-affine joint incidences",
+      "requires": [
+        "C01.3",
+        "C01.4",
+        "C02.1",
+        "C02.2",
+        "T.rankCharts",
+        "T.fiber"
+      ],
+      "kind": "local",
+      "status": "partially-checked-phase-one",
+      "exports_to": [],
+      "checked_declarations": [
+        "CriticalEmbedding.Coefficients.Phase1Check.gramDifferential"
+      ],
+      "coverage": "Affine differential identity at the explicit right-inverse lift; joint incidence and codimension remain open."
+    },
+    {
+      "id": "C02.4",
+      "tex_lines": [
+        [
+          1051,
+          1085
+        ]
+      ],
+      "claim": "Generic complex fiber outside a proper real-defined algebraic exceptional set; real-locus descent and simultaneous real semialgebraic specialization",
+      "requires": [
+        "C02.3",
+        "T.fiber",
+        "T.realLocus"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C02.5",
+      "tex_lines": [
+        [
+          1087,
+          1119
+        ]
+      ],
+      "claim": "Long-support square submersion and bad fibers on complementary frozen-register rank-loss set",
+      "requires": [
+        "C01.1",
+        "C01.2",
+        "C02.1",
+        "C02.3",
+        "C02.4",
+        "T.rankCharts"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C03.1",
+      "tex_lines": [
+        [
+          1121,
+          1138
+        ],
+        [
+          1149,
+          1163
+        ]
+      ],
+      "claim": "Uniform prime residue-code election, small-prime and large-prime bounds",
+      "requires": [],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C03.2",
+      "tex_lines": [
+        [
+          1140,
+          1185
+        ]
+      ],
+      "claim": "Two-batch CRT integral full-spark election and transported numerical good class",
+      "requires": [
+        "C02.1",
+        "C02.4",
+        "C02.5",
+        "C03.1"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C03.3",
+      "tex_lines": [
+        [
+          1187,
+          1196
+        ]
+      ],
+      "claim": "At least floor(7n/5) detecting labels on distinct torus marks and at least 4n-p+1 on nonzero tangents",
+      "requires": [
+        "C03.2"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": [
+        "S01",
+        "S02",
+        "P01"
+      ]
+    },
+    {
+      "id": "C03.4",
+      "tex_lines": [
+        [
+          1198,
+          1230
+        ]
+      ],
+      "claim": "Vertical jet spray and smooth pullback, lower-dimensional null projection",
+      "requires": [
+        "T.jet",
+        "T.Sard"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C03.5",
+      "tex_lines": [
+        [
+          1232,
+          1248
+        ]
+      ],
+      "claim": "Generic selection for cutoffs on countable pretested layouts, values fixed for positive rewrites",
+      "requires": [
+        "C03.4",
+        "T.Fubini"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C04.1",
+      "tex_lines": [
+        [
+          1250,
+          1301
+        ]
+      ],
+      "claim": "Open nonempty real inertia prototype after releasing both tentative pair-sum batches",
+      "requires": [
+        "C03.4",
+        "G.raw",
+        "C01.2",
+        "T.rankCharts",
+        "T.fiber",
+        "T.compactKernel"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C04.2.raw",
+      "tex_lines": [
+        [
+          1303,
+          1335
+        ]
+      ],
+      "claim": "Raw complex rank and basic-image restriction bad-jet estimates after deletions, with fixed threshold across t and t−1 strata for genuine registers",
+      "requires": [
+        "G.raw",
+        "C01.2",
+        "T.rankCharts",
+        "T.fiber",
+        "T.realLocus"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C04.3.raw",
+      "tex_lines": [
+        [
+          1337,
+          1363
+        ]
+      ],
+      "claim": "Raw low-rank reserve and nullity bound 16(Δ+1) for initial restricted rows",
+      "requires": [
+        "C01.1",
+        "C01.3",
+        "C02.4",
+        "T.realLocus"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C04.4",
+      "tex_lines": [
+        [
+          1363,
+          1379
+        ]
+      ],
+      "claim": "Codimension of common zeros of a k-dimensional pencil; radical incidence at a singular zero",
+      "requires": [
+        "T.fiber",
+        "T.complexDim"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C04.5.raw",
+      "tex_lines": [
+        [
+          1381,
+          1391
+        ]
+      ],
+      "claim": "Successive conditional fiber exclusions of 8S stalls and both restricted rank bounds",
+      "requires": [
+        "C04.3.raw",
+        "C04.4",
+        "T.rankCharts",
+        "T.fiber",
+        "T.realLocus"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C05.1.raw",
+      "tex_lines": [
+        [
+          1393,
+          1434
+        ]
+      ],
+      "claim": "Baseline optional erasure-spanning bad set and spatial codimension greater than n",
+      "requires": [
+        "C01.1",
+        "C01.3",
+        "C02.4",
+        "T.fiber"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "G.markTests",
+      "tex_lines": [
+        [
+          577,
+          631
+        ],
+        [
+          633,
+          636
+        ]
+      ],
+      "claim": "Additional graph-specific raw tests including M1 with two nuisance vectors, local support menu and full-space rank preparation",
+      "requires": [
+        "G.raw",
+        "C01.1",
+        "C01.2",
+        "C02.4",
+        "C02.5",
+        "C03.2",
+        "C03.4"
+      ],
+      "kind": "external-input",
+      "status": "needs-window-3",
+      "exports_to": []
+    },
+    {
+      "id": "choice",
+      "tex_lines": [
+        [
+          1198,
+          1248
+        ],
+        [
+          1250,
+          1301
+        ],
+        [
+          1303,
+          1391
+        ],
+        [
+          1393,
+          1434
+        ]
+      ],
+      "claim": "One and the same raw tuple in open inertia neighborhood satisfying every raw exclusion, including countable menu and graph-specific tests",
+      "requires": [
+        "C02.5",
+        "C03.2",
+        "C03.5",
+        "C04.1",
+        "C04.2.raw",
+        "C04.5.raw",
+        "C05.1.raw",
+        "G.markTests"
+      ],
+      "kind": "selection",
+      "status": "planned",
+      "exports_to": [
+        "G02",
+        "G03",
+        "G04"
+      ]
+    },
+    {
+      "id": "G.held",
+      "tex_lines": [
+        [
+          638,
+          719
+        ],
+        [
+          720,
+          779
+        ]
+      ],
+      "claim": "Chosen support, erasure and plateau bounds, full-angle actual rank q and W=kernel on the same raw tuple",
+      "requires": [
+        "G.raw",
+        "choice"
+      ],
+      "kind": "external-input",
+      "status": "window-3-output",
+      "exports_to": []
+    },
+    {
+      "id": "C04.1.actual",
+      "tex_lines": [
+        [
+          1297,
+          1301
+        ]
+      ],
+      "claim": "Both real inertia indices ≥floor(n/8) for every nonzero actual stress",
+      "requires": [
+        "choice",
+        "G.held"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "id": "C04.2.actual",
+      "tex_lines": [
+        [
+          1303,
+          1335
+        ]
+      ],
+      "claim": "Actual complex rank ≥floor(.97n), each prescribed restriction >.9 of its own dimension",
+      "requires": [
+        "choice",
+        "C04.2.raw",
+        "G.held"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "id": "C04.5.actual",
+      "tex_lines": [
+        [
+          1337,
+          1391
+        ]
+      ],
+      "claim": "Actual complex W_u and W_u∩W_v bounds on every n-1 and n-2 material plane",
+      "requires": [
+        "choice",
+        "C04.5.raw",
+        "G.held"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": [
+        "P01",
+        "P02"
+      ]
+    },
+    {
+      "id": "C05.1.actual",
+      "tex_lines": [
+        [
+          1423,
+          1435
+        ]
+      ],
+      "claim": "Every true stress kills unchanged baseline scores outside the bounded omitted list",
+      "requires": [
+        "choice",
+        "C05.1.raw",
+        "G.held"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": []
+    },
+    {
+      "id": "C05.2",
+      "tex_lines": [
+        [
+          1436,
+          1450
+        ]
+      ],
+      "claim": "Uniform positive Gram floor for every fixed k1-list of actually masked scores",
+      "requires": [
+        "C05.1.actual",
+        "G.held",
+        "T.compactKernel"
+      ],
+      "kind": "local",
+      "status": "partially-checked-phase-one",
+      "exports_to": [
+        "S01",
+        "S02",
+        "P01"
+      ],
+      "checked_declarations": [
+        "CriticalEmbedding.Coefficients.Phase1Check.compactKernelGap"
+      ],
+      "coverage": "The compact lower-bound step in a fixed ambient space is checked. Actual masked-score spanning after erasures, continuity of the aggregated Gram and compatibility across bundle charts still require implementation."
+    },
+    {
+      "id": "C05.3",
+      "tex_lines": [
+        [
+          1452,
+          1463
+        ]
+      ],
+      "claim": "Lower Gram on a subspace for partial lists; use second W for distinct marks and tangent detecting labels",
+      "requires": [
+        "C05.2",
+        "C03.3"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "id": "G.coupling",
+      "tex_lines": [
+        [
+          781,
+          841
+        ]
+      ],
+      "claim": "Actual held-measurement coupling smooth in parameter and same spatial/pulse/angular mark",
+      "requires": [
+        "G.held"
+      ],
+      "kind": "external-input",
+      "status": "needs-window-3",
+      "exports_to": []
+    },
+    {
+      "id": "C05.4",
+      "tex_lines": [
+        [
+          1465,
+          1476
+        ]
+      ],
+      "claim": "Transfer to sufficiently small coupling with finite strict slack; installed-graph comparison remains a downstream obligation",
+      "requires": [
+        "G.coupling",
+        "C04.1.actual",
+        "C04.2.actual",
+        "C04.5.actual",
+        "C05.2",
+        "C05.3",
+        "T.compactKernel"
+      ],
+      "kind": "local",
+      "status": "planned",
+      "exports_to": [
+        "S01",
+        "P01",
+        "I01",
+        "I02",
+        "I03"
+      ]
+    }
+  ],
+  "topological_order": [
+    "F",
+    "G.raw",
+    "T.realDim",
+    "T.complexDim",
+    "T.rankCharts",
+    "T.Sard",
+    "T.Fubini",
+    "T.compactKernel",
+    "C01.2",
+    "C03.1",
+    "R.spray",
+    "C01.1",
+    "T.fiber",
+    "T.realLocus",
+    "C01.3",
+    "C02.1",
+    "T.jet",
+    "C01.4",
+    "C04.4",
+    "C04.2.raw",
+    "C03.4",
+    "C02.2",
+    "C03.5",
+    "C04.1",
+    "C02.3",
+    "C02.4",
+    "C02.5",
+    "C04.3.raw",
+    "C05.1.raw",
+    "C03.2",
+    "C04.5.raw",
+    "C03.3",
+    "G.markTests",
+    "choice",
+    "G.held",
+    "C04.1.actual",
+    "C04.2.actual",
+    "C04.5.actual",
+    "C05.1.actual",
+    "G.coupling",
+    "C05.2",
+    "C05.3",
+    "C05.4"
+  ],
+  "phase_one_file_receipts": [
+    {
+      "file": "CriticalEmbedding/Coefficients/Checks/FiveMoments.lean",
+      "blob": "a9fcd14bea1fc65c61dc410501f4afd27be28597",
+      "command": [
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Checks/FiveMoments.lean"
+      ],
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "end_utc": "2026-12-04T15:34:18.562035+00:00",
+      "exit_code": 0,
+      "axioms_per_declaration": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "public_declarations": [
+        "CriticalEmbedding.Coefficients.Phase1Check.fiveMoments"
+      ]
+    },
+    {
+      "file": "CriticalEmbedding/Coefficients/Checks/GramDifferential.lean",
+      "blob": "025e1ff76c5a666726436c4b98977c106b27a0f1",
+      "command": [
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Checks/GramDifferential.lean"
+      ],
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "end_utc": "2026-12-04T15:34:44.544105+00:00",
+      "exit_code": 0,
+      "axioms_per_declaration": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "public_declarations": [
+        "CriticalEmbedding.Coefficients.Phase1Check.gramDifferential"
+      ]
+    },
+    {
+      "file": "CriticalEmbedding/Coefficients/Checks/PrincipalPivot.lean",
+      "blob": "58e64a038d945a184bc5738519049d691f0e1377",
+      "command": [
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Coefficients/Checks/PrincipalPivot.lean"
+      ],
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "end_utc": "2026-12-04T15:37:47.120496+00:00",
+      "exit_code": 0,
+      "axioms_per_declaration": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "public_declarations": [
+        "CriticalEmbedding.Coefficients.Phase1Check.existsPrincipalPivot",
+        "CriticalEmbedding.Coefficients.Phase1Check.eqOfPivotRows",
+        "CriticalEmbedding.Coefficients.Phase1Check.sparseFinrankBound"
+      ]
+    },
+    {
+      "file": "CriticalEmbedding/Coefficients/Checks/SparseSupport.lean",
+      "blob": "9b717ea6cc8100655b077ea2235d510666d0bdb1",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Coefficients.Checks.SparseSupport"
+      ],
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "end_utc": "2026-12-04T15:44:02.577230+00:00",
+      "exit_code": 0,
+      "axioms_per_declaration": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "public_declarations": [
+        "CriticalEmbedding.Coefficients.Phase1Check.existsPivotCoveringColumns",
+        "CriticalEmbedding.Coefficients.Phase1Check.nonzeroColumnCardBound"
+      ],
+      "warnings": "Legacy module imports; Lake target succeeded."
+    },
+    {
+      "file": "CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean",
+      "blob": "1535f74062843d944c3379addfaa0cf508cd2320",
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Coefficients.Checks.All"
+      ],
+      "toolchain": "leanprover/lean4:v4.35.0",
+      "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "end_utc": "2026-12-04T15:46:00.163797+00:00",
+      "exit_code": 0,
+      "axioms_per_declaration": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "public_declarations": [
+        "CriticalEmbedding.Coefficients.Phase1Check.compactKernelGap"
+      ],
+      "scope": "Built via aggregate Checks.All target."
+    }
+  ],
+  "phase_one_joint_receipt": {
+    "file": "CriticalEmbedding/Coefficients/Checks/All.lean",
+    "blob": "1a0117fa7a7868ac411f3134139c22e0a119ec0f",
+    "command": [
+      "lake",
+      "build",
+      "CriticalEmbedding.Coefficients.Checks.All"
+    ],
+    "toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "end_utc": "2026-12-04T15:46:00.163797+00:00",
+    "exit_code": 0,
+    "lake_jobs": 2782,
+    "axioms_per_declaration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "public_declarations": [
+      "CriticalEmbedding.Coefficients.Phase1Check.compactKernelGap",
+      "CriticalEmbedding.Coefficients.Phase1Check.eqOfPivotRows",
+      "CriticalEmbedding.Coefficients.Phase1Check.existsPivotCoveringColumns",
+      "CriticalEmbedding.Coefficients.Phase1Check.existsPrincipalPivot",
+      "CriticalEmbedding.Coefficients.Phase1Check.fiveMoments",
+      "CriticalEmbedding.Coefficients.Phase1Check.gramDifferential",
+      "CriticalEmbedding.Coefficients.Phase1Check.nonzeroColumnCardBound",
+      "CriticalEmbedding.Coefficients.Phase1Check.sparseFinrankBound"
+    ],
+    "scope": "Standalone phase-one local checks, including the compact-kernel estimate and algebra declarations; shared interfaces await freeze."
+  }
+}

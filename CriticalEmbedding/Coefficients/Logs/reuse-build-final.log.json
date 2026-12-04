@@ -1,0 +1,13 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.Coefficients.Checks.Reuse"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "start_utc": "2026-12-04T15:36:50.234935+00:00",
+  "end_utc": "2026-12-04T15:37:31.106666+00:00",
+  "exit_code": 0,
+  "stdout_stderr_bytes": 13561,
+  "log": "/workspace/scratch/bd408fec0173/sources/reuse-build-final.log"
+}

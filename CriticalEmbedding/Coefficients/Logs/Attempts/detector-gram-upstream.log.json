@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/bd408fec0173/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j",
+    "1",
+    "--root=/workspace/scratch/17c4b3643eda/vendor/JanetCartan",
+    "-o",
+    "/workspace/scratch/bd408fec0173/upstream-check/JanetCartan/LinearAlgebra/DetectorGram.olean",
+    "/workspace/scratch/17c4b3643eda/vendor/JanetCartan/JanetCartan/LinearAlgebra/DetectorGram.lean"
+  ],
+  "cwd": "/workspace/scratch/bd408fec0173/repo",
+  "start_utc": "2026-12-04T15:40:55.674951+00:00",
+  "end_utc": "2026-12-04T15:40:55.879131+00:00",
+  "exit_code": 1,
+  "stdout_stderr_bytes": 319,
+  "log": "/workspace/scratch/bd408fec0173/sources/detector-gram-upstream.log"
+}

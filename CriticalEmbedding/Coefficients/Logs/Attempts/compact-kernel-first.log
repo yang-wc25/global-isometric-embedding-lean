@@ -1,0 +1,1 @@
+CriticalEmbedding/Coefficients/Checks/CompactKernelGap.lean:1:0: error: object file '/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Normalize.olean' of module Mathlib.Analysis.Normed.Module.Normalize does not exist
