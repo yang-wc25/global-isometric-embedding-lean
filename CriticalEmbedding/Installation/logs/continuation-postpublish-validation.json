@@ -1,0 +1,800 @@
+{
+  "publication": "49ec7818c12d39b8daed48c854fc9d4acdd0cf43",
+  "publication_parent": "3499352791667c1fe3aef900ef5942da694365e3",
+  "checked_at_utc": "2026-12-04T20:48:42.192019+00:00",
+  "full_remote_readback": 36,
+  "recompiled_lean_files": 14,
+  "source_blobs_equal_readback": true,
+  "all_source_exit_zero": true,
+  "strict_warning_as_error": true,
+  "actual_print_axioms_outputs": [
+    {
+      "declaration": "CriticalEmbedding.Installation.fderiv_nativePosition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.native_inducedMetric_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.native_originalResidual_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.iteratedFDeriv_nativePosition_succ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.weightedJetBound_nativePosition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.exists_native_chart_jet_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.exists_weightedJetBound_native_chart",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve_of_drift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.PolarGap.perturbed_frame_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.PolarGap.normal_projection_gap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.PolarGap.forward_polar_gap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.PolarGap.exists_normal_transport_divided_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.isClosed_firstJets",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.mem_firstJets_of_perturbation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.isCompact_firstJets",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.isCompact_recordGuard",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.normalProjection_lipschitzOn",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.DividedResponse.norm_and_fderiv_dividedResponse",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.injective_of_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalResponse.exists_uniform_frame_response_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalResponse.actualNormalResponse_eventuallyEq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalResponse.exists_uniform_actual_normal_response_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalColumns.moving_column_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eq_equiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eventuallyEq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalColumns.exists_uniform_actual_column_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.exists_native_slow_radius",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.exists_finite_native_slow_radius",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.contDiffOn_slow_chart_metric_defect",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.slow_chart_metric_defect_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.metricSubDebit_inner_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.metricSubDebit_comparison",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.metricSubDebit_relative_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.originalResidual_eq_debit_add",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.fderiv_nativePosition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.native_inducedMetric_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.native_originalResidual_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.iteratedFDeriv_nativePosition_succ",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.weightedJetBound_nativePosition",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.exists_native_chart_jet_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.exists_weightedJetBound_native_chart",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve_of_drift",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.PolarGap.perturbed_frame_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.PolarGap.normal_projection_gap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.PolarGap.forward_polar_gap",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.PolarGap.exists_normal_transport_divided_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.isClosed_firstJets",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.mem_firstJets_of_perturbation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.isCompact_firstJets",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.isCompact_recordGuard",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.normalProjection_lipschitzOn",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.horizontalWitness_for_debit_family",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.initialHeightGraph_contMDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.initialHeightGraph_gram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.initialHeightGraph_originalResidual",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.initialHeightGraph_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.initialHeightGraph_mfderiv_injective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.initialCriticalGraph_height_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.initialCriticalGraph_heightMargins",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.initialCriticalGraph_singleWitness",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.DividedResponse.norm_and_fderiv_dividedResponse",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.injective_of_lower",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalResponse.exists_uniform_frame_response_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalResponse.actualNormalResponse_eventuallyEq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalResponse.exists_uniform_actual_normal_response_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalColumns.moving_column_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eq_equiv",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eventuallyEq",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalColumns.exists_uniform_actual_column_bounds",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.exists_native_slow_radius",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.exists_finite_native_slow_radius",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.contDiffOn_slow_chart_metric_defect",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.slow_chart_metric_defect_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.normal_pairing_fderiv_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.mixed_terms_hessian",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.metric_increment_hessian",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.metric_firstVariation_projected",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.metric_increment_projected",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.metric_increment_trueSecondForm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.metric_increment_modulated_normal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.donor_increment_with_row_error",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.metric_increment_finite_normal_sum",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.inducedMetric_increment_trueSecondForm",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.metricSubDebit",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Installation.initialCriticalGraph",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "only_standard_axioms": true,
+  "root_lake_exit": 0,
+  "root_jobs": 2608,
+  "root_imports_target_definition_only": true,
+  "unconditional_theorem_one_proved": false,
+  "source_snapshot_note": "Postpublication compilation of all 14 Installation sources used byte-identical published files. Other-scope Stress changes from 490bbbf03622de3e7bd4edfe4cecd211e318dada were synchronized during the serialized checks; the public root and its dependency sources are unchanged. New Installation candidates were not imported by these checks.",
+  "logs": {
+    "continuation-postpublish-files.log": "e83fbdf7f7450393f4d4c0b7b3027b4b2e405f835829bc9af19b779d0beddfb9",
+    "continuation-postpublish-files.json": "eca79045482fde361eb2eb372080872d1d30d5d4161e5819484e7428f0429a76",
+    "continuation-postpublish-root.log": "516c57485d8bf770efcc6bfe6dd14abec6cd2eeca7ac8ccd506a7dc5985ff487",
+    "continuation-published-readback.json": "6b548d6c2b64a4e9e239d0de3b5f2dc29e5dee77b394e6888106103e629751ef"
+  }
+}

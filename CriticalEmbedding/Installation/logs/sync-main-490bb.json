@@ -1,0 +1,1567 @@
+{
+  "from": "49ec7818c12d39b8daed48c854fc9d4acdd0cf43",
+  "to": "490bbbf03622de3e7bd4edfe4cecd211e318dada",
+  "scope": "CriticalEmbedding/Stress/",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Stress/All.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb330c90fc2c4a50386d210f782c3c02f3e9b68a",
+      "size": 1021,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/eb330c90fc2c4a50386d210f782c3c02f3e9b68a",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/All.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/AxiomChecks.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2a010b0c5960ef0ee56a5c76024527062693a681",
+      "size": 7332,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/2a010b0c5960ef0ee56a5c76024527062693a681",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/AxiomChecks.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Continuation.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42eb16aa7c4e5f57e1472b2ba1d98ec7e471ca4d",
+      "size": 15915,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/42eb16aa7c4e5f57e1472b2ba1d98ec7e471ca4d",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Continuation.md",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelGraphDifferential.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4942b5b13e25958c69f856ccf88a1de76929e37b",
+      "size": 6963,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/4942b5b13e25958c69f856ccf88a1de76929e37b",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/KernelGraphDifferential.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelOverlapEstimates.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2a2dfb78d0770e4bb9b3e2b5dd2da8b2008f7f6",
+      "size": 4610,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/b2a2dfb78d0770e4bb9b3e2b5dd2da8b2008f7f6",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/KernelOverlapEstimates.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelPersistence.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d673419a7df615e54505f1dbcfa527eccd533e1",
+      "size": 5554,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/7d673419a7df615e54505f1dbcfa527eccd533e1",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/KernelPersistence.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelPersistenceLocal.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87e3b6685cac0ea9bb3a27791e68354924dedf11",
+      "size": 2640,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/87e3b6685cac0ea9bb3a27791e68354924dedf11",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/KernelPersistenceLocal.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelSurjectivity.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3722abbfa214e303b9342bad9dbd2b2f817078b",
+      "size": 3520,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c3722abbfa214e303b9342bad9dbd2b2f817078b",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/KernelSurjectivity.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5e1f814fedc447814ceffac47632d0bdd76d91a",
+      "size": 7007,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/e5e1f814fedc447814ceffac47632d0bdd76d91a",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/KernelTransport.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97f6d4da997d6d55328213945a28a28cce6129b6",
+      "size": 7044,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/97f6d4da997d6d55328213945a28a28cce6129b6",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/KernelTransport.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/LocalKernelSurjectivity.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a3416cd5ea91847e25c9c3e2b04d0b9f2e4b840",
+      "size": 5472,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/4a3416cd5ea91847e25c9c3e2b04d0b9f2e4b840",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/LocalKernelSurjectivity.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/LocalSphereSpan.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46c959389040a66d3b68f07d85d4880934bfb6c0",
+      "size": 10155,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/46c959389040a66d3b68f07d85d4880934bfb6c0",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/LocalSphereSpan.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/LocalSphereVariations.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e657d3ca57626fa04b77a4516295b18e0eceacbb",
+      "size": 8998,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/e657d3ca57626fa04b77a4516295b18e0eceacbb",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/LocalSphereVariations.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/MovingKernelAdjointFloor.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e25dad035087ec80e200d50defa3221da63591a",
+      "size": 3094,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/6e25dad035087ec80e200d50defa3221da63591a",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/MovingKernelAdjointFloor.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/NamedRowDetection.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38b418e7f421dad361d4ea6ef692482be29123ee",
+      "size": 2903,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/38b418e7f421dad361d4ea6ef692482be29123ee",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/NamedRowDetection.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/NamedRowEstimates.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98e2eaab39393fbcb5820645404d6e64b54ae4c0",
+      "size": 6229,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/98e2eaab39393fbcb5820645404d6e64b54ae4c0",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/NamedRowEstimates.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Interfaces.lean.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6b28ae068f9ca84f5958d599e7cba6fe8cb8138",
+      "size": 12579,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/b6b28ae068f9ca84f5958d599e7cba6fe8cb8138",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Phase1/Interfaces.lean.md",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/Nodes.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "09df8aff933d0c8a5cd1846f8e47f6e5d65483aa",
+      "size": 29157,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/09df8aff933d0c8a5cd1846f8e47f6e5d65483aa",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Phase1/Nodes.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Phase1/UpstreamAlignment.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec56cf3e85298d7a8008ca63df74199a1fddcef1",
+      "size": 10162,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/ec56cf3e85298d7a8008ca63df74199a1fddcef1",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Phase1/UpstreamAlignment.md",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/QuantitativeKernelSurjectivity.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6cebf1cbef739f4b712b6376e2d9e264e7f12ea",
+      "size": 6369,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/b6cebf1cbef739f4b712b6376e2d9e264e7f12ea",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/QuantitativeKernelSurjectivity.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3db01c434bc4de1f88979a6f95fd98f7f047d092",
+      "size": 9152,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/3db01c434bc4de1f88979a6f95fd98f7f047d092",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/README.md",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/SphereCompressionPath.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e185d6c7f8699e73b80dab79fafe4a41220bcfda",
+      "size": 2515,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/e185d6c7f8699e73b80dab79fafe4a41220bcfda",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/SphereCompressionPath.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/SphereEvaluation.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d82399d384fbb856b52a5a44f4c257ce3f8cc303",
+      "size": 10465,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d82399d384fbb856b52a5a44f4c257ce3f8cc303",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/SphereEvaluation.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/SpherePaths.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8686819d0487518e6455513ac1e5c7bfa2229a81",
+      "size": 7530,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/8686819d0487518e6455513ac1e5c7bfa2229a81",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/SpherePaths.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/SphereRankWindow.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ebbe10e4060284782c5863ada2c1b54a69f809b",
+      "size": 8465,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/7ebbe10e4060284782c5863ada2c1b54a69f809b",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/SphereRankWindow.lean",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/All.prepublish.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68842fa944e06a1c99ef1db23a6dcab5b2689867",
+      "size": 701,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/68842fa944e06a1c99ef1db23a6dcab5b2689867",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/All.prepublish.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/All.prepublish.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37f085327c5327dbb31aa31f1452cfc67e273ac1",
+      "size": 35162,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/37f085327c5327dbb31aa31f1452cfc67e273ac1",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/All.prepublish.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/AxiomChecks.prepublish.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4d29214fb23af7b25da93a5e630943f137b1437",
+      "size": 716,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/a4d29214fb23af7b25da93a5e630943f137b1437",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/AxiomChecks.prepublish.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/AxiomChecks.prepublish.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9382ae88e61786180d77627cd77580ec6736c821",
+      "size": 52938,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/9382ae88e61786180d77627cd77580ec6736c821",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/AxiomChecks.prepublish.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/AxiomChecks.synchronized-prepublish.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8619ee7cc78e4e546c015ebdbde704959cdcef63",
+      "size": 716,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/8619ee7cc78e4e546c015ebdbde704959cdcef63",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/AxiomChecks.synchronized-prepublish.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/AxiomChecks.synchronized-prepublish.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91738c2deabd0112c1090df466bc9810fb2d1a08",
+      "size": 52562,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/91738c2deabd0112c1090df466bc9810fb2d1a08",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/AxiomChecks.synchronized-prepublish.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/CheckedDeclarations.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85f685b18fa90c015302bc79600014a2e0f54fb2",
+      "size": 15782,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/85f685b18fa90c015302bc79600014a2e0f54fb2",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/CheckedDeclarations.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/ContinuationManifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dde080f62cdcd115aaad658c378e315e5c475f83",
+      "size": 37432,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/dde080f62cdcd115aaad658c378e315e5c475f83",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/ContinuationManifest.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/ContinuationReview.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88600e17f60a176b3a871ee48e6e67ddd2f3e519",
+      "size": 23827,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/88600e17f60a176b3a871ee48e6e67ddd2f3e519",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/ContinuationReview.md",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/FirstBatchPublicationPaths.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1edc713635ee43e57d9aa0fff60fb480e1feaf2",
+      "size": 11547,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d1edc713635ee43e57d9aa0fff60fb480e1feaf2",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/FirstBatchPublicationPaths.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt02.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32bb148f90db7f5e0c6bc43b45db49113429ed87",
+      "size": 741,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/32bb148f90db7f5e0c6bc43b45db49113429ed87",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt02.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt02.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba0cc88a50664a3224d45a3a5f69f48be28baeb0",
+      "size": 15675,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/ba0cc88a50664a3224d45a3a5f69f48be28baeb0",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt02.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt03.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d70a68898286a7e01f3a6933bba7b2022fea00ef",
+      "size": 741,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d70a68898286a7e01f3a6933bba7b2022fea00ef",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt03.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt03.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0d4ac5261f21462e8f826480dd013892574449e",
+      "size": 15403,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c0d4ac5261f21462e8f826480dd013892574449e",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt03.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt04.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ed859ddd5fbb71e9b9b7d3db8004b0ce107771b",
+      "size": 741,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/8ed859ddd5fbb71e9b9b7d3db8004b0ce107771b",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt04.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt04.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20944eda2bc16e73e688d0f57c15c82e11de790b",
+      "size": 13385,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/20944eda2bc16e73e688d0f57c15c82e11de790b",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt04.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt05.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4cda8a117b1ff4adab8402d80f306e58fd50f3c",
+      "size": 741,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c4cda8a117b1ff4adab8402d80f306e58fd50f3c",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt05.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt05.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08970cd143a91aee78f90fbfe0fb906fdbc0f763",
+      "size": 12474,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/08970cd143a91aee78f90fbfe0fb906fdbc0f763",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelGraphDifferential.attempt05.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.presubmit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "200201087da641d514c744ba26c7ab40ed2e7cb2",
+      "size": 804,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/200201087da641d514c744ba26c7ab40ed2e7cb2",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelGraphDifferential.presubmit.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.presubmit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e912d63821c492e72e21fbc490582d3cca26c04",
+      "size": 1256,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/7e912d63821c492e72e21fbc490582d3cca26c04",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelGraphDifferential.presubmit.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.presubmit2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21c2b9875ff16d6b90e5297e1adc131d54436b46",
+      "size": 804,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/21c2b9875ff16d6b90e5297e1adc131d54436b46",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelGraphDifferential.presubmit2.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelGraphDifferential.presubmit2.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5310019f0d51c33f89e4871d2e7bb3482f7b7af9",
+      "size": 349,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/5310019f0d51c33f89e4871d2e7bb3482f7b7af9",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelGraphDifferential.presubmit2.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelOverlapEstimates.attempt04.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "371127954c589cac7b4a6866dfb9084bbdeaeb48",
+      "size": 738,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/371127954c589cac7b4a6866dfb9084bbdeaeb48",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelOverlapEstimates.attempt04.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelOverlapEstimates.attempt04.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1be65cb3f59710419b3fe047bd75f1612983c652",
+      "size": 7019,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/1be65cb3f59710419b3fe047bd75f1612983c652",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelOverlapEstimates.attempt04.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelOverlapEstimates.presubmit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d45ae75d32dad71987a29964fb13403ad90b736",
+      "size": 801,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/2d45ae75d32dad71987a29964fb13403ad90b736",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelOverlapEstimates.presubmit.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelOverlapEstimates.presubmit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44adb2fe1cace9869023d865e6b3ab3bb68c5653",
+      "size": 366,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/44adb2fe1cace9869023d865e6b3ab3bb68c5653",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelOverlapEstimates.presubmit.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.attempt01.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aae63be629a658ab58e76177b70bcd0ab03af1db",
+      "size": 576,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/aae63be629a658ab58e76177b70bcd0ab03af1db",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistence.attempt01.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.attempt01.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e27ac656a56c858fa1c1fbf37d6b9f7120a69ee3",
+      "size": 8150,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/e27ac656a56c858fa1c1fbf37d6b9f7120a69ee3",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistence.attempt01.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.attempt02.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a40b96cf9b123e64bc10f93e5040bf6fe4fed8a3",
+      "size": 576,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/a40b96cf9b123e64bc10f93e5040bf6fe4fed8a3",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistence.attempt02.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.attempt02.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b59d1801b46ebbf07a7ed87fc9694291a0187c99",
+      "size": 5053,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/b59d1801b46ebbf07a7ed87fc9694291a0187c99",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistence.attempt02.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.attempt03.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97f56d3fd527c418bfd4b87f7e8edad11a2afdcb",
+      "size": 575,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/97f56d3fd527c418bfd4b87f7e8edad11a2afdcb",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistence.attempt03.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.attempt03.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "871e420380e722492560f35a6d74ad0d557d47aa",
+      "size": 3056,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/871e420380e722492560f35a6d74ad0d557d47aa",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistence.attempt03.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.presubmit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2e3479b1fc02410527fb24f299acef237fbf2cd6",
+      "size": 791,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/2e3479b1fc02410527fb24f299acef237fbf2cd6",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistence.presubmit.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistence.presubmit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c40188c7c209627d6ac45465e1dbf982008afc9f",
+      "size": 341,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c40188c7c209627d6ac45465e1dbf982008afc9f",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistence.presubmit.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.attempt02.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b15bff10b000e3cb49168b99b103e707978f292",
+      "size": 581,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/1b15bff10b000e3cb49168b99b103e707978f292",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.attempt02.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.attempt02.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9464210f6bb4e605788fc64e2b290651a8f448ac",
+      "size": 5053,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/9464210f6bb4e605788fc64e2b290651a8f448ac",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.attempt02.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.attempt03.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93442914ff4c56296723986d505d99459a8735ee",
+      "size": 581,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/93442914ff4c56296723986d505d99459a8735ee",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.attempt03.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.attempt03.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17bb7d5d0768ba6f26edc7f94d23d67abdf43d10",
+      "size": 3327,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/17bb7d5d0768ba6f26edc7f94d23d67abdf43d10",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.attempt03.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.presubmit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96a680d6f6c6e3a3ba3a93c575adfdf93b2c47c0",
+      "size": 801,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/96a680d6f6c6e3a3ba3a93c575adfdf93b2c47c0",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.presubmit.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.presubmit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6608ee876cc3d65fc611ae1ef404f6479ed887c0",
+      "size": 133,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/6608ee876cc3d65fc611ae1ef404f6479ed887c0",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelPersistenceLocal.presubmit.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivity.attempt01.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85dd48989307b00067beb4097ee5356c89476584",
+      "size": 577,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/85dd48989307b00067beb4097ee5356c89476584",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelSurjectivity.attempt01.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivity.attempt01.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "563a8ccd8f5eeb8153f3b5b1f2828213bed59714",
+      "size": 2677,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/563a8ccd8f5eeb8153f3b5b1f2828213bed59714",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelSurjectivity.attempt01.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivity.presubmit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2782e5de76a317e1794824723b44789bd697c13c",
+      "size": 793,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/2782e5de76a317e1794824723b44789bd697c13c",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelSurjectivity.presubmit.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivity.presubmit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ab49fd360105181208c90c9812a545781c4bef5",
+      "size": 341,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/9ab49fd360105181208c90c9812a545781c4bef5",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelSurjectivity.presubmit.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt03.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "750ded3090fa52913792a0635100d1544b1c7f40",
+      "size": 752,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/750ded3090fa52913792a0635100d1544b1c7f40",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt03.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt03.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7977886ac9b756a9b4cff86418da153e2c4308e2",
+      "size": 12043,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/7977886ac9b756a9b4cff86418da153e2c4308e2",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt03.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt04.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d14ec2d1498aa31577b55765f81375705fc8bca",
+      "size": 752,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/8d14ec2d1498aa31577b55765f81375705fc8bca",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt04.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt04.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e77974524e8f275c255bf57bf96d35d355867b2a",
+      "size": 5971,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/e77974524e8f275c255bf57bf96d35d355867b2a",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt04.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt05.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b4624838f91608cbf8b2d5e6de12ba37d2726a1",
+      "size": 752,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/4b4624838f91608cbf8b2d5e6de12ba37d2726a1",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt05.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt05.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "718ad565f75a2c7ec6ee77d48651de1b81521fa5",
+      "size": 4098,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/718ad565f75a2c7ec6ee77d48651de1b81521fa5",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.attempt05.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.presubmit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d4d3898866fdd67f68e850e745293244781f30d",
+      "size": 815,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/1d4d3898866fdd67f68e850e745293244781f30d",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.presubmit.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.presubmit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c178c7d44f7de06001b22e399c1fc53124352aee",
+      "size": 375,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c178c7d44f7de06001b22e399c1fc53124352aee",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelSurjectivityPersistence.presubmit.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelTransport.attempt01.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2312a470f38bbf560a09a91ff1f8d043c0dac61",
+      "size": 575,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/b2312a470f38bbf560a09a91ff1f8d043c0dac61",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelTransport.attempt01.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelTransport.attempt01.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0224dcbb9258230b82dc959161378dd6f4b45c83",
+      "size": 9763,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/0224dcbb9258230b82dc959161378dd6f4b45c83",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelTransport.attempt01.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelTransport.attempt02.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86936d22b2f560ff3f28b53a7eacf134937e1579",
+      "size": 574,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/86936d22b2f560ff3f28b53a7eacf134937e1579",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelTransport.attempt02.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelTransport.attempt02.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c0ab37848f21da1843007c4d1ecf7f00decf43d",
+      "size": 7931,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/6c0ab37848f21da1843007c4d1ecf7f00decf43d",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelTransport.attempt02.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelTransport.presubmit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94ff8c5459039df2b65586d8621cc3d8cbf3eb34",
+      "size": 787,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/94ff8c5459039df2b65586d8621cc3d8cbf3eb34",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelTransport.presubmit.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/KernelTransport.presubmit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2807e690c3a37d12bb53eb4b330321917f6520d7",
+      "size": 555,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/2807e690c3a37d12bb53eb4b330321917f6520d7",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/KernelTransport.presubmit.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalKernelSurjectivity.attempt01.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6223b842e2a2124e5cf568821581d996bab90c92",
+      "size": 740,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/6223b842e2a2124e5cf568821581d996bab90c92",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalKernelSurjectivity.attempt01.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalKernelSurjectivity.attempt01.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "149d264857a96b8f69886c9205624ed9e5b690ec",
+      "size": 4582,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/149d264857a96b8f69886c9205624ed9e5b690ec",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalKernelSurjectivity.attempt01.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalKernelSurjectivity.presubmit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "544fe2d263796fe8bfc65cb2f4660d5de07f31de",
+      "size": 803,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/544fe2d263796fe8bfc65cb2f4660d5de07f31de",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalKernelSurjectivity.presubmit.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalKernelSurjectivity.presubmit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5ad1f0bc5651cd9bdec9c2865506057712d41ea",
+      "size": 276,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/e5ad1f0bc5651cd9bdec9c2865506057712d41ea",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalKernelSurjectivity.presubmit.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereSpan.attempt06.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "677313c3f268c98fdb6494a65c95d10f25bddf43",
+      "size": 725,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/677313c3f268c98fdb6494a65c95d10f25bddf43",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalSphereSpan.attempt06.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereSpan.attempt06.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2f5fbdee39b2bbc59ff1a9b76fcfbb56eadf0b2",
+      "size": 9888,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/e2f5fbdee39b2bbc59ff1a9b76fcfbb56eadf0b2",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalSphereSpan.attempt06.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereSpan.prepublish-strict.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fd9d4fe497afb763e58f7e62851afbe203238ea",
+      "size": 787,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/9fd9d4fe497afb763e58f7e62851afbe203238ea",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalSphereSpan.prepublish-strict.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereSpan.prepublish-strict.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b3ff0a4e11c8ef5ef4d4903c7da7fbc4538f894",
+      "size": 1383,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/3b3ff0a4e11c8ef5ef4d4903c7da7fbc4538f894",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalSphereSpan.prepublish-strict.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereVariations.attempt04.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "665592f81d98e751ad6deadfebf55e832b592ffd",
+      "size": 737,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/665592f81d98e751ad6deadfebf55e832b592ffd",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalSphereVariations.attempt04.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereVariations.attempt04.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "462c573b3cf8f4b6ca1623bbe6cde7a2bc56cb6c",
+      "size": 9401,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/462c573b3cf8f4b6ca1623bbe6cde7a2bc56cb6c",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalSphereVariations.attempt04.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereVariations.attempt05.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "857d056dd57c1e5213c128b77206dea0a02e4651",
+      "size": 737,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/857d056dd57c1e5213c128b77206dea0a02e4651",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalSphereVariations.attempt05.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereVariations.attempt05.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cbb75bda0741ae675f5f241d61609a7567427f6",
+      "size": 7503,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/4cbb75bda0741ae675f5f241d61609a7567427f6",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalSphereVariations.attempt05.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereVariations.prepublish-strict.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "419c2372a6f6dcc141eb0e82aa3b5fe46f39137b",
+      "size": 799,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/419c2372a6f6dcc141eb0e82aa3b5fe46f39137b",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalSphereVariations.prepublish-strict.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/LocalSphereVariations.prepublish-strict.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "12ced6459c784dee528b2c7b08ebbc541fdd258f",
+      "size": 1250,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/12ced6459c784dee528b2c7b08ebbc541fdd258f",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/LocalSphereVariations.prepublish-strict.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/MovingKernelAdjointFloor.attempt06.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c6758c32854ea876183507e9dd0259038803b6f",
+      "size": 743,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/9c6758c32854ea876183507e9dd0259038803b6f",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/MovingKernelAdjointFloor.attempt06.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/MovingKernelAdjointFloor.attempt06.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c538cbca7adbaed0f1d55ad4c4ca9d5269e51d5b",
+      "size": 5729,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c538cbca7adbaed0f1d55ad4c4ca9d5269e51d5b",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/MovingKernelAdjointFloor.attempt06.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/MovingKernelAdjointFloor.prepublish-strict.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21a8b1437edc904b2a510938d69984ce4611411a",
+      "size": 804,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/21a8b1437edc904b2a510938d69984ce4611411a",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/MovingKernelAdjointFloor.prepublish-strict.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/MovingKernelAdjointFloor.prepublish-strict.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da4f9339a6835164f714c5105b6e9b72f5db4397",
+      "size": 252,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/da4f9339a6835164f714c5105b6e9b72f5db4397",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/MovingKernelAdjointFloor.prepublish-strict.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.attempt05.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7e7cb0307f25d76a77afa6e23853de9d74d720c",
+      "size": 729,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/b7e7cb0307f25d76a77afa6e23853de9d74d720c",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowDetection.attempt05.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.attempt05.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3153044ee7bc9776b97084724f8e3b290d0f5c89",
+      "size": 3949,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/3153044ee7bc9776b97084724f8e3b290d0f5c89",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowDetection.attempt05.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.attempt06.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44978716a6ced50931cd92afd70391d4ee133e90",
+      "size": 729,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/44978716a6ced50931cd92afd70391d4ee133e90",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowDetection.attempt06.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.attempt06.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d1ea65cdcfd9b58b81b521c7ff14779c9895f46c",
+      "size": 3953,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d1ea65cdcfd9b58b81b521c7ff14779c9895f46c",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowDetection.attempt06.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.prepublish-strict.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7589d82bc7122f87b16c44a24703141d62c12df7",
+      "size": 791,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/7589d82bc7122f87b16c44a24703141d62c12df7",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowDetection.prepublish-strict.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.prepublish-strict.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d6cbe3f0f0b06b546bfb70c1cbb35f1b5b277ff",
+      "size": 799,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/0d6cbe3f0f0b06b546bfb70c1cbb35f1b5b277ff",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowDetection.prepublish-strict.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.prepublish-strict2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d097ac9158f902575f0926a76e8a5db38c91fe7",
+      "size": 791,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/0d097ac9158f902575f0926a76e8a5db38c91fe7",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowDetection.prepublish-strict2.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.prepublish-strict2.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb66c10ede35fcb2446070cb93ae0880ac68b0aa",
+      "size": 363,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/cb66c10ede35fcb2446070cb93ae0880ac68b0aa",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowDetection.prepublish-strict2.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.presubmit2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0859a2ac3526056a2c5a28e640f52d64ac7acdb",
+      "size": 792,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/f0859a2ac3526056a2c5a28e640f52d64ac7acdb",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowDetection.presubmit2.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowDetection.presubmit2.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7fcebdb872684cebd8d2f133d84b03f29a320c0",
+      "size": 795,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d7fcebdb872684cebd8d2f133d84b03f29a320c0",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowDetection.presubmit2.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt01.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cc19cc89d394a2ae60ff97714bc0a032fc1bb20",
+      "size": 728,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/6cc19cc89d394a2ae60ff97714bc0a032fc1bb20",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt01.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt01.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb1069547205fe9aafbbcb45ddda4500656dd726",
+      "size": 7773,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/bb1069547205fe9aafbbcb45ddda4500656dd726",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt01.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt02.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c7a32bbfe37ddcfc8ebf71542e915e45134cb23",
+      "size": 727,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/6c7a32bbfe37ddcfc8ebf71542e915e45134cb23",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt02.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt02.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69db242015b27aca75be889c35ca6d2be8f5a5e4",
+      "size": 6149,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/69db242015b27aca75be889c35ca6d2be8f5a5e4",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt02.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt04.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4beef8fa53b5f51a475afd9cabd0a9be89a5a56e",
+      "size": 729,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/4beef8fa53b5f51a475afd9cabd0a9be89a5a56e",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt04.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt04.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31310b16c516310d3f5274585942e6fa80e93a27",
+      "size": 4779,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/31310b16c516310d3f5274585942e6fa80e93a27",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowEstimates.attempt04.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.presubmit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "970f1724135dc179d4df19aca5d3ddb607c0210a",
+      "size": 791,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/970f1724135dc179d4df19aca5d3ddb607c0210a",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowEstimates.presubmit.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.presubmit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4709a5eb95aaee9c2738fffc8a5c1706468ea651",
+      "size": 1954,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/4709a5eb95aaee9c2738fffc8a5c1706468ea651",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowEstimates.presubmit.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.presubmit2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62468e190587402e024985b671862e0269ae820b",
+      "size": 791,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/62468e190587402e024985b671862e0269ae820b",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowEstimates.presubmit2.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/NamedRowEstimates.presubmit2.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d20f2e26bea13ee79c1a6a0515531deae4b46c1",
+      "size": 594,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/2d20f2e26bea13ee79c1a6a0515531deae4b46c1",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/NamedRowEstimates.presubmit2.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/QuantitativeKernelSurjectivity.attempt05.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "998546e01cdef611f745b013e755f093aa965cff",
+      "size": 755,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/998546e01cdef611f745b013e755f093aa965cff",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/QuantitativeKernelSurjectivity.attempt05.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/QuantitativeKernelSurjectivity.attempt05.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff260ea89d350ebef1224728732f82b2472ccd2e",
+      "size": 5024,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/ff260ea89d350ebef1224728732f82b2472ccd2e",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/QuantitativeKernelSurjectivity.attempt05.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/QuantitativeKernelSurjectivity.presubmit2.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa930e7b6f770ab468d5c4e7e967430a3151f052",
+      "size": 817,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/aa930e7b6f770ab468d5c4e7e967430a3151f052",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/QuantitativeKernelSurjectivity.presubmit2.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/QuantitativeKernelSurjectivity.presubmit2.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3a521233b2d7cd1be9c0db9787857529f4e7678",
+      "size": 394,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d3a521233b2d7cd1be9c0db9787857529f4e7678",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/QuantitativeKernelSurjectivity.presubmit2.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/RootBuild.prepublish.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4654349211200496e5f7579bb2273a5c13b6474",
+      "size": 560,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/b4654349211200496e5f7579bb2273a5c13b6474",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/RootBuild.prepublish.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/RootBuild.prepublish.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cd77226d39ae76f973aec72c6c39b4bec772fa76",
+      "size": 1910,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/cd77226d39ae76f973aec72c6c39b4bec772fa76",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/RootBuild.prepublish.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt01.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1e3aac65d061e6e4c47b1fbcf129de2ee89a433",
+      "size": 580,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/b1e3aac65d061e6e4c47b1fbcf129de2ee89a433",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt01.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt01.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d5133bb2a873af7ead6a7f3988d01775976ffee",
+      "size": 8602,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/3d5133bb2a873af7ead6a7f3988d01775976ffee",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt01.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt02.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc84aadc659a3ea331d19dcf899fdb9a6716aaae",
+      "size": 736,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/bc84aadc659a3ea331d19dcf899fdb9a6716aaae",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt02.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt02.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a8509e657c0affe64ab1c8d130440793a6079541",
+      "size": 6700,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/a8509e657c0affe64ab1c8d130440793a6079541",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt02.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt03.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d2dc10312c250b26c23ce7013977f281e2660bd",
+      "size": 736,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/9d2dc10312c250b26c23ce7013977f281e2660bd",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt03.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt03.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "08b990cc9311e95e0f121d45070000e1a038bd3b",
+      "size": 5302,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/08b990cc9311e95e0f121d45070000e1a038bd3b",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereCompressionPath.attempt03.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.presubmit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d057c53f4f9de1ea9bc1ecd2f8490f720f4cf18f",
+      "size": 799,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d057c53f4f9de1ea9bc1ecd2f8490f720f4cf18f",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereCompressionPath.presubmit.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereCompressionPath.presubmit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6db879e7681f3df4258ea2ff1d0f1cf9a18aa4af",
+      "size": 124,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/6db879e7681f3df4258ea2ff1d0f1cf9a18aa4af",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereCompressionPath.presubmit.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereEvaluation.attempt01.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb057cc1aa208a5a8670eee729bafa7e1bdcda41",
+      "size": 575,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/fb057cc1aa208a5a8670eee729bafa7e1bdcda41",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereEvaluation.attempt01.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereEvaluation.attempt01.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb8b2c502a6368df5c64a6a4a715908a670c9ee6",
+      "size": 5095,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/cb8b2c502a6368df5c64a6a4a715908a670c9ee6",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereEvaluation.attempt01.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereEvaluation.attempt02.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95ad2addc5acacfa074d257b2d95fd0ba9baed15",
+      "size": 575,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/95ad2addc5acacfa074d257b2d95fd0ba9baed15",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereEvaluation.attempt02.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereEvaluation.attempt02.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5066b5e6db8017f3a8516adf2921e11650e5e34",
+      "size": 2687,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c5066b5e6db8017f3a8516adf2921e11650e5e34",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereEvaluation.attempt02.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereEvaluation.presubmit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ee2e15cf1c777c7c4f59e60d70627f3c2dbb714",
+      "size": 789,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/4ee2e15cf1c777c7c4f59e60d70627f3c2dbb714",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereEvaluation.presubmit.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereEvaluation.presubmit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "107f4116e0935b6cc44f2ec2394095f58f8fa7e2",
+      "size": 932,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/107f4116e0935b6cc44f2ec2394095f58f8fa7e2",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereEvaluation.presubmit.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.attempt01.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab07a1443b10130246b2e9ee641b7f3892079411",
+      "size": 570,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/ab07a1443b10130246b2e9ee641b7f3892079411",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SpherePaths.attempt01.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.attempt01.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d327081991fbbd1cce39d738fcc3048fc646dcd4",
+      "size": 8602,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d327081991fbbd1cce39d738fcc3048fc646dcd4",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SpherePaths.attempt01.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.attempt02.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e55d63479fbc90bdcf1291627ba69524d7b8dd64",
+      "size": 716,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/e55d63479fbc90bdcf1291627ba69524d7b8dd64",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SpherePaths.attempt02.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.attempt02.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f47471c63af923ffc93a45ba30b855433fb374f3",
+      "size": 6700,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/f47471c63af923ffc93a45ba30b855433fb374f3",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SpherePaths.attempt02.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.attempt03.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78c866b0cfaf198b822fea5dad764ab68d05e0d7",
+      "size": 716,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/78c866b0cfaf198b822fea5dad764ab68d05e0d7",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SpherePaths.attempt03.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.attempt03.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c7a1cb4c147864f737f00ddf38b7bcdef60dabe",
+      "size": 5042,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/4c7a1cb4c147864f737f00ddf38b7bcdef60dabe",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SpherePaths.attempt03.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.presubmit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "938d56a9281a72cff7ef64c6368c0c85665a143e",
+      "size": 779,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/938d56a9281a72cff7ef64c6368c0c85665a143e",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SpherePaths.presubmit.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SpherePaths.presubmit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21993ead627380461fefbaf5f7c3f3a395a33b8f",
+      "size": 806,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/21993ead627380461fefbaf5f7c3f3a395a33b8f",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SpherePaths.presubmit.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereRankWindow.attempt01.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06ebbf249329032d520f10f20f395f590f5f2d8f",
+      "size": 726,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/06ebbf249329032d520f10f20f395f590f5f2d8f",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereRankWindow.attempt01.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereRankWindow.attempt01.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "719d81989a4861e76961c54f9d3023ce8625ecfa",
+      "size": 8956,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/719d81989a4861e76961c54f9d3023ce8625ecfa",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereRankWindow.attempt01.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereRankWindow.attempt02.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92c451518ea3147501a900ce9dc603292503fb0c",
+      "size": 726,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/92c451518ea3147501a900ce9dc603292503fb0c",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereRankWindow.attempt02.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereRankWindow.attempt02.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e63413969f6474e8aca6effb5ab4afbd770ec0c",
+      "size": 7322,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/3e63413969f6474e8aca6effb5ab4afbd770ec0c",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereRankWindow.attempt02.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereRankWindow.presubmit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32ef1d584445f0e8d4ea4250289913a43c67fe28",
+      "size": 789,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/32ef1d584445f0e8d4ea4250289913a43c67fe28",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereRankWindow.presubmit.json",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/SphereRankWindow.presubmit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f977f75c0e25f1851549d264c308c6c23d08e95",
+      "size": 843,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/5f977f75c0e25f1851549d264c308c6c23d08e95",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/SphereRankWindow.presubmit.log",
+      "copied": true
+    },
+    {
+      "path": "CriticalEmbedding/Stress/Verification/run_checks.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "432ecd1fbc7669c4430914aafc496e30e3ef0675",
+      "size": 3775,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/432ecd1fbc7669c4430914aafc496e30e3ef0675",
+      "source": "/workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/Verification/run_checks.py",
+      "copied": true
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+SHA256 433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44  /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DonorJets.lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Waiting for shared lock 2026-12-04T21:30:42.669613+00:00
+Acquired shared lock 2026-12-04T21:30:42.669677+00:00
+/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+import CriticalEmbedding.Installation.DonorJets
+#print axioms CriticalEmbedding.Installation.DonorJets.weighted_product_at
+#print axioms CriticalEmbedding.Installation.DonorJets.position
+#print axioms CriticalEmbedding.Installation.DonorJets.rowError
+#print axioms CriticalEmbedding.Installation.DonorJets.rowError_contDiffOn
+#print axioms CriticalEmbedding.Installation.DonorJets.dividedRowError
+#print axioms CriticalEmbedding.Installation.DonorJets.rowError_weighted_of_divided
+#print axioms CriticalEmbedding.Installation.DonorJets.single_charge_eq
+#print axioms CriticalEmbedding.Installation.DonorJets.physicalCharge
+#print axioms CriticalEmbedding.Installation.DonorJets.physicalCharge_eq
+#print axioms CriticalEmbedding.Installation.DonorJets.physicalCharge_weightedJets
+
+open scoped ContDiff
+open CriticalEmbedding.Installation CriticalEmbedding.Installation.DonorJets
+section
+variable {n N : ℕ} {ι : Type}
+local notation "D" => EuclideanSpace ℝ (Fin n)
+local notation "V" => EuclideanSpace ℝ (Fin N)
+
+example (s : Finset ι) (F : D → V) (U : ι → D → V) (a φ : ι → D → ℝ)
+    (μ C e : ℝ) (hμ : 0 < μ) (hC : 0 < C) (he : 0 ≤ e) (v w : D)
+    (J : ℕ) (r : {t : ℝ // 0 < t}) (O S : Set D) (hO : IsOpen O) (hSO : S ⊆ O)
+    (hF : ContDiffOn ℝ (J + 2 : ℕ) F O)
+    (hU : ∀ i ∈ s, DifferentiableOn ℝ (U i) O)
+    (ha : ∀ i ∈ s, DifferentiableOn ℝ (a i) O)
+    (hn : ∀ x ∈ O, ∀ i ∈ s, U i x ∈ (LinearMap.range (fderiv ℝ F x).toLinearMap)ᗮ)
+    (A B : ι → ℝ) (hB : ∀ i ∈ s, 0 ≤ B i)
+    (has : ∀ i ∈ s, ContDiffOn ℝ J (a i) O) (hus : ∀ i ∈ s, ContDiffOn ℝ J (U i) O)
+    (hφs : ∀ i ∈ s, ContDiffOn ℝ (J+1 : ℕ) (φ i) O)
+    (hAJ : ∀ i ∈ s, WeightedJetBound J r S (a i) (A i))
+    (hRJ : ∀ i ∈ s, WeightedJetBound J r S (dividedRowError F (U i) (φ i) μ C v w) (B i * e)) :
+    WeightedJetBound J r S (physicalCharge s F U a φ μ C v w)
+      (2^J * μ^2 * (∑ i ∈ s, A i * B i) * e / C) := by
+  apply physicalCharge_weightedJets s F U a φ μ C e hμ.le hC he v w J r O S hO hSO hF hU ha
+    hn A B hB has hus hφs hAJ
+  intro i hi
+  simpa only [mul_assoc] using rowError_weighted_of_divided J F (U i) (φ i) μ C hμ v w r O S hO
+    hSO hF (hus i hi) (hφs i hi) (fun x hx => hn x hx i hi) (B i * e) (hRJ i hi)
+end
+'CriticalEmbedding.Installation.DonorJets.weighted_product_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorJets.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorJets.rowError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorJets.rowError_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorJets.dividedRowError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorJets.rowError_weighted_of_divided' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorJets.single_charge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorJets.physicalCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorJets.physicalCharge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorJets.physicalCharge_weightedJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

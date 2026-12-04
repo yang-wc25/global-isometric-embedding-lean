@@ -1,0 +1,389 @@
+{
+  "source_base": "7c87af783eb40ece65e29c1cc7613d656a7ad982",
+  "paper_sha": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "theorem1_proved": false,
+  "public_entry_modified": false,
+  "proof_sources": [
+    {
+      "path": "CriticalEmbedding/Installation/ActualMetricHistory.lean",
+      "module": "CriticalEmbedding.Installation.ActualMetricHistory",
+      "source_blob": "5574632c331f76a01febb447eae7cb8ef551b2dc",
+      "source_sha256": "b1abe6a0fd19fe93afb4f39f87c09381b65630c8bb8fcf849852a800aed6ebc2",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.ActualMetricHistory.stageError_of_normal_step",
+        "CriticalEmbedding.Installation.ActualMetricHistory.normalized_original_residual",
+        "CriticalEmbedding.Installation.ActualMetricHistory.normalized_native_residual",
+        "CriticalEmbedding.Installation.ActualMetricHistory.normalized_native_residual_all_jets"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.ActualMetricHistory.stageError"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DonorJets.lean",
+      "module": "CriticalEmbedding.Installation.DonorJets",
+      "source_blob": "29e668e52f224b8ad4033e212ef099b828656be4",
+      "source_sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.DonorJets.weighted_product_at",
+        "CriticalEmbedding.Installation.DonorJets.rowError_contDiffOn",
+        "CriticalEmbedding.Installation.DonorJets.rowError_weighted_of_divided",
+        "CriticalEmbedding.Installation.DonorJets.single_charge_eq",
+        "CriticalEmbedding.Installation.DonorJets.physicalCharge_eq",
+        "CriticalEmbedding.Installation.DonorJets.physicalCharge_weightedJets"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.DonorJets.position",
+        "CriticalEmbedding.Installation.DonorJets.rowError",
+        "CriticalEmbedding.Installation.DonorJets.dividedRowError",
+        "CriticalEmbedding.Installation.DonorJets.physicalCharge"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/GlobalConsistency.lean",
+      "module": "CriticalEmbedding.Installation.GlobalConsistency",
+      "source_blob": "1b6bf1ff28cd06e87df741a263fad7651e89c02e",
+      "source_sha256": "edec3029a6c52aea5df06883cc7d1e870088c69bad7d7224066d9eb6e42b7933",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.GlobalConsistency.one_graph_all_native_charts",
+        "CriticalEmbedding.Installation.GlobalConsistency.independent_metrics_same_map",
+        "CriticalEmbedding.Installation.GlobalConsistency.original_residual_normal_step",
+        "CriticalEmbedding.Installation.GlobalConsistency.common_column_constant"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/I04ConsumerChecks.lean",
+      "module": "CriticalEmbedding.Installation.I04ConsumerChecks",
+      "source_blob": "9436dffe4ae07010d68d0304734c17bf3bdfafc6",
+      "source_sha256": "4ed2b0114a8d0eef055e271aaaf6f1f642ae09798a296ed3ab658c45969b0f37",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.I04ConsumerChecks.zero_stage_native_jets",
+        "CriticalEmbedding.Installation.I04ConsumerChecks.two_stage_native_jets"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeEllipticity.lean",
+      "module": "CriticalEmbedding.Installation.NativeEllipticity",
+      "source_blob": "4675460a61e6ab210b42e4a17aaab9b9bf0603a9",
+      "source_sha256": "ed763f1c8df5d5eed383f2d52c08f2fe4df5fa18236d26885e2caff09927eeff",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.NativeEllipticity.native_firstJets_of_original_residual",
+        "CriticalEmbedding.Installation.NativeEllipticity.original_residual_half_bound_of_debit",
+        "CriticalEmbedding.Installation.NativeEllipticity.exists_finite_native_firstJetClass",
+        "CriticalEmbedding.Installation.NativeEllipticity.exists_covering_native_firstJetClass"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeMetricBounds.lean",
+      "module": "CriticalEmbedding.Installation.NativeMetricBounds",
+      "source_blob": "f0d8cc24c358341583f28ab52aa6965e2243ab0c",
+      "source_sha256": "cf7f2d85759b1f752e90e70b7d74e0cc1ff36b681d0e154bf2807fc3901d2fc5",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.inverseChartDifferential_injective",
+        "CriticalEmbedding.Installation.continuousOn_native_metric_diagonal",
+        "CriticalEmbedding.Installation.exists_native_metric_bounds",
+        "CriticalEmbedding.Installation.exists_finite_native_metric_bounds"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.inverseChartDifferential"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeMetricCover.lean",
+      "module": "CriticalEmbedding.Installation.NativeMetricCover",
+      "source_blob": "cd7d61cd653e06aa5e2900aa0ee7c6f376f9909d",
+      "source_sha256": "6f00db44803aab7eacc627dcad8266398699464f9a8ab965eaf64df2484c9528",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.exists_covering_native_metric_bounds"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeNaturality.lean",
+      "module": "CriticalEmbedding.Installation.NativeNaturality",
+      "source_blob": "e4a484cb44d842410bfb50ae10bb39c7336c93c4",
+      "source_sha256": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.firstJetNormal_comp_surjective",
+        "CriticalEmbedding.Installation.transportRemainder_comp_surjective",
+        "CriticalEmbedding.Installation.chart_firstJetNormal_eq",
+        "CriticalEmbedding.Installation.native_firstJetNormal_eq",
+        "CriticalEmbedding.Installation.native_normalSpace_eq",
+        "CriticalEmbedding.Installation.nativeChartPolar_eq_global",
+        "CriticalEmbedding.Installation.nativeChartPolar_apply_normalEquiv",
+        "CriticalEmbedding.Installation.nativeChartPolar_eq_on_overlap"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.nativeChartPolar"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeResidualJets.lean",
+      "module": "CriticalEmbedding.Installation.NativeResidualJets",
+      "source_blob": "04e1609bd8762885ddbf7902c9fbc920ee5e878a",
+      "source_sha256": "7e002ce528e3a597ba96b4a9610f45097ce22979fa4c8fcd7e360d0e2cdf75d1",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.initialSlowDefectCoordinates_apply",
+        "CriticalEmbedding.Installation.initialSlowDefectCoordinates_eq_native_gram",
+        "CriticalEmbedding.Installation.contDiffOn_initialSlowDefectCoordinates",
+        "CriticalEmbedding.Installation.exists_finite_initialSlowDefect_radius"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.initialSlowDefectCoordinates"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeResidualNorm.lean",
+      "module": "CriticalEmbedding.Installation.NativeResidualNorm",
+      "source_blob": "2464c250cf9372a3b51fb829b91928cf21e4eff0",
+      "source_sha256": "8347fb8321ecb65f219d6554fd4782da5b212ee14c8d2a172d1be159c2d2cf43",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.norm_symmetric_bilinear_le_of_diagonal",
+        "CriticalEmbedding.Installation.initialSlowDefectCoordinates_norm_le",
+        "CriticalEmbedding.Installation.normalized_initialSlowDefectCoordinates_norm_le",
+        "CriticalEmbedding.Installation.exists_finite_initialSlowDefect_all_orders"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeShapeTransform.lean",
+      "module": "CriticalEmbedding.Installation.NativeShapeTransform",
+      "source_blob": "e0e82b29972b2467250b7a925808c89d2b90d0ef",
+      "source_sha256": "6d4cab7c5c32aaf82f81626808c7b2d7e2184f2d48886ca29fbf17957cd62468",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.native_hessian_apply",
+        "CriticalEmbedding.Installation.mvfderiv_native_chart_coordinates",
+        "CriticalEmbedding.Installation.nativeProjectedHessian_chart_tangents",
+        "CriticalEmbedding.Installation.nativeProjectedHessian_rescaled_tangents",
+        "CriticalEmbedding.Installation.nativeProjectedHessian_eq_on_overlap"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.nativeProjectedHessian"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/RadiusReserve.lean",
+      "module": "CriticalEmbedding.Installation.RadiusReserve",
+      "source_blob": "926bdadcb35235fe00c550d66c6708617d876fbd",
+      "source_sha256": "222f9882953097e3f9f0a5facd094e7dbd947320cc576b68e5ae499ac359a728",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.RadiusReserve.exists_radius_for_full_row"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ReserveInitialGraph.lean",
+      "module": "CriticalEmbedding.Installation.ReserveInitialGraph",
+      "source_blob": "50362cbca2f89bbbb4219bee83e4a63130286519",
+      "source_sha256": "b4dc7bdbfb395a7fb74c30bf493b6962ec950d0ca58eddee11452a1fdc49ab68",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.exists_initial_height_reserve",
+        "CriticalEmbedding.Installation.exists_reserved_singleWitness"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ShapeArray.lean",
+      "module": "CriticalEmbedding.Installation.ShapeArray",
+      "source_blob": "f6e53fb7ae6bef907511e1c8d54810c1e5eb6612",
+      "source_sha256": "3df245cffa404c080efb742e7f8f7e4bbecf30a2b85820b586ab680e740d864f",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.ShapeArray.pi_operator_bounds",
+        "CriticalEmbedding.Installation.ShapeArray.actualArray_apply",
+        "CriticalEmbedding.Installation.ShapeArray.actualArray_fderiv_apply",
+        "CriticalEmbedding.Installation.ShapeArray.exists_uniform_actualArray_operator_bound"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.ShapeArray.actualArray"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ShapeOperator.lean",
+      "module": "CriticalEmbedding.Installation.ShapeOperator",
+      "source_blob": "460c621b7dc14993fb30fd4610ea04883d4c54c4",
+      "source_sha256": "b3427171379a971b9fc9a48086faec9075f33545c96382e516de62b3072558c7",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.ShapeOperator.operator_bounds_of_entries",
+        "CriticalEmbedding.Installation.ShapeOperator.actualRow_apply",
+        "CriticalEmbedding.Installation.ShapeOperator.actualRow_eventuallyEq_responseRow",
+        "CriticalEmbedding.Installation.ShapeOperator.actualRow_fderiv_apply",
+        "CriticalEmbedding.Installation.ShapeOperator.actualRow_differentiableAt",
+        "CriticalEmbedding.Installation.ShapeOperator.exists_uniform_actualRow_operator_bound"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.ShapeOperator.RowForm",
+        "CriticalEmbedding.Installation.ShapeOperator.actualRow",
+        "CriticalEmbedding.Installation.ShapeOperator.responseRow"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ShapeResponse.lean",
+      "module": "CriticalEmbedding.Installation.ShapeResponse",
+      "source_blob": "7a17ee19ebf224cfc03a92d97366811fc6c2a068",
+      "source_sha256": "6b0166d3cc851af3d855b1234f14845b1f66739b3d7b108e718be2c53189043c",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.ShapeResponse.raw_jet_norms",
+        "CriticalEmbedding.Installation.ShapeResponse.transportedColumn_eq",
+        "CriticalEmbedding.Installation.ShapeResponse.dividedEntry_eventuallyEq",
+        "CriticalEmbedding.Installation.ShapeResponse.transportedColumn_eq_normal_isometry",
+        "CriticalEmbedding.Installation.ShapeResponse.exists_uniform_weighted_entry_bound",
+        "CriticalEmbedding.Installation.ShapeResponse.weighted_entry_fderiv_apply",
+        "CriticalEmbedding.Installation.ShapeResponse.exists_uniform_finite_row_bound"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.ShapeResponse.firstNorm",
+        "CriticalEmbedding.Installation.ShapeResponse.rawHessian",
+        "CriticalEmbedding.Installation.ShapeResponse.hessianVector",
+        "CriticalEmbedding.Installation.ShapeResponse.transportedColumn",
+        "CriticalEmbedding.Installation.ShapeResponse.dividedEntry"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/SmoothedArray.lean",
+      "module": "CriticalEmbedding.Installation.SmoothedArray",
+      "source_blob": "2c431015b145d94247c376d8b79057db5b236ed2",
+      "source_sha256": "286301316e2b467acfe15e0e90db1b3553a55201e0f5de210e1d7266db0be9e1",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.SmoothedArray.exists_uniform_smoothed_array_radius"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/SmoothedShape.lean",
+      "module": "CriticalEmbedding.Installation.SmoothedShape",
+      "source_blob": "3d8b0c66259f932a0800327324cd06c03d85aaff",
+      "source_sha256": "80eb603446644ae60121a739cd21308cce77b216dba8c70f35715ffd1a839ee0",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.SmoothedShape.actual_smoothing_raw_bounds",
+        "CriticalEmbedding.Installation.SmoothedShape.exists_moment_independent_row_radius"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialGraph.lean",
+      "module": "CriticalEmbedding.Installation.UniformInitialGraph",
+      "source_blob": "c762b77f8268a99589a39f5bc7a7ec21eb4b1536",
+      "source_sha256": "a0703b02eb8064e17b6a191ba270234423479f916676b8c64808820586ce46b7",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.exists_uniform_initial_heightGraph"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialJets.lean",
+      "module": "CriticalEmbedding.Installation.UniformInitialJets",
+      "source_blob": "e4863265c2b5e5219a27d8a35080ce4ce0eb341a",
+      "source_sha256": "b60165bd387d807a9f296f18570c4a745a7e5945925a301e38affef6256b6f29",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.exists_uniform_initial_heightGraph_all_orders"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialChartRadius.lean",
+      "module": "CriticalEmbedding.Installation.UniformInitialChartRadius",
+      "source_blob": "5fde0ea65a6d903959db00bd5402f90a7f5acf1c",
+      "source_sha256": "a6e45e9fd71d64ae09928c580d593d9a06eb282738f0a111c644dd7259299507",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.exists_uniform_chart_block_radius",
+        "CriticalEmbedding.Installation.exists_initialGraph_uniform_native_balls"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialNativeBalls.lean",
+      "module": "CriticalEmbedding.Installation.UniformInitialNativeBalls",
+      "source_blob": "562de1f2df115a620281c8e61eacb9dc819874f2",
+      "source_sha256": "204ae1b0d8fb35fa980ad69c5d9cfcc34b1a939a60473feddd36873ec5c0a087",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.exists_initialGraph_all_orders_on_native_balls"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeBallBounds.lean",
+      "module": "CriticalEmbedding.Installation.NativeBallBounds",
+      "source_blob": "c3b2a5945475335f5c04d5bfbede01e70846abbf",
+      "source_sha256": "11e5888a7fad09c522ecc478498265edb9971fc7d4f07c64a753b2fa1f44fb61",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.nativePosition_at_zero",
+        "CriticalEmbedding.Installation.nativePosition_lipschitzOn_closedBall",
+        "CriticalEmbedding.Installation.nativePosition_norm_le_on_closedBall",
+        "CriticalEmbedding.Installation.nativePosition_raw_C3_on_closedBall",
+        "CriticalEmbedding.Installation.weightedJetBound_three_nativePosition_closedBall"
+      ],
+      "public_data_declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DonorGramJets.lean",
+      "module": "CriticalEmbedding.Installation.DonorGramJets",
+      "source_blob": "97dee1bec7480f333c73b917f69c924e166e820c",
+      "source_sha256": "7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb",
+      "public_theorems": [
+        "CriticalEmbedding.Installation.DonorGramJets.donor_velocity_jets",
+        "CriticalEmbedding.Installation.DonorGramJets.gramOperator_pair",
+        "CriticalEmbedding.Installation.DonorGramJets.total_gram_ordered",
+        "CriticalEmbedding.Installation.DonorGramJets.total_gram_jets",
+        "CriticalEmbedding.Installation.DonorGramJets.total_metric_and_ordered_jets"
+      ],
+      "public_data_declarations": [
+        "CriticalEmbedding.Installation.DonorGramJets.nativeScale",
+        "CriticalEmbedding.Installation.DonorGramJets.totalPosition",
+        "CriticalEmbedding.Installation.DonorGramJets.gramOperator"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Installation/I04Checks.lean",
+      "module": "CriticalEmbedding.Installation.I04Checks",
+      "source_blob": "3e3052d8318b064d250513dc747e379da15f4301",
+      "source_sha256": "52c020d938c1596166713ea3d6b4256305403422739a2f6e9d325276aa75c376",
+      "public_theorems": [],
+      "public_data_declarations": []
+    }
+  ],
+  "theorem_count": 84,
+  "data_query_count": 21,
+  "validation_status": "All 30 prepublication commands passed; publication readback and postpublication checks have separate later receipts",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "prepublication_first_batch": {
+    "source_base": "a622548cff0adda5733df925d97b6291a23ecfad",
+    "proof_source_count": 22,
+    "command_count": 24,
+    "all_exit_zero": true,
+    "explicit_lake_jobs": 3911,
+    "default_lake_jobs": 2608,
+    "log": "logs/i04-prepublication.log",
+    "log_sha256": "02cf1df593038a2339a379b3c38b15f2ccdc6112394e4a7b675a49a0baa2bfda"
+  },
+  "prepublication_final_join": {
+    "source_base": "ef570d1f5bb2ca74c629aa33afaaa25e8b718094",
+    "proof_source_count": 25,
+    "checked_incremental_sources": [
+      "CriticalEmbedding/Installation/UniformInitialNativeBalls.lean",
+      "CriticalEmbedding/Installation/NativeBallBounds.lean",
+      "CriticalEmbedding/Installation/DonorGramJets.lean",
+      "CriticalEmbedding/Installation/I04Checks.lean"
+    ],
+    "command_count": 6,
+    "all_exit_zero": true,
+    "explicit_lake_jobs": 3914,
+    "default_lake_jobs": 2608,
+    "log": "logs/i04-prepublication-joined.log",
+    "log_sha256": "3cb6c425b063047865d0721103a3e6a6c906bbf116ba6321fa26a56dfd1211a9"
+  },
+  "axiom_audit": "logs/i04-combined-axiom-audit.json",
+  "prohibited_source_marker_count": 0,
+  "final_sync": {
+    "head": "7c87af783eb40ece65e29c1cc7613d656a7ad982",
+    "receipt": "logs/sync-main-7c87.json",
+    "changed_files": 195,
+    "existing_lean_changes": []
+  }
+}

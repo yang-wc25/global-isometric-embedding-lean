@@ -1,0 +1,77 @@
+Finite physical chart buffers and uniform prescribed metric constants on their exact chart images
+Source cover: Coefficients.Continuation.existsCoveringCompactChartBuffers (compact Hausdorff, actual material closure interiors), imported from the matching #4 source and olean. Global metric bounds: Installation.exists_finite_native_metric_bounds.
+Independent consumers check the literal inverse-chart tangent map at every physical point, and the empty index set of an actual empty zero-dimensional manifold.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Coefficients/Continuation/CompactChartBuffers.lean
+5c882dabd683fe0da1865fec1d29f837fe5989b6
+exit 0
+$ git hash-object CriticalEmbedding/Installation/NativeMetricBounds.lean
+f0d8cc24c358341583f28ab52aa6965e2243ab0c
+exit 0
+$ git hash-object CriticalEmbedding/Installation/NativeMetricCover.lean
+cd7d61cd653e06aa5e2900aa0ee7c6f376f9909d
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeMetricCover.olean CriticalEmbedding/Installation/NativeMetricCover.lean
+'CriticalEmbedding.Installation.exists_covering_native_metric_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.NativeMetricCover
+
+open Bundle Manifold Set
+open scoped ContDiff
+open CriticalEmbedding CriticalEmbedding.Installation
+
+#print axioms CriticalEmbedding.Coefficients.Continuation.existsCoveringCompactChartBuffers
+#print axioms CriticalEmbedding.Installation.exists_covering_native_metric_bounds
+
+example {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M] [CompactSpace M] [T2Space M]
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n) : M → Type _)) :
+    ∃ B > (0 : ℝ), ∃ a > (0 : ℝ), ∀ x : M, ∃ c : M,
+      let e := chartAt (E n) c
+      x ∈ e.source ∧ ∀ v : E n,
+        let D := (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E n) (e.symm : E n → M) (e x)).comp
+          (NormedSpace.fromTangentSpace (𝕜 := ℝ) (e x)).symm.toContinuousLinearMap
+        a ^ 2 * ‖v‖ ^ 2 ≤ g.inner (e.symm (e x)) (D v) (D v) ∧
+          g.inner (e.symm (e x)) (D v) (D v) ≤ B ^ 2 * ‖v‖ ^ 2 := by
+  obtain ⟨t, P, K, blocks, cover, B, hB, a, ha, bound⟩ := exists_covering_native_metric_bounds g
+  refine ⟨B, hB, a, ha, ?_⟩
+  intro x
+  obtain ⟨i, hx, hz⟩ := cover x
+  exact ⟨(i : M), (blocks i).2.1 (interior_subset hx),
+    bound i _ (interior_subset hz)⟩
+
+example {M : Type*} [TopologicalSpace M] [ChartedSpace (E 0) M]
+    [IsManifold 𝓘(ℝ, E 0) ∞ M] [CompactSpace M] [T2Space M] [IsEmpty M]
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ, E 0) ∞ (E 0) (TangentSpace 𝓘(ℝ, E 0) : M → Type _)) :
+    ∃ (t : Finset M) (P : t → Set M), t = ∅ ∧ (∀ i, IsCompact (P i)) ∧
+        ∀ x : M, ∃ i : t, x ∈ interior (P i) := by
+  obtain ⟨t, P, K, blocks, cover, _⟩ := exists_covering_native_metric_bounds g
+  refine ⟨t, P, ?_, fun i => (blocks i).1, fun x => ?_⟩
+  · ext x
+    exact isEmptyElim x
+  · obtain ⟨i, h, _⟩ := cover x
+    exact ⟨i, h⟩
+-- stdin ends
+'CriticalEmbedding.Coefficients.Continuation.existsCoveringCompactChartBuffers' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_covering_native_metric_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

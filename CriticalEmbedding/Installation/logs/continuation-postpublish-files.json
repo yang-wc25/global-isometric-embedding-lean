@@ -1,0 +1,229 @@
+{
+  "LEAN_PATH": "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "records": [
+    {
+      "module": "CriticalEmbedding.Installation.MetricDebit",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/MetricDebit.lean",
+      "source_blob": "241666df7ef2c01ec4cadd3d155e206ac304348a",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/MetricDebit.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/MetricDebit.lean"
+      ],
+      "exit": 0,
+      "seconds": 20.271
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeResidual",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeResidual.lean",
+      "source_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeResidual.lean"
+      ],
+      "exit": 0,
+      "seconds": 5.639
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeJets",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJets.lean",
+      "source_blob": "e08ffb67366489a5eec5ada8facee548b0c22b89",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeJets.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJets.lean"
+      ],
+      "exit": 0,
+      "seconds": 7.85
+    },
+    {
+      "module": "CriticalEmbedding.Installation.UniformMargins",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformMargins.lean",
+      "source_blob": "7d8ee88370eb268351262a23f4637fdd74438130",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformMargins.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformMargins.lean"
+      ],
+      "exit": 0,
+      "seconds": 5.574
+    },
+    {
+      "module": "CriticalEmbedding.Installation.PolarGap",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean",
+      "source_blob": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean"
+      ],
+      "exit": 0,
+      "seconds": 13.142
+    },
+    {
+      "module": "CriticalEmbedding.Installation.FirstJetClass",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FirstJetClass.lean",
+      "source_blob": "7244acf526f8129dfa3603b443edf4d9bdd30526",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FirstJetClass.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FirstJetClass.lean"
+      ],
+      "exit": 0,
+      "seconds": 6.068
+    },
+    {
+      "module": "CriticalEmbedding.Installation.H2SingleWitness",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/H2SingleWitness.lean",
+      "source_blob": "4485bfd1c284d0f4fcc3d5abd3828374bc57dafa",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/H2SingleWitness.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/H2SingleWitness.lean"
+      ],
+      "exit": 0,
+      "seconds": 14.846
+    },
+    {
+      "module": "CriticalEmbedding.Installation.DividedResponse",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DividedResponse.lean",
+      "source_blob": "159e4b7361cf0cb8e24f54d1ba4ebef670a98d3b",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/DividedResponse.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DividedResponse.lean"
+      ],
+      "exit": 0,
+      "seconds": 5.553
+    },
+    {
+      "module": "CriticalEmbedding.Installation.UniformPolar",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean",
+      "source_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean"
+      ],
+      "exit": 0,
+      "seconds": 18.797
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NormalResponse",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalResponse.lean",
+      "source_blob": "1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalResponse.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalResponse.lean"
+      ],
+      "exit": 0,
+      "seconds": 24.246
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NormalColumns",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalColumns.lean",
+      "source_blob": "acc9f89cddecd803f02e2881559a0f64262abcb5",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalColumns.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalColumns.lean"
+      ],
+      "exit": 0,
+      "seconds": 71.02
+    },
+    {
+      "module": "CriticalEmbedding.Installation.SlowRadius",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SlowRadius.lean",
+      "source_blob": "494d779ee883bc285db9ae3d899c67bb51f74345",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SlowRadius.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SlowRadius.lean"
+      ],
+      "exit": 0,
+      "seconds": 34.1
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NormalStrain",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalStrain.lean",
+      "source_blob": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalStrain.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalStrain.lean"
+      ],
+      "exit": 0,
+      "seconds": 18.222
+    },
+    {
+      "module": "CriticalEmbedding.Installation.ContinuationChecks",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ContinuationChecks.lean",
+      "source_blob": "66f764067be3cd3cc8ab702776195f50ee27cac5",
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/ContinuationChecks.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ContinuationChecks.lean"
+      ],
+      "exit": 0,
+      "seconds": 19.622
+    }
+  ]
+}

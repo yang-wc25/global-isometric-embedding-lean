@@ -1,0 +1,90 @@
+Native normal spaces and the old-to-new polar on overlaps
+Direct local inputs NativeResidual 780e21b19e9b278da7e7bb15555e6c6503db21dd and UniformPolar 4d3ba3fd12e532ac33cec943a949a066abe09da0.
+Fixed export source comparisons: GlobalEmbedding.Paper.normalSpace_eq_fixed_chart_range_orthogonal uses extChartAt. GlobalEmbedding.Continuation.actual_increment_normalSpace_eq_chart_range uses arbitrary maximal charts with source dimension m+1.
+The proof uses the actual inverse chart tangent equivalence, the native radius cancellation, and surjectivity for every n. The independent consumer specializes the overlap result to n=0.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Foundations/GlobalEmbedding/Paper/FixedChartNormalRange.lean src/Probes/Probes/ActualIncrementChartGeometry.lean
+100644 blob 05bfe95638563821358eb05b92ac1a71d5f8fae7	src/Foundations/GlobalEmbedding/Paper/FixedChartNormalRange.lean
+100644 blob 740659c49c0ebf761e04ac2b57de02941ad287c3	src/Probes/Probes/ActualIncrementChartGeometry.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/NativeNaturality.lean
+e4a484cb44d842410bfb50ae10bb39c7336c93c4
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.olean CriticalEmbedding/Installation/NativeNaturality.lean
+'CriticalEmbedding.Installation.firstJetNormal_comp_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.transportRemainder_comp_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.chart_firstJetNormal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.native_firstJetNormal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.native_normalSpace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.nativeChartPolar_eq_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.nativeChartPolar_apply_normalEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeChartPolar_eq_on_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.NativeNaturality
+
+open Bundle Manifold GlobalEmbedding.Paper GlobalEmbedding.NormalPolar
+open CriticalEmbedding CriticalEmbedding.Installation
+open scoped ContDiff
+
+#print axioms CriticalEmbedding.Installation.firstJetNormal_comp_surjective
+#print axioms CriticalEmbedding.Installation.transportRemainder_comp_surjective
+#print axioms CriticalEmbedding.Installation.chart_firstJetNormal_eq
+#print axioms CriticalEmbedding.Installation.native_firstJetNormal_eq
+#print axioms CriticalEmbedding.Installation.native_normalSpace_eq
+#print axioms CriticalEmbedding.Installation.nativeChartPolar_eq_global
+#print axioms CriticalEmbedding.Installation.nativeChartPolar_apply_normalEquiv
+#print axioms CriticalEmbedding.Installation.nativeChartPolar_eq_on_overlap
+
+example {N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E 0) M]
+    (F G : M → E N)
+    (hF : ContMDiff 𝓘(ℝ, E 0) 𝓘(ℝ, E N) ∞ F)
+    (hG : ContMDiff 𝓘(ℝ, E 0) 𝓘(ℝ, E N) ∞ G)
+    (e d : OpenPartialHomeomorph M (E 0))
+    (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E 0) ∞ M)
+    (hd : d ∈ IsManifold.maximalAtlas 𝓘(ℝ, E 0) ∞ M)
+    (c b : E 0) (s t : {a : ℝ // 0 < a}) (y w : E 0)
+    (hy : c + (s : ℝ) • y ∈ e.target) (hw : b + (t : ℝ) • w ∈ d.target)
+    (hx : e.symm (c + (s : ℝ) • y) = d.symm (b + (t : ℝ) • w)) :
+    nativeChartPolar F G e c s y = nativeChartPolar F G d b t w := by
+  exact nativeChartPolar_eq_on_overlap F G e d he hd c b s t y w hy hw hx
+    ((hF _).mdifferentiableAt (by simp)) ((hG _).mdifferentiableAt (by simp))
+-- stdin ends
+'CriticalEmbedding.Installation.firstJetNormal_comp_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.transportRemainder_comp_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.chart_firstJetNormal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.native_firstJetNormal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.native_normalSpace_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.nativeChartPolar_eq_global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.nativeChartPolar_apply_normalEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeChartPolar_eq_on_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

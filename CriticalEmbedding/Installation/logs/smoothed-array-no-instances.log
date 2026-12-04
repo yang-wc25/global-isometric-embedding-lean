@@ -1,0 +1,113 @@
+<stdin>:55:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Module ℝ (κ → ShapeOperator.RowForm Xn)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:55:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Module ℝ (κ → ShapeOperator.RowForm Xn)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:55:47: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (Xn →L[ℝ] κ → ShapeOperator.RowForm Xn)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+<stdin>:84:49: error: unsolved goals
+n : ℕ
+F : Type u_1
+inst✝³ : NormedAddCommGroup F
+inst✝² : InnerProductSpace ℝ F
+inst✝¹ : FiniteDimensional ℝ F
+ι : Type u_2
+s : Finset ι
+B a R : ℝ
+ha : 0 < a
+hR : 0 ≤ R
+K : ℝ
+hK : K > 0
+harray :
+  ∀ (κ : Type k) [inst : Fintype κ] (f u : Xn → F) (Ω : Set Xn),
+    IsOpen Ω →
+      ContDiffOn ℝ 3 f Ω →
+        ContDiffOn ℝ 3 u Ω →
+          ∀ x ∈ Ω,
+            fderiv ℝ f x ∈ firstJets B a →
+              ∀ (μ ρ : ℝ),
+                0 < μ →
+                  μ ≤ 1 →
+                    0 ≤ ρ →
+                      ρ ≤ 1 →
+                        ρ ≤ a / 6 →
+                          ‖rawHessian f x‖ ≤ R →
+                            ‖fderiv ℝ (rawHessian f) x‖ ≤ R →
+                              ‖fderiv ℝ u x‖ ≤ ρ →
+                                ‖rawHessian u x‖ ≤ ρ →
+                                  ‖fderiv ℝ (rawHessian u) x‖ ≤ ρ →
+                                    ∀ (ν : ι → Xn → F) (A : κ → ι → Xn → ℝ),
+                                      (∀ i ∈ s,
+                                          DifferentiableAt ℝ (ν i) x ∧
+                                            (∀ᶠ (y : Xn) in 𝓝 x, ν i y ∈ firstJetNormal (fderiv ℝ f y)) ∧
+                                              ‖ν i x‖ ≤ R ∧ ‖fderiv ℝ (ν i) x‖ ≤ R) →
+                                        (∀ (j : κ),
+                                            ∀ i ∈ s,
+                                              DifferentiableAt ℝ (A j i) x ∧ ‖A j i x‖ ≤ R ∧ ‖fderiv ℝ (A j i) x‖ ≤ R) →
+                                          DifferentiableAt ℝ (actualArray s f u μ ν A) x ∧
+                                            ‖actualArray s f u μ ν A x‖ ≤ K * ρ ∧
+                                              ‖fderiv ℝ (actualArray s f u μ ν A) x‖ ≤ K * ρ ∧
+                                                firstNorm (actualArray s f u μ ν A) x ≤ 2 * K * ρ
+ε : ℝ
+hε : ε > 0
+r : ℝ := min (1 / 2) (min (a / 12) (ε / (8 * K)))
+hr : 0 < r
+hr1 : 2 * r ≤ 1
+hra : 2 * r ≤ a / 6
+hrε : 4 * K * r < ε
+κ : Type k
+inst✝ : Fintype κ
+moment : ℕ
+b : ℝ
+hb : 0 < b
+f u : Xn → F
+U V : Set Xn
+hU : IsOpen U
+hV : IsOpen V
+hf : ContDiffOn ℝ 3 f U
+hu : ContDiffOn ℝ ∞ u V
+hbuf : ∀ x ∈ U, ∀ y ∈ tsupport (smoothingKernel n moment), x - b • y ∈ V
+hsource : ∀ j ≤ 3, ∀ z ∈ V, ‖iteratedFDeriv ℝ j u z‖ ≤ r
+x : Xn
+hx : x ∈ U
+hfx : fderiv ℝ f x ∈ firstJets B a
+hF₂ : ‖iteratedFDeriv ℝ 2 f x‖ ≤ R
+hF₃ : ‖iteratedFDeriv ℝ 3 f x‖ ≤ R
+μ : ℝ
+hμ : 0 < μ
+hμ1 : μ ≤ 1
+ν : ι → Xn → F
+A : κ → ι → Xn → ℝ
+hcols :
+  ∀ i ∈ s,
+    DifferentiableAt ℝ (ν i) x ∧
+      (∀ᶠ (y : Xn) in 𝓝 x, ν i y ∈ firstJetNormal (fderiv ℝ f y)) ∧ ‖ν i x‖ ≤ R ∧ ‖fderiv ℝ (ν i) x‖ ≤ R
+hmult : ∀ (j : κ), ∀ i ∈ s, DifferentiableAt ℝ (A j i) x ∧ ‖A j i x‖ ≤ R ∧ ‖fderiv ℝ (A j i) x‖ ≤ R
+W : Xn → F := nativeConvolution volume (smoothingKernel n moment) b u
+T : Xn → κ → ShapeOperator.RowForm Xn := actualArray s f W μ ν A
+hW : ContDiffOn ℝ 3 (nativeConvolution volume (smoothingKernel n moment) b u) U
+hj :
+  ∀ x ∈ U,
+    ‖fderiv ℝ (nativeConvolution volume (smoothingKernel n moment) b u) x‖ ≤ 2 * r ∧
+      ‖iteratedFDeriv ℝ 2 (nativeConvolution volume (smoothingKernel n moment) b u) x‖ ≤ 2 * r ∧
+        ‖iteratedFDeriv ℝ 3 (nativeConvolution volume (smoothingKernel n moment) b u) x‖ ≤ 2 * r
+hW₁ : ‖fderiv ℝ (nativeConvolution volume (smoothingKernel n moment) b u) x‖ ≤ 2 * r
+hW₂ : ‖iteratedFDeriv ℝ 2 (nativeConvolution volume (smoothingKernel n moment) b u) x‖ ≤ 2 * r
+hW₃ : ‖iteratedFDeriv ℝ 3 (nativeConvolution volume (smoothingKernel n moment) b u) x‖ ≤ 2 * r
+hd : DifferentiableAt ℝ (actualArray s f W μ ν A) x
+h₀ : ‖actualArray s f W μ ν A x‖ ≤ K * (2 * r)
+h₁ : ‖fderiv ℝ (actualArray s f W μ ν A) x‖ ≤ K * (2 * r)
+h₀₁ : firstNorm (actualArray s f W μ ν A) x ≤ 2 * K * (2 * r)
+h₀₁' : firstNorm T x ≤ 4 * K * r
+⊢ K * r * 2 = ?m.894

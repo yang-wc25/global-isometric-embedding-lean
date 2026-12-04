@@ -1,0 +1,34 @@
+2026-12-04 21:41:25.298896+00:00 waiting
+2026-12-04 21:43:12.572406+00:00 acquired
+source ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '-o', '/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformInitialChartRadius.olean', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformInitialChartRadius.lean'] source-sha256=bab019d0a85d608bf00562d5062551791a708881bff1d7c1137a5e3e305fe647
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformInitialChartRadius.lean:63:62: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+'CriticalEmbedding.Installation.exists_uniform_chart_block_radius' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_initialGraph_uniform_native_balls' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+source EXIT 1
+2026-12-04 21:43:34.308080+00:00 waiting
+2026-12-04 21:43:34.308148+00:00 acquired
+source ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '-o', '/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformInitialChartRadius.olean', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformInitialChartRadius.lean'] source-sha256=a6e45e9fd71d64ae09928c580d593d9a06eb282738f0a111c644dd7259299507
+'CriticalEmbedding.Installation.exists_uniform_chart_block_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_initialGraph_uniform_native_balls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+source EXIT 0
+independent-import ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin'] source-sha256=a6e45e9fd71d64ae09928c580d593d9a06eb282738f0a111c644dd7259299507
+'CriticalEmbedding.Installation.exists_uniform_chart_block_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_initialGraph_uniform_native_balls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-import EXIT 0

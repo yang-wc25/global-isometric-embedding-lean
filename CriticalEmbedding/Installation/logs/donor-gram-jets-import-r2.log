@@ -1,0 +1,77 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SHA256 7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DonorGramJets.lean
+SHA256 94c0f3017323f3a9f85218ecac54a17b3f675af1b42417a0b060a898fb838a23 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean"]
+'CriticalEmbedding.Installation.DonorGramJets.nativeScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.donor_velocity_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.totalPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.gramOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.gramOperator_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.total_gram_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.total_gram_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.total_metric_and_ordered_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean:23:39: error: unsolved goals
+x v : E
+hv : ‖v‖ = 1
+⊢ 2 * (2 * ‖(fderiv ℝ (position (fun y => y) (fun x => 1) 2 1) x) v‖ ^ 2) = 4
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean:28:8: error: This simp argument is unused:
+  position
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Fin.sum_univ_two, real_inner_self_eq_norm_sq, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean:28:18: error: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [position, real_inner_self_eq_norm_sq, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean:28:36: error: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [position, Fin.sum_univ_two, hv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean:28:64: error: This simp argument is unused:
+  hv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [position, Fin.sum_univ_two, real_inner_self_eq_norm_sq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean:34:39: error: unsolved goals
+x v : E
+hv : ‖v‖ = 1
+z : EuclideanSpace ℝ (Fin 2)
+hz : ‖z‖ = 1
+L : E →L[ℝ] EuclideanSpace ℝ (Fin 2) := ((innerSL ℝ) v).smulRight z
+hp : position (fun x => z) (fun y => inner ℝ v y) 2 1 = ⇑L
+⊢ 2 * 2 = 4
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean:43:25: error: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp, L.fderiv, L, real_inner_self_eq_norm_sq, hv, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean:43:43: error: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp, L.fderiv, L, Fin.sum_univ_two, hv, hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+exit 1

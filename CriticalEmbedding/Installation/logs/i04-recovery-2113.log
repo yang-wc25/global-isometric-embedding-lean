@@ -1,0 +1,69 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.ReserveInitialGraph", "CriticalEmbedding.Installation.ActualMetricHistory", "CriticalEmbedding.Installation.NativeEllipticity", "CriticalEmbedding.Installation.SmoothedShape"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "CriticalEmbedding.Installation.ReserveInitialGraph", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ReserveInitialGraph.lean", "source_blob": "fdd1bffe8c092228b0002e7f2583c23620dda777", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/ReserveInitialGraph.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ReserveInitialGraph.lean"], "exit": 0, "seconds": 10.577}
+'CriticalEmbedding.Installation.exists_initial_height_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_reserved_singleWitness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.ActualMetricHistory", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ActualMetricHistory.lean", "source_blob": "549e1261cc062a5417130d721eff0799af8b9ba0", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/ActualMetricHistory.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ActualMetricHistory.lean"], "exit": 1, "seconds": 3.806}
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ActualMetricHistory.lean:31:13: error(lean.unknownIdentifier): Unknown identifier `Phase1.CovariantTwoTensorField`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ActualMetricHistory.lean:40:13: error(lean.unknownIdentifier): Unknown identifier `Phase1.CovariantTwoTensorField`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ActualMetricHistory.lean:59:9: error(lean.unknownIdentifier): Unknown identifier `Reference.Draft.Metric`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ActualMetricHistory.lean:60:13: error(lean.unknownIdentifier): Unknown identifier `Phase1.CovariantTwoTensorField`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ActualMetricHistory.lean:87:9: error(lean.unknownIdentifier): Unknown identifier `Reference.Draft.Metric`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ActualMetricHistory.lean:88:13: error(lean.unknownIdentifier): Unknown identifier `Phase1.CovariantTwoTensorField`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ActualMetricHistory.lean:102:57: error: unsolved goals
+n : ℕ
+M : Type u_1
+inst✝² : TopologicalSpace M
+inst✝¹ : ChartedSpace (E n) M
+inst✝ : IsManifold 𝓘(ℝ, E n) ∞ M
+g : sorry
+F : ℕ → M → E (criticalDim n)
+H : ℕ → sorry
+slope : ℕ → ℝ
+m : ℕ
+μ : ℝ
+hμ : 0 < μ
+hs : ∀ i < m, 0 < slope i
+hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ (F m)
+e : OpenPartialHomeomorph M (E n)
+he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M
+c : E n
+s : { r // 0 < r }
+y : E n
+hy : c + ↑s • y ∈ e.target
+v w : E n
+⊢ (sorry -
+        inner ℝ ((fderiv ℝ (nativePosition (F m ∘ ↑e.symm) c s) y) v)
+          ((fderiv ℝ (nativePosition (F m ∘ ↑e.symm) c s) y) w)) /
+      μ ^ 2 =
+    (((originalResidual sorry (F 0) (↑e.symm (c + ↑s • y)))
+              ((mfderiv% ↑e.symm (c + ↑s • y) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • y)).symm) v))
+            ((mfderiv% ↑e.symm (c + ↑s • y) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • y)).symm) w) -
+          ∑ i ∈ Finset.range m, sorry) /
+        μ ^ 2 -
+      ∑ i ∈ Finset.range m,
+        (slope i / μ) ^ 2 *
+          ((stageError F H slope i (↑e.symm (c + ↑s • y)))
+              ((mfderiv% ↑e.symm (c + ↑s • y) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • y)).symm) v))
+            ((mfderiv% ↑e.symm (c + ↑s • y) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • y)).symm) w)
+'CriticalEmbedding.Installation.ActualMetricHistory.stageError_of_normal_step' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ActualMetricHistory.normalized_original_residual' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ActualMetricHistory.normalized_native_residual' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+

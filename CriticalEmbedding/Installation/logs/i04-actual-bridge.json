@@ -1,0 +1,200 @@
+{
+  "LEAN_PATH": "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "records": [
+    {
+      "module": "CriticalEmbedding.Installation.ActualMetricHistory",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ActualMetricHistory.lean",
+      "source_blob": "db0d960201aa64e4cfcce55223cc4be087366917",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/ActualMetricHistory.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ActualMetricHistory.lean"
+      ],
+      "exit": 0,
+      "seconds": 6.387
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeEllipticity",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeEllipticity.lean",
+      "source_blob": "964960a5c5960f53bcacad901c7b5f459ba8db3b",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeEllipticity.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeEllipticity.lean"
+      ],
+      "exit": 1,
+      "seconds": 4.491
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Checks.NearUnitMoments",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Checks/NearUnitMoments.lean",
+      "source_blob": "212142334112e619a24ca67db5de2d1d6350b266",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Checks/NearUnitMoments.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Checks/NearUnitMoments.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.057
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Checks.WeightedKernel",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Checks/WeightedKernel.lean",
+      "source_blob": "c2cd1a3ba38fc148712057ee75f435f0f7401634",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Checks/WeightedKernel.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Checks/WeightedKernel.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.081
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Checks.UniformMomentKernel",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Checks/UniformMomentKernel.lean",
+      "source_blob": "b591434ee89436f3405e4685274aa6ac85089f4d",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Checks/UniformMomentKernel.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Checks/UniformMomentKernel.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.484
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.MomentCancellation",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Smoothing/MomentCancellation.lean",
+      "source_blob": "1c46681f1521cb5f0d5fcd27f1f6fc63d02cff1c",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/MomentCancellation.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Smoothing/MomentCancellation.lean"
+      ],
+      "exit": 0,
+      "seconds": 6.345
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.KernelScaling",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Smoothing/KernelScaling.lean",
+      "source_blob": "e7f0cdf421fc25d4b55c47721c46f17335fde4ad",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/KernelScaling.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Smoothing/KernelScaling.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.416
+    },
+    {
+      "module": "GlobalEmbedding.Offline.LocalKernelGain",
+      "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/LocalKernelGain.lean",
+      "source_blob": "abd142489413d8310f3a10ac52e2b50c6182cfc5",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/LocalKernelGain.olean",
+        "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/LocalKernelGain.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.593
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.ConvolutionBounds",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean",
+      "source_blob": "35daf452174ac0e1fe7da414c207c703fee0de4d",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean"
+      ],
+      "exit": 0,
+      "seconds": 5.26
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.Approximation",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Smoothing/Approximation.lean",
+      "source_blob": "b124b14420a515b2d8fe609a4c5d61460ca220de",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/Approximation.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Smoothing/Approximation.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.099
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.UnifiedEstimates",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.lean",
+      "source_blob": "a211f33403ee607113f25eed089e37b11b353d5a",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.556
+    },
+    {
+      "module": "CriticalEmbedding.Installation.SmoothedShape",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SmoothedShape.lean",
+      "source_blob": "3d8b0c66259f932a0800327324cd06c03d85aaff",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SmoothedShape.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SmoothedShape.lean"
+      ],
+      "exit": 0,
+      "seconds": 6.431
+    }
+  ]
+}

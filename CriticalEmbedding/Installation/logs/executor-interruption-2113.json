@@ -1,0 +1,17 @@
+{
+  "observed_at_utc": "2026-12-04T21:13:56.265140+00:00",
+  "event": "Executor command-session inventory became empty; all four write_stdin calls returned Unknown process id. No success is inferred from the unfinished invocations.",
+  "unknown_session_ids": [
+    78641,
+    65296,
+    81257,
+    79312
+  ],
+  "source_sha256": {
+    "ReserveInitialGraph": "35963c7b2253c9f1d61b201a78bfb43d7b2dc475ebfe15c438f60c55f4413181",
+    "ActualMetricHistory": "69e587ed3dc64d019cd2ffeadb37ec9851ba52040d020bda9f5a6bcdc13da40a",
+    "NativeEllipticity": "1d46d1ea6a24b4aa125f847061356e373966e4bd9bb6f062b4d47e8fed895018",
+    "SmoothedShape": "80eb603446644ae60121a739cd21308cce77b216dba8c70f35715ffd1a839ee0"
+  },
+  "compile_lock_available_at_probe": true
+}

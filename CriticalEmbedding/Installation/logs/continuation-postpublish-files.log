@@ -1,0 +1,306 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.MetricDebit", "CriticalEmbedding.Installation.NativeResidual", "CriticalEmbedding.Installation.NativeJets", "CriticalEmbedding.Installation.UniformMargins", "CriticalEmbedding.Installation.PolarGap", "CriticalEmbedding.Installation.FirstJetClass", "CriticalEmbedding.Installation.H2SingleWitness", "CriticalEmbedding.Installation.DividedResponse", "CriticalEmbedding.Installation.UniformPolar", "CriticalEmbedding.Installation.NormalResponse", "CriticalEmbedding.Installation.NormalColumns", "CriticalEmbedding.Installation.SlowRadius", "CriticalEmbedding.Installation.NormalStrain", "CriticalEmbedding.Installation.ContinuationChecks"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "CriticalEmbedding.Installation.MetricDebit", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/MetricDebit.lean", "source_blob": "241666df7ef2c01ec4cadd3d155e206ac304348a", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/MetricDebit.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/MetricDebit.lean"], "exit": 0, "seconds": 20.271}
+
+
+{"module": "CriticalEmbedding.Installation.NativeResidual", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeResidual.lean", "source_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeResidual.lean"], "exit": 0, "seconds": 5.639}
+'CriticalEmbedding.Installation.fderiv_nativePosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.native_inducedMetric_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.native_originalResidual_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.NativeJets", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJets.lean", "source_blob": "e08ffb67366489a5eec5ada8facee548b0c22b89", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeJets.lean"], "exit": 0, "seconds": 7.85}
+'CriticalEmbedding.Installation.iteratedFDeriv_nativePosition_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.weightedJetBound_nativePosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_chart_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_weightedJetBound_native_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.UniformMargins", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformMargins.lean", "source_blob": "7d8ee88370eb268351262a23f4637fdd74438130", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformMargins.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformMargins.lean"], "exit": 0, "seconds": 5.574}
+'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve_of_drift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.PolarGap", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean", "source_blob": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean"], "exit": 0, "seconds": 13.142}
+'CriticalEmbedding.Installation.PolarGap.perturbed_frame_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.normal_projection_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.forward_polar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.exists_normal_transport_divided_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.FirstJetClass", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FirstJetClass.lean", "source_blob": "7244acf526f8129dfa3603b443edf4d9bdd30526", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FirstJetClass.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FirstJetClass.lean"], "exit": 0, "seconds": 6.068}
+'CriticalEmbedding.Installation.FirstJetClass.isClosed_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.mem_firstJets_of_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.isCompact_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.isCompact_recordGuard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.normalProjection_lipschitzOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.H2SingleWitness", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/H2SingleWitness.lean", "source_blob": "4485bfd1c284d0f4fcc3d5abd3828374bc57dafa", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/H2SingleWitness.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/H2SingleWitness.lean"], "exit": 0, "seconds": 14.846}
+
+
+{"module": "CriticalEmbedding.Installation.DividedResponse", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DividedResponse.lean", "source_blob": "159e4b7361cf0cb8e24f54d1ba4ebef670a98d3b", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/DividedResponse.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DividedResponse.lean"], "exit": 0, "seconds": 5.553}
+'CriticalEmbedding.Installation.DividedResponse.norm_and_fderiv_dividedResponse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.UniformPolar", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean", "source_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean"], "exit": 0, "seconds": 18.797}
+'CriticalEmbedding.Installation.UniformPolar.injective_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.NormalResponse", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalResponse.lean", "source_blob": "1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalResponse.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalResponse.lean"], "exit": 0, "seconds": 24.246}
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_frame_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.actualNormalResponse_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_actual_normal_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.NormalColumns", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalColumns.lean", "source_blob": "acc9f89cddecd803f02e2881559a0f64262abcb5", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalColumns.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalColumns.lean"], "exit": 0, "seconds": 71.02}
+'CriticalEmbedding.Installation.NormalColumns.moving_column_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eq_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalColumns.exists_uniform_actual_column_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.SlowRadius", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SlowRadius.lean", "source_blob": "494d779ee883bc285db9ae3d899c67bb51f74345", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SlowRadius.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SlowRadius.lean"], "exit": 0, "seconds": 34.1}
+'CriticalEmbedding.Installation.exists_native_slow_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_native_slow_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.contDiffOn_slow_chart_metric_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.slow_chart_metric_defect_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.NormalStrain", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalStrain.lean", "source_blob": "2eb28d55251017c8916909a13f93a99f0f0e5f41", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalStrain.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalStrain.lean"], "exit": 0, "seconds": 18.222}
+
+
+{"module": "CriticalEmbedding.Installation.ContinuationChecks", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ContinuationChecks.lean", "source_blob": "66f764067be3cd3cc8ab702776195f50ee27cac5", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/ContinuationChecks.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ContinuationChecks.lean"], "exit": 0, "seconds": 19.622}
+'CriticalEmbedding.Installation.metricSubDebit_inner_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.metricSubDebit_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.metricSubDebit_relative_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.originalResidual_eq_debit_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.fderiv_nativePosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.native_inducedMetric_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.native_originalResidual_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.iteratedFDeriv_nativePosition_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.weightedJetBound_nativePosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_chart_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_weightedJetBound_native_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve_of_drift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.perturbed_frame_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.normal_projection_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.forward_polar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.exists_normal_transport_divided_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.isClosed_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.mem_firstJets_of_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.isCompact_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.isCompact_recordGuard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.normalProjection_lipschitzOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.horizontalWitness_for_debit_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_originalResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_mfderiv_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph_height_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph_heightMargins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph_singleWitness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DividedResponse.norm_and_fderiv_dividedResponse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.injective_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_frame_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.actualNormalResponse_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_actual_normal_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalColumns.moving_column_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eq_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalColumns.exists_uniform_actual_column_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_slow_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_native_slow_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.contDiffOn_slow_chart_metric_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.slow_chart_metric_defect_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.normal_pairing_fderiv_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.mixed_terms_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_firstVariation_projected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_projected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_trueSecondForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_modulated_normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.donor_increment_with_row_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_finite_normal_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.inducedMetric_increment_trueSecondForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.metricSubDebit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+

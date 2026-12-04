@@ -1,0 +1,23 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SHA256 7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DonorGramJets.lean
+SHA256 1143b4ba500478d193a57e82716ba8c292bf2dfc5b4414575fa2d711df002ad1 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean"]
+'CriticalEmbedding.Installation.DonorGramJets.nativeScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.donor_velocity_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.totalPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.gramOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.gramOperator_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.total_gram_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.total_gram_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.total_metric_and_ordered_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

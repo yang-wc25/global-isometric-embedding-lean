@@ -1,0 +1,21 @@
+Control-plane interruption at 21:13 UTC; session 32978 returned Unknown process id. Old receipt contains no exit status.
+2026-12-04T21:21:58.489090+00:00 waiting for shared source/lean-compile.lock
+2026-12-04T21:22:05.694322+00:00 acquired shared lock; Lean 4.35.0, LEAN_NUM_THREADS=1
+2026-12-04T21:22:05.696454+00:00 Replay $ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+'CriticalEmbedding.Installation.ShapeRowAudit.exists_radius_for_full_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Replay EXIT 0
+SHA-256 222f9882953097e3f9f0a5facd094e7dbd947320cc576b68e5ae499ac359a728 CriticalEmbedding/Installation/RadiusReserve.lean
+2026-12-04T21:22:11.926322+00:00 Compile $ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/Installation/RadiusReserve.olean CriticalEmbedding/Installation/RadiusReserve.lean
+'CriticalEmbedding.Installation.RadiusReserve.exists_radius_for_full_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compile EXIT 0
+import CriticalEmbedding.Installation.RadiusReserve
+#print axioms CriticalEmbedding.Installation.RadiusReserve.exists_radius_for_full_row
+2026-12-04T21:22:16.616353+00:00 Fresh import $ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+'CriticalEmbedding.Installation.RadiusReserve.exists_radius_for_full_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Fresh import EXIT 0

@@ -1,0 +1,44 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SHA256 7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DonorGramJets.lean
+SHA256 3bcb09d0e89ec4092f5c90179c3ef4f653b37c0695b20240eeacd658f01f1042 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean"]
+'CriticalEmbedding.Installation.DonorGramJets.nativeScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.donor_velocity_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.totalPosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.gramOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.gramOperator_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.total_gram_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.total_gram_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DonorGramJets.total_metric_and_ordered_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean:24:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  coordinateGram (totalPosition ?m.36 (fun x x_1 => ?m.59 x) (fun x => id) ?m.39 ?m.40) ?m.70 ?m.42 ?m.43
+in the target expression
+  coordinateGram (totalPosition Finset.univ (fun x x_1 => 1) (fun x y => y) 2 1) x v v = 4
+
+x v : E
+hv : ‖v‖ = 1
+⊢ coordinateGram (totalPosition Finset.univ (fun x x_1 => 1) (fun x y => y) 2 1) x v v = 4
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/donor-gram-jets-consumer.lean:37:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  coordinateGram (totalPosition ?m.91 (fun x => ⇑((innerSL ℝ) v)) (fun x x_1 => ?m.133 x) ?m.94 ?m.95) ?m.134 ?m.97
+    ?m.98
+in the target expression
+  coordinateGram (totalPosition Finset.univ (fun x y => inner ℝ v y) (fun x x_1 => z) 2 1) x v v = 4
+
+x v : E
+hv : ‖v‖ = 1
+z : EuclideanSpace ℝ (Fin 2)
+hz : ‖z‖ = 1
+L : E →L[ℝ] EuclideanSpace ℝ (Fin 2) := ((innerSL ℝ) v).smulRight z
+hp : position (fun x => z) (fun y => inner ℝ v y) 2 1 = ⇑L
+⊢ coordinateGram (totalPosition Finset.univ (fun x y => inner ℝ v y) (fun x x_1 => z) 2 1) x v v = 4
+exit 1

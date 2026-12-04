@@ -1,0 +1,104 @@
+Compact bounds for the prescribed metric on the actual inverse-chart tangent map
+Reference/MetricReserve.lean blob 81ee08351a824f6ddd8560ce6438ad4c61de2ab9 provides relative bounds between global tensors or immersion metrics. The chart comparison uses the exact ChartTensorFrames backwardChartFrame and maximalTensorCoordinates_contDiffOn applied directly to g.contMDiff. All three chart modules have matching Git blobs, toolchain and manifests in the shared #9 cache.
+Fixed export compact_positive_operator_lower_bound uses a field of Euclidean operators; here the unit-sphere quadratic evaluation comes directly from the metric on varying tangent fibers.
+Independent consumers use the literal inverse chart differential, a zero-dimensional model with empty chart index, and an actual singleton block in dimension zero.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Foundations/GlobalEmbedding/Paper/MatrixCompactPositiveOperatorBound.lean
+100644 blob b9d10b40ddc67c113d1c9086b59657a3b1e65e50	src/Foundations/GlobalEmbedding/Paper/MatrixCompactPositiveOperatorBound.lean
+exit 0
+$ git hash-object CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean
+30ca4ee65303de9cf1db071320867e4a7b631e77
+exit 0
+$ git hash-object CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean
+1d523af30e082e00e969081f0b69bf6b0a897260
+exit 0
+$ git hash-object CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean
+be5b5404143df24f0f768ecc89c03dae6772f500
+exit 0
+$ git hash-object CriticalEmbedding/Installation/NativeMetricBounds.lean
+f0d8cc24c358341583f28ab52aa6965e2243ab0c
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeMetricBounds.olean CriticalEmbedding/Installation/NativeMetricBounds.lean
+'CriticalEmbedding.Installation.inverseChartDifferential_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.continuousOn_native_metric_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_metric_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_native_metric_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.NativeMetricBounds
+
+open Bundle Manifold Set
+open scoped ContDiff
+open CriticalEmbedding CriticalEmbedding.Installation
+
+#print axioms CriticalEmbedding.Installation.inverseChartDifferential_injective
+#print axioms CriticalEmbedding.Installation.continuousOn_native_metric_diagonal
+#print axioms CriticalEmbedding.Installation.exists_native_metric_bounds
+#print axioms CriticalEmbedding.Installation.exists_finite_native_metric_bounds
+
+example {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n) : M → Type _))
+    (e : OpenPartialHomeomorph M (E n)) (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (K : Set (E n)) (hK : IsCompact K) (hKe : K ⊆ e.target) :
+    ∃ B > (0 : ℝ), ∃ a > (0 : ℝ), ∀ z ∈ K, ∀ v : E n,
+      let D := (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E n) (e.symm : E n → M) z).comp
+        (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).symm.toContinuousLinearMap
+      a ^ 2 * ‖v‖ ^ 2 ≤ g.inner (e.symm z) (D v) (D v) ∧
+        g.inner (e.symm z) (D v) (D v) ≤ B ^ 2 * ‖v‖ ^ 2 :=
+  exists_native_metric_bounds g e he K hK hKe
+
+example {M : Type*} [TopologicalSpace M] [ChartedSpace (E 0) M]
+    [IsManifold 𝓘(ℝ, E 0) ∞ M]
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ, E 0) ∞ (E 0) (TangentSpace 𝓘(ℝ, E 0) : M → Type _))
+    (e : Fin 0 → OpenPartialHomeomorph M (E 0)) :
+    ∃ B > (0 : ℝ), ∃ a > (0 : ℝ), ∀ i : Fin 0, ∀ z ∈ (∅ : Set (E 0)), ∀ v : E 0,
+      let D := inverseChartDifferential (e i) z
+      a ^ 2 * ‖v‖ ^ 2 ≤ g.inner ((e i).symm z) (D v) (D v) ∧
+        g.inner ((e i).symm z) (D v) (D v) ≤ B ^ 2 * ‖v‖ ^ 2 :=
+  exists_finite_native_metric_bounds g e (fun i => Fin.elim0 i) (fun _ => ∅)
+    (fun _ => isCompact_empty) (fun _ => empty_subset _)
+
+example {M : Type*} [TopologicalSpace M] [ChartedSpace (E 0) M]
+    [IsManifold 𝓘(ℝ, E 0) ∞ M]
+    (g : ContMDiffRiemannianMetric 𝓘(ℝ, E 0) ∞ (E 0) (TangentSpace 𝓘(ℝ, E 0) : M → Type _))
+    (e : OpenPartialHomeomorph M (E 0)) (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E 0) ∞ M)
+    (z : E 0) (hz : z ∈ e.target) :
+    ∃ B > (0 : ℝ), ∃ a > (0 : ℝ), ∀ v : E 0,
+      let D := inverseChartDifferential e z
+      a ^ 2 * ‖v‖ ^ 2 ≤ g.inner (e.symm z) (D v) (D v) ∧
+        g.inner (e.symm z) (D v) (D v) ≤ B ^ 2 * ‖v‖ ^ 2 := by
+  obtain ⟨B, hB, a, ha, h⟩ := exists_native_metric_bounds g e he {z}
+    isCompact_singleton (singleton_subset_iff.mpr hz)
+  exact ⟨B, hB, a, ha, h z (mem_singleton z)⟩
+-- stdin ends
+'CriticalEmbedding.Installation.inverseChartDifferential_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.continuousOn_native_metric_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_metric_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_native_metric_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

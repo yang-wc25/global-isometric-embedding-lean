@@ -9,6 +9,12 @@ finite-radius, compact-class and genuine normal-polar response results. It
 records which original gaps have closed and which producers remain open;
 the earlier claim and dependency proposal below are retained.
 
+The [I04 continuation](I04.md) connects the generated height embedding, the
+independent prescribed metric, the same H2 witness, a real finite physical
+cover, full actual shape-array norms and the finite-order slow discrepancy.
+Its isolated proof target is `I04Checks.lean`; publication receipts retain
+the complete source and axiom-check boundaries.
+
 Source: [fixed manuscript](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex),
 commit `60a95780c6dbbfca98a43b67b6837965cf17ff1d`, Git blob
 `c823daa54a9eac94ac2c2fc5926082c84ab415ab`, primary lines 1968–2507.

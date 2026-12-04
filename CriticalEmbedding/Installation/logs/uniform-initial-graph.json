@@ -1,0 +1,38 @@
+{
+  "LEAN_PATH": "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "records": [
+    {
+      "module": "CriticalEmbedding.Reference.HeightExistence",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Reference/HeightExistence.lean",
+      "source_blob": "ef5f794c157b91e98190574eacbd6f6c70e4060a",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightExistence.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Reference/HeightExistence.lean"
+      ],
+      "exit": 0,
+      "seconds": 18.638
+    },
+    {
+      "module": "CriticalEmbedding.Installation.UniformInitialGraph",
+      "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformInitialGraph.lean",
+      "source_blob": "c762b77f8268a99589a39f5bc7a7ec21eb4b1536",
+      "source_unchanged_during_compile": true,
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/a3cfae24eb6f/repo",
+        "-o",
+        "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformInitialGraph.olean",
+        "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformInitialGraph.lean"
+      ],
+      "exit": 0,
+      "seconds": 11.876
+    }
+  ]
+}

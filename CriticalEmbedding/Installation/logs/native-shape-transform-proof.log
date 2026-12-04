@@ -1,0 +1,82 @@
+Transport of both physical tangent slots in the actual projected native Hessian
+Inputs NativeJets e08ffb67366489a5eec5ada8facee548b0c22b89 and NativeNaturality e4a484cb44d842410bfb50ae10bb39c7336c93c4.
+The strict independent consumer checks the reciprocal-radius normalization of the two actual rescaled slot derivatives on a surface.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 --root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/TrueSecondFormChart.olean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/TrueSecondFormChart.lean
+exit 0 (dependency preparation)
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Foundations/GlobalEmbedding/Paper/TrueSecondFormChart.lean src/Foundations/GlobalEmbedding/Paper/TrueSecondFormEvaluation.lean src/Foundations/GlobalEmbedding/Paper/SecondFormChartInvarianceGeneral.lean
+100644 blob 8fb189fb45409d8b769e5729e5889a6645ecc31d	src/Foundations/GlobalEmbedding/Paper/SecondFormChartInvarianceGeneral.lean
+100644 blob 09caff13de80c04bdd79ce821eef1b91a88249b9	src/Foundations/GlobalEmbedding/Paper/TrueSecondFormChart.lean
+100644 blob a7efd2604bf66e2e5147480b9e1bddb96cda1351	src/Foundations/GlobalEmbedding/Paper/TrueSecondFormEvaluation.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/NativeShapeTransform.lean
+e0e82b29972b2467250b7a925808c89d2b90d0ef
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeShapeTransform.olean CriticalEmbedding/Installation/NativeShapeTransform.lean
+'CriticalEmbedding.Installation.native_hessian_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.mvfderiv_native_chart_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeProjectedHessian_chart_tangents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeProjectedHessian_rescaled_tangents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeProjectedHessian_eq_on_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.NativeShapeTransform
+
+open Bundle Manifold GlobalEmbedding.Paper
+open scoped ContDiff
+open CriticalEmbedding CriticalEmbedding.Installation
+
+#print axioms CriticalEmbedding.Installation.native_hessian_apply
+#print axioms CriticalEmbedding.Installation.mvfderiv_native_chart_coordinates
+#print axioms CriticalEmbedding.Installation.nativeProjectedHessian_chart_tangents
+#print axioms CriticalEmbedding.Installation.nativeProjectedHessian_rescaled_tangents
+#print axioms CriticalEmbedding.Installation.nativeProjectedHessian_eq_on_overlap
+
+example {N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E 2) M]
+    [IsManifold 𝓘(ℝ, E 2) ∞ M] [BoundarylessManifold 𝓘(ℝ, E 2) M]
+    (F : M → E N) (hF : ContMDiff 𝓘(ℝ, E 2) 𝓘(ℝ, E N) ∞ F)
+    (e : OpenPartialHomeomorph M (E 2)) (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E 2) ∞ M)
+    (x : M) (hx : x ∈ e.source) (c : E 2) (s : {r : ℝ // 0 < r}) (y : E 2)
+    (hy : c + (s : ℝ) • y = e x) (v w : TangentSpace 𝓘(ℝ, E 2) x) :
+    let T := mvfderiv 𝓘(ℝ, E 2) (fun p : M => (s : ℝ)⁻¹ • (e p - c)) x
+    nativeProjectedHessian (nativePosition (F ∘ (e.symm : E 2 → M)) c s) y (T v) (T w) =
+      (s : ℝ)⁻¹ • (trueSecondForm F hF x (symmetricSquareProduct (TangentSpace 𝓘(ℝ, E 2) x) v w) : E N) := by
+  dsimp only
+  rw [← nativeProjectedHessian_rescaled_tangents F hF e he x hx c s y hy v w]
+  simp only [smul_smul, inv_mul_cancel₀ s.property.ne', one_smul]
+-- stdin ends
+'CriticalEmbedding.Installation.native_hessian_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.mvfderiv_native_chart_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeProjectedHessian_chart_tangents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeProjectedHessian_rescaled_tangents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.nativeProjectedHessian_eq_on_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

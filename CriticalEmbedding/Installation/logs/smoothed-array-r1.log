@@ -1,0 +1,33 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.SmoothedArray"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T21:32:03.715542+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SmoothedArray.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SmoothedArray.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SmoothedArray.lean:54:70: error: unexpected token ':='; expected ')', ',' or ':'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SmoothedArray.lean:52:6: error: failed to synthesize
+  Module ℝ (κ → ShapeOperator.RowForm E)
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SmoothedArray.lean:52:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Module ℝ (κ → ShapeOperator.RowForm E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SmoothedArray.lean:52:47: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Norm (E →L[ℝ] κ → ShapeOperator.RowForm E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SmoothedArray.lean:54:68: error: Application type mismatch: The argument
+  E
+has type
+  Type
+but is expected to have type
+  Finset ?m.404
+in the application
+  exists_uniform_actualArray_operator_bound E
+
+LEAN_END {"module": "CriticalEmbedding.Installation.SmoothedArray", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SmoothedArray.lean", "source_blob": "f005f2b6df665644f290ebbba1fa6b6986c784a4", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SmoothedArray.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SmoothedArray.lean"], "exit": 1, "seconds": 15.575}

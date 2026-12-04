@@ -1,0 +1,24 @@
+SHA256 3df245cffa404c080efb742e7f8f7e4bbecf30a2b85820b586ab680e740d864f  /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ShapeArray.lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Waiting for shared lock 2026-12-04T21:23:34.675183+00:00
+Acquired shared lock 2026-12-04T21:23:34.675242+00:00
+/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 --stdin
+import CriticalEmbedding.Installation.ShapeArray
+#print axioms CriticalEmbedding.Installation.ShapeArray.pi_operator_bounds
+#print axioms CriticalEmbedding.Installation.ShapeArray.actualArray
+#print axioms CriticalEmbedding.Installation.ShapeArray.actualArray_apply
+#print axioms CriticalEmbedding.Installation.ShapeArray.actualArray_fderiv_apply
+#print axioms CriticalEmbedding.Installation.ShapeArray.exists_uniform_actualArray_operator_bound
+
+'CriticalEmbedding.Installation.ShapeArray.pi_operator_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ShapeArray.actualArray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.ShapeArray.actualArray_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.ShapeArray.actualArray_fderiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ShapeArray.exists_uniform_actualArray_operator_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

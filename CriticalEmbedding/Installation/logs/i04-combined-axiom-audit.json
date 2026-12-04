@@ -1,0 +1,747 @@
+{
+  "utc": "2026-12-04T22:03:51.099191+00:00",
+  "queries": [
+    "CriticalEmbedding.Installation.ActualMetricHistory.stageError_of_normal_step",
+    "CriticalEmbedding.Installation.ActualMetricHistory.normalized_original_residual",
+    "CriticalEmbedding.Installation.ActualMetricHistory.normalized_native_residual",
+    "CriticalEmbedding.Installation.ActualMetricHistory.normalized_native_residual_all_jets",
+    "CriticalEmbedding.Installation.ActualMetricHistory.stageError",
+    "CriticalEmbedding.Installation.DonorJets.weighted_product_at",
+    "CriticalEmbedding.Installation.DonorJets.rowError_contDiffOn",
+    "CriticalEmbedding.Installation.DonorJets.rowError_weighted_of_divided",
+    "CriticalEmbedding.Installation.DonorJets.single_charge_eq",
+    "CriticalEmbedding.Installation.DonorJets.physicalCharge_eq",
+    "CriticalEmbedding.Installation.DonorJets.physicalCharge_weightedJets",
+    "CriticalEmbedding.Installation.DonorJets.position",
+    "CriticalEmbedding.Installation.DonorJets.rowError",
+    "CriticalEmbedding.Installation.DonorJets.dividedRowError",
+    "CriticalEmbedding.Installation.DonorJets.physicalCharge",
+    "CriticalEmbedding.Installation.GlobalConsistency.one_graph_all_native_charts",
+    "CriticalEmbedding.Installation.GlobalConsistency.independent_metrics_same_map",
+    "CriticalEmbedding.Installation.GlobalConsistency.original_residual_normal_step",
+    "CriticalEmbedding.Installation.GlobalConsistency.common_column_constant",
+    "CriticalEmbedding.Installation.I04ConsumerChecks.zero_stage_native_jets",
+    "CriticalEmbedding.Installation.I04ConsumerChecks.two_stage_native_jets",
+    "CriticalEmbedding.Installation.NativeEllipticity.native_firstJets_of_original_residual",
+    "CriticalEmbedding.Installation.NativeEllipticity.original_residual_half_bound_of_debit",
+    "CriticalEmbedding.Installation.NativeEllipticity.exists_finite_native_firstJetClass",
+    "CriticalEmbedding.Installation.NativeEllipticity.exists_covering_native_firstJetClass",
+    "CriticalEmbedding.Installation.inverseChartDifferential_injective",
+    "CriticalEmbedding.Installation.continuousOn_native_metric_diagonal",
+    "CriticalEmbedding.Installation.exists_native_metric_bounds",
+    "CriticalEmbedding.Installation.exists_finite_native_metric_bounds",
+    "CriticalEmbedding.Installation.inverseChartDifferential",
+    "CriticalEmbedding.Installation.exists_covering_native_metric_bounds",
+    "CriticalEmbedding.Installation.firstJetNormal_comp_surjective",
+    "CriticalEmbedding.Installation.transportRemainder_comp_surjective",
+    "CriticalEmbedding.Installation.chart_firstJetNormal_eq",
+    "CriticalEmbedding.Installation.native_firstJetNormal_eq",
+    "CriticalEmbedding.Installation.native_normalSpace_eq",
+    "CriticalEmbedding.Installation.nativeChartPolar_eq_global",
+    "CriticalEmbedding.Installation.nativeChartPolar_apply_normalEquiv",
+    "CriticalEmbedding.Installation.nativeChartPolar_eq_on_overlap",
+    "CriticalEmbedding.Installation.nativeChartPolar",
+    "CriticalEmbedding.Installation.initialSlowDefectCoordinates_apply",
+    "CriticalEmbedding.Installation.initialSlowDefectCoordinates_eq_native_gram",
+    "CriticalEmbedding.Installation.contDiffOn_initialSlowDefectCoordinates",
+    "CriticalEmbedding.Installation.exists_finite_initialSlowDefect_radius",
+    "CriticalEmbedding.Installation.initialSlowDefectCoordinates",
+    "CriticalEmbedding.Installation.norm_symmetric_bilinear_le_of_diagonal",
+    "CriticalEmbedding.Installation.initialSlowDefectCoordinates_norm_le",
+    "CriticalEmbedding.Installation.normalized_initialSlowDefectCoordinates_norm_le",
+    "CriticalEmbedding.Installation.exists_finite_initialSlowDefect_all_orders",
+    "CriticalEmbedding.Installation.native_hessian_apply",
+    "CriticalEmbedding.Installation.mvfderiv_native_chart_coordinates",
+    "CriticalEmbedding.Installation.nativeProjectedHessian_chart_tangents",
+    "CriticalEmbedding.Installation.nativeProjectedHessian_rescaled_tangents",
+    "CriticalEmbedding.Installation.nativeProjectedHessian_eq_on_overlap",
+    "CriticalEmbedding.Installation.nativeProjectedHessian",
+    "CriticalEmbedding.Installation.RadiusReserve.exists_radius_for_full_row",
+    "CriticalEmbedding.Installation.exists_initial_height_reserve",
+    "CriticalEmbedding.Installation.exists_reserved_singleWitness",
+    "CriticalEmbedding.Installation.ShapeArray.pi_operator_bounds",
+    "CriticalEmbedding.Installation.ShapeArray.actualArray_apply",
+    "CriticalEmbedding.Installation.ShapeArray.actualArray_fderiv_apply",
+    "CriticalEmbedding.Installation.ShapeArray.exists_uniform_actualArray_operator_bound",
+    "CriticalEmbedding.Installation.ShapeArray.actualArray",
+    "CriticalEmbedding.Installation.ShapeOperator.operator_bounds_of_entries",
+    "CriticalEmbedding.Installation.ShapeOperator.actualRow_apply",
+    "CriticalEmbedding.Installation.ShapeOperator.actualRow_eventuallyEq_responseRow",
+    "CriticalEmbedding.Installation.ShapeOperator.actualRow_fderiv_apply",
+    "CriticalEmbedding.Installation.ShapeOperator.actualRow_differentiableAt",
+    "CriticalEmbedding.Installation.ShapeOperator.exists_uniform_actualRow_operator_bound",
+    "CriticalEmbedding.Installation.ShapeOperator.RowForm",
+    "CriticalEmbedding.Installation.ShapeOperator.actualRow",
+    "CriticalEmbedding.Installation.ShapeOperator.responseRow",
+    "CriticalEmbedding.Installation.ShapeResponse.raw_jet_norms",
+    "CriticalEmbedding.Installation.ShapeResponse.transportedColumn_eq",
+    "CriticalEmbedding.Installation.ShapeResponse.dividedEntry_eventuallyEq",
+    "CriticalEmbedding.Installation.ShapeResponse.transportedColumn_eq_normal_isometry",
+    "CriticalEmbedding.Installation.ShapeResponse.exists_uniform_weighted_entry_bound",
+    "CriticalEmbedding.Installation.ShapeResponse.weighted_entry_fderiv_apply",
+    "CriticalEmbedding.Installation.ShapeResponse.exists_uniform_finite_row_bound",
+    "CriticalEmbedding.Installation.ShapeResponse.firstNorm",
+    "CriticalEmbedding.Installation.ShapeResponse.rawHessian",
+    "CriticalEmbedding.Installation.ShapeResponse.hessianVector",
+    "CriticalEmbedding.Installation.ShapeResponse.transportedColumn",
+    "CriticalEmbedding.Installation.ShapeResponse.dividedEntry",
+    "CriticalEmbedding.Installation.SmoothedArray.exists_uniform_smoothed_array_radius",
+    "CriticalEmbedding.Installation.SmoothedShape.actual_smoothing_raw_bounds",
+    "CriticalEmbedding.Installation.SmoothedShape.exists_moment_independent_row_radius",
+    "CriticalEmbedding.Installation.exists_uniform_initial_heightGraph",
+    "CriticalEmbedding.Installation.exists_uniform_initial_heightGraph_all_orders",
+    "CriticalEmbedding.Installation.exists_uniform_chart_block_radius",
+    "CriticalEmbedding.Installation.exists_initialGraph_uniform_native_balls",
+    "CriticalEmbedding.Installation.exists_initialGraph_all_orders_on_native_balls",
+    "CriticalEmbedding.Installation.nativePosition_at_zero",
+    "CriticalEmbedding.Installation.nativePosition_lipschitzOn_closedBall",
+    "CriticalEmbedding.Installation.nativePosition_norm_le_on_closedBall",
+    "CriticalEmbedding.Installation.nativePosition_raw_C3_on_closedBall",
+    "CriticalEmbedding.Installation.weightedJetBound_three_nativePosition_closedBall",
+    "CriticalEmbedding.Installation.DonorGramJets.donor_velocity_jets",
+    "CriticalEmbedding.Installation.DonorGramJets.gramOperator_pair",
+    "CriticalEmbedding.Installation.DonorGramJets.total_gram_ordered",
+    "CriticalEmbedding.Installation.DonorGramJets.total_gram_jets",
+    "CriticalEmbedding.Installation.DonorGramJets.total_metric_and_ordered_jets",
+    "CriticalEmbedding.Installation.DonorGramJets.nativeScale",
+    "CriticalEmbedding.Installation.DonorGramJets.totalPosition",
+    "CriticalEmbedding.Installation.DonorGramJets.gramOperator"
+  ],
+  "axioms": {
+    "CriticalEmbedding.Installation.ActualMetricHistory.stageError_of_normal_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ActualMetricHistory.normalized_original_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ActualMetricHistory.normalized_native_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ActualMetricHistory.normalized_native_residual_all_jets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ActualMetricHistory.stageError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorJets.weighted_product_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorJets.rowError_contDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorJets.rowError_weighted_of_divided": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorJets.single_charge_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorJets.physicalCharge_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorJets.physicalCharge_weightedJets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorJets.position": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorJets.rowError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorJets.dividedRowError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorJets.physicalCharge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.GlobalConsistency.one_graph_all_native_charts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.GlobalConsistency.independent_metrics_same_map": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.GlobalConsistency.original_residual_normal_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.GlobalConsistency.common_column_constant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.I04ConsumerChecks.zero_stage_native_jets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.I04ConsumerChecks.two_stage_native_jets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.NativeEllipticity.native_firstJets_of_original_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.NativeEllipticity.original_residual_half_bound_of_debit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.NativeEllipticity.exists_finite_native_firstJetClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.NativeEllipticity.exists_covering_native_firstJetClass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.inverseChartDifferential_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.continuousOn_native_metric_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.exists_native_metric_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.exists_finite_native_metric_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.inverseChartDifferential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.exists_covering_native_metric_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.firstJetNormal_comp_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.transportRemainder_comp_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.chart_firstJetNormal_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.native_firstJetNormal_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.native_normalSpace_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.nativeChartPolar_eq_global": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.nativeChartPolar_apply_normalEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.nativeChartPolar_eq_on_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.nativeChartPolar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.initialSlowDefectCoordinates_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.initialSlowDefectCoordinates_eq_native_gram": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.contDiffOn_initialSlowDefectCoordinates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.exists_finite_initialSlowDefect_radius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.initialSlowDefectCoordinates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.norm_symmetric_bilinear_le_of_diagonal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.initialSlowDefectCoordinates_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.normalized_initialSlowDefectCoordinates_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.exists_finite_initialSlowDefect_all_orders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.native_hessian_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.mvfderiv_native_chart_coordinates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.nativeProjectedHessian_chart_tangents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.nativeProjectedHessian_rescaled_tangents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.nativeProjectedHessian_eq_on_overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.nativeProjectedHessian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.RadiusReserve.exists_radius_for_full_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.exists_initial_height_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.exists_reserved_singleWitness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeArray.pi_operator_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeArray.actualArray_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeArray.actualArray_fderiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeArray.exists_uniform_actualArray_operator_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeArray.actualArray": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeOperator.operator_bounds_of_entries": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeOperator.actualRow_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeOperator.actualRow_eventuallyEq_responseRow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeOperator.actualRow_fderiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeOperator.actualRow_differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeOperator.exists_uniform_actualRow_operator_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeOperator.RowForm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeOperator.actualRow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeOperator.responseRow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeResponse.raw_jet_norms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeResponse.transportedColumn_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeResponse.dividedEntry_eventuallyEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeResponse.transportedColumn_eq_normal_isometry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeResponse.exists_uniform_weighted_entry_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeResponse.weighted_entry_fderiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeResponse.exists_uniform_finite_row_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeResponse.firstNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeResponse.rawHessian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeResponse.hessianVector": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeResponse.transportedColumn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.ShapeResponse.dividedEntry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.SmoothedArray.exists_uniform_smoothed_array_radius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.SmoothedShape.actual_smoothing_raw_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.SmoothedShape.exists_moment_independent_row_radius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.exists_uniform_initial_heightGraph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.exists_uniform_initial_heightGraph_all_orders": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.exists_uniform_chart_block_radius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.exists_initialGraph_uniform_native_balls": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.exists_initialGraph_all_orders_on_native_balls": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.nativePosition_at_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.nativePosition_lipschitzOn_closedBall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.nativePosition_norm_le_on_closedBall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.nativePosition_raw_C3_on_closedBall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.weightedJetBound_three_nativePosition_closedBall": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorGramJets.donor_velocity_jets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorGramJets.gramOperator_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorGramJets.total_gram_ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorGramJets.total_gram_jets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorGramJets.total_metric_and_ordered_jets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorGramJets.nativeScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorGramJets.totalPosition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Installation.DonorGramJets.gramOperator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_scan": [
+    {
+      "path": "CriticalEmbedding/Installation/ActualMetricHistory.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DonorJets.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/GlobalConsistency.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/I04ConsumerChecks.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeEllipticity.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeMetricBounds.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeMetricCover.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeNaturality.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeResidualJets.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeResidualNorm.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeShapeTransform.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/RadiusReserve.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ReserveInitialGraph.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ShapeArray.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ShapeOperator.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ShapeResponse.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/SmoothedArray.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/SmoothedShape.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialGraph.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialJets.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialChartRadius.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformInitialNativeBalls.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeBallBounds.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DonorGramJets.lean",
+      "prohibited_source_markers": []
+    },
+    {
+      "path": "CriticalEmbedding/Installation/I04Checks.lean",
+      "prohibited_source_markers": []
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "log": "i04-prepublication-joined.log",
+  "log_sha256": "3cb6c425b063047865d0721103a3e6a6c906bbf116ba6321fa26a56dfd1211a9",
+  "main_theorem_proved": false
+}

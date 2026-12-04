@@ -1,0 +1,142 @@
+2026-12-04T21:26:09.576454+00:00 Waiting for shared compile lock
+2026-12-04T21:26:09.576559+00:00 Acquired shared lock
+SOURCE SHA256 45b772c65008e3e7969f1ba9138442ca32b8ceb948e363c5613f1f86fdeb7833 CriticalEmbedding/Installation/I04ConsumerChecks.lean
+2026-12-04T21:26:09.577157+00:00 Compile /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/Installation/I04ConsumerChecks.olean CriticalEmbedding/Installation/I04ConsumerChecks.lean
+CriticalEmbedding/Installation/I04ConsumerChecks.lean:37:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (E n [×j]→L[ℝ] ℝ)
+    (iteratedFDeriv ℝ j
+      (fun q =>
+        (((g.inner (↑e.symm (c + ↑s • q)))
+                ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) v))
+              ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) w) -
+            inner ℝ ((fderiv ℝ (nativePosition (F ∘ ↑e.symm) c s) q) v)
+              ((fderiv ℝ (nativePosition (F ∘ ↑e.symm) c s) q) w)) /
+          μ ^ 2)
+      y)
+    (iteratedFDeriv ℝ j
+      (fun q =>
+        ((originalResidual g F (↑e.symm (c + ↑s • q)))
+              ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) v))
+            ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) w) /
+          μ ^ 2)
+      y)
+but is expected to have type
+  @Eq (E n [×j]→L[ℝ] ℝ)
+    (iteratedFDeriv ℝ j
+      (fun q =>
+        (((g.inner (↑e.symm (c + ↑s • q))) ((inverseChartDifferential e (c + ↑s • q)) v))
+              ((inverseChartDifferential e (c + ↑s • q)) w) -
+            inner ℝ ((fderiv ℝ (nativePosition (F ∘ ↑e.symm) c s) q) v)
+              ((fderiv ℝ (nativePosition (F ∘ ↑e.symm) c s) q) w)) /
+          μ ^ 2)
+      y)
+    (iteratedFDeriv ℝ j
+      (fun q =>
+        ((originalResidual g F (↑e.symm (c + ↑s • q))) ((inverseChartDifferential e (c + ↑s • q)) v))
+            ((inverseChartDifferential e (c + ↑s • q)) w) /
+          μ ^ 2)
+      y)
+CriticalEmbedding/Installation/I04ConsumerChecks.lean:67:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (E n [×j]→L[ℝ] ℝ)
+    (iteratedFDeriv ℝ j
+      (fun q =>
+        (((g.inner (↑e.symm (c + ↑s • q)))
+                ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) v))
+              ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) w) -
+            inner ℝ ((fderiv ℝ (nativePosition (F 2 ∘ ↑e.symm) c s) q) v)
+              ((fderiv ℝ (nativePosition (F 2 ∘ ↑e.symm) c s) q) w)) /
+          μ ^ 2)
+      y)
+    (iteratedFDeriv ℝ j
+      (fun q =>
+        (((originalResidual g (F 0) (↑e.symm (c + ↑s • q)))
+                  ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) v))
+                ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) w) -
+              (((H 0 (↑e.symm (c + ↑s • q)))
+                    ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) v))
+                  ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) w) +
+                ((H 1 (↑e.symm (c + ↑s • q)))
+                    ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) v))
+                  ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) w))) /
+            μ ^ 2 -
+          ((slope 0 / μ) ^ 2 *
+              ((stageError F H slope 0 (↑e.symm (c + ↑s • q)))
+                  ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) v))
+                ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) w) +
+            (slope 1 / μ) ^ 2 *
+              ((stageError F H slope 1 (↑e.symm (c + ↑s • q)))
+                  ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) v))
+                ((mfderiv% ↑e.symm (c + ↑s • q) ∘SL ↑(NormedSpace.fromTangentSpace (c + ↑s • q)).symm) w)))
+      y)
+but is expected to have type
+  @Eq (E n [×j]→L[ℝ] ℝ)
+    (iteratedFDeriv ℝ j
+      (fun q =>
+        (((g.inner (↑e.symm (c + ↑s • q))) ((inverseChartDifferential e (c + ↑s • q)) v))
+              ((inverseChartDifferential e (c + ↑s • q)) w) -
+            inner ℝ ((fderiv ℝ (nativePosition (F 2 ∘ ↑e.symm) c s) q) v)
+              ((fderiv ℝ (nativePosition (F 2 ∘ ↑e.symm) c s) q) w)) /
+          μ ^ 2)
+      y)
+    (iteratedFDeriv ℝ j
+      (fun q =>
+        (((originalResidual g (F 0) (↑e.symm (c + ↑s • q))) ((inverseChartDifferential e (c + ↑s • q)) v))
+                ((inverseChartDifferential e (c + ↑s • q)) w) -
+              (((H 0 (↑e.symm (c + ↑s • q))) ((inverseChartDifferential e (c + ↑s • q)) v))
+                  ((inverseChartDifferential e (c + ↑s • q)) w) +
+                ((H 1 (↑e.symm (c + ↑s • q))) ((inverseChartDifferential e (c + ↑s • q)) v))
+                  ((inverseChartDifferential e (c + ↑s • q)) w))) /
+            μ ^ 2 -
+          ((slope 0 / μ) ^ 2 *
+              ((slope 0 ^ 2)⁻¹ *
+                (((inducedMetric (F 1) (↑e.symm (c + ↑s • q))) ((inverseChartDifferential e (c + ↑s • q)) v))
+                      ((inverseChartDifferential e (c + ↑s • q)) w) -
+                    ((inducedMetric (F 0) (↑e.symm (c + ↑s • q))) ((inverseChartDifferential e (c + ↑s • q)) v))
+                      ((inverseChartDifferential e (c + ↑s • q)) w) -
+                  ((H 0 (↑e.symm (c + ↑s • q))) ((inverseChartDifferential e (c + ↑s • q)) v))
+                    ((inverseChartDifferential e (c + ↑s • q)) w))) +
+            (slope 1 / μ) ^ 2 *
+              ((slope 1 ^ 2)⁻¹ *
+                (((inducedMetric (F 2) (↑e.symm (c + ↑s • q))) ((inverseChartDifferential e (c + ↑s • q)) v))
+                      ((inverseChartDifferential e (c + ↑s • q)) w) -
+                    ((inducedMetric (F 1) (↑e.symm (c + ↑s • q))) ((inverseChartDifferential e (c + ↑s • q)) v))
+                      ((inverseChartDifferential e (c + ↑s • q)) w) -
+                  ((H 1 (↑e.symm (c + ↑s • q))) ((inverseChartDifferential e (c + ↑s • q)) v))
+                    ((inverseChartDifferential e (c + ↑s • q)) w)))))
+      y)
+'CriticalEmbedding.Installation.I04ConsumerChecks.zero_stage_native_jets' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.I04ConsumerChecks.two_stage_native_jets' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Compile EXIT 1
+2026-12-04T21:26:46.558679+00:00 Waiting for shared compile lock
+2026-12-04T21:26:46.558890+00:00 Acquired shared lock
+SOURCE SHA256 4ed2b0114a8d0eef055e271aaaf6f1f642ae09798a296ed3ab658c45969b0f37 CriticalEmbedding/Installation/I04ConsumerChecks.lean
+2026-12-04T21:26:46.559002+00:00 Compile /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/Installation/I04ConsumerChecks.olean CriticalEmbedding/Installation/I04ConsumerChecks.lean
+'CriticalEmbedding.Installation.I04ConsumerChecks.zero_stage_native_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.I04ConsumerChecks.two_stage_native_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Compile EXIT 0
+import CriticalEmbedding.Installation.I04ConsumerChecks
+open CriticalEmbedding.Installation.I04ConsumerChecks
+#print axioms zero_stage_native_jets
+#print axioms two_stage_native_jets
+2026-12-04T21:26:50.914984+00:00 Fresh import /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+'CriticalEmbedding.Installation.I04ConsumerChecks.zero_stage_native_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.I04ConsumerChecks.two_stage_native_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Fresh import EXIT 0

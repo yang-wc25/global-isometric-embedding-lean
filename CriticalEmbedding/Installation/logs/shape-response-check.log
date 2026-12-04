@@ -1,0 +1,48 @@
+Source tree synchronized through 490bbbf03622de3e7bd4edfe4cecd211e318dada; physical normalized second array and derivative response
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+6b0166d3cc851af3d855b1234f14845b1f66739b3d7b108e718be2c53189043c  /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ShapeResponse.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -R /workspace/scratch/a3cfae24eb6f/repo -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/ShapeResponse.olean /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ShapeResponse.lean
+
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 --stdin
+import CriticalEmbedding.Installation.ShapeResponse
+#print axioms CriticalEmbedding.Installation.ShapeResponse.firstNorm
+#print axioms CriticalEmbedding.Installation.ShapeResponse.rawHessian
+#print axioms CriticalEmbedding.Installation.ShapeResponse.raw_jet_norms
+#print axioms CriticalEmbedding.Installation.ShapeResponse.hessianVector
+#print axioms CriticalEmbedding.Installation.ShapeResponse.transportedColumn
+#print axioms CriticalEmbedding.Installation.ShapeResponse.transportedColumn_eq
+#print axioms CriticalEmbedding.Installation.ShapeResponse.dividedEntry
+#print axioms CriticalEmbedding.Installation.ShapeResponse.dividedEntry_eventuallyEq
+#print axioms CriticalEmbedding.Installation.ShapeResponse.transportedColumn_eq_normal_isometry
+#print axioms CriticalEmbedding.Installation.ShapeResponse.exists_uniform_weighted_entry_bound
+#print axioms CriticalEmbedding.Installation.ShapeResponse.weighted_entry_fderiv_apply
+#print axioms CriticalEmbedding.Installation.ShapeResponse.exists_uniform_finite_row_bound
+
+'CriticalEmbedding.Installation.ShapeResponse.firstNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.ShapeResponse.rawHessian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.ShapeResponse.raw_jet_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.ShapeResponse.hessianVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.ShapeResponse.transportedColumn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ShapeResponse.transportedColumn_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ShapeResponse.dividedEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.ShapeResponse.dividedEntry_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ShapeResponse.transportedColumn_eq_normal_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ShapeResponse.exists_uniform_weighted_entry_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ShapeResponse.weighted_entry_fderiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ShapeResponse.exists_uniform_finite_row_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

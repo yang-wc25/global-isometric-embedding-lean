@@ -1,0 +1,55 @@
+2026-12-04 21:45:29.289280+00:00 waiting
+2026-12-04 21:45:29.289348+00:00 acquired
+source ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '-o', '/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformInitialNativeBalls.olean', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformInitialNativeBalls.lean'] source-sha256=16e814ad6e018d45bd69fba4a9be415d00d645a3fe86d5ccecb584130802a3af
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformInitialNativeBalls.lean:101:28: error: Application type mismatch: The argument
+  s
+has type
+  OpenPartialHomeomorph M (E n)
+of sort `Type u_1` but is expected to have type
+  { r // 0 < r }
+of sort `Type` in the application
+  hbound (chartFor x) s
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformInitialNativeBalls.lean:101:31: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Setoid ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformInitialNativeBalls.lean:102:34: error: Application type mismatch: The argument
+  s
+has type
+  OpenPartialHomeomorph M (E n)
+of sort `Type u_1` but is expected to have type
+  { d // 0 < d }
+of sort `Type` in the application
+  (hball x).right s
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformInitialNativeBalls.lean:102:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Setoid ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformInitialNativeBalls.lean:102:46: error: Application type mismatch: The argument
+  min_le_left ?m.2138 ?m.2139
+has type
+  min ?m.2138 ?m.2139 ≤ ?m.2138
+but is expected to have type
+  hs ≈ ?m.2134
+in the application
+  Subtype.trans (min_le_left ?m.2138 ?m.2139)
+'CriticalEmbedding.Installation.exists_initialGraph_all_orders_on_native_balls' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+source EXIT 1
+2026-12-04 21:45:45.923382+00:00 waiting
+2026-12-04 21:55:17.537864+00:00 acquired
+source ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '-o', '/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformInitialNativeBalls.olean', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformInitialNativeBalls.lean'] source-sha256=204ae1b0d8fb35fa980ad69c5d9cfcc34b1a939a60473feddd36873ec5c0a087
+'CriticalEmbedding.Installation.exists_initialGraph_all_orders_on_native_balls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+source EXIT 0
+independent-import ['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin'] source-sha256=204ae1b0d8fb35fa980ad69c5d9cfcc34b1a939a60473feddd36873ec5c0a087
+'CriticalEmbedding.Installation.exists_initialGraph_all_orders_on_native_balls' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+independent-import EXIT 0

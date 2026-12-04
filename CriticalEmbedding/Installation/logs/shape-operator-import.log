@@ -1,0 +1,38 @@
+SHA256 b3427171379a971b9fc9a48086faec9075f33545c96382e516de62b3072558c7  /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ShapeOperator.lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Waiting for shared lock 2026-12-04T21:22:10.013998+00:00
+Acquired shared lock 2026-12-04T21:22:27.057846+00:00
+/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 --stdin
+import CriticalEmbedding.Installation.ShapeOperator
+#print axioms CriticalEmbedding.Installation.ShapeOperator.RowForm
+#print axioms CriticalEmbedding.Installation.ShapeOperator.operator_bounds_of_entries
+#print axioms CriticalEmbedding.Installation.ShapeOperator.actualRow
+#print axioms CriticalEmbedding.Installation.ShapeOperator.actualRow_apply
+#print axioms CriticalEmbedding.Installation.ShapeOperator.responseRow
+#print axioms CriticalEmbedding.Installation.ShapeOperator.actualRow_eventuallyEq_responseRow
+#print axioms CriticalEmbedding.Installation.ShapeOperator.actualRow_fderiv_apply
+#print axioms CriticalEmbedding.Installation.ShapeOperator.actualRow_differentiableAt
+#print axioms CriticalEmbedding.Installation.ShapeOperator.exists_uniform_actualRow_operator_bound
+
+'CriticalEmbedding.Installation.ShapeOperator.RowForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.ShapeOperator.operator_bounds_of_entries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ShapeOperator.actualRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.ShapeOperator.actualRow_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ShapeOperator.responseRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.ShapeOperator.actualRow_eventuallyEq_responseRow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ShapeOperator.actualRow_fderiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ShapeOperator.actualRow_differentiableAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.ShapeOperator.exists_uniform_actualRow_operator_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

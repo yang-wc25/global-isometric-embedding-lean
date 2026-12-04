@@ -1,0 +1,261 @@
+{
+  "commit": "49ec7818c12d39b8daed48c854fc9d4acdd0cf43",
+  "parent": "3499352791667c1fe3aef900ef5942da694365e3",
+  "force": false,
+  "expected_sha": "3499352791667c1fe3aef900ef5942da694365e3",
+  "files": [
+    {
+      "path": "CriticalEmbedding/Installation/MetricDebit.lean",
+      "expected_blob": "241666df7ef2c01ec4cadd3d155e206ac304348a",
+      "remote_blob": "241666df7ef2c01ec4cadd3d155e206ac304348a",
+      "content_equal": true,
+      "bytes": 5566
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeResidual.lean",
+      "expected_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+      "remote_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+      "content_equal": true,
+      "bytes": 5211
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeJets.lean",
+      "expected_blob": "e08ffb67366489a5eec5ada8facee548b0c22b89",
+      "remote_blob": "e08ffb67366489a5eec5ada8facee548b0c22b89",
+      "content_equal": true,
+      "bytes": 8767
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformMargins.lean",
+      "expected_blob": "7d8ee88370eb268351262a23f4637fdd74438130",
+      "remote_blob": "7d8ee88370eb268351262a23f4637fdd74438130",
+      "content_equal": true,
+      "bytes": 6163
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PolarGap.lean",
+      "expected_blob": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+      "remote_blob": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+      "content_equal": true,
+      "bytes": 6728
+    },
+    {
+      "path": "CriticalEmbedding/Installation/FirstJetClass.lean",
+      "expected_blob": "7244acf526f8129dfa3603b443edf4d9bdd30526",
+      "remote_blob": "7244acf526f8129dfa3603b443edf4d9bdd30526",
+      "content_equal": true,
+      "bytes": 5390
+    },
+    {
+      "path": "CriticalEmbedding/Installation/H2SingleWitness.lean",
+      "expected_blob": "4485bfd1c284d0f4fcc3d5abd3828374bc57dafa",
+      "remote_blob": "4485bfd1c284d0f4fcc3d5abd3828374bc57dafa",
+      "content_equal": true,
+      "bytes": 18787
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DividedResponse.lean",
+      "expected_blob": "159e4b7361cf0cb8e24f54d1ba4ebef670a98d3b",
+      "remote_blob": "159e4b7361cf0cb8e24f54d1ba4ebef670a98d3b",
+      "content_equal": true,
+      "bytes": 6933
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformPolar.lean",
+      "expected_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+      "remote_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+      "content_equal": true,
+      "bytes": 7195
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NormalResponse.lean",
+      "expected_blob": "1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c",
+      "remote_blob": "1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c",
+      "content_equal": true,
+      "bytes": 5566
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NormalColumns.lean",
+      "expected_blob": "acc9f89cddecd803f02e2881559a0f64262abcb5",
+      "remote_blob": "acc9f89cddecd803f02e2881559a0f64262abcb5",
+      "content_equal": true,
+      "bytes": 6041
+    },
+    {
+      "path": "CriticalEmbedding/Installation/SlowRadius.lean",
+      "expected_blob": "494d779ee883bc285db9ae3d899c67bb51f74345",
+      "remote_blob": "494d779ee883bc285db9ae3d899c67bb51f74345",
+      "content_equal": true,
+      "bytes": 8036
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NormalStrain.lean",
+      "expected_blob": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "remote_blob": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "content_equal": true,
+      "bytes": 13779
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ContinuationChecks.lean",
+      "expected_blob": "66f764067be3cd3cc8ab702776195f50ee27cac5",
+      "remote_blob": "66f764067be3cd3cc8ab702776195f50ee27cac5",
+      "content_equal": true,
+      "bytes": 5860
+    },
+    {
+      "path": "CriticalEmbedding/Installation/README.md",
+      "expected_blob": "d03ef572c7e4ac4595fccfd0eb7c06bbb1f85660",
+      "remote_blob": "d03ef572c7e4ac4595fccfd0eb7c06bbb1f85660",
+      "content_equal": true,
+      "bytes": 8661
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Continuation.md",
+      "expected_blob": "08c53eb25d21c95ff1d7b1d097d74ee92cb37c4b",
+      "remote_blob": "08c53eb25d21c95ff1d7b1d097d74ee92cb37c4b",
+      "content_equal": true,
+      "bytes": 13632,
+      "retried_after": "RemoteProtocolError"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ContinuationValidation.json",
+      "expected_blob": "6498d9afa19b0472c98b5ca116a1c86a590cdcbf",
+      "remote_blob": "6498d9afa19b0472c98b5ca116a1c86a590cdcbf",
+      "content_equal": true,
+      "bytes": 13957
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Verification/replay.sh",
+      "expected_blob": "943f9fc606af9d83f84ae02aabe3e64036f8da95",
+      "remote_blob": "943f9fc606af9d83f84ae02aabe3e64036f8da95",
+      "content_equal": true,
+      "bytes": 698
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/metric-debit-elaboration.log",
+      "expected_blob": "35c4bf5715760fdc71f9b57ea8aca7568ac2f3bd",
+      "remote_blob": "35c4bf5715760fdc71f9b57ea8aca7568ac2f3bd",
+      "content_equal": true,
+      "bytes": 1777
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/metric-debit-check.log",
+      "expected_blob": "7202905d265294a600f178480769d8d4a2a81a86",
+      "remote_blob": "7202905d265294a600f178480769d8d4a2a81a86",
+      "content_equal": true,
+      "bytes": 6768
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-residual-proof.log",
+      "expected_blob": "3a5a681539f45281961e3256cfbc8a911b852964",
+      "remote_blob": "3a5a681539f45281961e3256cfbc8a911b852964",
+      "content_equal": true,
+      "bytes": 3106
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-jets-proof.log",
+      "expected_blob": "bb33e16faea5c5fd982cd68d302092f6c59be363",
+      "remote_blob": "bb33e16faea5c5fd982cd68d302092f6c59be363",
+      "content_equal": true,
+      "bytes": 5846
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/uniform-margins.log",
+      "expected_blob": "214d6eb6ffa3fe5f2b9210cafa87b74f69f4ef09",
+      "remote_blob": "214d6eb6ffa3fe5f2b9210cafa87b74f69f4ef09",
+      "content_equal": true,
+      "bytes": 3890
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/first-jet-class.log",
+      "expected_blob": "bbe2276ce4bfcfb8214cd48acd2b79e384096068",
+      "remote_blob": "bbe2276ce4bfcfb8214cd48acd2b79e384096068",
+      "content_equal": true,
+      "bytes": 3615
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/divided-response.log",
+      "expected_blob": "1bf5480a70755bf3237258e77efcd4c50f64866d",
+      "remote_blob": "1bf5480a70755bf3237258e77efcd4c50f64866d",
+      "content_equal": true,
+      "bytes": 3044
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/h2-witness-check.log",
+      "expected_blob": "4ff6136ae916766946cdbb8e95ef52d9ad0b1fae",
+      "remote_blob": "4ff6136ae916766946cdbb8e95ef52d9ad0b1fae",
+      "content_equal": true,
+      "bytes": 3215
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/normal-columns.log",
+      "expected_blob": "26063c852566fe0e795b3ee63650d046f7b482fe",
+      "remote_blob": "26063c852566fe0e795b3ee63650d046f7b482fe",
+      "content_equal": true,
+      "bytes": 3490
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/slow-radius-proof.log",
+      "expected_blob": "0b83f833a824dbe92938a4ad10062744b897d82c",
+      "remote_blob": "0b83f833a824dbe92938a4ad10062744b897d82c",
+      "content_equal": true,
+      "bytes": 4485
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/normal-strain-check.log",
+      "expected_blob": "8f468839f01d8d07b56c181aef245d52c221280d",
+      "remote_blob": "8f468839f01d8d07b56c181aef245d52c221280d",
+      "content_equal": true,
+      "bytes": 3313
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/independent-consumer.log",
+      "expected_blob": "d036b348216094fce331eb5b70e38764ed05070c",
+      "remote_blob": "d036b348216094fce331eb5b70e38764ed05070c",
+      "content_equal": true,
+      "bytes": 9019
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/polar-gap-dependencies.log",
+      "expected_blob": "99c968943c59b205505e8bbffbae3a5410345b7f",
+      "remote_blob": "99c968943c59b205505e8bbffbae3a5410345b7f",
+      "content_equal": true,
+      "bytes": 134436
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/polar-gap-dependencies.json",
+      "expected_blob": "e6f1338cef9458b99f9631d8b910420772155ba7",
+      "remote_blob": "e6f1338cef9458b99f9631d8b910420772155ba7",
+      "content_equal": true,
+      "bytes": 2539
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-main-build.log",
+      "expected_blob": "d90172b9f25499f86298304ae305b5b060674131",
+      "remote_blob": "d90172b9f25499f86298304ae305b5b060674131",
+      "content_equal": true,
+      "bytes": 2200
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-pins.json",
+      "expected_blob": "539f2d9d71a52a0ab09409d5f928b2252b4c63b5",
+      "remote_blob": "539f2d9d71a52a0ab09409d5f928b2252b4c63b5",
+      "content_equal": true,
+      "bytes": 2804
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-import-check.log",
+      "expected_blob": "dea32470704343d6a66ffa940d68962661ac247f",
+      "remote_blob": "dea32470704343d6a66ffa940d68962661ac247f",
+      "content_equal": true,
+      "bytes": 10411
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/continuation-import-check.json",
+      "expected_blob": "13d8f15d1910f6878122b97afe63e0974b40abfc",
+      "remote_blob": "13d8f15d1910f6878122b97afe63e0974b40abfc",
+      "content_equal": true,
+      "bytes": 9704
+    }
+  ]
+}

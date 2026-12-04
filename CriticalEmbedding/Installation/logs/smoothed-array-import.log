@@ -1,0 +1,8 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SHA256 286301316e2b467acfe15e0e90db1b3553a55201e0f5de210e1d7266db0be9e1 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/SmoothedArray.lean
+SHA256 83184fa081f5495123dfc393e7a282d117308732b49425806d20599a328b3239 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/smoothed-array-consumer.lean
+COMMAND ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/smoothed-array-consumer.lean"]
+'CriticalEmbedding.Installation.SmoothedArray.exists_uniform_smoothed_array_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

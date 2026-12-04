@@ -1,0 +1,66 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.DonorJets"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T21:28:26.642194+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/DonorJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DonorJets.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DonorJets.lean:189:12: error: Type mismatch
+  (hAJ i hi).left
+has type
+  0 ≤ A i
+but is expected to have type
+  0 ≤ μ * B i * e
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DonorJets.lean:190:12: error: Type mismatch
+  (hRJ i hi).left
+has type
+  0 ≤ μ * B i * e
+but is expected to have type
+  0 ≤ A i
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DonorJets.lean:187:51: error: unsolved goals
+case ha
+n N : ℕ
+ι : Type u_2
+s : Finset ι
+F : D → V
+U : ι → D → V
+a φ : ι → D → ℝ
+μ C e : ℝ
+hμ : 0 ≤ μ
+hC : 0 < C
+he : 0 ≤ e
+v w : D
+J : ℕ
+r : { t // 0 < t }
+O S : Set D
+hO : IsOpen O
+hSO : S ⊆ O
+hF : ContDiffOn ℝ 2 F O
+hU : ∀ i ∈ s, DifferentiableOn ℝ (U i) O
+ha : ∀ i ∈ s, DifferentiableOn ℝ (a i) O
+hn : ∀ x ∈ O, ∀ i ∈ s, U i x ∈ (↑(fderiv ℝ F x)).rangeᗮ
+A B : ι → ℝ
+hB : ∀ i ∈ s, 0 ≤ B i
+has : ∀ i ∈ s, ContDiffOn ℝ (↑J) (a i) O
+hrs : ∀ i ∈ s, ContDiffOn ℝ (↑J) (rowError F (U i) (φ i) μ C v w) O
+hAJ : ∀ i ∈ s, WeightedJetBound J r S (a i) (A i)
+hRJ : ∀ i ∈ s, WeightedJetBound J r S (rowError F (U i) (φ i) μ C v w) (μ * B i * e)
+hsum : 0 ≤ ∑ i ∈ s, A i * B i
+j : ℕ
+hj : j ≤ J
+x : D
+hx : x ∈ S
+hxO : x ∈ O
+hxN : O ∈ 𝓝 x
+err : ι → D → ℝ := ⋯
+p : ι → D → ℝ := ⋯
+z : ι → D → ℝ := ⋯
+hj' : ↑j ≤ ↑J
+hps : ∀ i ∈ s, ContDiffAt ℝ (↑j) (p i) x
+hzs : ∀ i ∈ s, ContDiffAt ℝ (↑j) (z i) x
+hnear : physicalCharge s F U a φ μ C v w =ᶠ[𝓝 x] fun y => ∑ i ∈ s, z i y
+hr : 0 ≤ ↑r
+i : ι
+hi : i ∈ s
+hp : ↑r ^ j * ‖iteratedFDeriv ℝ j (fun y => a i y * err i y) x‖ ≤ 2 ^ j * A i * (μ * B i * e)
+⊢ 1 ≤ 2
+
+LEAN_END {"module": "CriticalEmbedding.Installation.DonorJets", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DonorJets.lean", "source_blob": "821aeea768eff852c285a26027b9c062b9d14f8d", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/DonorJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/DonorJets.lean"], "exit": 1, "seconds": 11.888}

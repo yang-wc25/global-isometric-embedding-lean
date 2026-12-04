@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-04T21:40:33.841606+00:00",
+  "observed_inventory": {
+    "installation_audit": "interrupted",
+    "installation_reuse": "interrupted",
+    "installation_proof": "not listed among live agents"
+  },
+  "action": "followup_task to the same three original canonical task names; no new agent spawned",
+  "norm_prior_record": "Agent reports producer session 62489 exit 0 and stable blob 2464c250cf9372a3b51fb829b91928cf21e4eff0; combined receipt session 99231 unknown after interruption; independent receipt rerunning",
+  "claim": "Missing exits are not successes. Current sources retained; no scheduled/background continuation asserted."
+}

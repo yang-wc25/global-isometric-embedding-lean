@@ -1,0 +1,103 @@
+Zeroth-order operator norm from the physical H2 diagonal inequality
+The real symmetric bilinear polarization calculation has constant one, independent of dimension. The original fixed physical metric supplies B, the retained metric is pointwise below it, and the actual input u supplies the same Gram in both slots.
+One chart-independent radius controls all orders 0 through J only after the explicitly priced H2 tolerance is available. The derivative orders 2 through J of the same native position use that same radius.
+Independent consumers obtain strictly positive B and a from the given physical metric/finite compact menu, choose η=εμ²/B² before the signed debit and H2 horizontal map u, and also instantiate the abstract norm bound at dimension zero.
+Prior combined receipt session 99231 was interrupted. Its subsequent poll reported Unknown process id; no exit was recovered for that attempt. The commands below were restarted and recorded directly.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Installation/NativeMetricBounds.lean
+f0d8cc24c358341583f28ab52aa6965e2243ab0c
+exit 0
+$ git hash-object CriticalEmbedding/Installation/NativeResidualJets.lean
+04e1609bd8762885ddbf7902c9fbc920ee5e878a
+exit 0
+$ git hash-object CriticalEmbedding/Installation/SlowRadius.lean
+494d779ee883bc285db9ae3d899c67bb51f74345
+exit 0
+$ git hash-object CriticalEmbedding/Installation/NativeResidualNorm.lean
+2464c250cf9372a3b51fb829b91928cf21e4eff0
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidualNorm.olean CriticalEmbedding/Installation/NativeResidualNorm.lean
+'CriticalEmbedding.Installation.norm_symmetric_bilinear_le_of_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialSlowDefectCoordinates_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.normalized_initialSlowDefectCoordinates_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_initialSlowDefect_all_orders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.NativeResidualNorm
+
+open Bundle Manifold Set
+open scoped ContDiff
+open CriticalEmbedding CriticalEmbedding.Installation
+
+#print axioms norm_symmetric_bilinear_le_of_diagonal
+#print axioms initialSlowDefectCoordinates_norm_le
+#print axioms normalized_initialSlowDefectCoordinates_norm_le
+#print axioms exists_finite_initialSlowDefect_all_orders
+
+-- The physical charts and both metrics are fixed before selecting H2 accuracy.
+set_option synthInstance.maxHeartbeats 120000 in
+example {ι : Type*} [Finite ι] {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ, E n) ∞ M]
+    (g g' : Reference.Draft.Metric n M) (hcomp : ∀ x v, g'.inner x v v ≤ g.inner x v v)
+    (e : ι → OpenPartialHomeomorph M (E n)) (he : ∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (K : ι → Set (E n)) (hc : ∀ i, IsCompact (K i)) (ht : ∀ i, K i ⊆ (e i).target)
+    {μ ε : ℝ} (hμ : 0 < μ) (hε : 0 < ε) (J : ℕ) :
+    ∃ η > (0 : ℝ), ∀ (H : Phase1.CovariantTwoTensorField n M), Phase1.IsSmoothSymmetricTensor H →
+      ∀ (u : M → E (2*n-1)), ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n-1)) ∞ u →
+      (∀ x v, v ≠ 0 →
+        let d := g'.inner x v v - H x v v - GlobalEmbedding.Paper.inducedMetric (I := 𝓘(ℝ, E n)) u x v v
+        0 < d ∧ d < η * g'.inner x v v) →
+      ∃ s₀ > (0 : ℝ), ∀ i, ∀ (s : {s : ℝ // 0 < s}), (s : ℝ) ≤ s₀ →
+        ∀ (c y : E n), c + (s : ℝ) • y ∈ K i →
+          ∀ j ≤ J, ‖iteratedFDeriv ℝ j (fun z => (μ^2)⁻¹ •
+            initialSlowDefectCoordinates g' H u (e i) (c + (s : ℝ) • z)) y‖ ≤ ε := by
+  obtain ⟨B, hB, a, ha, hm⟩ := exists_finite_native_metric_bounds g e he K hc ht
+  let η := ε * μ^2 / B^2
+  have hη : 0 < η := div_pos (mul_pos hε (sq_pos_of_pos hμ)) (sq_pos_of_pos hB)
+  have hb : η * B^2 / μ^2 ≤ ε := by
+    apply (div_le_iff₀ (sq_pos_of_pos hμ)).mpr
+    exact (div_mul_cancel₀ (ε * μ^2) (pow_ne_zero _ hB.ne')).le
+  refine ⟨η, hη, ?_⟩
+  intro H hH u hu herr
+  obtain ⟨s₀, hs₀, hs⟩ := exists_finite_initialSlowDefect_all_orders g g' hcomp H hH u hu
+    e he K hc ht hη.le hμ hε hb (fun i z hz v => (hm i z hz v).2) herr J
+  exact ⟨s₀, hs₀, fun i s hsmall c y hy => (hs i s hsmall c y hy).2⟩
+
+example (Q : E 0 →L[ℝ] E 0 →L[ℝ] ℝ) (hs : ∀ v w, Q v w = Q w v)
+    (hq : ∀ v, |Q v v| ≤ 0 * ‖v‖ ^ 2) : ‖Q‖ ≤ 0 :=
+  norm_symmetric_bilinear_le_of_diagonal Q hs le_rfl hq
+-- stdin ends
+'CriticalEmbedding.Installation.norm_symmetric_bilinear_le_of_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialSlowDefectCoordinates_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.normalized_initialSlowDefectCoordinates_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_initialSlowDefect_all_orders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

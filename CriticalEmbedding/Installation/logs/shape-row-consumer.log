@@ -1,0 +1,70 @@
+Independent consumption of the actual weighted normalized shape entry. The displayed theorem sums a complete matrix row and chooses one tolerance radius before the numerical-class inputs are instantiated.
+CWD /workspace/scratch/a3cfae24eb6f/repo
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+LEAN_NUM_THREADS=1; serialized with source/lean-compile.lock.
+Pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679; source SHA-256 for project dependencies:
+6b0166d3cc851af3d855b1234f14845b1f66739b3d7b108e718be2c53189043c  CriticalEmbedding/Installation/ShapeResponse.lean
+44d70c01c6f9188d166bcf251301425165594ca57612e60fb2397a71ce7050cf  CriticalEmbedding/Installation/NormalColumns.lean
+8830cbaf875a2a3cd61a008ddce4b740a75c06d3711169eec835d9fcda5ccbdf  CriticalEmbedding/Installation/NormalResponse.lean
+427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272  CriticalEmbedding/Installation/UniformPolar.lean
+6fff604321590ebb16087876b9d6b61380b2ebfcb37e014d26488005371e776f  CriticalEmbedding/Installation/FirstJetClass.lean
+a508cbd6ffa3cbecc9fecffd5cfef22f1a621dc06dd5f53868d1288c266195c2  CriticalEmbedding/Installation/DividedResponse.lean
+298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87  CriticalEmbedding/Installation/PolarGap.lean
+Command /workspace/scratch/a3cfae24eb6f/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+STDIN source follows
+import CriticalEmbedding.Installation.ShapeResponse
+
+noncomputable section
+open Filter Set
+open scoped ContDiff Topology BigOperators
+
+namespace CriticalEmbedding.Installation.ShapeRowAudit
+
+open ShapeResponse PolarGap FirstJetClass
+
+variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F]
+  [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
+
+-- Each local row of a matrix multiplier is assembled from its actual
+-- entries and transported columns. The same tolerance radius is chosen
+-- before the row, chart, graph, scale, base point, and tangent vectors.
+theorem exists_radius_for_full_row (m : ℕ) (B a R ε : ℝ)
+    (ha : 0 < a) (hR : 0 ≤ R) (hε : 0 < ε) :
+    ∃ r > 0, r ≤ 1 ∧ r ≤ a / 6 ∧
+    ∀ (f u : E → F) (Ω : Set E), IsOpen Ω →
+      ContDiffOn ℝ 3 f Ω → ContDiffOn ℝ 3 u Ω → ∀ x ∈ Ω,
+      fderiv ℝ f x ∈ firstJets B a → ∀ μ : ℝ, 0 < μ → μ ≤ 1 →
+      ‖iteratedFDeriv ℝ 2 f x‖ ≤ R → ‖iteratedFDeriv ℝ 3 f x‖ ≤ R →
+      ‖fderiv ℝ u x‖ ≤ r → ‖iteratedFDeriv ℝ 2 u x‖ ≤ r → ‖iteratedFDeriv ℝ 3 u x‖ ≤ r →
+      ∀ (ν : Fin m → E → F) (A : Fin m → E → ℝ),
+      (∀ i, DifferentiableAt ℝ (ν i) x ∧ DifferentiableAt ℝ (A i) x ∧
+        (∀ᶠ y in 𝓝 x, ν i y ∈ firstJetNormal (fderiv ℝ f y)) ∧
+        ‖ν i x‖ ≤ R ∧ ‖fderiv ℝ (ν i) x‖ ≤ R ∧ ‖A i x‖ ≤ R ∧ ‖fderiv ℝ (A i) x‖ ≤ R) →
+      ∀ v w : E, ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+      let row := fun y => ∑ i, A i y * dividedEntry f u μ (ν i) v w y
+      DifferentiableAt ℝ row x ∧ firstNorm row x < ε := by
+  obtain ⟨K,hK,hrow⟩ := exists_uniform_finite_row_bound (E := E) (F := F) (Finset.univ : Finset (Fin m)) B a R ha hR
+  let L := K + 1
+  have hL : 0 < L := by dsimp [L]; positivity
+  let r := min 1 (min (a / 6) (ε / L))
+  have hr : 0 < r := lt_min zero_lt_one (lt_min (by positivity) (div_pos hε hL))
+  have hr1 : r ≤ 1 := min_le_left _ _
+  have hra : r ≤ a/6 := (min_le_right ..).trans (min_le_left ..)
+  have hrε : r ≤ ε/L := (min_le_right ..).trans (min_le_right ..)
+  have hrowCost : K * r < ε := by
+    have hmul := (le_div_iff₀ hL).mp hrε
+    dsimp [L] at hmul
+    nlinarith only [hmul, hr]
+  refine ⟨r,hr,hr1,hra,?_⟩
+  intro f u Ω hΩ hf hu x hx hfx μ hμ hμ1 hf2 hf3 hu1 hu2 hu3 ν A hcol v w hv hw
+  obtain ⟨hd,hfirst⟩ := hrow f u Ω hΩ hf hu x hx hfx μ r hμ hμ1 hr.le hr1 hra
+    ((raw_jet_norms f x).1.trans_le hf2) ((raw_jet_norms f x).2.trans_le hf3) hu1
+    ((raw_jet_norms u x).1.trans_le hu2) ((raw_jet_norms u x).2.trans_le hu3) ν A (fun i _ => hcol i) v w hv hw
+  exact ⟨hd,hfirst.trans_lt hrowCost⟩
+
+#print axioms exists_radius_for_full_row
+
+end CriticalEmbedding.Installation.ShapeRowAudit
+
+STDOUT and STDERR follow
