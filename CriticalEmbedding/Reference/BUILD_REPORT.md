@@ -84,3 +84,30 @@ No custom axiom, typeclass premise containing the main theorem, or replacement
 local/parallelizable/extra-coordinate endpoint was introduced. A final release
 still needs an actual Theorem 1 declaration, its complete proof, a full assembled
 build and `#print axioms` on that proved theorem. Those conditions are not met.
+
+## Published-source readback and rebuild
+
+The first packet was published as
+`be6b16f83b173e95ffd2b25a2a9f6f7817352429`, with synchronized parent
+`03a4ae9d9160d9e47416e9fc4813452f474171df`. The ref update used that exact
+`expected_sha` and `force=false`. It changes only thirty files under Reference.
+The intervening Correction and Stress packets were synchronized without edits.
+
+All thirty files were subsequently fetched in full at the published commit.
+Every returned blob and full content matched the checked local source; the
+per-file result is `logs/publication-readback.json`. Local byte hashes were
+checked again immediately before these serial commands:
+
+| Published-source command | Result | Full log |
+|---|---|---|
+| `lake build` | Exit 0; 2608 jobs; 3.77 s. | `logs/postpublication-be6b16f-baseline.log` |
+| `lake env lean -j 1 CriticalEmbedding/Reference/InterfaceDraft.lean` | Exit 0; 4.91 s. | `logs/postpublication-be6b16f-interface.log` |
+| `lake env lean -j 1 CriticalEmbedding/Reference/Checks/Inventory.lean` | Exit 0; 2.96 s. | `logs/postpublication-be6b16f-inventory.log` |
+| `lake env lean -j 1 CriticalEmbedding/Reference/Checks/Estimates.lean` | Exit 0; 3.44 s. | `logs/postpublication-be6b16f-estimates.log` |
+| `lake env lean -j 1 CriticalEmbedding/Reference/ReuseChecks.lean` | Exit 0; 7.72 s. | `logs/postpublication-be6b16f-reuse.log` |
+
+All eighteen named axiom outputs were checked again, uniquely by declaration
+name, against these new logs. They again contain exactly the standard three
+axioms; `logs/postpublication-axioms.json` records each result. The source scan
+in `logs/source-scan.json` has no matches. This rebuild does not change the
+unproved status of the reference construction or the global main theorem.

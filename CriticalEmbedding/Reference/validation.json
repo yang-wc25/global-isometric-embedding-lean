@@ -178,5 +178,18 @@
     "jobs": 2608,
     "seconds": 3.56,
     "log": "prepublication-rebased-build.log"
+  },
+  "publication": {
+    "commit": "be6b16f83b173e95ffd2b25a2a9f6f7817352429",
+    "parent": "03a4ae9d9160d9e47416e9fc4813452f474171df",
+    "force": false,
+    "expected_sha": "03a4ae9d9160d9e47416e9fc4813452f474171df",
+    "files_read_back": 30,
+    "readback_receipt": "logs/publication-readback.json",
+    "all_full_contents_and_blobs_equal": true,
+    "build_receipt": "logs/postpublication-receipt.json",
+    "axiom_receipt": "logs/postpublication-axioms.json",
+    "all_five_commands_exit_zero": true,
+    "source_scan": "logs/source-scan.json"
   }
 }

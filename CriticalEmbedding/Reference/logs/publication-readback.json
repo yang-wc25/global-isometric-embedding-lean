@@ -1,0 +1,158 @@
+{
+  "commit": "be6b16f83b173e95ffd2b25a2a9f6f7817352429",
+  "parent": "03a4ae9d9160d9e47416e9fc4813452f474171df",
+  "expected_sha": "03a4ae9d9160d9e47416e9fc4813452f474171df",
+  "force": false,
+  "files": [
+    {
+      "path": "CriticalEmbedding/Reference/AUDIT.md",
+      "sha": "715fd6db343a5b4eddb8dc3d4a271e6fb6fca897",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/BLUEPRINT.md",
+      "sha": "d244a8a97ec6af2f06b51004843df94cb2a935b0",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/BUILD_REPORT.md",
+      "sha": "28752d4c36e3ba41a6d6a8657abec445a823ab8c",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/COORDINATOR_HANDOFF.md",
+      "sha": "bc922394129e02a5889a68e25b912789073a5990",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/Checks/Estimates.lean",
+      "sha": "63795a8e2d9ea57f911d2860fd2cbf5088276435",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/Checks/Inventory.lean",
+      "sha": "6f67cba625ebb7ce3bbd0c3989e18013047b3006",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/InterfaceDraft.lean",
+      "sha": "f87322759b8bb5121523bdc574a8dde7fd214a33",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/LEAF_OBLIGATIONS.md",
+      "sha": "81ec75f9223a9a8e0a2ba98bc1b976f856e1cd5f",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/PROOF_ANALYSIS.md",
+      "sha": "f33950f97a1d57937f5b9da66c734cb7ea7f2dbf",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/README.md",
+      "sha": "133d3abcf8913a49baec7e44fe3094a60c46bfdc",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/REUSE_AUDIT.md",
+      "sha": "5d96f3565065bdf255f4efadf5750d5b21ae7978",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/REUSE_INTERFACES.md",
+      "sha": "365816353e81e95689609d981e07a1e27a3c6692",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/ReuseChecks.lean",
+      "sha": "45b7d5cb898ac852b2c6e269dd55a26217c7daae",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/baseline-build-interrupted.log",
+      "sha": "a5ffbe1f709a500c6e481a0da7ebeaa4ebec93d9",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/baseline-build-serial.log",
+      "sha": "f7c152028908430ea58e3b8beabdd321f1544e30",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/estimates-check.log",
+      "sha": "80ecd821215f8beeb50a4bc18ed042d6a7287a04",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/export-cache-reuse.json",
+      "sha": "bf0d48e20b6f119839e51c2d5044ea1e1abcebc3",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/interface-build-serial.log",
+      "sha": "ef000c9f18409b7b78adae67a74847bf830e7a86",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/inventory-check-attempt1.log",
+      "sha": "72a636bce3ac5b4913901641e712bd83d40e590a",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/inventory-check.log",
+      "sha": "f21477f1d106acf2b63d817fbaa8b8cb5cd84b2f",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/lake-update.log",
+      "sha": "572a5cebaa6cc489a95f9a6ab2c08c8c3c9b797a",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/mathlib-cache-get.log",
+      "sha": "33ee053fefdee31f4bc476a0fc98404f8dd290da",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/prepublication-rebased-build.log",
+      "sha": "62abe9ad111b1c3dfcbe978a3e18127102c71d19",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/resolved-lake-manifest.json",
+      "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/reuse-checks-build.log",
+      "sha": "54cd40a4f4ddb6b42e9d8e42a1ef57cd5c688276",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/runtime-install.log",
+      "sha": "8188fbeee92d98b420703e3005735e78580a2258",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/shared-cache-reuse.json",
+      "sha": "be9886755ed6b2174e92108c20352396d63e437d",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/upstream-ci-excerpts.json",
+      "sha": "d5578f0669f69477b90a4b2f27429e9d07ba08ab",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/reference-dag.json",
+      "sha": "27606f9c3b955db9e39ba723472ef83065d5d602",
+      "full_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/validation.json",
+      "sha": "4ff8ab3e29e1192e1a77d7f0c4bd90e2ba1b11be",
+      "full_content_equal": true
+    }
+  ]
+}

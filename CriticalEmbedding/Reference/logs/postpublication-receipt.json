@@ -1,0 +1,71 @@
+{
+  "commit": "be6b16f83b173e95ffd2b25a2a9f6f7817352429",
+  "checks": [
+    {
+      "check": "baseline",
+      "argv": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.77,
+      "log": "postpublication-be6b16f-baseline.log"
+    },
+    {
+      "check": "interface",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Reference/InterfaceDraft.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.91,
+      "log": "postpublication-be6b16f-interface.log"
+    },
+    {
+      "check": "inventory",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Reference/Checks/Inventory.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.96,
+      "log": "postpublication-be6b16f-inventory.log"
+    },
+    {
+      "check": "estimates",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Reference/Checks/Estimates.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.44,
+      "log": "postpublication-be6b16f-estimates.log"
+    },
+    {
+      "check": "reuse",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "CriticalEmbedding/Reference/ReuseChecks.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.72,
+      "log": "postpublication-be6b16f-reuse.log"
+    }
+  ]
+}

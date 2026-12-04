@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "rg",
+    "-n",
+    "-g",
+    "*.lean",
+    "-w",
+    "sorry|admit|axiom",
+    "CriticalEmbedding/Reference"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "",
+  "no_matches": true
+}

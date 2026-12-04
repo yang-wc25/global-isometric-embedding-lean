@@ -1,0 +1,8 @@
+PUBLISHED_COMMIT=be6b16f83b173e95ffd2b25a2a9f6f7817352429
+CWD=/workspace/scratch/27f9528f6c29/snapshot
+ARGV=["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Reference/InterfaceDraft.lean"]
+LEAN_NUM_THREADS=1
+START_UTC=2026-12-04T15:48:19.450553+00:00
+
+EXIT_CODE=0
+ELAPSED_SECONDS=4.91

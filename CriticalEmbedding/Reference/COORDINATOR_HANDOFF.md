@@ -112,3 +112,39 @@ H1/H2 implementation remain open after this adapter.
 Please review and freeze these concrete choices together with the existing
 Lake pins and the refined shared DAG. The local `reference-dag.json` remains
 `frozen: false`, and none of these proposals supplies the proof of Theorem 1.
+
+## 6. Installation packet cross-check
+
+The newly published Installation packet was checked at
+`7f50b0a152756c0968995a85207e984ce08666cf`. Its `Blueprint.md` lines 29–43
+and 68–82 introduce three additional decisions for the shared graph:
+
+1. I02a is described using the already chosen actual `u`, while I02e lists
+   I02a–d before its first application of H2 to obtain `u`. Read literally as
+   witness-construction nodes this would be circular. State I02a–c first as
+   universally quantified constructions and estimates for admissible `u,r0`.
+   Separate uniform constants used to choose the finite data and `A` from
+   later errors involving `r0` and the high derivatives of the selected `u`.
+   Instantiate the actual stage maps only after H2 has supplied that one `u`
+   and the later small `r0` has been fixed. This is a correction to the coarse
+   node specification, not evidence of a mathematical contradiction.
+2. The H5 producer must give a family `H_A` with a bound constant `K_C` fixed
+   before the future `A`, requested `eta`, chosen `u`, and `r0`. Its diagonal
+   estimate is relative to the same `g'` used by H2. The positive metric record
+   in section 2 is constructed for the selected small `A`. H2 has quantifiers
+   `forall eta > 0, exists u`: the installation fixes one admissible `eta`
+   and uses its one witness throughout. It does not demand a single `u` for
+   all accuracies. The scalar `totalDebit` in `Candidates.lean` and the tensor
+   used by `Bridges.originalResidual` still require an actual equality, with
+   the same stage list and point/tangent-vector arguments.
+3. The pulse transport signature should display its stage and old-angle
+   dependence: `Q_i(x, theta_old)` acts on the current-angle profile.
+   Pointwise orthogonality preserves its norm and scalar energy. Moving the
+   transport across a vector mean or a periodic primitive additionally needs
+   independence from the current integration variable, or explicit derivative
+   corrections. The fixed reference pulse and interval are already chosen
+   before H5; the later actual normal transport uses the selected `u`.
+
+These decisions keep the fixed-reference pulse construction independent of
+the later H2 witness and specify the missing H5-to-H2 application evidence.
+They do not import an unproved Installation constructor into Reference.

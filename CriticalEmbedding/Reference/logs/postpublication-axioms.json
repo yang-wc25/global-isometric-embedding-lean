@@ -1,0 +1,168 @@
+{
+  "commit": "be6b16f83b173e95ffd2b25a2a9f6f7817352429",
+  "count": 18,
+  "receipts": [
+    {
+      "declaration": "exists_embedding_euclidean_of_compact",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Initialization.exists_compact_smooth_buffered_atlas",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.inducedMetric_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.finite_parameter_avoidance",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.smooth_immersion_normal_projection",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.normal_projection_gram_formula",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.positive_root_orthonormalization",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Paper.smooth_positive_matrix_root",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Offline.coefficient_common_positive_neighborhood",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Offline.dictionary_positive_square_root_amplitudes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "GlobalEmbedding.Offline.positive_continuous_rank_one_basis",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "MeasureTheory.addHaar_image_eq_zero_of_det_fderivWithin_eq_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "AntilipschitzWith.add_lipschitzWith",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-reuse.log"
+    },
+    {
+      "declaration": "CriticalEmbedding.Reference.Phase1Check.reference_inventory",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-inventory.log"
+    },
+    {
+      "declaration": "CriticalEmbedding.Reference.Phase1Check.stable_height",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-estimates.log"
+    },
+    {
+      "declaration": "CriticalEmbedding.Reference.Phase1Check.endpoint_reserve",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-estimates.log"
+    },
+    {
+      "declaration": "CriticalEmbedding.Reference.Phase1Check.graph_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "log": "postpublication-be6b16f-estimates.log"
+    }
+  ]
+}

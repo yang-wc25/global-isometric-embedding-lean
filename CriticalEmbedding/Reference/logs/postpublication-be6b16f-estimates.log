@@ -1,0 +1,11 @@
+PUBLISHED_COMMIT=be6b16f83b173e95ffd2b25a2a9f6f7817352429
+CWD=/workspace/scratch/27f9528f6c29/snapshot
+ARGV=["lake", "env", "lean", "-j", "1", "CriticalEmbedding/Reference/Checks/Estimates.lean"]
+LEAN_NUM_THREADS=1
+START_UTC=2026-12-04T15:48:27.318951+00:00
+'CriticalEmbedding.Reference.Phase1Check.stable_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.Phase1Check.endpoint_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.Phase1Check.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_CODE=0
+ELAPSED_SECONDS=3.44
