@@ -1,0 +1,83 @@
+{"cwd": "/workspace/scratch/27f9528f6c29/snapshot", "argv": ["lake", "build", "CriticalEmbedding.Reference.HeightCharts", "--fail-fast"], "LEAN_NUM_THREADS": "1", "runtime": "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin", "start_utc": "2026-12-04T20:07:23.103009+00:00", "reference_source_blobs_at_start": {"CriticalEmbedding/Reference/Checks/Estimates.lean": "63795a8e2d9ea57f911d2860fd2cbf5088276435", "CriticalEmbedding/Reference/Checks/Inventory.lean": "6f67cba625ebb7ce3bbd0c3989e18013047b3006", "CriticalEmbedding/Reference/GraphSeed.lean": "cdcd0a3ea034192a6e97adc27a3ca7412e84daa8", "CriticalEmbedding/Reference/HeightCharts.lean": "3bcc78b072dc841858c127852a958cc15fdca8df", "CriticalEmbedding/Reference/HeightStability.lean": "7f5720a8cd48776cc827ca07e6c99bbc865689a2", "CriticalEmbedding/Reference/InterfaceDraft.lean": "f87322759b8bb5121523bdc574a8dde7fd214a33", "CriticalEmbedding/Reference/MetricReserve.lean": "45f12164de0de69cffa38be78c5bea45241e8e74", "CriticalEmbedding/Reference/ReuseChecks.lean": "45b7d5cb898ac852b2c6e269dd55a26217c7daae"}}
+⚠ [2564/2610] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2610] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2899/2899] Building CriticalEmbedding.Reference.HeightCharts (4.9s)
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Topology.MetricSpace.Antilipschitz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Geometry.Manifold.Riemannian.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/27f9528f6c29/snapshot/CriticalEmbedding/Reference/HeightCharts.lean -o /workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightCharts.olean -i /workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightCharts.ilean -c /workspace/scratch/27f9528f6c29/snapshot/.lake/build/ir/CriticalEmbedding/Reference/HeightCharts.c --setup /workspace/scratch/27f9528f6c29/snapshot/.lake/build/ir/CriticalEmbedding/Reference/HeightCharts.setup.json --json
+warning: CriticalEmbedding/Reference/HeightCharts.lean:281:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Reference/HeightCharts.lean:282:27: failed to synthesize instance of type class
+  IsContinuousRiemannianBundle (E n) fun x => TangentSpace I x
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+warning: CriticalEmbedding/Reference/HeightCharts.lean:282:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/HeightCharts.lean:283:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Reference/HeightCharts.lean:289:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Reference/HeightCharts.lean:291:73: Application type mismatch: The argument
+  isOpen_eball
+has type
+  @IsOpen ?m.312 PseudoEMetricSpace.toUniformSpace.toTopologicalSpace (eball ?m.313 ?m.315)
+but is expected to have type
+  @IsOpen M inst✝⁴ (eball x ∞)
+in the application
+  ⟨?m.311, isOpen_eball⟩
+error: CriticalEmbedding/Reference/HeightCharts.lean:301:4: Type mismatch
+  ContinuousAt.comp
+    (ENNReal.continuousAt_toReal (hfinite (↑z).1 (↑z).2 (ConnectedComponents.coe_eq_coe'.mp z.property)))
+    (Continuous.continuousAt (Continuous.edist ?m.512 ?m.513))
+has type
+  ContinuousAt (ENNReal.toReal ∘ edist (↑z).1) (↑z).2
+but is expected to have type
+  ContinuousAt d z
+error: CriticalEmbedding/Reference/HeightCharts.lean:302:18: Application type mismatch: The argument
+  hsnd
+has type
+  Continuous[instTopologicalSpaceSubtype, inst✝⁴] fun (z : ↑same) => (↑z).2
+but is expected to have type
+  Continuous[inst✝⁴, PseudoEMetricSpace.toUniformSpace.toTopologicalSpace] fun (b : M) => b
+in the application
+  Continuous.edist ?m.512 hsnd
+Some required targets logged failures:
+- CriticalEmbedding.Reference.HeightCharts
+error: build failed
+
+EXIT_CODE=1
+ELAPSED_SECONDS=7.61

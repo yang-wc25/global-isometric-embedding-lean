@@ -1,0 +1,27 @@
+{"cwd": "/workspace/scratch/27f9528f6c29/snapshot", "argv": ["lake", "env", "lean", "-j1", "../logs/metric-reserve-axioms.lean"], "LEAN_NUM_THREADS": "1", "runtime": "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin", "start_utc": "2026-12-04T20:12:36.500308+00:00", "reference_source_blobs_at_start": {"CriticalEmbedding/Reference/Checks/Estimates.lean": "63795a8e2d9ea57f911d2860fd2cbf5088276435", "CriticalEmbedding/Reference/Checks/Inventory.lean": "6f67cba625ebb7ce3bbd0c3989e18013047b3006", "CriticalEmbedding/Reference/GraphEstimates.lean": "06088c072fa84d36b51718223b1cc5e4f2ed9d25", "CriticalEmbedding/Reference/GraphSeed.lean": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec", "CriticalEmbedding/Reference/HeightCharts.lean": "74383e6cbc319d8ccb5ccc81274b66acbae66451", "CriticalEmbedding/Reference/HeightPathControl.lean": "5a54e42439fb5e6d5cba4cde0d6a90da1ab5b1c2", "CriticalEmbedding/Reference/HeightStability.lean": "7f5720a8cd48776cc827ca07e6c99bbc865689a2", "CriticalEmbedding/Reference/InterfaceDraft.lean": "f87322759b8bb5121523bdc574a8dde7fd214a33", "CriticalEmbedding/Reference/MetricReserve.lean": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9", "CriticalEmbedding/Reference/ReuseChecks.lean": "45b7d5cb898ac852b2c6e269dd55a26217c7daae"}}
+'CriticalEmbedding.Reference.bounded_metric_sublevel_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.metricOfLowerComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.subtractMetricDebit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_metric_for_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_scaled_debit_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_uniform_tensor_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_compact_scaled_debit_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.exists_smooth_height_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_reserved_height_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.differential_lower_of_reference_gram_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.h2_witness_for_smooth_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.mvfderiv_const_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_scaled_short_immersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_immersion_gram_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.exists_uniform_immersion_gram_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_CODE=0
+ELAPSED_SECONDS=3.76

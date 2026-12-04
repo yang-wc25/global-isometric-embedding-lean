@@ -1,0 +1,6 @@
+{"cwd": "/workspace/scratch/27f9528f6c29/snapshot", "argv": ["lake", "build", "CriticalEmbedding.Reference.HeightCharts", "--fail-fast"], "LEAN_NUM_THREADS": "1", "runtime": "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin", "start_utc": "2026-12-04T20:04:49.206522+00:00", "reference_source_blobs_at_start": {"CriticalEmbedding/Reference/Checks/Estimates.lean": "63795a8e2d9ea57f911d2860fd2cbf5088276435", "CriticalEmbedding/Reference/Checks/Inventory.lean": "6f67cba625ebb7ce3bbd0c3989e18013047b3006", "CriticalEmbedding/Reference/HeightCharts.lean": "b8318151123439e877202c603faed6f999d5ff27", "CriticalEmbedding/Reference/HeightStability.lean": "5bef2affcb0336fd82f2a261a6774116916e4bcb", "CriticalEmbedding/Reference/InterfaceDraft.lean": "f87322759b8bb5121523bdc574a8dde7fd214a33", "CriticalEmbedding/Reference/MetricReserve.lean": "e44d796d0ae8efe8fce5337188803af6d2d8cbf7", "CriticalEmbedding/Reference/ReuseChecks.lean": "45b7d5cb898ac852b2c6e269dd55a26217c7daae"}}
+✔ [2892/2892] Built CriticalEmbedding.Reference.HeightCharts (3.4s)
+Build completed successfully (2892 jobs).
+
+EXIT_CODE=0
+ELAPSED_SECONDS=6.05

@@ -1,0 +1,140 @@
+{"cwd": "/workspace/scratch/27f9528f6c29/snapshot", "argv": ["lake", "build", "CriticalEmbedding.Reference.MetricReserve", "--fail-fast"], "LEAN_NUM_THREADS": "1", "runtime": "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin", "start_utc": "2026-12-04T20:04:28.003688+00:00", "reference_source_blobs_at_start": {"CriticalEmbedding/Reference/Checks/Estimates.lean": "63795a8e2d9ea57f911d2860fd2cbf5088276435", "CriticalEmbedding/Reference/Checks/Inventory.lean": "6f67cba625ebb7ce3bbd0c3989e18013047b3006", "CriticalEmbedding/Reference/HeightCharts.lean": "8f9e72763e37d7c5cb0759858b21ab11a6c6bb8c", "CriticalEmbedding/Reference/HeightStability.lean": "5bef2affcb0336fd82f2a261a6774116916e4bcb", "CriticalEmbedding/Reference/InterfaceDraft.lean": "f87322759b8bb5121523bdc574a8dde7fd214a33", "CriticalEmbedding/Reference/MetricReserve.lean": "e44d796d0ae8efe8fce5337188803af6d2d8cbf7", "CriticalEmbedding/Reference/ReuseChecks.lean": "45b7d5cb898ac852b2c6e269dd55a26217c7daae"}}
+⚠ [2565/2619] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2619] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2607/2619] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2619/2619] Building CriticalEmbedding.Reference.MetricReserve (14s)
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Analysis.LocallyConvex.Bounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/27f9528f6c29/snapshot/CriticalEmbedding/Reference/MetricReserve.lean -o /workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.olean -i /workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.ilean -c /workspace/scratch/27f9528f6c29/snapshot/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.c --setup /workspace/scratch/27f9528f6c29/snapshot/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.setup.json --json
+warning: CriticalEmbedding/Reference/MetricReserve.lean:37:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Reference/MetricReserve.lean:39:10: Unknown identifier `isVonNBounded_ball`
+error: CriticalEmbedding/Reference/MetricReserve.lean:40:8: No goals to be solved
+error: CriticalEmbedding/Reference/MetricReserve.lean:68:24: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (RingHom.id ℝ) (((toLinearMap₁₂ (H x)) v) w)
+in the target expression
+  ((g.inner x) w) v - ((H x) v) w = ((g.inner x) w) v - ((H x) w) v
+
+n : ℕ
+M : Type u
+inst✝² : TopologicalSpace M
+inst✝¹ : ChartedSpace (E n) M
+inst✝ : IsManifold 𝓘(ℝ, E n) ∞ M
+g : Draft.Metric n M
+H : CovariantTwoTensorField n M
+hH : IsSmoothSymmetricTensor H
+θ : ℝ
+hθ : θ < 1
+hupper : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x), ((H x) v) v ≤ θ * ((g.inner x) v) v
+x : M
+v w : TangentSpace 𝓘(ℝ, E n) x
+⊢ ((g.inner x) w) v - ((H x) v) w = ((g.inner x) w) v - ((H x) w) v
+error: CriticalEmbedding/Reference/MetricReserve.lean:108:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (RingHom.id ℝ) (((toLinearMap₁₂ (B x)) v) w)
+in the target expression
+  δ ^ 2 * ((B x) v) w = δ ^ 2 * ((B x) w) v
+
+n : ℕ
+M : Type u
+inst✝² : TopologicalSpace M
+inst✝¹ : ChartedSpace (E n) M
+inst✝ : IsManifold 𝓘(ℝ, E n) ∞ M
+g : Draft.Metric n M
+B : CovariantTwoTensorField n M
+hB : IsSmoothSymmetricTensor B
+C : ℝ
+hC : 0 ≤ C
+hupper : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x), ((B x) v) v ≤ C * ((g.inner x) v) v
+δ : ℝ := √(1 / (2 * (C + 1)))
+hp : 0 < 2 * (C + 1)
+hδ : 0 < δ
+hδsq : δ ^ 2 = 1 / (2 * (C + 1))
+hsmall : δ ^ 2 * C ≤ 1 / 2
+x : M
+v w : TangentSpace 𝓘(ℝ, E n) x
+⊢ δ ^ 2 * ((B x) v) w = δ ^ 2 * ((B x) w) v
+error: CriticalEmbedding/Reference/MetricReserve.lean:130:67: unexpected token 'set_option'; expected 'lemma'
+warning: CriticalEmbedding/Reference/MetricReserve.lean:136:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: CriticalEmbedding/Reference/MetricReserve.lean:156:36: unsolved goals
+n : ℕ
+M : Type u
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace (E n) M
+inst✝¹ : IsManifold 𝓘(ℝ, E n) ∞ M
+inst✝ : CompactSpace M
+g : Draft.Metric n M
+B : CovariantTwoTensorField n M
+hB : IsSmoothSymmetricTensor B
+this : RiemannianBundle (TangentSpace 𝓘(ℝ, E n)) := { g := ContMDiffRiemannianMetric.toRiemannianMetric g }
+T : M → Type := TangentSpace 𝓘(ℝ, E n)
+x : M
+e : Trivialization (E n) TotalSpace.proj := trivializationAt (E n) T x
+b : M → E n →L[ℝ] E n →L[ℝ] ℝ := fun y => inCoordinates (E n) T (E n →L[ℝ] ℝ) (fun z => T z →L[ℝ] ℝ) x y x y (B y)
+hc : ContinuousAt b x
+L : ℝ
+hL : L > 0
+hbound : ∀ᶠ (y : M) in 𝓝 x, ‖Trivialization.continuousLinearMapAt ℝ (trivializationAt (E n) T x) y‖ < L
+hbnd : ∀ᶠ (y : M) in 𝓝 x, ‖b y‖ < ‖b x‖ + 1
+hx : x ∈ e.baseSet
+y : M
+hy : y ∈ e.baseSet
+hb : ‖b y‖ < ‖b x‖ + 1
+he : ‖Trivialization.continuousLinearMapAt ℝ (trivializationAt (E n) T x) y‖ < L
+v : TangentSpace 𝓘(ℝ, E n) y
+w : E n := (Trivialization.continuousLinearMapAt ℝ e y) v
+hback : e.symm y ((Trivialization.linearMapAt ℝ e y) v) = v
+⊢ ((B y) v) v =
+    ((B y) ((trivializationAt (E n) (TangentSpace 𝓘(ℝ, E n)) x).symm y ((Trivialization.linearMapAt ℝ e y) v)))
+      ((trivializationAt (E n) (TangentSpace 𝓘(ℝ, E n)) x).symm y ((Trivialization.linearMapAt ℝ e y) v))
+warning: CriticalEmbedding/Reference/MetricReserve.lean:162:15: This simp argument is unused:
+  hback
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: CriticalEmbedding/Reference/MetricReserve.lean:193:80: unexpected token 'set_option'; expected 'lemma'
+error: CriticalEmbedding/Reference/MetricReserve.lean:205:35: Type mismatch
+  real_inner_comm ?m.220 ?m.221
+has type
+  inner ℝ ?m.221 ?m.220 = inner ℝ ?m.220 ?m.221
+but is expected to have type
+  (RingHom.id ℝ) (((toLinearMap₁₂ (B x)) v) w) = ((toLinearMap₁₂ (B x)) w) v
+warning: CriticalEmbedding/Reference/MetricReserve.lean:256:4: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+Some required targets logged failures:
+- CriticalEmbedding.Reference.MetricReserve
+error: build failed
+
+EXIT_CODE=1
+ELAPSED_SECONDS=16.75

@@ -1,0 +1,98 @@
+{"cwd": "/workspace/scratch/27f9528f6c29/snapshot", "argv": ["lake", "build", "CriticalEmbedding.Reference.HeightPathControl", "--fail-fast"], "LEAN_NUM_THREADS": "1", "runtime": "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin", "start_utc": "2026-12-04T20:09:45.451078+00:00", "reference_source_blobs_at_start": {"CriticalEmbedding/Reference/Checks/Estimates.lean": "63795a8e2d9ea57f911d2860fd2cbf5088276435", "CriticalEmbedding/Reference/Checks/Inventory.lean": "6f67cba625ebb7ce3bbd0c3989e18013047b3006", "CriticalEmbedding/Reference/GraphSeed.lean": "2a7b92bc33d23efa8205ac174062f5bfcc00b37b", "CriticalEmbedding/Reference/HeightCharts.lean": "fda2bcb5a9b7821aac3f825b8a7f1a141b4d07fc", "CriticalEmbedding/Reference/HeightPathControl.lean": "cae4a2a5ac68f7eca33bb1ac37f0d21eeb165526", "CriticalEmbedding/Reference/HeightStability.lean": "7f5720a8cd48776cc827ca07e6c99bbc865689a2", "CriticalEmbedding/Reference/InterfaceDraft.lean": "f87322759b8bb5121523bdc574a8dde7fd214a33", "CriticalEmbedding/Reference/MetricReserve.lean": "a62ad8161113620c3f4cbcc957eadde51ae4b8ed", "CriticalEmbedding/Reference/ReuseChecks.lean": "45b7d5cb898ac852b2c6e269dd55a26217c7daae"}}
+⚠ [2564/2592] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2611] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2607/2611] Replayed CriticalEmbedding.Reference.HeightStability
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Analysis.Normed.Group.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Topology.Separation.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2899/2899] Building CriticalEmbedding.Reference.HeightPathControl (7.6s)
+warning: CriticalEmbedding/Reference/HeightPathControl.lean: imports `Mathlib.Geometry.Manifold.Riemannian.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/27f9528f6c29/snapshot/CriticalEmbedding/Reference/HeightPathControl.lean -o /workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightPathControl.olean -i /workspace/scratch/27f9528f6c29/snapshot/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightPathControl.ilean -c /workspace/scratch/27f9528f6c29/snapshot/.lake/build/ir/CriticalEmbedding/Reference/HeightPathControl.c --setup /workspace/scratch/27f9528f6c29/snapshot/.lake/build/ir/CriticalEmbedding/Reference/HeightPathControl.setup.json --json
+error: CriticalEmbedding/Reference/HeightPathControl.lean:29:58: Could not find a model with corners for `M`.
+
+Hint: failures to find a model with corners can be debugged with the command `set_option trace.Elab.DiffGeo.MDiff true`.
+error: CriticalEmbedding/Reference/HeightPathControl.lean:30:67: Could not find a model with corners for `M`.
+
+Hint: failures to find a model with corners can be debugged with the command `set_option trace.Elab.DiffGeo.MDiff true`.
+error: CriticalEmbedding/Reference/HeightPathControl.lean:30:16: Could not find a model with corners for `M`.
+
+Hint: failures to find a model with corners can be debugged with the command `set_option trace.Elab.DiffGeo.MDiff true`.
+error: CriticalEmbedding/Reference/HeightPathControl.lean:31:35: Could not find a model with corners for `M`.
+
+Hint: failures to find a model with corners can be debugged with the command `set_option trace.Elab.DiffGeo.MDiff true`.
+error: CriticalEmbedding/Reference/HeightPathControl.lean:33:12: Could not find a model with corners for `E a`.
+
+Hint: failures to find a model with corners can be debugged with the command `set_option trace.Elab.DiffGeo.MDiff true`.
+error: CriticalEmbedding/Reference/HeightPathControl.lean:37:15: Could not find a model with corners for `E a`.
+
+Hint: failures to find a model with corners can be debugged with the command `set_option trace.Elab.DiffGeo.MDiff true`.
+error: CriticalEmbedding/Reference/HeightPathControl.lean:31:55: unsolved goals
+a : ℕ
+M : Type u_1
+inst✝ : TopologicalSpace M
+f : M → E a
+hf : sorry
+C : ℝ≥0
+hD : ∀ (x : ?m.74 hf), ‖?m.39‖ₑ ≤ ↑C
+x y : M
+γ : Path x y
+hγ : sorry
+δ : Path (f x) (f y) := γ.map ⋯
+hδ : sorry
+⊢ edist (f x) (f y) ≤ ↑C * ∫⁻ (t : ?m.78 hf hD γ hγ), ‖?m.59‖ₑ
+error: CriticalEmbedding/Reference/HeightPathControl.lean:50:61: Could not find a model with corners for `M`.
+
+Hint: failures to find a model with corners can be debugged with the command `set_option trace.Elab.DiffGeo.MDiff true`.
+error: CriticalEmbedding/Reference/HeightPathControl.lean:51:29: Could not find a model with corners for `M`.
+
+Hint: failures to find a model with corners can be debugged with the command `set_option trace.Elab.DiffGeo.MDiff true`.
+error: CriticalEmbedding/Reference/HeightPathControl.lean:55:20: Unknown identifier `height_edist_le_path_integral`
+error: CriticalEmbedding/Reference/HeightPathControl.lean:59:64: Could not find a model with corners for `M`.
+
+Hint: failures to find a model with corners can be debugged with the command `set_option trace.Elab.DiffGeo.MDiff true`.
+error: CriticalEmbedding/Reference/HeightPathControl.lean:60:89: Ambiguous term
+  ∞
+Possible interpretations:
+  ∞ : ℝ≥0∞
+  
+  ∞ : ℕ∞ω
+error: CriticalEmbedding/Reference/HeightPathControl.lean:60:16: Could not find a model with corners for `M`.
+
+Hint: failures to find a model with corners can be debugged with the command `set_option trace.Elab.DiffGeo.MDiff true`.
+error: CriticalEmbedding/Reference/HeightPathControl.lean:62:26: Invalid field `zero_le`: The environment does not contain `Subtype.zero_le`, so it is not possible to project the field `zero_le` from an expression
+  C
+of type `{ r // 0 ≤ r }`
+error: CriticalEmbedding/Reference/HeightPathControl.lean:63:4: Tactic `subst` failed: did not find equation for eliminating 'C'
+
+case inl
+n a : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace (E n) M
+inst✝¹ : IsManifold 𝓘(ℝ, E n) ∞ M
+inst✝ : RiemannianBundle (TangentSpace 𝓘(ℝ, E n))
+f : M → E a
+hf : sorry
+C : ℝ≥0
+hD : ∀ (x : ?m.83 hf), ‖?m.39‖ₑ ≤ ↑C
+x y : M
+hfinite : riemannianEDist 𝓘(ℝ, E n) x y ≠ sorry
+hC : ?m.90 = ?m.91
+⊢ edist (f x) (f y) ≤ ↑C * riemannianEDist 𝓘(ℝ, E n) x y
+error: CriticalEmbedding/Reference/HeightPathControl.lean:68:10: Unknown identifier `height_edist_le_intrinsic_of_pos`
+Some required targets logged failures:
+- CriticalEmbedding.Reference.HeightPathControl
+error: build failed
+
+EXIT_CODE=1
+ELAPSED_SECONDS=17.45

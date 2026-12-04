@@ -1,0 +1,867 @@
+{
+  "base_main": "2734904cf1c66bfe4403bc1f542aadd75517e29f",
+  "paper_sha": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "lean_version": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_sha": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "global_embedding_sha": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "modules": {
+    "HeightStability": {
+      "git_blob_sha": "7f5720a8cd48776cc827ca07e6c99bbc865689a2",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "heightMargins_add"
+        },
+        {
+          "kind": "theorem",
+          "name": "injective_of_heightMargins"
+        },
+        {
+          "kind": "theorem",
+          "name": "injective_of_projected_heightMargins"
+        },
+        {
+          "kind": "theorem",
+          "name": "isClosedEmbedding_of_projected_heightMargins"
+        },
+        {
+          "kind": "theorem",
+          "name": "isClosedEmbedding_of_retained_height"
+        },
+        {
+          "kind": "theorem",
+          "name": "heightMargins_of_linear_projection"
+        },
+        {
+          "kind": "theorem",
+          "name": "heightMargins_of_orthogonalProjection"
+        },
+        {
+          "kind": "theorem",
+          "name": "retained_orthogonal_height"
+        },
+        {
+          "kind": "theorem",
+          "name": "heightMargins_of_pointwise_limit"
+        },
+        {
+          "kind": "theorem",
+          "name": "heightMargins_of_hasSum_increments"
+        },
+        {
+          "kind": "theorem",
+          "name": "heightMargins_of_tendsto_increments"
+        },
+        {
+          "kind": "theorem",
+          "name": "retained_height_of_converging_maps"
+        }
+      ]
+    },
+    "HeightCharts": {
+      "git_blob_sha": "74383e6cbc319d8ccb5ccc81274b66acbae66451",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "exists_chart_antilipschitz_of_injective_fderiv"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_antilipschitz_of_compact_local_chords"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_intrinsic_edist_le_chart_edist"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_local_intrinsic_height_chord"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_intrinsic_height_chord_of_compact"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_heightMargins_of_injective_immersion"
+        },
+        {
+          "kind": "theorem",
+          "name": "heightMargins_scaled_isometry"
+        },
+        {
+          "kind": "def",
+          "name": "verticalHeightInclusion"
+        },
+        {
+          "kind": "theorem",
+          "name": "verticalHeightInclusion_apply"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_scaled_vertical_heightMargins"
+        }
+      ]
+    },
+    "MetricReserve": {
+      "git_blob_sha": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "bounded_metric_sublevel_of_lower"
+        },
+        {
+          "kind": "def",
+          "name": "metricOfLowerComparison"
+        },
+        {
+          "kind": "def",
+          "name": "subtractMetricDebit"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_metric_for_debit"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_scaled_debit_metric"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_uniform_tensor_upper"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_compact_scaled_debit_metric"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_smooth_height_gram"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_reserved_height_metric"
+        },
+        {
+          "kind": "theorem",
+          "name": "differential_lower_of_reference_gram_error"
+        },
+        {
+          "kind": "theorem",
+          "name": "h2_witness_for_smooth_debit"
+        },
+        {
+          "kind": "theorem",
+          "name": "mvfderiv_const_scale"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_scaled_short_immersion"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_immersion_gram_metric"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_uniform_immersion_gram_lower"
+        }
+      ]
+    },
+    "GraphSeed": {
+      "git_blob_sha": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec",
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "graphCoordinates"
+        },
+        {
+          "kind": "def",
+          "name": "graphConcat"
+        },
+        {
+          "kind": "theorem",
+          "name": "graphConcat_inner"
+        },
+        {
+          "kind": "theorem",
+          "name": "graphConcat_norm_sq"
+        },
+        {
+          "kind": "def",
+          "name": "graphHorizontal"
+        },
+        {
+          "kind": "def",
+          "name": "graphHeight"
+        },
+        {
+          "kind": "theorem",
+          "name": "graphHorizontal_concat"
+        },
+        {
+          "kind": "theorem",
+          "name": "graphHeight_concat"
+        },
+        {
+          "kind": "theorem",
+          "name": "graphHorizontal_norm_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "graphHeight_norm_le"
+        },
+        {
+          "kind": "def",
+          "name": "graphLeft"
+        },
+        {
+          "kind": "def",
+          "name": "graphRight"
+        },
+        {
+          "kind": "theorem",
+          "name": "graphLeft_apply"
+        },
+        {
+          "kind": "theorem",
+          "name": "graphRight_apply"
+        },
+        {
+          "kind": "def",
+          "name": "referenceGraph"
+        },
+        {
+          "kind": "theorem",
+          "name": "referenceGraph_eq_sum"
+        },
+        {
+          "kind": "theorem",
+          "name": "graphHorizontal_referenceGraph"
+        },
+        {
+          "kind": "theorem",
+          "name": "graphHeight_referenceGraph"
+        },
+        {
+          "kind": "theorem",
+          "name": "contMDiff_referenceGraph"
+        },
+        {
+          "kind": "theorem",
+          "name": "injective_referenceGraph"
+        },
+        {
+          "kind": "theorem",
+          "name": "isClosedEmbedding_referenceGraph"
+        },
+        {
+          "kind": "theorem",
+          "name": "mvfderiv_linear_postcomp"
+        },
+        {
+          "kind": "theorem",
+          "name": "mvfderiv_scale_at"
+        },
+        {
+          "kind": "theorem",
+          "name": "mvfderiv_referenceGraph"
+        },
+        {
+          "kind": "theorem",
+          "name": "inducedMetric_referenceGraph"
+        }
+      ]
+    },
+    "GraphEstimates": {
+      "git_blob_sha": "492dc761275dc5b849ed1a353917d4e5d4e5e331",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "norm_iteratedFDeriv_referenceGraph_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "referenceGraph_sub_same_height"
+        },
+        {
+          "kind": "theorem",
+          "name": "norm_iteratedFDeriv_referenceGraph_sub_same_height"
+        },
+        {
+          "kind": "theorem",
+          "name": "norm_iteratedFDeriv_referenceGraph_sub_zero_height"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_uniform_finite_jet_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_uniform_jet_bounds_through"
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_height_scale_with_finite_jet_reserve"
+        }
+      ]
+    },
+    "HeightPathControl": {
+      "git_blob_sha": "02f837a2ceb72818ff3dec1d3b9a3833ee3f7e91",
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "height_edist_le_path_integral"
+        },
+        {
+          "kind": "theorem",
+          "name": "height_edist_le_intrinsic_of_pos"
+        },
+        {
+          "kind": "theorem",
+          "name": "height_edist_le_intrinsic_of_finite"
+        },
+        {
+          "kind": "theorem",
+          "name": "height_norm_sub_le_intrinsic"
+        },
+        {
+          "kind": "theorem",
+          "name": "heightMargins_add_of_mfderiv_bound"
+        },
+        {
+          "kind": "theorem",
+          "name": "retained_height_of_converging_maps_of_mfderiv_bound"
+        }
+      ]
+    }
+  },
+  "axiom_audit": {
+    "source_inventory": "continuation-source-inventory.json",
+    "audited_declarations": 75,
+    "theorem_declarations": 65,
+    "all_standard_only": true,
+    "theorem1_proved": false,
+    "public_root_unchanged": true
+  },
+  "source_scan_after_comments_strings_removed": {
+    "HeightStability.lean": [],
+    "HeightCharts.lean": [],
+    "MetricReserve.lean": [],
+    "GraphSeed.lean": [],
+    "GraphEstimates.lean": [],
+    "HeightPathControl.lean": [],
+    "Checks/ContinuationAxioms.lean": []
+  },
+  "logs": [
+    {
+      "path": "logs/continuation/continuation-axioms-build.log",
+      "exit_code": 0,
+      "elapsed_seconds": 12.61,
+      "sha256": "abb89e19d565ff23c84cad66af528e19ff0ea0ee365edb81c0390b4a291e74b9"
+    },
+    {
+      "path": "logs/continuation/continuation-presubmit-build.log",
+      "exit_code": 0,
+      "elapsed_seconds": 8.93,
+      "sha256": "95f3da5c0d3f267b6aeb6c1815661d50a22f652776aecfcee0d7ca5ab08a2e75"
+    },
+    {
+      "path": "logs/continuation/continuation-root-build.log",
+      "exit_code": 0,
+      "elapsed_seconds": 16.1,
+      "sha256": "c224bf87179fd953a255a5538e79ae067ef09be74f3f905101d9c5487d37e62e"
+    },
+    {
+      "path": "logs/continuation/graph-estimates-attempt01.log",
+      "exit_code": 1,
+      "elapsed_seconds": 6.5,
+      "sha256": "88217e9fbf6d316881c2cd0e93b02393a501745146e59ef7a62212015907d0ab"
+    },
+    {
+      "path": "logs/continuation/graph-estimates-attempt02.log",
+      "exit_code": 0,
+      "elapsed_seconds": 7.93,
+      "sha256": "af1d6b369cf8cd98c0e9767673e210c161c08d2ccc6fbc215c1da263db314d3a"
+    },
+    {
+      "path": "logs/continuation/graph-seed-attempt01.log",
+      "exit_code": 1,
+      "elapsed_seconds": 11.13,
+      "sha256": "aca4430028a2180ea56ac2491a032637e43d6bc255003d28a91a03f244bd4ec9"
+    },
+    {
+      "path": "logs/continuation/graph-seed-attempt02.log",
+      "exit_code": 1,
+      "elapsed_seconds": 7.01,
+      "sha256": "921601bce79d3804091d518f53acad9ec62be782dba4c2ce607bf829fec3c227"
+    },
+    {
+      "path": "logs/continuation/graph-seed-attempt03.log",
+      "exit_code": 0,
+      "elapsed_seconds": 13.86,
+      "sha256": "b79e5ad70fa76595c59dfb4d2aa535fcc1b2ac216d9ac04d3ed20d79db03aa9c"
+    },
+    {
+      "path": "logs/continuation/graph-seed-attempt04.log",
+      "exit_code": 1,
+      "elapsed_seconds": 7.12,
+      "sha256": "227efe1165813a99ab5654477f73a684667733c143dd178be0ff31c0c2cd686d"
+    },
+    {
+      "path": "logs/continuation/graph-seed-attempt05.log",
+      "exit_code": 0,
+      "elapsed_seconds": 14.27,
+      "sha256": "31b67c0f95953af40f7a43e92294821e20b4406e3ec73df34637b9e5e94da981"
+    },
+    {
+      "path": "logs/continuation/height-charts-attempt01.log",
+      "exit_code": 1,
+      "elapsed_seconds": 6.68,
+      "sha256": "21cb5d3365134836e31554bdd42cb389a2dc4b57bd37cd5cd0fea029d25018d4"
+    },
+    {
+      "path": "logs/continuation/height-charts-attempt02.log",
+      "exit_code": 0,
+      "elapsed_seconds": 6.05,
+      "sha256": "03cc338621e987d1744637fa87b48efac32b7ab3ee80aa46c8b9bf5d00e53fbc"
+    },
+    {
+      "path": "logs/continuation/height-charts-attempt03.log",
+      "exit_code": 1,
+      "elapsed_seconds": 3.0,
+      "sha256": "0b95e4bea5717b69eaf76d41b1d99679fbf4b7c7daf74fdda6ae832ce441d875"
+    },
+    {
+      "path": "logs/continuation/height-charts-attempt04.log",
+      "exit_code": 1,
+      "elapsed_seconds": 7.61,
+      "sha256": "9cfdeea6ac44de4f4de6a7aab48b4f090a1997d7c8950d998fb7f3fb2a55fb43"
+    },
+    {
+      "path": "logs/continuation/height-charts-attempt05.log",
+      "exit_code": 1,
+      "elapsed_seconds": 7.34,
+      "sha256": "a39a19ac26a72a11d897e09483aa23262ccfe2bd9357d32660a8ee9f3ac89c7d"
+    },
+    {
+      "path": "logs/continuation/height-charts-attempt06.log",
+      "exit_code": 1,
+      "elapsed_seconds": 11.43,
+      "sha256": "27e65d1ce12d4a596bae5caea25cccb52921bb2c0864527643820af28ae69f14"
+    },
+    {
+      "path": "logs/continuation/height-charts-attempt07.log",
+      "exit_code": 0,
+      "elapsed_seconds": 23.42,
+      "sha256": "1b20f07144b3aa9f09dbd31909e46aac34d872a6ba647d7ef9df36a4aef5841f"
+    },
+    {
+      "path": "logs/continuation/height-charts-attempt08.log",
+      "exit_code": 1,
+      "elapsed_seconds": 27.35,
+      "sha256": "10b68e3385c31eec5fe4fd130bcb574353a79ebcf6b96b816ec48b79e62fd067"
+    },
+    {
+      "path": "logs/continuation/height-charts-attempt09.log",
+      "exit_code": 0,
+      "elapsed_seconds": 8.85,
+      "sha256": "25995e9199aaa2e5f7ac80c028847e5b7d978246b03c600457dc78094596fef3"
+    },
+    {
+      "path": "logs/continuation/height-charts-axioms.log",
+      "exit_code": 0,
+      "elapsed_seconds": 4.92,
+      "sha256": "67ab361d7a6c4f317351cf00b8f6f4667c6e415a119044e64618203be570685d"
+    },
+    {
+      "path": "logs/continuation/height-path-attempt01.log",
+      "exit_code": 1,
+      "elapsed_seconds": 17.45,
+      "sha256": "b806c74c3a7f3f30785e68cd4f8af7ea052f9f0c7971b45236a6e7f5e711199a"
+    },
+    {
+      "path": "logs/continuation/height-path-attempt02.log",
+      "exit_code": 1,
+      "elapsed_seconds": 12.68,
+      "sha256": "dd8665e96d10994df18251e2021921af588bb57a225d410457a2562843e0fb9a"
+    },
+    {
+      "path": "logs/continuation/height-path-attempt03.log",
+      "exit_code": 1,
+      "elapsed_seconds": 8.48,
+      "sha256": "980aeabe9486e751e8630e3585a62add7a76a5fed2978d715cafa9e42219ae09"
+    },
+    {
+      "path": "logs/continuation/height-path-attempt04.log",
+      "exit_code": 1,
+      "elapsed_seconds": 8.05,
+      "sha256": "03c5ca27c44df0a6290f623b36348dd890e0d678e261013e92394cfc64f665f0"
+    },
+    {
+      "path": "logs/continuation/height-path-attempt05.log",
+      "exit_code": 0,
+      "elapsed_seconds": 18.58,
+      "sha256": "b7695484228e106caee4bf6548f76478b588468f2206362e714e195ef4d68da2"
+    },
+    {
+      "path": "logs/continuation/height-path-axioms.log",
+      "exit_code": 0,
+      "elapsed_seconds": 5.49,
+      "sha256": "2f4e2ea25645111c9db0d6b9dcd504fe74431577075a573a7bb9981136c8841a"
+    },
+    {
+      "path": "logs/continuation/height-path-finalbuild.log",
+      "exit_code": 0,
+      "elapsed_seconds": 23.57,
+      "sha256": "4b28ee5858b244a94408cbef783751b9c7efb01c780a12cef35b087d1959e817"
+    },
+    {
+      "path": "logs/continuation/height-stability-attempt01.log",
+      "exit_code": 0,
+      "elapsed_seconds": 6.56,
+      "sha256": "a8b3336779a1276794f69d578756ffec2fd4ef9facbc42516928725b79029fc3"
+    },
+    {
+      "path": "logs/continuation/height-stability-attempt02.log",
+      "exit_code": 0,
+      "elapsed_seconds": 9.25,
+      "sha256": "7401be41d027db5973503f95b5de38f3cd3817bab59e0cc61ea3c42def291593"
+    },
+    {
+      "path": "logs/continuation/height-stability-axioms.log",
+      "exit_code": 0,
+      "elapsed_seconds": 3.0,
+      "sha256": "db85b2b2e77632db316dc132731723ad36c3a4d0578a48c7b44be788464565a0"
+    },
+    {
+      "path": "logs/continuation/height-stability-finalbuild.log",
+      "exit_code": 0,
+      "elapsed_seconds": 5.06,
+      "sha256": "405642ac009192f9b40f864a3548b17d7a9d77ed2cb1d2020f5d5ad5586ed529"
+    },
+    {
+      "path": "logs/continuation/metric-reserve-attempt01.log",
+      "exit_code": 1,
+      "elapsed_seconds": 16.75,
+      "sha256": "3b2f80a48fa8d54944151eebc1319f5599e8efc45123feb116cfa8556d8d327b"
+    },
+    {
+      "path": "logs/continuation/metric-reserve-attempt02.log",
+      "exit_code": 1,
+      "elapsed_seconds": 20.12,
+      "sha256": "25e4c72f98792780e1ec3fc5bb12acaeeb8ab8bdaa7a51f79bf01899ecad15db"
+    },
+    {
+      "path": "logs/continuation/metric-reserve-attempt03.log",
+      "exit_code": 1,
+      "elapsed_seconds": 22.24,
+      "sha256": "dc1917958067e0bc4b732ee7a3b3a8f2c30a901bfefa737333369296e7c7b3fe"
+    },
+    {
+      "path": "logs/continuation/metric-reserve-attempt04.log",
+      "exit_code": 0,
+      "elapsed_seconds": 16.86,
+      "sha256": "e4274305a39ac61214a2b7a013571c841502027aa2d094779df602a8af3a604e"
+    },
+    {
+      "path": "logs/continuation/metric-reserve-attempt05.log",
+      "exit_code": 1,
+      "elapsed_seconds": 21.17,
+      "sha256": "32c5daec48ead3a92cf66d21f8263893e4a725cfd21a5bdb8480168a852dd920"
+    },
+    {
+      "path": "logs/continuation/metric-reserve-attempt06.log",
+      "exit_code": 0,
+      "elapsed_seconds": 26.8,
+      "sha256": "43c6374a97839f8ce2a8743d9a80ef02cf27d6b8400c4041b569b2cbb89dd3ad"
+    },
+    {
+      "path": "logs/continuation/metric-reserve-attempt07.log",
+      "exit_code": 1,
+      "elapsed_seconds": 35.79,
+      "sha256": "1dbfa2ea977f3871e3b848886f81827c58868eb9ae580444da7d20978875cef9"
+    },
+    {
+      "path": "logs/continuation/metric-reserve-attempt08.log",
+      "exit_code": 0,
+      "elapsed_seconds": 25.2,
+      "sha256": "b7f96992bd7054771c6d63b858bee8a6d801130c4b15e84040b569eb15a4c3a4"
+    },
+    {
+      "path": "logs/continuation/metric-reserve-axioms.log",
+      "exit_code": 0,
+      "elapsed_seconds": 3.76,
+      "sha256": "7d3558815b09d1fe4c993f2ba57ede8c94a7f24a07a251239b11e20c6dfdfe58"
+    }
+  ],
+  "owned_files": [
+    {
+      "path": "CriticalEmbedding/Reference/HeightStability.lean",
+      "git_blob_sha": "7f5720a8cd48776cc827ca07e6c99bbc865689a2",
+      "bytes": 10501
+    },
+    {
+      "path": "CriticalEmbedding/Reference/HeightCharts.lean",
+      "git_blob_sha": "74383e6cbc319d8ccb5ccc81274b66acbae66451",
+      "bytes": 22737
+    },
+    {
+      "path": "CriticalEmbedding/Reference/MetricReserve.lean",
+      "git_blob_sha": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9",
+      "bytes": 21755
+    },
+    {
+      "path": "CriticalEmbedding/Reference/GraphSeed.lean",
+      "git_blob_sha": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec",
+      "bytes": 11365
+    },
+    {
+      "path": "CriticalEmbedding/Reference/GraphEstimates.lean",
+      "git_blob_sha": "492dc761275dc5b849ed1a353917d4e5d4e5e331",
+      "bytes": 6250
+    },
+    {
+      "path": "CriticalEmbedding/Reference/HeightPathControl.lean",
+      "git_blob_sha": "02f837a2ceb72818ff3dec1d3b9a3833ee3f7e91",
+      "bytes": 8241
+    },
+    {
+      "path": "CriticalEmbedding/Reference/Checks/ContinuationAxioms.lean",
+      "git_blob_sha": "6f12d8d1b0dbb5d31de9e4066eb3dbd132d9d276",
+      "bytes": 5803
+    },
+    {
+      "path": "CriticalEmbedding/Reference/README.md",
+      "git_blob_sha": "6b083a34b7e08dc0cc6a36b209385517fdaaff57",
+      "bytes": 7854
+    },
+    {
+      "path": "CriticalEmbedding/Reference/CONTINUATION.md",
+      "git_blob_sha": "3617a765507a366b8fb3ce24c025c0a7973fa18f",
+      "bytes": 9237
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/continuation-axioms-build.log",
+      "git_blob_sha": "ca1b1c4d0c18827858e4030b0f4f035d6ba85415",
+      "bytes": 24432
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/continuation-axioms-receipt.json",
+      "git_blob_sha": "dacb11ffeaed148cae1e4963a2673a7a102f3a06",
+      "bytes": 10395
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/continuation-presubmit-build.log",
+      "git_blob_sha": "d05abf582579607816c254536cc6747d018629ab",
+      "bytes": 24552
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/continuation-root-build.log",
+      "git_blob_sha": "c77f93cc160a97619eac5ea10d811cdebcb91590",
+      "bytes": 3381
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/continuation-source-inventory.json",
+      "git_blob_sha": "4cd6da8c201a316d843826ea75f9f185c5182bb3",
+      "bytes": 7531
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-estimates-attempt01.log",
+      "git_blob_sha": "b47b920085e1bd9d2ed0f4060fde4b778e3c0135",
+      "bytes": 7158
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-estimates-attempt02.log",
+      "git_blob_sha": "42b4f58c94d223a7cbcd52254002f9c0ce0519ae",
+      "bytes": 4681
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-seed-attempt01.log",
+      "git_blob_sha": "e00997df00fd8294e2cf79b78494695a87ea41ba",
+      "bytes": 6482
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-seed-attempt02.log",
+      "git_blob_sha": "4acbeafdc16b04007bbe93c0218bdd93f1e2e488",
+      "bytes": 6020
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-seed-attempt03.log",
+      "git_blob_sha": "77a5282fe675b546e351d4788d734f12ab11bb4f",
+      "bytes": 4049
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-seed-attempt04.log",
+      "git_blob_sha": "4bfef235dbf96f9e79ee4a7c1d23b4be2fd061e4",
+      "bytes": 7024
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/graph-seed-attempt05.log",
+      "git_blob_sha": "7356e471bc3fe2e1a4ca7baafc12409d14aaa515",
+      "bytes": 4283
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt01.log",
+      "git_blob_sha": "b12facf588aa1f943e23f206f29796688105ac08",
+      "bytes": 4784
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt02.log",
+      "git_blob_sha": "9cc1084971478c5793ac78a1ce2036f681019fbf",
+      "bytes": 1137
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt03.log",
+      "git_blob_sha": "9f0a00faf8a7ffc871c9eaff1d8730a939b317c5",
+      "bytes": 4806
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt04.log",
+      "git_blob_sha": "29bc334f5a65a1ab6ec139bf8714a950b887b1df",
+      "bytes": 8701
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt05.log",
+      "git_blob_sha": "d839c4f3fc3252ddf03936ac97eec6c464b0106f",
+      "bytes": 6844
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt06.log",
+      "git_blob_sha": "d11ae5d0e71e83df549a66b4ae68871c94a3e0fa",
+      "bytes": 7475
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt07.log",
+      "git_blob_sha": "f6bed4da36c001cee4129855fb4edb10dc4aa5a5",
+      "bytes": 4230
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt08.log",
+      "git_blob_sha": "e127d8345f7bff5f555e3efae18e33d78e805d2a",
+      "bytes": 8934
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-attempt09.log",
+      "git_blob_sha": "65801c8e74314878f91fd110ee362c1ebad99270",
+      "bytes": 4581
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-charts-axioms.log",
+      "git_blob_sha": "96da09e591d16541f5feda8139fd5ac2a9115f7f",
+      "bytes": 3443
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-attempt01.log",
+      "git_blob_sha": "d0dc28034e67e15205f1fffdc6b0255bd2df8f35",
+      "bytes": 10389
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-attempt02.log",
+      "git_blob_sha": "3c88206980f87b723f8b0b409f1c6fab2a646f6e",
+      "bytes": 7413
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-attempt03.log",
+      "git_blob_sha": "b7dc0cbbd9822d22ede2dbafbe067f3e34e9cd44",
+      "bytes": 9274
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-attempt04.log",
+      "git_blob_sha": "7680d992d634bf956d40e3567a50185cd98e32c8",
+      "bytes": 7210
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-attempt05.log",
+      "git_blob_sha": "fa1dcc5cc4d9ac61da3a7699a2774f565e4aa96a",
+      "bytes": 5417
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-axioms.log",
+      "git_blob_sha": "61687097e353aa3e16dd587580462b1883803200",
+      "bytes": 2140
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-path-finalbuild.log",
+      "git_blob_sha": "9d466b895ba8effbe92546e79a6e9070dd6adda8",
+      "bytes": 4937
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-stability-attempt01.log",
+      "git_blob_sha": "fa3f317e5d9701901dae7b45a1f5e23301570a02",
+      "bytes": 3870
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-stability-attempt02.log",
+      "git_blob_sha": "5230adf0aab0917d56d8bf6dc3c4657e271a1a83",
+      "bytes": 4342
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-stability-axioms.log",
+      "git_blob_sha": "1844f83757011b19954348671fe20bbfea01cbc4",
+      "bytes": 2573
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/height-stability-finalbuild.log",
+      "git_blob_sha": "bbe27e345607602bcc27d4d8b5aa09bd1e31d605",
+      "bytes": 4432
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt01.log",
+      "git_blob_sha": "45c910b670489c8b76829f70b6edf8721092e225",
+      "bytes": 11624
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt02.log",
+      "git_blob_sha": "0b958320fbc9ff7b62a18202e3220e0945b87cc4",
+      "bytes": 10753
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt03.log",
+      "git_blob_sha": "f69614536b121bc09fd710a790f99806d01acf4f",
+      "bytes": 7033
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt04.log",
+      "git_blob_sha": "4cccb221bbbf06c96e95ee7c48ef24fcb35847e3",
+      "bytes": 4993
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt05.log",
+      "git_blob_sha": "52fbbaff762b3a70bdd5ef37937afb046e71d0e9",
+      "bytes": 7235
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt06.log",
+      "git_blob_sha": "aaabcafbf0b7f7e0bc255a05da1930cccb1605b5",
+      "bytes": 5461
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt07.log",
+      "git_blob_sha": "8231b8f90c1170f3fac3be0b178ec2478e3ef3cd",
+      "bytes": 7348
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-attempt08.log",
+      "git_blob_sha": "f4d4001e663f58825ea6b2c4856e94cd39eb5f56",
+      "bytes": 5091
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/metric-reserve-axioms.log",
+      "git_blob_sha": "b3e0f0d85280de8508e7adbd914b4e8fdcadaf6c",
+      "bytes": 3077
+    },
+    {
+      "path": "CriticalEmbedding/Reference/logs/continuation/recovered-dependency-sources.json",
+      "git_blob_sha": "dbb1fa2239a215441de31716f15f3981e707e73a",
+      "bytes": 2520
+    }
+  ],
+  "public_root_imports": [
+    "CriticalEmbedding.Foundations.Target"
+  ],
+  "public_dag_frozen": false,
+  "first_missing_statement": "Draft.heightExists n M: one smooth embedding into E (2*n+1) with injective actual derivative, from controlled simultaneous secant and tangent projection",
+  "theorem1_proved": false
+}

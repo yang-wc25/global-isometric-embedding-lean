@@ -1,0 +1,332 @@
+{
+  "HeightStability": {
+    "git_blob_sha": "7f5720a8cd48776cc827ca07e6c99bbc865689a2",
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "heightMargins_add"
+      },
+      {
+        "kind": "theorem",
+        "name": "injective_of_heightMargins"
+      },
+      {
+        "kind": "theorem",
+        "name": "injective_of_projected_heightMargins"
+      },
+      {
+        "kind": "theorem",
+        "name": "isClosedEmbedding_of_projected_heightMargins"
+      },
+      {
+        "kind": "theorem",
+        "name": "isClosedEmbedding_of_retained_height"
+      },
+      {
+        "kind": "theorem",
+        "name": "heightMargins_of_linear_projection"
+      },
+      {
+        "kind": "theorem",
+        "name": "heightMargins_of_orthogonalProjection"
+      },
+      {
+        "kind": "theorem",
+        "name": "retained_orthogonal_height"
+      },
+      {
+        "kind": "theorem",
+        "name": "heightMargins_of_pointwise_limit"
+      },
+      {
+        "kind": "theorem",
+        "name": "heightMargins_of_hasSum_increments"
+      },
+      {
+        "kind": "theorem",
+        "name": "heightMargins_of_tendsto_increments"
+      },
+      {
+        "kind": "theorem",
+        "name": "retained_height_of_converging_maps"
+      }
+    ]
+  },
+  "HeightCharts": {
+    "git_blob_sha": "74383e6cbc319d8ccb5ccc81274b66acbae66451",
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "exists_chart_antilipschitz_of_injective_fderiv"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_antilipschitz_of_compact_local_chords"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_intrinsic_edist_le_chart_edist"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_local_intrinsic_height_chord"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_intrinsic_height_chord_of_compact"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_heightMargins_of_injective_immersion"
+      },
+      {
+        "kind": "theorem",
+        "name": "heightMargins_scaled_isometry"
+      },
+      {
+        "kind": "def",
+        "name": "verticalHeightInclusion"
+      },
+      {
+        "kind": "theorem",
+        "name": "verticalHeightInclusion_apply"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_scaled_vertical_heightMargins"
+      }
+    ]
+  },
+  "MetricReserve": {
+    "git_blob_sha": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9",
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "bounded_metric_sublevel_of_lower"
+      },
+      {
+        "kind": "def",
+        "name": "metricOfLowerComparison"
+      },
+      {
+        "kind": "def",
+        "name": "subtractMetricDebit"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_metric_for_debit"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_scaled_debit_metric"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_uniform_tensor_upper"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_compact_scaled_debit_metric"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_smooth_height_gram"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_reserved_height_metric"
+      },
+      {
+        "kind": "theorem",
+        "name": "differential_lower_of_reference_gram_error"
+      },
+      {
+        "kind": "theorem",
+        "name": "h2_witness_for_smooth_debit"
+      },
+      {
+        "kind": "theorem",
+        "name": "mvfderiv_const_scale"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_scaled_short_immersion"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_immersion_gram_metric"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_uniform_immersion_gram_lower"
+      }
+    ]
+  },
+  "GraphSeed": {
+    "git_blob_sha": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec",
+    "declarations": [
+      {
+        "kind": "def",
+        "name": "graphCoordinates"
+      },
+      {
+        "kind": "def",
+        "name": "graphConcat"
+      },
+      {
+        "kind": "theorem",
+        "name": "graphConcat_inner"
+      },
+      {
+        "kind": "theorem",
+        "name": "graphConcat_norm_sq"
+      },
+      {
+        "kind": "def",
+        "name": "graphHorizontal"
+      },
+      {
+        "kind": "def",
+        "name": "graphHeight"
+      },
+      {
+        "kind": "theorem",
+        "name": "graphHorizontal_concat"
+      },
+      {
+        "kind": "theorem",
+        "name": "graphHeight_concat"
+      },
+      {
+        "kind": "theorem",
+        "name": "graphHorizontal_norm_le"
+      },
+      {
+        "kind": "theorem",
+        "name": "graphHeight_norm_le"
+      },
+      {
+        "kind": "def",
+        "name": "graphLeft"
+      },
+      {
+        "kind": "def",
+        "name": "graphRight"
+      },
+      {
+        "kind": "theorem",
+        "name": "graphLeft_apply"
+      },
+      {
+        "kind": "theorem",
+        "name": "graphRight_apply"
+      },
+      {
+        "kind": "def",
+        "name": "referenceGraph"
+      },
+      {
+        "kind": "theorem",
+        "name": "referenceGraph_eq_sum"
+      },
+      {
+        "kind": "theorem",
+        "name": "graphHorizontal_referenceGraph"
+      },
+      {
+        "kind": "theorem",
+        "name": "graphHeight_referenceGraph"
+      },
+      {
+        "kind": "theorem",
+        "name": "contMDiff_referenceGraph"
+      },
+      {
+        "kind": "theorem",
+        "name": "injective_referenceGraph"
+      },
+      {
+        "kind": "theorem",
+        "name": "isClosedEmbedding_referenceGraph"
+      },
+      {
+        "kind": "theorem",
+        "name": "mvfderiv_linear_postcomp"
+      },
+      {
+        "kind": "theorem",
+        "name": "mvfderiv_scale_at"
+      },
+      {
+        "kind": "theorem",
+        "name": "mvfderiv_referenceGraph"
+      },
+      {
+        "kind": "theorem",
+        "name": "inducedMetric_referenceGraph"
+      }
+    ]
+  },
+  "GraphEstimates": {
+    "git_blob_sha": "492dc761275dc5b849ed1a353917d4e5d4e5e331",
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "norm_iteratedFDeriv_referenceGraph_le"
+      },
+      {
+        "kind": "theorem",
+        "name": "referenceGraph_sub_same_height"
+      },
+      {
+        "kind": "theorem",
+        "name": "norm_iteratedFDeriv_referenceGraph_sub_same_height"
+      },
+      {
+        "kind": "theorem",
+        "name": "norm_iteratedFDeriv_referenceGraph_sub_zero_height"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_uniform_finite_jet_bound"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_uniform_jet_bounds_through"
+      },
+      {
+        "kind": "theorem",
+        "name": "exists_height_scale_with_finite_jet_reserve"
+      }
+    ]
+  },
+  "HeightPathControl": {
+    "git_blob_sha": "02f837a2ceb72818ff3dec1d3b9a3833ee3f7e91",
+    "declarations": [
+      {
+        "kind": "theorem",
+        "name": "height_edist_le_path_integral"
+      },
+      {
+        "kind": "theorem",
+        "name": "height_edist_le_intrinsic_of_pos"
+      },
+      {
+        "kind": "theorem",
+        "name": "height_edist_le_intrinsic_of_finite"
+      },
+      {
+        "kind": "theorem",
+        "name": "height_norm_sub_le_intrinsic"
+      },
+      {
+        "kind": "theorem",
+        "name": "heightMargins_add_of_mfderiv_bound"
+      },
+      {
+        "kind": "theorem",
+        "name": "retained_height_of_converging_maps_of_mfderiv_bound"
+      }
+    ]
+  }
+}

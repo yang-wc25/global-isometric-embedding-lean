@@ -1,9 +1,12 @@
 # Window 2: reference immersion and separating height
 
-**Phase 1 review packet. The reference construction and Theorem 1 are not proved.**
+**Continued isolated proofs. The complete reference construction and Theorem 1 are not proved.**
 Only `CriticalEmbedding/Reference/` is changed. The public entry point, shared
 definitions, Lake configuration and root DAG are unchanged. The coordinator's
-`dag.json` still says `frozen: false`; none of this packet opens phase 2.
+`dag.json` still says `frozen: false`; the new leaves do not enter the public root.
+The actual continuation, exact declarations, first open nodes and reproducible
+commands are in [CONTINUATION.md](CONTINUATION.md). This adds proofs to the
+already published phase-one packet without replacing its reuse inventory.
 
 ## Source and scope
 
@@ -40,6 +43,10 @@ definitions, Lake configuration and root DAG are unchanged. The coordinator's
 | [Checks/Estimates.lean](Checks/Estimates.lean) | Isolated proofs of the conditional height perturbation inequality, H2's scalar endpoint reserve, and the scalar graph-projection estimate. |
 | [PROOF_ANALYSIS.md](PROOF_ANALYSIS.md), [AUDIT.md](AUDIT.md) | Proof calculations and independent review, with remaining mathematical and representation obligations. |
 | [BUILD_REPORT.md](BUILD_REPORT.md), [logs](logs/) | Exact build commands, exit codes, axiom output, pinned manifest, and interrupted/failed attempts kept separate from successes. |
+| [HeightCharts.lean](HeightCharts.lean), [HeightStability.lean](HeightStability.lean), [HeightPathControl.lean](HeightPathControl.lean) | Actual intrinsic component-height margins, strict residual budgets, derivative-to-path control, and preservation at the same physical limit. |
+| [MetricReserve.lean](MetricReserve.lean) | Actual smooth Gram tensors, positive reserved metrics, uniform compact bounds, and scaling of a selected immersion to a strictly short one. |
+| [GraphSeed.lean](GraphSeed.lean), [GraphEstimates.lean](GraphEstimates.lean) | One orthogonal Euclidean graph, its exact derivative and Gram identity, and finite-order reserves for the same map. |
+| [Checks/ContinuationAxioms.lean](Checks/ContinuationAxioms.lean), [continuation-validation.json](continuation-validation.json) | Transitive axiom audit of all 75 new declarations: 65 theorems and 10 data constructions. |
 
 ## Substantive dependency decisions
 
@@ -58,9 +65,10 @@ definitions, Lake configuration and root DAG are unchanged. The coordinator's
    Its arbitrary upper accuracy bound is proved at the endpoint, not at every
    partial slot. The corrected scalar endpoint estimate is kernel checked.
 4. The height contract explicitly requires positive distance between distinct
-   points in one component. The path-distance construction and derivative-to-
-   Lipschitz comparison still must be implemented. The conditional perturbation
-   theorem alone does not construct a separating height.
+   points in one component. `HeightCharts` now derives this from the original
+   prescribed metric, and `HeightPathControl` proves the derivative-to-distance
+   comparison. Existence of the initial height in exactly `2n+1` coordinates is
+   still a separate missing geometric construction.
 5. Pointwise orthogonal transport preserves norm and scalar energy means even
    when it depends on the angle. It does not generally preserve the vector mean
    or commute with differentiating a profile. These are separate obligations.
@@ -75,8 +83,9 @@ proof placeholders or custom axioms. They are not imported by the public root.
 
 There is still no proved declaration inhabiting `PrescribedMetricTarget`, so
 there is no main-theorem axiom receipt. Formal injection in dimension `2n−1`,
-the complete H1/H2 construction, its C¹ limit, intrinsic height margins and
-smooth bundle transport remain substantial unimplemented obligations.
+the complete H1/H2 construction, its C¹ limit, and smooth bundle transport
+remain substantial obligations. The continuation proofs and their limits are
+reported separately below the original phase-one checks in `CONTINUATION.md`.
 
 ## Concrete coordinator review
 

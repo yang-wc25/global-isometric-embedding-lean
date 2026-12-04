@@ -1,0 +1,34 @@
+{"cwd": "/workspace/scratch/27f9528f6c29/snapshot", "argv": ["lake", "env", "lean", "-j", "1", "--stdin"], "LEAN_NUM_THREADS": "1", "runtime": "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin", "start_utc": "2026-12-04T20:07:06.353562+00:00", "reference_source_blobs_at_start": {"CriticalEmbedding/Reference/Checks/Estimates.lean": "63795a8e2d9ea57f911d2860fd2cbf5088276435", "CriticalEmbedding/Reference/Checks/Inventory.lean": "6f67cba625ebb7ce3bbd0c3989e18013047b3006", "CriticalEmbedding/Reference/GraphSeed.lean": "cdcd0a3ea034192a6e97adc27a3ca7412e84daa8", "CriticalEmbedding/Reference/HeightCharts.lean": "54af684530ced6af2227288b84337e7c96a24f0a", "CriticalEmbedding/Reference/HeightStability.lean": "7f5720a8cd48776cc827ca07e6c99bbc865689a2", "CriticalEmbedding/Reference/InterfaceDraft.lean": "f87322759b8bb5121523bdc574a8dde7fd214a33", "CriticalEmbedding/Reference/MetricReserve.lean": "45f12164de0de69cffa38be78c5bea45241e8e74", "CriticalEmbedding/Reference/ReuseChecks.lean": "45b7d5cb898ac852b2c6e269dd55a26217c7daae"}}
+'CriticalEmbedding.Reference.heightMargins_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.injective_of_heightMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.injective_of_projected_heightMargins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.isClosedEmbedding_of_projected_heightMargins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.isClosedEmbedding_of_retained_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.heightMargins_of_linear_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.heightMargins_of_orthogonalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.retained_orthogonal_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Reference.heightMargins_of_pointwise_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.heightMargins_of_hasSum_increments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.heightMargins_of_tendsto_increments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Reference.retained_height_of_converging_maps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_CODE=0
+ELAPSED_SECONDS=3.00

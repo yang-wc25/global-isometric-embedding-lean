@@ -1,0 +1,85 @@
+import CriticalEmbedding.Reference.HeightStability
+import CriticalEmbedding.Reference.HeightCharts
+import CriticalEmbedding.Reference.MetricReserve
+import CriticalEmbedding.Reference.GraphSeed
+import CriticalEmbedding.Reference.GraphEstimates
+import CriticalEmbedding.Reference.HeightPathControl
+
+/-! Actual declaration-closure audit for the first continuation proof batch.
+This file is deliberately outside the public import closure. -/
+
+#print axioms CriticalEmbedding.Reference.heightMargins_add
+#print axioms CriticalEmbedding.Reference.injective_of_heightMargins
+#print axioms CriticalEmbedding.Reference.injective_of_projected_heightMargins
+#print axioms CriticalEmbedding.Reference.isClosedEmbedding_of_projected_heightMargins
+#print axioms CriticalEmbedding.Reference.isClosedEmbedding_of_retained_height
+#print axioms CriticalEmbedding.Reference.heightMargins_of_linear_projection
+#print axioms CriticalEmbedding.Reference.heightMargins_of_orthogonalProjection
+#print axioms CriticalEmbedding.Reference.retained_orthogonal_height
+#print axioms CriticalEmbedding.Reference.heightMargins_of_pointwise_limit
+#print axioms CriticalEmbedding.Reference.heightMargins_of_hasSum_increments
+#print axioms CriticalEmbedding.Reference.heightMargins_of_tendsto_increments
+#print axioms CriticalEmbedding.Reference.retained_height_of_converging_maps
+#print axioms CriticalEmbedding.Reference.exists_chart_antilipschitz_of_injective_fderiv
+#print axioms CriticalEmbedding.Reference.exists_antilipschitz_of_compact_local_chords
+#print axioms CriticalEmbedding.Reference.exists_intrinsic_edist_le_chart_edist
+#print axioms CriticalEmbedding.Reference.exists_local_intrinsic_height_chord
+#print axioms CriticalEmbedding.Reference.exists_intrinsic_height_chord_of_compact
+#print axioms CriticalEmbedding.Reference.exists_heightMargins_of_injective_immersion
+#print axioms CriticalEmbedding.Reference.heightMargins_scaled_isometry
+#print axioms CriticalEmbedding.Reference.verticalHeightInclusion
+#print axioms CriticalEmbedding.Reference.verticalHeightInclusion_apply
+#print axioms CriticalEmbedding.Reference.exists_scaled_vertical_heightMargins
+#print axioms CriticalEmbedding.Reference.bounded_metric_sublevel_of_lower
+#print axioms CriticalEmbedding.Reference.metricOfLowerComparison
+#print axioms CriticalEmbedding.Reference.subtractMetricDebit
+#print axioms CriticalEmbedding.Reference.exists_metric_for_debit
+#print axioms CriticalEmbedding.Reference.exists_scaled_debit_metric
+#print axioms CriticalEmbedding.Reference.exists_uniform_tensor_upper
+#print axioms CriticalEmbedding.Reference.exists_compact_scaled_debit_metric
+#print axioms CriticalEmbedding.Reference.exists_smooth_height_gram
+#print axioms CriticalEmbedding.Reference.exists_reserved_height_metric
+#print axioms CriticalEmbedding.Reference.differential_lower_of_reference_gram_error
+#print axioms CriticalEmbedding.Reference.h2_witness_for_smooth_debit
+#print axioms CriticalEmbedding.Reference.mvfderiv_const_scale
+#print axioms CriticalEmbedding.Reference.exists_scaled_short_immersion
+#print axioms CriticalEmbedding.Reference.exists_immersion_gram_metric
+#print axioms CriticalEmbedding.Reference.exists_uniform_immersion_gram_lower
+#print axioms CriticalEmbedding.Reference.graphCoordinates
+#print axioms CriticalEmbedding.Reference.graphConcat
+#print axioms CriticalEmbedding.Reference.graphConcat_inner
+#print axioms CriticalEmbedding.Reference.graphConcat_norm_sq
+#print axioms CriticalEmbedding.Reference.graphHorizontal
+#print axioms CriticalEmbedding.Reference.graphHeight
+#print axioms CriticalEmbedding.Reference.graphHorizontal_concat
+#print axioms CriticalEmbedding.Reference.graphHeight_concat
+#print axioms CriticalEmbedding.Reference.graphHorizontal_norm_le
+#print axioms CriticalEmbedding.Reference.graphHeight_norm_le
+#print axioms CriticalEmbedding.Reference.graphLeft
+#print axioms CriticalEmbedding.Reference.graphRight
+#print axioms CriticalEmbedding.Reference.graphLeft_apply
+#print axioms CriticalEmbedding.Reference.graphRight_apply
+#print axioms CriticalEmbedding.Reference.referenceGraph
+#print axioms CriticalEmbedding.Reference.referenceGraph_eq_sum
+#print axioms CriticalEmbedding.Reference.graphHorizontal_referenceGraph
+#print axioms CriticalEmbedding.Reference.graphHeight_referenceGraph
+#print axioms CriticalEmbedding.Reference.contMDiff_referenceGraph
+#print axioms CriticalEmbedding.Reference.injective_referenceGraph
+#print axioms CriticalEmbedding.Reference.isClosedEmbedding_referenceGraph
+#print axioms CriticalEmbedding.Reference.mvfderiv_linear_postcomp
+#print axioms CriticalEmbedding.Reference.mvfderiv_scale_at
+#print axioms CriticalEmbedding.Reference.mvfderiv_referenceGraph
+#print axioms CriticalEmbedding.Reference.inducedMetric_referenceGraph
+#print axioms CriticalEmbedding.Reference.norm_iteratedFDeriv_referenceGraph_le
+#print axioms CriticalEmbedding.Reference.referenceGraph_sub_same_height
+#print axioms CriticalEmbedding.Reference.norm_iteratedFDeriv_referenceGraph_sub_same_height
+#print axioms CriticalEmbedding.Reference.norm_iteratedFDeriv_referenceGraph_sub_zero_height
+#print axioms CriticalEmbedding.Reference.exists_uniform_finite_jet_bound
+#print axioms CriticalEmbedding.Reference.exists_uniform_jet_bounds_through
+#print axioms CriticalEmbedding.Reference.exists_height_scale_with_finite_jet_reserve
+#print axioms CriticalEmbedding.Reference.height_edist_le_path_integral
+#print axioms CriticalEmbedding.Reference.height_edist_le_intrinsic_of_pos
+#print axioms CriticalEmbedding.Reference.height_edist_le_intrinsic_of_finite
+#print axioms CriticalEmbedding.Reference.height_norm_sub_le_intrinsic
+#print axioms CriticalEmbedding.Reference.heightMargins_add_of_mfderiv_bound
+#print axioms CriticalEmbedding.Reference.retained_height_of_converging_maps_of_mfderiv_bound
