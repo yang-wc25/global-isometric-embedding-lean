@@ -1,0 +1,115 @@
+{
+  "commit": "29aa23ca8817ef803ae45b3dfb2bfd2b4015fd66",
+  "parent": "62a455e528d6780822d5c4f66cdec69dae439cee",
+  "expected_sha": "62a455e528d6780822d5c4f66cdec69dae439cee",
+  "force": false,
+  "files": [
+    {
+      "path": "CriticalEmbedding/Endpoint/AUDIT.md",
+      "sha": "a3b7af165ee3420e245e52386a51b17f182fe04f"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/AxiomChecks.lean",
+      "sha": "4c128dae9446d11e5b6c679cac0c9bf30e44e405"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/BLUEPRINT.md",
+      "sha": "857877a0e3e5d766271afc179da589f668427a0d"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/DimensionChecks.lean",
+      "sha": "77046c1bfda42e591d2167e4bc75540dabf090f6"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/INTERFACES.md",
+      "sha": "054ce13b62f7664ee22f8da957418f3efe5a35a7"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/InterfaceChecks.lean",
+      "sha": "b18fc14f80b22a5c6dcf313902841f8f429b8166"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/LogarithmicChecks.lean",
+      "sha": "1b056680493ff93566ad9e30688c4f8e54174e0e"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PROOF_ANALYSIS.md",
+      "sha": "9699ac6137d514806213bb66d3b09faf4e777bb5"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/README.md",
+      "sha": "fae2d07038a7f08ab051c7a5a3c9ec2228fb7bbe"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/REUSE_AUDIT.md",
+      "sha": "6b77ef535235139845a216f8b0b1bf2d4c4ce996"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/README.md",
+      "sha": "161f20d5d7f97e4794e623b2b429f7532b94b400"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/cache-fetch.log",
+      "sha": "eee5e5c9015a12f9be6e94de71180803cd69aaf5"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/dimension-final.log",
+      "sha": "162825c7657d91962ae1e6238d6d4f5ffe4d0360"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/dimension-initial.log",
+      "sha": "dd6d71ab5a036d42401931e4f63eaabd7c533d88"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/documented-signatures.log",
+      "sha": "6783a1acd9d2861c43e99249f2aea00a523e660d"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/final-source-compile.log",
+      "sha": "5817cecb58a8cf06c2d6bde346abcd376bb4ab56"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/interface-compile-initial.log",
+      "sha": "cc9de450ff35b858772b919b8d145ced8b8f2f58"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/lake-build-endpoint.log",
+      "sha": "957a291d318a638b024ba8334d7243ee41c38332"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/lake-build-snapshot.log",
+      "sha": "7a682f96b524cd01f8212181d46e1cba0f5f26e3"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/logarithmic-checks.log",
+      "sha": "230fd546806c4d375d93e8ce5a0a0019432917fe"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/source-provenance.json",
+      "sha": "54765353947bac7e3006c382a6dd6ce1e10e5174"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/source-scan.json",
+      "sha": "8154d783e4ded335f9bdb504113b76199dca03bd"
+    }
+  ],
+  "all_contents_and_blobs_match": true,
+  "readback_complete": true,
+  "changed_paths_all_under": "CriticalEmbedding/Endpoint/",
+  "scope_check": 22,
+  "previous_attempts": [
+    {
+      "commit": "9c0634427172d42849d20a70baa5a4515360f208",
+      "expected_sha": "ad2fb41de8064a1d616b522da573d1b0b495a679",
+      "force": false,
+      "result": "GitHub GraphQL UNKNOWN error; subsequently observed main at 54a5bea694bb823489625c559856471fe29206f0; re-synced before retry"
+    },
+    {
+      "commit": "281cea1cb362a764400829cbba59a140fc79d3f0",
+      "expected_sha": "54a5bea694bb823489625c559856471fe29206f0",
+      "force": false,
+      "result": "GitHub GraphQL UNKNOWN error; subsequently observed main at 62a455e528d6780822d5c4f66cdec69dae439cee; re-synced before retry"
+    }
+  ],
+  "verified_at_utc": "2026-12-04T15:52:21.985650+00:00"
+}

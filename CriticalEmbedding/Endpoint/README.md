@@ -79,3 +79,23 @@ The final project gate still requires a proved unconditional theorem of type
 audit of that theorem and its entire proof dependency closure. The successful
 build of a target definition and these helper theorems does not meet that gate.
 No such main theorem is declared here.
+
+## Publication and continuation
+
+The first packet was published as
+`29aa23ca8817ef803ae45b3dfb2bfd2b4015fd66`, on synchronized main
+`62a455e528d6780822d5c4f66cdec69dae439cee`. All 22 published files were then
+fetched individually and verified byte-for-byte and by Git blob. The source
+files materialized from those responses passed the default build, explicit
+Endpoint build, individual compilation of all four Endpoint Lean files, and
+independent public-entry compilation. The raw receipt is
+[postpublication-build.log](validation/postpublication-build.log).
+
+[The Issue #1 handoff](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7416574877)
+requests review of the concrete dimension-only condition table and its
+construction coverage, the uniformly absolute C04 bound, and the same physical
+limit supplied by Convergence. The coordinator review at the synchronized
+parent explicitly retains phase one and prohibits shared proof integration on
+the strength of those proposals. The public DAG remains unfrozen. The next
+proof-producing inputs are stated in the blueprint and proof analysis; no new
+assumption or placeholder theorem replaces them.
