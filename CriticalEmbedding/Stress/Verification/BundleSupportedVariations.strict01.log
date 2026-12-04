@@ -1,0 +1,14 @@
+CriticalEmbedding/Stress/BundleSupportedVariations.lean:74:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'CriticalEmbedding.Stress.cutoffAtlasFrame_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.cutoffAtlasFrame_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.cutoffAtlasFrame_eq_basisAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.exists_finite_supported_spanning_sections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

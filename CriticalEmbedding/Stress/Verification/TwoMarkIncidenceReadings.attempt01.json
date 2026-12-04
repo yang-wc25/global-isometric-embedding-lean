@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T20:54:55.284775+00:00",
+  "base_sha": "490bbbf03622de3e7bd4edfe4cecd211e318dada",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.TwoMarkIncidenceReadings"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/TwoMarkIncidenceReadings.lean",
+  "source_sha256": "fc2dd7dacdced4114f39f6bf4b1e0ab19d1fe715acf24bed92bb1d4ee169a58a",
+  "source_git_blob": "ee55d57f480ee4ab8d2c3401174e95c8efa6d7f7",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 21.867,
+  "log_sha256": "1adad1681204e33c3a29880b6e782145bfb5b639f1b8a47426be584beb8f8215"
+}

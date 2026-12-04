@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T20:52:38.064243+00:00",
+  "base_sha": "490bbbf03622de3e7bd4edfe4cecd211e318dada",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.ReferenceNormalVariations"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/ReferenceNormalVariations.lean",
+  "source_sha256": "5fd47e6b58c03f9802bc61ced4dd20edb9b45de32fb26a2e60bb27179c5e0eec",
+  "source_git_blob": "35585f171e70c9bcfae88cf4fe19db901a9e2ac4",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 26.897,
+  "log_sha256": "4e3a6240f0ccc27602c198792f1f33960c821f50200b2b17a04122b0c1b8fc37"
+}

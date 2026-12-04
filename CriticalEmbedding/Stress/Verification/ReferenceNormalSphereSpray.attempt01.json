@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T20:59:25.743151+00:00",
+  "base_sha": "490bbbf03622de3e7bd4edfe4cecd211e318dada",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.ReferenceNormalSphereSpray"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/ReferenceNormalSphereSpray.lean",
+  "source_sha256": "b1dc6df8642b102b5b46b8d0afd874b0e467ad44d42d5cd37c0a922bb6ad772f",
+  "source_git_blob": "0a279d3b395e76727904b1f63b40a53e7c085fc1",
+  "source_unchanged": true,
+  "exit_status": 1,
+  "elapsed_seconds": 178.615,
+  "log_sha256": "069797bd05bd73b9a5fcb9d7ea0f7cd395aa62e835f55a7fa8911cb3da6aef6c"
+}

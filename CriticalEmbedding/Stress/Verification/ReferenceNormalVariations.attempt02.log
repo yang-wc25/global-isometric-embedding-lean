@@ -1,0 +1,40 @@
+⚠ [2561/2585] Replayed GlobalEmbedding.Paper.NormalSpace
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2562/2585] Replayed GlobalEmbedding.Paper.ImmersionNormalRank
+warning: src/Foundations/GlobalEmbedding/Paper/ImmersionNormalRank.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2595/2607] Replayed GlobalEmbedding.Paper.GeneralChartRangeNeighborhood
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2600/2607] Replayed GlobalEmbedding.Paper.GeneralChartPushforward
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2612/2629] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2614/2629] Replayed GlobalEmbedding.Paper.SmoothFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2626/2629] Replayed GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean: imports `Mathlib.Analysis.InnerProductSpace.EuclideanDist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2627/2629] Replayed GlobalEmbedding.Paper.FixedChartSmoothNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2629/2629] Built CriticalEmbedding.Stress.ReferenceNormalVariations (14s)
+warning: CriticalEmbedding/Stress/ReferenceNormalVariations.lean: imports `Mathlib.LinearAlgebra.Dimension.Free` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:96:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:97:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:98:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:99:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_finite_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:100:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:101:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:102:0: 'CriticalEmbedding.Stress.referenceHorizontalNormal_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2629 jobs).

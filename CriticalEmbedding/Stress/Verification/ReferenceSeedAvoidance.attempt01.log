@@ -1,0 +1,178 @@
+⚠ [2561/2587] Replayed GlobalEmbedding.Paper.NormalSpace
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2562/2587] Replayed GlobalEmbedding.Paper.ImmersionNormalRank
+warning: src/Foundations/GlobalEmbedding/Paper/ImmersionNormalRank.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2595/2607] Replayed GlobalEmbedding.Paper.GeneralChartRangeNeighborhood
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2600/2607] Replayed GlobalEmbedding.Paper.GeneralChartPushforward
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2611/2633] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2613/2633] Replayed GlobalEmbedding.Paper.SmoothFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2625/2633] Replayed GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean: imports `Mathlib.Analysis.InnerProductSpace.EuclideanDist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2627/2649] Replayed GlobalEmbedding.Paper.FixedChartSmoothNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2629/2649] Replayed CriticalEmbedding.Stress.ReferenceNormalVariations
+warning: CriticalEmbedding/Stress/ReferenceNormalVariations.lean: imports `Mathlib.LinearAlgebra.Dimension.Free` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:96:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:97:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:98:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:99:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_finite_span' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:100:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_contMDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:101:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_pullback' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:102:0: 'CriticalEmbedding.Stress.referenceHorizontalNormal_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2630/2649] Replayed CriticalEmbedding.Stress.ReferenceRankSeed
+warning: CriticalEmbedding/Stress/ReferenceRankSeed.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/ReferenceRankSeed.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/ReferenceRankSeed.lean: imports `Mathlib.LinearAlgebra.Matrix.Notation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/ReferenceRankSeed.lean:117:0: 'CriticalEmbedding.Stress.exists_operator_on_independent_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceRankSeed.lean:118:0: 'CriticalEmbedding.Stress.referenceMarkedPair_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceRankSeed.lean:119:0: 'CriticalEmbedding.Stress.referenceMarkedPair_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceRankSeed.lean:120:0: 'CriticalEmbedding.Stress.referenceMarkedPair_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceRankSeed.lean:121:0: 'CriticalEmbedding.Stress.referenceMarkedPair_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceRankSeed.lean:122:0: 'CriticalEmbedding.Stress.fourColumn_rank_three_of_no_kernel_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceRankSeed.lean:123:0: 'CriticalEmbedding.Stress.referenceRankSeed_dimension' depends on axioms: [propext, Quot.sound]
+⚠ [2679/2685] Replayed GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2695/2701] Replayed GlobalEmbedding.Paper.RegularLevelLocalGraph
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2775/2781] Replayed GlobalEmbedding.Paper.AvoidanceManifoldChartRank
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean:74:0: 'GlobalEmbedding.Paper.avoidance_manifold_chart_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2778/2781] Replayed GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean:37:0: 'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2779/2781] Replayed GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean:78:0: 'GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2780/2781] Replayed GlobalEmbedding.Paper.AvoidanceManifoldLocalNull
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldLocalNull.lean:68:0: 'GlobalEmbedding.Paper.avoidance_manifold_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2781/2781] Building CriticalEmbedding.Stress.ReferenceSeedAvoidance (126s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean -o /workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/ReferenceSeedAvoidance.olean -i /workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/ReferenceSeedAvoidance.ilean -c /workspace/scratch/dbd4c92da167/repo/.lake/build/ir/CriticalEmbedding/Stress/ReferenceSeedAvoidance.c --setup /workspace/scratch/dbd4c92da167/repo/.lake/build/ir/CriticalEmbedding/Stress/ReferenceSeedAvoidance.setup.json --json
+error: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:43:4: Type mismatch: After simplification, term
+  Eq.symm hv
+ has type
+  @Eq F ((d% D (i p)) ((mfderiv% i p) ((NormedSpace.fromTangentSpace p).symm v))) ((L y) v)
+but is expected to have type
+  @Eq F (↑(d% D (p, y)) ((mfderiv% i p) ((NormedSpace.fromTangentSpace p).symm v))) (↑(L y) v)
+error: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:67:8: failed to synthesize instance of type class
+  ChartedSpace (P × G) (P × Y)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:70:12: failed to synthesize instance of type class
+  ChartedSpace (P × G) (P × Y)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:72:12: failed to synthesize instance of type class
+  ChartedSpace (P × G) (P × Y)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:81:26: failed to synthesize instance of type class
+  ChartedSpace (P × G) (P × Y)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:85:58: Unknown identifier `hk`
+error: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:84:11: Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+case refine_1
+P : Type u_1
+G : Type u_2
+F : Type u_3
+Y : Type u_4
+inst✝¹² : NormedAddCommGroup P
+inst✝¹¹ : NormedSpace ℝ P
+inst✝¹⁰ : FiniteDimensional ℝ P
+inst✝⁹ : NormedAddCommGroup G
+inst✝⁸ : NormedSpace ℝ G
+inst✝⁷ : FiniteDimensional ℝ G
+inst✝⁶ : NormedAddCommGroup F
+inst✝⁵ : NormedSpace ℝ F
+inst✝⁴ : FiniteDimensional ℝ F
+inst✝³ : TopologicalSpace Y
+inst✝² : ChartedSpace G Y
+inst✝¹ : IsManifold 𝓘(ℝ, G) ∞ Y
+inst✝ : SecondCountableTopology Y
+L : Y → P →L[ℝ] F
+B : Set Y
+hD : ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, G)) 𝓘(ℝ, F) ∞ fun z => (L z.2) z.1
+hr : ∀ y ∈ B, Module.finrank ℝ G < Module.finrank ℝ ↥(↑(L y)).range
+D : P × Y → F := fun z => (L z.2) z.1
+R : Set (P × Y) := {z | z.2 ∈ B ∧ D z = 0}
+c : P ≃L[ℝ] Fin (Module.finrank ℝ P) → ℝ := (Module.finBasis ℝ P).equivFun.toContinuousLinearEquiv
+α : P × Y → Fin (Module.finrank ℝ P) → ℝ := fun z => c z.1
+this : sorry := sorry
+hd : sorry
+hα : sorry
+z : P × Y
+hz : z ∈ R
+h : Module.finrank ℝ G < Module.finrank ℝ ↥(↑((mfderiv% fun z => (L z.2) z.1) (z.1, z.2))).range
+x✝ : ∃ V, IsOpen V ∧ z ∈ V ∧ V ⊆ univ ∧ volume (?m.481 '' (V ∩ D ⁻¹' {0})) = 0
+⊢ AddCommMonoid sorry
+error: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:117:8: failed to synthesize instance of type class
+  ChartedSpace (E × AMarks) (M × AMarks)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:120:12: failed to synthesize instance of type class
+  ChartedSpace (ModelProd Q (E × AMarks)) (Q × M × AMarks)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:143:20: failed to synthesize instance of type class
+  ChartedSpace (E × AMarks) (M × AMarks)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:143:9: Tactic `rcases` failed: `x✝ : ?m.491` is not an inductive datatype
+warning: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:139:57: This simp argument is unused:
+  finrank_euclideanSpace_fin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [AMarks, AAmbient, Module.finrank_pi_fintype]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:149:0: 'CriticalEmbedding.Stress.exists_parameter_avoiding_linear_marked_family' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean:150:0: 'CriticalEmbedding.Stress.exists_reference_rank_three_parameter' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Stress.ReferenceSeedAvoidance
+error: build failed

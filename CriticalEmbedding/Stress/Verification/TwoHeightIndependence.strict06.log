@@ -1,0 +1,12 @@
+'CriticalEmbedding.Stress.heightRieszColumns_independent_of_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.heightRieszColumns_independent_of_shared_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.exists_two_mark_tangent_of_distinct_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.exists_two_mark_tangent_of_shared_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,11 @@
+'CriticalEmbedding.Stress.exists_operator_on_independent_inputs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.referenceMarkedPair_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.referenceMarkedPair_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.referenceMarkedPair_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.referenceMarkedPair_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.fourColumn_rank_three_of_no_kernel_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.referenceRankSeed_dimension' depends on axioms: [propext, Quot.sound]

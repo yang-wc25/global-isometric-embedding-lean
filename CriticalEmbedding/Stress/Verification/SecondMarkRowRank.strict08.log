@@ -1,0 +1,6 @@
+'CriticalEmbedding.Stress.markedRowSpan_finrank_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.finrank_le_markedRowSpan_add_missing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.markedRowSpan_eq_top_of_gram_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.second_mark_rank_of_named_gram' depends on axioms: [propext, Classical.choice, Quot.sound]

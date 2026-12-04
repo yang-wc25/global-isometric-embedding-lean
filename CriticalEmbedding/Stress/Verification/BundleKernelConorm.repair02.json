@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T21:02:16.029286+00:00",
+  "base_sha": "490bbbf03622de3e7bd4edfe4cecd211e318dada",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.BundleKernelConorm"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/BundleKernelConorm.lean",
+  "source_sha256": "d105ef6e1029ddb2eb82c581fcc1ac1a9aa7db8b0fcedb6f49adaa5dec45a206",
+  "source_git_blob": "39f81304a53bf8f48cf528e35bca8dff714cc8a3",
+  "source_unchanged": true,
+  "exit_status": 1,
+  "elapsed_seconds": 111.489,
+  "log_sha256": "281b3e583afb22f7ff006d9b7ba9aa11b410993794480a7b3442f0cba8fc56e1"
+}

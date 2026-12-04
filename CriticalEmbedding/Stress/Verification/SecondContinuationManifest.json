@@ -1,0 +1,1543 @@
+{
+  "created_at_utc": "2026-12-04T21:29:31.454001+00:00",
+  "status": "checked second continuation packet; postpublication readback and compilation recorded separately",
+  "synchronized_main": "90140c44b701db4cfb968d1a412a27da9fa55cab",
+  "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "paper_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "primary_tex_lines": [
+    1479,
+    1563
+  ],
+  "scope": "CriticalEmbedding/Stress only; public entry/Lake/DAG unchanged; Theorem 1 unproved",
+  "pins": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_sha": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "mathlib_license": "Apache-2.0",
+    "global_embedding_lean_sha": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "global_embedding_license": "No blanket root license found; imported pinned dependency, no copied implementation."
+  },
+  "proof_module_count": 20,
+  "public_theorem_count": 91,
+  "public_data_count": 25,
+  "source_and_strict_checks": [
+    {
+      "module": "CriticalEmbedding.Stress.BundleKernelConorm",
+      "path": "CriticalEmbedding/Stress/BundleKernelConorm.lean",
+      "git_blob": "39f81304a53bf8f48cf528e35bca8dff714cc8a3",
+      "sha256": "d105ef6e1029ddb2eb82c581fcc1ac1a9aa7db8b0fcedb6f49adaa5dec45a206",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/BundleKernelConorm.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/BundleKernelConorm.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/BundleKernelConorm.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "828d9c22df42a6ad7dcc4747198d7cdb1fc33726f93e3f2c758bf258e66f93c7"
+      },
+      "public_theorems": 1,
+      "public_data": 0
+    },
+    {
+      "module": "CriticalEmbedding.Stress.BundleKernelEstimates",
+      "path": "CriticalEmbedding/Stress/BundleKernelEstimates.lean",
+      "git_blob": "1752c7f5aaa5ff67ad1198bda2e0b682eb4cb8e0",
+      "sha256": "da8be52dde2a98bd836a95427e4f464320e22a40dd55b4229c60d447922cc4b1",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/BundleKernelEstimates.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/BundleKernelEstimates.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/BundleKernelEstimates.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "21d35583ee23f8493e45552adca64e3e5c3de5aa91e46c243fc09cefb1501312"
+      },
+      "public_theorems": 1,
+      "public_data": 0
+    },
+    {
+      "module": "CriticalEmbedding.Stress.BundleSupportedVariations",
+      "path": "CriticalEmbedding/Stress/BundleSupportedVariations.lean",
+      "git_blob": "567e1c4a603ed944e47a091c55a3c175354405c1",
+      "sha256": "0b3b67a32264f09ae560cdd4f555f3383e2f2aed4364770292bb5050006fa3fd",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/BundleSupportedVariations.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/BundleSupportedVariations.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/BundleSupportedVariations.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "d2881b00d952d13ec8d435360620ca5c95065b5a5c54e20e50d0e038136e566f"
+      },
+      "public_theorems": 4,
+      "public_data": 1
+    },
+    {
+      "module": "CriticalEmbedding.Stress.CharacterHarmonicVariation",
+      "path": "CriticalEmbedding/Stress/CharacterHarmonicVariation.lean",
+      "git_blob": "0c48259c38144c8298d6a336eb71279fde71db8f",
+      "sha256": "b31d9ca62747998b6411427ed18a24f3e16d1593f0ea81860748e440befd81c8",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/CharacterHarmonicVariation.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/CharacterHarmonicVariation.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/CharacterHarmonicVariation.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "96aa08833e9256c7aa301fcde37f51197c5039ed05584ecb235abd7a3d492f27"
+      },
+      "public_theorems": 3,
+      "public_data": 2
+    },
+    {
+      "module": "CriticalEmbedding.Stress.FourHarmonicReadings",
+      "path": "CriticalEmbedding/Stress/FourHarmonicReadings.lean",
+      "git_blob": "790b4be8f8963e405daef373a9ab79daf9d14508",
+      "sha256": "afae218ab6920b7bab7065ff6069b0d00fb7f75601d555fda371454cac1e4c54",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/FourHarmonicReadings.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/FourHarmonicReadings.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/FourHarmonicReadings.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "b3ded3ae5adace6a5b17e3991e43828a1e22f38c1393f048dd2a2a4d70c7fccc"
+      },
+      "public_theorems": 5,
+      "public_data": 2
+    },
+    {
+      "module": "CriticalEmbedding.Stress.LocalQuantitativeKernel",
+      "path": "CriticalEmbedding/Stress/LocalQuantitativeKernel.lean",
+      "git_blob": "294faaeb8f1c5313dd88098f41f6be863606ac89",
+      "sha256": "415e9b419d5b70e530a1606bce096fa0fc7772dd7c4ef63e3c118cc91844fc15",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/LocalQuantitativeKernel.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/LocalQuantitativeKernel.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/LocalQuantitativeKernel.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "1d02af4b312311bca3bec248f1ed4627b6bda354bb5fea6d0959cbb48415e543"
+      },
+      "public_theorems": 2,
+      "public_data": 0
+    },
+    {
+      "module": "CriticalEmbedding.Stress.MarkedAngularJet",
+      "path": "CriticalEmbedding/Stress/MarkedAngularJet.lean",
+      "git_blob": "619a4f595cfdfaec30c3a93cf33625c7cbce589a",
+      "sha256": "c768a36a204911b54c29b56613d1968d342d1b95926c31284aac9b2b5e23c425",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/MarkedAngularJet.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/MarkedAngularJet.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/MarkedAngularJet.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "efd464e13a4baf4a00ba0383019d35db55906502eeca2c1aaf093d089c4c154b"
+      },
+      "public_theorems": 3,
+      "public_data": 3
+    },
+    {
+      "module": "CriticalEmbedding.Stress.NonpolarHeights",
+      "path": "CriticalEmbedding/Stress/NonpolarHeights.lean",
+      "git_blob": "85a6202941474b37ab8a9394605c18fd02341946",
+      "sha256": "18cd8cb3c19d21600fe938d330b9819975648cc78ba2fd53f6d75054e6e914ef",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/NonpolarHeights.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/NonpolarHeights.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/NonpolarHeights.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "81a59bf0ec85c92729190d2e047810ee3ad4d66c91deb7c71e5b474d07baf948"
+      },
+      "public_theorems": 5,
+      "public_data": 2
+    },
+    {
+      "module": "CriticalEmbedding.Stress.NonpolarIncidenceGraph",
+      "path": "CriticalEmbedding/Stress/NonpolarIncidenceGraph.lean",
+      "git_blob": "ce30801607ed91d3f26ee2ae550b24b03f42bcb3",
+      "sha256": "c91a2e890f6330e64cc182e782c2297ed1b658799752b41b94e8ef325ddde77c",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/NonpolarIncidenceGraph.strict08.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/NonpolarIncidenceGraph.strict08.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/NonpolarIncidenceGraph.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "93ba2ca204418d6be20b1e8eeb12a0e3b0893eae60505c49bd9cb60089ecbd75"
+      },
+      "public_theorems": 6,
+      "public_data": 4
+    },
+    {
+      "module": "CriticalEmbedding.Stress.ReferenceNormalSphereSpray",
+      "path": "CriticalEmbedding/Stress/ReferenceNormalSphereSpray.lean",
+      "git_blob": "7f9eb5e968ed58912105f113c52d174cf4db91ad",
+      "sha256": "12a2c6e1cce9e863e2da4f9f961e1edad6e839fee98cc6c7742bcf1331185bf2",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/ReferenceNormalSphereSpray.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/ReferenceNormalSphereSpray.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/ReferenceNormalSphereSpray.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "146cd6ec7ffbedcf23fd7515aa7b8dee80ecedabf836c3509eb3807eed95c382"
+      },
+      "public_theorems": 7,
+      "public_data": 2
+    },
+    {
+      "module": "CriticalEmbedding.Stress.ReferenceNormalVariations",
+      "path": "CriticalEmbedding/Stress/ReferenceNormalVariations.lean",
+      "git_blob": "35585f171e70c9bcfae88cf4fe19db901a9e2ac4",
+      "sha256": "5fd47e6b58c03f9802bc61ced4dd20edb9b45de32fb26a2e60bb27179c5e0eec",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/ReferenceNormalVariations.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/ReferenceNormalVariations.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/ReferenceNormalVariations.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "bbd6fed1da07dfc527fc8766e428420475d037bbb29f08d7ae880e38414860bb"
+      },
+      "public_theorems": 7,
+      "public_data": 1
+    },
+    {
+      "module": "CriticalEmbedding.Stress.ReferenceRankSeed",
+      "path": "CriticalEmbedding/Stress/ReferenceRankSeed.lean",
+      "git_blob": "50423d30b9ae5a7a618dce51c1eb8272fe9cb49d",
+      "sha256": "44699ad64ba251b82cc7a88c07963e50808fc5493af695f00e4f193d99dfaa1d",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/ReferenceRankSeed.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/ReferenceRankSeed.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/ReferenceRankSeed.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "2d95e5fa59301e8f65c025711ad6582d3f107ca4c3d9391577359b5836be7ec2"
+      },
+      "public_theorems": 7,
+      "public_data": 1
+    },
+    {
+      "module": "CriticalEmbedding.Stress.ReferenceSeedAvoidance",
+      "path": "CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean",
+      "git_blob": "ae587f6ff2b455607d2380115701c918a01f4e1c",
+      "sha256": "c15fee7c27530883a415eabde93e9eb52d4bbf42d9a71dc0185ec23bbfeb9f02",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/ReferenceSeedAvoidance.strict08.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/ReferenceSeedAvoidance.strict08.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "28c7561d81e9f07939c51004814771e18dd606b64fe06383b2a0988032021756"
+      },
+      "public_theorems": 3,
+      "public_data": 0
+    },
+    {
+      "module": "CriticalEmbedding.Stress.ReferenceSeedEnergy",
+      "path": "CriticalEmbedding/Stress/ReferenceSeedEnergy.lean",
+      "git_blob": "2c5874cbce01f2b5a51afbff8fd997ff0902e491",
+      "sha256": "1f690126000dc829a2c5bd0ee4be486a7e33b180a7391b719d4c52ffdac3cbbf",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/ReferenceSeedEnergy.strict08.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/ReferenceSeedEnergy.strict08.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/ReferenceSeedEnergy.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "f7c3d577ce9f543871a10cb78a55fd162ce9c697b85e3216f1812c7973ddeb5b"
+      },
+      "public_theorems": 5,
+      "public_data": 2
+    },
+    {
+      "module": "CriticalEmbedding.Stress.SecondMarkRowRank",
+      "path": "CriticalEmbedding/Stress/SecondMarkRowRank.lean",
+      "git_blob": "10843895972d09ca6fe1ecf0c430b401ba3dab07",
+      "sha256": "7715dae22fa46e7c947ea1c07ce0da1d96cb1b22b9a2de355285c0f288744ea1",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/SecondMarkRowRank.strict08.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/SecondMarkRowRank.strict08.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/SecondMarkRowRank.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "33b39fb7845402629db43c4be69a83d7e876f0176622fc45d200d33e468bea5d"
+      },
+      "public_theorems": 4,
+      "public_data": 1
+    },
+    {
+      "module": "CriticalEmbedding.Stress.SharedLineJointRank",
+      "path": "CriticalEmbedding/Stress/SharedLineJointRank.lean",
+      "git_blob": "7d5d4012e7f80a0c5fcd765213a5fc630c198ada",
+      "sha256": "369ae9444ed0ddb9092c26b7db26c48627dd53bcbc61a505270fb9f7bb1a3450",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/SharedLineJointRank.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/SharedLineJointRank.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/SharedLineJointRank.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "b8c6795fde408f9cbe74ea0e8cdce1d9396b765129cea5a538358f23069631b9"
+      },
+      "public_theorems": 3,
+      "public_data": 0
+    },
+    {
+      "module": "CriticalEmbedding.Stress.SphereHemisphereChart",
+      "path": "CriticalEmbedding/Stress/SphereHemisphereChart.lean",
+      "git_blob": "f64380ca9cca98215e130b33db262937c964d8c5",
+      "sha256": "469e02967d52a057ee32596d02f96fe90826dd5bfec7dc929197eb5b6ad5b6b4",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/SphereHemisphereChart.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/SphereHemisphereChart.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/SphereHemisphereChart.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "e4fe75567ac7242ea478538c06fb444cc3e5c5aa94f59d68883148f3291a4504"
+      },
+      "public_theorems": 13,
+      "public_data": 2
+    },
+    {
+      "module": "CriticalEmbedding.Stress.TwoHeightIndependence",
+      "path": "CriticalEmbedding/Stress/TwoHeightIndependence.lean",
+      "git_blob": "29bee3ad97ad1a0a2b178f90df5e1307db26dc9c",
+      "sha256": "cd917136e7e6b27457caf4e43eeff06d4613881aa85967515acc578f94a5c63e",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/TwoHeightIndependence.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/TwoHeightIndependence.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/TwoHeightIndependence.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "2e6583c6d86a5fdf383b870ca4357d1307712b7bd45c4872bd8b2369e7e19eee"
+      },
+      "public_theorems": 4,
+      "public_data": 0
+    },
+    {
+      "module": "CriticalEmbedding.Stress.TwoHeightTangents",
+      "path": "CriticalEmbedding/Stress/TwoHeightTangents.lean",
+      "git_blob": "2ee73fdbce1045ec63a8539f1fcfdc49575bc3d9",
+      "sha256": "cf2a9666358426225ccbe4aa0a8ac0c9ffeb0c73a839da5614331ad56a190660",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/TwoHeightTangents.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/TwoHeightTangents.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/TwoHeightTangents.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "29bb8b730a278ce5c603222a0180e491b7e6ba744b83146b7bde91c7939d0097"
+      },
+      "public_theorems": 4,
+      "public_data": 0
+    },
+    {
+      "module": "CriticalEmbedding.Stress.TwoMarkIncidenceReadings",
+      "path": "CriticalEmbedding/Stress/TwoMarkIncidenceReadings.lean",
+      "git_blob": "ee55d57f480ee4ab8d2c3401174e95c8efa6d7f7",
+      "sha256": "fc2dd7dacdced4114f39f6bf4b1e0ab19d1fe715acf24bed92bb1d4ee169a58a",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/TwoMarkIncidenceReadings.strict06.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/TwoMarkIncidenceReadings.strict06.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/TwoMarkIncidenceReadings.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "3da2157e5a33c06e4944e5eb3e6ef4782e6608789b4d865f4e7065fafa710f73"
+      },
+      "public_theorems": 4,
+      "public_data": 2
+    },
+    {
+      "module": "CriticalEmbedding.Stress.SecondAll",
+      "path": "CriticalEmbedding/Stress/SecondAll.lean",
+      "git_blob": "df7e721ad0b3a64c0edf8820f311d5accb2f8d62",
+      "sha256": "0091f9e38efce100812a6288d0a437a72e4e2e91189573287f3a7a663a8be044",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/SecondAll.strict08.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/SecondAll.strict08.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/SecondAll.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "public_theorems": 0,
+      "public_data": 0
+    },
+    {
+      "module": "CriticalEmbedding.Stress.SecondAxiomChecks",
+      "path": "CriticalEmbedding/Stress/SecondAxiomChecks.lean",
+      "git_blob": "ba44a3ed89ed1e0587510cd8d144c283286b4317",
+      "sha256": "28485353693677fedd83034323426b7b77f6949c5358010d1efd4a67102d2f3d",
+      "strict_check": {
+        "receipt": "CriticalEmbedding/Stress/Verification/SecondAxiomChecks.strict08.json",
+        "raw_log": "CriticalEmbedding/Stress/Verification/SecondAxiomChecks.strict08.log",
+        "argv": [
+          "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/Stress/SecondAxiomChecks.lean"
+        ],
+        "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+        "exit_status": 0,
+        "source_unchanged": true,
+        "log_sha256": "9d07e871a18fb4c1e0dc084258b02ac818187bc61be0198a58f716cdc84a7fb1"
+      },
+      "public_theorems": 0,
+      "public_data": 0
+    }
+  ],
+  "aggregate_lake_receipts": [
+    "CriticalEmbedding/Stress/Verification/SecondAll.lint07.json",
+    "CriticalEmbedding/Stress/Verification/SecondAxiomChecks.lint07.json"
+  ],
+  "axioms": [
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_uniform_bundle_kernel_adjoint_floor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_uniform_bundle_held_kernel_bound",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.cutoffAtlasFrame",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.cutoffAtlasFrame_support",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.cutoffAtlasFrame_contMDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.cutoffAtlasFrame_eq_basisAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_finite_supported_spanning_sections",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.markedIntegerAngle",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.markedIntegerRate",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.markedIntegerAngle_line",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.character_fourHarmonic_hasDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_character_tangent_fixed_first",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fourHarmonicColumn",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fourHarmonicVelocity",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fourHarmonicColumn_ne_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fourHarmonicColumn_hasDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fourHarmonicColumn_velocity_independent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fourHarmonicColumn_distinct_independent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fourHarmonic_energy_coordinates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.held_kernel_preimage_bound_in_coordinates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_uniform_held_kernel_bound_of_local_coordinates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.angularLine",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.markedEnergyColumn",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.markedEnergyDerivative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.markedAngularJet_hasDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_vertical_markedAngularJet",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_joint_markedAngularJet",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_nonpolar_height_tangent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fourEnergyColumns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.heightRieszColumns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.inner_heightRieszColumns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_nonpolar_fourColumn_reading",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_nonpolar_height_path",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_nonpolar_readings_with_fixed_coefficient",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.operatorOfEnergyColumns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fourEnergyColumns_operatorOfEnergyColumns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fixedMarkTangents",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fixedMarkIncidence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fixedMarkIncidence_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fixedMarkIncidenceLinear",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fixedMarkIncidence_contDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fixedMarkIncidence_hasFDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fixedMarkIncidenceLinear_surjective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fixedMarkIncidence_regular_level",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalSphereTangent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalSphereSpray",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalSphereSpray_initial",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalSphereSpray_at_zero_cutoff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalSphereSpray_energy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalSphereSpray_normal",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalSphereSpray_realizes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalSphereSpray_pullback",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalSphereSpray_joint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalFourColumns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalFourColumns_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalFourColumns_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalFourColumns_fixes",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalFourColumns_finite_span",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalFourColumns_contMDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceNormalFourColumns_pullback",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceHorizontalNormal_finrank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_operator_on_independent_inputs",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceMarkedPair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceMarkedPair_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceMarkedPair_range",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceMarkedPair_hasFDerivAt",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceMarkedPair_finrank",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.fourColumn_rank_three_of_no_kernel_pair",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.referenceRankSeed_dimension",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_parameter_avoiding_linear_marked_family",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_reference_rank_three_parameter",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_reference_rank_three_parameter_closed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.seedColumnEnergy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.seedColumnEnergy_pos",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.normalizedSeedColumns",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.normalizedSeedColumns_energy",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.normalizedSeedColumns_range",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.seedColumnEnergy_contMDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_reference_rank_three_energy_seed",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.markedRowSpan",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.markedRowSpan_finrank_le_card",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.finrank_le_markedRowSpan_add_missing",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.markedRowSpan_eq_top_of_gram_floor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.second_mark_rank_of_named_gram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.finrank_joint_range_of_vertical",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_rank_three_scalar_reading",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.shared_left_joint_rank_of_named_gram",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.hemispherePoint",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.hemisphereCoordinates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.hemispherePoint_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.hemispherePoint_smul",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.hemispherePoint_mem",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.hemisphereCoordinates_tangent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.hemisphereCoordinates_point",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.hemispherePoint_coordinates",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.hemispherePoint_image",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.hemispherePoint_contDiff",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.isOpen_hemisphereHalfSpace",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.isOpen_energyHemisphere",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.hemisphereCoordinates_contDiffOn",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.hemispherePoint_hasFDerivAt_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.hemispherePoint_tangent_hasFDerivAt_zero",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.heightRieszColumns_independent_of_left",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.heightRieszColumns_independent_of_shared_left",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_two_mark_tangent_of_distinct_left",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_two_mark_tangent_of_shared_left",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_inner_readings_of_independent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_two_height_tangent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.rank_le_of_mem_heightRiesz_span",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_two_mark_fourColumn_tangent",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.scalarIncidenceVariation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.scalarIncidenceVariation_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.sphereCoefficientTangents",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.distinct_left_incidence_surjective",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.detects_of_named_row_floor",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.Stress.exists_shared_left_vertical_incidence",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "source_guard": {
+    "patterns": [
+      "sorry",
+      "admit",
+      "axiom",
+      "unsafe",
+      "native_decide"
+    ],
+    "lexical_scope": "Lean tokens outside nested block comments, line comments and strings",
+    "checked_files": 22,
+    "matches": []
+  },
+  "root_build": {
+    "receipt": "CriticalEmbedding/Stress/Verification/RootBuild.second-presubmit.json",
+    "raw_log": "CriticalEmbedding/Stress/Verification/RootBuild.second-presubmit.log",
+    "exit_status": 0,
+    "boundary": "CriticalEmbedding.lean imports only Foundations.Target; PrescribedMetricTarget is a definition, no main theorem is claimed"
+  },
+  "independent_review": {
+    "path": "CriticalEmbedding/Stress/Verification/SecondBatchReview.md",
+    "git_blob": "96ddaaaacdb25a792effe1516f75c5feaf94f279",
+    "sha256": "da9a7b6cd31f6770696cefac8eac93881a45bf37d3ac814b40a935b38b4e3522"
+  },
+  "first_missing_producers": [
+    "Same-reference zero-coupling actual G04/C05 named held row family with uniform named-list Gram floor",
+    "Complete moving-mark incidence atlas and fixed-whole-coefficient projection in that atlas"
+  ],
+  "remaining_global_dependencies": [
+    "Exceptional-locus countable smooth image covers and collision closedness",
+    "Twisted integral Thom and relative deletion comparison",
+    "Connectivity, relative Hurewicz and mapping-path consequence",
+    "Stable bundle cancellation and enlarged polynomial endpoint",
+    "One global open-relation section and smoothing preserving the actual compression floor"
+  ],
+  "failed_attempt_boundary": "Failed earlier source attempts, compiler recovery sorryAx in failed logs, and lost handles are not proof certificates. ReferenceSeedEnergy.strict06 failed while its import object was being refreshed; strict08 checked identical source successfully."
+}

@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-12-04T20:41:56.516386+00:00",
+  "base_sha": "49ec7818c12d39b8daed48c854fc9d4acdd0cf43",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/Stress/NonpolarHeights.lean"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/NonpolarHeights.lean",
+  "source_sha256": "18cd8cb3c19d21600fe938d330b9819975648cc78ba2fd53f6d75054e6e914ef",
+  "source_git_blob": "85a6202941474b37ab8a9394605c18fd02341946",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 11.202,
+  "log_sha256": "81a59bf0ec85c92729190d2e047810ee3ad4d66c91deb7c71e5b474d07baf948"
+}

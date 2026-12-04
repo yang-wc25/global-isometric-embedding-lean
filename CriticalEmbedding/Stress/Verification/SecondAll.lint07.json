@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T21:24:50.142084+00:00",
+  "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.SecondAll"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/SecondAll.lean",
+  "source_sha256": "0091f9e38efce100812a6288d0a437a72e4e2e91189573287f3a7a663a8be044",
+  "source_git_blob": "df7e721ad0b3a64c0edf8820f311d5accb2f8d62",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 8.671,
+  "log_sha256": "72c767782c8a8802d81e679748c18c826d0923dd7f4140942f77532ea2dbc5b6"
+}

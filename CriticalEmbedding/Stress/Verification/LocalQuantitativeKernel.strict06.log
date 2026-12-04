@@ -1,0 +1,6 @@
+'CriticalEmbedding.Stress.held_kernel_preimage_bound_in_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.exists_uniform_held_kernel_bound_of_local_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

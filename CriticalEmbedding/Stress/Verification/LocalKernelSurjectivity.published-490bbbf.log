@@ -1,0 +1,6 @@
+'CriticalEmbedding.Stress.held_kernel_surjective_iff_in_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.eventually_surjective_on_held_kernel_of_local_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

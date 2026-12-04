@@ -1,0 +1,190 @@
+⚠ [2561/2563] Replayed GlobalEmbedding.Paper.NormalSpace
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2562/2566] Built GlobalEmbedding.Paper.ImmersionNormalRank (30s)
+warning: src/Foundations/GlobalEmbedding/Paper/ImmersionNormalRank.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2595/2603] Replayed GlobalEmbedding.Paper.GeneralChartRangeNeighborhood
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2600/2621] Replayed GlobalEmbedding.Paper.GeneralChartPushforward
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2611/2621] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2613/2621] Replayed GlobalEmbedding.Paper.SmoothFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2626/2629] Replayed GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean: imports `Mathlib.Analysis.InnerProductSpace.EuclideanDist` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2627/2629] Replayed GlobalEmbedding.Paper.FixedChartSmoothNormalProjection
+warning: src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FixedChartSmoothNormalProjection.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2629/2629] Building CriticalEmbedding.Stress.ReferenceNormalVariations (28s)
+warning: CriticalEmbedding/Stress/ReferenceNormalVariations.lean: imports `Mathlib.LinearAlgebra.Dimension.Free` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/ReferenceNormalVariations.lean -o /workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/ReferenceNormalVariations.olean -i /workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/ReferenceNormalVariations.ilean -c /workspace/scratch/dbd4c92da167/repo/.lake/build/ir/CriticalEmbedding/Stress/ReferenceNormalVariations.c --setup /workspace/scratch/dbd4c92da167/repo/.lake/build/ir/CriticalEmbedding/Stress/ReferenceNormalVariations.setup.json --json
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:28:41: failed to synthesize instance of type class
+  OfNat (Type ?u.31) 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  Type ?u.31
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:28:50: Application type mismatch: The argument
+  N
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Type ?u.39
+of sort `Type (?u.39 + 1)` in the application
+  @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) N
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:28:58: failed to synthesize instance of type class
+  OfNat (Type ?u.46) 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  Type ?u.46
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:31:55: failed to synthesize instance of type class
+  OfNat (Type ?u.31) 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  Type ?u.31
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:32:31: Invalid argument name `I` for function `WithLp.ofLp`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `M`: I̵M̲
+  • `x`: I̵x̲
+  • `i`: I̵i̲
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:35:53: failed to synthesize instance of type class
+  OfNat (Type ?u.31) 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  Type ?u.31
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:36:31: Invalid argument name `I` for function `WithLp.ofLp`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `M`: I̵M̲
+  • `x`: I̵x̲
+  • `i`: I̵i̲
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:41:17: failed to synthesize instance of type class
+  OfNat (Type ?u.31) 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  Type ?u.31
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:42:31: Invalid argument name `I` for function `WithLp.ofLp`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `M`: I̵M̲
+  • `x`: I̵x̲
+  • `i`: I̵i̲
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:51:17: failed to synthesize instance of type class
+  OfNat (Type ?u.31) 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  Type ?u.31
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:52:33: failed to synthesize instance of type class
+  OfNat (Type ?u.48) 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  Type ?u.48
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:53:44: Invalid argument name `I` for function `WithLp.ofLp`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `M`: I̵M̲
+  • `x`: I̵x̲
+  • `i`: I̵i̲
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:69:21: failed to synthesize instance of type class
+  OfNat (Type ?u.89) 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  Type ?u.89
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:69:30: Application type mismatch: The argument
+  N
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Type ?u.97
+of sort `Type (?u.97 + 1)` in the application
+  @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) N
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:69:38: failed to synthesize instance of type class
+  OfNat (Type ?u.104) 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  Type ?u.104
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:70:34: Invalid argument name `I` for function `WithLp.ofLp`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `M`: I̵M̲
+  • `x`: I̵x̲
+  • `i`: I̵i̲
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:71:44: Unknown identifier `f`
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:71:46: Unknown identifier `hf`
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:71:49: Unknown identifier `hinj`
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:79:13: failed to synthesize instance of type class
+  OfNat (Type ?u.116) 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  Type ?u.116
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:79:49: failed to synthesize instance of type class
+  OfNat (Type ?u.136) 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  Type ?u.136
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:80:22: failed to synthesize instance of type class
+  OfNat (Type ?u.160) 4
+numerals are polymorphic in Lean, but the numeral `4` cannot be used in a context where the expected type is
+  Type ?u.160
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:81:42: Invalid argument name `I` for function `WithLp.ofLp`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `M`: I̵M̲
+  • `x`: I̵x̲
+  • `i`: I̵i̲
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:82:4: Unknown identifier `referenceNormalFourColumns_contMDiff`
+warning: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:86:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Stress.referenceHorizontalNormal_finrank`:
+  [IsManifold I ∞ M]
+  [BoundarylessManifold I M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold I ∞ M] [BoundarylessManifold I M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:93:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:94:0: 'CriticalEmbedding.Stress.referenceNormalFourColumns_mem' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:95:14: Unknown constant `referenceNormalFourColumns_fixes`
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:96:14: Unknown constant `referenceNormalFourColumns_finite_span`
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:97:14: Unknown constant `referenceNormalFourColumns_contMDiff`
+error: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:98:14: Unknown constant `referenceNormalFourColumns_pullback`
+info: CriticalEmbedding/Stress/ReferenceNormalVariations.lean:99:0: 'CriticalEmbedding.Stress.referenceHorizontalNormal_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Stress.ReferenceNormalVariations
+error: build failed

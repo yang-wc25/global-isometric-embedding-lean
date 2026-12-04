@@ -1,0 +1,5 @@
+'CriticalEmbedding.Stress.finrank_joint_range_of_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.exists_rank_three_scalar_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.shared_left_joint_rank_of_named_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

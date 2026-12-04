@@ -1,0 +1,5 @@
+'CriticalEmbedding.Stress.markedIntegerAngle_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.character_fourHarmonic_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.exists_character_tangent_fixed_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,15 @@
+'CriticalEmbedding.Stress.hemispherePoint_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.hemispherePoint_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.hemispherePoint_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.hemisphereCoordinates_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.hemisphereCoordinates_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.hemispherePoint_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.hemispherePoint_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.hemispherePoint_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.isOpen_hemisphereHalfSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.isOpen_energyHemisphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.hemisphereCoordinates_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.hemispherePoint_hasFDerivAt_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.hemispherePoint_tangent_hasFDerivAt_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

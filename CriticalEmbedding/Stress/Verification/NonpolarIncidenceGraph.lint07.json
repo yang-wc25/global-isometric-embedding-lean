@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T21:24:23.075561+00:00",
+  "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.NonpolarIncidenceGraph"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/NonpolarIncidenceGraph.lean",
+  "source_sha256": "c91a2e890f6330e64cc182e782c2297ed1b658799752b41b94e8ef325ddde77c",
+  "source_git_blob": "ce30801607ed91d3f26ee2ae550b24b03f42bcb3",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 12.008,
+  "log_sha256": "bfd53a7e8994265e6f86ab652110fafeefcf396136c936a66b710c22cb9f11ff"
+}

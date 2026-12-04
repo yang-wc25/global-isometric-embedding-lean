@@ -1,0 +1,5 @@
+'CriticalEmbedding.Stress.full_row_floor_of_sublist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.full_row_floor_of_named_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.exists_compression_tangent_of_named_list_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

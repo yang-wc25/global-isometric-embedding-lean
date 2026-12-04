@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-12-04T21:23:38.373527+00:00",
+  "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/Stress/TwoHeightIndependence.lean"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/TwoHeightIndependence.lean",
+  "source_sha256": "cd917136e7e6b27457caf4e43eeff06d4613881aa85967515acc578f94a5c63e",
+  "source_git_blob": "29bee3ad97ad1a0a2b178f90df5e1307db26dc9c",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 4.058,
+  "log_sha256": "2e6583c6d86a5fdf383b870ca4357d1307712b7bd45c4872bd8b2369e7e19eee"
+}

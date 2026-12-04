@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T21:21:54.339829+00:00",
+  "base_sha": "84fb1f0627186052588e09b84fd6b19a1d57de97",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.ReferenceSeedEnergy"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/ReferenceSeedEnergy.lean",
+  "source_sha256": "09b8599203459f08a75e7dfbdaa226653a433fd83445dca9312ebd67d8d5a301",
+  "source_git_blob": "3d171828af92e534ceae350e19840e7f019bfad6",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 9.602,
+  "log_sha256": "c13ceefc375cc301ba317f44c181ba67e5ed212beb6ba28b9bcd483ac46625c4"
+}

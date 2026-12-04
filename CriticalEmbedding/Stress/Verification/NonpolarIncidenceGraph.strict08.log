@@ -1,0 +1,10 @@
+'CriticalEmbedding.Stress.fourEnergyColumns_operatorOfEnergyColumns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.fixedMarkIncidence_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.fixedMarkIncidence_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.fixedMarkIncidence_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.fixedMarkIncidenceLinear_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.fixedMarkIncidence_regular_level' depends on axioms: [propext, Classical.choice, Quot.sound]

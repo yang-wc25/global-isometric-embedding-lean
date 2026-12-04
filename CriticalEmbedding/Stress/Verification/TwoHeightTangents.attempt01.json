@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T20:42:54.237837+00:00",
+  "base_sha": "49ec7818c12d39b8daed48c854fc9d4acdd0cf43",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.TwoHeightTangents"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/TwoHeightTangents.lean",
+  "source_sha256": "24da12bb5f68439a8a33ef957952c8bd8a0de719d0382a86d9a7b94a6c9abcde",
+  "source_git_blob": "a02b0d9abcbc33061d081be729af0f9624f47e00",
+  "source_unchanged": true,
+  "exit_status": 1,
+  "elapsed_seconds": 36.365,
+  "log_sha256": "75537119fec51c9cc221d5b5b0dc189c4a08de63aa6be6b7cb8e544b3009d818"
+}

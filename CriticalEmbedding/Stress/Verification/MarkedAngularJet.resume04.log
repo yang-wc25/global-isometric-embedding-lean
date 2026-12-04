@@ -1,0 +1,204 @@
+⚠ [2483/2596] Replayed CriticalEmbedding.Stress.SphereEvaluation
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.LinearAlgebra.Dimension.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.LinearAlgebra.LinearIndependent.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.LinearAlgebra.Basis.VectorSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SphereEvaluation.lean: imports `Mathlib.LinearAlgebra.StdBasis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:212:0: 'CriticalEmbedding.Stress.exists_tensor_sum_of_detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:213:0: 'CriticalEmbedding.Stress.exists_compression_tangent_of_gram_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:214:0: 'CriticalEmbedding.Stress.coefficient_readings_on_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:215:0: 'CriticalEmbedding.Stress.coefficientRadial_rankOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:216:0: 'CriticalEmbedding.Stress.exists_nonzero_on_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:217:0: 'CriticalEmbedding.Stress.exists_tangent_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:218:0: 'CriticalEmbedding.Stress.exists_tangent_evaluations' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SphereEvaluation.lean:219:0: 'CriticalEmbedding.Stress.exists_fourColumn_double_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2553/2596] Replayed CriticalEmbedding.Stress.SpherePaths
+warning: CriticalEmbedding/Stress/SpherePaths.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SpherePaths.lean: imports `Mathlib.Analysis.Calculus.Deriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SpherePaths.lean: imports `Mathlib.Analysis.Calculus.Deriv.Pow` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SpherePaths.lean: imports `Mathlib.Analysis.Calculus.Deriv.Inv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/SpherePaths.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/SpherePaths.lean:140:0: 'CriticalEmbedding.Stress.columnEnergy_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SpherePaths.lean:141:0: 'CriticalEmbedding.Stress.energyRadiusFactor_normalizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SpherePaths.lean:142:0: 'CriticalEmbedding.Stress.columnSpherePath_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SpherePaths.lean:143:0: 'CriticalEmbedding.Stress.coefficientSpherePath_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SpherePaths.lean:144:0: 'CriticalEmbedding.Stress.coefficientSpherePath_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SpherePaths.lean:145:0: 'CriticalEmbedding.Stress.coefficientSpherePath_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/SpherePaths.lean:146:0: 'CriticalEmbedding.Stress.coefficientSpherePath_contDiff_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2581/2596] Replayed CriticalEmbedding.Stress.FourHarmonicReadings
+warning: CriticalEmbedding/Stress/FourHarmonicReadings.lean: imports `Mathlib.Analysis.Calculus.Deriv.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/FourHarmonicReadings.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/FourHarmonicReadings.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/FourHarmonicReadings.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/FourHarmonicReadings.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/FourHarmonicReadings.lean:117:0: 'CriticalEmbedding.Stress.fourHarmonicColumn_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/FourHarmonicReadings.lean:118:0: 'CriticalEmbedding.Stress.fourHarmonicColumn_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/FourHarmonicReadings.lean:119:0: 'CriticalEmbedding.Stress.fourHarmonicColumn_velocity_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/FourHarmonicReadings.lean:120:0: 'CriticalEmbedding.Stress.fourHarmonicColumn_distinct_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/FourHarmonicReadings.lean:121:0: 'CriticalEmbedding.Stress.fourHarmonic_energy_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2582/2596] Replayed CriticalEmbedding.Stress.CharacterHarmonicVariation
+info: CriticalEmbedding/Stress/CharacterHarmonicVariation.lean:83:0: 'CriticalEmbedding.Stress.markedIntegerAngle_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/CharacterHarmonicVariation.lean:84:0: 'CriticalEmbedding.Stress.character_fourHarmonic_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/CharacterHarmonicVariation.lean:85:0: 'CriticalEmbedding.Stress.exists_character_tangent_fixed_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2583/2596] Replayed CriticalEmbedding.Stress.NonpolarHeights
+warning: CriticalEmbedding/Stress/NonpolarHeights.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/NonpolarHeights.lean:141:0: 'CriticalEmbedding.Stress.exists_nonpolar_height_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NonpolarHeights.lean:142:0: 'CriticalEmbedding.Stress.inner_heightRieszColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NonpolarHeights.lean:143:0: 'CriticalEmbedding.Stress.exists_nonpolar_fourColumn_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NonpolarHeights.lean:144:0: 'CriticalEmbedding.Stress.exists_nonpolar_height_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NonpolarHeights.lean:145:0: 'CriticalEmbedding.Stress.exists_nonpolar_readings_with_fixed_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2587/2596] Replayed CriticalEmbedding.Stress.TwoHeightTangents
+warning: CriticalEmbedding/Stress/TwoHeightTangents.lean: imports `Mathlib.Analysis.InnerProductSpace.Dual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/TwoHeightTangents.lean: imports `Mathlib.LinearAlgebra.LinearIndependent.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/TwoHeightTangents.lean:100:0: 'CriticalEmbedding.Stress.exists_inner_readings_of_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/TwoHeightTangents.lean:101:0: 'CriticalEmbedding.Stress.exists_two_height_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/TwoHeightTangents.lean:102:0: 'CriticalEmbedding.Stress.rank_le_of_mem_heightRiesz_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/TwoHeightTangents.lean:103:0: 'CriticalEmbedding.Stress.exists_two_mark_fourColumn_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2588/2596] Replayed CriticalEmbedding.Stress.TwoHeightIndependence
+info: CriticalEmbedding/Stress/TwoHeightIndependence.lean:93:0: 'CriticalEmbedding.Stress.heightRieszColumns_independent_of_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/TwoHeightIndependence.lean:94:0: 'CriticalEmbedding.Stress.heightRieszColumns_independent_of_shared_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/TwoHeightIndependence.lean:95:0: 'CriticalEmbedding.Stress.exists_two_mark_tangent_of_distinct_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/TwoHeightIndependence.lean:96:0: 'CriticalEmbedding.Stress.exists_two_mark_tangent_of_shared_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2589/2596] Replayed CriticalEmbedding.Stress.NamedRowDetection
+warning: CriticalEmbedding/Stress/NamedRowDetection.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/NamedRowDetection.lean:59:0: 'CriticalEmbedding.Stress.full_row_floor_of_sublist' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NamedRowDetection.lean:60:0: 'CriticalEmbedding.Stress.full_row_floor_of_named_lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/NamedRowDetection.lean:61:0: 'CriticalEmbedding.Stress.exists_compression_tangent_of_named_list_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2590/2596] Replayed CriticalEmbedding.Stress.TwoMarkIncidenceReadings
+info: CriticalEmbedding/Stress/TwoMarkIncidenceReadings.lean:109:0: 'CriticalEmbedding.Stress.scalarIncidenceVariation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/TwoMarkIncidenceReadings.lean:110:0: 'CriticalEmbedding.Stress.distinct_left_incidence_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/TwoMarkIncidenceReadings.lean:111:0: 'CriticalEmbedding.Stress.detects_of_named_row_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/TwoMarkIncidenceReadings.lean:112:0: 'CriticalEmbedding.Stress.exists_shared_left_vertical_incidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2596/2596] Building CriticalEmbedding.Stress.MarkedAngularJet (3.6s)
+warning: CriticalEmbedding/Stress/MarkedAngularJet.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/MarkedAngularJet.lean -o /workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/MarkedAngularJet.olean -i /workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/MarkedAngularJet.ilean -c /workspace/scratch/dbd4c92da167/repo/.lake/build/ir/CriticalEmbedding/Stress/MarkedAngularJet.c --setup /workspace/scratch/dbd4c92da167/repo/.lake/build/ir/CriticalEmbedding/Stress/MarkedAngularJet.setup.json --json
+error: CriticalEmbedding/Stress/MarkedAngularJet.lean:48:2: Type mismatch: After simplification, term
+  HasDerivAt.mul (hrow i w) (HasDerivAt.inner ℝ hl h)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedCommRing.toAddCommGroup
+    (NormedAlgebra.toNormedSpace ℝ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun t => (row t i) w) * fun t => ⟪l t, (H i) (markedEnergyColumn (T i) (b i) (angularLine θ ω t))⟫_ℝ)
+    ((dr i) w * ⟪l 0, (H i) (markedEnergyColumn (T i) (b i) θ)⟫_ℝ +
+      (row 0 i) w *
+        (⟪l 0, (H i) (markedEnergyDerivative (T i) (b i) θ ω)⟫_ℝ + ⟪dl, (H i) (markedEnergyColumn (T i) (b i) θ)⟫_ℝ))
+    0
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun y => (row y i) w * ⟪l y, (H i) (markedEnergyColumn (T i) (b i) (angularLine θ ω y))⟫_ℝ)
+    ((dr i) w * ⟪l 0, (H i) (markedEnergyColumn (T i) (b i) θ)⟫_ℝ +
+      (row 0 i) w *
+        (⟪l 0, (H i) (markedEnergyDerivative (T i) (b i) θ ω)⟫_ℝ + ⟪dl, (H i) (markedEnergyColumn (T i) (b i) θ)⟫_ℝ))
+    0
+warning: CriticalEmbedding/Stress/MarkedAngularJet.lean:95:48: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [trow, v, hi, real_inner_smul_right, smul_eq_mul,
+    div_mul_cancel₀ _ (pow_ne_zero 2 (norm_ne_zero_iff.mpr hn))]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: CriticalEmbedding/Stress/MarkedAngularJet.lean:132:53: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟪?x, ?r • ?y⟫_ℝ
+in the target expression
+  ⟪l 0, ![(d i / ‖l 0‖ ^ 2) • l 0, 0] 0⟫_ℝ = d i
+
+I : Type u_1
+J : Type u_2
+E : Type u_3
+W : Type u_4
+inst✝⁵ : Fintype I
+inst✝⁴ : Fintype J
+inst✝³ : NormedAddCommGroup E
+inst✝² : InnerProductSpace ℝ E
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace ℝ W
+T : I → EuclideanSpace ℝ (Fin 4) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 4)
+b : I → J → ℤ
+θ : J → Real.Angle
+ω : J → ℝ
+row : ℝ → I → W →ₗ[ℝ] ℝ
+dr : I → W →ₗ[ℝ] ℝ
+hrow : ∀ (i : I) (w : W), HasDerivAt (fun t => (row t i) w) ((dr i) w) 0
+l : ℝ → E
+dl : E
+hl : HasDerivAt l dl 0
+hn : l 0 ≠ 0
+A : I → EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] E
+s : Finset I
+hdet : ∀ i ∈ s, markedIntegerRate (b i) ω ≠ 0
+hrank : ∀ (i : I), 3 ≤ Module.finrank ℝ ↥(A i).range
+κ : ℝ
+hκ : 0 < κ
+hfloor : ∀ (w : W), κ * ‖w‖ ^ 2 ≤ ∑ i ∈ s, (row 0 i) w ^ 2
+target₀ target₁ : W →ₗ[ℝ] ℝ
+x : I → EuclideanSpace ℝ (Fin 4) := fun i => markedEnergyColumn (T i) (b i) θ
+dx : I → EuclideanSpace ℝ (Fin 4) := fun i => markedEnergyDerivative (T i) (b i) θ ω
+detect : ∀ (w : W), (∀ (i : I), (row 0 i) w = 0) → w = 0
+d : I → ℝ
+hd : ∀ (w : W), ∑ i, (row 0 i) w • d i = target₀ w
+i : I
+a : Real.Angle := markedIntegerAngle (b i) θ
+u : Fin 2 → EuclideanSpace ℝ (Fin 4) := ![x i, (T i) (fourHarmonicVelocity a)]
+hu : LinearIndependent ℝ u
+hn' : Fintype.card (Fin 2) < Module.finrank ℝ ↥(A i).range
+H : EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] E
+ht : (coefficientRadial (EuclideanSpace.basisFun (Fin 4) ℝ) (A i)) H = 0
+hv : ∀ (i_1 : Fin 2), H (u i_1) = ![(d i / ‖l 0‖ ^ 2) • l 0, 0] i_1
+⊢ ⟪l 0, ![(d i / ‖l 0‖ ^ 2) • l 0, 0] 0⟫_ℝ = d i
+error: CriticalEmbedding/Stress/MarkedAngularJet.lean:152:4: Type mismatch: After simplification, term
+  hh
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun t => ∑ i, (row t i) w * ⟪l t, (H₀ i) (markedEnergyColumn (T i) (b i) (angularLine θ ω t))⟫_ℝ) + fun t =>
+      ∑ i, (row t i) w * ⟪l t, (H₁ i) (markedEnergyColumn (T i) (b i) (angularLine θ ω t))⟫_ℝ)
+    (target₁ w) 0
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun t =>
+      ∑ x, (row t x) w * ⟪l t, (H₀ x) (markedEnergyColumn (T x) (b x) (angularLine θ ω t))⟫_ℝ +
+        ∑ x, (row t x) w * ⟪l t, (H₁ x) (markedEnergyColumn (T x) (b x) (angularLine θ ω t))⟫_ℝ)
+    (target₁ w) 0
+info: CriticalEmbedding/Stress/MarkedAngularJet.lean:154:0: 'CriticalEmbedding.Stress.markedAngularJet_hasDerivAt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/MarkedAngularJet.lean:155:0: 'CriticalEmbedding.Stress.exists_vertical_markedAngularJet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/MarkedAngularJet.lean:156:0: 'CriticalEmbedding.Stress.exists_joint_markedAngularJet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Stress.MarkedAngularJet
+error: build failed

@@ -1,0 +1,6 @@
+'CriticalEmbedding.Stress.cutoffAtlasFrame_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.cutoffAtlasFrame_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.cutoffAtlasFrame_eq_basisAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.exists_finite_supported_spanning_sections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

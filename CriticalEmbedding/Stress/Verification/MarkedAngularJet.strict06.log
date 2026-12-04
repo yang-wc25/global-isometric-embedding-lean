@@ -1,0 +1,3 @@
+'CriticalEmbedding.Stress.markedAngularJet_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.exists_vertical_markedAngularJet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.exists_joint_markedAngularJet' depends on axioms: [propext, Classical.choice, Quot.sound]

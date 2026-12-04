@@ -1,0 +1,11 @@
+⚠ [2873/2873] Built CriticalEmbedding.Stress.BundleSupportedVariations (8.5s)
+warning: CriticalEmbedding/Stress/BundleSupportedVariations.lean: imports `Mathlib.Geometry.Manifold.PartitionOfUnity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/BundleSupportedVariations.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.LocalFrame` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/BundleSupportedVariations.lean: imports `Mathlib.LinearAlgebra.Dimension.Free` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/BundleSupportedVariations.lean:100:0: 'CriticalEmbedding.Stress.cutoffAtlasFrame_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/BundleSupportedVariations.lean:101:0: 'CriticalEmbedding.Stress.cutoffAtlasFrame_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/BundleSupportedVariations.lean:102:0: 'CriticalEmbedding.Stress.cutoffAtlasFrame_eq_basisAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/BundleSupportedVariations.lean:103:0: 'CriticalEmbedding.Stress.exists_finite_supported_spanning_sections' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2873 jobs).

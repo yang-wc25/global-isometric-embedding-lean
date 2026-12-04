@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T21:21:44.736282+00:00",
+  "base_sha": "84fb1f0627186052588e09b84fd6b19a1d57de97",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.MarkedAngularJet"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/MarkedAngularJet.lean",
+  "source_sha256": "c768a36a204911b54c29b56613d1968d342d1b95926c31284aac9b2b5e23c425",
+  "source_git_blob": "619a4f595cfdfaec30c3a93cf33625c7cbce589a",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 7.957,
+  "log_sha256": "977d7c961bdd8e9fe5939a402cb1ca7f4f27f2baff0658cac1fe972b2189b27f"
+}

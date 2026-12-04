@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-12-04T21:23:47.093072+00:00",
+  "base_sha": "03f02c59ef248ef03a0d85329c99ac367c43beca",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/Stress/SharedLineJointRank.lean"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/SharedLineJointRank.lean",
+  "source_sha256": "369ae9444ed0ddb9092c26b7db26c48627dd53bcbc61a505270fb9f7bb1a3450",
+  "source_git_blob": "7d5d4012e7f80a0c5fcd765213a5fc630c198ada",
+  "source_unchanged": true,
+  "exit_status": 0,
+  "elapsed_seconds": 4.747,
+  "log_sha256": "b8c6795fde408f9cbe74ea0e8cdce1d9396b765129cea5a538358f23069631b9"
+}

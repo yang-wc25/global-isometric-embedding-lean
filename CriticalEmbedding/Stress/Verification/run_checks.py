@@ -52,9 +52,12 @@ def main():
         command = [args.lake, "env", "lean", "-j", "1", "-DwarningAsError=true", str(path)] \
             if args.direct else [args.lake, "build", "CriticalEmbedding.Stress." + name]
         start = time.monotonic()
-        run = subprocess.run(command, cwd=root, env=env,
-                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        log.write_bytes(run.stdout)
+        # Persist output while Lean runs, so an interrupted command still leaves
+        # its real partial log. A receipt is written only after the process exits.
+        with log.open("xb") as output:
+            run = subprocess.run(command, cwd=root, env=env,
+                                 stdout=output, stderr=subprocess.STDOUT)
+        raw_log = log.read_bytes()
         unchanged = source.read_bytes() == raw
         data = {
             "checked_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -63,11 +66,11 @@ def main():
             "source_sha256": hashlib.sha256(raw).hexdigest(), "source_git_blob": git_blob(raw),
             "source_unchanged": unchanged, "exit_status": run.returncode,
             "elapsed_seconds": round(time.monotonic() - start, 3),
-            "log_sha256": hashlib.sha256(run.stdout).hexdigest(),
+            "log_sha256": hashlib.sha256(raw_log).hexdigest(),
         }
         receipt.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
         print(json.dumps(data), flush=True)
-        lines = run.stdout.decode(errors="replace").splitlines()
+        lines = raw_log.decode(errors="replace").splitlines()
         keep = set()
         for index, line in enumerate(lines):
             if ("error:" in line or "depends on axioms" in line or "sorryAx" in line) \

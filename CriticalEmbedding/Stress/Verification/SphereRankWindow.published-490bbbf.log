@@ -1,0 +1,15 @@
+'CriticalEmbedding.Stress.exists_joint_compression_rank_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.eventually_finrank_range_ge_of_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.exists_common_rank_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.coefficientSpherePath_rank_interval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.exists_surjective_interval_of_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.exists_lower_norm_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.exists_adjoint_floor_interval' depends on axioms: [propext, Classical.choice, Quot.sound]

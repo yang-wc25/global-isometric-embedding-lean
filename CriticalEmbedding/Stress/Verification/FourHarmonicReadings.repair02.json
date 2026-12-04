@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T21:05:55.623470+00:00",
+  "base_sha": "490bbbf03622de3e7bd4edfe4cecd211e318dada",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.FourHarmonicReadings"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/FourHarmonicReadings.lean",
+  "source_sha256": "6917c49fd48d324dbf2a5d1b4d1ae2203b223c7f9488001e13d1738cb2f2b84a",
+  "source_git_blob": "a9e32d285c7baa463e593bb444b3eb229eddc0d3",
+  "source_unchanged": true,
+  "exit_status": 1,
+  "elapsed_seconds": 136.387,
+  "log_sha256": "0c4c8b73695f27b33686dcf485d4e4b4e645ab41af3cfff3cbdfb1c1af0c1d49"
+}

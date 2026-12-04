@@ -1,0 +1,4 @@
+'CriticalEmbedding.Stress.adjoint_floor_of_bounded_preimages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.exists_uniform_moving_kernel_adjoint_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

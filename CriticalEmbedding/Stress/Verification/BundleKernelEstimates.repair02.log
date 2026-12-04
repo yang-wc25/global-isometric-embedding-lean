@@ -1,0 +1,224 @@
+⚠ [2485/2502] Replayed CriticalEmbedding.Stress.Phase1.FiberInterface
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Algebra.Module.LinearMap.End` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Algebra.Module.Submodule.Ker` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/FiberInterface.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/Phase1/FiberInterface.lean:60:0: 'CriticalEmbedding.Stress.Phase1.restrictedRow_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/FiberInterface.lean:61:0: 'CriticalEmbedding.Stress.Phase1.compression_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/FiberInterface.lean:62:0: 'CriticalEmbedding.Stress.Phase1.mem_signedKernel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2486/2502] Replayed CriticalEmbedding.Stress.KernelSurjectivity
+warning: CriticalEmbedding/Stress/KernelSurjectivity.lean: imports `Mathlib.Algebra.Module.LinearMap.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/KernelSurjectivity.lean:85:0: 'CriticalEmbedding.Stress.surjective_prod_iff_held_kernel' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Stress/KernelSurjectivity.lean:86:0: 'CriticalEmbedding.Stress.ambientCompression_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/KernelSurjectivity.lean:87:0: 'CriticalEmbedding.Stress.surjective_held_ambientCompression_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2487/2502] Replayed CriticalEmbedding.Stress.KernelSurjectivityPersistence
+warning: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean: imports `Mathlib.Analysis.Normed.Operator.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:131:0: 'CriticalEmbedding.Stress.isOpen_surjective_finite_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:132:0: 'CriticalEmbedding.Stress.eventually_surjective_on_held_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean:133:0: 'CriticalEmbedding.Stress.exists_interval_surjective_same_compression' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2488/2502] Replayed CriticalEmbedding.Stress.LocalKernelSurjectivity
+info: CriticalEmbedding/Stress/LocalKernelSurjectivity.lean:104:0: 'CriticalEmbedding.Stress.held_kernel_surjective_iff_in_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/LocalKernelSurjectivity.lean:105:0: 'CriticalEmbedding.Stress.eventually_surjective_on_held_kernel_of_local_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2489/2502] Replayed CriticalEmbedding.Stress.QuantitativeKernelSurjectivity
+warning: CriticalEmbedding/Stress/QuantitativeKernelSurjectivity.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/QuantitativeKernelSurjectivity.lean:115:0: 'CriticalEmbedding.Stress.exists_bounded_preimages_near_surjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/QuantitativeKernelSurjectivity.lean:116:0: 'CriticalEmbedding.Stress.exists_uniform_preimage_bound_of_compact_marks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/QuantitativeKernelSurjectivity.lean:117:0: 'CriticalEmbedding.Stress.exists_uniform_held_kernel_preimage_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2490/2502] Replayed CriticalEmbedding.Stress.LocalQuantitativeKernel
+info: CriticalEmbedding/Stress/LocalQuantitativeKernel.lean:156:0: 'CriticalEmbedding.Stress.held_kernel_preimage_bound_in_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/LocalQuantitativeKernel.lean:157:0: 'CriticalEmbedding.Stress.exists_uniform_held_kernel_bound_of_local_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2502/2502] Building CriticalEmbedding.Stress.BundleKernelEstimates (35s)
+warning: CriticalEmbedding/Stress/BundleKernelEstimates.lean: imports `Mathlib.Topology.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/dbd4c92da167/repo/CriticalEmbedding/Stress/BundleKernelEstimates.lean -o /workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/BundleKernelEstimates.olean -i /workspace/scratch/dbd4c92da167/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/BundleKernelEstimates.ilean -c /workspace/scratch/dbd4c92da167/repo/.lake/build/ir/CriticalEmbedding/Stress/BundleKernelEstimates.c --setup /workspace/scratch/dbd4c92da167/repo/.lake/build/ir/CriticalEmbedding/Stress/BundleKernelEstimates.setup.json --json
+error: CriticalEmbedding/Stress/BundleKernelEstimates.lean:75:2: unsolved goals
+case refine_1
+P : Type u_1
+K : Type u_2
+S : Type u_3
+T : Type u_4
+R : Type u_5
+inst✝²⁷ : TopologicalSpace P
+inst✝²⁶ : TopologicalSpace K
+inst✝²⁵ : CompactSpace K
+inst✝²⁴ : NormedAddCommGroup S
+inst✝²³ : NormedSpace ℝ S
+inst✝²² : NormedAddCommGroup T
+inst✝²¹ : NormedSpace ℝ T
+inst✝²⁰ : FiniteDimensional ℝ T
+inst✝¹⁹ : NormedAddCommGroup R
+inst✝¹⁸ : NormedSpace ℝ R
+inst✝¹⁷ : FiniteDimensional ℝ R
+V : P × K → Type u_6
+H : P × K → Type u_7
+E : P × K → Type u_8
+inst✝¹⁶ : (z : P × K) → NormedAddCommGroup (V z)
+inst✝¹⁵ : (z : P × K) → InnerProductSpace ℝ (V z)
+inst✝¹⁴ : (z : P × K) → NormedAddCommGroup (H z)
+inst✝¹³ : (z : P × K) → NormedSpace ℝ (H z)
+inst✝¹² : (z : P × K) → NormedAddCommGroup (E z)
+inst✝¹¹ : (z : P × K) → InnerProductSpace ℝ (E z)
+inst✝¹⁰ : TopologicalSpace (TotalSpace S V)
+inst✝⁹ : FiberBundle S V
+inst✝⁸ : VectorBundle ℝ S V
+inst✝⁷ : TopologicalSpace (TotalSpace T H)
+inst✝⁶ : FiberBundle T H
+inst✝⁵ : VectorBundle ℝ T H
+inst✝⁴ : TopologicalSpace (TotalSpace R E)
+inst✝³ : FiberBundle R E
+inst✝² : VectorBundle ℝ R E
+inst✝¹ : IsContinuousRiemannianBundle S V
+inst✝ : IsContinuousRiemannianBundle R E
+B : (z : P × K) → V z →L[ℝ] H z
+C : (z : P × K) → V z →L[ℝ] E z
+p₀ : P
+hB : ∀ (k : K), ContinuousAt (fun z => TotalSpace.mk' (S →L[ℝ] T) z (B z)) (p₀, k)
+hC : ∀ (k : K), ContinuousAt (fun z => TotalSpace.mk' (S →L[ℝ] R) z (C z)) (p₀, k)
+h₀ : ∀ (k : K), Function.Surjective ⇑(B (p₀, k)) ∧ Function.Surjective ⇑((↑(C (p₀, k))).domRestrict (↑(B (p₀, k))).ker)
+Bₘ : K → P × K → S →L[ℝ] T := fun k z => ContinuousLinearMap.inCoordinates S V T H (p₀, k) z (p₀, k) z (B z)
+Cₘ : K → P × K → S →L[ℝ] R := fun k z => ContinuousLinearMap.inCoordinates S V R E (p₀, k) z (p₀, k) z (C z)
+hBₘ : ∀ (k : K), ContinuousAt (Bₘ k) (p₀, k)
+hCₘ : ∀ (k : K), ContinuousAt (Cₘ k) (p₀, k)
+k : K
+eV : Trivialization S TotalSpace.proj := trivializationAt S V (p₀, k)
+eH : Trivialization T TotalSpace.proj := trivializationAt T H (p₀, k)
+eE : Trivialization R TotalSpace.proj := trivializationAt R E (p₀, k)
+a : ℝ
+ha : a > 0
+hVa : ∀ᶠ (y : P × K) in 𝓝 (p₀, k), ‖Trivialization.symmL ℝ (trivializationAt S V (p₀, k)) y‖ < a
+b : ℝ
+hb : b > 0
+hEb : ∀ᶠ (y : P × K) in 𝓝 (p₀, k), ‖Trivialization.continuousLinearMapAt ℝ (trivializationAt R E (p₀, k)) y‖ < b
+hV : eV.baseSet ∈ 𝓝 (p₀, k)
+hH : eH.baseSet ∈ 𝓝 (p₀, k)
+hE : eE.baseSet ∈ 𝓝 (p₀, k)
+z : P × K
+hzV : z ∈ eV.baseSet
+hzH : z ∈ eH.baseSet
+hzE : z ∈ eE.baseSet
+hzVa : ‖Trivialization.symmL ℝ (trivializationAt S V (p₀, k)) z‖ < a
+hzEb : ‖Trivialization.continuousLinearMapAt ℝ (trivializationAt R E (p₀, k)) z‖ < b
+s : V z ≃L[ℝ] S := Trivialization.continuousLinearEquivAt ℝ eV z hzV
+h : H z ≃L[ℝ] T := Trivialization.continuousLinearEquivAt ℝ eH z hzH
+t : E z ≃L[ℝ] R := Trivialization.continuousLinearEquivAt ℝ eE z hzE
+w : V z
+⊢ (↑(trivializationAt T H (p₀, k))
+        { proj := z, snd := (B z) ((trivializationAt S V (p₀, k)).symm z (↑eV { proj := z, snd := w }).2) }).2 =
+    (↑eH { proj := z, snd := (B z) w }).2
+error: CriticalEmbedding/Stress/BundleKernelEstimates.lean:80:2: unsolved goals
+case refine_2
+P : Type u_1
+K : Type u_2
+S : Type u_3
+T : Type u_4
+R : Type u_5
+inst✝²⁷ : TopologicalSpace P
+inst✝²⁶ : TopologicalSpace K
+inst✝²⁵ : CompactSpace K
+inst✝²⁴ : NormedAddCommGroup S
+inst✝²³ : NormedSpace ℝ S
+inst✝²² : NormedAddCommGroup T
+inst✝²¹ : NormedSpace ℝ T
+inst✝²⁰ : FiniteDimensional ℝ T
+inst✝¹⁹ : NormedAddCommGroup R
+inst✝¹⁸ : NormedSpace ℝ R
+inst✝¹⁷ : FiniteDimensional ℝ R
+V : P × K → Type u_6
+H : P × K → Type u_7
+E : P × K → Type u_8
+inst✝¹⁶ : (z : P × K) → NormedAddCommGroup (V z)
+inst✝¹⁵ : (z : P × K) → InnerProductSpace ℝ (V z)
+inst✝¹⁴ : (z : P × K) → NormedAddCommGroup (H z)
+inst✝¹³ : (z : P × K) → NormedSpace ℝ (H z)
+inst✝¹² : (z : P × K) → NormedAddCommGroup (E z)
+inst✝¹¹ : (z : P × K) → InnerProductSpace ℝ (E z)
+inst✝¹⁰ : TopologicalSpace (TotalSpace S V)
+inst✝⁹ : FiberBundle S V
+inst✝⁸ : VectorBundle ℝ S V
+inst✝⁷ : TopologicalSpace (TotalSpace T H)
+inst✝⁶ : FiberBundle T H
+inst✝⁵ : VectorBundle ℝ T H
+inst✝⁴ : TopologicalSpace (TotalSpace R E)
+inst✝³ : FiberBundle R E
+inst✝² : VectorBundle ℝ R E
+inst✝¹ : IsContinuousRiemannianBundle S V
+inst✝ : IsContinuousRiemannianBundle R E
+B : (z : P × K) → V z →L[ℝ] H z
+C : (z : P × K) → V z →L[ℝ] E z
+p₀ : P
+hB : ∀ (k : K), ContinuousAt (fun z => TotalSpace.mk' (S →L[ℝ] T) z (B z)) (p₀, k)
+hC : ∀ (k : K), ContinuousAt (fun z => TotalSpace.mk' (S →L[ℝ] R) z (C z)) (p₀, k)
+h₀ : ∀ (k : K), Function.Surjective ⇑(B (p₀, k)) ∧ Function.Surjective ⇑((↑(C (p₀, k))).domRestrict (↑(B (p₀, k))).ker)
+Bₘ : K → P × K → S →L[ℝ] T := fun k z => ContinuousLinearMap.inCoordinates S V T H (p₀, k) z (p₀, k) z (B z)
+Cₘ : K → P × K → S →L[ℝ] R := fun k z => ContinuousLinearMap.inCoordinates S V R E (p₀, k) z (p₀, k) z (C z)
+hBₘ : ∀ (k : K), ContinuousAt (Bₘ k) (p₀, k)
+hCₘ : ∀ (k : K), ContinuousAt (Cₘ k) (p₀, k)
+k : K
+eV : Trivialization S TotalSpace.proj := trivializationAt S V (p₀, k)
+eH : Trivialization T TotalSpace.proj := trivializationAt T H (p₀, k)
+eE : Trivialization R TotalSpace.proj := trivializationAt R E (p₀, k)
+a : ℝ
+ha : a > 0
+hVa : ∀ᶠ (y : P × K) in 𝓝 (p₀, k), ‖Trivialization.symmL ℝ (trivializationAt S V (p₀, k)) y‖ < a
+b : ℝ
+hb : b > 0
+hEb : ∀ᶠ (y : P × K) in 𝓝 (p₀, k), ‖Trivialization.continuousLinearMapAt ℝ (trivializationAt R E (p₀, k)) y‖ < b
+hV : eV.baseSet ∈ 𝓝 (p₀, k)
+hH : eH.baseSet ∈ 𝓝 (p₀, k)
+hE : eE.baseSet ∈ 𝓝 (p₀, k)
+z : P × K
+hzV : z ∈ eV.baseSet
+hzH : z ∈ eH.baseSet
+hzE : z ∈ eE.baseSet
+hzVa : ‖Trivialization.symmL ℝ (trivializationAt S V (p₀, k)) z‖ < a
+hzEb : ‖Trivialization.continuousLinearMapAt ℝ (trivializationAt R E (p₀, k)) z‖ < b
+s : V z ≃L[ℝ] S := Trivialization.continuousLinearEquivAt ℝ eV z hzV
+h : H z ≃L[ℝ] T := Trivialization.continuousLinearEquivAt ℝ eH z hzH
+t : E z ≃L[ℝ] R := Trivialization.continuousLinearEquivAt ℝ eE z hzE
+w : V z
+⊢ (↑(trivializationAt R E (p₀, k))
+        { proj := z, snd := (C z) ((trivializationAt S V (p₀, k)).symm z (↑eV { proj := z, snd := w }).2) }).2 =
+    (↑eE { proj := z, snd := (C z) w }).2
+warning: CriticalEmbedding/Stress/BundleKernelEstimates.lean:79:16: This simp argument is unused:
+  eV.symm_apply_apply_mk hzV
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: CriticalEmbedding/Stress/BundleKernelEstimates.lean:84:16: This simp argument is unused:
+  eV.symm_apply_apply_mk hzV
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [s, t]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Stress/BundleKernelEstimates.lean:92:0: 'CriticalEmbedding.Stress.exists_uniform_bundle_held_kernel_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Stress.BundleKernelEstimates
+error: build failed

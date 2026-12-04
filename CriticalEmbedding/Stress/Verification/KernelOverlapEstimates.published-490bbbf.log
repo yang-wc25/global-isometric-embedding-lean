@@ -1,0 +1,5 @@
+'CriticalEmbedding.Stress.kernel_gram_floor_on_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.exists_uniform_overlap_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.exists_named_gram_floor_on_compact_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,13 @@
+{
+  "checked_at_utc": "2026-12-04T21:27:10.543301+00:00",
+  "base_sha": "90140c44b701db4cfb968d1a412a27da9fa55cab",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "exit_status": 0,
+  "elapsed_seconds": 2.525,
+  "log_sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d",
+  "scope": "Root entry imports only Foundations.Target; this is not a proof of Theorem 1."
+}

@@ -1,0 +1,6 @@
+'CriticalEmbedding.Stress.scalarIncidenceVariation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.distinct_left_incidence_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.detects_of_named_row_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.exists_shared_left_vertical_incidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,9 @@
+'CriticalEmbedding.Stress.fourHarmonicColumn_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.fourHarmonicColumn_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.fourHarmonicColumn_velocity_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.fourHarmonicColumn_distinct_independent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.fourHarmonic_energy_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]

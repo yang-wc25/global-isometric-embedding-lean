@@ -26,6 +26,8 @@ and its [follow-up](https://github.com/yang-wc25/global-isometric-embedding-lean
 | File | Purpose |
 | --- | --- |
 | [Continuation.md](Continuation.md) | Actual-kernel, same-coefficient, local and overlap proofs, exact receipts and the first still-unclosed geometric node. |
+| [SecondContinuation.md](SecondContinuation.md) | Actual bundle kernel estimates, nonpolar and two-mark readings, fixed-mark local zero-level geometry, and a same-reference prescribed-energy rank-three seed: 20 further checked proof modules. |
+| [Verification/SecondContinuationManifest.json](Verification/SecondContinuationManifest.json) | Exact current source identities, strict compiler receipts, and the 116-declaration axiom audit for the second packet. |
 | [Verification](Verification) | Raw successful and failed compiler attempts for the continuation, independent review and a serial reproducible checker. Historical failed logs are not proof certificates. |
 | [Phase1/Nodes.json](Phase1/Nodes.json) | 29 nodes, exact source intervals, prerequisite edges, proposed signatures and proof status. The local graph is acyclic. |
 | [Phase1/Proofs.md](Phase1/Proofs.md) | Mathematical proofs of the finite-dimensional leaves and the complete dependency chain, including the two branches before the final coefficient section. |

@@ -1,0 +1,3 @@
+'CriticalEmbedding.Stress.exists_uniform_bundle_kernel_adjoint_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T21:10:04.363646+00:00",
+  "base_sha": "490bbbf03622de3e7bd4edfe4cecd211e318dada",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.CharacterHarmonicVariation"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/CharacterHarmonicVariation.lean",
+  "source_sha256": "b31d9ca62747998b6411427ed18a24f3e16d1593f0ea81860748e440befd81c8",
+  "source_git_blob": "0c48259c38144c8298d6a336eb71279fde71db8f",
+  "source_unchanged": true,
+  "exit_status": 1,
+  "elapsed_seconds": 248.731,
+  "log_sha256": "dc15622a48e7bc0f04dbdb1fa739c990c5f43d2c2290b6db8c2c3c732c385a61"
+}

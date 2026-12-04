@@ -1,0 +1,238 @@
+{
+  "recorded_at_utc": "2026-12-04T21:09:27.538214+00:00",
+  "synchronized_main": "84fb1f0627186052588e09b84fd6b19a1d57de97",
+  "last_published_stress_sha": "490bbbf03622de3e7bd4edfe4cecd211e318dada",
+  "scope": "Unpublished owned continuation. A file with no matching successful check is a candidate, not a proof certificate. This is a one-time checkpoint, not a scheduled task.",
+  "sources": [
+    {
+      "path": "CriticalEmbedding/Stress/BundleKernelConorm.lean",
+      "git_blob": "39f81304a53bf8f48cf528e35bca8dff714cc8a3",
+      "sha256": "d105ef6e1029ddb2eb82c581fcc1ac1a9aa7db8b0fcedb6f49adaa5dec45a206",
+      "matching_successful_checks": []
+    },
+    {
+      "path": "CriticalEmbedding/Stress/BundleKernelEstimates.lean",
+      "git_blob": "1752c7f5aaa5ff67ad1198bda2e0b682eb4cb8e0",
+      "sha256": "da8be52dde2a98bd836a95427e4f464320e22a40dd55b4229c60d447922cc4b1",
+      "matching_successful_checks": [
+        {
+          "receipt": "CriticalEmbedding/Stress/Verification/BundleKernelEstimates.repair03.json",
+          "command": [
+            "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+            "build",
+            "CriticalEmbedding.Stress.BundleKernelEstimates"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Stress/BundleSupportedVariations.lean",
+      "git_blob": "567e1c4a603ed944e47a091c55a3c175354405c1",
+      "sha256": "0b3b67a32264f09ae560cdd4f555f3383e2f2aed4364770292bb5050006fa3fd",
+      "matching_successful_checks": [
+        {
+          "receipt": "CriticalEmbedding/Stress/Verification/BundleSupportedVariations.attempt02.json",
+          "command": [
+            "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+            "build",
+            "CriticalEmbedding.Stress.BundleSupportedVariations"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Stress/CharacterHarmonicVariation.lean",
+      "git_blob": "0c48259c38144c8298d6a336eb71279fde71db8f",
+      "sha256": "b31d9ca62747998b6411427ed18a24f3e16d1593f0ea81860748e440befd81c8",
+      "matching_successful_checks": []
+    },
+    {
+      "path": "CriticalEmbedding/Stress/FourHarmonicReadings.lean",
+      "git_blob": "790b4be8f8963e405daef373a9ab79daf9d14508",
+      "sha256": "afae218ab6920b7bab7065ff6069b0d00fb7f75601d555fda371454cac1e4c54",
+      "matching_successful_checks": []
+    },
+    {
+      "path": "CriticalEmbedding/Stress/LocalQuantitativeKernel.lean",
+      "git_blob": "294faaeb8f1c5313dd88098f41f6be863606ac89",
+      "sha256": "415e9b419d5b70e530a1606bce096fa0fc7772dd7c4ef63e3c118cc91844fc15",
+      "matching_successful_checks": [
+        {
+          "receipt": "CriticalEmbedding/Stress/Verification/LocalQuantitativeKernel.attempt01.json",
+          "command": [
+            "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+            "build",
+            "CriticalEmbedding.Stress.LocalQuantitativeKernel"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Stress/MarkedAngularJet.lean",
+      "git_blob": "fe73e51bb7f60f969bfdac0d48c40b33867f31de",
+      "sha256": "b595871630aafe8cd12dab2c86e38079a2935d36937844b78102b67498b82701",
+      "matching_successful_checks": []
+    },
+    {
+      "path": "CriticalEmbedding/Stress/NonpolarHeights.lean",
+      "git_blob": "85a6202941474b37ab8a9394605c18fd02341946",
+      "sha256": "18cd8cb3c19d21600fe938d330b9819975648cc78ba2fd53f6d75054e6e914ef",
+      "matching_successful_checks": [
+        {
+          "receipt": "CriticalEmbedding/Stress/Verification/NonpolarHeights.strict01.json",
+          "command": [
+            "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "CriticalEmbedding/Stress/NonpolarHeights.lean"
+          ]
+        },
+        {
+          "receipt": "CriticalEmbedding/Stress/Verification/NonpolarHeights.attempt01.json",
+          "command": [
+            "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+            "build",
+            "CriticalEmbedding.Stress.NonpolarHeights"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Stress/NonpolarIncidenceGraph.lean",
+      "git_blob": "df4b27c58b56f6d5bfd6141f7b9f57319d096132",
+      "sha256": "e89af24f47b13e6ddf5e9b44ecdb587f00fd2cddbec5c4f0db92020b1a4361d4",
+      "matching_successful_checks": []
+    },
+    {
+      "path": "CriticalEmbedding/Stress/ReferenceNormalSphereSpray.lean",
+      "git_blob": "7f9eb5e968ed58912105f113c52d174cf4db91ad",
+      "sha256": "12a2c6e1cce9e863e2da4f9f961e1edad6e839fee98cc6c7742bcf1331185bf2",
+      "matching_successful_checks": []
+    },
+    {
+      "path": "CriticalEmbedding/Stress/ReferenceNormalVariations.lean",
+      "git_blob": "35585f171e70c9bcfae88cf4fe19db901a9e2ac4",
+      "sha256": "5fd47e6b58c03f9802bc61ced4dd20edb9b45de32fb26a2e60bb27179c5e0eec",
+      "matching_successful_checks": [
+        {
+          "receipt": "CriticalEmbedding/Stress/Verification/ReferenceNormalVariations.attempt02.json",
+          "command": [
+            "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+            "build",
+            "CriticalEmbedding.Stress.ReferenceNormalVariations"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Stress/ReferenceRankSeed.lean",
+      "git_blob": "50423d30b9ae5a7a618dce51c1eb8272fe9cb49d",
+      "sha256": "44699ad64ba251b82cc7a88c07963e50808fc5493af695f00e4f193d99dfaa1d",
+      "matching_successful_checks": [
+        {
+          "receipt": "CriticalEmbedding/Stress/Verification/ReferenceRankSeed.attempt01.json",
+          "command": [
+            "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+            "build",
+            "CriticalEmbedding.Stress.ReferenceRankSeed"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Stress/ReferenceSeedAvoidance.lean",
+      "git_blob": "0f206265a87fb35325972fcba66f963c49f19120",
+      "sha256": "a953d5c33423cf70b40a15453d09348b22ce935b0f15424413ad46a20dfa7d5d",
+      "matching_successful_checks": []
+    },
+    {
+      "path": "CriticalEmbedding/Stress/ReferenceSeedEnergy.lean",
+      "git_blob": "37bc7d48cd9fc380c8127e132d5647cb910b0b4f",
+      "sha256": "74024df94d48c5cbdff081de0bb036e4acec3afa3a4f4b0e25571a0972e2b196",
+      "matching_successful_checks": []
+    },
+    {
+      "path": "CriticalEmbedding/Stress/SecondMarkRowRank.lean",
+      "git_blob": "0d386338802c96cb6407a68fe00ad05066dc3523",
+      "sha256": "f9afba6fa4529feca94f4a3f0bebf09c259e69be09d6004519e92e35c4da73b8",
+      "matching_successful_checks": [
+        {
+          "receipt": "CriticalEmbedding/Stress/Verification/SecondMarkRowRank.repair02.json",
+          "command": [
+            "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+            "build",
+            "CriticalEmbedding.Stress.SecondMarkRowRank"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Stress/SharedLineJointRank.lean",
+      "git_blob": "7d5d4012e7f80a0c5fcd765213a5fc630c198ada",
+      "sha256": "369ae9444ed0ddb9092c26b7db26c48627dd53bcbc61a505270fb9f7bb1a3450",
+      "matching_successful_checks": []
+    },
+    {
+      "path": "CriticalEmbedding/Stress/SphereHemisphereChart.lean",
+      "git_blob": "2e17f943acbb586fad464d526664bac4b1830763",
+      "sha256": "14e1cd513d8f8be71ad8a9f8215891f2adbb2610edef4a6ac78f7d960d7dc9de",
+      "matching_successful_checks": []
+    },
+    {
+      "path": "CriticalEmbedding/Stress/TwoHeightIndependence.lean",
+      "git_blob": "29bee3ad97ad1a0a2b178f90df5e1307db26dc9c",
+      "sha256": "cd917136e7e6b27457caf4e43eeff06d4613881aa85967515acc578f94a5c63e",
+      "matching_successful_checks": [
+        {
+          "receipt": "CriticalEmbedding/Stress/Verification/TwoHeightIndependence.attempt02.json",
+          "command": [
+            "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+            "build",
+            "CriticalEmbedding.Stress.TwoHeightIndependence"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Stress/TwoHeightTangents.lean",
+      "git_blob": "2ee73fdbce1045ec63a8539f1fcfdc49575bc3d9",
+      "sha256": "cf2a9666358426225ccbe4aa0a8ac0c9ffeb0c73a839da5614331ad56a190660",
+      "matching_successful_checks": [
+        {
+          "receipt": "CriticalEmbedding/Stress/Verification/TwoHeightTangents.attempt02.json",
+          "command": [
+            "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+            "build",
+            "CriticalEmbedding.Stress.TwoHeightTangents"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Stress/TwoMarkIncidenceReadings.lean",
+      "git_blob": "ee55d57f480ee4ab8d2c3401174e95c8efa6d7f7",
+      "sha256": "fc2dd7dacdced4114f39f6bf4b1e0ab19d1fe715acf24bed92bb1d4ee169a58a",
+      "matching_successful_checks": [
+        {
+          "receipt": "CriticalEmbedding/Stress/Verification/TwoMarkIncidenceReadings.attempt01.json",
+          "command": [
+            "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+            "build",
+            "CriticalEmbedding.Stress.TwoMarkIncidenceReadings"
+          ]
+        }
+      ]
+    }
+  ],
+  "first_unclosed_global_input": "Actual same-reference G04/C05(0) production remains upstream; normal-bundle topology is now supplied by Foundations/Phase1/NormalBundle at the synchronized main.",
+  "first_unclosed_stress_geometry": "Fixed-mark nonpolar physical incidence local parametrization is being compiled; full moving-mark chart and fixed-whole-coefficient projection submersion remain unclosed.",
+  "subsequent_obligations": [
+    "Exceptional marked incidence image covers and closedness, including colliding roots.",
+    "Twisted Thom comparison and deletion/homotopy connectivity.",
+    "Stable bundle cancellation, enlarged endpoint and open-relation global section selection."
+  ],
+  "reproduction": "python CriticalEmbedding/Stress/Verification/run_checks.py --base-sha ACTUAL_MAIN_SHA --tag NEW_UNIQUE_TAG --modules MODULES ; then use --direct for warningAsError and explicit #print axioms."
+}

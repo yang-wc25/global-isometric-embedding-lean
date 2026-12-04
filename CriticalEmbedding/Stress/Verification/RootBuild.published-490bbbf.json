@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-04T20:51:00.576852+00:00",
+  "base_sha": "490bbbf03622de3e7bd4edfe4cecd211e318dada",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "exit_status": 0,
+  "elapsed_seconds": 5.102,
+  "log_sha256": "150602ae73b55fd9b25eb260c3550c8c1cb9500e5d4d6452bd6ac34638ac6a9d",
+  "scope": "Public root build, not a theorem proof. All 20 first-batch Stress sources checked independently in the adjacent published-490bbbf receipts."
+}

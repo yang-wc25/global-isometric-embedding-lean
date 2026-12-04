@@ -1,0 +1,23 @@
+{
+  "observed_at_utc": "2026-12-04T21:13:30.058768+00:00",
+  "tool_sessions": [
+    12217,
+    36217
+  ],
+  "tool_result": "write_stdin returned Unknown process id for both sessions; command session inventory reported None",
+  "status": "No exit receipt for the listed target attempts at observation. Process termination is not inferred from isolated /proc. These incomplete attempts are not proof certificates. Rechecks use new tags.",
+  "attempts": [
+    {
+      "attempt": "ReferenceNormalSphereSpray.repair03",
+      "receipt_present": false,
+      "partial_log": "CriticalEmbedding/Stress/Verification/ReferenceNormalSphereSpray.repair03.log",
+      "log_sha256": "e461e97acccfe06a041914cc6e549ba272f5732e6cbb9eed2baa16fdab0ded02"
+    },
+    {
+      "attempt": "NonpolarIncidenceGraph.repair02",
+      "receipt_present": false,
+      "partial_log": "CriticalEmbedding/Stress/Verification/NonpolarIncidenceGraph.repair02.log",
+      "log_sha256": "2ecde75a2caa4acdb4851a302d390131aa016966eca1d1e06aa15eff5b7d3575"
+    }
+  ]
+}

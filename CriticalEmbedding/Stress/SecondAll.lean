@@ -1,0 +1,22 @@
+import CriticalEmbedding.Stress.BundleKernelConorm
+import CriticalEmbedding.Stress.BundleKernelEstimates
+import CriticalEmbedding.Stress.BundleSupportedVariations
+import CriticalEmbedding.Stress.CharacterHarmonicVariation
+import CriticalEmbedding.Stress.FourHarmonicReadings
+import CriticalEmbedding.Stress.LocalQuantitativeKernel
+import CriticalEmbedding.Stress.MarkedAngularJet
+import CriticalEmbedding.Stress.NonpolarHeights
+import CriticalEmbedding.Stress.NonpolarIncidenceGraph
+import CriticalEmbedding.Stress.ReferenceNormalSphereSpray
+import CriticalEmbedding.Stress.ReferenceNormalVariations
+import CriticalEmbedding.Stress.ReferenceRankSeed
+import CriticalEmbedding.Stress.ReferenceSeedAvoidance
+import CriticalEmbedding.Stress.ReferenceSeedEnergy
+import CriticalEmbedding.Stress.SecondMarkRowRank
+import CriticalEmbedding.Stress.SharedLineJointRank
+import CriticalEmbedding.Stress.SphereHemisphereChart
+import CriticalEmbedding.Stress.TwoHeightIndependence
+import CriticalEmbedding.Stress.TwoHeightTangents
+import CriticalEmbedding.Stress.TwoMarkIncidenceReadings
+
+/-! Isolated second continuation leaves. The public project entry does not import this target. -/

@@ -1,0 +1,18 @@
+{
+  "checked_at_utc": "2026-12-04T21:02:50.877689+00:00",
+  "base_sha": "490bbbf03622de3e7bd4edfe4cecd211e318dada",
+  "argv": [
+    "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "CriticalEmbedding.Stress.SphereHemisphereChart"
+  ],
+  "cwd": "/workspace/scratch/dbd4c92da167/repo",
+  "LEAN_NUM_THREADS": "1",
+  "source_path": "CriticalEmbedding/Stress/SphereHemisphereChart.lean",
+  "source_sha256": "234a7040c4586de121f046fb8d619aefefacd11b1b1f0dddf4e9aa5041c6ab39",
+  "source_git_blob": "045cbc8fca707e109d4169b53754b835f78d3166",
+  "source_unchanged": true,
+  "exit_status": 1,
+  "elapsed_seconds": 34.844,
+  "log_sha256": "af94c6e250d4a997d03139e52421542f287d34db6647b15b55e694acb2c6e895"
+}
