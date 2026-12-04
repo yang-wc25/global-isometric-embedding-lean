@@ -1,0 +1,157 @@
+
+UTC 2026-12-04T21:36:01.661684+00:00
+SOURCE_GIT_BLOB bf90a88bbc4452290f09e0778f48574e74bfee66
+
+COMMAND lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Endpoint/HistorySplice.lean
+CriticalEmbedding/Endpoint/HistorySplice.lean:30:28: error: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/Endpoint/HistorySplice.lean:62:37: error: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+CriticalEmbedding/Endpoint/HistorySplice.lean:66:30: error: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+CriticalEmbedding/Endpoint/HistorySplice.lean:66:41: error: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+CriticalEmbedding/Endpoint/HistorySplice.lean:126:11: error: `simp` made no progress
+CriticalEmbedding/Endpoint/HistorySplice.lean:141:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+K : ℕ
+first later : ℕ → ℝ
+hfirst : ∀ j < K, 0 ≤ first j
+hlater : ∀ (j : ℕ), 0 ≤ later j
+hs : Summable later
+A B : ℝ
+hA : ∑ j ∈ Finset.range K, first j ≤ A
+hB : ∑' (j : ℕ), later j ≤ B
+⊢ ∑' (j : ℕ), spliceHistory K first later j ≤ A + B
+CriticalEmbedding/Endpoint/HistorySplice.lean:145:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑' (j : ℕ), spliceHistory K first later j
+in the target expression
+  ∀ (j : ℕ), 0 ≤ spliceHistory K first later j
+
+K : ℕ
+first later : ℕ → ℝ
+hfirst : ∀ j < K, 0 ≤ first j
+hlater : ∀ (j : ℕ), 0 ≤ later j
+hs : Summable later
+A B : ℝ
+hA : ∑ j ∈ Finset.range K, first j ≤ A
+hB : ∑' (j : ℕ), later j ≤ B
+⊢ ∀ (j : ℕ), 0 ≤ spliceHistory K first later j
+'CriticalEmbedding.Endpoint.spliceHistory_apply' depends on axioms: [propext]
+'CriticalEmbedding.Endpoint.spliceHistory_before' depends on axioms: [propext]
+'CriticalEmbedding.Endpoint.spliceHistory_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.spliceHistory_zero' depends on axioms: [propext]
+'CriticalEmbedding.Endpoint.spliceHistory_step' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.finiteHistory_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.summable_spliceHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.tsum_spliceHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.spliced_series_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.spliced_history_tendsto' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.spliceHistory_prefix_budget' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 1
+ELAPSED_SECONDS 4.938
+
+UTC 2026-12-04T21:36:32.686946+00:00
+SOURCE_GIT_BLOB a25202bd2a421d4e78aa224a6e9fe01b863cd60e
+
+COMMAND lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Endpoint/HistorySplice.lean
+'CriticalEmbedding.Endpoint.spliceHistory_apply' depends on axioms: [propext]
+'CriticalEmbedding.Endpoint.spliceHistory_before' depends on axioms: [propext]
+'CriticalEmbedding.Endpoint.spliceHistory_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.spliceHistory_zero' depends on axioms: [propext]
+'CriticalEmbedding.Endpoint.spliceHistory_step' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.finiteHistory_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.summable_spliceHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.tsum_spliceHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.spliced_series_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.spliced_history_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.spliceHistory_prefix_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0
+ELAPSED_SECONDS 6.51
+
+COMMAND lake build CriticalEmbedding.Endpoint.HistorySplice
+⚠ [2564/2575] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2613] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2610/2613] Replayed CriticalEmbedding.Endpoint.IncrementBudgets
+warning: CriticalEmbedding/Endpoint/IncrementBudgets.lean: imports `Mathlib.Analysis.Normed.Group.FunctionSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/IncrementBudgets.lean: imports `Mathlib.Analysis.Normed.Module.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/IncrementBudgets.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Endpoint/IncrementBudgets.lean:105:0: 'CriticalEmbedding.Endpoint.norm_sub_initial_le_sum_increments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Endpoint/IncrementBudgets.lean:106:0: 'CriticalEmbedding.Endpoint.finiteHeightBudgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/IncrementBudgets.lean:107:0: 'CriticalEmbedding.Endpoint.prefixBudget_of_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/IncrementBudgets.lean:108:0: 'CriticalEmbedding.Endpoint.physicalHeightBudgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2611/2613] Replayed CriticalEmbedding.Installation.Bridges
+warning: CriticalEmbedding/Installation/Bridges.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2612/2613] Replayed CriticalEmbedding.Endpoint.SequenceIdentity
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Analysis.Asymptotics.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.LinearAlgebra.Basis.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Order.Filter.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.NatInt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2613/2613] Built CriticalEmbedding.Endpoint.HistorySplice (4.7s)
+info: CriticalEmbedding/Endpoint/HistorySplice.lean:149:0: 'CriticalEmbedding.Endpoint.spliceHistory_apply' depends on axioms: [propext]
+info: CriticalEmbedding/Endpoint/HistorySplice.lean:150:0: 'CriticalEmbedding.Endpoint.spliceHistory_before' depends on axioms: [propext]
+info: CriticalEmbedding/Endpoint/HistorySplice.lean:151:0: 'CriticalEmbedding.Endpoint.spliceHistory_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/HistorySplice.lean:152:0: 'CriticalEmbedding.Endpoint.spliceHistory_zero' depends on axioms: [propext]
+info: CriticalEmbedding/Endpoint/HistorySplice.lean:153:0: 'CriticalEmbedding.Endpoint.spliceHistory_step' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Endpoint/HistorySplice.lean:154:0: 'CriticalEmbedding.Endpoint.finiteHistory_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/HistorySplice.lean:155:0: 'CriticalEmbedding.Endpoint.summable_spliceHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/HistorySplice.lean:156:0: 'CriticalEmbedding.Endpoint.tsum_spliceHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/HistorySplice.lean:157:0: 'CriticalEmbedding.Endpoint.spliced_series_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/HistorySplice.lean:158:0: 'CriticalEmbedding.Endpoint.spliced_history_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/HistorySplice.lean:159:0: 'CriticalEmbedding.Endpoint.spliceHistory_prefix_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2613 jobs).
+
+EXIT 0
+ELAPSED_SECONDS 12.079
+
+COMMAND lake env lean -j1 -DwarningAsError=true --stdin
+import CriticalEmbedding.Endpoint.HistorySplice
+#print axioms CriticalEmbedding.Endpoint.spliceHistory_apply
+#print axioms CriticalEmbedding.Endpoint.spliceHistory_before
+#print axioms CriticalEmbedding.Endpoint.spliceHistory_after
+#print axioms CriticalEmbedding.Endpoint.spliceHistory_zero
+#print axioms CriticalEmbedding.Endpoint.spliceHistory_step
+#print axioms CriticalEmbedding.Endpoint.finiteHistory_eq_sum
+#print axioms CriticalEmbedding.Endpoint.summable_spliceHistory
+#print axioms CriticalEmbedding.Endpoint.tsum_spliceHistory
+#print axioms CriticalEmbedding.Endpoint.spliced_series_eq
+#print axioms CriticalEmbedding.Endpoint.spliced_history_tendsto
+#print axioms CriticalEmbedding.Endpoint.spliceHistory_prefix_budget
+'CriticalEmbedding.Endpoint.spliceHistory_apply' depends on axioms: [propext]
+'CriticalEmbedding.Endpoint.spliceHistory_before' depends on axioms: [propext]
+'CriticalEmbedding.Endpoint.spliceHistory_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.spliceHistory_zero' depends on axioms: [propext]
+'CriticalEmbedding.Endpoint.spliceHistory_step' depends on axioms: [propext, Quot.sound]
+'CriticalEmbedding.Endpoint.finiteHistory_eq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.summable_spliceHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.tsum_spliceHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.spliced_series_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.spliced_history_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.spliceHistory_prefix_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0
+ELAPSED_SECONDS 4.69

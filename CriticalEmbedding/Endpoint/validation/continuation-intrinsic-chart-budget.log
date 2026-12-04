@@ -1,0 +1,30 @@
+IntrinsicChartBudget phase-one validation, atop published checkpoint 34993527
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+source blob fb714e6d1492fff06c391cce5b0696d380f6eb9d
+First two scratch source checks exited 1 before fixes to chart domains and norm coercions.
+$ lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Endpoint/IntrinsicChartBudget.lean
+'CriticalEmbedding.Endpoint.exists_uniform_intrinsic_chart_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.intrinsic_budget_of_graded_chart_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0
+$ lake build CriticalEmbedding.Endpoint.IntrinsicChartBudget
+ℹ [2901/2901] Built CriticalEmbedding.Endpoint.IntrinsicChartBudget (36s)
+info: CriticalEmbedding/Endpoint/IntrinsicChartBudget.lean:157:0: 'CriticalEmbedding.Endpoint.exists_uniform_intrinsic_chart_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Endpoint/IntrinsicChartBudget.lean:158:0: 'CriticalEmbedding.Endpoint.intrinsic_budget_of_graded_chart_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2901 jobs).
+EXIT 0
+$ lake env lean -j1 --stdin (fresh import and #print axioms)
+'CriticalEmbedding.Endpoint.exists_uniform_intrinsic_chart_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.intrinsic_budget_of_graded_chart_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0

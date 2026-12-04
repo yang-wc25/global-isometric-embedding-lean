@@ -1,0 +1,451 @@
+{
+  "schema": 1,
+  "window": "10/10",
+  "status": "verified endpoint continuation; unconditional Theorem 1 not proved",
+  "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "paper_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "first_tex_lines": [
+    3719,
+    3723
+  ],
+  "source_main": {
+    "head": "7c6d3f6bf9334e76c8eb535576b6381641a1b60a",
+    "tree": "a0bf7f347df78a6abd718372d0bb41f611f9f432"
+  },
+  "previous_endpoint_checkpoint": "3499352791667c1fe3aef900ef5942da694365e3",
+  "public_dag_frozen": false,
+  "public_entry_changed": false,
+  "only_owned_path": "CriticalEmbedding/Endpoint/",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_sha": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "globalEmbedding_sha": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "new_theorem_count": 38,
+  "total_proved_theorem_count": 95,
+  "separate_data_query_count": 8,
+  "modules": [
+    {
+      "module": "ChartTransport",
+      "source": {
+        "path": "CriticalEmbedding/Endpoint/ChartTransport.lean",
+        "bytes": 4515,
+        "git_blob": "48f1657046ce9889c43da92efde354f6e1943caf",
+        "sha256": "683ab725fa23958dc24aedebbd46819b083f13ffff485681124423f83ea09141"
+      },
+      "new_theorems": {
+        "CriticalEmbedding.Endpoint.chartJets_of_nativeIncrements": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "development_and_verification_log": {
+        "path": "CriticalEmbedding/Endpoint/validation/continuation-chart-transport.log",
+        "bytes": 15713,
+        "git_blob": "edcb5d4af5b3030a7172a433f64d6ca67977432a",
+        "sha256": "afff4c0d20b1b22c3a03da64b09f36ad79397c74880f42758369dbb807d8f5c9"
+      }
+    },
+    {
+      "module": "ChartBuffer",
+      "source": {
+        "path": "CriticalEmbedding/Endpoint/ChartBuffer.lean",
+        "bytes": 5714,
+        "git_blob": "13581b5da125a407fff9d3c7b424f7300937a64e",
+        "sha256": "52fdd4078e75decca78c3a3acbb3b30f8bd600460801fffec20b09c0f2eeec8d"
+      },
+      "new_theorems": {
+        "CriticalEmbedding.Endpoint.exists_compact_chart_buffer": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.chartJets_of_material_atlas": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "development_and_verification_log": {
+        "path": "CriticalEmbedding/Endpoint/validation/continuation-chart-buffer.log",
+        "bytes": 33214,
+        "git_blob": "a3d4d03b56a177810abe4499c9f06a81cf29529a",
+        "sha256": "01b79edf036fce0638f58a268c025867de5782b73488003545b70791612eafad"
+      }
+    },
+    {
+      "module": "SmallCorrectionFamily",
+      "source": {
+        "path": "CriticalEmbedding/Endpoint/SmallCorrectionFamily.lean",
+        "bytes": 12768,
+        "git_blob": "1dc106761df1c12a13b48f7dd55bd1e11f59380b",
+        "sha256": "22dfdf1b734ad8f32711ddf1214ffb88966beab3fdd9e56b90edd883b914030b"
+      },
+      "new_theorems": {
+        "CriticalEmbedding.Endpoint.exists_projected_height_allowance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.physical_cost_sums_of_native_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.PhysicalCorrectionHistory.embedding": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.exists_small_correction_history_with_embedding": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.exists_embedding_of_small_correction_family": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.exists_raw_reserves_for_correction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "development_and_verification_log": {
+        "path": "CriticalEmbedding/Endpoint/validation/continuation-small-correction-family.log",
+        "bytes": 25017,
+        "git_blob": "6f0843edfc0ddc66200b3d1e2732e0b6148ffa50",
+        "sha256": "c1974832a16ea7990edb5e809eb5cf7367003400236de51c3fa5e4d22059841a"
+      }
+    },
+    {
+      "module": "IntrinsicChartBudget",
+      "source": {
+        "path": "CriticalEmbedding/Endpoint/IntrinsicChartBudget.lean",
+        "bytes": 8807,
+        "git_blob": "fb714e6d1492fff06c391cce5b0696d380f6eb9d",
+        "sha256": "9d296e2adb8ad2f269121b0038edaf185c12039a4f8de3ab7544ae21cb5938e5"
+      },
+      "new_theorems": {
+        "CriticalEmbedding.Endpoint.exists_uniform_intrinsic_chart_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.intrinsic_budget_of_graded_chart_family": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "development_and_verification_log": {
+        "path": "CriticalEmbedding/Endpoint/validation/continuation-intrinsic-chart-budget.log",
+        "bytes": 1590,
+        "git_blob": "2c76f4e1a2a55fafd52262add87b2c9e2e24a4ca",
+        "sha256": "3821704f3ffa406f5c43333cf31cd910377ed7b65e3a9e9ac6a64ef2ab3b6554"
+      }
+    },
+    {
+      "module": "ScheduledSeries",
+      "source": {
+        "path": "CriticalEmbedding/Endpoint/ScheduledSeries.lean",
+        "bytes": 8783,
+        "git_blob": "cc6e5e12459de0ef6a0c84f9bfc92f0c41be92fa",
+        "sha256": "10864ec7a4ef4763b950e1c429844e5b72c13a036c8074298c998401c8b8c9cc"
+      },
+      "new_theorems": {
+        "CriticalEmbedding.Endpoint.scheduled_block_cover": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.scheduled_control_bounds": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.exists_scheduled_physical_history": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.scheduled_physicalSeries_embedding": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "development_and_verification_log": {
+        "path": "CriticalEmbedding/Endpoint/validation/continuation-scheduled-series.log",
+        "bytes": 31178,
+        "git_blob": "c7c834b2fb2dd6ebcbbf018bb7e6309d47294787",
+        "sha256": "fb32be3455b1e660c4e03e41be1a48cf6cab4a5e639b7d9ad339b6878464d3c4"
+      }
+    },
+    {
+      "module": "ChartBudgetClass",
+      "source": {
+        "path": "CriticalEmbedding/Endpoint/ChartBudgetClass.lean",
+        "bytes": 10113,
+        "git_blob": "34620739563fa77e993bee50541e2cdc7fcfe00c",
+        "sha256": "47bae525deb1ff0c5a695186241afba71c86538f0a8093a6770f57c1b1e02b33"
+      },
+      "new_theorems": {
+        "CriticalEmbedding.Endpoint.exists_physical_chart_operator_bound": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.ambient_budgets_of_physical_chart_weights": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.tsum_le_of_finite_block_quotas": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.exists_chart_budget_before_corrections": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "development_and_verification_log": {
+        "path": "CriticalEmbedding/Endpoint/validation/continuation-chart-budget-class.log",
+        "bytes": 50785,
+        "git_blob": "3a60f9c36584a6ae43ffc13cf8b28234035a5f2e",
+        "sha256": "b0aa9a47f38c79b3c332ade8297ebd8e5031ec84f9f30e47cc5ac27c5b157987"
+      }
+    },
+    {
+      "module": "NativeHeightBudget",
+      "source": {
+        "path": "CriticalEmbedding/Endpoint/NativeHeightBudget.lean",
+        "bytes": 6861,
+        "git_blob": "ac8614bd70cf391017a6b48b1d807cdce77e10c2",
+        "sha256": "0fcbaa8daee0eb86ef3378286e9fdd19c35a2b20acf4725c520ab84420ff1063"
+      },
+      "new_theorems": {
+        "CriticalEmbedding.Endpoint.native_germ_value_and_derivative": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.intrinsic_budget_of_native_germs": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "development_and_verification_log": {
+        "path": "CriticalEmbedding/Endpoint/validation/continuation-native-height-budget.log",
+        "bytes": 5903,
+        "git_blob": "999fa95a2de7815315033d6efb91b519763c0343",
+        "sha256": "990fd7d7d89606df0b3d5746019337ba6db6fc22d3cd487f3256d9aa498ad76a"
+      }
+    },
+    {
+      "module": "FiniteAtlasHeightBudget",
+      "source": {
+        "path": "CriticalEmbedding/Endpoint/FiniteAtlasHeightBudget.lean",
+        "bytes": 6905,
+        "git_blob": "d50956aed5bbee851f224b4b77dfb7a3bb2ae5c0",
+        "sha256": "315a6c90f8c451057738fa19c3c5f2d019577b9bb62655c36c3dc96e6c45a528"
+      },
+      "new_theorems": {
+        "CriticalEmbedding.Endpoint.finite_atlas_transition_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.exists_finite_atlas_native_price": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "development_and_verification_log": {
+        "path": "CriticalEmbedding/Endpoint/validation/continuation-finite-atlas-height-budget.log",
+        "bytes": 27037,
+        "git_blob": "70a3d8ad2cca3faa780ad1c3818fbc8994319e0f",
+        "sha256": "7bd4789790eb76f66d759e9e3ee0db88bb79590fb64b2cec50af64e6e66e8110"
+      }
+    },
+    {
+      "module": "NativeSeriesEndpoint",
+      "source": {
+        "path": "CriticalEmbedding/Endpoint/NativeSeriesEndpoint.lean",
+        "bytes": 8660,
+        "git_blob": "06cef14677c2d5c757b8a0ac833d7de01b5dad2a",
+        "sha256": "344183249ab6eadd3c9a40da733289ed2446c69d0e3998eda2ca6d0ed85d09f2"
+      },
+      "new_theorems": {
+        "CriticalEmbedding.Endpoint.fixedChartResidualBounds_of_native_gram": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.fixedChartResidualBounds_of_outgoing_estimates": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.physicalSeries_embedding_of_chart_residuals": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "development_and_verification_log": {
+        "path": "CriticalEmbedding/Endpoint/validation/continuation-native-series-endpoint.log",
+        "bytes": 60202,
+        "git_blob": "7d944b36721d2f8de28349c6496bc66b2f23d873",
+        "sha256": "b93f6b6108780de98e543cf01e582e524ef03e07d7149c7fbc0c9fc6be186e1b"
+      }
+    },
+    {
+      "module": "HistorySplice",
+      "source": {
+        "path": "CriticalEmbedding/Endpoint/HistorySplice.lean",
+        "bytes": 7459,
+        "git_blob": "a25202bd2a421d4e78aa224a6e9fe01b863cd60e",
+        "sha256": "b72d0974f4c7490db2c00b75e2657a55f06dd9261d9b7961e94c11296a0c806a"
+      },
+      "new_theorems": {
+        "CriticalEmbedding.Endpoint.spliceHistory_apply": [
+          "propext"
+        ],
+        "CriticalEmbedding.Endpoint.spliceHistory_before": [
+          "propext"
+        ],
+        "CriticalEmbedding.Endpoint.spliceHistory_after": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.spliceHistory_zero": [
+          "propext"
+        ],
+        "CriticalEmbedding.Endpoint.spliceHistory_step": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.finiteHistory_eq_sum": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.summable_spliceHistory": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.tsum_spliceHistory": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.spliced_series_eq": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.spliced_history_tendsto": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.Endpoint.spliceHistory_prefix_budget": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "development_and_verification_log": {
+        "path": "CriticalEmbedding/Endpoint/validation/continuation-history-splice.log",
+        "bytes": 13408,
+        "git_blob": "bdf214a8ac1c79390e54c6d6c111e80c27f59acc",
+        "sha256": "beda95080c1228700a0762b17e85fd4c0017bf1235dec1bd43c39cc37cf381c5"
+      }
+    },
+    {
+      "module": "ScheduledNativeSeries",
+      "source": {
+        "path": "CriticalEmbedding/Endpoint/ScheduledNativeSeries.lean",
+        "bytes": 6577,
+        "git_blob": "9706e3914b57c2cdec0ab8585cd8465ed23996be",
+        "sha256": "2a48fb2eebe73fb0189e14062c0249b302102b3cbdc087fb94007edb0be91b63"
+      },
+      "new_theorems": {
+        "CriticalEmbedding.Endpoint.scheduled_embedding_of_chart_residuals_and_budgets": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "development_and_verification_log": {
+        "path": "CriticalEmbedding/Endpoint/validation/continuation-scheduled-native-series.log",
+        "bytes": 77459,
+        "git_blob": "e21ae73e353ab1237726f0d23985344297085e56",
+        "sha256": "bbf294c093c4e24794e8887656816634780a74980a88e27c0dbc272ce477059e"
+      }
+    }
+  ],
+  "aggregate": {
+    "path": "CriticalEmbedding/Endpoint/validation/continuation-next-build-receipt.json",
+    "bytes": 21364,
+    "git_blob": "b87da4448ea8f47bd5c6a6503d92a9de06501fa8",
+    "sha256": "86fa5d6ae56431ffacbaa71f736865afa62ba1b35c4b8065cd3a626314d11649"
+  },
+  "aggregate_commands": [
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.835
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Endpoint.ContinuationChecks"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 123.625
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Endpoint/ContinuationChecks.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 28.166
+    }
+  ],
+  "project_source_scan": {
+    "checked_files": 48,
+    "forbidden_tokens": [],
+    "scope": "exact project source import closure of ContinuationChecks; comments and strings removed; transitive axiom closure independently checked"
+  },
+  "first_unclosed_endpoint_input": "Joint I03/I04/Q04/L01-L04 producer of one installed physical transition/history with all estimates at the allowance selected after fixed low-order prices.",
+  "earlier_global_input": "Actual smooth bundle injection TM into R^(2n-1) (TeX95-174); heightExists is now proved upstream.",
+  "absolute_threshold_input": "The joint specialized geometric numerical window and actual held-row/reserve/stall bounds before M,g; local chart prices do not enter n0.",
+  "interrupted_command": "FiniteAtlas old session84893 lacks exit status, preserved and not counted successful. Fresh strict/build/axiom rerun completed.",
+  "historical_log_policy": "Failed elaboration attempts (including error-generated sorryAx) and interrupted commands remain raw; only successful checked sources are counted.",
+  "time": "2026-12-04T21:42:36.702594+00:00",
+  "last_sync": {
+    "verified_files": 90,
+    "owner": "Convergence",
+    "changed_existing_lean_sources": [],
+    "aggregate_proof_sources_unchanged": true
+  }
+}

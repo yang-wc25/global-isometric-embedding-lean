@@ -1,0 +1,25 @@
+{
+  "observed_utc": "2026-12-04T21:32:11.318317+00:00",
+  "event": "actual tool and agent interruption",
+  "same_direct_agents_resumed": [
+    "/root/endpoint_definitions",
+    "/root/endpoint_proofs",
+    "/root/endpoint_audit"
+  ],
+  "new_agents_spawned": 0,
+  "proofs_old_exec_session": 84893,
+  "session_probe_result": "write_stdin failed: Unknown process id 84893",
+  "unfinished_command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.Endpoint.FiniteAtlasHeightBudget"
+  ],
+  "unfinished_command_exit_status": null,
+  "counted_as_success": false,
+  "preserved_raw_log": "CriticalEmbedding/Endpoint/validation/continuation-finite-atlas-height-budget-interrupted.log",
+  "log_git_blob": "97f94627510ea6e3f17abed6750152f7815c773f",
+  "log_sha256": "2485bbc1f52855718f2159bc9e7b442d4b56f05d5e55bdcc6181a2b76b62c305",
+  "memory_store_reset": "previous continuation_base/tree were absent; restored from verified disk receipts",
+  "disk_main_snapshot": "90140c44b701db4cfb968d1a412a27da9fa55cab",
+  "recovery": "Recheck the same file with explicit -j1 and warningAsError, then actual Lake build and fresh imported axiom audit; record resulting statuses separately."
+}

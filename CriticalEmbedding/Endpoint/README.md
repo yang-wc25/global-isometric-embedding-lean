@@ -2,9 +2,12 @@
 
 ## Current proof continuation
 
-[CONTINUATION.md](CONTINUATION.md) records the actual physical-series proof
-continuation, its exact scope, the newly proved uniform arithmetic inventory,
-and the remaining construction inputs. `SeriesEndpoint`, `PhysicalSeries` and
+[CONTINUATION_NEXT.md](CONTINUATION_NEXT.md) records the same actual scheduled
+history, its finite installation splice, fixed-chart residuals, and physical
+prices selected before the correction allowance. The explicit audit now checks
+95 proved theorems and separately lists eight data constructions or predicates.
+[CONTINUATION.md](CONTINUATION.md) retains the preceding physical-series packet
+and uniform arithmetic inventory. `SeriesEndpoint`, `PhysicalSeries` and
 `DerivativeSeries` now prove smoothness, global embedding and the exact original
 metric for the same explicit sum in the critical target. Their actual-sequence
 inputs are still geometric construction obligations; no unconditional theorem

@@ -1,3 +1,14 @@
+import CriticalEmbedding.Endpoint.ChartTransport
+import CriticalEmbedding.Endpoint.ChartBuffer
+import CriticalEmbedding.Endpoint.SmallCorrectionFamily
+import CriticalEmbedding.Endpoint.IntrinsicChartBudget
+import CriticalEmbedding.Endpoint.ScheduledSeries
+import CriticalEmbedding.Endpoint.ChartBudgetClass
+import CriticalEmbedding.Endpoint.NativeHeightBudget
+import CriticalEmbedding.Endpoint.FiniteAtlasHeightBudget
+import CriticalEmbedding.Endpoint.NativeSeriesEndpoint
+import CriticalEmbedding.Endpoint.HistorySplice
+import CriticalEmbedding.Endpoint.ScheduledNativeSeries
 import CriticalEmbedding.Endpoint.AxiomChecks
 import CriticalEmbedding.Endpoint.DerivativeSeries
 import CriticalEmbedding.Endpoint.InstalledHeight
@@ -71,3 +82,53 @@ The public import graph is unchanged.
 #print axioms CriticalEmbedding.Endpoint.pencilExclusionMargins_of_budgets
 #print axioms CriticalEmbedding.Endpoint.arithmeticOnTail
 #print axioms CriticalEmbedding.Endpoint.exists_heightMargins_before_finite_installation
+
+/- The next continuation joins the same history and fixed-chart metric errors. -/
+#print axioms CriticalEmbedding.Endpoint.chartJets_of_nativeIncrements
+#print axioms CriticalEmbedding.Endpoint.exists_compact_chart_buffer
+#print axioms CriticalEmbedding.Endpoint.chartJets_of_material_atlas
+#print axioms CriticalEmbedding.Endpoint.exists_projected_height_allowance
+#print axioms CriticalEmbedding.Endpoint.physical_cost_sums_of_native_bounds
+#print axioms CriticalEmbedding.Endpoint.PhysicalCorrectionHistory.embedding
+#print axioms CriticalEmbedding.Endpoint.exists_small_correction_history_with_embedding
+#print axioms CriticalEmbedding.Endpoint.exists_embedding_of_small_correction_family
+#print axioms CriticalEmbedding.Endpoint.exists_raw_reserves_for_correction
+#print axioms CriticalEmbedding.Endpoint.exists_uniform_intrinsic_chart_budget
+#print axioms CriticalEmbedding.Endpoint.intrinsic_budget_of_graded_chart_family
+#print axioms CriticalEmbedding.Endpoint.scheduled_block_cover
+#print axioms CriticalEmbedding.Endpoint.scheduled_control_bounds
+#print axioms CriticalEmbedding.Endpoint.exists_scheduled_physical_history
+#print axioms CriticalEmbedding.Endpoint.scheduled_physicalSeries_embedding
+#print axioms CriticalEmbedding.Endpoint.exists_physical_chart_operator_bound
+#print axioms CriticalEmbedding.Endpoint.ambient_budgets_of_physical_chart_weights
+#print axioms CriticalEmbedding.Endpoint.tsum_le_of_finite_block_quotas
+#print axioms CriticalEmbedding.Endpoint.exists_chart_budget_before_corrections
+#print axioms CriticalEmbedding.Endpoint.native_germ_value_and_derivative
+#print axioms CriticalEmbedding.Endpoint.intrinsic_budget_of_native_germs
+#print axioms CriticalEmbedding.Endpoint.finite_atlas_transition_budget
+#print axioms CriticalEmbedding.Endpoint.exists_finite_atlas_native_price
+#print axioms CriticalEmbedding.Endpoint.fixedChartResidualBounds_of_native_gram
+#print axioms CriticalEmbedding.Endpoint.fixedChartResidualBounds_of_outgoing_estimates
+#print axioms CriticalEmbedding.Endpoint.physicalSeries_embedding_of_chart_residuals
+#print axioms CriticalEmbedding.Endpoint.spliceHistory_apply
+#print axioms CriticalEmbedding.Endpoint.spliceHistory_before
+#print axioms CriticalEmbedding.Endpoint.spliceHistory_after
+#print axioms CriticalEmbedding.Endpoint.spliceHistory_zero
+#print axioms CriticalEmbedding.Endpoint.spliceHistory_step
+#print axioms CriticalEmbedding.Endpoint.finiteHistory_eq_sum
+#print axioms CriticalEmbedding.Endpoint.summable_spliceHistory
+#print axioms CriticalEmbedding.Endpoint.tsum_spliceHistory
+#print axioms CriticalEmbedding.Endpoint.spliced_series_eq
+#print axioms CriticalEmbedding.Endpoint.spliced_history_tendsto
+#print axioms CriticalEmbedding.Endpoint.spliceHistory_prefix_budget
+#print axioms CriticalEmbedding.Endpoint.scheduled_embedding_of_chart_residuals_and_budgets
+
+/- Data and predicates below are audited but are not counted as proved theorems. -/
+#print axioms CriticalEmbedding.Endpoint.PhysicalCorrectionHistory
+#print axioms CriticalEmbedding.Endpoint.SmallCorrectionFamily
+#print axioms CriticalEmbedding.Endpoint.FiniteInstallationTo
+#print axioms CriticalEmbedding.Endpoint.HasPhysicalChartBounds
+#print axioms CriticalEmbedding.Endpoint.PhysicalChartOperatorBound
+#print axioms CriticalEmbedding.Endpoint.AmbientIncrementBudgets
+#print axioms CriticalEmbedding.Endpoint.FixedChartResidualBounds
+#print axioms CriticalEmbedding.Endpoint.spliceHistory

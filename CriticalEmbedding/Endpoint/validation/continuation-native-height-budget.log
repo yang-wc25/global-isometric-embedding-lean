@@ -1,0 +1,53 @@
+NativeHeightBudget phase-one validation
+source Git blob ac8614bd70cf391017a6b48b1d807cdce77e10c2
+$ lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT 0
+
+$ lake build CriticalEmbedding.Endpoint.NativeHeightBudget
+⚠ [2564/2609] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2766] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2608/2766] Replayed CriticalEmbedding.Reference.HeightStability
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Analysis.Normed.Group.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Topology.Separation.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2899/2902] Replayed CriticalEmbedding.Reference.HeightPathControl
+warning: CriticalEmbedding/Reference/HeightPathControl.lean: imports `Mathlib.Geometry.Manifold.Riemannian.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2900/2902] Replayed CriticalEmbedding.Convergence.Checks.ScaleMargins
+info: CriticalEmbedding/Convergence/Checks/ScaleMargins.lean:69:0: 'CriticalEmbedding.Convergence.Checks.blockScaleMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2901/2902] Replayed CriticalEmbedding.Endpoint.IntrinsicChartBudget
+info: CriticalEmbedding/Endpoint/IntrinsicChartBudget.lean:157:0: 'CriticalEmbedding.Endpoint.exists_uniform_intrinsic_chart_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Endpoint/IntrinsicChartBudget.lean:158:0: 'CriticalEmbedding.Endpoint.intrinsic_budget_of_graded_chart_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2902/2902] Built CriticalEmbedding.Endpoint.NativeHeightBudget (7.3s)
+info: CriticalEmbedding/Endpoint/NativeHeightBudget.lean:118:0: 'CriticalEmbedding.Endpoint.native_germ_value_and_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/NativeHeightBudget.lean:119:0: 'CriticalEmbedding.Endpoint.intrinsic_budget_of_native_germs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2902 jobs).
+EXIT 0
+
+$ lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Endpoint/NativeHeightBudget.lean
+'CriticalEmbedding.Endpoint.native_germ_value_and_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.intrinsic_budget_of_native_germs' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+
+$ lake env lean -j1 --stdin
+import CriticalEmbedding.Endpoint.NativeHeightBudget
+#print axioms CriticalEmbedding.Endpoint.native_germ_value_and_derivative
+#print axioms CriticalEmbedding.Endpoint.intrinsic_budget_of_native_germs
+'CriticalEmbedding.Endpoint.native_germ_value_and_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.intrinsic_budget_of_native_germs' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+

@@ -1,0 +1,711 @@
+{
+  "time": "2026-12-04T21:41:43.411125+00:00",
+  "scope": "95 proved conditional endpoint theorems and 8 separately counted data/predicates; not Theorem 1",
+  "public_entry_changed": false,
+  "checked_sources": [
+    {
+      "path": "CriticalEmbedding/Endpoint/AxiomChecks.lean",
+      "bytes": 1515,
+      "git_blob": "4c128dae9446d11e5b6c679cac0c9bf30e44e405",
+      "sha256": "8e975af565e4783e4e39a8ba4ccd2eee5da4efeeb5c580428994addf7d444445"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ChartBudgetClass.lean",
+      "bytes": 10113,
+      "git_blob": "34620739563fa77e993bee50541e2cdc7fcfe00c",
+      "sha256": "47bae525deb1ff0c5a695186241afba71c86538f0a8093a6770f57c1b1e02b33"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ChartBuffer.lean",
+      "bytes": 5714,
+      "git_blob": "13581b5da125a407fff9d3c7b424f7300937a64e",
+      "sha256": "52fdd4078e75decca78c3a3acbb3b30f8bd600460801fffec20b09c0f2eeec8d"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ChartTransport.lean",
+      "bytes": 4515,
+      "git_blob": "48f1657046ce9889c43da92efde354f6e1943caf",
+      "sha256": "683ab725fa23958dc24aedebbd46819b083f13ffff485681124423f83ea09141"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ContinuationChecks.lean",
+      "bytes": 8666,
+      "git_blob": "ba8b0f18f911e4729469c5e21a9d6aa565b9b6fe",
+      "sha256": "dcf3b84b97a21545a60a2a0deeb45cf2acf7b3c9a29ad62e01a2f9790138a59c"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/DerivativeSeries.lean",
+      "bytes": 6345,
+      "git_blob": "71131db65c6c65e4e9cd036c8ba29b724170cd19",
+      "sha256": "5f708b0c8f58d1ab5bf8923ad3a8e35ccb4017ce9596b70850adfacfcb661301"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/DimensionChecks.lean",
+      "bytes": 6190,
+      "git_blob": "77046c1bfda42e591d2167e4bc75540dabf090f6",
+      "sha256": "351ab40037f1a4cef81b4a1bde3c4887d90f9050aca4cdff260798fdda3e3834"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/FiniteAtlasHeightBudget.lean",
+      "bytes": 6905,
+      "git_blob": "d50956aed5bbee851f224b4b77dfb7a3bb2ae5c0",
+      "sha256": "315a6c90f8c451057738fa19c3c5f2d019577b9bb62655c36c3dc96e6c45a528"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/GradeControl.lean",
+      "bytes": 4031,
+      "git_blob": "c03eb77f6f92e4b53dd0ff3bd2e1f8a30b40aa82",
+      "sha256": "92b7f7bb2ecc351bc0074788f96c53e03c70c2b6767460221f266b16fa0e9af6"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/HeightSeparation.lean",
+      "bytes": 3326,
+      "git_blob": "e8fc726e3de76a1de2600605d4f94672d2f0001c",
+      "sha256": "2c89837afb66c70a3e61835522d67808f63cda1b75fc1f0fad4cbef95f893822"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/HistorySplice.lean",
+      "bytes": 7459,
+      "git_blob": "a25202bd2a421d4e78aa224a6e9fe01b863cd60e",
+      "sha256": "b72d0974f4c7490db2c00b75e2657a55f06dd9261d9b7961e94c11296a0c806a"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/IncrementBudgets.lean",
+      "bytes": 5486,
+      "git_blob": "bd8b75038d9976309301e4ed92c298313f2951fc",
+      "sha256": "dea79d6ae1405e6903c26db7e9fcf138275c8b543c7f5890977f017a9fd9fefa"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/InstalledHeight.lean",
+      "bytes": 2902,
+      "git_blob": "86ebe50d18a3f3bc2428e261831b6f946930dae8",
+      "sha256": "4a020e2199f9702021f291e1648ce77bb3c1fc41c9f99ecc8256abbb507f9294"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/InterfaceChecks.lean",
+      "bytes": 2797,
+      "git_blob": "b18fc14f80b22a5c6dcf313902841f8f429b8166",
+      "sha256": "c1a9a41664000692380778b01ed41942b08cffa2b8bf6fcd23dbd5cd4c9b6d1c"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/IntrinsicChartBudget.lean",
+      "bytes": 8807,
+      "git_blob": "fb714e6d1492fff06c391cce5b0696d380f6eb9d",
+      "sha256": "9d296e2adb8ad2f269121b0038edaf185c12039a4f8de3ab7544ae21cb5938e5"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/LogarithmicChecks.lean",
+      "bytes": 5212,
+      "git_blob": "1b056680493ff93566ad9e30688c4f8e54174e0e",
+      "sha256": "7e550a713ffabec90b4cebd497de328a8e69f9a9577156fd50d9acbcc02d555d"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/NativeHeightBudget.lean",
+      "bytes": 6861,
+      "git_blob": "ac8614bd70cf391017a6b48b1d807cdce77e10c2",
+      "sha256": "0fcbaa8daee0eb86ef3378286e9fdd19c35a2b20acf4725c520ab84420ff1063"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/NativeSeriesEndpoint.lean",
+      "bytes": 8660,
+      "git_blob": "06cef14677c2d5c757b8a0ac833d7de01b5dad2a",
+      "sha256": "344183249ab6eadd3c9a40da733289ed2446c69d0e3998eda2ca6d0ed85d09f2"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PathHeight.lean",
+      "bytes": 8528,
+      "git_blob": "313c1ad59e6826279e0c954f13b5868eec62abfd",
+      "sha256": "2ad9d1c91ff47c370f0ab85cc4022bdced21b8b8e7c7c871e2f7aed2ba253cbd"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PhysicalScaling.lean",
+      "bytes": 3084,
+      "git_blob": "41aa2bfa132f071d21fac102ca30ea2e6a66a671",
+      "sha256": "a90a2c546631c0bf21be5f15e067064179f0cf50a39462a6f6c36e7af1d22a60"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PhysicalSeries.lean",
+      "bytes": 4093,
+      "git_blob": "6611aa233539dfa9e5df3c43ca751d69d1097021",
+      "sha256": "9eea38fa6d984ab411036f37a73be27fd6923b1931a0b7663f2d077ef996a755"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ReferenceInstallationBridge.lean",
+      "bytes": 4240,
+      "git_blob": "3395d18eb330e4876af42c5e61073963ab97092e",
+      "sha256": "156b771f9be9c9fd77da2f0b449125bee2ed753ca914f05fa2f613c207602191"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ScheduledNativeSeries.lean",
+      "bytes": 6577,
+      "git_blob": "9706e3914b57c2cdec0ab8585cd8465ed23996be",
+      "sha256": "2a48fb2eebe73fb0189e14062c0249b302102b3cbdc087fb94007edb0be91b63"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ScheduledSeries.lean",
+      "bytes": 8783,
+      "git_blob": "cc6e5e12459de0ef6a0c84f9bfc92f0c41be92fa",
+      "sha256": "10864ec7a4ef4763b950e1c429844e5b72c13a036c8074298c998401c8b8c9cc"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/SequenceIdentity.lean",
+      "bytes": 10239,
+      "git_blob": "64182670f359bcb75a716eb4cc282d8a99ac1cb5",
+      "sha256": "392a6ac12b962d4bf4b960d969f355bf6f71f125e37b6e7c6b199d274684ab88"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/SeriesEndpoint.lean",
+      "bytes": 5218,
+      "git_blob": "40ca83f710d3efabf3a3237b72883d08f844ffc9",
+      "sha256": "7bae37784e240aa4cce84c05246dc09b121e0a4da84c27bae649bae2dd895e7c"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/SmallCorrectionFamily.lean",
+      "bytes": 12768,
+      "git_blob": "1dc106761df1c12a13b48f7dd55bd1e11f59380b",
+      "sha256": "22dfdf1b734ad8f32711ddf1214ffb88966beab3fdd9e56b90edd883b914030b"
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/UniformThreshold.lean",
+      "bytes": 14438,
+      "git_blob": "3037a6df59f0cbf0ae98365dfe75be6b2d4106ab",
+      "sha256": "c25a940da25f5347051da5e991ab1ca2aa9aadc3de27cd9fac654893f88a67cc"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 6.835
+    },
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Endpoint.ContinuationChecks"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 123.625
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Endpoint/ContinuationChecks.lean"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 28.166
+    }
+  ],
+  "theorems": {
+    "CriticalEmbedding.Endpoint.fourPointCharge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.simultaneousCubicCharge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.restrictedSchurCharge_of_budget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.fullSchurCharge_of_budget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.dyadicPencilBudget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.pencilDimensionBound_fits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.pencilDimensionBound_small": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.jointSchurBudget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.onTail_forall_mem": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.pencilTestDimension_le_dyadic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.pencilTestDimension_fits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.pencilTestDimension_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.sqrtLossBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.schurBudget_of_corankBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.injective_mfderiv_of_prescribedMetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.sameMap_conclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_witness_of_isEmpty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.perturbedHeightBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.injective_of_projectedHeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.actualIterate_eq_partialSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.actualIterate_tendsto_series": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalDefectScale_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.amplitude_of_power_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.originalResidual_eq_smul_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.norm_normalizedPhysicalResidual_apply_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.originalResidual_bound_of_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.originalDefect_eq_scaled_partialSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.gram_sub_metric_tendsto_zero_of_physical_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.observedGrade_tendsto_of_blockScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.chartControl_of_finiteBlocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalSeries_embedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.norm_sub_initial_le_sum_increments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.finiteHeightBudgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.prefixBudget_of_summable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalHeightBudgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalSeries_embedding_of_increment_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalIncrement_iteratedFDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalIncrement_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.edist_le_mul_riemannianEDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.riemannianEDist_ne_top_of_mem_component": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.norm_sub_le_of_height_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.projectedIncrement_chord_of_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.injective_of_projectedHeight_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.injective_of_height_for_metric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.contMDiff_of_chart_buffers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalSeries_embedding_of_derivative_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.heightMargins_of_perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.heightMargins_after_physical_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.largePrimeUnionFee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.smallPrimeUnionFees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.dyadicPlaneInventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.templateSlots_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.graphSlots_fit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.stallCharge_of_sqrtBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.pencilExclusionMargins_of_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.arithmeticOnTail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_heightMargins_before_finite_installation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.chartJets_of_nativeIncrements": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_compact_chart_buffer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.chartJets_of_material_atlas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_projected_height_allowance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physical_cost_sums_of_native_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.PhysicalCorrectionHistory.embedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_small_correction_history_with_embedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_embedding_of_small_correction_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_raw_reserves_for_correction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_uniform_intrinsic_chart_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.intrinsic_budget_of_graded_chart_family": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.scheduled_block_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.scheduled_control_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_scheduled_physical_history": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.scheduled_physicalSeries_embedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_physical_chart_operator_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.ambient_budgets_of_physical_chart_weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.tsum_le_of_finite_block_quotas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_chart_budget_before_corrections": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.native_germ_value_and_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.intrinsic_budget_of_native_germs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.finite_atlas_transition_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_finite_atlas_native_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.fixedChartResidualBounds_of_native_gram": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.fixedChartResidualBounds_of_outgoing_estimates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalSeries_embedding_of_chart_residuals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.spliceHistory_apply": [
+      "propext"
+    ],
+    "CriticalEmbedding.Endpoint.spliceHistory_before": [
+      "propext"
+    ],
+    "CriticalEmbedding.Endpoint.spliceHistory_after": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.spliceHistory_zero": [
+      "propext"
+    ],
+    "CriticalEmbedding.Endpoint.spliceHistory_step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.finiteHistory_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.summable_spliceHistory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.tsum_spliceHistory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.spliced_series_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.spliced_history_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.spliceHistory_prefix_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.scheduled_embedding_of_chart_residuals_and_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "data_and_predicates": {
+    "CriticalEmbedding.Endpoint.PhysicalCorrectionHistory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.SmallCorrectionFamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.FiniteInstallationTo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.HasPhysicalChartBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.PhysicalChartOperatorBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.AmbientIncrementBudgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.FixedChartResidualBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.spliceHistory": []
+  },
+  "raw_log": {
+    "path": "CriticalEmbedding/Endpoint/validation/continuation-next-build.log",
+    "bytes": 133975,
+    "git_blob": "1ea0715a2b874f1415954bcda5bdf5503116b2d9",
+    "sha256": "ac17ba1ce48fb8f779e55a85d2b0f7f6c86bf714ca7ae19eaaa123031798ae6a"
+  }
+}

@@ -1,0 +1,230 @@
+Base 3499352791667c1fe3aef900ef5942da694365e3 published Endpoint checkpoint plus verified ChartTransport 48f1657046ce9889c43da92efde354f6e1943caf
+ChartBuffer blob a7ae662a61ffe03241cc27f1347cf5b4d5183105
+2026-12-04T20:48:54.714122+00:00 LEAN_NUM_THREADS=1 lake build CriticalEmbedding.Endpoint.ChartBuffer
+⚠ [2101/2111] Replayed GlobalEmbedding.Paper.InverseDerivativeBounds
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2102/2111] Replayed Smoothing.WeightedActualInverse
+warning: src/Analysis/Smoothing/WeightedActualInverse.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:118:0: 'GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:119:0: 'GlobalEmbedding.Continuation.actual_inverse_slow_weighted_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2503/2515] Replayed GlobalEmbedding.Paper.BufferedAtlas
+warning: src/Foundations/GlobalEmbedding/Paper/BufferedAtlas.lean: imports `Mathlib.Topology.OpenPartialHomeomorph.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BufferedAtlas.lean: imports `Mathlib.Topology.MetricSpace.Pseudo.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BufferedAtlas.lean: imports `Mathlib.Combinatorics.SimpleGraph.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BufferedAtlas.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BufferedAtlas.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2519/2587] Replayed GlobalEmbedding.Offline.MomentCoefficients
+warning: src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2873/2879] Replayed GlobalEmbedding.Offline.MomentKernel
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.MeasureTheory.Measure.Haar.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Analysis.Calculus.ContDiff.WithLp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2874/2879] Replayed GlobalEmbedding.Offline.FixedSmoothingKernel
+warning: src/Foundations/GlobalEmbedding/Offline/FixedSmoothingKernel.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2875/2879] Replayed GlobalEmbedding.Offline.MomentKernelExistence
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernelExistence.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2921/2931] Replayed GlobalEmbedding.Offline.CompactParametricIntegral
+warning: src/Foundations/GlobalEmbedding/Offline/CompactParametricIntegral.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/CompactParametricIntegral.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2925/2952] Replayed GlobalEmbedding.Offline.TaylorAlongLine
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.Taylor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Normed.Module.Multilinear.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.TaylorIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2926/2952] Replayed GlobalEmbedding.Offline.SignedSmoothing
+warning: src/Foundations/GlobalEmbedding/Offline/SignedSmoothing.lean: imports `Mathlib.Analysis.LocallyConvex.SeparatingDual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2927/2952] Replayed GlobalEmbedding.Offline.KernelDerivativeGain
+warning: src/Foundations/GlobalEmbedding/Offline/KernelDerivativeGain.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2929/2952] Replayed GlobalEmbedding.Offline.IteratedJetNorms
+warning: src/Foundations/GlobalEmbedding/Offline/IteratedJetNorms.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2952/2967] Replayed GlobalEmbedding.Offline.BufferedSmoothing
+warning: src/Foundations/GlobalEmbedding/Offline/BufferedSmoothing.lean: imports `Mathlib.Geometry.Manifold.Algebra.SmoothFunctions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2963/2967] Replayed GlobalEmbedding.Offline.SquareCutoffNormalization
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Geometry.Manifold.Algebra.LieGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Geometry.Manifold.Algebra.Structures` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Topology.Algebra.Support` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:347:0: 'GlobalEmbedding.Offline.reciprocalSquareRoot_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:348:0: 'GlobalEmbedding.Offline.one_le_squareCutoffSum_of_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:349:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:350:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_support_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:351:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_tsupport_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:352:0: 'GlobalEmbedding.Offline.exists_reciprocalSquareRoot_derivative_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:353:0: 'GlobalEmbedding.Offline.exists_reciprocalSquareRoot_composition_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:354:0: 'GlobalEmbedding.Offline.exists_squareNormalizedCutoff_derivative_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:355:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:356:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_hasCompactSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:357:0: 'GlobalEmbedding.Offline.exists_uniform_squareNormalizedCutoffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2964/2967] Replayed GlobalEmbedding.Offline.BoundedSquareCutoffSum
+info: src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean:235:0: 'GlobalEmbedding.Offline.eventually_nonzero_mem_activeCutoffIndices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean:236:0: 'GlobalEmbedding.Offline.eventually_nonzero_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean:237:0: 'GlobalEmbedding.Offline.iteratedFDeriv_comp_eq_zero_off_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean:238:0: 'GlobalEmbedding.Offline.norm_iteratedFDeriv_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean:239:0: 'GlobalEmbedding.Offline.exists_squareCutoffSum_bounds_of_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean:240:0: 'GlobalEmbedding.Offline.exists_uniform_squareCutoffSum_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2966/2967] Replayed CriticalEmbedding.Endpoint.ChartTransport
+warning: CriticalEmbedding/Endpoint/ChartTransport.lean: imports `Mathlib.Geometry.Manifold.IsManifold.ExtChartAt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2967/2967] Building CriticalEmbedding.Endpoint.ChartBuffer (51s)
+warning: CriticalEmbedding/Endpoint/ChartBuffer.lean: imports `Mathlib.Topology.Compactness.LocallyCompact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/31d01a381da9/repo/CriticalEmbedding/Endpoint/ChartBuffer.lean -o /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/ChartBuffer.olean -i /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/ChartBuffer.ilean -c /workspace/scratch/31d01a381da9/repo/.lake/build/ir/CriticalEmbedding/Endpoint/ChartBuffer.c --setup /workspace/scratch/31d01a381da9/repo/.lake/build/ir/CriticalEmbedding/Endpoint/ChartBuffer.setup.json --json
+error: CriticalEmbedding/Endpoint/ChartBuffer.lean:39:14: Unknown identifier `«IM».contDiffOn_extendCoordChange`
+error: CriticalEmbedding/Endpoint/ChartBuffer.lean:46:39: Type mismatch: After simplification, term
+  hx
+ has type
+  Membership.mem.{u_3, u_3} material.source x
+but is expected to have type
+  Membership.mem.{u_1, u_1} (↑coord.symm ⁻¹' material.source) (↑coord x)
+Some required targets logged failures:
+- CriticalEmbedding.Endpoint.ChartBuffer
+error: build failed
+exit 1
+Base 3499352791667c1fe3aef900ef5942da694365e3 published Endpoint checkpoint plus verified ChartTransport 48f1657046ce9889c43da92efde354f6e1943caf
+ChartBuffer blob 13581b5da125a407fff9d3c7b424f7300937a64e
+2026-12-04T20:50:13.730765+00:00 LEAN_NUM_THREADS=1 lake build CriticalEmbedding.Endpoint.ChartBuffer
+⚠ [2101/2104] Replayed GlobalEmbedding.Paper.InverseDerivativeBounds
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2102/2104] Replayed Smoothing.WeightedActualInverse
+warning: src/Analysis/Smoothing/WeightedActualInverse.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:118:0: 'GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:119:0: 'GlobalEmbedding.Continuation.actual_inverse_slow_weighted_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2503/2523] Replayed GlobalEmbedding.Paper.BufferedAtlas
+warning: src/Foundations/GlobalEmbedding/Paper/BufferedAtlas.lean: imports `Mathlib.Topology.OpenPartialHomeomorph.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BufferedAtlas.lean: imports `Mathlib.Topology.MetricSpace.Pseudo.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BufferedAtlas.lean: imports `Mathlib.Combinatorics.SimpleGraph.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BufferedAtlas.lean: imports `Mathlib.Data.Finset.Lattice.Fold` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BufferedAtlas.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2519/2523] Replayed GlobalEmbedding.Offline.MomentCoefficients
+warning: src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean: imports `Mathlib.LinearAlgebra.Lagrange` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2873/2878] Replayed GlobalEmbedding.Offline.MomentKernel
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.MeasureTheory.Measure.Haar.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Analysis.Calculus.ContDiff.WithLp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2874/2878] Replayed GlobalEmbedding.Offline.FixedSmoothingKernel
+warning: src/Foundations/GlobalEmbedding/Offline/FixedSmoothingKernel.lean: imports `Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2875/2878] Replayed GlobalEmbedding.Offline.MomentKernelExistence
+warning: src/Foundations/GlobalEmbedding/Offline/MomentKernelExistence.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2924/2934] Replayed GlobalEmbedding.Offline.TaylorAlongLine
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.Taylor` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Normed.Module.Multilinear.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean: imports `Mathlib.Analysis.Calculus.TaylorIntegral` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2925/2934] Replayed GlobalEmbedding.Offline.SignedSmoothing
+warning: src/Foundations/GlobalEmbedding/Offline/SignedSmoothing.lean: imports `Mathlib.Analysis.LocallyConvex.SeparatingDual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2926/2934] Replayed GlobalEmbedding.Offline.KernelDerivativeGain
+warning: src/Foundations/GlobalEmbedding/Offline/KernelDerivativeGain.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2927/2934] Replayed GlobalEmbedding.Offline.CompactParametricIntegral
+warning: src/Foundations/GlobalEmbedding/Offline/CompactParametricIntegral.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Convolution` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/CompactParametricIntegral.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2928/2934] Replayed GlobalEmbedding.Offline.IteratedJetNorms
+warning: src/Foundations/GlobalEmbedding/Offline/IteratedJetNorms.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2952/2967] Replayed GlobalEmbedding.Offline.BufferedSmoothing
+warning: src/Foundations/GlobalEmbedding/Offline/BufferedSmoothing.lean: imports `Mathlib.Geometry.Manifold.Algebra.SmoothFunctions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2963/2967] Replayed GlobalEmbedding.Offline.SquareCutoffNormalization
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Geometry.Manifold.Algebra.LieGroup` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Geometry.Manifold.Algebra.Structures` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean: imports `Mathlib.Topology.Algebra.Support` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:347:0: 'GlobalEmbedding.Offline.reciprocalSquareRoot_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:348:0: 'GlobalEmbedding.Offline.one_le_squareCutoffSum_of_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:349:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:350:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_support_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:351:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_tsupport_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:352:0: 'GlobalEmbedding.Offline.exists_reciprocalSquareRoot_derivative_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:353:0: 'GlobalEmbedding.Offline.exists_reciprocalSquareRoot_composition_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:354:0: 'GlobalEmbedding.Offline.exists_squareNormalizedCutoff_derivative_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:355:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:356:0: 'GlobalEmbedding.Offline.squareNormalizedCutoff_hasCompactSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean:357:0: 'GlobalEmbedding.Offline.exists_uniform_squareNormalizedCutoffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2964/2967] Replayed GlobalEmbedding.Offline.BoundedSquareCutoffSum
+info: src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean:235:0: 'GlobalEmbedding.Offline.eventually_nonzero_mem_activeCutoffIndices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean:236:0: 'GlobalEmbedding.Offline.eventually_nonzero_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean:237:0: 'GlobalEmbedding.Offline.iteratedFDeriv_comp_eq_zero_off_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean:238:0: 'GlobalEmbedding.Offline.norm_iteratedFDeriv_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean:239:0: 'GlobalEmbedding.Offline.exists_squareCutoffSum_bounds_of_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean:240:0: 'GlobalEmbedding.Offline.exists_uniform_squareCutoffSum_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2966/2967] Replayed CriticalEmbedding.Endpoint.ChartTransport
+warning: CriticalEmbedding/Endpoint/ChartTransport.lean: imports `Mathlib.Geometry.Manifold.IsManifold.ExtChartAt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2967/2967] Built CriticalEmbedding.Endpoint.ChartBuffer (6.5s)
+warning: CriticalEmbedding/Endpoint/ChartBuffer.lean: imports `Mathlib.Topology.Compactness.LocallyCompact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2967 jobs).
+exit 0
+2026-12-04T20:50:31.471154+00:00 LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Endpoint/ChartBuffer.lean
+exit 0
+2026-12-04T20:50:36.698067+00:00 LEAN_NUM_THREADS=1 lake env lean -j1 --stdin
+import CriticalEmbedding.Endpoint.ChartBuffer
+#print axioms CriticalEmbedding.Endpoint.exists_compact_chart_buffer
+#print axioms CriticalEmbedding.Endpoint.chartJets_of_material_atlas
+
+'CriticalEmbedding.Endpoint.exists_compact_chart_buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.chartJets_of_material_atlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

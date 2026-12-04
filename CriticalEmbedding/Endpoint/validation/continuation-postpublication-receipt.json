@@ -1,0 +1,27 @@
+{
+  "commit": "3499352791667c1fe3aef900ef5942da694365e3",
+  "commands": 16,
+  "source_rechecks": 13,
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "theorems": 57,
+  "log_sha256": "ef30c87c6af6cadd1d766ce2324a62865437e5b85ef9c75b7b54afc476e9eb19",
+  "log_git_blob": "cf7e7e3af960ccf0c0251d9165468b82571fdf8f",
+  "published_readback_files": 32
+}

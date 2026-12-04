@@ -89,3 +89,37 @@
 ### 失败与修复
 
 初次获取依赖缓存曾因 ENOSPC 使包装进程退出 1，见 `validation/cache-fetch.log`；后续验证复用了已有的固定依赖。最初三个数值引理的 blob `0a281238e5bd0b22e9f8b50d5207e82b65faf9de` 在独立审查的两次运行中退出 0。另一个中间 blob `a2a99bbb6f9b0de9dbc1da2abe1667657585b0c6` 的 dyadic 归纳在第 56 行遇到 `maximum recursion depth has been reached`，独立六引理探针 exit 1，`pencilDimensionBound_fits` 的公理列表含 `sorryAx`。Lean 报错后继续处理后续打印，因此须同时核对退出码与公理列表。改为一般仿射倍增引理后，同一计算在后继 blob 经过七声明检查，最终上述 `77046c1b` 经过九声明检查。这些回执均属于各自列出的辅助声明。
+
+## 第二次续接复核，实图残差、费用量词和实际调度
+
+本次 Convergence 源码来自 `11a446c42aa3e3f0478be46a86e91dfe835e2d30`，Issue #1 评论 `7423945544` 登记了窗口 9 的交付。主干 `90140c44b701db4cfb968d1a412a27da9fa55cab` 的 `Reference/HeightExistence.lean` 第 149–156 行已经证明 `heightExists_of_compact`。对任一紧 Hausdorff 光滑源，它给同一个 `b : M → E (2*n+1)` 的光滑性、嵌入性及逐点微分单射。窗口 2 的高度余量定理可用此 b 与指定辅助度量。完整参考图、安装与随后实际修正仍需另行构造。
+
+| 检查项 | 对应的输入和结论 |
+|---|---|
+| 原始 g 与同一极限 | `Convergence/PhysicalResidualBounds.lean` 第 79–104、132–156 行定义 `D_j=(μ²h_j)⁻¹(g−γ(F_j))`。每个 x 选择一张固定材料图，相同的坐标方向贯穿所有 j。每槽可各选常数和生效时间。逆图切映射满射给任意固定切向量对的界，且 `δ_j=μ√h_j→0`、`g−γ(F_j)=δ_j²D_j`。`NativeSeriesEndpoint.lean` 直接将三项交给固定依赖的 `smooth_repair_series_metric_limit`，用真实递推的函数等式识别有限和。结论对显式 `P x = F 0 x + ∑' j, U j x` 同时证明四项。 |
+| 两种实图输入 | `fixedChartResidualBounds_of_native_gram` 从同一递推的光滑初值和增量推出所有实际 F_j 光滑。中心 c_j 属于固定图的 target，尺度 s>0 对历史固定，且 `c_j+s•y_j=e x`。原始 g 与实际 nativePosition 的导数在同一观测点和同两槽比较。`fixedChartResidualBounds_of_outgoing_estimates` 使用窗口 9 的下一步分量定理，逐槽将阈值 K 平移到 K+1，允许 A_j 随步变化，要求实际支付 `A_j h_j^(1/64) ≤ C`。`ErrorTransferJets.lean` 第 138、233–246 行的零阶出步估计针对 `F+μ•V`。调用者需用实际空间缩放和图转换，证明该映射就是 F(j+1)。 |
+| 图册与预先定价 | `ChartBuffer.lean`、`ChartTransport.lean` 取覆盖 x 的实际材料图及一个紧缓冲。固定阶 k 的比较常数控制 0 至 k 阶，独立于操作 j。高阶适配仍须实际增量的局部等式和物理区域向原生区域的映射。`NativeHeightBudget.lean` 允许低阶材料图逐参数、操作及观测坐标变化，使用相同实际函数在邻域的等式。首选区域与 A,B,T 在这些选择前固定。`FiniteAtlasHeightBudget.lean` 在固定有限材料图族和源内闭缓冲上推出统一转图常数。`ChartBudgetClass.lean` 对固定 O,A,B 上全体合格 (f,w₀,w₁) 取 C>0，有了 ρ 再选 r=ρ/C，之后选 s,μ,t,U。位置和导数分别按 C(sμ)t_j 与 Cμt_j 付费。 |
+| 实际调度及高度账 | `ScheduledSeries.lean` 取窗口 9 的同一 state 和 entry。操作区间均为 [entry_r,entry_{r+1})。位置和相邻状态步长 move 满足逐点更新。`ScheduledNativeSeries.lean` 的接口将同一个 move 用于各阶控制与增量账，残差取同一状态位置与原始 g。导数范数和分量内距离都用辅助度量。导数账、值账分别付一次投影算子范数，跨分量付两端的值误差。 |
+| 安装和修正交界 | `HistorySplice.lean` 要求完整函数等式 G₀=F_K。安装前缀取 j<K，修正从 j=K 的 W₀ 开始，K=0 时直接取共同初值。逐点级数等式将两种起点写法识别为同一和。前缀费用命题要求逐项费用非负。从空 M 上对所有点的范数界不能推出实数费用非负。 |
+
+这些终端消费者接受按同一组物理数据兑现的实图增量界、原始残差和高度费用。它们不产生任意给定 g 的合法修正操作、每块的强制退出和对应的全部付款。全域单射按分量内弦长和分量间分离两种情形证明。空源用已有的独立见证；非空情形的接口仍允许不连通、不可定向源。绝对整数门槛须在流形和度量选择之前真实获得。
+
+### 本次逐项检验回执
+
+`NativeSeriesEndpoint.lean` 的 Git blob 为 `06cef14677c2d5c757b8a0ac833d7de01b5dad2a`。显式 Lake 目标的 3810 jobs、独立 `lean -j1 -DwarningAsError=true` 源码检查和另起进程导入编译产物的四个 `#print axioms` 全部 exit 0，首次即通过。`FixedChartResidualBounds` 是一个定义，另外三项是定理。四项各自的完整公理清单均为 `propext, Classical.choice, Quot.sound`。回执 blob 为 `7d944b36721d2f8de28349c6496bc66b2f23d873`。[实图终端全日志](validation/continuation-native-series-endpoint.log)
+
+`ChartTransport` 的最终源码 `48f1657046ce9889c43da92efde354f6e1943caf` 通过 2966 jobs、独立严格源码检查和一项公理查询。`ChartBuffer` 的首轮对局部模型记号进行字段查找时失败，另一处逆图等式的区域归约亦失败，退出 1。改为显式模型并在逆图化简前转写区域后，最终源码 `13581b5da125a407fff9d3c7b424f7300937a64e` 通过 2967 jobs、独立严格源码检查和两项公理查询。上述三项定理均只用同一组三个标准公理。[图变换日志](validation/continuation-chart-transport.log) · [缓冲区两轮日志](validation/continuation-chart-buffer.log)
+
+`FiniteAtlasHeightBudget` 的第一次 Lake 进程因环境中断失去会话，没有可恢复的退出码。恢复后的严格源码、3616 jobs 的 Lake 目标、独立导入的两项公理查询均退出 0。`ScheduledSeries` 的四项调度定理也有单独的成功回执。本表中 `ScheduledNativeSeries` 和 `HistorySplice` 记录的是源码量词审查；它们的最终 kernel 结果应以各自的构建和统一审计回执为准。上述辅助模块的严格检查均不能替代公共目标的存在性证明。[中断的真实日志](validation/continuation-finite-atlas-height-budget-interrupted.log) · [恢复后的有限图册日志](validation/continuation-finite-atlas-height-budget.log) · [调度日志](validation/continuation-scheduled-series.log)
+
+
+### 固定基准平移和真实零阶增量
+
+论文 2296–2305、3310–3317 行对固定起点减去基准在中心的值。之后的物理增量在坐标中为 $U_j(c+sy)=sμV_j(y)$。若改为相邻两期各减自己的中心值，根据 `Installation/Bridges.lean` 第 31–32 行，可直接算出
+
+$$
+\operatorname{nativePosition}(F_{j+1},c,s)(y)-\operatorname{nativePosition}(F_j,c,s)(y)
+=s^{-1}\big(U_j(c+sy)-U_j(c)\big).
+$$
+
+因此乘回 s 后还需要加回 $U_j(c)$ 才得到实际位置差。取非零常值平移 $U_j\equiv v$，公式左边恒为零，而真实位移处处为 v。若各期都减同一个基准中心值，则差中不丢 $U_j(c)$。`NativeSeriesEndpoint.lean` 的 Gram 界只读取物理位置的导数，`Convergence/Smoothing/PhysicalTransport.lean` 第 24–34 行证明固定中心平移在这一导数中消去。高度值费用以及所有包含 k=0 的增量估计要读取完整实际 $U_j$ 的邻域表示。`NativeHeightBudget` 和 `FiniteAtlasHeightBudget` 明确以该实际函数的 germ 等式为前提。这项区分保留了跨分量的两端距离付款。

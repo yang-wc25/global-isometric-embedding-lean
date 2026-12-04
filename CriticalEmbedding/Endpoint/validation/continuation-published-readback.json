@@ -1,0 +1,168 @@
+{
+  "commit": "3499352791667c1fe3aef900ef5942da694365e3",
+  "parent": "b35920652df7a16868f84d9b1f358a2be19795d9",
+  "expected_sha": "b35920652df7a16868f84d9b1f358a2be19795d9",
+  "force": false,
+  "files": [
+    {
+      "path": "CriticalEmbedding/Endpoint/README.md",
+      "sha": "0dae8d72f8c06fc63a713d432f2e5932d420a221",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/AUDIT.md",
+      "sha": "62844c43d5cfd5723b9ee9439035abeee233cba6",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/CONTINUATION.md",
+      "sha": "fc6a41187e6c29da892315913e9a76ad4bdad34d",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/HeightSeparation.lean",
+      "sha": "e8fc726e3de76a1de2600605d4f94672d2f0001c",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/SequenceIdentity.lean",
+      "sha": "64182670f359bcb75a716eb4cc282d8a99ac1cb5",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/GradeControl.lean",
+      "sha": "c03eb77f6f92e4b53dd0ff3bd2e1f8a30b40aa82",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/SeriesEndpoint.lean",
+      "sha": "40ca83f710d3efabf3a3237b72883d08f844ffc9",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/IncrementBudgets.lean",
+      "sha": "bd8b75038d9976309301e4ed92c298313f2951fc",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PhysicalSeries.lean",
+      "sha": "6611aa233539dfa9e5df3c43ca751d69d1097021",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PhysicalScaling.lean",
+      "sha": "41aa2bfa132f071d21fac102ca30ea2e6a66a671",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PathHeight.lean",
+      "sha": "313c1ad59e6826279e0c954f13b5868eec62abfd",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/DerivativeSeries.lean",
+      "sha": "71131db65c6c65e4e9cd036c8ba29b724170cd19",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/InstalledHeight.lean",
+      "sha": "86ebe50d18a3f3bc2428e261831b6f946930dae8",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/UniformThreshold.lean",
+      "sha": "3037a6df59f0cbf0ae98365dfe75be6b2d4106ab",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ReferenceInstallationBridge.lean",
+      "sha": "3395d18eb330e4876af42c5e61073963ab97092e",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ContinuationChecks.lean",
+      "sha": "6a7ff9effa1968bc77897f6ebd486a2dd3724a5f",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-height-build.log",
+      "sha": "1afd3a056f417e0e6c4a3b4ed50bd5c1afef5c05",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-height-verified.log",
+      "sha": "d09a2eb97c6c68fd9b49ab3629c63dadfbe2e7eb",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-sequence.log",
+      "sha": "eaa6ace7213e50f792f236861270624911f40b35",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-series.log",
+      "sha": "aee8385606b402f05c3fdfac45b85460f18c0b04",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-increment.log",
+      "sha": "7bab5a4f71a7789879c37af6ad31dd3e0e154555",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-path-cache.log",
+      "sha": "8cf99e55ec09431a5b3e55f291dfa63dfad02863",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-physical-scaling.log",
+      "sha": "6d7f1595f2f49b08d80dc8dfc18943655fa70162",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-pathheight-attempt1.log",
+      "sha": "1222bbd9675a4ef0cc3c4945ec4f8b374ee27763",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-pathheight-attempt2.log",
+      "sha": "63d6c01ff10e62894f65eae8678fa2b9c05a5cd0",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-pathheight-verified.log",
+      "sha": "deff4d412805ad2e638462ff45459d92efe8e885",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-derivative-series.log",
+      "sha": "6f0d439df8b35da3c2a5358039fa8825bab96d9b",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-threshold.log",
+      "sha": "ad5e18c0506a77e50372fb49288f25c956c8f82a",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-chart-cache.log",
+      "sha": "1532bea3131f4f0865d1eca4cfcc56af7d513c41",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-reference-installation-verified.log",
+      "sha": "49b2a7dceb7183474d67f519161bc22dcf4eb622",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-checkpoint-build.log",
+      "sha": "07d6f978621b0675ef23990e734b6af76b229c25",
+      "exact_content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-manifest.json",
+      "sha": "829e7f2d9e3201ecd6f73228ab493edb9142a388",
+      "exact_content_match": true
+    }
+  ]
+}
