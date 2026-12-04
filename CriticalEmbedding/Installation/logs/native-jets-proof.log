@@ -1,0 +1,85 @@
+Installation native coordinate jets (isolated producer and independent consumer)
+Original restored source base 30676dd7be8eb291d098ab7e43e70dc29ea32e38
+Installation dependency NativeResidual 780e21b19e9b278da7e7bb15555e6c6503db21dd; Bridges b167aff72aa62aafe6e96b0430229a7e6eaa5da5
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+Actual prepared dependency modules: Initialization.Geometry.CoframeFreezing and Initialization.Geometry.CenteredRescaling.
+The higher-level RescaledTransitionJets and CoordinateExtensionJets source blobs below were inspected.
+NativeJets directly imports CenteredRescaling; Mathlib supplies subtraction of a constant at positive orders.
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 --root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Initialization -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Initialization/Geometry/CoframeFreezing.olean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Initialization/Initialization/Geometry/CoframeFreezing.lean
+exit 0 (dependency preparation)
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 --root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Initialization -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Initialization/Geometry/CenteredRescaling.olean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Initialization/Initialization/Geometry/CenteredRescaling.lean
+exit 0 (dependency preparation)
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Initialization/Initialization/Geometry/CoframeFreezing.lean src/Initialization/Initialization/Geometry/CenteredRescaling.lean src/Initialization/Initialization/Geometry/CoordinateExtensionJets.lean src/Initialization/Initialization/Geometry/RescaledTransitionJets.lean
+100644 blob 6f2ee96b8c6a3aa290261c6144e87381f7d87e6f	src/Initialization/Initialization/Geometry/CenteredRescaling.lean
+100644 blob f1b958be48e7e66bd12c96620c8a38fa65f56d53	src/Initialization/Initialization/Geometry/CoframeFreezing.lean
+100644 blob 00b65240cb10335211a293f6aba878a908cebade	src/Initialization/Initialization/Geometry/CoordinateExtensionJets.lean
+100644 blob 26d860cbf28fa2c5a6ebb5f139f4c4a358786642	src/Initialization/Initialization/Geometry/RescaledTransitionJets.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/NativeJets.lean
+e08ffb67366489a5eec5ada8facee548b0c22b89
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeJets.olean CriticalEmbedding/Installation/NativeJets.lean
+'CriticalEmbedding.Installation.iteratedFDeriv_nativePosition_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.weightedJetBound_nativePosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_chart_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_weightedJetBound_native_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.NativeJets
+
+open Bundle Manifold
+open scoped ContDiff
+open CriticalEmbedding CriticalEmbedding.Installation
+
+#print axioms CriticalEmbedding.Installation.iteratedFDeriv_nativePosition_succ
+#print axioms CriticalEmbedding.Installation.weightedJetBound_nativePosition
+#print axioms CriticalEmbedding.Installation.exists_native_chart_jet_bounds
+#print axioms CriticalEmbedding.Installation.exists_weightedJetBound_native_chart
+
+example {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    (F : M → E N) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E N) ∞ F)
+    (e : OpenPartialHomeomorph M (E n)) (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (K : Set (E n)) (hK : IsCompact K) (hKe : K ⊆ e.target) :
+    ∃ C₂ C₃ : ℝ, 0 ≤ C₂ ∧ 0 ≤ C₃ ∧ ∀ (c : E n) (s : {t : ℝ // 0 < t}) (y : E n),
+      c + (s : ℝ) • y ∈ K →
+      ‖iteratedFDeriv ℝ 2 (nativePosition (F ∘ (e.symm : E n → M)) c s) y‖ ≤ s * C₂ ∧
+      ‖iteratedFDeriv ℝ 3 (nativePosition (F ∘ (e.symm : E n → M)) c s) y‖ ≤ (s : ℝ)^2 * C₃ := by
+  obtain ⟨C, hC, h⟩ := exists_native_chart_jet_bounds F hF e he K hK hKe
+  refine ⟨C 2, C 3, hC 2, hC 3, ?_⟩
+  intro c s y hy
+  exact ⟨by simpa only [pow_one] using h c s 1 y hy, h c s 2 y hy⟩
+-- stdin ends
+'CriticalEmbedding.Installation.iteratedFDeriv_nativePosition_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.weightedJetBound_nativePosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_chart_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_weightedJetBound_native_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

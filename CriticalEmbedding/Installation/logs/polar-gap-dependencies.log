@@ -1,0 +1,1205 @@
+
+=== SERIAL INVOCATION ["GlobalEmbedding.Paper.FrameProjectionGap", "CriticalEmbedding.Installation.PolarGap"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "GlobalEmbedding.Paper.FrameCrossProjectionNorm", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/FrameCrossProjectionNorm.lean", "source_blob": "faa25e7593acac0a4621303ca85f07dfbfe74c47", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameCrossProjectionNorm.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/FrameCrossProjectionNorm.lean"], "exit": 0, "seconds": 4.719}
+
+
+{"module": "GlobalEmbedding.Paper.FrameProjectionGap", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/FrameProjectionGap.lean", "source_blob": "f26738615d6a2e1f27a3c44d6bc8b4be4b565d53", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/FrameProjectionGap.lean"], "exit": 0, "seconds": 3.281}
+
+
+{"module": "NormalPolar.ConstructionProjectorAlgebra", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean", "source_blob": "09d215674ed8d090b1f4f15a9bf32028e21c1381", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean"], "exit": 0, "seconds": 3.126}
+
+
+{"module": "Mathlib.Topology.Homotopy.Basic", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Homotopy/Basic.lean", "source_blob": "fed1ac5af235f6c662b5cb733568d494e4fb4060", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Topology/Homotopy/Basic.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Homotopy/Basic.lean"], "exit": 1, "seconds": 0.281}
+/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Homotopy/Basic.lean:6:0: error: object file '/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Topology/CompactOpen.olean' of module Mathlib.Topology.CompactOpen does not exist
+
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PolarGap"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "Mathlib.Topology.Homotopy.Basic", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Homotopy/Basic.lean", "source_blob": "fed1ac5af235f6c662b5cb733568d494e4fb4060", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Topology/Homotopy/Basic.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Homotopy/Basic.lean"], "exit": 0, "seconds": 6.044}
+
+
+{"module": "Mathlib.Topology.Homotopy.Equiv", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Homotopy/Equiv.lean", "source_blob": "e2483ec51a00c190eda1ac0a481b02527da380b7", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Topology/Homotopy/Equiv.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Homotopy/Equiv.lean"], "exit": 0, "seconds": 4.746}
+
+
+{"module": "Mathlib.Topology.Homotopy.Path", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Homotopy/Path.lean", "source_blob": "b266826823726bfb12c1c4bbdc28b3fb6d6ae4cd", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Topology/Homotopy/Path.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Homotopy/Path.lean"], "exit": 0, "seconds": 6.211}
+
+
+{"module": "Mathlib.Topology.Homotopy.Contractible", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Homotopy/Contractible.lean", "source_blob": "5b1281a9a7336b9f6e6f0150b02f2973bf0ba80d", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Topology/Homotopy/Contractible.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Homotopy/Contractible.lean"], "exit": 0, "seconds": 2.094}
+
+
+{"module": "Mathlib.Analysis.Convex.Contractible", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Convex/Contractible.lean", "source_blob": "026e96e98e5471d272f43b9324fe8eb71b167bf1", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/Convex/Contractible.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Convex/Contractible.lean"], "exit": 0, "seconds": 1.782}
+
+
+{"module": "Mathlib.SetTheory.Cardinal.Continuum", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/SetTheory/Cardinal/Continuum.lean", "source_blob": "5194f2f24604c74ba38a6c604b05e72a2d291ced", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/SetTheory/Cardinal/Continuum.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/SetTheory/Cardinal/Continuum.lean"], "exit": 0, "seconds": 2.115}
+
+
+{"module": "Mathlib.Algebra.Module.Card", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Algebra/Module/Card.lean", "source_blob": "eb19d06d6c17993e29a8e597355e0b43e92493e4", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Algebra/Module/Card.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Algebra/Module/Card.lean"], "exit": 0, "seconds": 1.518}
+
+
+{"module": "Mathlib.SetTheory.Cardinal.CountableCover", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/SetTheory/Cardinal/CountableCover.lean", "source_blob": "943f10573d0c6e29e9d767555ae25dfff4efea20", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/SetTheory/Cardinal/CountableCover.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/SetTheory/Cardinal/CountableCover.lean"], "exit": 0, "seconds": 1.616}
+
+
+{"module": "Mathlib.Topology.Algebra.Module.Cardinality", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Algebra/Module/Cardinality.lean", "source_blob": "7e600b5fe21ffd625360f27e48d2415b5f924181", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/Cardinality.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Algebra/Module/Cardinality.lean"], "exit": 0, "seconds": 3.89}
+
+
+{"module": "Mathlib.Analysis.Normed.Module.Connected", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Normed/Module/Connected.lean", "source_blob": "4f4d400502c293bebdabb184d5359122eaba4e35", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Connected.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Normed/Module/Connected.lean"], "exit": 0, "seconds": 6.007}
+
+
+{"module": "Mathlib.Analysis.Calculus.IteratedDeriv.ConvergenceOnBall", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Calculus/IteratedDeriv/ConvergenceOnBall.lean", "source_blob": "8adc23e838848d43cc1dd3561c68f1b2480f9c03", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/IteratedDeriv/ConvergenceOnBall.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Calculus/IteratedDeriv/ConvergenceOnBall.lean"], "exit": 0, "seconds": 4.431}
+
+
+{"module": "Mathlib.Analysis.Calculus.DiffContOnCl", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Calculus/DiffContOnCl.lean", "source_blob": "d49f2902e66539c8f04b9bca9e03190ed1a50149", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/DiffContOnCl.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Calculus/DiffContOnCl.lean"], "exit": 0, "seconds": 2.888}
+
+
+{"module": "Mathlib.Analysis.Calculus.ParametricIntervalIntegral", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Calculus/ParametricIntervalIntegral.lean", "source_blob": "ff5a405de9c3aee38d53ef47202b19b276249b18", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ParametricIntervalIntegral.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Calculus/ParametricIntervalIntegral.lean"], "exit": 0, "seconds": 4.261}
+
+
+{"module": "Mathlib.Topology.FiberBundle.IsHomeomorphicTrivialBundle", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/FiberBundle/IsHomeomorphicTrivialBundle.lean", "source_blob": "6e8a59684c7290184ee14e2e23eaefb0dd941460", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Topology/FiberBundle/IsHomeomorphicTrivialBundle.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/FiberBundle/IsHomeomorphicTrivialBundle.lean"], "exit": 0, "seconds": 1.706}
+
+
+{"module": "Mathlib.Analysis.Complex.ReImTopology", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Complex/ReImTopology.lean", "source_blob": "7cbaed6ccdc214c4c2197deb84b431b6c29f3473", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/Complex/ReImTopology.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Complex/ReImTopology.lean"], "exit": 0, "seconds": 5.144}
+
+
+{"module": "Mathlib.Analysis.SpecialFunctions.Complex.CircleMap", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/SpecialFunctions/Complex/CircleMap.lean", "source_blob": "398ed4fb769c35a5a7328ff0872b501ad82726b0", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/CircleMap.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/SpecialFunctions/Complex/CircleMap.lean"], "exit": 0, "seconds": 5.028}
+
+
+{"module": "Mathlib.MeasureTheory.Group.FundamentalDomain", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/MeasureTheory/Group/FundamentalDomain.lean", "source_blob": "22b7ee68a287f218ede860bb2c443aa05db9bbb2", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/FundamentalDomain.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/MeasureTheory/Group/FundamentalDomain.lean"], "exit": 0, "seconds": 20.935}
+
+
+{"module": "Mathlib.MeasureTheory.Measure.Haar.Quotient", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/MeasureTheory/Measure/Haar/Quotient.lean", "source_blob": "59064006d1f52df5b1906c52bd968a7c2cc434d3", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Haar/Quotient.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/MeasureTheory/Measure/Haar/Quotient.lean"], "exit": 0, "seconds": 9.822}
+
+
+{"module": "Mathlib.Order.Filter.AtTopBot.Floor", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Order/Filter/AtTopBot/Floor.lean", "source_blob": "f18e8c82755ac36beb00ee005a316eaabcec0bda", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Order/Filter/AtTopBot/Floor.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Order/Filter/AtTopBot/Floor.lean"], "exit": 0, "seconds": 1.753}
+
+
+{"module": "Mathlib.Topology.Algebra.Order.Floor", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Algebra/Order/Floor.lean", "source_blob": "14ecb9542cb2a6e6dbdaf075535e87eb71d131ba", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/Floor.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Topology/Algebra/Order/Floor.lean"], "exit": 0, "seconds": 3.299}
+
+
+{"module": "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/MeasureTheory/Integral/IntervalIntegral/Periodic.lean", "source_blob": "076a4a717a744ed9a60323160171c6322345dfda", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/Periodic.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/MeasureTheory/Integral/IntervalIntegral/Periodic.lean"], "exit": 0, "seconds": 6.141}
+
+
+{"module": "Mathlib.MeasureTheory.Integral.CircleIntegral", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/MeasureTheory/Integral/CircleIntegral.lean", "source_blob": "f050c2611945e4c117541d38f449df92984d9b6c", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/CircleIntegral.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/MeasureTheory/Integral/CircleIntegral.lean"], "exit": 0, "seconds": 10.484}
+
+
+{"module": "Mathlib.Analysis.BoxIntegral.Box.Basic", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Box/Basic.lean", "source_blob": "e2703546c5c3b522766ac52a6bb9042ce0e1a4b6", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/BoxIntegral/Box/Basic.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Box/Basic.lean"], "exit": 0, "seconds": 2.988}
+
+
+{"module": "Mathlib.Analysis.BoxIntegral.Partition.Basic", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/Basic.lean", "source_blob": "dd40321c90d84d96ecdad84ce453a169ad40c179", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/BoxIntegral/Partition/Basic.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/Basic.lean"], "exit": 0, "seconds": 4.371}
+
+
+{"module": "Mathlib.Analysis.BoxIntegral.Partition.Split", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/Split.lean", "source_blob": "ab34d58413b4867ce8c6c0c78f1a014571b2dd2c", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/BoxIntegral/Partition/Split.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/Split.lean"], "exit": 0, "seconds": 2.957}
+
+
+{"module": "Mathlib.Analysis.BoxIntegral.Box.SubboxInduction", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Box/SubboxInduction.lean", "source_blob": "fd51ef5d552d25eb8cbe81b7988084ffca96986f", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/BoxIntegral/Box/SubboxInduction.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Box/SubboxInduction.lean"], "exit": 0, "seconds": 2.295}
+
+
+{"module": "Mathlib.Analysis.BoxIntegral.Partition.Tagged", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/Tagged.lean", "source_blob": "f27201c4aaac73501bda93fa4ff61f3180da3a15", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/BoxIntegral/Partition/Tagged.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/Tagged.lean"], "exit": 0, "seconds": 2.989}
+
+
+{"module": "Mathlib.Analysis.BoxIntegral.Partition.SubboxInduction", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/SubboxInduction.lean", "source_blob": "b423bb32daf759d0927e5b80b858c13d9b5ea600", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/BoxIntegral/Partition/SubboxInduction.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/SubboxInduction.lean"], "exit": 0, "seconds": 2.041}
+
+
+{"module": "Mathlib.Analysis.BoxIntegral.Partition.Filter", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/Filter.lean", "source_blob": "1fe86d9f170d7ea91621024869cd02c32e255505", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/BoxIntegral/Partition/Filter.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/Filter.lean"], "exit": 0, "seconds": 3.441}
+
+
+{"module": "Mathlib.Analysis.BoxIntegral.Partition.Additive", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/Additive.lean", "source_blob": "20739310bd24e8d27cab11e67a7c562b8a15fb41", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/BoxIntegral/Partition/Additive.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/Additive.lean"], "exit": 0, "seconds": 3.412}
+
+
+{"module": "Mathlib.Analysis.BoxIntegral.Partition.Measure", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/Measure.lean", "source_blob": "6ac6df9abb1f6bf51dde9ce284749291fd8561fe", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/BoxIntegral/Partition/Measure.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Partition/Measure.lean"], "exit": 0, "seconds": 2.041}
+
+
+{"module": "Mathlib.Analysis.Oscillation", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Oscillation.lean", "source_blob": "5743ff01298bba1a03c30954a23d65cffb69d1b3", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/Oscillation.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Oscillation.lean"], "exit": 0, "seconds": 1.997}
+
+
+{"module": "Mathlib.Analysis.BoxIntegral.Basic", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Basic.lean", "source_blob": "f3930b2683f27dead0ed1b3119fae5eb63cfca24", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/BoxIntegral/Basic.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Basic.lean"], "exit": 0, "seconds": 14.52}
+
+
+{"module": "Mathlib.Analysis.BoxIntegral.DivergenceTheorem", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/DivergenceTheorem.lean", "source_blob": "d3acf6cd0bdfe008d9d8d8099ea59245cbd51f55", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/BoxIntegral/DivergenceTheorem.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/DivergenceTheorem.lean"], "exit": 0, "seconds": 7.185}
+
+
+{"module": "Mathlib.Analysis.BoxIntegral.Integrability", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Integrability.lean", "source_blob": "16933fd9a556236868ab2c177e9a25e7eeeadb75", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/BoxIntegral/Integrability.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/BoxIntegral/Integrability.lean"], "exit": 0, "seconds": 5.814}
+
+
+{"module": "Mathlib.MeasureTheory.Integral.DivergenceTheorem", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/MeasureTheory/Integral/DivergenceTheorem.lean", "source_blob": "fc06c9689303ca7a575829bea20ded2a6c21b598", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/DivergenceTheorem.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/MeasureTheory/Integral/DivergenceTheorem.lean"], "exit": 0, "seconds": 7.316}
+
+
+{"module": "Mathlib.MeasureTheory.Measure.Lebesgue.Complex", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Complex.lean", "source_blob": "a9e5f6a567d15896d3aecf981091fb6075d01858", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Lebesgue/Complex.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Complex.lean"], "exit": 0, "seconds": 2.508}
+
+
+{"module": "Mathlib.Algebra.CharZero.Infinite", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Algebra/CharZero/Infinite.lean", "source_blob": "fb2f94fb4e8d095ae765af6b611befd8bab04112", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Algebra/CharZero/Infinite.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Algebra/CharZero/Infinite.lean"], "exit": 0, "seconds": 0.913}
+
+
+{"module": "Mathlib.SetTheory.Cardinal.Rat", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/SetTheory/Cardinal/Rat.lean", "source_blob": "0f83ab804d7ef658ea7cb75fe9b5144769d1bd61", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/SetTheory/Cardinal/Rat.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/SetTheory/Cardinal/Rat.lean"], "exit": 0, "seconds": 0.947}
+
+
+{"module": "Mathlib.Analysis.Real.Cardinality", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Real/Cardinality.lean", "source_blob": "83f0291e1feff8fecca373f9d7e153859ce054e5", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/Real/Cardinality.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Real/Cardinality.lean"], "exit": 0, "seconds": 2.4}
+
+
+{"module": "Mathlib.Analysis.Complex.CauchyIntegral", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Complex/CauchyIntegral.lean", "source_blob": "8801abd7d77b00a9cd87dcf96ff4defc000f73d0", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/Complex/CauchyIntegral.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Complex/CauchyIntegral.lean"], "exit": 0, "seconds": 8.617}
+
+
+{"module": "Mathlib.Analysis.SpecialFunctions.Complex.Analytic", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/SpecialFunctions/Complex/Analytic.lean", "source_blob": "e8a5f68a91b8d6b01e2bdee10e8944e486e77627", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Analytic.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/SpecialFunctions/Complex/Analytic.lean"], "exit": 0, "seconds": 5.633}
+
+
+{"module": "Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/SpecialFunctions/OrdinaryHypergeometric.lean", "source_blob": "b0a97b822cb7f3ebdfe333a02415e604f5f4db19", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/OrdinaryHypergeometric.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/SpecialFunctions/OrdinaryHypergeometric.lean"], "exit": 0, "seconds": 5.212}
+
+
+{"module": "Mathlib.Algebra.Group.NatPowAssoc", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Algebra/Group/NatPowAssoc.lean", "source_blob": "30becc1bdd650aac28edc90bc10fad56909cdb26", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Algebra/Group/NatPowAssoc.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Algebra/Group/NatPowAssoc.lean"], "exit": 0, "seconds": 1.571}
+
+
+{"module": "Mathlib.Algebra.Polynomial.Smeval", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Algebra/Polynomial/Smeval.lean", "source_blob": "5bed6f4beca8606571f6e19c51bcda4079ebe8a1", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Algebra/Polynomial/Smeval.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Algebra/Polynomial/Smeval.lean"], "exit": 0, "seconds": 3.876}
+
+
+{"module": "Mathlib.RingTheory.Binomial", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/RingTheory/Binomial.lean", "source_blob": "7b310b5959ddd9194b7dde1a90a6f7ed2e44fed2", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/RingTheory/Binomial.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/RingTheory/Binomial.lean"], "exit": 0, "seconds": 4.544}
+
+
+{"module": "Mathlib.LinearAlgebra.Complex.Determinant", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/LinearAlgebra/Complex/Determinant.lean", "source_blob": "5223b22eb0a132362c26143fb2c2e7233691405d", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/LinearAlgebra/Complex/Determinant.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/LinearAlgebra/Complex/Determinant.lean"], "exit": 0, "seconds": 1.93}
+
+
+{"module": "Mathlib.Analysis.Complex.OperatorNorm", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Complex/OperatorNorm.lean", "source_blob": "51aac31c0b5965b432634bacdf0a1aa860a7c293", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/Complex/OperatorNorm.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Complex/OperatorNorm.lean"], "exit": 0, "seconds": 2.234}
+
+
+{"module": "Mathlib.Analysis.Analytic.Binomial", "source": "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Analytic/Binomial.lean", "source_blob": "8057d86614639732c5db6cd2c641c52e193da438", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/mathlib", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Binomial.olean", "/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Analytic/Binomial.lean"], "exit": 0, "seconds": 9.827}
+
+
+{"module": "NormalPolar.InverseSqrtSeries", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/InverseSqrtSeries.lean", "source_blob": "938bc1f0b0a8efe89a40c077750090ccb9437bca", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/InverseSqrtSeries.lean"], "exit": 0, "seconds": 7.068}
+/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/InverseSqrtSeries.lean:89:0: warning: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.norm_sub_sq_lt_one`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+
+{"module": "NormalPolar.ConstructionInverseSqrtAlgebra", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean", "source_blob": "d581a02187ab98e6320a32ba227f47c2c625e9bd", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean"], "exit": 0, "seconds": 7.279}
+
+
+{"module": "NormalPolar.ConstructionPolarAlgebra", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionPolarAlgebra.lean", "source_blob": "5d39824ae6c7da590bb7480628153e893e5ae14d", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/NormalPolar/ConstructionPolarAlgebra.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionPolarAlgebra.lean"], "exit": 0, "seconds": 3.413}
+/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionPolarAlgebra.lean:18:0: warning: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualInvSqrt_projection_commute_left`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionPolarAlgebra.lean:23:0: warning: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualInvSqrt_projection_commute_right`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionPolarAlgebra.lean:82:0: warning: automatically included section variable(s) unused in theorem `GlobalEmbedding.NormalPolar.actualAmbientPolar_mul_new`:
+  [CompleteSpace V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+
+{"module": "NormalPolar.ConstructionNormalEquiv", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionNormalEquiv.lean", "source_blob": "1a9d3ef19f1e9128cd6ad975f09c45e5c4e14de5", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/NormalPolar/ConstructionNormalEquiv.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionNormalEquiv.lean"], "exit": 0, "seconds": 5.458}
+
+
+{"module": "Probes.ActualFixedMetricNormalProjection", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/Probes/ActualFixedMetricNormalProjection.lean", "source_blob": "7320cf4a16b34b0e8370728e4f350df10529edb6", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/Probes/ActualFixedMetricNormalProjection.lean"], "exit": 0, "seconds": 16.486}
+/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/Probes/ActualFixedMetricNormalProjection.lean:49:36: warning: This simp argument is unused:
+  Pi.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, zero_apply, map_zero, zero_add, add_zero, ContinuousLinearMap.zero_comp,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/Probes/ActualFixedMetricNormalProjection.lean:49:63: warning: This simp argument is unused:
+  map_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, Pi.zero_apply, zero_apply, zero_add, add_zero, ContinuousLinearMap.zero_comp,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/Probes/ActualFixedMetricNormalProjection.lean:49:73: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, Pi.zero_apply, zero_apply, map_zero, add_zero, ContinuousLinearMap.zero_comp,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/Probes/ActualFixedMetricNormalProjection.lean:50:4: warning: This simp argument is unused:
+  ContinuousLinearMap.zero_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_apply, add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.compL_apply,
+    ContinuousLinearMap.flip_apply, Pi.zero_apply, zero_apply, map_zero, zero_add, add_zero,
+    ContinuousLinearMap.comp_zero, G, adj, LinearIsometryEquiv.coe_toContinuousLinearEquiv,
+    ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'GlobalEmbedding.Offline.fderiv_actualNormalProjection_fixed_metric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.norm_fderiv_actualNormalProjection_fixed_metric_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.norm_actualNormalProjection_sub_fixed_metric_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "GlobalEmbedding.Paper.InverseDerivativeBounds", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean", "source_blob": "6a85a21c51eb7b38029e36dabc50734517db001b", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean"], "exit": 0, "seconds": 8.006}
+
+
+{"module": "Smoothing.WeightedActualInverse", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis/Smoothing/WeightedActualInverse.lean", "source_blob": "bd0cf1d7793ba87d0efa8f5a040382e5ab96b9e2", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Smoothing/WeightedActualInverse.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis/Smoothing/WeightedActualInverse.lean"], "exit": 0, "seconds": 3.596}
+'GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Continuation.actual_inverse_slow_weighted_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "GlobalEmbedding.Paper.CoerciveInverseBounds", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean", "source_blob": "52d7fe5f24f1614b36689f03aab6bdfa95f38a5f", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean"], "exit": 0, "seconds": 3.679}
+
+
+{"module": "Smoothing.WeightedCoerciveInverse", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis/Smoothing/WeightedCoerciveInverse.lean", "source_blob": "d611a604d7264c01dd864a83fd5ce5dae4727fe5", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis/Smoothing/WeightedCoerciveInverse.lean"], "exit": 0, "seconds": 2.766}
+'GlobalEmbedding.Continuation.actual_coercive_inverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "GlobalEmbedding.Paper.FiniteCjNorm", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean", "source_blob": "2b18040e84b519e2570d99e7f5ec7c3eac89724b", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean"], "exit": 0, "seconds": 1.631}
+
+
+{"module": "GlobalEmbedding.Paper.FiniteCjNormSpecification", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/FiniteCjNormSpecification.lean", "source_blob": "26f3d9dafc8eda26cf94a6d09e66cd3db6307036", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNormSpecification.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/FiniteCjNormSpecification.lean"], "exit": 0, "seconds": 2.322}
+
+
+{"module": "GlobalEmbedding.Paper.IncrementsWeightedFirstOrder", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean", "source_blob": "c80d991f4a520979192e92a915b4c5f0f932e378", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean"], "exit": 0, "seconds": 6.718}
+'GlobalEmbedding.Paper.increments_first_order_scaled_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.increments_first_order_weighted_finiteCj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.scaled_finiteCj_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.scaled_clm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.scaled_finiteCj_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+{"module": "Smoothing.WeightedActualGram", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis/Smoothing/WeightedActualGram.lean", "source_blob": "a39da6d5fbd719f0a4c4ba13d1e5e4834e28fdcb", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Smoothing/WeightedActualGram.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis/Smoothing/WeightedActualGram.lean"], "exit": 0, "seconds": 8.425}
+'GlobalEmbedding.Continuation.actual_gram_inverse_slow_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Continuation.actual_freeGramRightInverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "Smoothing.WeightedActualOperations", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis/Smoothing/WeightedActualOperations.lean", "source_blob": "72974ffb7b48317383b9af4ad8ee82a1d5f03366", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Smoothing/WeightedActualOperations.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Analysis/Smoothing/WeightedActualOperations.lean"], "exit": 0, "seconds": 3.905}
+'GlobalEmbedding.Continuation.slow_bilinear_jet_bound_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+{"module": "Probes.ActualNormalCompression", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/Probes/ActualNormalCompression.lean", "source_blob": "583de65321c43432b2326a0bcdbe2d58623aa4f9", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Probes/ActualNormalCompression.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/Probes/ActualNormalCompression.lean"], "exit": 0, "seconds": 8.842}
+'GlobalEmbedding.Continuation.normalProjectionCompression_sub_id_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Continuation.normalProjectionCompression_coercive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Continuation.normalProjectionCompression_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Continuation.normalProjectionCompression_inverse_slow_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Continuation.normalProjectionCompression_inverse_sub_id_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "Probes.ActualNormalCompressionResponse", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/Probes/ActualNormalCompressionResponse.lean", "source_blob": "06514484406907995832231f5da21c8da931a747", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/Probes/ActualNormalCompressionResponse.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/Probes/ActualNormalCompressionResponse.lean"], "exit": 0, "seconds": 12.552}
+'GlobalEmbedding.Offline.fderiv_native_inverse_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.norm_fderiv_normalProjectionCompression_inverse_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.norm_fderiv_actualNormalCompression_inverse_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.norm_fderiv_actualNormalCompression_inverse_from_frame_gap_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "NormalPolar.ConstructionCompression", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionCompression.lean", "source_blob": "ff0fd00d7b71e73b7d1a33299b0bf9180c7782ff", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/NormalPolar/ConstructionCompression.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionCompression.lean"], "exit": 0, "seconds": 8.956}
+
+
+{"module": "NormalPolar.ConstructionPositiveBranch", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionPositiveBranch.lean", "source_blob": "789ea9b500024e45e7a8c9c33ff022a1348c841c", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ConstructionPositiveBranch.lean"], "exit": 0, "seconds": 7.267}
+
+
+{"module": "NormalPolar.CompressionQuantitative", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/CompressionQuantitative.lean", "source_blob": "449a82ae93c0d064afa079029cf152797488d48c", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/NormalPolar/CompressionQuantitative.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/CompressionQuantitative.lean"], "exit": 0, "seconds": 8.251}
+
+
+{"module": "NormalPolar.InverseSqrtQuantitative", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/InverseSqrtQuantitative.lean", "source_blob": "7dd611f1fa4391c1ed5bf3137272989b33a33002", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/NormalPolar/InverseSqrtQuantitative.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/InverseSqrtQuantitative.lean"], "exit": 0, "seconds": 11.659}
+
+
+{"module": "NormalPolar.ExplicitGapOperator", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ExplicitGapOperator.lean", "source_blob": "5780e47244a2dce3bdb95ac9387a96cdda072bb6", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Probes/NormalPolar/ExplicitGapOperator.lean"], "exit": 0, "seconds": 5.453}
+
+
+{"module": "CriticalEmbedding.Installation.PolarGap", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean", "source_blob": "86759dfb39f9e6290391630c09a82b16c2f3a63e", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean"], "exit": 1, "seconds": 9.319}
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean:42:16: error: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean:42:47: error: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean:29:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Installation.PolarGap.perturbed_frame_lower`:
+  [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean:60:4: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean:80:63: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean:108:39: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean:137:29: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean:137:33: error: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CriticalEmbedding.Installation.PolarGap.perturbed_frame_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.normal_projection_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.forward_polar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.exists_normal_transport_divided_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PolarGap", "CriticalEmbedding.Installation.UniformPolar"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "CriticalEmbedding.Installation.PolarGap", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean", "source_blob": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PolarGap.lean"], "exit": 0, "seconds": 6.121}
+'CriticalEmbedding.Installation.PolarGap.perturbed_frame_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.normal_projection_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.forward_polar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.exists_normal_transport_divided_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.FirstJetClass", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FirstJetClass.lean", "source_blob": "f528bce85ce4a9ebe810a2244d622bc7e32530d1", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FirstJetClass.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FirstJetClass.lean"], "exit": 1, "seconds": 3.705}
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/FirstJetClass.lean:85:51: error: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+'CriticalEmbedding.Installation.FirstJetClass.isClosed_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.mem_firstJets_of_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.isCompact_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.isCompact_recordGuard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.normalProjection_lipschitzOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.UniformPolar"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection", "source": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean", "source_blob": "5049aaf37b68c4784c68d2e64213116d468bf0ee", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.olean", "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SmoothNormedFrameNormalProjection.lean"], "exit": 0, "seconds": 3.623}
+
+
+{"module": "CriticalEmbedding.Installation.UniformPolar", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean", "source_blob": "8121dbc3f3d52122af92cdffbaf4e0a811123836", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean"], "exit": 1, "seconds": 8.92}
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:33:37: error: unsolved goals
+E : Type u_1
+F : Type u_2
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : InnerProductSpace ℝ F
+inst✝ : FiniteDimensional ℝ F
+A : E →L[ℝ] F
+hPP : IsIdempotentElem (firstJetNormal A).starProjection
+⊢ (firstJetNormal A).starProjection * (firstJetNormal A).starProjection - (firstJetNormal A).starProjection = 0
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:36:63: error: This simp argument is unused:
+  hPP
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [transportRemainder, add_zero, actualPolarOperator, sub_self, zero_pow (by decide : 2 ≠ 0),
+    actualInvSqrt_zero, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:39:28: error: unexpected token 'omit'; expected 'lemma'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:56:57: error: Application type mismatch: The argument
+  hT
+has type
+  T ∈ ball A (a / 2)
+but is expected to have type
+  ‖T - A‖ < a / 2
+in the application
+  LT.lt.le hT
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:53:81: error: unsolved goals
+E : Type u_1
+F : Type u_2
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : InnerProductSpace ℝ F
+inst✝ : FiniteDimensional ℝ F
+A : E →L[ℝ] F
+a : ℝ
+ha : 0 < a
+hA : ∀ (v : E), a * ‖v‖ ≤ ‖A v‖
+hinj : ∀ T ∈ ball A (a / 2), Function.Injective ⇑T
+⊢ ContDiffAt ℝ ∞ (fun T => (firstJetNormal T).starProjection) A
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:114:67: error: Invalid field notation: Identifier or numeral expected
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:116:70: error: Invalid field notation: Identifier or numeral expected
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:116:11: error: Tactic `rcases` failed: `x✝ : ?m.159` is not an inductive datatype
+'CriticalEmbedding.Installation.UniformPolar.injective_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.UniformPolar"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "CriticalEmbedding.Installation.UniformPolar", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean", "source_blob": "eff5a7936957068754f5979e91ef95f31fe56e55", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean"], "exit": 1, "seconds": 7.266}
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:32:8: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero`:
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:119:100: error: Application type mismatch: The argument
+  hc
+has type
+  @ContinuousOn ((E →L[ℝ] F) × (E →L[ℝ] F)) ((E →L[ℝ] F) × (E →L[ℝ] F) [×j]→L[ℝ] F →L[ℝ] F) instTopologicalSpaceProd
+    ContinuousMultilinearMap.instTopologicalSpace (iteratedFDeriv ℝ j transportRemainder) (transportClass B a)
+but is expected to have type
+  @ContinuousOn ((E →L[ℝ] F) × (E →L[ℝ] F)) ?m.182 instTopologicalSpaceProd
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ?m.186 (transportClass B a)
+in the application
+  IsCompact.exists_bound_of_continuousOn (isCompact_transportClass B a) hc
+'CriticalEmbedding.Installation.UniformPolar.injective_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.UniformPolar"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "CriticalEmbedding.Installation.UniformPolar", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean", "source_blob": "da3fea206f9eefa9c6f0c157bf36d29510534ba1", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean"], "exit": 1, "seconds": 11.357}
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:120:86: error: Application type mismatch: The argument
+  hc
+has type
+  @ContinuousOn ((E →L[ℝ] F) × (E →L[ℝ] F)) ((E →L[ℝ] F) × (E →L[ℝ] F) [×j]→L[ℝ] F →L[ℝ] F) instTopologicalSpaceProd
+    ContinuousMultilinearMap.instTopologicalSpace (iteratedFDeriv ℝ j transportRemainder) (transportClass B a)
+but is expected to have type
+  @ContinuousOn ((E →L[ℝ] F) × (E →L[ℝ] F)) ?m.191 instTopologicalSpaceProd
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ?m.194 (transportClass B a)
+in the application
+  ContinuousOn.norm hc
+'CriticalEmbedding.Installation.UniformPolar.injective_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.UniformPolar"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "CriticalEmbedding.Installation.UniformPolar", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean", "source_blob": "235747fd66131088f0aca8db94ebe4d7b7a2173c", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean"], "exit": 1, "seconds": 13.098}
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:121:86: error: Application type mismatch: The argument
+  hc
+has type
+  @ContinuousOn ((E →L[ℝ] F) × (E →L[ℝ] F)) ((E →L[ℝ] F) × (E →L[ℝ] F) [×j]→L[ℝ] F →L[ℝ] F) instTopologicalSpaceProd
+    ContinuousMultilinearMap.instTopologicalSpace (iteratedFDeriv ℝ j transportRemainder) (transportClass B a)
+but is expected to have type
+  @ContinuousOn ((E →L[ℝ] F) × (E →L[ℝ] F)) ?m.191 instTopologicalSpaceProd
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ?m.194 (transportClass B a)
+in the application
+  ContinuousOn.norm hc
+'CriticalEmbedding.Installation.UniformPolar.injective_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.UniformPolar"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "CriticalEmbedding.Installation.UniformPolar", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean", "source_blob": "d00da735b784b8d73f54608f05009aa12e819f6f", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean"], "exit": 1, "seconds": 21.474}
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:122:6: error: Type mismatch
+  IsCompact.exists_bound_of_continuousOn (isCompact_transportClass B a) ?m.212
+has type
+  ∃ C, ∀ x ∈ transportClass B a, @norm ?m.207 SeminormedAddGroup.toNorm (?m.211 x) ≤ C
+but is expected to have type
+  ∃ C,
+    ∀ p ∈ transportClass B a,
+      @norm ((E →L[ℝ] F) × (E →L[ℝ] F) [×j]→L[ℝ] F →L[ℝ] F) ContinuousMultilinearMap.hasOpNorm'
+          (iteratedFDeriv ℝ j transportRemainder p) ≤
+        C
+'CriticalEmbedding.Installation.UniformPolar.injective_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NormalResponse"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "CriticalEmbedding.Installation.UniformPolar", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean", "source_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean"], "exit": 1, "seconds": 13.594}
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean:122:6: error: Type mismatch
+  IsCompact.exists_bound_of_continuousOn (isCompact_transportClass B a) ?m.212
+has type
+  ∃ C, ∀ x ∈ transportClass B a, @norm ?m.207 SeminormedAddGroup.toNorm (?m.211 x) ≤ C
+but is expected to have type
+  ∃ C,
+    ∀ p ∈ transportClass B a,
+      @norm ((E →L[ℝ] F) × (E →L[ℝ] F) [×j]→L[ℝ] F →L[ℝ] F) ContinuousMultilinearMap.hasOpNorm'
+          (iteratedFDeriv ℝ j transportRemainder p) ≤
+        C
+'CriticalEmbedding.Installation.UniformPolar.injective_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.UniformPolar", "CriticalEmbedding.Installation.NormalResponse"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "CriticalEmbedding.Installation.UniformPolar", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean", "source_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformPolar.lean"], "exit": 0, "seconds": 11.155}
+'CriticalEmbedding.Installation.UniformPolar.injective_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.NormalResponse", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalResponse.lean", "source_blob": "2c4f067f105fa4b211c555fdf65d48ac30472082", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalResponse.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalResponse.lean"], "exit": 1, "seconds": 9.279}
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalResponse.lean:69:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    μ⁻¹ •
+        (actualPolarOperator (firstJetNormal _a).starProjection (firstJetNormal (fderiv ℝ f y)).starProjection -
+          (firstJetNormal (fderiv ℝ f y)).starProjection) =
+      μ⁻¹ •
+        (actualPolarOperator (firstJetNormal (fderiv ℝ f y + μ • fderiv ℝ u y)).starProjection
+            (firstJetNormal (fderiv ℝ f y)).starProjection -
+          (firstJetNormal (fderiv ℝ f y)).starProjection)
+Error: Application type mismatch: The argument
+  actualNormalResponse._proof_2 f u μ y
+has type
+  (↑(fderiv ℝ (f + μ • u) y)).rangeᗮ.HasOrthogonalProjection
+but is expected to have type
+  (firstJetNormal _a).HasOrthogonalProjection
+in the application
+  @Submodule.starProjection ℝ F Real.instRCLike inst✝² inst✝¹ (firstJetNormal _a) ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+E : Type u_1
+F : Type u_2
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : NormedSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : InnerProductSpace ℝ F
+inst✝ : FiniteDimensional ℝ F
+f u : E → F
+μ : ℝ
+Ω : Set E
+hΩ : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] Ω
+x : E
+hx : x ∈ Ω
+hf : ContDiffOn ℝ 2 f Ω
+hu : ContDiffOn ℝ 2 u Ω
+y : E
+hy : y ∈ Ω
+hfy : DifferentiableAt ℝ f y
+huy : DifferentiableAt ℝ u y
+⊢ μ⁻¹ •
+      (actualPolarOperator (firstJetNormal (fderiv ℝ (f + μ • u) y)).starProjection
+          (firstJetNormal (fderiv ℝ f y)).starProjection -
+        (firstJetNormal (fderiv ℝ f y)).starProjection) =
+    μ⁻¹ •
+      (actualPolarOperator (firstJetNormal (fderiv ℝ f y + μ • fderiv ℝ u y)).starProjection
+          (firstJetNormal (fderiv ℝ f y)).starProjection -
+        (firstJetNormal (fderiv ℝ f y)).starProjection)
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_frame_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.actualNormalResponse_eventuallyEq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_actual_normal_response_bounds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NormalResponse"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "CriticalEmbedding.Installation.NormalResponse", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalResponse.lean", "source_blob": "fe2f420ee082a55245548a2cbf299a419e449d3c", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalResponse.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalResponse.lean"], "exit": 1, "seconds": 11.25}
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalResponse.lean:61:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Installation.NormalResponse.actualNormalResponse_eventuallyEq`:
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_frame_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.actualNormalResponse_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_actual_normal_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NormalResponse"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "CriticalEmbedding.Installation.NormalResponse", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalResponse.lean", "source_blob": "1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalResponse.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalResponse.lean"], "exit": 0, "seconds": 14.084}
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_frame_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.actualNormalResponse_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_actual_normal_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.ContinuationChecks"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "CriticalEmbedding.Installation.AlgebraAudit", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/AlgebraAudit.lean", "source_blob": "bbe35d95b72e4d79680c352cdcfecfa4a007548e", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/AlgebraAudit.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/AlgebraAudit.lean"], "exit": 0, "seconds": 11.058}
+
+
+{"module": "CriticalEmbedding.Installation.Candidates", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/Candidates.lean", "source_blob": "e0f06d60ca6fe10838f7c83a92eb1c5a5b041a50", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Candidates.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/Candidates.lean"], "exit": 0, "seconds": 0.9}
+
+
+{"module": "CriticalEmbedding.Installation.IdentityAudit", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/IdentityAudit.lean", "source_blob": "1c448decbbeefd7ea126c51167069d8d22aff833", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/IdentityAudit.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/IdentityAudit.lean"], "exit": 0, "seconds": 1.681}
+'CriticalEmbedding.Installation.IdentityAudit.terminalIdentity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.MetricAudit", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/MetricAudit.lean", "source_blob": "761fe38170ea04537e4ceaee2ca75964a2805d18", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/MetricAudit.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/MetricAudit.lean"], "exit": 0, "seconds": 8.379}
+'CriticalEmbedding.Installation.MetricAudit.stageSum_mul_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.finite_metric_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.weighted_original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.Checks", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/Checks.lean", "source_blob": "47189d059d17070ea23432b311397bc40bebbc7f", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Checks.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/Checks.lean"], "exit": 0, "seconds": 10.857}
+Field.toGrindField.toCommRing
+Field.toGrindField
+CriticalEmbedding.Installation.WeightedJetBound.{u_1, u_2} {X : Type u_1} {V : Type u_2} [NormedAddCommGroup X]
+  [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V] (k : ℕ) (r : { s // 0 < s }) (U : Set X) (f : X → V)
+  (B : ℝ) : Prop
+CriticalEmbedding.Installation.nativePosition.{u_1, u_2} {X : Type u_1} {V : Type u_2} [NormedAddCommGroup X]
+  [NormedSpace ℝ X] [NormedAddCommGroup V] [NormedSpace ℝ V] (F : X → V) (center : X) (s : { r // 0 < r }) (y : X) : V
+CriticalEmbedding.Installation.originalResidual.{u_3} {n : ℕ} {M : Type u_3} [TopologicalSpace M]
+  [ChartedSpace (CriticalEmbedding.E n) M] [IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) (CriticalEmbedding.E n)
+      (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n))))
+  (F : M → CriticalEmbedding.E (CriticalEmbedding.criticalDim n)) (x : M) :
+  LinearMap.BilinForm ℝ (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x)
+CriticalEmbedding.Installation.AlgebraAudit.mixedPairPayment : ∀ (a b c d ux uy vx vy ex ey : ℝ),
+  have q := a * c + b * d;
+  q * CriticalEmbedding.Installation.AlgebraAudit.twiceSym ux uy vx vy + 2 * a * d * (ux - c * ex) * (uy - c * ey) +
+        2 * b * c * (vx - d * ex) * (vy - d * ey) -
+      2 * c * d * q * ex * ey =
+    CriticalEmbedding.Installation.AlgebraAudit.twiceSym (a * ux + b * vx) (a * uy + b * vy)
+      (d * ux + c * vx - 2 * c * d * ex) (d * uy + c * vy - 2 * c * d * ey)
+CriticalEmbedding.Installation.IdentityAudit.terminalIdentity : ∀ (target horizontalGram heightGram terminalSlope : ℝ)
+  (stages : List (CriticalEmbedding.Installation.Candidates.StageSample ℝ)),
+  CriticalEmbedding.Installation.Candidates.terminalIdentityAt target horizontalGram heightGram terminalSlope stages
+'CriticalEmbedding.Installation.AlgebraAudit.fourthDifferencePair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.AlgebraAudit.fourthDifferenceSquare' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.AlgebraAudit.donorDeterminant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.AlgebraAudit.mixedPairPayment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.stageSum_mul_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.finite_metric_balance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.MetricAudit.weighted_original_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.IdentityAudit.terminalIdentity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Stress.Phase1.TopologyChecks", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Stress/Phase1/TopologyChecks.lean", "source_blob": "7f95a54d77b5ffcca499d926bcbb31920327236e", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Stress/Phase1/TopologyChecks.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Stress/Phase1/TopologyChecks.lean"], "exit": 0, "seconds": 5.312}
+'CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Stress.Phase1.compactMarkedConditionOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.Phase1.compactMarkedEvaluationOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Stress.Phase1.compactPositiveFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.UniformMargins", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformMargins.lean", "source_blob": "7d8ee88370eb268351262a23f4637fdd74438130", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformMargins.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/UniformMargins.lean"], "exit": 0, "seconds": 3.222}
+'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve_of_drift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+{"module": "CriticalEmbedding.Installation.ContinuationChecks", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ContinuationChecks.lean", "source_blob": "89c1b588212ef795635a2993f4cd484c11961f7d", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/ContinuationChecks.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ContinuationChecks.lean"], "exit": 0, "seconds": 39.094}
+'CriticalEmbedding.Installation.metricSubDebit_inner_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.metricSubDebit_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.metricSubDebit_relative_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.originalResidual_eq_debit_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.fderiv_nativePosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.native_inducedMetric_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.native_originalResidual_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.iteratedFDeriv_nativePosition_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.weightedJetBound_nativePosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_chart_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_weightedJetBound_native_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve_of_drift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.perturbed_frame_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.normal_projection_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.forward_polar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.exists_normal_transport_divided_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.isClosed_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.mem_firstJets_of_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.isCompact_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.isCompact_recordGuard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.normalProjection_lipschitzOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.horizontalWitness_for_debit_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_originalResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_mfderiv_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph_height_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph_heightMargins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph_singleWitness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DividedResponse.norm_and_fderiv_dividedResponse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.injective_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_frame_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.actualNormalResponse_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_actual_normal_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_slow_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_native_slow_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.contDiffOn_slow_chart_metric_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.slow_chart_metric_defect_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.metricSubDebit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.ContinuationChecks"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+{"module": "CriticalEmbedding.Installation.ContinuationChecks", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ContinuationChecks.lean", "source_blob": "66f764067be3cd3cc8ab702776195f50ee27cac5", "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/ContinuationChecks.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/ContinuationChecks.lean"], "exit": 0, "seconds": 18.536}
+'CriticalEmbedding.Installation.metricSubDebit_inner_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.metricSubDebit_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.metricSubDebit_relative_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.originalResidual_eq_debit_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.fderiv_nativePosition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.native_inducedMetric_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.native_originalResidual_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.iteratedFDeriv_nativePosition_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.weightedJetBound_nativePosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_chart_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_weightedJetBound_native_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve_of_drift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.perturbed_frame_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.normal_projection_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.forward_polar_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PolarGap.exists_normal_transport_divided_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.isClosed_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.mem_firstJets_of_perturbation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.isCompact_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.isCompact_recordGuard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.normalProjection_lipschitzOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.horizontalWitness_for_debit_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_originalResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_mfderiv_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph_height_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph_heightMargins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph_singleWitness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.DividedResponse.norm_and_fderiv_dividedResponse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.injective_of_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_frame_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.actualNormalResponse_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalResponse.exists_uniform_actual_normal_response_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalColumns.moving_column_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eq_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eventuallyEq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalColumns.exists_uniform_actual_column_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_native_slow_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_finite_native_slow_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.contDiffOn_slow_chart_metric_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.slow_chart_metric_defect_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.normal_pairing_fderiv_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.mixed_terms_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_firstVariation_projected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_projected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_trueSecondForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_modulated_normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.donor_increment_with_row_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_finite_normal_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.inducedMetric_increment_trueSecondForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.metricSubDebit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+

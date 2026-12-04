@@ -1,0 +1,146 @@
+Independent consumer proof source and actual Lean output. Each example calls public installation theorems in their own modules.
+CWD /workspace/scratch/a3cfae24eb6f/repo
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+LEAN_NUM_THREADS=1; serialized with source/lean-compile.lock.
+Pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679; source SHA-256 for project dependencies:
+831c25c5631d79797b39a8ab32271e8e22e67ea2209db30a2b2e1aa90431efdd  CriticalEmbedding/Installation/H2SingleWitness.lean
+876aa6af1d00c387280e5299850a790891965fc83926e6a1fc3acbe606932ebf  CriticalEmbedding/Installation/MetricDebit.lean
+505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d  CriticalEmbedding/Installation/NativeResidual.lean
+fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6  CriticalEmbedding/Installation/NormalStrain.lean
+44d70c01c6f9188d166bcf251301425165594ca57612e60fb2397a71ce7050cf  CriticalEmbedding/Installation/NormalColumns.lean
+8830cbaf875a2a3cd61a008ddce4b740a75c06d3711169eec835d9fcda5ccbdf  CriticalEmbedding/Installation/NormalResponse.lean
+427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272  CriticalEmbedding/Installation/UniformPolar.lean
+6fff604321590ebb16087876b9d6b61380b2ebfcb37e014d26488005371e776f  CriticalEmbedding/Installation/FirstJetClass.lean
+a508cbd6ffa3cbecc9fecffd5cfef22f1a621dc06dd5f53868d1288c266195c2  CriticalEmbedding/Installation/DividedResponse.lean
+Command /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+STDIN source follows
+import CriticalEmbedding.Installation.H2SingleWitness
+import CriticalEmbedding.Installation.NativeResidual
+import CriticalEmbedding.Installation.NormalStrain
+import CriticalEmbedding.Installation.NormalColumns
+
+noncomputable section
+open Set Filter Bundle Manifold Topology GlobalEmbedding.Paper
+open scoped ContDiff Topology
+
+namespace CriticalEmbedding.Installation.IndependentConsumer
+
+variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ, E n) ∞ M]
+
+-- Feed one horizontal placement to *every* later chart. The physical
+-- graph, the horizontal component and the originally prescribed metric all
+-- stay in the conclusion. The chart pair and the two directions come last.
+theorem one_graph_all_native_charts [CompactSpace M] (hn : 7 ≤ n)
+    {δ : ℝ} (hδ : 0 < δ) (b : M → E (2*n+1))
+    (hb : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2*n+1)) ∞ b) (hbInj : Function.Injective b)
+    (g g' : Reference.Draft.Metric n M)
+    (hbase : ∀ x v w, g'.inner x v w = g.inner x v w -
+      δ^2 * inducedMetric (I := 𝓘(ℝ, E n)) b x v w)
+    (f : M → E (2*n-1)) (hf : Reference.Draft.c1Realizes g' f)
+    (hH2 : Reference.Draft.approximationContract g' f) (K : ℝ) (hK : 0 ≤ K) :
+    ∃ A₀ C : ℝ, 0 < A₀ ∧ 0 < C ∧
+      ∀ H : ℝ → Phase1.CovariantTwoTensorField n M, ∀ A : ℝ,
+      0 < A → A < A₀ → K * A^2 < 1 → Phase1.IsSmoothSymmetricTensor (H A) →
+      (∀ x v, |H A x v v| ≤ K * A^2 * g'.inner x v v) →
+      ∀ η : ℝ, 0 < η → ∃ u : M → E (2*n-1),
+      (∀ x, ‖u x - f x‖ ≤ C * A) ∧
+      let F := initialCriticalGraph hn δ u b
+      IsEmbedding F ∧ (∀ x v, v ≠ 0 →
+        let err := originalResidual g F x v v - H A x v v
+        0 < err ∧ err < η * g'.inner x v v) ∧
+      ∀ (e : OpenPartialHomeomorph M (E n)), e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M →
+      ∀ (c : E n) (s : {r : ℝ // 0 < r}) (y : E n), c + (s : ℝ) • y ∈ e.target →
+      ∀ v w : E n,
+        let z := c + (s : ℝ) • y
+        let D := (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E n) (e.symm : E n → M) z).comp
+          (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).symm.toContinuousLinearMap
+        let DF := fderiv ℝ (nativePosition (F ∘ (e.symm : E n → M)) c s) y
+        g.inner (e.symm z) (D v) (D w) - inner ℝ (DF v) (DF w) =
+          g'.inner (e.symm z) (D v) (D w) - inducedMetric (I := 𝓘(ℝ, E n)) u (e.symm z) (D v) (D w) := by
+  obtain ⟨A₀, C, hA₀, hC, h⟩ := initialCriticalGraph_singleWitness hn hδ b hb hbInj g g'
+    hbase f hf hH2 K hK
+  refine ⟨A₀, C, hA₀, hC, ?_⟩
+  intro H A hA hsmall hρ hS hB η hη
+  obtain ⟨u, _, _, hclose, _, hF, hemb, _, hres, herr⟩ :=
+    h H A hA hsmall hρ hS hB η hη
+  refine ⟨u, hclose, hemb, herr, ?_⟩
+  intro e he c s y hy v w
+  exact (native_originalResidual_apply g _ hF e he c s y hy v w).trans (hres _ _ _)
+
+-- Two independently supplied metrics on the same native coordinates and
+-- the same physical F. Subtracting the pulled-back residuals cancels only
+-- the actual Gram term.
+theorem independent_metrics_same_map (g₁ g₂ : Reference.Draft.Metric n M)
+    (F : M → E (criticalDim n)) (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F)
+    (e : OpenPartialHomeomorph M (E n)) (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) ∞ M)
+    (c : E n) (s : {r : ℝ // 0 < r}) (y : E n) (hy : c + (s : ℝ) • y ∈ e.target)
+    (v w : E n) :
+    let z := c + (s : ℝ) • y
+    let D := (mfderiv 𝓘(ℝ, E n) 𝓘(ℝ, E n) (e.symm : E n → M) z).comp
+      (NormedSpace.fromTangentSpace (𝕜 := ℝ) z).symm.toContinuousLinearMap
+    originalResidual g₁ F (e.symm z) (D v) (D w) - originalResidual g₂ F (e.symm z) (D v) (D w) =
+      g₁.inner (e.symm z) (D v) (D w) - g₂.inner (e.symm z) (D v) (D w) := by
+  have h₁ := native_originalResidual_apply g₁ F hF e he c s y hy v w
+  have h₂ := native_originalResidual_apply g₂ F hF e he c s y hy v w
+  dsimp only at h₁ h₂ ⊢
+  linarith only [h₁, h₂]
+
+-- The prescribed metric is arbitrary and fixed over a physical normal
+-- displacement. The update takes place in the original manifold tangent space.
+theorem original_residual_normal_step [BoundarylessManifold 𝓘(ℝ, E n) M]
+    (g : Reference.Draft.Metric n M) (F Z : M → E (criticalDim n)) (x : M)
+    (hF : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F)
+    (hZ : ContMDiffAt 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) 1 Z x)
+    (hn : ∀ᶠ y in 𝓝 x, Z y ∈ normalSpace (I := 𝓘(ℝ, E n)) F y)
+    (v w : TangentSpace 𝓘(ℝ, E n) x) :
+    originalResidual g (F + Z) x v w - originalResidual g F x v w =
+      2 * inner ℝ ((trueSecondForm (I := 𝓘(ℝ, E n)) F hF x
+        (symmetricSquareProduct (TangentSpace 𝓘(ℝ, E n) x) v w) : E (criticalDim n))) (Z x) -
+      inducedMetric (I := 𝓘(ℝ, E n)) Z x v w := by
+  change (g.inner x v w - inducedMetric (I := 𝓘(ℝ, E n)) (F + Z) x v w) -
+    (g.inner x v w - inducedMetric (I := 𝓘(ℝ, E n)) F x v w) = _
+  linarith only [NormalStrain.inducedMetric_increment_trueSecondForm F Z x hF hZ hn v w]
+
+-- A numerical constant precedes both actual graphs and the later local
+-- column. Its derivative and the derivative of the chosen column are
+-- bounded separately, with no normal frame/trivialization interface.
+theorem common_column_constant (B a : ℝ) (ha : 0 < a) (m p : ℕ) :
+    ∃ C > 0, ∀ (f u : E m → E p) (Ω : Set (E m)), IsOpen Ω →
+      ContDiffOn ℝ 2 f Ω → ContDiffOn ℝ 2 u Ω → ∀ x ∈ Ω,
+      fderiv ℝ f x ∈ FirstJetClass.firstJets B a → ∀ μ : ℝ, 0 < μ → μ ≤ 1 →
+      ‖fderiv ℝ u x‖ ≤ a / 6 → ‖fderiv ℝ u x‖ ≤ 1 →
+      ‖fderiv ℝ (fderiv ℝ f) x‖ ≤ 1 → ‖fderiv ℝ (fderiv ℝ u) x‖ ≤ 1 →
+      ∀ ν : E m → E p, DifferentiableAt ℝ ν x → ‖ν x‖ ≤ 1 → ‖fderiv ℝ ν x‖ ≤ 1 →
+      (∀ᶠ y in 𝓝 x, ν y ∈ PolarGap.firstJetNormal (fderiv ℝ f y)) →
+      ‖fderiv ℝ (NormalColumns.actualColumnResponse f u μ ν) x‖ ≤ C := by
+  obtain ⟨C₁, h₁, C₂, h₂, hb⟩ :=
+    NormalColumns.exists_uniform_actual_column_bounds (E := E m) (F := E p) B a ha
+  refine ⟨C₂ + 2 * C₁, by positivity, ?_⟩
+  intro f u Ω hΩ hf hu x hx hfx μ hμ hμ1 hdu hu1 hf2 hu2 ν hν hv hdv hn
+  have h := (hb f u Ω hΩ hf hu x hx hfx μ hμ hμ1 hdu ν hν hn).2.2
+  calc
+    _ ≤ _ := h
+    _ ≤ (C₂ * 1 * 1 + C₁ * 1) * 1 + (C₁ * 1) * 1 := by gcongr
+    _ = _ := by ring
+
+#print axioms one_graph_all_native_charts
+#print axioms independent_metrics_same_map
+#print axioms original_residual_normal_step
+#print axioms common_column_constant
+end CriticalEmbedding.Installation.IndependentConsumer
+
+STDOUT and STDERR follow
+'CriticalEmbedding.Installation.IndependentConsumer.one_graph_all_native_charts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.IndependentConsumer.independent_metrics_same_map' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.IndependentConsumer.original_residual_normal_step' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.IndependentConsumer.common_column_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT: 0

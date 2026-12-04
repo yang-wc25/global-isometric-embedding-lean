@@ -4,6 +4,11 @@
 public DAG and interfaces have not been frozen. All files in this packet stay
 under `CriticalEmbedding/Installation/`; the public entry point is unchanged.
 
+The active [continuation](Continuation.md) adds proved actual-map, native-jet,
+finite-radius, compact-class and genuine normal-polar response results. It
+records which original gaps have closed and which producers remain open;
+the earlier claim and dependency proposal below are retained.
+
 Source: [fixed manuscript](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex),
 commit `60a95780c6dbbfca98a43b67b6837965cf17ff1d`, Git blob
 `c823daa54a9eac94ac2c2fc5926082c84ab415ab`, primary lines 1968–2507.

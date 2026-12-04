@@ -1,0 +1,404 @@
+{
+  "parent_main": "3499352791667c1fe3aef900ef5942da694365e3",
+  "public_dag_frozen": false,
+  "endpoint_proved": false,
+  "public_entry_changed": false,
+  "lake_manifest_changed": false,
+  "new_public_theorems": [
+    {
+      "module": "MetricDebit",
+      "declaration": "CriticalEmbedding.Installation.metricSubDebit_inner_apply",
+      "kind": "theorem"
+    },
+    {
+      "module": "MetricDebit",
+      "declaration": "CriticalEmbedding.Installation.metricSubDebit_comparison",
+      "kind": "theorem"
+    },
+    {
+      "module": "MetricDebit",
+      "declaration": "CriticalEmbedding.Installation.metricSubDebit_relative_bound",
+      "kind": "theorem"
+    },
+    {
+      "module": "MetricDebit",
+      "declaration": "CriticalEmbedding.Installation.originalResidual_eq_debit_add",
+      "kind": "theorem"
+    },
+    {
+      "module": "NativeResidual",
+      "declaration": "CriticalEmbedding.Installation.fderiv_nativePosition",
+      "kind": "theorem"
+    },
+    {
+      "module": "NativeResidual",
+      "declaration": "CriticalEmbedding.Installation.native_inducedMetric_apply",
+      "kind": "theorem"
+    },
+    {
+      "module": "NativeResidual",
+      "declaration": "CriticalEmbedding.Installation.native_originalResidual_apply",
+      "kind": "theorem"
+    },
+    {
+      "module": "NativeJets",
+      "declaration": "CriticalEmbedding.Installation.iteratedFDeriv_nativePosition_succ",
+      "kind": "theorem"
+    },
+    {
+      "module": "NativeJets",
+      "declaration": "CriticalEmbedding.Installation.weightedJetBound_nativePosition",
+      "kind": "theorem"
+    },
+    {
+      "module": "NativeJets",
+      "declaration": "CriticalEmbedding.Installation.exists_native_chart_jet_bounds",
+      "kind": "theorem"
+    },
+    {
+      "module": "NativeJets",
+      "declaration": "CriticalEmbedding.Installation.exists_weightedJetBound_native_chart",
+      "kind": "theorem"
+    },
+    {
+      "module": "UniformMargins",
+      "declaration": "CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve",
+      "kind": "theorem"
+    },
+    {
+      "module": "UniformMargins",
+      "declaration": "CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve_of_drift",
+      "kind": "theorem"
+    },
+    {
+      "module": "PolarGap",
+      "declaration": "CriticalEmbedding.Installation.PolarGap.perturbed_frame_lower",
+      "kind": "theorem"
+    },
+    {
+      "module": "PolarGap",
+      "declaration": "CriticalEmbedding.Installation.PolarGap.normal_projection_gap",
+      "kind": "theorem"
+    },
+    {
+      "module": "PolarGap",
+      "declaration": "CriticalEmbedding.Installation.PolarGap.forward_polar_gap",
+      "kind": "theorem"
+    },
+    {
+      "module": "PolarGap",
+      "declaration": "CriticalEmbedding.Installation.PolarGap.exists_normal_transport_divided_bound",
+      "kind": "theorem"
+    },
+    {
+      "module": "FirstJetClass",
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.isClosed_firstJets",
+      "kind": "theorem"
+    },
+    {
+      "module": "FirstJetClass",
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.mem_firstJets_of_perturbation",
+      "kind": "theorem"
+    },
+    {
+      "module": "FirstJetClass",
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.isCompact_firstJets",
+      "kind": "theorem"
+    },
+    {
+      "module": "FirstJetClass",
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.isCompact_recordGuard",
+      "kind": "theorem"
+    },
+    {
+      "module": "FirstJetClass",
+      "declaration": "CriticalEmbedding.Installation.FirstJetClass.normalProjection_lipschitzOn",
+      "kind": "theorem"
+    },
+    {
+      "module": "H2SingleWitness",
+      "declaration": "CriticalEmbedding.Installation.horizontalWitness_for_debit_family",
+      "kind": "theorem"
+    },
+    {
+      "module": "H2SingleWitness",
+      "declaration": "CriticalEmbedding.Installation.initialHeightGraph_contMDiff",
+      "kind": "theorem"
+    },
+    {
+      "module": "H2SingleWitness",
+      "declaration": "CriticalEmbedding.Installation.initialHeightGraph_gram",
+      "kind": "theorem"
+    },
+    {
+      "module": "H2SingleWitness",
+      "declaration": "CriticalEmbedding.Installation.initialHeightGraph_originalResidual",
+      "kind": "theorem"
+    },
+    {
+      "module": "H2SingleWitness",
+      "declaration": "CriticalEmbedding.Installation.initialHeightGraph_injective",
+      "kind": "theorem"
+    },
+    {
+      "module": "H2SingleWitness",
+      "declaration": "CriticalEmbedding.Installation.initialHeightGraph_mfderiv_injective",
+      "kind": "theorem"
+    },
+    {
+      "module": "H2SingleWitness",
+      "declaration": "CriticalEmbedding.Installation.initialCriticalGraph_height_lower",
+      "kind": "theorem"
+    },
+    {
+      "module": "H2SingleWitness",
+      "declaration": "CriticalEmbedding.Installation.initialCriticalGraph_heightMargins",
+      "kind": "theorem"
+    },
+    {
+      "module": "H2SingleWitness",
+      "declaration": "CriticalEmbedding.Installation.initialCriticalGraph_singleWitness",
+      "kind": "theorem"
+    },
+    {
+      "module": "DividedResponse",
+      "declaration": "CriticalEmbedding.Installation.DividedResponse.norm_and_fderiv_dividedResponse",
+      "kind": "theorem"
+    },
+    {
+      "module": "UniformPolar",
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.transportRemainder_zero",
+      "kind": "theorem"
+    },
+    {
+      "module": "UniformPolar",
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.injective_of_lower",
+      "kind": "theorem"
+    },
+    {
+      "module": "UniformPolar",
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.contDiffAt_normalProjection",
+      "kind": "theorem"
+    },
+    {
+      "module": "UniformPolar",
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.contDiffAt_transportRemainder",
+      "kind": "theorem"
+    },
+    {
+      "module": "UniformPolar",
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.isCompact_transportClass",
+      "kind": "theorem"
+    },
+    {
+      "module": "UniformPolar",
+      "declaration": "CriticalEmbedding.Installation.UniformPolar.exists_uniform_transport_jet_bounds",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalResponse",
+      "declaration": "CriticalEmbedding.Installation.NormalResponse.exists_uniform_frame_response_bounds",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalResponse",
+      "declaration": "CriticalEmbedding.Installation.NormalResponse.actualNormalResponse_eventuallyEq",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalResponse",
+      "declaration": "CriticalEmbedding.Installation.NormalResponse.exists_uniform_actual_normal_response_bounds",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalColumns",
+      "declaration": "CriticalEmbedding.Installation.NormalColumns.moving_column_bounds",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalColumns",
+      "declaration": "CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eq_equiv",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalColumns",
+      "declaration": "CriticalEmbedding.Installation.NormalColumns.actualColumnResponse_eventuallyEq",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalColumns",
+      "declaration": "CriticalEmbedding.Installation.NormalColumns.exists_uniform_actual_column_bounds",
+      "kind": "theorem"
+    },
+    {
+      "module": "SlowRadius",
+      "declaration": "CriticalEmbedding.Installation.exists_native_slow_radius",
+      "kind": "theorem"
+    },
+    {
+      "module": "SlowRadius",
+      "declaration": "CriticalEmbedding.Installation.exists_finite_native_slow_radius",
+      "kind": "theorem"
+    },
+    {
+      "module": "SlowRadius",
+      "declaration": "CriticalEmbedding.Installation.contDiffOn_slow_chart_metric_defect",
+      "kind": "theorem"
+    },
+    {
+      "module": "SlowRadius",
+      "declaration": "CriticalEmbedding.Installation.slow_chart_metric_defect_apply",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalStrain",
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.normal_pairing_fderiv_zero",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalStrain",
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.mixed_terms_hessian",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalStrain",
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.metric_increment_hessian",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalStrain",
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.metric_firstVariation_projected",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalStrain",
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.metric_increment_projected",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalStrain",
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.metric_increment_trueSecondForm",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalStrain",
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.metric_increment_modulated_normal",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalStrain",
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.donor_increment_with_row_error",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalStrain",
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.metric_increment_finite_normal_sum",
+      "kind": "theorem"
+    },
+    {
+      "module": "NormalStrain",
+      "declaration": "CriticalEmbedding.Installation.NormalStrain.inducedMetric_increment_trueSecondForm",
+      "kind": "theorem"
+    }
+  ],
+  "new_public_theorem_count": 59,
+  "constructor_queries": [
+    "CriticalEmbedding.Installation.metricSubDebit",
+    "CriticalEmbedding.Installation.initialCriticalGraph"
+  ],
+  "source_files": [
+    {
+      "path": "CriticalEmbedding/Installation/MetricDebit.lean",
+      "git_blob": "241666df7ef2c01ec4cadd3d155e206ac304348a",
+      "sha256": "876aa6af1d00c387280e5299850a790891965fc83926e6a1fc3acbe606932ebf",
+      "bytes": 5566
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeResidual.lean",
+      "git_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+      "sha256": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+      "bytes": 5211
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeJets.lean",
+      "git_blob": "e08ffb67366489a5eec5ada8facee548b0c22b89",
+      "sha256": "4a1c6e8ac2b7d786fc8882b71bae361fdd68d374a9b7986635c59bb3217abe69",
+      "bytes": 8767
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformMargins.lean",
+      "git_blob": "7d8ee88370eb268351262a23f4637fdd74438130",
+      "sha256": "07a0e6be2d4d0952f2048c9a86617a806110c658131febd3405f52cc9755e6c4",
+      "bytes": 6163
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PolarGap.lean",
+      "git_blob": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+      "sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+      "bytes": 6728
+    },
+    {
+      "path": "CriticalEmbedding/Installation/FirstJetClass.lean",
+      "git_blob": "7244acf526f8129dfa3603b443edf4d9bdd30526",
+      "sha256": "6fff604321590ebb16087876b9d6b61380b2ebfcb37e014d26488005371e776f",
+      "bytes": 5390
+    },
+    {
+      "path": "CriticalEmbedding/Installation/H2SingleWitness.lean",
+      "git_blob": "4485bfd1c284d0f4fcc3d5abd3828374bc57dafa",
+      "sha256": "831c25c5631d79797b39a8ab32271e8e22e67ea2209db30a2b2e1aa90431efdd",
+      "bytes": 18787
+    },
+    {
+      "path": "CriticalEmbedding/Installation/DividedResponse.lean",
+      "git_blob": "159e4b7361cf0cb8e24f54d1ba4ebef670a98d3b",
+      "sha256": "a508cbd6ffa3cbecc9fecffd5cfef22f1a621dc06dd5f53868d1288c266195c2",
+      "bytes": 6933
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformPolar.lean",
+      "git_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+      "sha256": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+      "bytes": 7195
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NormalResponse.lean",
+      "git_blob": "1a75bd0a2a1f9c17460291c2dc9bb3c771fae72c",
+      "sha256": "8830cbaf875a2a3cd61a008ddce4b740a75c06d3711169eec835d9fcda5ccbdf",
+      "bytes": 5566
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NormalColumns.lean",
+      "git_blob": "acc9f89cddecd803f02e2881559a0f64262abcb5",
+      "sha256": "44d70c01c6f9188d166bcf251301425165594ca57612e60fb2397a71ce7050cf",
+      "bytes": 6041
+    },
+    {
+      "path": "CriticalEmbedding/Installation/SlowRadius.lean",
+      "git_blob": "494d779ee883bc285db9ae3d899c67bb51f74345",
+      "sha256": "ddb326fb0a05f690b4b33ab2119e460254032920d0d2b0df04cee6944fef74e5",
+      "bytes": 8036
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NormalStrain.lean",
+      "git_blob": "2eb28d55251017c8916909a13f93a99f0f0e5f41",
+      "sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6",
+      "bytes": 13779
+    },
+    {
+      "path": "CriticalEmbedding/Installation/ContinuationChecks.lean",
+      "git_blob": "66f764067be3cd3cc8ab702776195f50ee27cac5",
+      "sha256": "b45d2c1198aa30755c8ff19ab5f6297de5b402fe6b9345bd531d46d4b1471975",
+      "bytes": 5860
+    }
+  ],
+  "axiom_receipt": "logs/continuation-import-check.json",
+  "root_build_receipt": "logs/continuation-main-build.log",
+  "source_guard": {
+    "no_sorry": true,
+    "no_admit": true,
+    "no_custom_axiom_declarations": true
+  },
+  "proof_boundary": "Conditional H2 consumption is proved; H2 production, elected H5, full H6/H7, full I04 installed-record membership and Theorem 1 are not proved.",
+  "sync_note": "All 32 later Endpoint publication files copied only after matching exact Git blobs; existing proof imports and public entry unchanged."
+}

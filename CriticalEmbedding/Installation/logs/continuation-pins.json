@@ -1,0 +1,69 @@
+{
+  "source_main": "0577312e4abd5a7891a4d02c24dfb2584d6b885b",
+  "manifest_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+  "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "paper_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "packages": [
+    {
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "actual_head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "path": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean"
+    },
+    {
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "actual_head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "path": "/workspace/scratch/17c4b3643eda/vendor/mathlib"
+    },
+    {
+      "package": "plausible",
+      "pin": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "actual_head": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "path": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible"
+    },
+    {
+      "package": "LeanSearchClient",
+      "pin": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "actual_head": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "path": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient"
+    },
+    {
+      "package": "importGraph",
+      "pin": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "actual_head": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "path": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph"
+    },
+    {
+      "package": "proofwidgets",
+      "pin": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "actual_head": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "path": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets"
+    },
+    {
+      "package": "aesop",
+      "pin": "4a174c490d8707121c4a9290800489f105d85e07",
+      "actual_head": "4a174c490d8707121c4a9290800489f105d85e07",
+      "path": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop"
+    },
+    {
+      "package": "Qq",
+      "pin": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "actual_head": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "path": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq"
+    },
+    {
+      "package": "batteries",
+      "pin": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "actual_head": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "path": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries"
+    },
+    {
+      "package": "Cli",
+      "pin": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "actual_head": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "path": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli"
+    }
+  ]
+}

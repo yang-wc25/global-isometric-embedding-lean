@@ -1,0 +1,52 @@
+Source tree synchronized through 2734904cf1c66bfe4403bc1f542aadd75517e29f; normal strain and finite physical Gram increment
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6  /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalStrain.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -R /workspace/scratch/a3cfae24eb6f/repo -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NormalStrain.olean /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NormalStrain.lean
+
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 --stdin
+import CriticalEmbedding.Installation.NormalStrain
+#print axioms CriticalEmbedding.Installation.NormalStrain.coordinateGram
+#print axioms CriticalEmbedding.Installation.NormalStrain.normal_pairing_fderiv_zero
+#print axioms CriticalEmbedding.Installation.NormalStrain.mixed_terms_hessian
+#print axioms CriticalEmbedding.Installation.NormalStrain.metric_increment_hessian
+#print axioms CriticalEmbedding.Installation.NormalStrain.metric_firstVariation_projected
+#print axioms CriticalEmbedding.Installation.NormalStrain.metric_increment_projected
+#print axioms CriticalEmbedding.Installation.NormalStrain.metric_increment_trueSecondForm
+#print axioms CriticalEmbedding.Installation.NormalStrain.metric_increment_modulated_normal
+#print axioms CriticalEmbedding.Installation.NormalStrain.donor_increment_with_row_error
+#print axioms CriticalEmbedding.Installation.NormalStrain.metric_increment_finite_normal_sum
+#print axioms CriticalEmbedding.Installation.NormalStrain.inducedMetric_increment_trueSecondForm
+
+'CriticalEmbedding.Installation.NormalStrain.coordinateGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.normal_pairing_fderiv_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.mixed_terms_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_firstVariation_projected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_projected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_trueSecondForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_modulated_normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.donor_increment_with_row_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.metric_increment_finite_normal_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NormalStrain.inducedMetric_increment_trueSecondForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

@@ -1,0 +1,46 @@
+Source tree synchronized through 2734904cf1c66bfe4403bc1f542aadd75517e29f; H2 witness and initial height graph audit
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+831c25c5631d79797b39a8ab32271e8e22e67ea2209db30a2b2e1aa90431efdd  /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/H2SingleWitness.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -R /workspace/scratch/a3cfae24eb6f/repo -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/H2SingleWitness.olean /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/H2SingleWitness.lean
+
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 --stdin
+import CriticalEmbedding.Installation.H2SingleWitness
+#print axioms CriticalEmbedding.Installation.horizontalWitness_for_debit_family
+#print axioms CriticalEmbedding.Installation.initialHeightGraph
+#print axioms CriticalEmbedding.Installation.initialHeightGraph_contMDiff
+#print axioms CriticalEmbedding.Installation.initialHeightGraph_gram
+#print axioms CriticalEmbedding.Installation.initialHeightGraph_originalResidual
+#print axioms CriticalEmbedding.Installation.initialHeightGraph_injective
+#print axioms CriticalEmbedding.Installation.initialHeightGraph_mfderiv_injective
+#print axioms CriticalEmbedding.Installation.padHeight
+#print axioms CriticalEmbedding.Installation.initialCriticalGraph
+#print axioms CriticalEmbedding.Installation.initialCriticalGraph_height_lower
+#print axioms CriticalEmbedding.Installation.initialCriticalGraph_heightMargins
+#print axioms CriticalEmbedding.Installation.initialCriticalGraph_singleWitness
+
+'CriticalEmbedding.Installation.horizontalWitness_for_debit_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_originalResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialHeightGraph_mfderiv_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.padHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph_height_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph_heightMargins' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.initialCriticalGraph_singleWitness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

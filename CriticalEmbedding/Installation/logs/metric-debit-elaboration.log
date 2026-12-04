@@ -1,0 +1,24 @@
+Source snapshot 30676dd7be8eb291d098ab7e43e70dc29ea32e38; standalone installation debit audit
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+876aa6af1d00c387280e5299850a790891965fc83926e6a1fc3acbe606932ebf  /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/MetricDebit.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -R /workspace/scratch/a3cfae24eb6f/repo -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/MetricDebit.olean /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/MetricDebit.lean
+
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 --stdin
+import CriticalEmbedding.Installation.MetricDebit
+#print axioms CriticalEmbedding.Installation.metricSubDebit
+#print axioms CriticalEmbedding.Installation.metricSubDebit_inner_apply
+#print axioms CriticalEmbedding.Installation.metricSubDebit_comparison
+#print axioms CriticalEmbedding.Installation.metricSubDebit_relative_bound
+#print axioms CriticalEmbedding.Installation.originalResidual_eq_debit_add
+
+'CriticalEmbedding.Installation.metricSubDebit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.metricSubDebit_inner_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.metricSubDebit_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.metricSubDebit_relative_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.originalResidual_eq_debit_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

@@ -1,0 +1,50 @@
+Source snapshot 30676dd7be8eb291d098ab7e43e70dc29ea32e38; standalone installation debit audit
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+a88ad6c5df846f54a27f8ce75e45d9c9e472cad61c4a541bf2bfe85f43479e90  /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations -o /tmp/inst-debit-olean-s35job35/GlobalEmbedding/Paper/InducedMetric.olean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean
+
+exit 0
+1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8  /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Foundations/Target.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/a3cfae24eb6f/repo -o /tmp/inst-debit-olean-s35job35/CriticalEmbedding/Foundations/Target.olean /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Foundations/Target.lean
+
+exit 0
+2c0235a313040c1d2b4991264552b5fd42613922dd53d87f6ac42b361348bbef  /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations -o /tmp/inst-debit-olean-s35job35/GlobalEmbedding/Paper/SymmetricSquare.olean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean
+
+exit 0
+72653572caf5be33e0b6abd8c815433ff91e0da0347437a588e468950666e0ae  /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearRelations.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations -o /tmp/inst-debit-olean-s35job35/GlobalEmbedding/Paper/SymmetricBilinearRelations.olean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearRelations.lean
+
+exit 0
+cb256270ee9200aa28c521fb776a587a4111f78bae30e024b04ba15d05d63c13  /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescend.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations -o /tmp/inst-debit-olean-s35job35/GlobalEmbedding/Paper/SymmetricBilinearDescend.olean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescend.lean
+
+exit 0
+b1f6de34ff4f3653aab9555bbb362ef32ce1e0ee8b148d3076b5709434277f9e  /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations -o /tmp/inst-debit-olean-s35job35/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.olean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.lean
+
+exit 0
+0240c850797d0d90bebfe2f94202d674ee07edab2e19f08f6453fd90c0ffd1ce  /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations -o /tmp/inst-debit-olean-s35job35/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.olean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.lean
+
+exit 0
+df3f5250b73edd8c90738e9030a0943dfa4399f847aed31470c18ba550559976  /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareLinearMap.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations -o /tmp/inst-debit-olean-s35job35/GlobalEmbedding/Paper/SymmetricSquareLinearMap.olean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareLinearMap.lean
+
+exit 0
+68786048b03e59a6a3224d0b985b685f5bbdc8dad00afc031a35cff79c809b85  /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/a3cfae24eb6f/repo -o /tmp/inst-debit-olean-s35job35/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean
+
+exit 0
+b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b  /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/Bridges.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/a3cfae24eb6f/repo -o /tmp/inst-debit-olean-s35job35/CriticalEmbedding/Installation/Bridges.olean /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/Bridges.lean
+
+exit 0
+212d7bd7f30b34831e6776de5ab9b443c455394d3c143e6955c3af8f51a9f5d7  /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Reference/InterfaceDraft.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/a3cfae24eb6f/repo -o /tmp/inst-debit-olean-s35job35/CriticalEmbedding/Reference/InterfaceDraft.olean /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Reference/InterfaceDraft.lean
+
+exit 0
+876aa6af1d00c387280e5299850a790891965fc83926e6a1fc3acbe606932ebf  /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/MetricDebit.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -R /workspace/scratch/a3cfae24eb6f/repo -o /tmp/inst-debit-olean-s35job35/CriticalEmbedding/Installation/MetricDebit.olean /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/MetricDebit.lean
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/MetricDebit.lean:1:0: error: object file '/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/VectorBundle/ContMDiffSection.olean' of module Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection does not exist
+exit 1
