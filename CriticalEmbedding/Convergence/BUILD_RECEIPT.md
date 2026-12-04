@@ -84,6 +84,69 @@ exit status 0, 2,608 jobs, elapsed 6.184 seconds. The raw record is
 proposition definition. The isolated convergence checks above retain their
 separate actual elaboration and axiom records.
 
+## Actual publication round trip and rebuild
+
+Commit `7c99b985a69323ae05c52f1eee903bcb1fd18e6b` was published by a
+non-force compare-and-swap from `88a480c880f0e77c33557b1231b2a0d4f98f9d0a`.
+All 22 files were fetched back individually at the published SHA. Each full
+content and Git blob matched; the parent-to-commit tree comparison found only
+those Convergence paths changed. `Logs/publication-readback.json` records the
+individual blob and SHA256 checks.
+
+After publication, the same byte-verified local sources were actually checked
+again, serially with one Lean thread:
+
+| Command | Exit status | Elapsed seconds |
+|---|---:|---:|
+| `lake build` | 0 | 5.435 |
+| `lean -j1 -DwarningAsError=true .../BlockControl.lean` | 0 | 0.517 |
+| `lean -j1 -DwarningAsError=true .../ScaleMargins.lean` | 0 | 5.492 |
+| `lean -j1 -DwarningAsError=true .../BlockBudget.lean` | 0 | 2.609 |
+| `lean -j1 -DwarningAsError=true .../Reuse.lean` | 0 | 8.263 |
+
+The five raw records have the `Logs/postpublication-` prefix. The default
+build again reports 2,608 jobs. All seven newly proved leaves and the eight
+upstream axiom queries still report only the three standard axioms. The public
+entry is still the unproved target proposition. `HANDOFF.md` records the newly
+available Foundations consumer, the actual-step exponent boundary, and the
+concrete decisions requested in Issue 1 comment 7416311691.
+
+## Additional finite-moment reuse check
+
+The pinned `GlobalEmbedding.Offline.MomentKernelExistence` was subsequently
+compiled through its five missing modules, using existing shared artifacts
+read-only and placing new outputs only in this window's private build root.
+The exact source blobs and dependency revisions were checked first. All five
+module commands and the final legacy `Checks/MomentKernelReuse.lean` query
+returned 0. Its axiom closure is `[propext, Classical.choice, Quot.sound]`.
+
+`Checks/moment-kernel-reuse.log` retains the full commands and the earlier
+local module-search shadowing failure, followed by its correction and successful
+runs. The final output tree links dependency products by individual files;
+its five written outputs and their parent directories are local. The same
+uniform small-L1 bound remains unproved, as explained in HANDOFF and the reuse
+audit. This is a ninth checked upstream axiom query, not an eighth new theorem.
+
+## Synchronized base for this receipt supplement
+
+Before the follow-up publication, main was reread at
+`ad2fb41de8064a1d616b522da573d1b0b495a679`. The 117 added source and log
+files outside this window were individually fetched and verified against their
+Git blob SHAs, then synchronized locally without edits. Public entry, target,
+Lake pins and root DAG were unchanged. A fresh one-thread `lake build` returned
+0 in 5.538 seconds and again reported 2,608 jobs; see
+`Logs/receipt-base-lake-build.log`. Source-only cross-window checks and their
+remaining obligations are recorded in HANDOFF. No shared proof integration
+has taken place.
+
+Main advanced again before the receipt mutation, to
+`597f92354a6b87351ebf1dbcca299c3e05ab342f`. The additional 128 files were
+fetched and blob-verified, including the new coordinator review. Its text
+explicitly preserves Phase 1 and does not freeze the public DAG. The fresh
+`lake build` on that synchronized snapshot returned 0 in 6.726 seconds;
+see `Logs/receipt-final-base-lake-build.log`. The attempted stale-base
+publication made no mutation.
+
 ## Scope of the release gate
 
 No proved declaration of the requested global Theorem 1 exists in this packet.

@@ -1,0 +1,152 @@
+TARGET_REVIEW_BASE=7c99b985a69323ae05c52f1eee903bcb1fd18e6b
+PER_COMMAND_TIMEOUT_SECONDS=90
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/57657d1c2f87/reuse-moment-build:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+START_UTC=2026-12-04T15:46:57.368931+00:00
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT_STATUS=0 ELAPSED_SECONDS=0.035
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+EXIT_STATUS=0 ELAPSED_SECONDS=0.004
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse 56a005855ea17e0b0958f73ec801ae140b0a1679:Mathlib/LinearAlgebra/Lagrange.lean
+196f7c8835c8528a7b50a836c19c8df7f154087b
+EXIT_STATUS=0 ELAPSED_SECONDS=0.014
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib hash-object /workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/LinearAlgebra/Lagrange.lean
+196f7c8835c8528a7b50a836c19c8df7f154087b
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse 56a005855ea17e0b0958f73ec801ae140b0a1679:Mathlib/Analysis/Calculus/BumpFunction/Normed.lean
+9f23d19dd1b85285b198375cbad423413b41d72c
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib hash-object /workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Calculus/BumpFunction/Normed.lean
+9f23d19dd1b85285b198375cbad423413b41d72c
+EXIT_STATUS=0 ELAPSED_SECONDS=0.001
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse 3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b:src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean
+b842e5d2ba968c5c8c5f0f4e4ef81667f8aca54f
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean hash-object /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean
+b842e5d2ba968c5c8c5f0f4e4ef81667f8aca54f
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse 3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b:src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean
+241438d4ae1923a84c2420952f9640d0973c51d6
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean hash-object /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean
+241438d4ae1923a84c2420952f9640d0973c51d6
+EXIT_STATUS=0 ELAPSED_SECONDS=0.001
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse 3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b:src/Foundations/GlobalEmbedding/Offline/MomentKernelExistence.lean
+25ad1cf7862c8d2f87aa126fe0d0d4580676ab26
+EXIT_STATUS=0 ELAPSED_SECONDS=0.001
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean hash-object /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/MomentKernelExistence.lean
+25ad1cf7862c8d2f87aa126fe0d0d4580676ab26
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/17c4b3643eda/vendor/mathlib -o /workspace/scratch/57657d1c2f87/reuse-moment-build/Mathlib/LinearAlgebra/Lagrange.olean /workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/LinearAlgebra/Lagrange.lean
+/workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/LinearAlgebra/Lagrange.lean:6:0: error: object file '/workspace/scratch/57657d1c2f87/reuse-moment-build/Mathlib/Algebra/Polynomial/FieldDivision.olean' of module Mathlib.Algebra.Polynomial.FieldDivision does not exist
+EXIT_STATUS=1 ELAPSED_SECONDS=0.153
+READ_ONLY_OVERLAY=/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean/Mathlib -> /workspace/scratch/57657d1c2f87/reuse-moment-build/Mathlib
+READ_ONLY_OVERLAY=/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean/GlobalEmbedding -> /workspace/scratch/57657d1c2f87/reuse-moment-build/GlobalEmbedding
+TARGET_REVIEW_BASE=7c99b985a69323ae05c52f1eee903bcb1fd18e6b
+PER_COMMAND_TIMEOUT_SECONDS=90
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/57657d1c2f87/reuse-moment-build:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+START_UTC=2026-12-04T15:47:24.855078+00:00
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT_STATUS=0 ELAPSED_SECONDS=0.034
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+EXIT_STATUS=0 ELAPSED_SECONDS=0.001
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse 56a005855ea17e0b0958f73ec801ae140b0a1679:Mathlib/LinearAlgebra/Lagrange.lean
+196f7c8835c8528a7b50a836c19c8df7f154087b
+EXIT_STATUS=0 ELAPSED_SECONDS=0.007
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib hash-object /workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/LinearAlgebra/Lagrange.lean
+196f7c8835c8528a7b50a836c19c8df7f154087b
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse 56a005855ea17e0b0958f73ec801ae140b0a1679:Mathlib/Analysis/Calculus/BumpFunction/Normed.lean
+9f23d19dd1b85285b198375cbad423413b41d72c
+EXIT_STATUS=0 ELAPSED_SECONDS=0.005
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib hash-object /workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Calculus/BumpFunction/Normed.lean
+9f23d19dd1b85285b198375cbad423413b41d72c
+EXIT_STATUS=0 ELAPSED_SECONDS=0.001
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse 3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b:src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean
+b842e5d2ba968c5c8c5f0f4e4ef81667f8aca54f
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean hash-object /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean
+b842e5d2ba968c5c8c5f0f4e4ef81667f8aca54f
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse 3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b:src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean
+241438d4ae1923a84c2420952f9640d0973c51d6
+EXIT_STATUS=0 ELAPSED_SECONDS=0.001
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean hash-object /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean
+241438d4ae1923a84c2420952f9640d0973c51d6
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse 3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b:src/Foundations/GlobalEmbedding/Offline/MomentKernelExistence.lean
+25ad1cf7862c8d2f87aa126fe0d0d4580676ab26
+EXIT_STATUS=0 ELAPSED_SECONDS=0.002
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean hash-object /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/MomentKernelExistence.lean
+25ad1cf7862c8d2f87aa126fe0d0d4580676ab26
+EXIT_STATUS=0 ELAPSED_SECONDS=0.001
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/17c4b3643eda/vendor/mathlib -o /workspace/scratch/57657d1c2f87/reuse-moment-build/Mathlib/LinearAlgebra/Lagrange.olean /workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/LinearAlgebra/Lagrange.lean
+EXIT_STATUS=0 ELAPSED_SECONDS=5.687
+OUTPUT_SHA256=3a3be085bb858d501f340b468405c4a3ae010556f6aa2020774441d014ebb63e  /workspace/scratch/57657d1c2f87/reuse-moment-build/Mathlib/LinearAlgebra/Lagrange.olean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/17c4b3643eda/vendor/mathlib -o /workspace/scratch/57657d1c2f87/reuse-moment-build/Mathlib/Analysis/Calculus/BumpFunction/Normed.olean /workspace/scratch/17c4b3643eda/vendor/mathlib/Mathlib/Analysis/Calculus/BumpFunction/Normed.lean
+EXIT_STATUS=0 ELAPSED_SECONDS=2.876
+OUTPUT_SHA256=7cbedb61531128ab66b54177fd94c0077407c25ccb3843029785bcd281fec847  /workspace/scratch/57657d1c2f87/reuse-moment-build/Mathlib/Analysis/Calculus/BumpFunction/Normed.olean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations -o /workspace/scratch/57657d1c2f87/reuse-moment-build/GlobalEmbedding/Offline/MomentCoefficients.olean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean
+EXIT_STATUS=0 ELAPSED_SECONDS=2.100
+OUTPUT_SHA256=e77a029f4fd05948f6b245788e52cd7a1a7dcba7fb2b8f409a38d39a36247eca  /workspace/scratch/57657d1c2f87/reuse-moment-build/GlobalEmbedding/Offline/MomentCoefficients.olean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations -o /workspace/scratch/57657d1c2f87/reuse-moment-build/GlobalEmbedding/Offline/MomentKernel.olean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean
+EXIT_STATUS=0 ELAPSED_SECONDS=3.295
+OUTPUT_SHA256=90d4c95867699d9540947def766c0b6045b311a150451b7d6910f62733af1ddf  /workspace/scratch/57657d1c2f87/reuse-moment-build/GlobalEmbedding/Offline/MomentKernel.olean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -R /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations -o /workspace/scratch/57657d1c2f87/reuse-moment-build/GlobalEmbedding/Offline/MomentKernelExistence.olean /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/src/Foundations/GlobalEmbedding/Offline/MomentKernelExistence.lean
+EXIT_STATUS=0 ELAPSED_SECONDS=2.573
+OUTPUT_SHA256=5bc49cc5497f1212fc7d30ff77c862a594dba82d1880b97ff0be7b0eaad7e60b  /workspace/scratch/57657d1c2f87/reuse-moment-build/GlobalEmbedding/Offline/MomentKernelExistence.olean
+CONSUMER_SHA256=ad9805d5357e34660ff01458d9013c2c1623974124d56c43075f484dab4e8bc9  CriticalEmbedding/Convergence/Checks/MomentKernelReuse.lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true CriticalEmbedding/Convergence/Checks/MomentKernelReuse.lean
+GlobalEmbedding.Offline.exists_smooth_finite_moment_kernel (d r : ℕ) (rho : ℝ) (hrho : 0 < rho) :
+  ∃ K,
+    ContDiff ℝ (↑⊤) K ∧
+      HasCompactSupport K ∧
+        tsupport K ⊆ Metric.ball 0 rho ∧
+          ∫ (x : EuclideanSpace ℝ (Fin d)), K x = 1 ∧
+            (∀ (alpha : Fin d → ℕ),
+                0 < ∑ i, alpha i →
+                  ∑ i, alpha i ≤ r →
+                    ∫ (x : EuclideanSpace ℝ (Fin d)), GlobalEmbedding.Offline.coordinateMonomial alpha x * K x = 0) ∧
+              (∀ (j : ℕ), MeasureTheory.Integrable (fun x => ‖iteratedFDeriv ℝ j K x‖) MeasureTheory.volume) ∧
+                ∀ (alpha : Fin d → ℕ),
+                  MeasureTheory.Integrable (fun x => |GlobalEmbedding.Offline.coordinateMonomial alpha x * K x|)
+                    MeasureTheory.volume
+'GlobalEmbedding.Offline.exists_smooth_finite_moment_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=2.118
+FINISH_UTC=2026-12-04T15:47:43.571288+00:00
+FINAL_LAYOUT existing dependency products linked as 17707 leaf files; no directory symlinks.
+VERIFIED_LOCAL_OUTPUT=/workspace/scratch/57657d1c2f87/reuse-moment-build/Mathlib/LinearAlgebra/Lagrange.olean SHA256=3a3be085bb858d501f340b468405c4a3ae010556f6aa2020774441d014ebb63e
+VERIFIED_LOCAL_OUTPUT=/workspace/scratch/57657d1c2f87/reuse-moment-build/Mathlib/Analysis/Calculus/BumpFunction/Normed.olean SHA256=7cbedb61531128ab66b54177fd94c0077407c25ccb3843029785bcd281fec847
+VERIFIED_LOCAL_OUTPUT=/workspace/scratch/57657d1c2f87/reuse-moment-build/GlobalEmbedding/Offline/MomentCoefficients.olean SHA256=e77a029f4fd05948f6b245788e52cd7a1a7dcba7fb2b8f409a38d39a36247eca
+VERIFIED_LOCAL_OUTPUT=/workspace/scratch/57657d1c2f87/reuse-moment-build/GlobalEmbedding/Offline/MomentKernel.olean SHA256=90d4c95867699d9540947def766c0b6045b311a150451b7d6910f62733af1ddf
+VERIFIED_LOCAL_OUTPUT=/workspace/scratch/57657d1c2f87/reuse-moment-build/GlobalEmbedding/Offline/MomentKernelExistence.olean SHA256=5bc49cc5497f1212fc7d30ff77c862a594dba82d1880b97ff0be7b0eaad7e60b
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/57657d1c2f87/reuse-moment-build:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true CriticalEmbedding/Convergence/Checks/MomentKernelReuse.lean
+GlobalEmbedding.Offline.exists_smooth_finite_moment_kernel (d r : ℕ) (rho : ℝ) (hrho : 0 < rho) :
+  ∃ K,
+    ContDiff ℝ (↑⊤) K ∧
+      HasCompactSupport K ∧
+        tsupport K ⊆ Metric.ball 0 rho ∧
+          ∫ (x : EuclideanSpace ℝ (Fin d)), K x = 1 ∧
+            (∀ (alpha : Fin d → ℕ),
+                0 < ∑ i, alpha i →
+                  ∑ i, alpha i ≤ r →
+                    ∫ (x : EuclideanSpace ℝ (Fin d)), GlobalEmbedding.Offline.coordinateMonomial alpha x * K x = 0) ∧
+              (∀ (j : ℕ), MeasureTheory.Integrable (fun x => ‖iteratedFDeriv ℝ j K x‖) MeasureTheory.volume) ∧
+                ∀ (alpha : Fin d → ℕ),
+                  MeasureTheory.Integrable (fun x => |GlobalEmbedding.Offline.coordinateMonomial alpha x * K x|)
+                    MeasureTheory.volume
+'GlobalEmbedding.Offline.exists_smooth_finite_moment_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=2.680

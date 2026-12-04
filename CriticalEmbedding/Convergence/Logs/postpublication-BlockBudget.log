@@ -1,0 +1,14 @@
+PUBLISHED_COMMIT=7c99b985a69323ae05c52f1eee903bcb1fd18e6b
+COMMAND=['lean', '-j1', '-DwarningAsError=true', 'CriticalEmbedding/Convergence/Checks/BlockBudget.lean']
+LEAN_NUM_THREADS=1
+SOURCE_SHA256=5a5f881372050cc06137486cea9643155589e4c6abf06ca78a8905c571d704ff
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean
+'CriticalEmbedding.Convergence.Checks.corrected_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Checks.finite_prefix_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Checks.summable_of_block_quotas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Checks.signed_correction_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.609

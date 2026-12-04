@@ -285,5 +285,25 @@
       "corrected_moments"
     ]
   },
-  "proved_global_theorem": false
+  "proved_global_theorem": false,
+  "additional_reuse_checks": [
+    {
+      "declaration": "GlobalEmbedding.Offline.exists_smooth_finite_moment_kernel",
+      "source_revision": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "consumer": "Checks/MomentKernelReuse.lean",
+      "log": "Checks/moment-kernel-reuse.log",
+      "actual_exit_status": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "uniform_absolute_integral_bound_proved": false
+    }
+  ],
+  "cross_window_source_alignment": {
+    "main": "ad2fb41de8064a1d616b522da573d1b0b495a679",
+    "handoff": "HANDOFF.md",
+    "status": "source signatures aligned; analytic producers not proved; coordinator freeze pending"
+  }
 }

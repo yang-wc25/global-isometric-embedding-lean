@@ -1,0 +1,187 @@
+{
+  "commit": "7c99b985a69323ae05c52f1eee903bcb1fd18e6b",
+  "parent": "88a480c880f0e77c33557b1231b2a0d4f98f9d0a",
+  "expected_sha": "88a480c880f0e77c33557b1231b2a0d4f98f9d0a",
+  "force": false,
+  "files": [
+    {
+      "path": "CriticalEmbedding/Convergence/AUDIT.md",
+      "sha": "1b0942761b3b6153c62c46eb2295fa2a8f750451",
+      "sha256": "fd376cf217ea542805271328395324a8955844fef6debacb2135bc505e925183",
+      "bytes": 12515,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/BLUEPRINT.md",
+      "sha": "8e4440bd5dce97b2424e21111aa9e09cdbd0ce1d",
+      "sha256": "99e40ec4da7502911d982a8667acf3d96de4746c6d667e0ae55b04d3ec94dc4a",
+      "bytes": 10590,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/BUILD_RECEIPT.md",
+      "sha": "af0e2edb67c31c28cdf2e4cae3cb3fa9a2e28877",
+      "sha256": "49d6fc2d817bf7f0860edf0ec4b9b0dba876a8b11a62d6cc204c912dbbb0c951",
+      "bytes": 5372,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/BlockBudget.lean",
+      "sha": "faed19086459869824db05239e3b935a5171ffaa",
+      "sha256": "5a5f881372050cc06137486cea9643155589e4c6abf06ca78a8905c571d704ff",
+      "bytes": 4783,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/BlockControl.lean",
+      "sha": "f2548d1bb66aa0504486d2abd81ca81aa359513a",
+      "sha256": "ef55adca9672b6b78f6920dd423876b9e17dbac3260ffb2867577da6eca0688a",
+      "bytes": 1816,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/Reuse.lean",
+      "sha": "8df1378a9bd01feefebabc9ab2b5b0d6ddd0ec1a",
+      "sha256": "e1933327655f369d2c4409534b4051aed4877240581485075685c33eb606a050",
+      "bytes": 1681,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/ScaleMargins.lean",
+      "sha": "240d00d13909ecc65112d74fdc2ec3fbcc325bfa",
+      "sha256": "3176eb659becc858b969e177d547dac2ac6987d3b5b47c698be8c194f344985d",
+      "bytes": 2454,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/block-budget-independent.log",
+      "sha": "99108b4ef9306fda4dee4de00290be20aa93ac8e",
+      "sha256": "1f3057e979f9d8b49d2aef92f8e98c29bd428fcb2e093bc26fef327b5b226523",
+      "bytes": 1326,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/block-budget.log",
+      "sha": "9c1a837e068eb297044da87d783d9bbf5642d87a",
+      "sha256": "40ed27e994f8a3031bc15ecb201ea4f454666127d7d76cabb2223d2719f32eb2",
+      "bytes": 1330,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/block-control-independent.log",
+      "sha": "d6306aa8bb0b8b907cad2320c3421b87ca90c16a",
+      "sha256": "427abc694a620997c8559950373a7e26dfce24dbf5a41c491033f1eb0f1b3595",
+      "bytes": 736,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/block-control.log",
+      "sha": "b43bfa4882833fbcba2b36c1963788f297a7b060",
+      "sha256": "4d8cf9895836770d2a5b69de315c43cc5ea113b1e862a8360a024b8c3078f3e5",
+      "bytes": 541,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/reuse-axioms.log",
+      "sha": "bc92738032a27c35d1d57abf623041140d9c2ea3",
+      "sha256": "ceb9633981ec13f8abd2b4837720a4b951766dd1fa621ebec7d48ab53a5ce6e1",
+      "bytes": 6097,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/scale-margins-independent.log",
+      "sha": "6869527ec0bc80ba03ab3d26c8ea9001ae237fe7",
+      "sha256": "c747ababc1168453ecf4a30dabdedba2a94c8b88f83fb583b8569a3b94d69456",
+      "bytes": 964,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/scale-margins.log",
+      "sha": "6e03357dd6730ffb1344012e516c27d49bcd2a11",
+      "sha256": "e0656cf56634fafc43727915e7caa3ca96e3792b42e39aa41ac76489dfc9cb06",
+      "bytes": 1197,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/INTERFACE_CANDIDATES.md",
+      "sha": "db5800c8fcc32922d29db01a6cd3d79800a7a266",
+      "sha256": "01462a39162ae87e8760903186149ef3e200a1d07c04c897002e09821a05e0bf",
+      "bytes": 15100,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/baseline-lake-build.log",
+      "sha": "3099ab894719a1d0fb07d18bc62f9b1177d93e23",
+      "sha256": "18ffdfc86d3b7bdea961b7dd8820d86288842427b111f9f2e4169997108ff0e7",
+      "bytes": 2001,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/mathlib-cache-get.log",
+      "sha": "da5f363c0deff7037b7fa5b8fe38a91bfc58b36e",
+      "sha256": "c9d4185bd13d6e5363aed7b142c82cf0da0376dfbca10f0b609a81429e202f71",
+      "bytes": 8547,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/rebased-lake-build.log",
+      "sha": "266e797ee20e45c5ebabc88abbd139eb4c9fc31b",
+      "sha256": "0db05c5be9a6a2c47fb2189bb8005d96cee034e0e10cf9713b731e39b8fa7aab",
+      "bytes": 1990,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/PROOF_ANALYSIS.md",
+      "sha": "f247d8c6f5aad9625a4c7b571ca6a91252bac6b6",
+      "sha256": "b72726bde82cb77069c13bfff437af33f3117a56ec744bf113e3d03e484fca21",
+      "bytes": 16613,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/README.md",
+      "sha": "2cbc9ab7b662b854d9bee94827d6461fce0ae983",
+      "sha256": "ff2db953946e9f8fc32031e82b005f55b4a392075f5b17ea33c3271733287bae",
+      "bytes": 3052,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/REUSE_AUDIT.md",
+      "sha": "7ddb5cec7e85f2bddf4960d44299e96c6f6fa1a5",
+      "sha256": "20b673b593aed5413a924f8308ba7519578fb6c0519160da4ce8048428af670d",
+      "bytes": 13585,
+      "content_match": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/dependencies.json",
+      "sha": "733925461d652ee4f33292631c5c23391fb0965d",
+      "sha256": "f5fae82c18f16269020d9658dffc0951419a8e036b9d6318491894c53254fac0",
+      "bytes": 12103,
+      "content_match": true
+    }
+  ],
+  "changed": [
+    "CriticalEmbedding/Convergence/AUDIT.md",
+    "CriticalEmbedding/Convergence/BLUEPRINT.md",
+    "CriticalEmbedding/Convergence/BUILD_RECEIPT.md",
+    "CriticalEmbedding/Convergence/Checks/BlockBudget.lean",
+    "CriticalEmbedding/Convergence/Checks/BlockControl.lean",
+    "CriticalEmbedding/Convergence/Checks/Reuse.lean",
+    "CriticalEmbedding/Convergence/Checks/ScaleMargins.lean",
+    "CriticalEmbedding/Convergence/Checks/block-budget-independent.log",
+    "CriticalEmbedding/Convergence/Checks/block-budget.log",
+    "CriticalEmbedding/Convergence/Checks/block-control-independent.log",
+    "CriticalEmbedding/Convergence/Checks/block-control.log",
+    "CriticalEmbedding/Convergence/Checks/reuse-axioms.log",
+    "CriticalEmbedding/Convergence/Checks/scale-margins-independent.log",
+    "CriticalEmbedding/Convergence/Checks/scale-margins.log",
+    "CriticalEmbedding/Convergence/INTERFACE_CANDIDATES.md",
+    "CriticalEmbedding/Convergence/Logs/baseline-lake-build.log",
+    "CriticalEmbedding/Convergence/Logs/mathlib-cache-get.log",
+    "CriticalEmbedding/Convergence/Logs/rebased-lake-build.log",
+    "CriticalEmbedding/Convergence/PROOF_ANALYSIS.md",
+    "CriticalEmbedding/Convergence/README.md",
+    "CriticalEmbedding/Convergence/REUSE_AUDIT.md",
+    "CriticalEmbedding/Convergence/dependencies.json"
+  ],
+  "scope_verified": true
+}

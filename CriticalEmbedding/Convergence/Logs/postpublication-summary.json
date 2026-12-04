@@ -1,0 +1,35 @@
+{
+  "commit": "7c99b985a69323ae05c52f1eee903bcb1fd18e6b",
+  "checks": [
+    {
+      "file": "lake-build",
+      "exit_status": 0,
+      "elapsed_seconds": 5.435,
+      "log": "/workspace/scratch/57657d1c2f87/logs/postpublication-lake-build.log"
+    },
+    {
+      "file": "BlockControl.lean",
+      "exit_status": 0,
+      "elapsed_seconds": 0.517,
+      "log": "/workspace/scratch/57657d1c2f87/logs/postpublication-BlockControl.log"
+    },
+    {
+      "file": "ScaleMargins.lean",
+      "exit_status": 0,
+      "elapsed_seconds": 5.492,
+      "log": "/workspace/scratch/57657d1c2f87/logs/postpublication-ScaleMargins.log"
+    },
+    {
+      "file": "BlockBudget.lean",
+      "exit_status": 0,
+      "elapsed_seconds": 2.609,
+      "log": "/workspace/scratch/57657d1c2f87/logs/postpublication-BlockBudget.log"
+    },
+    {
+      "file": "Reuse.lean",
+      "exit_status": 0,
+      "elapsed_seconds": 8.263,
+      "log": "/workspace/scratch/57657d1c2f87/logs/postpublication-Reuse.log"
+    }
+  ]
+}

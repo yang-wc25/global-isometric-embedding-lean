@@ -30,6 +30,9 @@ paper remains open.
 6. [BUILD_RECEIPT.md](BUILD_RECEIPT.md) separates successful builds from unchecked
    obligations; the raw logs accompany the checks.
 
+The concrete [HANDOFF.md](HANDOFF.md) records the same-map Foundations
+consumer, the incoming-exponent boundary, and the requested freeze decisions.
+
 The machine-readable [dependencies.json](dependencies.json) refines this
 window only. It does not replace or freeze the coordinator's root DAG.
 
