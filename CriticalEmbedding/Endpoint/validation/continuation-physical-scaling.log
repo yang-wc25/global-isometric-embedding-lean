@@ -1,0 +1,112 @@
+Base 30676dd7be8eb291d098ab7e43e70dc29ea32e38
+PhysicalScaling blob c138e88e0f73c4ad28e04c978d646a26d97b0a04
+2026-12-04T20:14:39.729581+00:00 LEAN_NUM_THREADS=1 lake build CriticalEmbedding.Endpoint.PhysicalScaling
+⚠ [2102/2104] Built GlobalEmbedding.Paper.InverseDerivativeBounds (5.0s)
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2103/2104] Built Smoothing.WeightedActualInverse (2.6s)
+warning: src/Analysis/Smoothing/WeightedActualInverse.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:118:0: 'GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:119:0: 'GlobalEmbedding.Continuation.actual_inverse_slow_weighted_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2104/2104] Building CriticalEmbedding.Endpoint.PhysicalScaling (2.2s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/31d01a381da9/repo/CriticalEmbedding/Endpoint/PhysicalScaling.lean -o /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/PhysicalScaling.olean -i /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/PhysicalScaling.ilean -c /workspace/scratch/31d01a381da9/repo/.lake/build/ir/CriticalEmbedding/Endpoint/PhysicalScaling.c --setup /workspace/scratch/31d01a381da9/repo/.lake/build/ir/CriticalEmbedding/Endpoint/PhysicalScaling.setup.json --json
+error: CriticalEmbedding/Endpoint/PhysicalScaling.lean:33:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedFDeriv ?m.279 k (fun z => ?m.287 (z - c)) x
+in the target expression
+  iteratedFDeriv ℝ k (fun z => (fun y => (↑s * μ) • (native ∘ ⇑L) y) (z - c)) x =
+    (↑s * μ * (↑s)⁻¹ ^ k) • iteratedFDeriv ℝ k native ((↑s)⁻¹ • (x - c))
+
+X : Type u_1
+V : Type u_2
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+s : { r // 0 < r }
+μ : ℝ
+c : X
+native : X → V
+k : ℕ
+O : Set X
+hO : IsOpen O
+hreg : ContDiffOn ℝ (↑k) native O
+x : X
+hx : (↑s)⁻¹ • (x - c) ∈ O
+L : X ≃L[ℝ] X := slowDilation (↑s)⁻¹ ⋯
+hy : L (x - c) ∈ O
+hcomp : ContDiffAt ℝ (↑k) (native ∘ ⇑L) (x - c)
+hjet : iteratedFDeriv ℝ k (native ∘ ⇑L) (x - c) = (↑s)⁻¹ ^ k • iteratedFDeriv ℝ k native (L (x - c))
+⊢ iteratedFDeriv ℝ k (fun z => (fun y => (↑s * μ) • (native ∘ ⇑L) y) (z - c)) x =
+    (↑s * μ * (↑s)⁻¹ ^ k) • iteratedFDeriv ℝ k native ((↑s)⁻¹ • (x - c))
+Some required targets logged failures:
+- CriticalEmbedding.Endpoint.PhysicalScaling
+error: build failed
+exit 1
+Base 30676dd7be8eb291d098ab7e43e70dc29ea32e38
+PhysicalScaling blob fb6763c39edb08340dc80a04b54f3ff4e1835690
+2026-12-04T20:15:18.573785+00:00 LEAN_NUM_THREADS=1 lake build CriticalEmbedding.Endpoint.PhysicalScaling
+⚠ [2102/2104] Replayed GlobalEmbedding.Paper.InverseDerivativeBounds
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2103/2104] Replayed Smoothing.WeightedActualInverse
+warning: src/Analysis/Smoothing/WeightedActualInverse.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:118:0: 'GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:119:0: 'GlobalEmbedding.Continuation.actual_inverse_slow_weighted_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [2104/2104] Building CriticalEmbedding.Endpoint.PhysicalScaling (3.3s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/31d01a381da9/repo/CriticalEmbedding/Endpoint/PhysicalScaling.lean -o /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/PhysicalScaling.olean -i /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/PhysicalScaling.ilean -c /workspace/scratch/31d01a381da9/repo/.lake/build/ir/CriticalEmbedding/Endpoint/PhysicalScaling.c --setup /workspace/scratch/31d01a381da9/repo/.lake/build/ir/CriticalEmbedding/Endpoint/PhysicalScaling.setup.json --json
+error: CriticalEmbedding/Endpoint/PhysicalScaling.lean:24:91: unsolved goals
+X : Type u_1
+V : Type u_2
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+s : { r // 0 < r }
+μ : ℝ
+c : X
+native : X → V
+k : ℕ
+O : Set X
+hO : IsOpen O
+hreg : ContDiffOn ℝ (↑k) native O
+x : X
+hx : (↑s)⁻¹ • (x - c) ∈ O
+L : X ≃L[ℝ] X := slowDilation (↑s)⁻¹ ⋯
+hy : L (x - c) ∈ O
+hcomp : ContDiffAt ℝ (↑k) (native ∘ ⇑L) (x - c)
+hjet : iteratedFDeriv ℝ k (native ∘ ⇑L) (x - c) = (↑s)⁻¹ ^ k • iteratedFDeriv ℝ k native (L (x - c))
+⊢ (↑s * μ * (↑s)⁻¹ ^ k) • iteratedFDeriv ℝ k native (L (x - c)) =
+    (↑s * μ * (↑s)⁻¹ ^ k) • iteratedFDeriv ℝ k native ((↑s)⁻¹ • (x - c))
+Some required targets logged failures:
+- CriticalEmbedding.Endpoint.PhysicalScaling
+error: build failed
+exit 1
+Base 30676dd7be8eb291d098ab7e43e70dc29ea32e38
+PhysicalScaling blob 41aa2bfa132f071d21fac102ca30ea2e6a66a671
+2026-12-04T20:15:41.998278+00:00 LEAN_NUM_THREADS=1 lake build CriticalEmbedding.Endpoint.PhysicalScaling
+⚠ [2102/2104] Replayed GlobalEmbedding.Paper.InverseDerivativeBounds
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2103/2104] Replayed Smoothing.WeightedActualInverse
+warning: src/Analysis/Smoothing/WeightedActualInverse.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:118:0: 'GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Analysis/Smoothing/WeightedActualInverse.lean:119:0: 'GlobalEmbedding.Continuation.actual_inverse_slow_weighted_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2104/2104] Built CriticalEmbedding.Endpoint.PhysicalScaling (4.8s)
+Build completed successfully (2104 jobs).
+exit 0
+2026-12-04T20:15:50.194929+00:00 LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Endpoint/PhysicalScaling.lean
+exit 0
+2026-12-04T20:15:54.798207+00:00 LEAN_NUM_THREADS=1 lake env lean -j1 --stdin
+import CriticalEmbedding.Endpoint.PhysicalScaling
+#print axioms CriticalEmbedding.Endpoint.physicalIncrement_iteratedFDeriv
+#print axioms CriticalEmbedding.Endpoint.physicalIncrement_norm_le
+
+'CriticalEmbedding.Endpoint.physicalIncrement_iteratedFDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.physicalIncrement_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

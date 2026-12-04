@@ -1,0 +1,209 @@
+2026-12-04T20:09:50.559455+00:00
+BASE 30676dd7be8eb291d098ab7e43e70dc29ea32e38
+LEAN_NUM_THREADS=1
+Git blob c03eb77f6f92e4b53dd0ff3bd2e1f8a30b40aa82 CriticalEmbedding/Endpoint/GradeControl.lean
+Git blob 40ca83f710d3efabf3a3237b72883d08f844ffc9 CriticalEmbedding/Endpoint/SeriesEndpoint.lean
+COMMAND lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+EXIT 0
+COMMAND lake build CriticalEmbedding.Endpoint.SeriesEndpoint
+ℹ [2072/2076] Replayed CriticalEmbedding.Convergence.Checks.ScaleMargins
+info: CriticalEmbedding/Convergence/Checks/ScaleMargins.lean:69:0: 'CriticalEmbedding.Convergence.Checks.blockScaleMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2075/2126] Replayed CriticalEmbedding.Convergence.Checks.BlockBudget
+info: CriticalEmbedding/Convergence/Checks/BlockBudget.lean:104:0: 'CriticalEmbedding.Convergence.Checks.corrected_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Checks/BlockBudget.lean:105:0: 'CriticalEmbedding.Convergence.Checks.finite_prefix_quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Convergence/Checks/BlockBudget.lean:106:0: 'CriticalEmbedding.Convergence.Checks.summable_of_block_quotas' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Convergence/Checks/BlockBudget.lean:107:0: 'CriticalEmbedding.Convergence.Checks.signed_correction_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2566/2615] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2607/2615] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2608/2615] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2609/2674] Replayed CriticalEmbedding.Endpoint.GradeControl
+info: CriticalEmbedding/Endpoint/GradeControl.lean:82:0: 'CriticalEmbedding.Endpoint.observedGrade_tendsto_of_blockScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Endpoint/GradeControl.lean:83:0: 'CriticalEmbedding.Endpoint.chartControl_of_finiteBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2611/2674] Replayed CriticalEmbedding.Endpoint.HeightSeparation
+warning: CriticalEmbedding/Endpoint/HeightSeparation.lean: imports `Mathlib.Analysis.Normed.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/HeightSeparation.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/HeightSeparation.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2612/2674] Replayed GlobalEmbedding.Paper.SupportedRankSymmetricSquareSplitting
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankSymmetricSquareSplitting.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Associator` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankSymmetricSquareSplitting.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3327/3347] Replayed GlobalEmbedding.Paper.SymmetricSquareFinrank
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.RingTheory.TensorProduct.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareFinrank.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3328/3347] Replayed CriticalEmbedding.Foundations.Phase1.Interfaces
+warning: CriticalEmbedding/Foundations/Phase1/Interfaces.lean: imports `Mathlib.Analysis.InnerProductSpace.Continuous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/Interfaces.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/Interfaces.lean: imports `Mathlib.Topology.Separation.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [3329/3347] Replayed CriticalEmbedding.Endpoint.InterfaceChecks
+info: CriticalEmbedding/Endpoint/InterfaceChecks.lean:62:0: 'CriticalEmbedding.Endpoint.injective_mfderiv_of_prescribedMetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Endpoint/InterfaceChecks.lean:63:0: 'CriticalEmbedding.Endpoint.sameMap_conclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/InterfaceChecks.lean:64:0: 'CriticalEmbedding.Endpoint.exists_witness_of_isEmpty' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [3330/3347] Replayed CriticalEmbedding.Installation.Bridges
+warning: CriticalEmbedding/Installation/Bridges.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3331/3347] Replayed CriticalEmbedding.Endpoint.SequenceIdentity
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Analysis.Asymptotics.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.LinearAlgebra.Basis.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Order.Filter.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.NatInt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3344/3347] Replayed GlobalEmbedding.Offline.SmoothSeries
+warning: src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean: imports `Mathlib.Analysis.Calculus.SmoothSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean: imports `Mathlib.Analysis.Normed.Group.FunctionSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean:176:0: 'GlobalEmbedding.Offline.hasFDerivAt_tsum_on_of_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean:177:0: 'GlobalEmbedding.Offline.summable_iteratedFDerivWithin_on_of_eventually' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean:178:0: 'GlobalEmbedding.Offline.smooth_series_on_of_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/SmoothSeries.lean:179:0: 'GlobalEmbedding.Offline.smooth_series_on_of_eventual_scaled_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3345/3347] Replayed GlobalEmbedding.Offline.MetricLimit
+warning: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean: imports `Mathlib.Analysis.InnerProductSpace.Continuous` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean: imports `Mathlib.Analysis.Asymptotics.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean:157:0: 'GlobalEmbedding.Offline.inducedMetric_apply_mvfderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean:158:0: 'GlobalEmbedding.Offline.inducedMetric_tendsto_of_mvfderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean:159:0: 'GlobalEmbedding.Offline.inducedMetric_eq_of_tendsto_normalized_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean:160:0: 'GlobalEmbedding.Offline.inducedMetric_eq_of_tendsto_mvfderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean:161:0: 'GlobalEmbedding.Offline.inducedMetric_eq_of_tendsto_normalized_defect_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [3346/3347] Replayed GlobalEmbedding.Offline.ChartSeriesLimit
+warning: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:237:0: 'GlobalEmbedding.Offline.contMDiffAt_of_contDiffOn_extChartAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:238:0: 'GlobalEmbedding.Offline.tendstoUniformlyOn_fderivWithin_of_iterated_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:239:0: 'GlobalEmbedding.Offline.mvfderiv_eq_fderivWithin_extChartAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:240:0: 'GlobalEmbedding.Offline.smooth_tsum_at_and_tendsto_mvfderiv_of_eventual_chart_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:241:0: 'GlobalEmbedding.Offline.smooth_tsum_and_tendsto_mvfderiv_of_eventual_chart_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:242:0: 'GlobalEmbedding.Offline.smooth_base_add_tsum_and_tendsto_mvfderiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean:243:0: 'GlobalEmbedding.Offline.smooth_repair_series_metric_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3347/3347] Replayed CriticalEmbedding.Endpoint.SeriesEndpoint
+info: CriticalEmbedding/Endpoint/SeriesEndpoint.lean:97:0: 'CriticalEmbedding.Endpoint.physicalSeries_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3347 jobs).
+
+EXIT 0
+COMMAND lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Endpoint/GradeControl.lean
+'CriticalEmbedding.Endpoint.observedGrade_tendsto_of_blockScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.chartControl_of_finiteBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0
+COMMAND lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Endpoint/SeriesEndpoint.lean
+'CriticalEmbedding.Endpoint.physicalSeries_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0
+COMMAND lake env lean -j1 ../source/series-axioms.lean
+@CriticalEmbedding.Endpoint.physicalSeries_embedding : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [CompactSpace M] [inst_2 : ChartedSpace (CriticalEmbedding.E n) M]
+  [inst_3 : IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) (CriticalEmbedding.E n)
+      (TangentSpace (modelWithCornersSelf ℝ (CriticalEmbedding.E n))))
+  (F U : ℕ → M → CriticalEmbedding.E (CriticalEmbedding.criticalDim n)),
+  (∀ (j : ℕ) (x : M), F (j + 1) x = F j x + U j x) →
+    ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+        (modelWithCornersSelf ℝ (CriticalEmbedding.E (CriticalEmbedding.criticalDim n))) (↑⊤) (F 0) →
+      ∀ (t quota : ℕ → ℝ) (B : ℕ → Finset ℕ) (widthExponent : ℕ → ℝ),
+        widthExponent 0 = 1 / 32768 →
+          (∀ (r : ℕ), widthExponent (r + 1) = 129 / 130 * widthExponent r) →
+            0 ≤ t →
+              Summable quota →
+                (∀ (j : ℕ), ∃! r, j ∈ B r) →
+                  (∀ (r : ℕ), ∑ j ∈ B r, t j ≤ quota r) →
+                    (∀ (x : M),
+                        ∃ O,
+                          IsOpen O ∧
+                            ↑(extChartAt (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x) x ∈ O ∧
+                              (∀ (j : ℕ),
+                                  ContDiffOn ℝ (↑⊤)
+                                    (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) x).symm) O) ∧
+                                ∀ (k : ℕ),
+                                  ∃ C,
+                                    ∀ (r : ℕ),
+                                      k ≤ CriticalEmbedding.Convergence.Checks.observedGrade (widthExponent r) →
+                                        ∀ j ∈ B r,
+                                          ∀ y ∈ O,
+                                            ‖iteratedFDerivWithin ℝ k
+                                                  (U j ∘
+                                                    ↑(extChartAt (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+                                                          x).symm)
+                                                  O y‖ ≤
+                                              C * t j) →
+                      ∀ (μ : ℝ),
+                        0 < μ →
+                          ∀ (h : ℕ → ℝ),
+                            0 < h 0 →
+                              h 0 < 1 →
+                                (∀ (j : ℕ), h (j + 1) = h j ^ (65 / 32)) →
+                                  (∀ (x : M),
+                                      ∃ e,
+                                        ∀ (i k : Fin n),
+                                          ∃ C,
+                                            ∀ᶠ (j : ℕ) in Filter.atTop,
+                                              ‖((CriticalEmbedding.Installation.originalResidual g (F j) x) (e i))
+                                                    (e k)‖ ≤
+                                                μ ^ 2 * h j * C) →
+                                    ∀ {a : ℕ}
+                                      (project :
+                                        CriticalEmbedding.E (CriticalEmbedding.criticalDim n) → CriticalEmbedding.E a),
+                                      Continuous project →
+                                        ∀ (b : M → CriticalEmbedding.E a) (d : M → M → ℝ) {cb db L η : ℝ},
+                                          CriticalEmbedding.Reference.Draft.heightMargins b d cb db →
+                                            L < cb →
+                                              2 * η < db →
+                                                (∀ (x y : M),
+                                                    y ∈ connectedComponent x →
+                                                      ∀ᶠ (j : ℕ) in Filter.atTop,
+                                                        ‖project (F j x) - b x - (project (F j y) - b y)‖ ≤ L * d x y) →
+                                                  (∀ (x : M), ∀ᶠ (j : ℕ) in Filter.atTop, ‖project (F j x) - b x‖ ≤ η) →
+                                                    have P := fun x => F 0 x + ∑' (j : ℕ), U j x;
+                                                    ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+                                                        (modelWithCornersSelf ℝ
+                                                          (CriticalEmbedding.E (CriticalEmbedding.criticalDim n)))
+                                                        (↑⊤) P ∧
+                                                      Topology.IsEmbedding P ∧
+                                                        (∀ (x : M), Function.Injective ⇑(mfderiv% P x)) ∧
+                                                          GlobalEmbedding.Paper.inducedMetric P = fun x =>
+                                                            ContinuousLinearMap.toLinearMap₁₂ (g.inner x)
+'CriticalEmbedding.Endpoint.observedGrade_tendsto_of_blockScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.chartControl_of_finiteBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.physicalSeries_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0

@@ -1,0 +1,47 @@
+Fri Dec  4 20:17:08 UTC 2026
+Base 30676dd7be8eb291d098ab7e43e70dc29ea32e38
+313c1ad59e6826279e0c954f13b5868eec62abfd
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+LEAN_NUM_THREADS=1 lake build CriticalEmbedding.Endpoint.PathHeight
+⚠ [2564/2595] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2605/2643] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2607/2643] Replayed CriticalEmbedding.Endpoint.HeightSeparation
+warning: CriticalEmbedding/Endpoint/HeightSeparation.lean: imports `Mathlib.Analysis.Normed.Group.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/HeightSeparation.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/HeightSeparation.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2899/2899] Built CriticalEmbedding.Endpoint.PathHeight (8.9s)
+warning: CriticalEmbedding/Endpoint/PathHeight.lean: imports `Mathlib.Geometry.Manifold.Riemannian.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/PathHeight.lean: imports `Mathlib.Topology.Connected.Clopen` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2899 jobs).
+exit 0
+LEAN_NUM_THREADS=1 lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Endpoint/PathHeight.lean
+exit 0
+LEAN_NUM_THREADS=1 lake env lean -j1 --stdin
+import CriticalEmbedding.Endpoint.PathHeight
+#print axioms CriticalEmbedding.Endpoint.edist_le_mul_riemannianEDist
+#print axioms CriticalEmbedding.Endpoint.riemannianEDist_ne_top_of_mem_component
+#print axioms CriticalEmbedding.Endpoint.norm_sub_le_of_height_derivative
+#print axioms CriticalEmbedding.Endpoint.projectedIncrement_chord_of_derivative
+#print axioms CriticalEmbedding.Endpoint.injective_of_projectedHeight_derivative
+#print axioms CriticalEmbedding.Endpoint.injective_of_height_for_metric
+'CriticalEmbedding.Endpoint.edist_le_mul_riemannianEDist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.riemannianEDist_ne_top_of_mem_component' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.norm_sub_le_of_height_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.projectedIncrement_chord_of_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.injective_of_projectedHeight_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.injective_of_height_for_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

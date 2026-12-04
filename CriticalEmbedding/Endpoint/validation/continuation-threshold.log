@@ -1,0 +1,67 @@
+2026-12-04T20:22:14.378866+00:00
+BASE 30676dd7be8eb291d098ab7e43e70dc29ea32e38
+MANUSCRIPT 60a95780c6dbbfca98a43b67b6837965cf17ff1d
+LEAN_NUM_THREADS=1
+COMMAND git hash-object CriticalEmbedding/Endpoint/UniformThreshold.lean
+3037a6df59f0cbf0ae98365dfe75be6b2d4106ab
+EXIT 0
+COMMAND lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT 0
+COMMAND lake build CriticalEmbedding.Endpoint.UniformThreshold
+⚠ [1993/1995] Replayed CriticalEmbedding.Endpoint.LogarithmicChecks
+warning: CriticalEmbedding/Endpoint/LogarithmicChecks.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/LogarithmicChecks.lean: imports `Mathlib.Algebra.Order.Floor.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/LogarithmicChecks.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/LogarithmicChecks.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/LogarithmicChecks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Endpoint/LogarithmicChecks.lean:107:0: 'CriticalEmbedding.Endpoint.pencilTestDimension_le_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/LogarithmicChecks.lean:108:0: 'CriticalEmbedding.Endpoint.pencilTestDimension_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/LogarithmicChecks.lean:109:0: 'CriticalEmbedding.Endpoint.pencilTestDimension_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/LogarithmicChecks.lean:110:0: 'CriticalEmbedding.Endpoint.sqrtLossBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/LogarithmicChecks.lean:111:0: 'CriticalEmbedding.Endpoint.schurBudget_of_corankBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1994/1995] Replayed CriticalEmbedding.Stress.Phase1.DimensionChecks
+info: CriticalEmbedding/Stress/Phase1/DimensionChecks.lean:67:0: 'CriticalEmbedding.Stress.Phase1.stressDimensionBounds_of_forty_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/DimensionChecks.lean:68:0: 'CriticalEmbedding.Stress.Phase1.secondMarkMargin_of_sixty_le' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/DimensionChecks.lean:69:0: 'CriticalEmbedding.Stress.Phase1.relativeDeletionRange' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/DimensionChecks.lean:70:0: 'CriticalEmbedding.Stress.Phase1.ambientDeletionRange' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/DimensionChecks.lean:71:0: 'CriticalEmbedding.Stress.Phase1.stableCancellationDimension' depends on axioms: [propext, Quot.sound]
+ℹ [1995/1995] Replayed CriticalEmbedding.Endpoint.UniformThreshold
+info: CriticalEmbedding/Endpoint/UniformThreshold.lean:294:0: 'CriticalEmbedding.Endpoint.dyadicPlaneInventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/UniformThreshold.lean:295:0: 'CriticalEmbedding.Endpoint.templateSlots_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/UniformThreshold.lean:296:0: 'CriticalEmbedding.Endpoint.graphSlots_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/UniformThreshold.lean:297:0: 'CriticalEmbedding.Endpoint.largePrimeUnionFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/UniformThreshold.lean:298:0: 'CriticalEmbedding.Endpoint.smallPrimeUnionFees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/UniformThreshold.lean:299:0: 'CriticalEmbedding.Endpoint.stallCharge_of_sqrtBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Endpoint/UniformThreshold.lean:300:0: 'CriticalEmbedding.Endpoint.pencilExclusionMargins_of_budgets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Endpoint/UniformThreshold.lean:301:0: 'CriticalEmbedding.Endpoint.arithmeticOnTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1995 jobs).
+EXIT 0
+COMMAND lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Endpoint/UniformThreshold.lean
+'CriticalEmbedding.Endpoint.dyadicPlaneInventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.templateSlots_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.graphSlots_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.largePrimeUnionFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.smallPrimeUnionFees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.stallCharge_of_sqrtBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilExclusionMargins_of_budgets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.arithmeticOnTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0
+COMMAND lake env lean -j1 -DwarningAsError=true /workspace/scratch/31d01a381da9/source/probe/UniformThresholdAxioms.lean
+'CriticalEmbedding.Endpoint.largePrimeUnionFee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.smallPrimeUnionFees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.dyadicPlaneInventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.templateSlots_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.graphSlots_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.stallCharge_of_sqrtBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.pencilExclusionMargins_of_budgets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.arithmeticOnTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT 0

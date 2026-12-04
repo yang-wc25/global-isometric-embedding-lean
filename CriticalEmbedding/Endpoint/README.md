@@ -1,4 +1,18 @@
-# Endpoint: phase-one interfaces and verification
+# Endpoint proofs and verification
+
+## Current proof continuation
+
+[CONTINUATION.md](CONTINUATION.md) records the actual physical-series proof
+continuation, its exact scope, the newly proved uniform arithmetic inventory,
+and the remaining construction inputs. `SeriesEndpoint`, `PhysicalSeries` and
+`DerivativeSeries` now prove smoothness, global embedding and the exact original
+metric for the same explicit sum in the critical target. Their actual-sequence
+inputs are still geometric construction obligations; no unconditional theorem
+of type `PrescribedMetricTarget` is claimed. `ContinuationChecks.lean` audits
+the individually proved declarations without changing the public entry.
+
+The record below describes the already published first packet and its historical
+validation. It is retained rather than restarted as a new inventory.
 
 This directory belongs to window 10. The paper is fixed at commit
 `60a95780c6dbbfca98a43b67b6837965cf17ff1d`, TeX blob

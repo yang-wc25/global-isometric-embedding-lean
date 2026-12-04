@@ -1,0 +1,744 @@
+{
+  "checkpoint": "Endpoint continuation 1",
+  "publication_parent": "b35920652df7a16868f84d9b1f358a2be19795d9",
+  "created_utc": "2026-12-04T20:35:10.180494+00:00",
+  "main_theorem_proved": false,
+  "public_dag_frozen": false,
+  "audited_theorem_count": 57,
+  "sources": [
+    {
+      "path": "CriticalEmbedding/Endpoint/AxiomChecks.lean",
+      "blob": "4c128dae9446d11e5b6c679cac0c9bf30e44e405",
+      "sha256": "8e975af565e4783e4e39a8ba4ccd2eee5da4efeeb5c580428994addf7d444445",
+      "public_theorems": []
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/DimensionChecks.lean",
+      "blob": "77046c1bfda42e591d2167e4bc75540dabf090f6",
+      "sha256": "351ab40037f1a4cef81b4a1bde3c4887d90f9050aca4cdff260798fdda3e3834",
+      "public_theorems": [
+        "fourPointCharge",
+        "simultaneousCubicCharge",
+        "restrictedSchurCharge_of_budget",
+        "fullSchurCharge_of_budget",
+        "dyadicPencilBudget",
+        "pencilDimensionBound_fits",
+        "pencilDimensionBound_small",
+        "jointSchurBudget",
+        "onTail_forall_mem"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/LogarithmicChecks.lean",
+      "blob": "1b056680493ff93566ad9e30688c4f8e54174e0e",
+      "sha256": "7e550a713ffabec90b4cebd497de328a8e69f9a9577156fd50d9acbcc02d555d",
+      "public_theorems": [
+        "pencilTestDimension_le_dyadic",
+        "pencilTestDimension_fits",
+        "pencilTestDimension_small",
+        "sqrtLossBudget",
+        "schurBudget_of_corankBound"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/InterfaceChecks.lean",
+      "blob": "b18fc14f80b22a5c6dcf313902841f8f429b8166",
+      "sha256": "c1a9a41664000692380778b01ed41942b08cffa2b8bf6fcd23dbd5cd4c9b6d1c",
+      "public_theorems": [
+        "injective_mfderiv_of_prescribedMetric",
+        "sameMap_conclusion",
+        "exists_witness_of_isEmpty"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/HeightSeparation.lean",
+      "blob": "e8fc726e3de76a1de2600605d4f94672d2f0001c",
+      "sha256": "2c89837afb66c70a3e61835522d67808f63cda1b75fc1f0fad4cbef95f893822",
+      "public_theorems": [
+        "perturbedHeightBounds",
+        "injective_of_projectedHeight"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/SequenceIdentity.lean",
+      "blob": "64182670f359bcb75a716eb4cc282d8a99ac1cb5",
+      "sha256": "392a6ac12b962d4bf4b960d969f355bf6f71f125e37b6e7c6b199d274684ab88",
+      "public_theorems": [
+        "actualIterate_eq_partialSum",
+        "actualIterate_tendsto_series",
+        "physicalDefectScale_tendsto_zero",
+        "amplitude_of_power_recurrence",
+        "originalResidual_eq_smul_normalized",
+        "norm_normalizedPhysicalResidual_apply_le",
+        "originalResidual_bound_of_basis",
+        "originalDefect_eq_scaled_partialSum",
+        "gram_sub_metric_tendsto_zero_of_physical_defect"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/GradeControl.lean",
+      "blob": "c03eb77f6f92e4b53dd0ff3bd2e1f8a30b40aa82",
+      "sha256": "92b7f7bb2ecc351bc0074788f96c53e03c70c2b6767460221f266b16fa0e9af6",
+      "public_theorems": [
+        "observedGrade_tendsto_of_blockScale",
+        "chartControl_of_finiteBlocks"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/SeriesEndpoint.lean",
+      "blob": "40ca83f710d3efabf3a3237b72883d08f844ffc9",
+      "sha256": "7bae37784e240aa4cce84c05246dc09b121e0a4da84c27bae649bae2dd895e7c",
+      "public_theorems": [
+        "physicalSeries_embedding"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/IncrementBudgets.lean",
+      "blob": "bd8b75038d9976309301e4ed92c298313f2951fc",
+      "sha256": "dea79d6ae1405e6903c26db7e9fcf138275c8b543c7f5890977f017a9fd9fefa",
+      "public_theorems": [
+        "norm_sub_initial_le_sum_increments",
+        "finiteHeightBudgets",
+        "prefixBudget_of_summable",
+        "physicalHeightBudgets"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PhysicalSeries.lean",
+      "blob": "6611aa233539dfa9e5df3c43ca751d69d1097021",
+      "sha256": "9eea38fa6d984ab411036f37a73be27fd6923b1931a0b7663f2d077ef996a755",
+      "public_theorems": [
+        "physicalSeries_embedding_of_increment_budgets"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PhysicalScaling.lean",
+      "blob": "41aa2bfa132f071d21fac102ca30ea2e6a66a671",
+      "sha256": "a90a2c546631c0bf21be5f15e067064179f0cf50a39462a6f6c36e7af1d22a60",
+      "public_theorems": [
+        "physicalIncrement_iteratedFDeriv",
+        "physicalIncrement_norm_le"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PathHeight.lean",
+      "blob": "313c1ad59e6826279e0c954f13b5868eec62abfd",
+      "sha256": "2ad9d1c91ff47c370f0ab85cc4022bdced21b8b8e7c7c871e2f7aed2ba253cbd",
+      "public_theorems": [
+        "edist_le_mul_riemannianEDist",
+        "riemannianEDist_ne_top_of_mem_component",
+        "norm_sub_le_of_height_derivative",
+        "projectedIncrement_chord_of_derivative",
+        "injective_of_projectedHeight_derivative",
+        "injective_of_height_for_metric"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/DerivativeSeries.lean",
+      "blob": "71131db65c6c65e4e9cd036c8ba29b724170cd19",
+      "sha256": "5f708b0c8f58d1ab5bf8923ad3a8e35ccb4017ce9596b70850adfacfcb661301",
+      "public_theorems": [
+        "contMDiff_of_chart_buffers",
+        "physicalSeries_embedding_of_derivative_budgets"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/InstalledHeight.lean",
+      "blob": "86ebe50d18a3f3bc2428e261831b6f946930dae8",
+      "sha256": "4a020e2199f9702021f291e1648ce77bb3c1fc41c9f99ecc8256abbb507f9294",
+      "public_theorems": [
+        "heightMargins_of_perturbation",
+        "heightMargins_after_physical_prefix"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/UniformThreshold.lean",
+      "blob": "3037a6df59f0cbf0ae98365dfe75be6b2d4106ab",
+      "sha256": "c25a940da25f5347051da5e991ab1ca2aa9aadc3de27cd9fac654893f88a67cc",
+      "public_theorems": [
+        "largePrimeUnionFee",
+        "smallPrimeUnionFees",
+        "dyadicPlaneInventory",
+        "templateSlots_le",
+        "graphSlots_fit",
+        "stallCharge_of_sqrtBudget",
+        "pencilExclusionMargins_of_budgets",
+        "arithmeticOnTail"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ReferenceInstallationBridge.lean",
+      "blob": "3395d18eb330e4876af42c5e61073963ab97092e",
+      "sha256": "156b771f9be9c9fd77da2f0b449125bee2ed753ca914f05fa2f613c207602191",
+      "public_theorems": [
+        "exists_heightMargins_before_finite_installation"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ContinuationChecks.lean",
+      "blob": "6a7ff9effa1968bc77897f6ebd486a2dd3724a5f",
+      "sha256": "43a8e124d982fafec38eeec7ca65362d1f02227a8476253e1bc1d23cce047532",
+      "public_theorems": []
+    }
+  ],
+  "axioms": {
+    "CriticalEmbedding.Endpoint.injective_mfderiv_of_prescribedMetric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.sameMap_conclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_witness_of_isEmpty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.pencilTestDimension_le_dyadic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.pencilTestDimension_fits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.pencilTestDimension_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.sqrtLossBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.schurBudget_of_corankBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.norm_sub_initial_le_sum_increments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.finiteHeightBudgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.prefixBudget_of_summable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalHeightBudgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.fourPointCharge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.simultaneousCubicCharge": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.restrictedSchurCharge_of_budget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.fullSchurCharge_of_budget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.dyadicPencilBudget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.pencilDimensionBound_fits": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.pencilDimensionBound_small": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.jointSchurBudget": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.onTail_forall_mem": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.observedGrade_tendsto_of_blockScale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.chartControl_of_finiteBlocks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalSeries_embedding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalSeries_embedding_of_increment_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.contMDiff_of_chart_buffers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalSeries_embedding_of_derivative_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.heightMargins_of_perturbation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.heightMargins_after_physical_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.dyadicPlaneInventory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.templateSlots_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.graphSlots_fit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.largePrimeUnionFee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.smallPrimeUnionFees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.stallCharge_of_sqrtBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.pencilExclusionMargins_of_budgets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.arithmeticOnTail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.exists_heightMargins_before_finite_installation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.perturbedHeightBounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.injective_of_projectedHeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.actualIterate_eq_partialSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.actualIterate_tendsto_series": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalDefectScale_tendsto_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.amplitude_of_power_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.originalResidual_eq_smul_normalized": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.norm_normalizedPhysicalResidual_apply_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.originalResidual_bound_of_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.originalDefect_eq_scaled_partialSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.gram_sub_metric_tendsto_zero_of_physical_defect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalIncrement_iteratedFDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.physicalIncrement_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.edist_le_mul_riemannianEDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.riemannianEDist_ne_top_of_mem_component": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.norm_sub_le_of_height_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.projectedIncrement_chord_of_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.injective_of_projectedHeight_derivative": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Endpoint.injective_of_height_for_metric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "artifacts": [
+    {
+      "path": "CriticalEmbedding/Endpoint/README.md",
+      "blob": "0dae8d72f8c06fc63a713d432f2e5932d420a221",
+      "sha256": "1c696760de16b64fff73cca8530e02ff4bc835ef99905fd2e36515aee8d585f2",
+      "bytes": 6537
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/AUDIT.md",
+      "blob": "62844c43d5cfd5723b9ee9439035abeee233cba6",
+      "sha256": "96025b40c4d1c92a548d858ea3de15c092a5174eea8585dc5dff54373cfd666e",
+      "bytes": 21342
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/CONTINUATION.md",
+      "blob": "fc6a41187e6c29da892315913e9a76ad4bdad34d",
+      "sha256": "a54eb64ea3935ca3a8439a9a0eab407703305773becc1be136547d448ae22c28",
+      "bytes": 15003
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/HeightSeparation.lean",
+      "blob": "e8fc726e3de76a1de2600605d4f94672d2f0001c",
+      "sha256": "2c89837afb66c70a3e61835522d67808f63cda1b75fc1f0fad4cbef95f893822",
+      "bytes": 3326
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/SequenceIdentity.lean",
+      "blob": "64182670f359bcb75a716eb4cc282d8a99ac1cb5",
+      "sha256": "392a6ac12b962d4bf4b960d969f355bf6f71f125e37b6e7c6b199d274684ab88",
+      "bytes": 10239
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/GradeControl.lean",
+      "blob": "c03eb77f6f92e4b53dd0ff3bd2e1f8a30b40aa82",
+      "sha256": "92b7f7bb2ecc351bc0074788f96c53e03c70c2b6767460221f266b16fa0e9af6",
+      "bytes": 4031
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/SeriesEndpoint.lean",
+      "blob": "40ca83f710d3efabf3a3237b72883d08f844ffc9",
+      "sha256": "7bae37784e240aa4cce84c05246dc09b121e0a4da84c27bae649bae2dd895e7c",
+      "bytes": 5218
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/IncrementBudgets.lean",
+      "blob": "bd8b75038d9976309301e4ed92c298313f2951fc",
+      "sha256": "dea79d6ae1405e6903c26db7e9fcf138275c8b543c7f5890977f017a9fd9fefa",
+      "bytes": 5486
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PhysicalSeries.lean",
+      "blob": "6611aa233539dfa9e5df3c43ca751d69d1097021",
+      "sha256": "9eea38fa6d984ab411036f37a73be27fd6923b1931a0b7663f2d077ef996a755",
+      "bytes": 4093
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PhysicalScaling.lean",
+      "blob": "41aa2bfa132f071d21fac102ca30ea2e6a66a671",
+      "sha256": "a90a2c546631c0bf21be5f15e067064179f0cf50a39462a6f6c36e7af1d22a60",
+      "bytes": 3084
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/PathHeight.lean",
+      "blob": "313c1ad59e6826279e0c954f13b5868eec62abfd",
+      "sha256": "2ad9d1c91ff47c370f0ab85cc4022bdced21b8b8e7c7c871e2f7aed2ba253cbd",
+      "bytes": 8528
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/DerivativeSeries.lean",
+      "blob": "71131db65c6c65e4e9cd036c8ba29b724170cd19",
+      "sha256": "5f708b0c8f58d1ab5bf8923ad3a8e35ccb4017ce9596b70850adfacfcb661301",
+      "bytes": 6345
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/InstalledHeight.lean",
+      "blob": "86ebe50d18a3f3bc2428e261831b6f946930dae8",
+      "sha256": "4a020e2199f9702021f291e1648ce77bb3c1fc41c9f99ecc8256abbb507f9294",
+      "bytes": 2902
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/UniformThreshold.lean",
+      "blob": "3037a6df59f0cbf0ae98365dfe75be6b2d4106ab",
+      "sha256": "c25a940da25f5347051da5e991ab1ca2aa9aadc3de27cd9fac654893f88a67cc",
+      "bytes": 14438
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ReferenceInstallationBridge.lean",
+      "blob": "3395d18eb330e4876af42c5e61073963ab97092e",
+      "sha256": "156b771f9be9c9fd77da2f0b449125bee2ed753ca914f05fa2f613c207602191",
+      "bytes": 4240
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/ContinuationChecks.lean",
+      "blob": "6a7ff9effa1968bc77897f6ebd486a2dd3724a5f",
+      "sha256": "43a8e124d982fafec38eeec7ca65362d1f02227a8476253e1bc1d23cce047532",
+      "bytes": 4648
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-height-build.log",
+      "blob": "1afd3a056f417e0e6c4a3b4ed50bd5c1afef5c05",
+      "sha256": "f8005d99e4b08b5cb7e1df7da049f9e6d5b1b15bc1c0849c4fc34f110284c95a",
+      "bytes": 3319
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-height-verified.log",
+      "blob": "d09a2eb97c6c68fd9b49ab3629c63dadfbe2e7eb",
+      "sha256": "8e9616dac2655f01c2c8a550059bcf9f79f809d96d1f32581fa01626c39241a1",
+      "bytes": 3506
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-sequence.log",
+      "blob": "eaa6ace7213e50f792f236861270624911f40b35",
+      "sha256": "a6ab48a46d341c24f9fdbf96c456aa9db71bbf95fd094926cc31b8da9f7ec48f",
+      "bytes": 12851
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-series.log",
+      "blob": "aee8385606b402f05c3fdfac45b85460f18c0b04",
+      "sha256": "6e1c8c3825084d92c7b1e4ea3ca3039191bea9538accb82e9bd58f546e6ed3ef",
+      "bytes": 21542
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-increment.log",
+      "blob": "7bab5a4f71a7789879c37af6ad31dd3e0e154555",
+      "sha256": "060945801de56c6dcc539252a53d452ad22b4a3244cc7f42e92f642dce4f2ada",
+      "bytes": 20185
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-path-cache.log",
+      "blob": "8cf99e55ec09431a5b3e55f291dfa63dfad02863",
+      "sha256": "71568e29543cfb5153d638148410dbf9efd49617d90d98020e6f39b66dad46b9",
+      "bytes": 2594
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-physical-scaling.log",
+      "blob": "6d7f1595f2f49b08d80dc8dfc18943655fa70162",
+      "sha256": "26624eee14b9d7e20b7e8f5d377e62d35b464f4005c0a8df00ba3e07bda2e295",
+      "bytes": 10431
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-pathheight-attempt1.log",
+      "blob": "1222bbd9675a4ef0cc3c4945ec4f8b374ee27763",
+      "sha256": "2a31c6c45a157ef305a40e0646ee6a2e8d7edf8f6fb088787cbe06ec69df247f",
+      "bytes": 7918
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-pathheight-attempt2.log",
+      "blob": "63d6c01ff10e62894f65eae8678fa2b9c05a5cd0",
+      "sha256": "cd9fbc1e5b9cba9a0346f19d91b2bc6e4ca4d3cb3cc775828ed190537984b0f5",
+      "bytes": 4135
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-pathheight-verified.log",
+      "blob": "deff4d412805ad2e638462ff45459d92efe8e885",
+      "sha256": "af008374f2adeff1628ad98a2412ea1e8191809b6eadd209fe4780c8b67565d1",
+      "bytes": 4870
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-derivative-series.log",
+      "blob": "6f0d439df8b35da3c2a5358039fa8825bab96d9b",
+      "sha256": "41c88e9957d7136bb7973e6c5c39ede0bacec4cf5cdf9abcb0fd93fa27b4fed5",
+      "bytes": 49196
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-threshold.log",
+      "blob": "ad5e18c0506a77e50372fb49288f25c956c8f82a",
+      "sha256": "c1d82f596fd3f6659f457bf7ff9f03f4f70538e19d428cc275a6f9e159b5330a",
+      "bytes": 6942
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-chart-cache.log",
+      "blob": "1532bea3131f4f0865d1eca4cfcc56af7d513c41",
+      "sha256": "ae95280b3825c48162854fe4e98d2dc3a86575896a660d3789c1441278cbcf4a",
+      "bytes": 681
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-reference-installation-verified.log",
+      "blob": "49b2a7dceb7183474d67f519161bc22dcf4eb622",
+      "sha256": "fb5a36388c3b7357191eb61a450dae9fef815ef1c70f67e309bcb5f603294d0b",
+      "bytes": 1330
+    },
+    {
+      "path": "CriticalEmbedding/Endpoint/validation/continuation-checkpoint-build.log",
+      "blob": "07d6f978621b0675ef23990e734b6af76b229c25",
+      "sha256": "bbcce40dbde2cd58935abc79fcebada9261c0d50465cfc7a7205042b021e8a7d",
+      "bytes": 91573
+    }
+  ],
+  "runtime": {
+    "base": "e795b53505781db33b82360221816394f35036cc",
+    "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "paper_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "packages": [
+      {
+        "name": "globalEmbedding",
+        "head": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+        "tracked_changes": ""
+      },
+      {
+        "name": "mathlib",
+        "head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "tracked_changes": ""
+      },
+      {
+        "name": "plausible",
+        "head": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+        "tracked_changes": ""
+      },
+      {
+        "name": "LeanSearchClient",
+        "head": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+        "tracked_changes": ""
+      },
+      {
+        "name": "importGraph",
+        "head": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+        "tracked_changes": ""
+      },
+      {
+        "name": "proofwidgets",
+        "head": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+        "tracked_changes": ""
+      },
+      {
+        "name": "aesop",
+        "head": "4a174c490d8707121c4a9290800489f105d85e07",
+        "tracked_changes": ""
+      },
+      {
+        "name": "Qq",
+        "head": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+        "tracked_changes": ""
+      },
+      {
+        "name": "batteries",
+        "head": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+        "tracked_changes": ""
+      },
+      {
+        "name": "Cli",
+        "head": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+        "tracked_changes": ""
+      }
+    ],
+    "public_files": [
+      {
+        "path": "lake-manifest.json",
+        "blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+      },
+      {
+        "path": "lakefile.lean",
+        "blob": "2828c4903efb104bdf07630ebc7ebe733de92d07"
+      },
+      {
+        "path": "lean-toolchain",
+        "blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+      },
+      {
+        "path": "CriticalEmbedding.lean",
+        "blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+      },
+      {
+        "path": "dag.json",
+        "blob": "8e91636437cb07cc7a0418b9979b5af2b3388e3d"
+      },
+      {
+        "path": "COORDINATION.md",
+        "blob": "f879eaa84dcbc7a918a39ca8a3a6b939438d805e"
+      },
+      {
+        "path": "COORDINATOR_REVIEW.md",
+        "blob": "a353d08e47f144bcb2030b1695f248919b04e908"
+      }
+    ]
+  },
+  "source_scan": "No sorry, admit, sorryAx or custom axiom/constant declaration in the named Lean sources.",
+  "validated_base": "e795b53505781db33b82360221816394f35036cc",
+  "sync_after_validation": {
+    "base": "b35920652df7a16868f84d9b1f358a2be19795d9",
+    "fetched_and_blob_verified_files": 72,
+    "scope": "New Convergence modules and its private dependencies.json only; no changed module in the checked Endpoint import closure."
+  }
+}

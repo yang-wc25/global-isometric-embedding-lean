@@ -1,5 +1,19 @@
 # 窗口 10 独立审查
 
+## 续接复核，物理序列和高度余量
+
+固定论文 3295–3316、3353–3355、3485、3662–3715 要求沿同一列物理位置更新。`SequenceIdentity.lean` 的九条引理由实际递推给出函数等式 `F j = F 0 + ∑ i < j, U i`，故该等式可用于微分。归一化张量从 `Installation.originalResidual g (F j)` 定义。给定点的有限基可逐点选择，每个基分量可有自己的常数和生效时间；有限求和给同点任意两个切向量的界。`SeriesEndpoint.lean` 以此调用固定依赖 `GlobalEmbedding.Offline.smooth_repair_series_metric_limit`，显式和 `P x = F 0 x + ∑' j, U j x` 同时给出四个结论。`PhysicalScaling.lean` 复用 `GlobalEmbedding.Continuation.iteratedFDeriv_slowDilation`，对一个实际增量在单张图内得到所有阶的精确系数 `(s*μ)*(s⁻¹)^k`。两次独立导入的公理清单分别是九条和两条，全部为 `propext`、`Classical.choice`、`Quot.sound`。源码和回执见 [物理序列](SequenceIdentity.lean)、[序列日志](validation/continuation-sequence.log)、[尺度变换](PhysicalScaling.lean) 和 [尺度日志](validation/continuation-physical-scaling.log)。
+
+窗口 2 的主干更新 `63c2e913` 已给出初始高度余量的生产器。`CriticalEmbedding.Reference.exists_heightMargins_of_injective_immersion` 的输入为紧 Hausdorff 光滑源、一个明确选定的光滑辅助度量，以及同一 `b : M → E a` 的 C¹、全域单射与逐点微分单射。结论在该度量的 `RiemannianBundle` 下给 `∃ cb db, heightMargins b (fun x y ↦ (riemannianEDist … x y).toReal) cb db`。证明在同分量对上取统一的局部弦界，在不同分量对构成的紧集上取正下界。若后一个集合为空，源码取 `db = 1`。此分支包括空源及单一分量。`exists_scaled_vertical_heightMargins` 还处理 `n ≥ 7` 时正倍缩放与等距坐标包含。核对条目见 [HeightCharts](../Reference/HeightCharts.lean) 和[窗口 2 的公理回执](../Reference/logs/continuation/height-charts-axioms.log)。
+
+`ReferenceInstallationBridge.lean` 现直接导入窗口 2 的 `HeightCharts` 与 `HeightPathControl`。其 `exists_heightMargins_before_finite_installation`（源码 blob `3395d18eb330e4876af42c5e61073963ab97092e`）先为给定高度 b 取得 cb、db，再量化目标维数、线性投影和实际有限安装史。起点只需满足投影等于 b；在 K 个实际步骤后，两项剩余余量为 cb−L 与 db−2η。每个导数和位移条件只对 j<K 的步骤提出。见[安装前后的余量](ReferenceInstallationBridge.lean)和[导入产物核验](validation/continuation-reference-installation-verified.log)。
+
+窗口 2 与本窗口曾并行证明从导数到分量内弦界，以及从逐步扰动到保留高度余量的结论。`Reference.HeightPathControl` 接受在所选辅助度量下的导数算子范数界。`Endpoint.PathHeight` 的接口接受每个切向量的扩展范数界，`projectedIncrement_chord_of_derivative` 再乘同一投影的算子范数。二者在有限内蕴距离情形给出同一个乘法界。本窗口在 `L = 0` 时先由距离有限选光滑路，再证明两端间距为零。`Reference.HeightStability` 对任意连续读出和逐点收敛的整列映射给出保留余量。本窗口的 `PhysicalSeries` 直接使用物理递推、同一线性投影和逐前缀费用。两组路径的重叠不构成两项不同的上游建设成果。见[窗口 2 的路径界](../Reference/HeightPathControl.lean)、[窗口 2 的高度稳定性](../Reference/HeightStability.lean)、[物理投影路径界](PathHeight.lean) 和[本窗口路径回执](validation/continuation-pathheight-verified.log)。
+
+扰动预算须与同一参照高度、同一辅助度量的 `cb, db` 比较。可以在取得已安装高度余量后选取预算，也可以先给原始高度预留预算，再用安装阶段的实际变化证明已安装高度的剩余余量。后续级数的零号映射为已安装映射，费用从其第一个修正开始。本窗口曾考虑过在完整 F₀ 已固定后量化所有 ρ 的候选接口，独立审查后已撤回。若要求针对每个任意小的 ρ 构造总 C¹ 改变量为 O(ρ) 的精确修正，预先锁定同一完整 F₀、g 及统一的物理范数常数会使各精确修正的微分趋于 dF₀，从而由 Gram 连续性推出 γ(F₀)=g。TeX 3333–3351 明许按已经定价的 h₀ 再选择原始安装图。保留先行固定的原始高度及其余量，让该预算下产出的完整 F₀ 与实际修正序列共同出现，才能保留这个顺序。初始高度、物理修正操作和共同缓冲图估计仍须在任意符合条件的非空源及任意原始 `g` 上实际构造。条件终端引理都保留了这些输入。
+
+## 初次阶段一审查
+
 初查基线为目标库 `9e552c4e2f5ce7e4877f6bc88ef2c4cb6c6aa7ed`，发布前复核与构建使用同步主干 `88a480c880f0e77c33557b1231b2a0d4f98f9d0a` 加本窗口文件。论文固定 commit `60a95780c6dbbfca98a43b67b6837965cf17ff1d`，`papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex` 的 Git blob 为 `c823daa54a9eac94ac2c2fc5926082c84ab415ab`。下列 TeX 行号均指这一版本。项目 `dag.json` 的 `frozen` 为 `false`。
 
 ## 主命题与非空性

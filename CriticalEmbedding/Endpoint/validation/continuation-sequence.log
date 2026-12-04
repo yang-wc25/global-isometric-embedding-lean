@@ -1,0 +1,114 @@
+Base 30676dd7be8eb291d098ab7e43e70dc29ea32e38
+SequenceIdentity blob 4d341788750fe9d589864d56802680cb9da2c772
+2026-12-04T20:06:24.901763+00:00 LEAN_NUM_THREADS=1 lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+2026-12-04T20:06:24.939770+00:00 LEAN_NUM_THREADS=1 lake build CriticalEmbedding.Endpoint.SequenceIdentity
+⚠ [2565/2610] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2610] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2609/2610] Built CriticalEmbedding.Installation.Bridges (3.1s)
+warning: CriticalEmbedding/Installation/Bridges.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✖ [2610/2610] Building CriticalEmbedding.Endpoint.SequenceIdentity (3.0s)
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Analysis.Asymptotics.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.LinearAlgebra.Basis.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Order.Filter.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.NatInt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/31d01a381da9/repo/CriticalEmbedding/Endpoint/SequenceIdentity.lean -o /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/SequenceIdentity.olean -i /workspace/scratch/31d01a381da9/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/SequenceIdentity.ilean -c /workspace/scratch/31d01a381da9/repo/.lake/build/ir/CriticalEmbedding/Endpoint/SequenceIdentity.c --setup /workspace/scratch/31d01a381da9/repo/.lake/build/ir/CriticalEmbedding/Endpoint/SequenceIdentity.setup.json --json
+error: CriticalEmbedding/Endpoint/SequenceIdentity.lean:84:60: unsolved goals
+n : ℕ
+M : Type u_1
+inst✝² : TopologicalSpace M
+inst✝¹ : ChartedSpace (E n) M
+inst✝ : IsManifold 𝓘(ℝ, E n) ∞ M
+g : ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n))
+P : M → E (criticalDim n)
+μ a : ℝ
+hμ : 0 < μ
+ha : 0 < a
+x : M
+hw : μ ^ 2 * a ≠ 0
+⊢ Installation.originalResidual g P x = (μ ^ 2 * a * (a⁻¹ * (μ ^ 2)⁻¹)) • Installation.originalResidual g P x
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean:86:47: This simp argument is unused:
+  mul_inv_cancel₀ hw
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normalizedPhysicalResidual, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: CriticalEmbedding/Endpoint/SequenceIdentity.lean:182:4: Type mismatch: After simplification, term
+  congrArg (fun B => (B v) w) (hphys j x)
+ has type
+  @Eq ℝ (((ContinuousLinearMap.toLinearMap₁₂ (g.inner x)) v) w - ((GlobalEmbedding.Paper.inducedMetric (F j) x) v) w)
+    (μ ^ 2 * h j * ((D j x) v) w)
+but is expected to have type
+  @Eq ℝ (((g.inner x) v) w - ((GlobalEmbedding.Paper.inducedMetric (F j) x) v) w) (μ ^ 2 * h j * ((D j x) v) w)
+Some required targets logged failures:
+- CriticalEmbedding.Endpoint.SequenceIdentity
+error: build failed
+exit 1
+Base 30676dd7be8eb291d098ab7e43e70dc29ea32e38
+SequenceIdentity blob 64182670f359bcb75a716eb4cc282d8a99ac1cb5
+2026-12-04T20:06:59.266523+00:00 LEAN_NUM_THREADS=1 lake build CriticalEmbedding.Endpoint.SequenceIdentity
+⚠ [2565/2610] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2610] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2607/2610] Replayed CriticalEmbedding.Installation.Bridges
+warning: CriticalEmbedding/Installation/Bridges.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2610/2610] Built CriticalEmbedding.Endpoint.SequenceIdentity (3.4s)
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Analysis.Asymptotics.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Analysis.Real.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.LinearAlgebra.Basis.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Order.Filter.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Endpoint/SequenceIdentity.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.NatInt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2610 jobs).
+exit 0
+Base 30676dd7be8eb291d098ab7e43e70dc29ea32e38
+SequenceIdentity blob 64182670f359bcb75a716eb4cc282d8a99ac1cb5
+2026-12-04T20:07:11.845255+00:00 LEAN_NUM_THREADS=1 lake env lean -j1 CriticalEmbedding/Endpoint/SequenceIdentity.lean
+exit 0
+2026-12-04T20:07:17.696156+00:00 LEAN_NUM_THREADS=1 lake env lean -j1 --stdin
+import CriticalEmbedding.Endpoint.SequenceIdentity
+#print axioms CriticalEmbedding.Endpoint.actualIterate_eq_partialSum
+#print axioms CriticalEmbedding.Endpoint.actualIterate_tendsto_series
+#print axioms CriticalEmbedding.Endpoint.physicalDefectScale_tendsto_zero
+#print axioms CriticalEmbedding.Endpoint.amplitude_of_power_recurrence
+#print axioms CriticalEmbedding.Endpoint.originalResidual_eq_smul_normalized
+#print axioms CriticalEmbedding.Endpoint.norm_normalizedPhysicalResidual_apply_le
+#print axioms CriticalEmbedding.Endpoint.originalResidual_bound_of_basis
+#print axioms CriticalEmbedding.Endpoint.originalDefect_eq_scaled_partialSum
+#print axioms CriticalEmbedding.Endpoint.gram_sub_metric_tendsto_zero_of_physical_defect
+
+'CriticalEmbedding.Endpoint.actualIterate_eq_partialSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.actualIterate_tendsto_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.physicalDefectScale_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.amplitude_of_power_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.originalResidual_eq_smul_normalized' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.norm_normalizedPhysicalResidual_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.originalResidual_bound_of_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Endpoint.originalDefect_eq_scaled_partialSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.gram_sub_metric_tendsto_zero_of_physical_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

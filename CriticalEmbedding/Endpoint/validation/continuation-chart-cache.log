@@ -1,0 +1,12 @@
+2026-12-04T20:20:45.613301+00:00
+Mathlib HEAD 56a005855ea17e0b0958f73ec801ae140b0a1679
+COMMAND lake exe cache get Mathlib.Combinatorics.SimpleGraph.Finite Mathlib.Geometry.Manifold.Algebra.SmoothFunctions
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 8 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/8 = 12%, 1 KB/s][KDownloaded: 6 file(s) [attempted 6/8 = 75%, 20 KB/s][KDownloaded: 8 file(s) [attempted 8/8 = 100%, 20 KB/s][K
+Still decompressing downloaded files...
+Decompressed 8 file(s)
+Already decompressed 2498 file(s)
+
+EXIT 0

@@ -1,0 +1,21 @@
+ReferenceInstallationBridge phase-one validation (upstream 63c2e913)
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+source blob 3395d18eb330e4876af42c5e61073963ab97092e
+$ lake build CriticalEmbedding.Endpoint.ReferenceInstallationBridge
+warning: CriticalEmbedding/Reference/HeightPathControl.lean: imports `Mathlib.Geometry.Manifold.Riemannian.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2906/2906] Built CriticalEmbedding.Endpoint.ReferenceInstallationBridge (30s)
+info: CriticalEmbedding/Endpoint/ReferenceInstallationBridge.lean:82:0: 'CriticalEmbedding.Endpoint.exists_heightMargins_before_finite_installation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2906 jobs).
+EXIT 0
+$ lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Endpoint/ReferenceInstallationBridge.lean
+'CriticalEmbedding.Endpoint.exists_heightMargins_before_finite_installation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0
+$ lake env lean -j1 --stdin (fresh import and #print axioms)
+'CriticalEmbedding.Endpoint.exists_heightMargins_before_finite_installation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0

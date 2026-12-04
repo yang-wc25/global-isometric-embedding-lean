@@ -1,0 +1,73 @@
+import CriticalEmbedding.Endpoint.AxiomChecks
+import CriticalEmbedding.Endpoint.DerivativeSeries
+import CriticalEmbedding.Endpoint.InstalledHeight
+import CriticalEmbedding.Endpoint.PhysicalScaling
+import CriticalEmbedding.Endpoint.UniformThreshold
+import CriticalEmbedding.Endpoint.ReferenceInstallationBridge
+
+/-!
+# Independent axiom audit of the proved endpoint declarations
+
+This checkpoint audits the existing deductions and the explicitly enumerated
+same-sequence, geometric, coordinate-scaling and uniform-arithmetic theorems. The unconditional
+`CriticalEmbedding.PrescribedMetricTarget` still has no proved witness here.
+The public import graph is unchanged.
+-/
+
+#print axioms CriticalEmbedding.Endpoint.fourPointCharge
+#print axioms CriticalEmbedding.Endpoint.simultaneousCubicCharge
+#print axioms CriticalEmbedding.Endpoint.restrictedSchurCharge_of_budget
+#print axioms CriticalEmbedding.Endpoint.fullSchurCharge_of_budget
+#print axioms CriticalEmbedding.Endpoint.dyadicPencilBudget
+#print axioms CriticalEmbedding.Endpoint.pencilDimensionBound_fits
+#print axioms CriticalEmbedding.Endpoint.pencilDimensionBound_small
+#print axioms CriticalEmbedding.Endpoint.jointSchurBudget
+#print axioms CriticalEmbedding.Endpoint.onTail_forall_mem
+#print axioms CriticalEmbedding.Endpoint.pencilTestDimension_le_dyadic
+#print axioms CriticalEmbedding.Endpoint.pencilTestDimension_fits
+#print axioms CriticalEmbedding.Endpoint.pencilTestDimension_small
+#print axioms CriticalEmbedding.Endpoint.sqrtLossBudget
+#print axioms CriticalEmbedding.Endpoint.schurBudget_of_corankBound
+#print axioms CriticalEmbedding.Endpoint.injective_mfderiv_of_prescribedMetric
+#print axioms CriticalEmbedding.Endpoint.sameMap_conclusion
+#print axioms CriticalEmbedding.Endpoint.exists_witness_of_isEmpty
+#print axioms CriticalEmbedding.Endpoint.perturbedHeightBounds
+#print axioms CriticalEmbedding.Endpoint.injective_of_projectedHeight
+#print axioms CriticalEmbedding.Endpoint.actualIterate_eq_partialSum
+#print axioms CriticalEmbedding.Endpoint.actualIterate_tendsto_series
+#print axioms CriticalEmbedding.Endpoint.physicalDefectScale_tendsto_zero
+#print axioms CriticalEmbedding.Endpoint.amplitude_of_power_recurrence
+#print axioms CriticalEmbedding.Endpoint.originalResidual_eq_smul_normalized
+#print axioms CriticalEmbedding.Endpoint.norm_normalizedPhysicalResidual_apply_le
+#print axioms CriticalEmbedding.Endpoint.originalResidual_bound_of_basis
+#print axioms CriticalEmbedding.Endpoint.originalDefect_eq_scaled_partialSum
+#print axioms CriticalEmbedding.Endpoint.gram_sub_metric_tendsto_zero_of_physical_defect
+#print axioms CriticalEmbedding.Endpoint.observedGrade_tendsto_of_blockScale
+#print axioms CriticalEmbedding.Endpoint.chartControl_of_finiteBlocks
+#print axioms CriticalEmbedding.Endpoint.physicalSeries_embedding
+#print axioms CriticalEmbedding.Endpoint.norm_sub_initial_le_sum_increments
+#print axioms CriticalEmbedding.Endpoint.finiteHeightBudgets
+#print axioms CriticalEmbedding.Endpoint.prefixBudget_of_summable
+#print axioms CriticalEmbedding.Endpoint.physicalHeightBudgets
+#print axioms CriticalEmbedding.Endpoint.physicalSeries_embedding_of_increment_budgets
+#print axioms CriticalEmbedding.Endpoint.physicalIncrement_iteratedFDeriv
+#print axioms CriticalEmbedding.Endpoint.physicalIncrement_norm_le
+#print axioms CriticalEmbedding.Endpoint.edist_le_mul_riemannianEDist
+#print axioms CriticalEmbedding.Endpoint.riemannianEDist_ne_top_of_mem_component
+#print axioms CriticalEmbedding.Endpoint.norm_sub_le_of_height_derivative
+#print axioms CriticalEmbedding.Endpoint.projectedIncrement_chord_of_derivative
+#print axioms CriticalEmbedding.Endpoint.injective_of_projectedHeight_derivative
+#print axioms CriticalEmbedding.Endpoint.injective_of_height_for_metric
+#print axioms CriticalEmbedding.Endpoint.contMDiff_of_chart_buffers
+#print axioms CriticalEmbedding.Endpoint.physicalSeries_embedding_of_derivative_budgets
+#print axioms CriticalEmbedding.Endpoint.heightMargins_of_perturbation
+#print axioms CriticalEmbedding.Endpoint.heightMargins_after_physical_prefix
+#print axioms CriticalEmbedding.Endpoint.largePrimeUnionFee
+#print axioms CriticalEmbedding.Endpoint.smallPrimeUnionFees
+#print axioms CriticalEmbedding.Endpoint.dyadicPlaneInventory
+#print axioms CriticalEmbedding.Endpoint.templateSlots_le
+#print axioms CriticalEmbedding.Endpoint.graphSlots_fit
+#print axioms CriticalEmbedding.Endpoint.stallCharge_of_sqrtBudget
+#print axioms CriticalEmbedding.Endpoint.pencilExclusionMargins_of_budgets
+#print axioms CriticalEmbedding.Endpoint.arithmeticOnTail
+#print axioms CriticalEmbedding.Endpoint.exists_heightMargins_before_finite_installation
