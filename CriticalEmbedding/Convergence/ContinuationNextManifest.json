@@ -1,0 +1,588 @@
+{
+  "base_main": "62a0825d10124937078163498d8f5600868cf8fd",
+  "previous_convergence_commit": "b35920652df7a16868f84d9b1f358a2be19795d9",
+  "proof_files": [
+    {
+      "path": "CriticalEmbedding/Convergence/ScaleDecay.lean",
+      "sha256": "0cc0fd7934399675cad8f2c0721e53db2d3498ec7638ad9a4ffa004fb91a1b25",
+      "declarations": [
+        "CriticalEmbedding.Convergence.operation_decay_powers",
+        "CriticalEmbedding.Convergence.finite_higher_table_cost",
+        "CriticalEmbedding.Convergence.highPlacement",
+        "CriticalEmbedding.Convergence.highPlacement_le_iff",
+        "CriticalEmbedding.Convergence.forced_exit_from_operation_bounds"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/PrefixBudget.lean",
+      "sha256": "66f8817952845dce946c2fdb6f6bd54a2838668134bd9d2f7a2a4292f76549b1",
+      "declarations": [
+        "CriticalEmbedding.Convergence.movementQuota",
+        "CriticalEmbedding.Convergence.finite_movement_quota_sum",
+        "CriticalEmbedding.Convergence.finite_prefix_movement",
+        "CriticalEmbedding.Convergence.finite_amplitude_on_interval",
+        "CriticalEmbedding.Convergence.finite_prefix_movement_of_recurrence"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/PositionHistory.lean",
+      "sha256": "193035a2ecc3a455881ad9289c35b38a2320dfb90d9f790b40bfbabd92cbffec",
+      "declarations": [
+        "CriticalEmbedding.Convergence.finite_position_jet_sum",
+        "CriticalEmbedding.Convergence.finite_installed_higher_jet"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/GradientTable.lean",
+      "sha256": "80644b340bafd8fa8d4bc6244bbed69728a16d2c599ac98a0e66e506823800ae",
+      "declarations": [
+        "CriticalEmbedding.Convergence.exists_compact_start_jet_price",
+        "CriticalEmbedding.Convergence.exists_uniform_installed_gradient_table"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/ErrorTransferJets.lean",
+      "sha256": "4683d0a0f485c6d462280c0996030f83997f605a0dd3062fca71bcca3dcad37c",
+      "declarations": [
+        "CriticalEmbedding.Convergence.inverseChartTangent",
+        "CriticalEmbedding.Convergence.chartBilinCoefficient",
+        "CriticalEmbedding.Convergence.metricCrossTerm_chart_eqOn",
+        "CriticalEmbedding.Convergence.metricCrossTerm_chart_contDiffOn",
+        "CriticalEmbedding.Convergence.inducedMetric_chart_contDiffOn",
+        "CriticalEmbedding.Convergence.widthRatio_moment_le",
+        "CriticalEmbedding.Convergence.operation_transfer_scales",
+        "CriticalEmbedding.Convergence.actual_transfer_chart_eqOn",
+        "CriticalEmbedding.Convergence.actual_transfer_chart_jet_triangle",
+        "CriticalEmbedding.Convergence.actual_transfer_chart_jet_le",
+        "CriticalEmbedding.Convergence.actual_transfer_chart_weighted_jet_le",
+        "CriticalEmbedding.Convergence.actual_transfer_chart_contraction"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/PhysicalResidualBounds.lean",
+      "sha256": "b745cf5cd96bfdd0c29b96c49e4da15044658a68d3ac688f6e397e6e7384c832",
+      "declarations": [
+        "CriticalEmbedding.Convergence.eventually_bounded_bilinear_of_basis",
+        "CriticalEmbedding.Convergence.inverseChartTangent_surjective",
+        "CriticalEmbedding.Convergence.tangent_eventually_bound_of_chartComponents",
+        "CriticalEmbedding.Convergence.physicalDividedResidual",
+        "CriticalEmbedding.Convergence.physicalDividedResidual_native_component",
+        "CriticalEmbedding.Convergence.physicalDividedResidual_next_component_le",
+        "CriticalEmbedding.Convergence.physical_residual_limit_inputs"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean",
+      "sha256": "993601764be1d11d637516eada319803896c6f609c1148858e6843806c7c1248",
+      "declarations": [
+        "CriticalEmbedding.Convergence.Smoothing.norm_bilinearComp_same_le",
+        "CriticalEmbedding.Convergence.Smoothing.bilinearPullback_jet_le",
+        "CriticalEmbedding.Convergence.Smoothing.formToChart_weighted_sum",
+        "CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_norm_le",
+        "CriticalEmbedding.Convergence.Smoothing.observedTensor",
+        "CriticalEmbedding.Convergence.Smoothing.observedTensor_chartTensorTerm_germ",
+        "CriticalEmbedding.Convergence.Smoothing.chartTensorTerm_observed_jet_le",
+        "CriticalEmbedding.Convergence.Smoothing.tensorCoordinateConvolution_gain",
+        "CriticalEmbedding.Convergence.Smoothing.observedTensor_contDiffOn",
+        "CriticalEmbedding.Convergence.Smoothing.observedTensor_activeSum",
+        "CriticalEmbedding.Convergence.Smoothing.tensorTransportJetCost",
+        "CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_observed_jet_le",
+        "CriticalEmbedding.Convergence.Smoothing.kernelJetBudget",
+        "CriticalEmbedding.Convergence.Smoothing.tensorObservedCoefficient_gain",
+        "CriticalEmbedding.Convergence.Smoothing.productJetCost",
+        "CriticalEmbedding.Convergence.Smoothing.tensorAtlasGainCost",
+        "CriticalEmbedding.Convergence.Smoothing.tensorAtlasSum_le",
+        "CriticalEmbedding.Convergence.Smoothing.tensorAtlasGainCost_nonneg",
+        "CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_high_gain"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorLowBounds.lean",
+      "sha256": "07aa45aaf40e3c9175f40bd77bb1f36e44c517ee6af1931c60fd47b2b0055259",
+      "declarations": [
+        "CriticalEmbedding.Convergence.Smoothing.tensorObservedCoefficient_low_jet_le",
+        "CriticalEmbedding.Convergence.Smoothing.tensorAtlasC3Cost",
+        "CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_native_C3_le"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean",
+      "sha256": "fd0a8c80135108812576768c86e3f6392300cb53df0b895ae4721d658a4f7424",
+      "declarations": [
+        "CriticalEmbedding.Convergence.Smoothing.forwardChartFrame",
+        "CriticalEmbedding.Convergence.Smoothing.backwardChartFrame",
+        "CriticalEmbedding.Convergence.Smoothing.maximalChart_mdifferentiable",
+        "CriticalEmbedding.Convergence.Smoothing.maximalChartFrame",
+        "CriticalEmbedding.Convergence.Smoothing.maximalChartFrame_apply",
+        "CriticalEmbedding.Convergence.Smoothing.maximalChartFrame_symm_apply",
+        "CriticalEmbedding.Convergence.Smoothing.maximalChartTransition_apply",
+        "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates",
+        "CriticalEmbedding.Convergence.Smoothing.maximalTensorReconstruct",
+        "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct",
+        "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self",
+        "CriticalEmbedding.Convergence.Smoothing.forwardChartFrame_chartAt",
+        "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_via_chartAt",
+        "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_chartAt",
+        "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_contDiffOn"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartApproximation.lean",
+      "sha256": "7f70dfc9a201524a3a69a72379a345564e6b1c1c243c8d650ff2701f65d3f531",
+      "declarations": [
+        "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_error_eventuallyEq_activeSum",
+        "CriticalEmbedding.Convergence.Smoothing.partition_transition_jet_le_on",
+        "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_error_observed_jet_le",
+        "CriticalEmbedding.Convergence.Smoothing.buffered_displacement_full_jet_error"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartApproximationBounds.lean",
+      "sha256": "cf79ba65b3f054ea73ef42e23cbcb53e47657acdb914fa2331f3c1a0efe29ea0",
+      "declarations": [
+        "CriticalEmbedding.Convergence.Smoothing.unit_kernel_ball_segment_buffer",
+        "CriticalEmbedding.Convergence.Smoothing.atlasJetCost",
+        "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_displacement_error_jet_le"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean",
+      "sha256": "d117e0df2154423777c440b68f3f21ce1d982bb8ce96d6a8081b348c214993d9",
+      "declarations": [
+        "CriticalEmbedding.Convergence.Smoothing.bilinearEvaluation",
+        "CriticalEmbedding.Convergence.Smoothing.bilinearEvaluation_apply",
+        "CriticalEmbedding.Convergence.Smoothing.bilinear_jet_coefficient",
+        "CriticalEmbedding.Convergence.Smoothing.bilinear_coefficient_jet_norm_le",
+        "CriticalEmbedding.Convergence.Smoothing.bilinear_jet_norm_le_of_coefficients",
+        "CriticalEmbedding.Convergence.Smoothing.weighted_bilinear_jet_norm_le"
+      ]
+    }
+  ],
+  "queried_declarations": 83,
+  "global_theorem_proved": false,
+  "shared_entry_integrated": false,
+  "axioms": {
+    "CriticalEmbedding.Convergence.operation_decay_powers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.finite_higher_table_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.highPlacement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.highPlacement_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.forced_exit_from_operation_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.movementQuota": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.finite_movement_quota_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.finite_prefix_movement": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.finite_amplitude_on_interval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.finite_prefix_movement_of_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.finite_position_jet_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.finite_installed_higher_jet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.exists_compact_start_jet_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.exists_uniform_installed_gradient_table": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.inverseChartTangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.chartBilinCoefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.metricCrossTerm_chart_eqOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.metricCrossTerm_chart_contDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.inducedMetric_chart_contDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.widthRatio_moment_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.operation_transfer_scales": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.actual_transfer_chart_eqOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.actual_transfer_chart_jet_triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.actual_transfer_chart_jet_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.actual_transfer_chart_weighted_jet_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.actual_transfer_chart_contraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.eventually_bounded_bilinear_of_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.inverseChartTangent_surjective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.tangent_eventually_bound_of_chartComponents": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.physicalDividedResidual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.physicalDividedResidual_native_component": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.physicalDividedResidual_next_component_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.physical_residual_limit_inputs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.norm_bilinearComp_same_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.bilinearPullback_jet_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.formToChart_weighted_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.observedTensor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.observedTensor_chartTensorTerm_germ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorTerm_observed_jet_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.tensorCoordinateConvolution_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.observedTensor_contDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.observedTensor_activeSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.tensorTransportJetCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_observed_jet_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.kernelJetBudget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.tensorObservedCoefficient_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.productJetCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.tensorAtlasGainCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.tensorAtlasSum_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.tensorAtlasGainCost_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_high_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.tensorObservedCoefficient_low_jet_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.tensorAtlasC3Cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_native_C3_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.forwardChartFrame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.backwardChartFrame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.maximalChart_mdifferentiable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.maximalChartFrame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.maximalChartFrame_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.maximalChartFrame_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.maximalChartTransition_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorReconstruct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.forwardChartFrame_chartAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_via_chartAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_chartAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_contDiffOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_error_eventuallyEq_activeSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.partition_transition_jet_le_on": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_error_observed_jet_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.buffered_displacement_full_jet_error": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.unit_kernel_ball_segment_buffer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.atlasJetCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_displacement_error_jet_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.bilinearEvaluation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.bilinearEvaluation_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.bilinear_jet_coefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.bilinear_coefficient_jet_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.bilinear_jet_norm_le_of_coefficients": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.Convergence.Smoothing.weighted_bilinear_jet_norm_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axiom_query_log": "Logs/Continuation/continuation-next-prepublication.log",
+  "strict_query_exit_status": 0,
+  "default_lake_build": {
+    "log": "Logs/Continuation/next-62a0825d-lake-build.log",
+    "exit_status": 0,
+    "proves_global_theorem": false
+  }
+}

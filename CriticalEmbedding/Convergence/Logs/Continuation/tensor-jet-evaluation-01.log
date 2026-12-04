@@ -1,0 +1,54 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+SOURCE_SHA256=801b5d0c0bca35cf037de6196c992ea7a5dd3e5a6d9969c3b952824b8805c13b /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.olean", "CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean"]
+CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean:46:4: error: Type mismatch
+  ContDiffAt.comp x (ContDiff.contDiffAt (ContinuousLinearMap.contDiff ?m.113)) hf
+has type
+  ContDiffAt ℝ (↑n) (⇑?m.113 ∘ f) x
+but is expected to have type
+  ContDiffAt ℝ (↑n) (fun y => (f y) v) x
+CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean:91:4: error: Tactic `apply` failed: could not unify the conclusion of `(le_div_iff₀ hp).mp`
+  ?m.170 * a ^ n ≤ ?m.171
+with the goal
+  ‖iteratedFDeriv ℝ n (fun y => ((f y) v) w) x‖ ≤ C / a ^ n * ‖v‖ * ‖w‖
+
+Note: The full type of `(le_div_iff₀ hp).mp` is
+  ?m.170 ≤ ?m.171 / a ^ n → ?m.170 * a ^ n ≤ ?m.171
+
+X : Type u_1
+V : Type u_2
+W : Type u_3
+inst✝⁵ : NormedAddCommGroup X
+inst✝⁴ : NormedSpace ℝ X
+inst✝³ : NormedAddCommGroup V
+inst✝² : NormedSpace ℝ V
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace ℝ W
+f : X → V →L[ℝ] W →L[ℝ] ℝ
+x : X
+n : ℕ
+hf : ContDiffAt ℝ (↑n) f x
+a C : ℝ
+ha : 0 < a
+hC : 0 ≤ C
+hcoeff : ∀ (v : V) (w : W), a ^ n * ‖iteratedFDeriv ℝ n (fun y => ((f y) v) w) x‖ ≤ C * ‖v‖ * ‖w‖
+hp : 0 < a ^ n
+v : V
+w : W
+⊢ ‖iteratedFDeriv ℝ n (fun y => ((f y) v) w) x‖ ≤ C / a ^ n * ‖v‖ * ‖w‖
+'CriticalEmbedding.Convergence.Smoothing.bilinear_jet_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.bilinear_coefficient_jet_norm_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.bilinear_jet_norm_le_of_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.weighted_bilinear_jet_norm_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=33.692

@@ -1,0 +1,12 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Checks.BlockBudget 5a5f881372050cc06137486cea9643155589e4c6abf06ca78a8905c571d704ff
+SOURCE_SHA256=66f8817952845dce946c2fdb6f6bd54a2838668134bd9d2f7a2a4292f76549b1 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/PrefixBudget.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/PrefixBudget.olean", "CriticalEmbedding/Convergence/PrefixBudget.lean"]
+'CriticalEmbedding.Convergence.finite_amplitude_on_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.finite_prefix_movement_of_recurrence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.finite_movement_quota_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.finite_prefix_movement' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_STATUS=0 ELAPSED_SECONDS=4.094

@@ -1,0 +1,55 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Checks.ScaleMargins 3176eb659becc858b969e177d547dac2ac6987d3b5b47c698be8c194f344985d
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Scales ee363eefacf2816631f1a71a6c34b47817a80ba467723cb5e4ea6bcea07b528f
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Checks.BlockControl ef55adca9672b6b78f6920dd423876b9e17dbac3260ffb2867577da6eca0688a
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Checks.BlockBudget 5a5f881372050cc06137486cea9643155589e4c6abf06ca78a8905c571d704ff
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.FiniteWait eacedad7eb809e5caf93128f3c46a4ec9b6bbe8eebeac2b5c3bef2db76a86727
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.IterationScales 2d92fa5d7aaae591e25434c2f29e58a8f56a458774ddd92724c2cc42d237a4cb
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.RepairSequenceScales ff67175ca6f964de86ad6c5416ad5d19d84af2b61bda2407b0f0516265db3d11
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.FiniteBlockSchedule a15d9b8ba55a0f47161a364fabf5def9fc82546bf6e331dcb7d2e76a64fd10e9
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.BlockSchedule 45944d68cf8443248d844a6b49bdaa823455f6bdfbb730b441efb8001f406324
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.ScaleDecay 0cc0fd7934399675cad8f2c0721e53db2d3498ec7638ad9a4ffa004fb91a1b25
+SOURCE_SHA256=b8b207832b8369ba3b7765ceda0e3eaf55ee52d183f6b6f17f7e102de0b41f4a /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/PositionHistory.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/PositionHistory.olean", "CriticalEmbedding/Convergence/PositionHistory.lean"]
+CriticalEmbedding/Convergence/PositionHistory.lean:112:16: error: Type mismatch: After simplification, term
+  Checks.finite_prefix_quota x (1 / 3) (65 / 32) 1 hx hx1
+    (Mathlib.Meta.NormNum.isNNRat_lt_true
+      (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+      (Mathlib.Meta.NormNum.isNNRat_div
+        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 3))))
+          (Eq.refl (Nat.mul 1 1)) (Eq.refl 3)))
+      (Eq.refl true))
+    (Mathlib.Meta.NormNum.isNNRat_lt_true
+      (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+      (Mathlib.Meta.NormNum.isNNRat_div
+        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 65)))
+          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 32))))
+          (Eq.refl (Nat.mul 65 1)) (Eq.refl 32)))
+      (Eq.refl true))
+    (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl true))
+    (N + 1)
+ has type
+  ∑ x_1 ∈ Finset.range (N + 1), x ^ (1 / 3 * (65 / 32) ^ x_1) ≤ x ^ (1 / 3) / (1 - x ^ (1 / 3 * (65 / 32 - 1)))
+but is expected to have type
+  ∑ l ∈ Finset.range (N + 1), x ^ (1 / 3 * (65 / 32) ^ l) ≤
+    (if True then 1 else v N) * (x ^ (1 / 3) / (1 - x ^ (1 / 3 * (65 / 32 - 1))))
+CriticalEmbedding/Convergence/PositionHistory.lean:100:42: error: This simp argument is unused:
+  ite_eq_left rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pow_zero, one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Convergence.finite_position_jet_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.finite_installed_higher_jet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=4.153

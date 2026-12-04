@@ -1,0 +1,51 @@
+LEAN_PATH=/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/lib/lean
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Smoothing.ChartSmoothing 6fb4aa30f8d5b02b8f0e667d5bbf871868fd9ca224c470ab7a1fdc6aa5cef0e5
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Smoothing.ChartTensorSmoothing 8c9f93f66f899657d235a8bbe9618be94571b5a7bba09c922c6cb9c26b509ff0
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentCoefficients eaee7588979bc220ea7a1d222d7d0d3e9e993fc03225e3900537cc08d02655c7
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Checks.NearUnitMoments 19004a88483a68bba19c5b397be0bdd835dfce58a55ed69f1f7efe480c600305
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentKernel db461d36a732e77bfd314892fca5e079bd193fdf4bc3b8a8b5f23426542c90e8
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Checks.WeightedKernel e01fde30e42391c9c89d16ccd9b0ff406c98703efe531f29d3d09c25cee1642d
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.MomentKernelExistence 7d4bf3bbbf5dcad289df58c45754411e9b7ac32cd81063a73c777224e5fc8698
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Checks.UniformMomentKernel 3b84f8e0c2ae8dc3908827bca2efc5ecae1eeaee7e4ad3efce6a0b9e00803d5e
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Smoothing.KernelScaling 002f2c0acb7d73026d195a61d82ac6b59ca38c21c71299a203f7b31f08d9cbc0
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.TaylorAlongLine ac7e9fa9e2ead3162ee767396be68a534ff562c11554dedd8a489de03e22394e
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.SignedSmoothing 84065f27bcac91ec4d65f879f299237e1b06fd239961387a4fbc824651703cc0
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.KernelDerivativeGain 7909d4731177c68c5532f71aa3267fd749884a808d3ac3e85c3e3afd92a16c36
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.CompactParametricIntegral 42132f9f76a02644d6a7635154110f7386a341109452c341703ca93659838712
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.LocalSmoothingDerivatives d27918e62d7505cceff9b8e4c19da7864f8b13546f7846b100279a11cf0b10c5
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.IteratedJetNorms 57d90b4c264eeedf21e79a0e5ef59ab7ee4a5a1fee700ac6089d0858878ba72d
+UNCHANGED_SOURCE_ARTIFACT GlobalEmbedding.Offline.LocalKernelGain a0b1130e142482c736638e9af95d7b470e010d9f0b4a3565d82d3804dd9b19f2
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Smoothing.ConvolutionBounds d24f1e329237b501cb075d8b1675e625c8d1c9a47fab1785c1c5201f4743545c
+UNCHANGED_SOURCE_ARTIFACT CriticalEmbedding.Convergence.Smoothing.ChartBounds c20d768c8ef050d88dd48c64ad379b63018fe6df1f5e37fedb051b8db9090c13
+SOURCE_SHA256=2b7a2a6e1354f79448239a0a5a786d65a0f4ef5f5c968534f231b20fa5387c40 /workspace/scratch/57657d1c2f87/repo/CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean
+COMMAND=["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-R", "/workspace/scratch/57657d1c2f87/repo", "-o", "/workspace/scratch/57657d1c2f87/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.olean", "CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean"]
+CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean:53:28: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (650000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean:31:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (650000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/Convergence/Smoothing/ChartTensorBounds.lean:152:8: error: (kernel) unknown constant 'CriticalEmbedding.Convergence.Smoothing.bilinearPullback_jet_le'
+'CriticalEmbedding.Convergence.Smoothing.tensorCoordinateConvolution_gain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.observedTensor_chartTensorTerm_germ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartTensorTerm_observed_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ chartTensorTerm_observed_jet_le]
+'CriticalEmbedding.Convergence.Smoothing.bilinearPullback_jet_le' does not depend on any axioms
+'CriticalEmbedding.Convergence.Smoothing.norm_bilinearComp_same_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartTensorSmoothing_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_STATUS=1 ELAPSED_SECONDS=115.809

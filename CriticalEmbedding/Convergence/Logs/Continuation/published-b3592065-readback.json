@@ -1,0 +1,440 @@
+{
+  "published_commit": "b35920652df7a16868f84d9b1f358a2be19795d9",
+  "parent": "e795b53505781db33b82360221816394f35036cc",
+  "force": false,
+  "expected_sha": "e795b53505781db33b82360221816394f35036cc",
+  "file_readbacks": [
+    {
+      "path": "CriticalEmbedding/Convergence/BlockSchedule.lean",
+      "sha256": "45944d68cf8443248d844a6b49bdaa823455f6bdfbb730b441efb8001f406324",
+      "git_blob": "7bfc1a74f1c1debaf5613f479224df45b0c175c9",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/ContinuationAxioms.lean",
+      "sha256": "42df535a270c2760b7a0852abe14f64edecc3bcd18e8fc98650bd357a73b1445",
+      "git_blob": "ef39fffe31cb72ddc2dbbfb0d022e103e418af5a",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Checks/compile_continuation.py",
+      "sha256": "3ffa03ea10260d724e5a204d2064ea2cd0d5c308b47b2db235fe5b9fb657f4dd",
+      "git_blob": "16caf5316ece9011f6d8012d542f1e563858d048",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Continuation.md",
+      "sha256": "dad9d5c28dce458069c325dd1a250c234295f493a6e903bc28ff3807240194e8",
+      "git_blob": "671fc15d1ea5408a6bc99e03c0a13f5bf19a4400",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/ContinuationManifest.json",
+      "sha256": "2835df94fd0dae13c1493d5c9855f53f92557f1b6fedfbc9db32c6a2af2796b2",
+      "git_blob": "a9728acefbe837646eaf546391e0aea11f0a2237",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/ContinuationReuse.json",
+      "sha256": "912840970636745061b659331372b85d7f3659f9a74110849519b675cf5cb8c4",
+      "git_blob": "33da35acdb9d40ef53156f857acd19055b2bd760",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/ErrorTransfer.lean",
+      "sha256": "3693f63aae477df0d5aaf00d5fc9793f25195b6ba8e80038f84108d8b799b8c0",
+      "git_blob": "b462e4e95e7b299798be08a99b7b7f906bb2076b",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/actual-chart-symmetry-1.log",
+      "sha256": "83734d1b2289caf8f8b54b9cac9c2e365d9de380523409136a23c88c2743f0ff",
+      "git_blob": "23faa71791c04db64fe91503fe255486eb1b84b4",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/actual-chart-symmetry-2.log",
+      "sha256": "026e2bb122d12cdb301a1f3506d38a3ff59952b0123424dab9ef613658a1dc6b",
+      "git_blob": "c3d5dd784e3152c5441ffb67a27737ac0922c05b",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/buffered-approx-attempt-1.log",
+      "sha256": "7179dcde677b622b57d23f6e2b9f34c3a58e4ae5ba3c931e3add03b69bef3c29",
+      "git_blob": "d4156b194421b3a18bd51fba76664b07edc016df",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/cache-smoothing.log",
+      "sha256": "1335ef126f494d4f0876ecd554126100962f38901ee65b23279058b2f1462bf8",
+      "git_blob": "445bbb501bad3bf74b09273532800ceb459f41b7",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-attempt-1.log",
+      "sha256": "5ff6935ba1929d394182dbeacc2170351f72b1e0908d1b35434a0a5d6ecf3b3e",
+      "git_blob": "3f3fd10379c29774f3bd869ea7d8f68fc2462c88",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-attempt-2.log",
+      "sha256": "bff32abff80a92ea11581589d1a66d510aca05a2afcb87e5976d6dd8075581f3",
+      "git_blob": "019c9fd5073a5121fb920f2f0fa3c8fa1f40a511",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-attempt-3.log",
+      "sha256": "2bb3a2fdc469252b37a8fc72ec6457a2dd26c8495fb1f023893aed5c37f8027c",
+      "git_blob": "78480d4c6291e454033cc40d275fc5aedd69d1ee",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-attempt-4.log",
+      "sha256": "1b3205f22ad44e70334bd15d67c7bff09396134de38b35c1fd075f68428f6824",
+      "git_blob": "66458705db94d6b713d8ae499fc26428f2215ec3",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-bounds-5.log",
+      "sha256": "e8e8b91b8531fedbcd465b2bdd3d2865e1a993fb1a97fdf2faebe8de47aaa0b5",
+      "git_blob": "b140f69c77677b8c7bfdd74cc98efc714a4563e5",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-bounds-6.log",
+      "sha256": "52dc5253d7688c17e9f5a0d0280739984a14970550657600d87843d986887e28",
+      "git_blob": "a3eb2264432fe6d61414c8ebb3e423553d5e26fb",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-tensor-5.log",
+      "sha256": "fd7909e9a296d26b866c613fecf15544350c0207f97f5b030fe02948ebc9f961",
+      "git_blob": "89bd3afa4d3976b9583d9b6f28ec33240aec398f",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-tensor-6.log",
+      "sha256": "cf7e807e32849bc8750a3597aa7686a66c316f3a5074f6ff514ee9d02caf8179",
+      "git_blob": "a7ec5a810fd30b116c6a2a029d15aa9271fcacdf",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-tensor-7.log",
+      "sha256": "17318fe15c58656dca881fcebe370c5ed22606876e2a45a79cbe127677013e69",
+      "git_blob": "0852b8a9a0ee411ad5d1292c5f95ed7210c28d14",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-tensor-8.log",
+      "sha256": "a22d642c67e36ca576398d4bfc969d5b204cb83f70c95125cd205b62ec66f219",
+      "git_blob": "0977419219c75e8d50cf11f83a838a4155fa3dc6",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/chart-tensor-9.log",
+      "sha256": "2bd4d0f7af86b5004db4d7d34738724423a2058eee881af0a056052e6d869c8d",
+      "git_blob": "876860ec0f226240a7d605c29a84cbadceb1a97c",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/error-transfer-attempt-3.log",
+      "sha256": "7e1c7d36c5fddc4a9b21b1784353a55a1762f59b1d7a69dab7a1fb6e89170d7a",
+      "git_blob": "99def8689cae960cbf97f5f2c4b2365a7ede9a81",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/error-transfer-final.log",
+      "sha256": "eee05e6481e1658881166d3e79472aae78646b4b8317b31ddf6b8b69fe3a9f27",
+      "git_blob": "2af18865b02a8e71492599ff515ee2f57d5641a4",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/error-transfer-jets-01.log",
+      "sha256": "751cf201160e84b2e522672f0eea58fd1e3061239680d62a32cbc2b6743682ca",
+      "git_blob": "417df6a00ddd661b50e50a5ab1197dcdce7f368c",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/full-scalar-control-1.log",
+      "sha256": "e72ea35d0b12e3f30eee09e3ca3376e7bccebc230aba6f0ce6052b945d044ad2",
+      "git_blob": "8f784d6fc919fd77681fc445772fa603d30fcb17",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/kernel-convolution-01.log",
+      "sha256": "db82e9c049d69f6303ec35229bf8cf3c3163a69f3c72b48c14a19b8793330efa",
+      "git_blob": "ea294ed2da8f5baa2725f573a85feaf0406c58ed",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/kernel-convolution-02.log",
+      "sha256": "8db78286eaa8dcca9d33fc9f33c10918190d9135638c7507bdd6600bbeda91d8",
+      "git_blob": "a552317fbb04a50435c202699c7b95800bc31aef",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/kernel-convolution-03.log",
+      "sha256": "8d0959b289f767512f5f6975d2ce00990c0bf6b11eb41b0cab329fe74f841b97",
+      "git_blob": "aff94066d156d26b47ba9f7390f29e59660e2c72",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/kernel-convolution-04.log",
+      "sha256": "903ca309532195d33d7624d495a457393094b63e1f9f2c3a9cf3e678278900e6",
+      "git_blob": "82880f5a48c79f852b2c01e08a1b328a0e874b6f",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/kernel-convolution-05.log",
+      "sha256": "ecaa485496792cf8f795306d2655a3a43f23db5d76bbd79328d4414f19138cce",
+      "git_blob": "1e4bc2be481624525179d27b7912d0bec20eab7c",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/moment-approx-attempt-1.log",
+      "sha256": "d73511742d106654a69c35f087199cafcb6c82404328809953d845845236b53d",
+      "git_blob": "be8895ae7e73f7a367ddb1cfea1955189de4489d",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/moment-approx-attempt-2.log",
+      "sha256": "ce345ce8e74da2be8cd0a8a708b7abbc192f441030495baa210a75f07cd6dc81",
+      "git_blob": "58fa9477f3b20bb5f7a4edda4f4141e224f4d0f7",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/moment-approx-attempt-3.log",
+      "sha256": "30550c33f93e3da566adacfc246ea61d0548317f01d63161d98ae277968677ea",
+      "git_blob": "ac962f6eddab6d6f254d16687011ed0df527e592",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/prepublication-all-axioms.log",
+      "sha256": "b7f09b0e3209b43673fac0b6aa4847b575b9d935fbd7a7c98bf791d84ad59c09",
+      "git_blob": "2a62b00da11c3d8ed436d7f5b2140253f3a67ebe",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/prepublication-extended-axioms.log",
+      "sha256": "b9df4f6bdbcc42d6633b2f1295a0405d3173f9308c712e4e58fde714ce575aab",
+      "git_blob": "8bca09024e677395cbbad3ee63df416193848636",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/prepublication-final-axioms.log",
+      "sha256": "a3efbde34cc7697f8174286fb54dc9063cc1061367687ebe61287bca390e054c",
+      "git_blob": "e2809ce9c8c5144ce644dd9b6afa1a28d590135c",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/prepublish-lake-build.log",
+      "sha256": "a185e6922eb3157b6670500f6dee8b5d3d043292311316df9aa6f0a9eddae1f8",
+      "git_blob": "232956ad4268368755bef8fa734eec395548ba7a",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/scales-attempt-1.log",
+      "sha256": "2cf1dce6b8be83489d8797e65a96672ee327ff5f10a52eb8582715a7e349ffe3",
+      "git_blob": "4d1b7e64732c72df43ffed32460cc2b03594e4e0",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/scales-block-final.log",
+      "sha256": "36cf6b42e03b46458b8be6d1f4c75db51222f4869dc8a83fe66f9d97a60a4c4e",
+      "git_blob": "a978b5f4573e64d20dc61027b5eeb063444c11a0",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/scales-schedule-2.log",
+      "sha256": "8b24f575a3a906d41a8acb7266fca94be3fb94e247660e450c1ae7a43fa0b3a9",
+      "git_blob": "a17ca2ae9869c0f1a108ac14b2b148eaec8a8ca7",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/synced-0577312e-lake-build.log",
+      "sha256": "dd116ec498e3ea6de311fc21db6332fa0279be22e6f250e5fef157a707962d3e",
+      "git_blob": "1800b1b469b0237dceeb92ec5ec951a9f9ec2841",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-bounds-10.log",
+      "sha256": "080875b19ed97c09e97870760b09c3dc287934174f0a08ff0d7879d49dd5a506",
+      "git_blob": "d212646d81c917a5f76989c5ed34e2564cc16873",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-bounds-11.log",
+      "sha256": "08be14bd275d6fc381caecdc5f404b03287ca1a47693514c86a4da1471c56f3c",
+      "git_blob": "7e2b4c558f8751e60c65b92738159c5ebb3e63bd",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-bounds-12.log",
+      "sha256": "5a06706acd6d104adc37849728d34a8846e0cad7af47dd3a70002bddb73f725e",
+      "git_blob": "25296b3269415b1b014a04443a775c77d6a45f71",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-bounds-13.log",
+      "sha256": "c265ffb91c5c067758b2fd6a9b2acef84534ad683156889e1c184b31fd8688aa",
+      "git_blob": "5cf0b097f7299ba07ad91878c691794af99aa7a0",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-exit-3.log",
+      "sha256": "cc9989f96e49a2c7c0490a43b0920d2ab7c9fa1473c7f1fc582e6526bec471d5",
+      "git_blob": "93c9f9aade7aa37e6663f3ee2ff627bcebaf06e1",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-exit-4.log",
+      "sha256": "75d3de63478366540e8d7d441fed4a671da67775707e66e6c24006c5acec57d9",
+      "git_blob": "b888d10fd7ad8ad904514a275202d0e1c0adf5b4",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-moment-attempt-1.log",
+      "sha256": "78c0111601e796c8fc792da6ed8664be6fa046fcbfc7d326ea3cb0df941f57e9",
+      "git_blob": "781b1d52ff235d4b340c8b78e73fb7c7e417afe1",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/tensor-moment-attempt-2.log",
+      "sha256": "9ac116745f87ad77cd8a9362ea52c98ecf1a2d3abed63d1da2739329d50c2763",
+      "git_blob": "3b9b64e2e7df4806ac955786e6975019596293fb",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/unified-transfer-attempt-1.log",
+      "sha256": "5faae6655edd7fae0887ba03310cbae77036f2b7c6e2128838e717b884cc9b84",
+      "git_blob": "adfa086c5daa36743ef4f1e65a8ac2b84ce049ce",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/unified-transfer-attempt-2.log",
+      "sha256": "cc2ae50f0c6994ea957574dc5424bc3e88ddd04ed270ebf00c000e4abc749e69",
+      "git_blob": "9aa5db376d48fad7caeaa9c284ceac9a4fd56eb9",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Scales.lean",
+      "sha256": "ee363eefacf2816631f1a71a6c34b47817a80ba467723cb5e4ea6bcea07b528f",
+      "git_blob": "07c77aaba6d8d7291f00450bcb633c77d925d21a",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/Approximation.lean",
+      "sha256": "59915d1772a73c00cbea73238ef384f6907b52644dd1b81472f2698bc8c30cce",
+      "git_blob": "b124b14420a515b2d8fe609a4c5d61460ca220de",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/BufferedApproximation.lean",
+      "sha256": "c6c2f85e534c96815c43e6c660d039db867564e9c254ca928d534691edb5c2a7",
+      "git_blob": "bd3910dbd86fd41375d94f9ee92ba1cac3589889",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartBounds.lean",
+      "sha256": "c20d768c8ef050d88dd48c64ad379b63018fe6df1f5e37fedb051b8db9090c13",
+      "git_blob": "6e67e817e0fa67d193a320e996e69aeeac49a233",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean",
+      "sha256": "6fb4aa30f8d5b02b8f0e667d5bbf871868fd9ca224c470ab7a1fdc6aa5cef0e5",
+      "git_blob": "30ca4ee65303de9cf1db071320867e4a7b631e77",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean",
+      "sha256": "8c9f93f66f899657d235a8bbe9618be94571b5a7bba09c922c6cb9c26b509ff0",
+      "git_blob": "1d523af30e082e00e969081f0b69bf6b0a897260",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ChartTensorSymmetry.lean",
+      "sha256": "691e52621260fe68aa1d1d33e1db9934a3d858309677c567b3359708e6b0a776",
+      "git_blob": "0d0c20970523cc2847dd1744c293a6ae677f717a",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/ConvolutionBounds.lean",
+      "sha256": "d24f1e329237b501cb075d8b1675e625c8d1c9a47fab1785c1c5201f4743545c",
+      "git_blob": "35daf452174ac0e1fe7da414c207c703fee0de4d",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/KernelScaling.lean",
+      "sha256": "002f2c0acb7d73026d195a61d82ac6b59ca38c21c71299a203f7b31f08d9cbc0",
+      "git_blob": "e7f0cdf421fc25d4b55c47721c46f17335fde4ad",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/Logs/kernel-convolution.log",
+      "sha256": "9c5f214f1451ffa39dda10ff47ccfbc25e177cf54cbeea11888b70bd3a551cfb",
+      "git_blob": "d58d5a118af8d9f32cc1bd72b83de1fa116ebd70",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/Logs/physical-transport.log",
+      "sha256": "0dbf008009577a4818d17df8d81f53081b278ab801cfd87b09075fdca579e95f",
+      "git_blob": "68caa820a71ac5fdf2c502a1fa6affd58b6ff705",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/MomentCancellation.lean",
+      "sha256": "4437dd1bbc7c40daa481b5cdee3a7d0d1372105f3e38b234b248cdbc2c443956",
+      "git_blob": "1c46681f1521cb5f0d5fcd27f1f6fc63d02cff1c",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean",
+      "sha256": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb",
+      "git_blob": "e784dd76d9b284b88d04e6dd0e8ee4c339d9540e",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/TensorSymmetry.lean",
+      "sha256": "d14580ad741c99f679dafac58c6b0228c549911ae3277254e61042bdfa8fc673",
+      "git_blob": "7ea157ef32f3b96e6d70d5e2683e31f4f87b6538",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Smoothing/UnifiedEstimates.lean",
+      "sha256": "4727d3da7f9f0331fb05709d41eb29c224a9c98b7a3bf7c223aded02047b9ffd",
+      "git_blob": "a211f33403ee607113f25eed089e37b11b353d5a",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/dependencies.json",
+      "sha256": "0ca1d39ed51a94f3a9c9667ff9b07654fcbc436cb899f7d4bf0996774f932773",
+      "git_blob": "7e03cd7fb5a8b517dba156982a5639336b0f5e71",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/lease-df343ac9-lake-build.log",
+      "sha256": "0902a0d5eed2fc23c9ffd30855e7ab063abb2043e798bbaadbbbe958f13ebeb7",
+      "git_blob": "e07ae59c826d6a048a2fddae2d701f39e205d466",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/publication-attempt-1.json",
+      "sha256": "933c46103e93f3763430c139a8501c8636b4fda68677cf0c741d12952f8f4345",
+      "git_blob": "bec3498cf4bc32cf6fed0be0a18437bab69a0557",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/lease-e795b535-lake-build.log",
+      "sha256": "9bfb50eba1348753c9a20901ab65359cfb301eca3ebbcdca73c4e39cc1b0a363",
+      "git_blob": "7a4499c362122fdd9000deb9530884a5e5625759",
+      "content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Convergence/Logs/Continuation/lease-e795b535-axioms.log",
+      "sha256": "9a0defd0ce9770e2712b6d15efbcd8c9ec54c3af1779edfcd27e6ad5a4230745",
+      "git_blob": "687d9cfe883a9baffc47cb223800b553377ec0f9",
+      "content_equal": true
+    }
+  ]
+}
