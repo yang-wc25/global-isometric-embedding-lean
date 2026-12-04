@@ -1,0 +1,15 @@
+'CriticalEmbedding.Correction.Phase1.hermiteCreation_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Correction.Phase1.hermitePolynomial_commutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.derivative_hermiteMode_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.hermiteMode_span_degreeLE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.hermiteMode_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+d366f2dd6c443e98fb8cb0ce1109cef9cde683ce6fd403d4201c54e7f8b7b6ca  CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean

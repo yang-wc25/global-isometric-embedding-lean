@@ -1,0 +1,17 @@
+UTC 2026-12-04T20:29:00.772206+00:00
+SOURCE_SHA256=97db01b50d9db2afce0a025cd464df5a48209746083312db7d75ccc18ee2c170
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/OccupationConjugation.lean
+'CriticalEmbedding.Correction.Phase1.occupationCurlMultiplier_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_conjugate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_neg_carrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_neg_weighted_square_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

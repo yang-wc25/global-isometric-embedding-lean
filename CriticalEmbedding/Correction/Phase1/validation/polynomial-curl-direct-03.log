@@ -1,0 +1,23 @@
+UTC 2026-12-04T20:36:31.974912+00:00
+SOURCE_SHA256=267ad13c7aba94f8c1bc875d9ea2b7f034b2233c3e5fb7224bbc0a6866ab61b6
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean
+'CriticalEmbedding.Correction.Phase1.pderiv_polynomialCreation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialRowDerivative_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialRowCurl_normal_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialCurlMatrix_isHermitian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialCurlMatrix_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialCurl_trace_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

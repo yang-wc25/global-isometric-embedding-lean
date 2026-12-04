@@ -1,0 +1,14 @@
+'CriticalEmbedding.Correction.Phase1.finiteDiagonalCurlInverse_corrected_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.finiteTensorHermiteBasis_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.finiteDiagonalCurlInverse_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physicalCurl_finiteDiagonalCurlInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+d7f38b5db593ed7b479d5d5c3aa39fdacadbb3b7a5afbc77aea9e297e5e74108  CriticalEmbedding/Correction/Phase1/HermiteFiniteCurlInverse.lean

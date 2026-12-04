@@ -1,0 +1,98 @@
+ℹ [2011/2060] Replayed CriticalEmbedding.Correction.Phase1.HermitePolynomialChecks
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:89:0: 'CriticalEmbedding.Correction.Phase1.hermiteMode_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:90:0: 'CriticalEmbedding.Correction.Phase1.hermiteCreation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:91:0: 'CriticalEmbedding.Correction.Phase1.hermiteCreation_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:92:0: 'CriticalEmbedding.Correction.Phase1.hermitePolynomial_commutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:93:0: 'CriticalEmbedding.Correction.Phase1.derivative_hermiteMode_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:94:0: 'CriticalEmbedding.Correction.Phase1.hermiteMode_span_degreeLE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:95:0: 'CriticalEmbedding.Correction.Phase1.hermiteMode_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2018/2060] Replayed CriticalEmbedding.Correction.Phase1.OccupationLadderChecks
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:178:0: 'CriticalEmbedding.Correction.Phase1.lowerOccupationCoeff_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:179:0: 'CriticalEmbedding.Correction.Phase1.raiseOccupationCoeff_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:180:0: 'CriticalEmbedding.Correction.Phase1.raiseOccupationCoeff_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:181:0: 'CriticalEmbedding.Correction.Phase1.occupationLadders_number_operators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:182:0: 'CriticalEmbedding.Correction.Phase1.occupationLadders_commutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:183:0: 'CriticalEmbedding.Correction.Phase1.occupationLadders_degree_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:184:0: 'CriticalEmbedding.Correction.Phase1.occupationLadders_weighted_square_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2019/2060] Replayed CriticalEmbedding.Correction.Phase1.HermiteOccupationSynthesis
+info: CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean:143:0: 'CriticalEmbedding.Correction.Phase1.exists_finiteHermiteSynthesis_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean:144:0: 'CriticalEmbedding.Correction.Phase1.normalizedHermite_ladders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean:145:0: 'CriticalEmbedding.Correction.Phase1.hermiteCreation_finiteSynthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean:146:0: 'CriticalEmbedding.Correction.Phase1.derivative_finiteHermiteSynthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2052/2132] Replayed CriticalEmbedding.Correction.Phase1.HermiteTensorSpan
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:174:0: 'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_span_totalDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:175:0: 'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_linearIndependent_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:176:0: 'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2173/2177] Replayed CriticalEmbedding.Correction.Phase1.PolynomialCurl
+info: CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:137:0: 'CriticalEmbedding.Correction.Phase1.pderiv_polynomialCreation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:138:0: 'CriticalEmbedding.Correction.Phase1.polynomialRowDerivative_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:139:0: 'CriticalEmbedding.Correction.Phase1.polynomialRowCurl_normal_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:140:0: 'CriticalEmbedding.Correction.Phase1.polynomialCurlMatrix_isHermitian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:141:0: 'CriticalEmbedding.Correction.Phase1.polynomialCurlMatrix_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:142:0: 'CriticalEmbedding.Correction.Phase1.polynomialCurl_trace_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2177/2177] Built CriticalEmbedding.Correction.Phase1.HermiteTensorOperators (7.0s)
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:136:0: 'CriticalEmbedding.Correction.Phase1.pderiv_tensorHermiteMode_vacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:137:0: 'CriticalEmbedding.Correction.Phase1.pderiv_tensorHermiteMode_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:138:0: 'CriticalEmbedding.Correction.Phase1.polynomialCreation_tensorHermiteMode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:139:0: 'CriticalEmbedding.Correction.Phase1.polynomialNumber_tensorHermiteMode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:140:0: 'CriticalEmbedding.Correction.Phase1.polynomialCurl_diagonal_tensorHermiteMode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2177 jobs).
+PROCESS_EXIT=0

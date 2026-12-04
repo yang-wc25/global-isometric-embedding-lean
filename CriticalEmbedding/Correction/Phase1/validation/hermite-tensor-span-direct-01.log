@@ -1,0 +1,52 @@
+CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:61:12: error: typeclass instance problem is stuck
+  Algebra ?m.48 (MvPolynomial ι ℂ)
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Algebra` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:121:36: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.97 ≤ ?m.97
+but is expected to have type
+  d ∈ Set.Iic d
+in the application
+  And.intro le_rfl
+CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:124:36: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.132 ≤ ?m.132
+but is expected to have type
+  d ∈ Set.Iic d
+in the application
+  And.intro le_rfl
+CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:141:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:169:60: error: Application type mismatch: The argument
+  Finset.le_sup (Subtype.prop a)
+has type
+  ?m.58 ↑a ≤ t.sup ?m.58
+but is expected to have type
+  ↑a ∈ {a | ∑ i, a i ≤ D}
+in the application
+  ⟨↑a, ⋯⟩
+'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_span_totalDegree' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_linearIndependent_cutoff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_linearIndependent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+e12c4736251a9a2d00d6b5781b53d143fbf817d18d19c43a4033d88baeb6495b  CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean

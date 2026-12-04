@@ -1,6 +1,6 @@
 # Window 8: correction of the complete metric
 
-**Phase 1; not frozen.** This package proposes the Correction subgraph of the fixed manuscript. The finite correction theorem Q04 and the prescribed-metric embedding theorem are not proved here. The public entry point, shared definitions, Lake configuration and root dependency graph are unchanged.
+**Public interfaces not frozen; independent proof development continues.** This package proposes the Correction subgraph and proves its available analytic, polynomial and physical-transfer leaves. The finite correction theorem Q04 and the prescribed-metric embedding theorem are not proved here. The public entry point, shared definitions, Lake configuration and root dependency graph are unchanged.
 
 The source is `global-isometric-embedding@60a95780c6dbbfca98a43b67b6837965cf17ff1d`, `papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex`, Git blob `c823daa54a9eac94ac2c2fc5926082c84ab415ab`. The primary interval is 2508–3291. Its actual geometric inputs and convergence consumers remain explicit.
 
@@ -9,7 +9,7 @@ The source is `global-isometric-embedding@60a95780c6dbbfca98a43b67b6837965cf17ff
 | File | Contents |
 |---|---|
 | [PROOF_BLUEPRINT.md](Phase1/PROOF_BLUEPRINT.md) | 22 intermediate nodes and 16 analytic leaves, precise TeX intervals, proposed signatures, quantified bounds and the proof route at the first unclosed analytic step. |
-| [dependencies.json](Phase1/dependencies.json) | Acyclic 38-node, 105-edge refinement; external inputs, downstream consumers and high-fan-out nodes. This is a proposal for the coordinator, not a replacement for the shared DAG. |
+| [dependencies.json](Phase1/dependencies.json) | Acyclic 38-node, 106-edge refinement, including the actual P05 predecessor of Q02.04; external inputs, downstream consumers and high-fan-out nodes. This is a proposal for the coordinator, not a replacement for the shared DAG. |
 | [REUSE_AUDIT.md](Phase1/REUSE_AUDIT.md) | Actual declarations, immutable revisions, license evidence, import boundaries and separate upstream build evidence. Includes the located local JanetCartan project and its corank-one limitation. |
 | [INDEPENDENT_AUDIT.md](Phase1/INDEPENDENT_AUDIT.md) | Independent checks of geometry, Gaussian domains, support, signs, sampling, uniform constants, smooth square roots and the same actual map. |
 | [InterfaceChecks.lean](Phase1/InterfaceChecks.lean) | Candidate symmetric tensor and actual residual definitions, plus checks of existing proved declarations. It states no finite-return theorem. |
@@ -17,6 +17,9 @@ The source is `global-isometric-embedding@60a95780c6dbbfca98a43b67b6837965cf17ff
 | [TransferChecks.lean](Phase1/TransferChecks.lean) | Two checked whole-tensor identities for the same actual increment and the original normalized metric defect. Physical chart transport and the finite solver remain separate. |
 | [BUILD_STATUS.md](Phase1/BUILD_STATUS.md) | Exact commands, source versions and outcomes. Successful checks, interrupted attempts and unproved obligations are distinguished. |
 | [PUBLICATION_RECEIPT.md](Phase1/PUBLICATION_RECEIPT.md) | Immutable source commit, all-file readback and actual postpublication compilation/axiom logs. |
+| [CONTINUATION_PROOFS.md](Phase1/CONTINUATION_PROOFS.md) | First continuation snapshot at `5905863e`: 37 proved physical, quartic and occupation-sequence statements, with immutable historical manifest and actual receipts. |
+| [CONTINUATION2_PROOFS.md](Phase1/CONTINUATION2_PROOFS.md) | Same quartic position at velocity order k+2 and complete residual order k; actual physical all-order transfer; finite Hermite synthesis and actual polynomial curl inverse. Exact current sources and replay are recorded in the second manifest. |
+| [CONTINUATION2_AUDIT.md](Phase1/CONTINUATION2_AUDIT.md) | Independent checks of actual maps, derivative grades, complete tensor products, total exponent losses, finite inverse hypotheses and the unclosed complex-unitary/Schwartz bridge. |
 
 ## Two checked algebraic leaves
 

@@ -1,0 +1,133 @@
+UTC 2026-12-04T20:35:12.745883+00:00
+SOURCE_SHA256=ef40c1bc6f65d928494283e195d6cbdc4a5fd9b78ee823826ad8cb510d6af440
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean
+CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:39:15: error: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:37:2: error: unsolved goals
+case pos
+ι : Type u_1
+inst✝ : DecidableEq ι
+i : ι
+P : MvPolynomial ι ℂ
+⊢ P + X i * (pderiv i) P - (pderiv i) ((pderiv i) P) =
+    X i * (pderiv i) P - (pderiv i) ((pderiv i) P) + if True then P else 0
+CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:42:15: error: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:39:15: error: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [one_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:83:47: error: unsolved goals
+ι : Type u_1
+i : ι
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+a b : ι → ℂ
+P : MvPolynomial ι ℂ
+⊢ C (∑ x, b x * (starRingEnd ℂ) (a x)) * P - P * C (∑ x, a x * (starRingEnd ℂ) (b x)) +
+        ∑ x, ∑ x_1, C (b x * (starRingEnd ℂ) (a x_1)) * polynomialCreation x_1 ((pderiv x) P) -
+      ∑ x, ∑ x_1, C (a x * (starRingEnd ℂ) (b x_1)) * polynomialCreation x_1 ((pderiv x) P) =
+    C (∑ x, b x * (starRingEnd ℂ) (a x)) * P - P * C (a i * (starRingEnd ℂ) (b i)) +
+        ∑ x, ∑ x_1, C (b x * (starRingEnd ℂ) (a x_1)) * polynomialCreation x_1 ((pderiv x) P) -
+      ∑ x, ∑ x_1, C (a x * (starRingEnd ℂ) (b x_1)) * polynomialCreation x_1 ((pderiv x) P)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:94:53: error: unsolved goals
+ι : Type u_1
+a b : ι → ℂ
+i j : ι
+⊢ -((starRingEnd ℂ) 2 * Complex.I * (starRingEnd ℂ) (a j) * b i) +
+      (starRingEnd ℂ) 2 * Complex.I * (starRingEnd ℂ) (b j) * a i =
+    -(Complex.I * (starRingEnd ℂ) (a j) * b i * 2) + Complex.I * (starRingEnd ℂ) (b j) * a i * 2
+CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:126:4: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.229 ?m.226 = Finset.sum ?m.229 ?m.227
+with the goal
+  C (2 * ↑m) * (C (∑ i, b i * (starRingEnd ℂ) (a i) - a ?m.198 * (starRingEnd ℂ) (b ?m.198)) * P) =
+    ∑ i, C (Complex.I * ↑m) * (C (polynomialCurlMatrix a b i i) * P)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.229, ?m.226 x = ?m.227 x) → Finset.sum ?m.229 ?m.226 = Finset.sum ?m.229 ?m.227
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  AddMonoidAlgebra.mul' ↦ 12
+
+case e_a
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+m : ℝ
+a b : ι → ℂ
+P : MvPolynomial ι ℂ
+hc :
+  ∀ (i j : ι),
+    C (2 * ↑m) * C (b i * (starRingEnd ℂ) (a j) - a i * (starRingEnd ℂ) (b j)) =
+      C (Complex.I * ↑m) * C (polynomialCurlMatrix a b i j)
+⊢ C (2 * ↑m) * (C (∑ i, b i * (starRingEnd ℂ) (a i) - a ?m.198 * (starRingEnd ℂ) (b ?m.198)) * P) =
+    ∑ i, C (Complex.I * ↑m) * (C (polynomialCurlMatrix a b i i) * P)
+CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:118:50: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+m : ℝ
+a b : ι → ℂ
+P : MvPolynomial ι ℂ
+hc :
+  ∀ (i j : ι),
+    C (2 * ↑m) * C (b i * (starRingEnd ℂ) (a j) - a i * (starRingEnd ℂ) (b j)) =
+      C (Complex.I * ↑m) * C (polynomialCurlMatrix a b i j)
+⊢ ι
+CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:124:63: error: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_sum, Finset.sum_mul, mul_add, Finset.mul_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Correction.Phase1.pderiv_polynomialCreation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialRowDerivative_adjoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialRowCurl_normal_ordered' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialCurlMatrix_isHermitian' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialCurlMatrix_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialCurl_trace_formula' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

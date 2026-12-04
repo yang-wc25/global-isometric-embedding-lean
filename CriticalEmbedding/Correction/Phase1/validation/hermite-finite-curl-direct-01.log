@@ -1,0 +1,21 @@
+CriticalEmbedding/Correction/Phase1/HermiteFiniteCurlInverse.lean:41:34: error: This simp argument is unused:
+  Module.Basis.coe_span_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [finiteTensorHermiteBasis]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Correction.Phase1.finiteDiagonalCurlInverse_corrected_rows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.finiteTensorHermiteBasis_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.finiteDiagonalCurlInverse_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physicalCurl_finiteDiagonalCurlInverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+aab43f940745987a4dd0a963977e6a72478caa969f2245736b2a4e674fa61720  CriticalEmbedding/Correction/Phase1/HermiteFiniteCurlInverse.lean

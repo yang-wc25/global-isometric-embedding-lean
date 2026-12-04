@@ -1,0 +1,147 @@
+UTC 2026-12-04T20:24:28.108987+00:00
+PUBLISHED_COMMIT=5905863e4965a1c71124fc7900d1d6e15b833a0a
+ALL_27_FILES_COMPLETE_READBACK=true
+
+COMMAND: lake build
+⚠ [2565/2608] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2608] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2608 jobs).
+PROCESS_EXIT=0
+
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/PhysicalTransfer.lean
+'CriticalEmbedding.Correction.Phase1.physical_updated_metric_defect' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_metric_transfer_comparisonResidual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_metric_transfer_scaled_arguments' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.centered_source_pullback_metric_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.centered_source_pullback_defect_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_metric_transfer_in_material_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean
+'CriticalEmbedding.Correction.Phase1.quarticPosition_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.norm_quarticPosition_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Correction.Phase1.norm_quarticPosition_velocity_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.actual_quartic_strain_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.comparisonResidual_quarticPosition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.abs_metricCrossTerm_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.abs_quarticRemainder_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/QuarticExponents.lean
+'CriticalEmbedding.Correction.Phase1.correction_scale_exponent_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.quartic_velocity_exponent_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.quartic_metric_exponent_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.quartic_velocity_power_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.quartic_metric_power_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean
+'CriticalEmbedding.Correction.Phase1.occupationDivision_finite_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_weighted_square_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean
+'CriticalEmbedding.Correction.Phase1.occupationLadders_number_operators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationLadders_commutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationLadders_degree_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationLadders_weighted_square_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean
+'CriticalEmbedding.Correction.Phase1.occupationPrimitive_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationPrimitive_grade_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationPrimitive_weighted_square_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.gaussianOccupationPrimitive_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean
+'CriticalEmbedding.Correction.Phase1.weighted_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_nativeVelocityOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/MaterialVelocity.lean
+'CriticalEmbedding.Correction.Phase1.material_increment_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.material_increment_directional_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.material_centered_velocity_change' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.quartic_material_velocity_and_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+
+ALL_COMMANDS_PASSED=True

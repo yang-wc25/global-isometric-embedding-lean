@@ -1,0 +1,14 @@
+'CriticalEmbedding.Correction.Phase1.exists_finiteHermiteSynthesis_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.normalizedHermite_ladders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.hermiteCreation_finiteSynthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.derivative_finiteHermiteSynthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0
+5e8f59f1b39e004a9ca68be89e4bd3ed3aafc256b7fab59e6cda3686eb8fc565  CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean

@@ -1,0 +1,186 @@
+Fri Dec  4 20:30:46 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+ccc88b9e2494de5ba7fc666214f1233a6a6f449660d4ce136c853bb0d46d269c  CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean
+lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean
+CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:55:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedFDeriv ℝ (j + 1) (fun x => ?m.248 • ((f ∘ fun z => a + s • z) x - center)) y
+in the target expression
+  iteratedFDeriv ℝ (j + 1) (fun z => s⁻¹ • (f (a + s • z) - center)) y =
+    (s⁻¹ * s ^ (j + 1)) • iteratedFDeriv ℝ (j + 1) f (a + s • y)
+
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+O : Set E
+hO : IsOpen O
+f : E → F
+j : ℕ
+hf : ContDiffOn ℝ (↑(j + 1)) f O
+a : E
+center : F
+s : ℝ
+y : E
+hy : a + s • y ∈ O
+hfAt : ContDiffAt ℝ (↑(j + 1)) f (a + s • y)
+harg : ContDiffAt ℝ (↑(j + 1)) (fun z => a + s • z) y
+hcenter : ContDiffAt ℝ (↑(j + 1)) (fun x => (f ∘ fun z => a + s • z) x - center) y
+⊢ iteratedFDeriv ℝ (j + 1) (fun z => s⁻¹ • (f (a + s • z) - center)) y =
+    (s⁻¹ * s ^ (j + 1)) • iteratedFDeriv ℝ (j + 1) f (a + s • y)
+CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:97:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedFDeriv ℝ k (fun x => ?m.327 • (V ∘ fun z => b + s⁻¹ • z) x) x
+in the target expression
+  iteratedFDeriv ℝ k (fun z => (s * μ) • V (b + s⁻¹ • z)) x = (s * μ * s⁻¹ ^ k) • iteratedFDeriv ℝ k V (s⁻¹ • (x - a))
+
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+O : Set E
+hO : IsOpen O
+V : E → F
+k : ℕ
+hV : ContDiffOn ℝ (↑k) V O
+a : E
+s μ : ℝ
+x : E
+hx : s⁻¹ • (x - a) ∈ O
+b : E := -(s⁻¹ • a)
+hpoint : ∀ (z : E), b + s⁻¹ • z = s⁻¹ • (z - a)
+hin : b + s⁻¹ • x ∈ O
+hc : ContDiffAt ℝ (↑k) (fun z => b + s⁻¹ • z) x
+hVAt : ContDiffAt ℝ (↑k) (V ∘ fun z => b + s⁻¹ • z) x
+hfun : (fun z => (s * μ) • V (s⁻¹ • (z - a))) = fun z => (s * μ) • V (b + s⁻¹ • z)
+⊢ iteratedFDeriv ℝ k (fun z => (s * μ) • V (b + s⁻¹ • z)) x = (s * μ * s⁻¹ ^ k) • iteratedFDeriv ℝ k V (s⁻¹ • (x - a))
+CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:127:6: error: Tactic `rfl` failed: equality lhs
+  ‖iteratedFDeriv ℝ k V (s⁻¹ • (x - a))‖ * (|s * μ| * (δ ^ k * (|s| ^ k * |s|⁻¹ ^ k)))
+is not definitionally equal to rhs
+  ‖iteratedFDeriv ℝ k V (s⁻¹ • (x - a))‖ * (|s * μ| * (δ ^ k * (|s|⁻¹ ^ k * |s| ^ k)))
+
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+O : Set E
+hO : IsOpen O
+V : E → F
+k : ℕ
+hV : ContDiffOn ℝ (↑k) V O
+a : E
+s μ δ : ℝ
+hs : s ≠ 0
+x : E
+hx : s⁻¹ • (x - a) ∈ O
+hunit : |s| ^ k * |s|⁻¹ ^ k = 1
+⊢ ‖iteratedFDeriv ℝ k V (s⁻¹ • (x - a))‖ * (|s * μ| * (δ ^ k * (|s| ^ k * |s|⁻¹ ^ k))) =
+    ‖iteratedFDeriv ℝ k V (s⁻¹ • (x - a))‖ * (|s * μ| * (δ ^ k * (|s|⁻¹ ^ k * |s| ^ k)))
+'CriticalEmbedding.Correction.Phase1.affine_material_source_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.centered_material_jet_factors' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.centered_material_jet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.norm_centered_material_jet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_increment_jet_factors' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_increment_jet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_physical_increment_jet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+Fri Dec  4 20:31:21 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+3cbb4b1651b97c527a94542429a9f70a64b8446b2ded098e047fc41319c6a99b  CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean
+lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean
+CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean:59:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedFDeriv ℝ (j + 1) (fun z => f (a + s • z) - ?m.346) y
+in the target expression
+  s⁻¹ • iteratedFDeriv ℝ (j + 1) (fun z => (f - fun x => center) (a + s • z)) y =
+    (s⁻¹ * s ^ (j + 1)) • iteratedFDeriv ℝ (j + 1) f (a + s • y)
+
+E : Type u_1
+F : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+O : Set E
+hO : IsOpen O
+f : E → F
+j : ℕ
+hf : ContDiffOn ℝ (↑(j + 1)) f O
+a : E
+center : F
+s : ℝ
+y : E
+hy : a + s • y ∈ O
+hfAt : ContDiffAt ℝ (↑(j + 1)) f (a + s • y)
+harg : ContDiffAt ℝ (↑(j + 1)) (fun z => a + s • z) y
+hcenter : ContDiffAt ℝ (↑(j + 1)) (fun z => f (a + s • z) - center) y
+⊢ s⁻¹ • iteratedFDeriv ℝ (j + 1) (fun z => (f - fun x => center) (a + s • z)) y =
+    (s⁻¹ * s ^ (j + 1)) • iteratedFDeriv ℝ (j + 1) f (a + s • y)
+'CriticalEmbedding.Correction.Phase1.affine_material_source_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.centered_material_jet_factors' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.centered_material_jet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.norm_centered_material_jet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_increment_jet_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_increment_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_physical_increment_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+Fri Dec  4 20:32:00 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+f1a7912e70436f50f30641d70e0e52bf76b1a5df4f0517db1be01562adfd2641  CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean
+lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean
+'CriticalEmbedding.Correction.Phase1.affine_material_source_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.centered_material_jet_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.centered_material_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Correction.Phase1.norm_centered_material_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_increment_jet_factors' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_increment_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_physical_increment_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0

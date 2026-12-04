@@ -1,0 +1,35 @@
+Fri Dec  4 20:38:54 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+d3aebeb653b246efbf0df3fca68758a4cd115c58ba07cb34cbfaef9c175fb3b0  CriticalEmbedding/Correction/Phase1/PhysicalHistoryCross.lean
+lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/PhysicalHistoryCross.lean
+CriticalEmbedding/Correction/Phase1/PhysicalHistoryCross.lean:59:2: error: No goals to be solved
+'CriticalEmbedding.Correction.Phase1.physical_history_cross_eq_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_history_cross_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_physical_history_cross_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_smoothed_history_cross_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+Fri Dec  4 20:39:14 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+6bd24545263ad2d4ff4f5e7325c99cdd14b411af661bce2c4686939766f61901  CriticalEmbedding/Correction/Phase1/PhysicalHistoryCross.lean
+lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/PhysicalHistoryCross.lean
+'CriticalEmbedding.Correction.Phase1.physical_history_cross_eq_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.physical_history_cross_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_physical_history_cross_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_smoothed_history_cross_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0

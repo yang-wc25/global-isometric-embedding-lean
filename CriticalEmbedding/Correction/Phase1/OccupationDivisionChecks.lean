@@ -25,15 +25,24 @@ namespace CriticalEmbedding.Correction.Phase1
 
 /-- The actual shifted curl multiplier for occupations `p,q`, including the
 carrier factor. Positive labels have `m = 1,2,3,4` in the application. -/
-def occupationCurlMultiplier (m lambdaPlus lambdaMinus : ℝ) (p q : ℕ) : ℂ :=
+@[expose] def occupationCurlMultiplier (m lambdaPlus lambdaMinus : ℝ) (p q : ℕ) : ℂ :=
   Complex.I * ((m * (((p : ℝ) + 1) * lambdaPlus + ((q : ℝ) + 1) * lambdaMinus) : ℝ) : ℂ)
+
+/-- Public coefficient formula for downstream modules. -/
+@[simp] theorem occupationCurlMultiplier_apply (m lp lm : ℝ) (p q : ℕ) :
+    occupationCurlMultiplier m lp lm p q =
+      Complex.I * ((m * (((p : ℝ)+1)*lp + ((q : ℝ)+1)*lm) : ℝ) : ℂ) := rfl
 
 /-- Coefficientwise division by the indicated multipliers. The right inverse
 and all estimates below are for this same complex-linear map. -/
-def occupationDivision {ι : Type*} (z : ι → ℂ) : (ι → ℂ) →ₗ[ℂ] (ι → ℂ) where
+@[expose] def occupationDivision {ι : Type*} (z : ι → ℂ) : (ι → ℂ) →ₗ[ℂ] (ι → ℂ) where
   toFun f i := f i / z i
   map_add' f g := by funext i; exact add_div _ _ _
   map_smul' a f := by funext i; exact mul_div_assoc _ _ _
+
+/-- Pointwise evaluation is part of the exported operator interface. -/
+@[simp] theorem occupationDivision_apply {ι : Type*} (z f : ι → ℂ) (i : ι) :
+    occupationDivision z f i = f i / z i := rfl
 
 /-- Finite polynomial data only need a nonzero shifted eigenvalue up to their
 own cutoff (TeX 2745–2749, 2773–2777). Division preserves the cutoff even
@@ -146,5 +155,7 @@ theorem occupationDivision_weighted_square_sum {ι : Type*} {m ε r lambdaPlus l
 #print axioms occupationDivision_finite_degree
 #print axioms occupationDivision_spec
 #print axioms occupationDivision_weighted_square_sum
+#print axioms occupationCurlMultiplier_apply
+#print axioms occupationDivision_apply
 
 end CriticalEmbedding.Correction.Phase1

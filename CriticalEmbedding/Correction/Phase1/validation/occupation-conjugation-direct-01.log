@@ -1,0 +1,36 @@
+UTC 2026-12-04T20:26:10.244428+00:00
+SOURCE_SHA256=a36f355424c74eca060cd637d30d3b25fe283afde745a799168b5931bfbc1849
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/OccupationConjugation.lean
+CriticalEmbedding/Correction/Phase1/OccupationConjugation.lean:22:13: error: Invalid simp theorem `occupationCurlMultiplier`: Expected a definition with an exposed body
+CriticalEmbedding/Correction/Phase1/OccupationConjugation.lean:22:2: error: `simp` made no progress
+CriticalEmbedding/Correction/Phase1/OccupationConjugation.lean:31:2: error: 'change' tactic failed, pattern
+  (starRingEnd ℂ) (f i) / (starRingEnd ℂ) (z i) = (starRingEnd ℂ) (f i / z i)
+is not definitionally equal to target
+  (occupationDivision fun i => (starRingEnd ℂ) (z i)) (fun i => (starRingEnd ℂ) (f i)) i =
+    (starRingEnd ℂ) ((occupationDivision z) f i)
+CriticalEmbedding/Correction/Phase1/OccupationConjugation.lean:59:13: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.330 = ?m.330
+but is expected to have type
+  True
+in the application
+  ⟨hf, rfl⟩
+'CriticalEmbedding.Correction.Phase1.occupationCurlMultiplier_neg' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_conjugate' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_neg_carrier' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.occupationDivision_neg_weighted_square_sum' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

@@ -1,0 +1,144 @@
+{
+  "commit": "5905863e4965a1c71124fc7900d1d6e15b833a0a",
+  "parent": "63c2e913b473876c1bbf22be22d35852e18e70cf",
+  "expected_sha": "63c2e913b473876c1bbf22be22d35852e18e70cf",
+  "force": false,
+  "files": [
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/PhysicalTransfer.lean",
+      "blob": "3cc376613793671e7137b72004c8e4c94a1ff037",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/QuarticCorrection.lean",
+      "blob": "76d5b31d432a7d5435644dd121cbe8016e575e0c",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/QuarticExponents.lean",
+      "blob": "400eb75618d0df760b4a60bd62caf5a90223879e",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean",
+      "blob": "ef36b8b38c40412e2182871a0f265664679aa142",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean",
+      "blob": "30194e7f3820daa020d073334fb15c7602e5150c",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/OccupationPrimitive.lean",
+      "blob": "cfcdb2bcd3d272418977def9f196c30bec81a83b",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean",
+      "blob": "fe61fe37738f8cba097be203bc3d8fd817b5cf47",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/MaterialVelocity.lean",
+      "blob": "39742353fa127ce5df93fffc7cde2a08ddcd01cd",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/CONTINUATION_PROOFS.md",
+      "blob": "0f4db779cacb15e7bf3b361c3681e1988f6c90ca",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/dependencies.json",
+      "blob": "d2ba25ba36f23766fbb719799f6be8161bcbebd2",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/continuation-manifest.json",
+      "blob": "2466e97a16c8f8a4462a566cbf72edc9de49e5cf",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/continuation-bridges-lake-build.log",
+      "blob": "db18dd6b5aaf430ab14c963ab2d95abe479e0179",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/continuation-leaves-lake-build.log",
+      "blob": "5b0360d7322c4d52cf9c37b86a2fe6543aeda718",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/continuation-parent-63c2e913-build.log",
+      "blob": "7ae59983fd79c8440d456712d896cd2613ca12f6",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/continuation-restore-build.log",
+      "blob": "ad0940382ea8b538df96926e6b7163464432e6b6",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/material-velocity.log",
+      "blob": "a9f8800aa12150fae30986784ac6a18973288859",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/native-derivative-bounds.log",
+      "blob": "74afc36f1d106426c04fb109f2ee6bf5c6941eb9",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/occupation-division-direct-01.log",
+      "blob": "d143225b4e41e1701b0fe5b5e1434e2d630d8524",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/occupation-division-direct-02.log",
+      "blob": "975f6dd6dd48555be1db4d86d4a7b00eafce3027",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/occupation-division-direct-03.log",
+      "blob": "c30eb098f226d4c02e24650fc77a9cdd7c1c07dc",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/occupation-ladder-direct-01.log",
+      "blob": "0149abdf2257b01d0d2696bcdfeb3dc12e629623",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/occupation-primitive-direct-01.log",
+      "blob": "43d0a79871eda1ea4f7437fc3d319c404cab535a",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/occupation-primitive-direct-02.log",
+      "blob": "9674090ab54d47a8fc90d4bc312821086aaaa38f",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/occupation-primitive-direct-03.log",
+      "blob": "547da6e695a9f2b0de37810c58bd4b4ae4c0196d",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/physical-transfer.log",
+      "blob": "a04041c13da11c2486ceddeb1fb399963469cf82",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/quartic-correction.log",
+      "blob": "bb131cc3683b822cc19731de48946ce76d82b3e6",
+      "complete_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/validation/quartic-exponents-direct-01.log",
+      "blob": "c6896c93b2c2a4dff01a409f9ec354126c4ae30f",
+      "complete_content_equal": true
+    }
+  ],
+  "passed": true
+}

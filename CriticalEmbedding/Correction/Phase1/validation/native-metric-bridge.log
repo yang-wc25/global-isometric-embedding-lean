@@ -1,0 +1,61 @@
+Fri Dec  4 20:22:33 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+8d70adf6a29c7eef2835170e6dd6e6866f192e4b00c8c6cfc4fdda1429cc7955  CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean
+lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean
+CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean:69:78: error: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CriticalEmbedding.Correction.Phase1.native_velocity_eq_within' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.nativeVelocityOn_comp_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.native_gram_component_eq_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.native_cross_component_eq_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.native_gram_component_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.native_cross_component_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_native_gram_component_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_native_cross_component_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+Fri Dec  4 20:23:02 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+cbb2a0ab170738177c2da158af71bb9253ca7ebb26db3c8f864153b2b76eca75  CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean
+lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean
+'CriticalEmbedding.Correction.Phase1.native_velocity_eq_within' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.nativeVelocityOn_comp_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.native_gram_component_eq_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.native_cross_component_eq_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.native_gram_component_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.native_cross_component_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_native_gram_component_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_native_cross_component_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0

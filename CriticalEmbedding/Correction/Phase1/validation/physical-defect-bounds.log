@@ -1,0 +1,347 @@
+Fri Dec  4 20:44:53 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+6bd24545263ad2d4ff4f5e7325c99cdd14b411af661bce2c4686939766f61901  CriticalEmbedding/Correction/Phase1/PhysicalHistoryCross.lean
+lake build CriticalEmbedding.Correction.Phase1.PhysicalHistoryCross
+⚠ [2559/2579] Replayed CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Analysis.InnerProductSpace.Calculus` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Data.Nat.Choose.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:118:0: 'CriticalEmbedding.Correction.Phase1.weighted_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:119:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeVelocityOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:120:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean:121:0: 'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2580/2597] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2581/2597] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2587/2597] Replayed GlobalEmbedding.Paper.NormalSpace
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2588/2597] Replayed GlobalEmbedding.Paper.CenteredNormalHessian
+warning: src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessian.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/CenteredNormalHessian.lean: imports `Mathlib.LinearAlgebra.BilinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2620/2627] Replayed GlobalEmbedding.Paper.GeneralChartContDiff
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartContDiff.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartContDiff.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2621/2627] Replayed GlobalEmbedding.Paper.GeneralMaximalChartRangeNeighborhood
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralMaximalChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2622/2627] Replayed GlobalEmbedding.Paper.NormalProjectionTangent
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionTangent.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2626/2652] Replayed GlobalEmbedding.Paper.NormalProjectionGeneralChartDerivative
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectionGeneralChartDerivative.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2639/2652] Replayed GlobalEmbedding.Paper.ProjectedHessianChain
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Symmetric` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedHessianChain.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2641/2652] Replayed GlobalEmbedding.Paper.GeneralChartTangentTransport
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartTangentTransport.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartTangentTransport.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2642/2652] Replayed GlobalEmbedding.Paper.TangentSectionExtensionGeneral
+warning: src/Foundations/GlobalEmbedding/Paper/TangentSectionExtensionGeneral.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2643/2652] Replayed GlobalEmbedding.Paper.GeneralTangentCoordinates
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentCoordinates.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2644/2652] Replayed GlobalEmbedding.Paper.GeneralChartRangeNeighborhood
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartRangeNeighborhood.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2645/2652] Replayed GlobalEmbedding.Paper.GeneralChartPushforward
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralChartPushforward.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2646/2652] Replayed GlobalEmbedding.Paper.GeneralTangentTrivialization
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentTrivialization.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralTangentTrivialization.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2647/2652] Replayed GlobalEmbedding.Paper.GeneralPushedFieldCoordinates
+warning: src/Foundations/GlobalEmbedding/Paper/GeneralPushedFieldCoordinates.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2649/2652] Replayed GlobalEmbedding.Paper.ProjectedPushforwardDerivative
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/ProjectedPushforwardDerivative.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2663/2674] Replayed GlobalEmbedding.Paper.NormalProjectedCovariantHessianGeneral
+warning: src/Foundations/GlobalEmbedding/Paper/NormalProjectedCovariantHessianGeneral.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2671/2674] Replayed GlobalEmbedding.Offline.ImmersionRescaling
+warning: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean: imports `Mathlib.Geometry.Manifold.Algebra.SMul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:276:0: 'GlobalEmbedding.Offline.contMDiff_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:277:0: 'GlobalEmbedding.Offline.ambientDerivative_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:278:0: 'GlobalEmbedding.Offline.mfderiv_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:279:0: 'GlobalEmbedding.Offline.inducedMetric_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:280:0: 'GlobalEmbedding.Offline.normalSpace_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:281:0: 'GlobalEmbedding.Offline.trueSecondForm_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:282:0: 'GlobalEmbedding.Offline.goodCovector_const_rescale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:283:0: 'GlobalEmbedding.Offline.phaseRegular_const_rescale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:284:0: 'GlobalEmbedding.Offline.immersion_const_rescale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:285:0: 'GlobalEmbedding.Offline.norm_const_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:286:0: 'GlobalEmbedding.Offline.phaseRegular_immersion_const_rescale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:287:0: 'GlobalEmbedding.Offline.inducedMetric_inverse_rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean:288:0: 'GlobalEmbedding.Offline.norm_inverse_rescale_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2672/2674] Replayed GlobalEmbedding.Offline.RepairMetricIdentity
+warning: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:246:0: 'GlobalEmbedding.Offline.ambientDerivative_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:247:0: 'GlobalEmbedding.Offline.ambientDerivative_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:248:0: 'GlobalEmbedding.Offline.inducedMetric_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:249:0: 'GlobalEmbedding.Offline.metricCrossTerm_sub_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:250:0: 'GlobalEmbedding.Offline.inducedMetric_actual_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:251:0: 'GlobalEmbedding.Offline.repair_defect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:252:0: 'GlobalEmbedding.Offline.repair_normalized_defect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:253:0: 'GlobalEmbedding.Offline.repair_initial_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean:254:0: 'GlobalEmbedding.Offline.repair_initial_normalized_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2673/2674] Replayed CriticalEmbedding.Correction.Phase1.NativeMetricBridge
+info: CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean:105:0: 'CriticalEmbedding.Correction.Phase1.native_velocity_eq_within' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean:106:0: 'CriticalEmbedding.Correction.Phase1.nativeVelocityOn_comp_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean:107:0: 'CriticalEmbedding.Correction.Phase1.native_gram_component_eq_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean:108:0: 'CriticalEmbedding.Correction.Phase1.native_cross_component_eq_pairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean:109:0: 'CriticalEmbedding.Correction.Phase1.native_gram_component_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean:110:0: 'CriticalEmbedding.Correction.Phase1.native_cross_component_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean:111:0: 'CriticalEmbedding.Correction.Phase1.weighted_native_gram_component_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/NativeMetricBridge.lean:112:0: 'CriticalEmbedding.Correction.Phase1.weighted_native_cross_component_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2674/2674] Built CriticalEmbedding.Correction.Phase1.PhysicalHistoryCross (19s)
+warning: CriticalEmbedding/Correction/Phase1/PhysicalHistoryCross.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Correction/Phase1/PhysicalHistoryCross.lean:107:0: 'CriticalEmbedding.Correction.Phase1.physical_history_cross_eq_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/PhysicalHistoryCross.lean:108:0: 'CriticalEmbedding.Correction.Phase1.physical_history_cross_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/PhysicalHistoryCross.lean:109:0: 'CriticalEmbedding.Correction.Phase1.weighted_physical_history_cross_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/PhysicalHistoryCross.lean:110:0: 'CriticalEmbedding.Correction.Phase1.weighted_smoothed_history_cross_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2674 jobs).
+BUILD_EXIT=0
+Fri Dec  4 20:45:30 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+392383226a12ccc635a0e2e3dc965c0ab688c5346cb77e1f300e1ab66d1b3c3a  CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean
+lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean
+CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean:24:26: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.depArrow` found
+  (x : M) → LinearMap.BilinForm ℝ (TangentSpace I x)
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean:28:57: error: elaboration function for `_private.CriticalEmbedding.Correction.Phase1.PhysicalDefectBounds.0.CriticalEmbedding.Correction.Phase1.termForms` has not been implemented
+  Forms
+CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean:36:9: error: elaboration function for `_private.CriticalEmbedding.Correction.Phase1.PhysicalDefectBounds.0.CriticalEmbedding.Correction.Phase1.termForms` has not been implemented
+  Forms
+CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean:44:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Correction.Phase1.smoothed_iterate_displacement_difference`:
+  [TopologicalSpace M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean:51:65: error: elaboration function for `_private.CriticalEmbedding.Correction.Phase1.PhysicalDefectBounds.0.CriticalEmbedding.Correction.Phase1.termForms` has not been implemented
+  Forms
+CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean:96:78: error: elaboration function for `_private.CriticalEmbedding.Correction.Phase1.PhysicalDefectBounds.0.CriticalEmbedding.Correction.Phase1.termForms` has not been implemented
+  Forms
+'CriticalEmbedding.Correction.Phase1.smoothed_iterate_displacement_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean:139:14: error(lean.unknownIdentifier): Unknown constant `updated_physical_defect_eqOn`
+CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean:140:14: error(lean.unknownIdentifier): Unknown constant `weighted_updated_physical_defect_jet_le`
+PROCESS_EXIT=1
+Fri Dec  4 20:46:06 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+1bfb9563fedfada11f682e9cd22be22786b780bdbef1cdf9e6946737acc742a2  CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean
+lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean
+CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean:64:68: error: unsolved goals
+E : Type u_1
+B : Type u_2
+H : Type u_3
+M : Type u_4
+inst✝⁶ : NormedAddCommGroup E
+inst✝⁵ : NormedSpace ℝ E
+inst✝⁴ : NormedAddCommGroup B
+inst✝³ : NormedSpace ℝ B
+inst✝² : TopologicalSpace H
+I : ModelWithCorners ℝ B H
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace H M
+N : ℕ
+O : Set E
+s h μ : ℝ
+hμ : μ ≠ 0
+c : E → M
+center : Ambient
+g : (x : M) → LinearMap.BilinForm ℝ (TangentSpace I x)
+F Fbar Werr V : M → Ambient
+hF : ContMDiff I 𝓘(ℝ, Ambient) ∞ F
+hFbar : ContMDiff I 𝓘(ℝ, Ambient) ∞ Fbar
+hW : ContMDiff I 𝓘(ℝ, Ambient) ∞ Werr
+hV : ContMDiff I 𝓘(ℝ, Ambient) ∞ V
+hdiff : F - Fbar = μ • Werr
+hc : ∀ y ∈ O, MDiffAt c y
+Dph Dbarph : SymmetricTensorSection
+hdef : ∀ y ∈ O, (μ ^ 2)⁻¹ • (s ^ 2 • g (c y) - inducedMetric (s • F) (c y)) = h • ↑Dph (c y)
+u v y : E
+hy : y ∈ O
+ξ : E ≃L[ℝ] TangentSpace 𝓘(ℝ, E) y := (NormedSpace.fromTangentSpace y).symm
+htransfer :
+  have Dc := mfderiv% c y;
+  have P := s • F + (s * μ) • V;
+  have residual :=
+    h • (↑Dph (c y) - ↑Dbarph (c y)) + comparisonResidual h μ Dbarph (s • Fbar) (s • V) (c y) -
+      metricCrossTerm (s • Werr) (s • V) (c y);
+  (μ ^ 2)⁻¹ *
+      ((s ^ 2)⁻¹ * ((s ^ 2 • g (c y)) (Dc (ξ u))) (Dc (ξ v)) -
+        ((inducedMetric (fun z => s⁻¹ • (P (c z) - center)) y) (ξ u)) (ξ v)) =
+    (s ^ 2)⁻¹ * (residual (Dc (ξ u))) (Dc (ξ v))
+⊢ (s ^ 2)⁻¹ * ((h • (↑Dph (c y) - ↑Dbarph (c y))) ((mfderiv% c y) (ξ u))) ((mfderiv% c y) (ξ v)) +
+        (s ^ 2)⁻¹ *
+          ((comparisonResidual h μ Dbarph (s • Fbar) (s • V) (c y)) ((mfderiv% c y) (ξ u))) ((mfderiv% c y) (ξ v)) -
+      (s ^ 2)⁻¹ * ((metricCrossTerm (s • Werr) (s • V) (c y)) ((mfderiv% c y) (ξ u))) ((mfderiv% c y) (ξ v)) =
+    (s ^ 2)⁻¹ *
+          ((h • (↑Dph (c y) - ↑Dbarph (c y))) ((mfderiv% c y) ((NormedSpace.fromTangentSpace y).symm u)))
+            ((mfderiv% c y) ((NormedSpace.fromTangentSpace y).symm v)) +
+        (s ^ 2)⁻¹ *
+          ((comparisonResidual h μ Dbarph (s • Fbar) (s • V) (c y))
+              ((mfderiv% c y) ((NormedSpace.fromTangentSpace y).symm u)))
+            ((mfderiv% c y) ((NormedSpace.fromTangentSpace y).symm v)) -
+      (s ^ 2)⁻¹ *
+        ((metricCrossTerm (s • Werr) (s • V) (c y)) ((mfderiv% c y) ((NormedSpace.fromTangentSpace y).symm u)))
+          ((mfderiv% c y) ((NormedSpace.fromTangentSpace y).symm v))
+CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean:131:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedFDerivWithin ℝ k
+    ((fun x =>
+        scaledSourceTensorComponent s c (fun z => h • (↑Dph z - ↑Dbarph z)) u v x +
+          scaledSourceTensorComponent s c (comparisonResidual h μ Dbarph (s • Fbar) (s • V)) u v x) -
+      physicalHistoryCrossComponent s c Werr V u v)
+    O y
+in the target expression
+  δ ^ k *
+      ‖iteratedFDerivWithin ℝ k
+          (scaledSourceTensorComponent s c (fun x => h • (↑Dph x - ↑Dbarph x)) u v +
+              scaledSourceTensorComponent s c (comparisonResidual h μ Dbarph (s • Fbar) (s • V)) u v -
+            physicalHistoryCrossComponent s c Werr V u v)
+          O y‖ ≤
+    d + r + 2 * 2 ^ k * (a * b) * (‖u‖ * ‖v‖)
+
+E : Type u_1
+B : Type u_2
+H : Type u_3
+M : Type u_4
+inst✝⁶ : NormedAddCommGroup E
+inst✝⁵ : NormedSpace ℝ E
+inst✝⁴ : NormedAddCommGroup B
+inst✝³ : NormedSpace ℝ B
+inst✝² : TopologicalSpace H
+I : ModelWithCorners ℝ B H
+inst✝¹ : TopologicalSpace M
+inst✝ : ChartedSpace H M
+N : ℕ
+O : Set E
+hO : IsOpen O
+y : E
+hy : y ∈ O
+s h μ : ℝ
+hs : s ≠ 0
+hμ : μ ≠ 0
+c : E → M
+center : Ambient
+g : (x : M) → LinearMap.BilinForm ℝ (TangentSpace I x)
+F Fbar Werr V : M → Ambient
+hF : ContMDiff I 𝓘(ℝ, Ambient) ∞ F
+hFbar : ContMDiff I 𝓘(ℝ, Ambient) ∞ Fbar
+hW : ContMDiff I 𝓘(ℝ, Ambient) ∞ Werr
+hV : ContMDiff I 𝓘(ℝ, Ambient) ∞ V
+hdiff : F - Fbar = μ • Werr
+hc : ∀ z ∈ O, MDiffAt c z
+Dph Dbarph : SymmetricTensorSection
+hdef : ∀ z ∈ O, (μ ^ 2)⁻¹ • (s ^ 2 • g (c z) - inducedMetric (s • F) (c z)) = h • ↑Dph (c z)
+k : ℕ
+hWc : ContDiffOn ℝ (↑k + 1) (Werr ∘ c) O
+hVc : ContDiffOn ℝ (↑k + 1) (V ∘ c) O
+u v : E
+δ a b d r : ℝ
+hδ : 0 ≤ δ
+ha : ∀ i ≤ k, δ ^ i * ‖iteratedFDerivWithin ℝ i (fderivWithin ℝ (Werr ∘ c) O) O y‖ ≤ a
+hb : ∀ i ≤ k, δ ^ i * ‖iteratedFDerivWithin ℝ i (fderivWithin ℝ (V ∘ c) O) O y‖ ≤ b
+hdata : ContDiffWithinAt ℝ (↑k) (scaledSourceTensorComponent s c (fun z => h • (↑Dph z - ↑Dbarph z)) u v) O y
+hcmp :
+  ContDiffWithinAt ℝ (↑k) (scaledSourceTensorComponent s c (comparisonResidual h μ Dbarph (s • Fbar) (s • V)) u v) O y
+hd :
+  δ ^ k * ‖iteratedFDerivWithin ℝ k (scaledSourceTensorComponent s c (fun z => h • (↑Dph z - ↑Dbarph z)) u v) O y‖ ≤ d
+hr :
+  δ ^ k *
+      ‖iteratedFDerivWithin ℝ k (scaledSourceTensorComponent s c (comparisonResidual h μ Dbarph (s • Fbar) (s • V)) u v)
+          O y‖ ≤
+    r
+hWAt : ∀ z ∈ O, MDiffAt Werr (c z)
+hVAt : ∀ z ∈ O, MDiffAt V (c z)
+hcross : ContDiffWithinAt ℝ (↑k) (physicalHistoryCrossComponent s c Werr V u v) O y
+hcrossBound :
+  δ ^ k * ‖iteratedFDerivWithin ℝ k (physicalHistoryCrossComponent s c Werr V u v) O y‖ ≤
+    2 * 2 ^ k * (a * b) * (‖u‖ * ‖v‖)
+heq :
+  Set.EqOn (updatedPhysicalDefectComponent s μ c center g F V u v)
+    (scaledSourceTensorComponent s c (fun x => h • (↑Dph x - ↑Dbarph x)) u v +
+        scaledSourceTensorComponent s c (comparisonResidual h μ Dbarph (s • Fbar) (s • V)) u v -
+      physicalHistoryCrossComponent s c Werr V u v)
+    O
+⊢ δ ^ k *
+      ‖iteratedFDerivWithin ℝ k
+          (scaledSourceTensorComponent s c (fun x => h • (↑Dph x - ↑Dbarph x)) u v +
+              scaledSourceTensorComponent s c (comparisonResidual h μ Dbarph (s • Fbar) (s • V)) u v -
+            physicalHistoryCrossComponent s c Werr V u v)
+          O y‖ ≤
+    d + r + 2 * 2 ^ k * (a * b) * (‖u‖ * ‖v‖)
+'CriticalEmbedding.Correction.Phase1.smoothed_iterate_displacement_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.updated_physical_defect_eqOn' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_updated_physical_defect_jet_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+Fri Dec  4 20:46:33 UTC 2026
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+7797921ed47a53fd3d0f9d9d3f0365a7cd650071bd06202a9976b76ecd51794e  CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean
+lake env lean -j1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/PhysicalDefectBounds.lean
+'CriticalEmbedding.Correction.Phase1.smoothed_iterate_displacement_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.updated_physical_defect_eqOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_updated_physical_defect_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0

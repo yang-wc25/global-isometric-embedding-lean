@@ -1,0 +1,22 @@
+CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:55:23: error: This simp argument is unused:
+  Polynomial.hermite_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hermiteMode]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Correction.Phase1.hermiteCreation_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Correction.Phase1.hermitePolynomial_commutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.derivative_hermiteMode_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.hermiteMode_span_degreeLE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.hermiteMode_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+b12c5f31ee00574215c9b0f165a40cdbc868341dcdc9eba4248068f4ceed4c81  CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean

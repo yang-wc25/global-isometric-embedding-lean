@@ -1,0 +1,20 @@
+UTC 2026-12-04T20:41:51.734178+00:00
+SOURCE_SHA256=3a4b150837369a5fd8dc6b2c8fc7d5daaee4ad710bbd2eaef9ee10a81d19fcfe
+COMMAND: lake env lean -j 1 -DwarningAsError=true CriticalEmbedding/Correction/Phase1/GaussianPolynomialRows.lean
+'CriticalEmbedding.Correction.Phase1.polynomialDerivativeLinear_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.gaussianPolynomialDerivative_commute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.gaussianPolynomial_curl_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.gaussianPolynomial_curl_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.gaussianPolynomial_corrected_rows_compatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

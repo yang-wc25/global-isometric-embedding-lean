@@ -1,0 +1,23 @@
+CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean:125:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Set.Iio (Order.succ ?a)
+in the target expression
+  Submodule.span ℂ (hermiteMode '' Set.Iio (D + 1)) = degreeLE ℂ ↑D
+
+D : ℕ
+P : ℂ[X]
+⊢ Submodule.span ℂ (hermiteMode '' Set.Iio (D + 1)) = degreeLE ℂ ↑D
+'CriticalEmbedding.Correction.Phase1.exists_finiteHermiteSynthesis_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.normalizedHermite_ladders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.hermiteCreation_finiteSynthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.derivative_finiteHermiteSynthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+0107e2fabe50797178b95d02d4bab4325162cd59beecf35b36369d5e77595bf2  CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean

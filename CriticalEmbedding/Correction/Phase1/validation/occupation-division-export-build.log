@@ -1,0 +1,39 @@
+ℹ [1081/1099] Replayed CriticalEmbedding.Correction.Phase1.AlgebraChecks
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:66:0: 'CriticalEmbedding.Correction.Phase1.shiftedCurlFloor_of_diophantine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:67:0: 'CriticalEmbedding.Correction.Phase1.finiteCorrection_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✖ [1583/1583] Building CriticalEmbedding.Correction.Phase1.OccupationDivisionChecks (5.1s)
+trace: .> LEAN_PATH=/workspace/scratch/17c4b3643eda/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/ab203d46eb42/global-isometric-embedding-lean/.lake/build/lib/lean /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/ab203d46eb42/global-isometric-embedding-lean/CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean -o /workspace/scratch/ab203d46eb42/global-isometric-embedding-lean/.lake/build/lib/lean/CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.olean -i /workspace/scratch/ab203d46eb42/global-isometric-embedding-lean/.lake/build/lib/lean/CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.ilean -c /workspace/scratch/ab203d46eb42/global-isometric-embedding-lean/.lake/build/ir/CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.c --setup /workspace/scratch/ab203d46eb42/global-isometric-embedding-lean/.lake/build/ir/CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.setup.json --json
+error: CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:31:0: Not a definitional equality: the left-hand side
+  occupationCurlMultiplier m lp lm p q
+is not definitionally equal to the right-hand side
+  Complex.I * ↑(m * ((↑p + 1) * lp + (↑q + 1) * lm))
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+error: CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:43:0: Not a definitional equality: the left-hand side
+  (occupationDivision z) f i
+is not definitionally equal to the right-hand side
+  f i / z i
+
+Note: This theorem is exported from the current module. This requires that all definitions that need to be unfolded to prove this theorem must be exposed.
+info: CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:155:0: 'CriticalEmbedding.Correction.Phase1.occupationDivision_finite_degree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:156:0: 'CriticalEmbedding.Correction.Phase1.occupationDivision_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:157:0: 'CriticalEmbedding.Correction.Phase1.occupationDivision_weighted_square_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:158:0: 'CriticalEmbedding.Correction.Phase1.occupationCurlMultiplier_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationDivisionChecks.lean:159:0: 'CriticalEmbedding.Correction.Phase1.occupationDivision_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Some required targets logged failures:
+- CriticalEmbedding.Correction.Phase1.OccupationDivisionChecks
+error: build failed
+
+PROCESS_EXIT=1

@@ -1,0 +1,26 @@
+CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:57:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.Correction.Phase1.HermiteTensorSpan.0.CriticalEmbedding.Correction.Phase1.coordinate_span`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:170:82: error: Application type mismatch: The argument
+  h
+has type
+  j x✝¹ = j x✝
+but is expected to have type
+  x✝¹ = x✝
+in the application
+  congrArg Subtype.val h
+'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_span_totalDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_linearIndependent_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_linearIndependent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+44457de56feda8e1f38d765bd823d4f97ed0c28633733cdc722901f8f9f47e29  CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean

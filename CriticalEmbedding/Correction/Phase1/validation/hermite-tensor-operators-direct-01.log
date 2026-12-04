@@ -1,0 +1,16 @@
+CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:118:85: error: unexpected token 'λ'; expected '_' or identifier
+'CriticalEmbedding.Correction.Phase1.pderiv_tensorHermiteMode_vacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.pderiv_tensorHermiteMode_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialCreation_tensorHermiteMode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialNumber_tensorHermiteMode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:134:14: error(lean.unknownIdentifier): Unknown constant `polynomialCurl_diagonal_tensorHermiteMode`
+PROCESS_EXIT=1
+8bffcfdf51b0e16e225b8eca0778faac2d4a711050c1273da181882d5804f0d2  CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean

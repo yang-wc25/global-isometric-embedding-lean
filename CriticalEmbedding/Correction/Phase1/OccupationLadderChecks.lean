@@ -25,13 +25,25 @@ def occupationEnergy (spectatorDegree : ι → ℕ) (k : ℕ) (f : ℕ × ι →
   ((i.1 : ℝ) + spectatorDegree i.2 + 1)^k * ‖f i‖^2
 
 /-- The standard Gaussian annihilation operator in one active coordinate. -/
-def lowerOccupationCoeff (f : ℕ × ι → ℂ) (i : ℕ × ι) : ℂ :=
+@[expose] def lowerOccupationCoeff (f : ℕ × ι → ℂ) (i : ℕ × ι) : ℂ :=
   (Real.sqrt ((i.1 : ℝ) + 1) : ℂ) * f (i.1 + 1, i.2)
 
 /-- The standard creation operator, with zero output on the active vacuum. -/
-def raiseOccupationCoeff (f : ℕ × ι → ℂ) : ℕ × ι → ℂ
+@[expose] def raiseOccupationCoeff (f : ℕ × ι → ℂ) : ℕ × ι → ℂ
   | (0, _) => 0
   | (p+1, r) => (Real.sqrt ((p : ℝ) + 1) : ℂ) * f (p, r)
+
+/-- Evaluation of the annihilated coefficient on an active occupation. -/
+theorem lowerOccupationCoeff_apply (f : ℕ × ι → ℂ) (p : ℕ) (r : ι) :
+    lowerOccupationCoeff f (p, r) = (Real.sqrt ((p : ℝ)+1) : ℂ) * f (p+1, r) := rfl
+
+/-- The creation operator has zero output on the active vacuum. -/
+theorem raiseOccupationCoeff_zero (f : ℕ × ι → ℂ) (r : ι) :
+    raiseOccupationCoeff f (0, r) = 0 := rfl
+
+/-- Evaluation of the created coefficient above the active vacuum. -/
+theorem raiseOccupationCoeff_succ (f : ℕ × ι → ℂ) (p : ℕ) (r : ι) :
+    raiseOccupationCoeff f (p+1, r) = (Real.sqrt ((p : ℝ)+1) : ℂ) * f (p, r) := rfl
 
 private def raiseIndex (i : ℕ × ι) : ℕ × ι := (i.1 + 1, i.2)
 
@@ -163,6 +175,9 @@ theorem occupationLadders_degree_support (d : ι → ℕ) (D : ℕ) (f : ℕ × 
       have h : D < p + d r := by change D+1 < (p+1) + d r at hp; omega
       simp [raiseOccupationCoeff, hf (p,r) h]
 
+#print axioms lowerOccupationCoeff_apply
+#print axioms raiseOccupationCoeff_zero
+#print axioms raiseOccupationCoeff_succ
 #print axioms occupationLadders_number_operators
 #print axioms occupationLadders_commutator
 #print axioms occupationLadders_degree_support

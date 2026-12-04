@@ -1,0 +1,53 @@
+CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:124:20: error: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:125:40: error: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:122:82: error: unsolved goals
+ι : Type u_1
+inst✝¹ : Fintype ι
+inst✝ : DecidableEq ι
+m : ℝ
+r s : ι → ℂ
+a : ι → ℕ
+eigen : ι → ℂ
+hdiag : ∀ (i j : ι), polynomialCurlMatrix r s i j = if i = j then eigen i else 0
+⊢ C Complex.I * C ↑m * ∑ x, C (eigen x) * tensorHermiteMode a +
+      C Complex.I * C ↑m * ∑ x, tensorHermiteMode a * C (eigen x) * C ↑(a x) =
+    C Complex.I * C ↑m * tensorHermiteMode a * ∑ x, C (eigen x) * C ↑(a x) +
+      C Complex.I * C ↑m * tensorHermiteMode a * ∑ x, C (eigen x)
+CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:124:20: error: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hdiag, apply_ite C, map_zero, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, if_true,
+    polynomialNumber_tensorHermiteMode]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.Correction.Phase1.pderiv_tensorHermiteMode_vacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.pderiv_tensorHermiteMode_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialCreation_tensorHermiteMode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialNumber_tensorHermiteMode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.polynomialCurl_diagonal_tensorHermiteMode' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=1
+ec4e95965d63c6ff2c4baa531d295b02f3d31a9a78a22f45b8f20eb87ed0e7a9  CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean
