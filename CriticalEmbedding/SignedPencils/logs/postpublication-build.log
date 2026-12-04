@@ -1,0 +1,132 @@
+Published commit: b0aec9fa24b1ce8f80379122e81c621344b351a5
+Parent: 022f92c63763a4ef85a7072afd11859d9b9a71bf
+All 32 published files read back and full contents/blob hashes verified before these commands.
+Original Lake configuration and exact manifest; LEAN_NUM_THREADS=1; no manual LEAN_PATH override.
+
+COMMAND: lake build
+⚠ [2565/2608] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2608] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2608 jobs).
+
+EXIT_STATUS=0
+
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/Checks/Pointwise.lean
+
+EXIT_STATUS=0
+
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/Checks/WeakReading.lean
+CriticalEmbedding/SignedPencils/Checks/WeakReading.lean:34:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'SignedPencilScratch.existsUnique_weakReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/Checks/WeakReadingLinear.lean
+CriticalEmbedding/SignedPencils/Checks/WeakReadingLinear.lean:34:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'SignedPencilScratch.existsUnique_weakReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedPencilScratch.weakReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedPencilScratch.weakReading_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedPencilScratch.weakReading_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedPencilScratch.weakReading_mem_quotientKer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/Checks/Numeric.lean
+'SignedPencilsScratch.dyadic_test_plane_budget' depends on axioms: [propext, Quot.sound]
+'SignedPencilsScratch.election_cost' depends on axioms: [propext, Quot.sound]
+'SignedPencilsScratch.symmetric_bad_codim' does not depend on any axioms
+'SignedPencilsScratch.alternating_bad_codim' does not depend on any axioms
+'SignedPencilsScratch.annihilator_exclusion' depends on axioms: [propext, Quot.sound]
+
+EXIT_STATUS=0
+
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/Checks/Reuse.lean
+LinearMap.BilinForm.{u_2, u_5} (R : Type u_2) [CommSemiring R] (M : Type u_5) [AddCommMonoid M] [Module R M] :
+  Type (max u_2 u_5)
+LinearMap.BilinForm.IsSymm.{u_1, u_2} {R : Type u_1} {M : Type u_2} [CommSemiring R] [AddCommMonoid M] [Module R M]
+  (B : LinearMap.BilinForm R M) : Prop
+LinearMap.BilinForm.baseChange.{uR, uA, uM₂} {R : Type uR} (A : Type uA) {M₂ : Type uM₂} [CommSemiring R]
+  [CommSemiring A] [AddCommMonoid M₂] [Algebra R A] [Module R M₂] (B : LinearMap.BilinForm R M₂) :
+  LinearMap.BilinForm A (TensorProduct R A M₂)
+LinearMap.flip.{u_1, u_2, u_3, u_4, u_5, u_7, u_9} {R : Type u_1} {R₂ : Type u_2} {S : Type u_3} {S₂ : Type u_4}
+  [Semiring R] [Semiring R₂] [Semiring S] [Semiring S₂] {M : Type u_5} {N : Type u_7} {P : Type u_9} [AddCommMonoid M]
+  [AddCommMonoid N] [AddCommMonoid P] [Module R M] [Module S N] [Module R₂ P] [Module S₂ P] [SMulCommClass S₂ R₂ P]
+  {ρ₁₂ : R →+* R₂} {σ₁₂ : S →+* S₂} (f : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P) : N →ₛₗ[σ₁₂] M →ₛₗ[ρ₁₂] P
+LinearMap.lflip.{u_1, u_2, u_3, u_4, u_5, u_7, u_9, u_14} {R : Type u_1} {R₂ : Type u_2} {S : Type u_3} {S₂ : Type u_4}
+  [Semiring R] [Semiring R₂] [Semiring S] [Semiring S₂] {M : Type u_5} {N : Type u_7} {P : Type u_9} [AddCommMonoid M]
+  [AddCommMonoid N] [AddCommMonoid P] [Module R M] [Module S N] [Module R₂ P] [Module S₂ P] [SMulCommClass S₂ R₂ P]
+  {ρ₁₂ : R →+* R₂} {σ₁₂ : S →+* S₂} {R₀ : Type u_14} [Semiring R₀] [Module R₀ P] [SMulCommClass S₂ R₀ P]
+  [SMulCommClass R₂ R₀ P] : (M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P) ≃ₗ[R₀] N →ₛₗ[σ₁₂] M →ₛₗ[ρ₁₂] P
+LinearMap.domRestrict₁₂.{u_1, u_2, u_3, u_4, u_5, u_7, u_9} {R : Type u_1} {R₂ : Type u_2} {S : Type u_3}
+  {S₂ : Type u_4} [Semiring R] [Semiring R₂] [Semiring S] [Semiring S₂] {M : Type u_5} {N : Type u_7} {P : Type u_9}
+  [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [Module R M] [Module S N] [Module R₂ P] [Module S₂ P]
+  [SMulCommClass S₂ R₂ P] {ρ₁₂ : R →+* R₂} {σ₁₂ : S →+* S₂} (f : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P) (p : Submodule R M)
+  (q : Submodule S N) : ↥p →ₛₗ[ρ₁₂] ↥q →ₛₗ[σ₁₂] P
+Module.Dual.{u_3, u_4} (R : Type u_3) (M : Type u_4) [Semiring R] [AddCommMonoid M] [Module R M] : Type (max u_4 u_3)
+LinearMap.range_dualMap_eq_dualAnnihilator_ker_of_surjective.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2}
+  {M' : Type u_3} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M'] (f : M →ₗ[R] M')
+  (hf : Function.Surjective ⇑f) : f.dualMap.range = f.ker.dualAnnihilator
+LinearMap.finrank_range_add_finrank_ker.{u, v, v'} {K : Type u} {V : Type v} [Ring K] [HasRankNullity.{v, u} K]
+  [StrongRankCondition K] [AddCommGroup V] [Module K V] {V₂ : Type v'} [AddCommGroup V₂] [Module K V₂]
+  [Module.Finite K V] (f : V →ₗ[K] V₂) : Module.finrank K ↥f.range + Module.finrank K ↥f.ker = Module.finrank K V
+Matrix.fromBlocks_eq_of_invertible₁₁.{u_1, u_2, u_3, u_4} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type u_4}
+  [Fintype l] [Fintype m] [Fintype n] [DecidableEq l] [DecidableEq m] [DecidableEq n] [CommRing α] (A : Matrix m m α)
+  (B : Matrix m n α) (C : Matrix l m α) (D : Matrix l n α) [Invertible A] :
+  Matrix.fromBlocks A B C D =
+    Matrix.fromBlocks 1 0 (C * ⅟A) 1 * Matrix.fromBlocks A 0 0 (D - C * ⅟A * B) * Matrix.fromBlocks 1 (⅟A * B) 0 1
+Matrix.det_fromBlocks₁₁.{u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {α : Type u_4} [Fintype m] [Fintype n]
+  [DecidableEq m] [DecidableEq n] [CommRing α] (A : Matrix m m α) (B : Matrix m n α) (C : Matrix n m α)
+  (D : Matrix n n α) [Invertible A] : (Matrix.fromBlocks A B C D).det = A.det * (D - C * ⅟A * B).det
+GlobalEmbedding.Paper.supportedRankKernelGraph_hasFDerivAt.{u_1, u_2} {S : Type u_1} {W : Type u_2}
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+  (B : S →L[ℝ] W) (hB : Function.Surjective ⇑B) :
+  HasFDerivAt (GlobalEmbedding.Paper.supportedRankKernelGraph B hB)
+    (GlobalEmbedding.Paper.supportedRankKernelGraphDerivative B hB) B
+GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne.{u_1, u_2} {S : Type u_1} {W : Type u_2}
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+  (B : S →L[ℝ] W) (hB : Function.Surjective ⇑B) (l : S →L[ℝ] ℝ) (ν : W) (q : ↥(↑B).ker) :
+  ((fderiv ℝ (GlobalEmbedding.Paper.supportedRankKernelGraph B hB) B) (l.smulRight ν)) q =
+    -(l ↑q • (GlobalEmbedding.Paper.supportedRankKernelComplementEquiv B hB).symm ν)
+GlobalEmbedding.Paper.avoidance_differentiable_image_null.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {p : ℕ} (hdp : Module.finrank ℝ E < p) (s : Set E) (f : E → Fin p → ℝ)
+  (hf : DifferentiableOn ℝ f s) : MeasureTheory.volume (f '' s) = 0
+GlobalEmbedding.Paper.finite_parameter_avoidance.{u_1, u_2} {p a b : ℕ} {E : Type u_1} {Y : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace Y] [ChartedSpace E Y]
+  [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) Y] [SecondCountableTopology Y] (hDim : Module.finrank ℝ E = a)
+  (P : Set (Fin p → ℝ)) (hP : IsOpen P) (D : (Fin p → ℝ) × Y → Fin b → ℝ)
+  (hD :
+    ContMDiffOn ((modelWithCornersSelf ℝ (Fin p → ℝ)).prod (modelWithCornersSelf ℝ E))
+      (modelWithCornersSelf ℝ (Fin b → ℝ)) (↑⊤) D (P ×ˢ Set.univ))
+  (R : Set ((Fin p → ℝ) × Y)) (hRelevant : ∀ z ∈ R, z.1 ∈ P ∧ D z = 0) {k : ℕ} (hak : a < k)
+  (hRank : ∀ z ∈ R, Module.finrank ℝ ↥(↑(mfderiv% D z)).range ≥ k) : MeasureTheory.volume (Prod.fst '' R) = 0
+'LinearMap.range_dualMap_eq_dualAnnihilator_ker_of_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.supportedRankKernelGraph_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.finite_parameter_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0

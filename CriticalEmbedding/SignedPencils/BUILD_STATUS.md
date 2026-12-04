@@ -2,6 +2,8 @@
 
 These are Phase 1 checks. The target repository's public entry currently defines `CriticalEmbedding.PrescribedMetricTarget : Prop`; no proof of that proposition is present in the reviewed main. No `#print axioms` result for a proved global theorem exists. Source inspection, upstream CI, successful arithmetic and pointwise interface checks do not close this gate.
 
+The first package has now been published and all 32 files read back. The subsequent original root build and all five standalone check sources again exited 0, with 16 axiom outputs for 15 distinct declarations, all standard. See [PUBLICATION_RECEIPT.md](PUBLICATION_RECEIPT.md) and its complete raw logs. These results refer to the exact published source, not merely a local draft.
+
 ## Exact environment
 
 - Lean: 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, release binary. The executable was run, not merely inferred from `lean-toolchain`.
@@ -55,3 +57,11 @@ The manuscript's real-logarithm and ceiling comparison has not been included in 
 `Checks/Reuse.lean` is the exact source of the successful 15-declaration probe, SHA-256 `3fa210b590e2d17d6273f4ca7eba8560e983dd098c842e95ed4444af086e4082`. Its five axiom audits all report exactly `propext`, `Classical.choice`, and `Quot.sound`. The earlier missing-object attempt is preserved separately and is superseded only for these successfully rebuilt imports. These imported declarations do not provide the project's global theorem.
 
 `Checks/WeakReadingLinear.lean`, SHA-256 `7fe4e02f457d255945ed5a19f38090ad438ebd839da7df33fedad48cbf0f3218`, includes the actual right-kernel construction and proves the linear reading and two membership equivalences. The extra `FiniteDimensional` instance is only on `S₀`, the earlier finite span; it is not an ambient-space or new global hypothesis. It gives an elementwise quotient-kernel identity inside the actual right kernel. The five standalone check files deliberately repeat small scratch declarations and are checked separately; they are not a new common import hierarchy or a frozen public API.
+
+## Subsequent Phase 1 inputs
+
+`Checks/PencilSignature.lean` is the exact successful source `0ae26c655e029b67648e4da080320301976b2ed737b75c5d800aa7c4df198aaf`. It elaborates the general real-pencil claim with the full logarithmic ceiling formula. The claim is explicitly a `Prop` definition and remains unproved. The separately proved finite-dimensionality bridge is audited and has only standard axioms. The first failed API argument attempt and the corrected exit-0 output are both retained in `logs/pencil-signature-initial.log` and `logs/pencil-signature-success.log`.
+
+`Checks/EndpointNumericReuse.lean`, SHA-256 `4634ebc64e2e0379eaf3dba38a3f6abf0e1a6ae0200cf11ad6874c4b2ac15152`, independently imports and checks the newly available pure numerical module from Endpoint. Its module build and importing probe both exited 0. Nine declarations were checked, and seven theorem axiom outputs were standard. The module imports only its independent integer module and Mathlib, not E01's existence conclusion or P02. The real-logarithm and ceiling bound `pencilTestDimension n + 2 ≤ n / 9` is thereby actually available for `2^40 ≤ n`; the sharper `2^32` real-ceiling bridge in this window is still only a mathematical derivation. See `logs/endpoint-numeric-reuse.log` and the final section of `REUSE_AUDIT.md`.
+
+These two additions bring the standalone source count to seven. They remain individual Phase 1 checks. The high-corank existence claim, the final theorem and its global axiom closure have not been proved.

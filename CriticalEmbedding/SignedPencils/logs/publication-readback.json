@@ -1,0 +1,238 @@
+{
+  "published_commit": "b0aec9fa24b1ce8f80379122e81c621344b351a5",
+  "parent": "022f92c63763a4ef85a7072afd11859d9b9a71bf",
+  "expected_sha": "022f92c63763a4ef85a7072afd11859d9b9a71bf",
+  "force": false,
+  "files": [
+    {
+      "path": "CriticalEmbedding/SignedPencils/AUDIT.md",
+      "bytes": 22480,
+      "sha256": "5c5df2d95824ec0d41079d4c8284ab15e46cc8b5235daf8393fbc18f0dfa1173",
+      "blob": "6c7f220fda07f749f92436fde93a5fd0fb854456"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/BUILD_STATUS.md",
+      "bytes": 9266,
+      "sha256": "aa87f28f1e86c7dcb7d90babe8ba9a178a57fe55267bf81921440df2a4228e9e",
+      "blob": "1d4562c6d60277dc22963cbf740fbfc462782468"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/CHECKED_LEAVES.md",
+      "bytes": 5445,
+      "sha256": "06c467a1a3dfb95fb641d7d94c395c0a871b71997cd5661d8cdcf3c8b7964663",
+      "blob": "c8f771fb1b165068670ac677a6c6f6d903e3a2c9"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/Checks/Numeric.lean",
+      "bytes": 1820,
+      "sha256": "701a650c4347707c3822b293feb2b288f3b7549a0b454c71da2050418eece1cc",
+      "blob": "ca325250e13d7fa3f1e67aec74b3cb44657ea4ed"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/Checks/Pointwise.lean",
+      "bytes": 1292,
+      "sha256": "7729fc3634aaaea27f18ebe5bd699da4103f1553de4d49687d8efd43f336b754",
+      "blob": "4c438280aea832ef7b44ba342eccb3243069a1c0"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/Checks/Reuse.lean",
+      "bytes": 1450,
+      "sha256": "3fa210b590e2d17d6273f4ca7eba8560e983dd098c842e95ed4444af086e4082",
+      "blob": "059a907782367b1772f2227f099139bc7eeb30c8"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/Checks/WeakReading.lean",
+      "bytes": 2371,
+      "sha256": "05bb647e7ec3aae3f7f6711891a6f88bfd31e129ff2869ab0c9d802d14c9fba5",
+      "blob": "45e9a6823f530d1c4eebf606ffe16c1873e4041c"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/Checks/WeakReadingLinear.lean",
+      "bytes": 5734,
+      "sha256": "7fe4e02f457d255945ed5a19f38090ad438ebd839da7df33fedad48cbf0f3218",
+      "blob": "45959e1d48f9418bc6d949db23e1d3c029cc710c"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/Interfaces.md",
+      "bytes": 15590,
+      "sha256": "0876fa07b1ce4e0a5010670e6160a0e994a74747afdd6abac153bc5802e1a833",
+      "blob": "aca8bcc7f30d555c1a70033ab1f92a026576cbe1"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/PROOF_BLUEPRINT.md",
+      "bytes": 61893,
+      "sha256": "0a7299623c97fcfa6c554d678a50edac3ff55a436d4cdc360e5caaa1029c8b83",
+      "blob": "51cd63773220e53f66802419435cb1c47424da85"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/README.md",
+      "bytes": 6154,
+      "sha256": "e2e06ec3d0b407c45c90d9216a117346fc93b06e86d5a54b16a88c3a6f72f134",
+      "blob": "3290f2eb60751d92f8bfec59828347b415a471c8"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/REUSE_AUDIT.md",
+      "bytes": 15738,
+      "sha256": "56fc5d68cbd1bc3a66b1cd0cf54c81a5aaa27f68182be523974fc82cd2df82de",
+      "blob": "677dc3fa3264341357ed71f61277293af20b71ee"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/dependencies.json",
+      "bytes": 64038,
+      "sha256": "6f6be5ebd4382e5a1d9e5fa51611c7a30ae8e449527e48c9518981577baea4a5",
+      "blob": "57bc14d2ea197cdbf0b1de078fe06b64fdc30b4d"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/baseline-lake-build.log",
+      "bytes": 2683,
+      "sha256": "74c1dcc5eb2e831c85e10f4048c7cecc02856b5657c54b0832581c106ce3aa18",
+      "blob": "14674e06f643142c12d772d9967cfbbbbe97d34b"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/build-dependency-provenance.json",
+      "bytes": 1826,
+      "sha256": "c8999d9291d44afd7533a1e29b79a22a018481e0a661f0f6b34d17db6b48e3a1",
+      "blob": "326912c4558a6f1fa2deb4b295c02469fbd71375"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/dag-validation.json",
+      "bytes": 748,
+      "sha256": "56b4efff029306639d8a8e4c890904e7ed3cd428daea73cc99b86748dabff8d3",
+      "blob": "f311854f377da0d3ebf5b2acf1d6626b556ec6e9"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/dependency-cleanliness.json",
+      "bytes": 1651,
+      "sha256": "6c59abb867242b88f60fdc9532bae3c16ef9b9681d7e0735b7e57e23558a6ea2",
+      "blob": "620bafba357bc926bd2cb77ae97493fe4cb3793e"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/main-lake-build.log",
+      "bytes": 2236,
+      "sha256": "93c8bcfc7b05f06be0aecfad0f1e40bcad0949819cda4a7641f4cacfefa7cf2c",
+      "blob": "07266a96e58a3744ebf709c6334904134e9bfefa"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/numeric-probe.log",
+      "bytes": 635,
+      "sha256": "c6d21905d22489e7dc3d5f8f049364dce25e8427b29823863c60697de3868b9d",
+      "blob": "2f08bd5cf12ee80d18ecd7854ca8b8572bdfc497"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/phase1-clean-recheck.log",
+      "bytes": 3243,
+      "sha256": "b39700ce0796280d19c677794df81c7404951722d52d58dccf556106408ba9c3",
+      "blob": "fc0ace2206c3132468a9924ccd7d9cb846b362a2"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/pointwise-probe-overlay.log",
+      "bytes": 369,
+      "sha256": "c607b17deaaa182bc359203a16feba5b3b2d2e4fb4bed1cc76761752859a596d",
+      "blob": "8b3ae069e3311da3234e74d37f34398b30f42b8c"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/pointwise-probe.log",
+      "bytes": 282,
+      "sha256": "733b0066c93628bbc623215c6ece6c567f71619973067b3ed7f39c62b849005c",
+      "blob": "13b18467c2ba3475fced28106b4dbca8e3b3ffd5"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/reuse-checked.log",
+      "bytes": 23700,
+      "sha256": "000afdded9d54692e803db3c3f6ddd388927a5e0d421ad1de76fa3b3c8e1be5e",
+      "blob": "f904a0fd083acdade82513ad5e9e79880988cbda"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/reuse-dependency-build.log",
+      "bytes": 841,
+      "sha256": "0b267d1e276ed66abcf10c7da4242905fa1b72ee6fdf74dfd467ccd94c4a1277",
+      "blob": "145e7d661069fcf79e8fb720c3d2cea41a388859"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/reuse-probe-initial.log",
+      "bytes": 1252,
+      "sha256": "c4e40dbbcdcee85ecae375c7ea6cf72e44477dbbc23bf46b70f9d339baab96fe",
+      "blob": "5480113ec9a7d4de074691813f45a6640f6d3e6a"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/weak-reading-linear-independent.log",
+      "bytes": 1226,
+      "sha256": "92ec337b8cca61c192268353d736646eddb12b2f6c7280259c34c8d2ba3a82e5",
+      "blob": "5f4c2ca753dd060b474eec5991caa8c5cab23451"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/weak-reading-linear.log",
+      "bytes": 1162,
+      "sha256": "254072c4432f726de55f72479a8ccfd067fb9c1a3ab6e614f5aa9b286bbb7263",
+      "blob": "a79e20d8604636636d69ba2d404c319f4bccc904"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/weak-reading-probe-initial.log",
+      "bytes": 494,
+      "sha256": "149a46d6fee54c9f45ee2f4f9ef8498d27fe53cbce07def6d192c34e51692555",
+      "blob": "6815536a8185054ababe18d2ca44261881422af1"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/weak-reading-probe-second.log",
+      "bytes": 1204,
+      "sha256": "7b5f71ac4daf7bc39c6c5ff57e90125382a769e7897b599629546fdb7f3cc20d",
+      "blob": "699e743c0285cc96aa4bac40a8c884f6b78c8362"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/weak-reading-probe.log",
+      "bytes": 1014,
+      "sha256": "8a21befbd2f540cc849ac79a486ce085cdbebe30a9590af1c800778dc1af2637",
+      "blob": "2a67f7b32be5d20d4ec934f7580261827683e1cc"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/weak-reading-success.log",
+      "bytes": 788,
+      "sha256": "86509cb00c0da6ef343bab6654a0c59d469430832e676c02141a42876bc556aa",
+      "blob": "0b709224f7556e6c40129b04179bbd964f98d73b"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/validate.py",
+      "bytes": 1926,
+      "sha256": "0c131a3ba1e667c01c12741c5ad42d96be1280d5d46bc80383f391873f7864e1",
+      "blob": "2f49a961964721552493c942608c5f7e71c470b4"
+    }
+  ],
+  "changed_paths": [
+    "CriticalEmbedding/SignedPencils/AUDIT.md",
+    "CriticalEmbedding/SignedPencils/BUILD_STATUS.md",
+    "CriticalEmbedding/SignedPencils/CHECKED_LEAVES.md",
+    "CriticalEmbedding/SignedPencils/Checks/Numeric.lean",
+    "CriticalEmbedding/SignedPencils/Checks/Pointwise.lean",
+    "CriticalEmbedding/SignedPencils/Checks/Reuse.lean",
+    "CriticalEmbedding/SignedPencils/Checks/WeakReading.lean",
+    "CriticalEmbedding/SignedPencils/Checks/WeakReadingLinear.lean",
+    "CriticalEmbedding/SignedPencils/Interfaces.md",
+    "CriticalEmbedding/SignedPencils/PROOF_BLUEPRINT.md",
+    "CriticalEmbedding/SignedPencils/README.md",
+    "CriticalEmbedding/SignedPencils/REUSE_AUDIT.md",
+    "CriticalEmbedding/SignedPencils/dependencies.json",
+    "CriticalEmbedding/SignedPencils/logs/baseline-lake-build.log",
+    "CriticalEmbedding/SignedPencils/logs/build-dependency-provenance.json",
+    "CriticalEmbedding/SignedPencils/logs/dag-validation.json",
+    "CriticalEmbedding/SignedPencils/logs/dependency-cleanliness.json",
+    "CriticalEmbedding/SignedPencils/logs/main-lake-build.log",
+    "CriticalEmbedding/SignedPencils/logs/numeric-probe.log",
+    "CriticalEmbedding/SignedPencils/logs/phase1-clean-recheck.log",
+    "CriticalEmbedding/SignedPencils/logs/pointwise-probe-overlay.log",
+    "CriticalEmbedding/SignedPencils/logs/pointwise-probe.log",
+    "CriticalEmbedding/SignedPencils/logs/reuse-checked.log",
+    "CriticalEmbedding/SignedPencils/logs/reuse-dependency-build.log",
+    "CriticalEmbedding/SignedPencils/logs/reuse-probe-initial.log",
+    "CriticalEmbedding/SignedPencils/logs/weak-reading-linear-independent.log",
+    "CriticalEmbedding/SignedPencils/logs/weak-reading-linear.log",
+    "CriticalEmbedding/SignedPencils/logs/weak-reading-probe-initial.log",
+    "CriticalEmbedding/SignedPencils/logs/weak-reading-probe-second.log",
+    "CriticalEmbedding/SignedPencils/logs/weak-reading-probe.log",
+    "CriticalEmbedding/SignedPencils/logs/weak-reading-success.log",
+    "CriticalEmbedding/SignedPencils/validate.py"
+  ],
+  "all_changes_owned": true,
+  "full_contents_read_back": true,
+  "all_blobs_match": true,
+  "proof_of_global_theorem": false
+}

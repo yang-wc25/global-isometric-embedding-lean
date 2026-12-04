@@ -1,0 +1,20 @@
+CWD=/workspace/scratch/f5a7ae6d542e/repo
+COMMAND=['lake', 'env', 'lean', '-j1', '/workspace/scratch/f5a7ae6d542e/checks/PencilSignatureProbe.lean']
+LEAN_NUM_THREADS=1
+SOURCE_SHA256=ed5ad1f9b0c3c25c7df7a376771e6170705a0cde762b270c566dbd6f1b9d0884
+/workspace/scratch/f5a7ae6d542e/checks/PencilSignatureProbe.lean:27:39: error: Application type mismatch: The argument
+  ℝ
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  Module.finrank ?m.19 ?m.20 = Nat.succ ?m.24
+of sort `Prop` in the application
+  FiniteDimensional.of_finrank_eq_succ ℝ
+SignedPencilScratch.pencilTestDim (c n : ℕ) : ℕ
+SignedPencilScratch.RealPencilHighCorankClaim.{u} : Prop
+'SignedPencilScratch.finiteDimensional_testPlane_of_finrank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1

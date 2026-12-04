@@ -1,0 +1,88 @@
+{
+  "published_commit": "b0aec9fa24b1ce8f80379122e81c621344b351a5",
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "seconds": 2.59
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/Checks/Pointwise.lean"
+      ],
+      "exit_status": 0,
+      "seconds": 2.66
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/Checks/WeakReading.lean"
+      ],
+      "exit_status": 0,
+      "seconds": 2.94
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/Checks/WeakReadingLinear.lean"
+      ],
+      "exit_status": 0,
+      "seconds": 3.48
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/Checks/Numeric.lean"
+      ],
+      "exit_status": 0,
+      "seconds": 1.35
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "CriticalEmbedding/SignedPencils/Checks/Reuse.lean"
+      ],
+      "exit_status": 0,
+      "seconds": 3.1
+    }
+  ],
+  "axiom_printouts": 16,
+  "unique_audited_declarations": [
+    "GlobalEmbedding.Paper.avoidance_differentiable_image_null",
+    "GlobalEmbedding.Paper.finite_parameter_avoidance",
+    "GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne",
+    "GlobalEmbedding.Paper.supportedRankKernelGraph_hasFDerivAt",
+    "LinearMap.range_dualMap_eq_dualAnnihilator_ker_of_surjective",
+    "SignedPencilScratch.existsUnique_weakReading",
+    "SignedPencilScratch.weakReading",
+    "SignedPencilScratch.weakReading_apply",
+    "SignedPencilScratch.weakReading_mem_iff",
+    "SignedPencilScratch.weakReading_mem_quotientKer_iff",
+    "SignedPencilsScratch.alternating_bad_codim",
+    "SignedPencilsScratch.annihilator_exclusion",
+    "SignedPencilsScratch.dyadic_test_plane_budget",
+    "SignedPencilsScratch.election_cost",
+    "SignedPencilsScratch.symmetric_bad_codim"
+  ],
+  "all_axioms_standard": true,
+  "global_theorem_proved": false
+}

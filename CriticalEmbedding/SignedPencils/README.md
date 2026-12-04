@@ -24,6 +24,8 @@ The initial remote main was obtained as an API snapshot, with every file checked
 | [CHECKED_LEAVES.md](CHECKED_LEAVES.md) | Exact isolated pointwise and weak-reading sources, with successful receipts; not imported by the public entry. |
 | `Checks/` | Standalone Lean verification sources, copied exactly from the successful probes and excluded from the public entry imports. |
 | [BUILD_STATUS.md](BUILD_STATUS.md) | Commands, outcomes, public-entry status and limits of the checked probes. |
+| [PUBLICATION_RECEIPT.md](PUBLICATION_RECEIPT.md) | Exact published commit, owned-path diff, all-file readback and actual postpublication build. |
+| [PUBLICATION_AUDIT.md](PUBLICATION_AUDIT.md) | Independent tree, source, and axiom-log review of the first publication. |
 | `logs/` | Actual command outputs, including unsuccessful and interrupted attempts. |
 
 ## Dependency changes requiring approval
@@ -47,3 +49,5 @@ The nominated stress is a unit element of the actual `ker C` at the mark; the ma
 The high-corank theorem must work on every specified finite-dimensional test plane, including when the surrounding parameter space is not finite dimensional. The complex stresses are bilinear, not Hermitian. Real inertia, complex rank and scalar extension have separate obligations. The ordinary phase uses the complete divided shape operator, including the held derivative terms, and changes coordinates by the full Hessian rule.
 
 All eventual dimension bounds must depend only on universal numerical constants. The estimates `n ≥ 12000` for one cubic-election budget and `n ≥ 2^32` for the pencil test-plane budget are separate sufficient numerical bounds; neither is asserted to be the threshold for Theorem 1. A build of a target proposition, interface definitions, imported bridges or these arithmetic checks does not prove Theorem 1.
+
+The `2^32` computation is checked at the integer dyadic level; its real-logarithm/ceiling bridge remains a mathematical derivation in this window. The subsequently verified Endpoint pure numerical module does prove the actual real-ceiling bound on the `2^40` tail. It does not require E01 or the real-pencil existence theorem. `Checks/PencilSignature.lean` now gives an elaborated general real-pencil claim and an independently proved finite-dimensionality bridge; the claim itself remains unproved.
