@@ -1,0 +1,30 @@
+import Mathlib.LinearAlgebra.BilinearForm.Properties
+import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
+import Mathlib.LinearAlgebra.Dual.Lemmas
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import GlobalEmbedding.Paper.SupportedRankKernelGraphVariation
+import GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull
+import GlobalEmbedding.Targets.FiniteParameterAvoidance
+
+#check LinearMap.BilinForm
+#check LinearMap.BilinForm.IsSymm
+#check LinearMap.BilinForm.baseChange
+#check LinearMap.flip
+#check LinearMap.lflip
+#check LinearMap.domRestrict₁₂
+#check Module.Dual
+#check LinearMap.range_dualMap_eq_dualAnnihilator_ker_of_surjective
+#check LinearMap.finrank_range_add_finrank_ker
+#check Matrix.fromBlocks_eq_of_invertible₁₁
+#check Matrix.det_fromBlocks₁₁
+#check GlobalEmbedding.Paper.supportedRankKernelGraph_hasFDerivAt
+#check GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne
+#check GlobalEmbedding.Paper.avoidance_differentiable_image_null
+#check GlobalEmbedding.Paper.finite_parameter_avoidance
+
+#print axioms LinearMap.range_dualMap_eq_dualAnnihilator_ker_of_surjective
+#print axioms GlobalEmbedding.Paper.supportedRankKernelGraph_hasFDerivAt
+#print axioms GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne
+#print axioms GlobalEmbedding.Paper.avoidance_differentiable_image_null
+#print axioms GlobalEmbedding.Paper.finite_parameter_avoidance

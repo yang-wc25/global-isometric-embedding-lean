@@ -1,0 +1,9 @@
+COMMAND=['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '/workspace/scratch/f5a7ae6d542e/proof_work/Numeric.lean']
+SOURCE_SHA256=701a650c4347707c3822b293feb2b288f3b7549a0b454c71da2050418eece1cc
+'SignedPencilsScratch.dyadic_test_plane_budget' depends on axioms: [propext, Quot.sound]
+'SignedPencilsScratch.election_cost' depends on axioms: [propext, Quot.sound]
+'SignedPencilsScratch.symmetric_bad_codim' does not depend on any axioms
+'SignedPencilsScratch.alternating_bad_codim' does not depend on any axioms
+'SignedPencilsScratch.annihilator_exclusion' depends on axioms: [propext, Quot.sound]
+
+EXIT_STATUS=0

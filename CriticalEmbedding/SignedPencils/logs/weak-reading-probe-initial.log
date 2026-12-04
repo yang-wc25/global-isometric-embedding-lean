@@ -1,0 +1,6 @@
+COMMAND=['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '/workspace/scratch/f5a7ae6d542e/checks/WeakReadingProbe.lean']
+LEAN_PATH=/workspace/scratch/f5a7ae6d542e/checks/build
+/workspace/scratch/f5a7ae6d542e/checks/WeakReadingProbe.lean:30:6: error: unexpected token 'λ'; expected '(', '_' or identifier
+/workspace/scratch/f5a7ae6d542e/checks/WeakReadingProbe.lean:51:14: error(lean.unknownIdentifier): Unknown constant `existsUnique_weakReading`
+
+EXIT_STATUS=1

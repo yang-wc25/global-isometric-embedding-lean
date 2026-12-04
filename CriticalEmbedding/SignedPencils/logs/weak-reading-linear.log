@@ -1,0 +1,19 @@
+CWD=/workspace/scratch/f5a7ae6d542e/repo
+COMMAND=['lake', 'env', 'lean', '-j1', '/workspace/scratch/f5a7ae6d542e/checks/WeakReadingLinearProbe.lean']
+LEAN_NUM_THREADS=1
+SOURCE_SHA256=7fe4e02f457d255945ed5a19f38090ad438ebd839da7df33fedad48cbf0f3218
+/workspace/scratch/f5a7ae6d542e/checks/WeakReadingLinearProbe.lean:34:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'SignedPencilScratch.existsUnique_weakReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedPencilScratch.weakReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedPencilScratch.weakReading_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedPencilScratch.weakReading_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SignedPencilScratch.weakReading_mem_quotientKer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0

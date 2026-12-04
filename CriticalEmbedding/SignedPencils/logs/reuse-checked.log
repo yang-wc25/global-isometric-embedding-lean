@@ -1,0 +1,211 @@
+CWD=/workspace/scratch/f5a7ae6d542e/repo
+LEAN_NUM_THREADS=1; inherited LEAN_PATH unset. Original Lake workspace and manifest.
+Probe SHA256=3fa210b590e2d17d6273f4ca7eba8560e983dd098c842e95ed4444af086e4082
+
+COMMAND=/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake --version
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+EXIT_STATUS=0
+
+COMMAND=/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT_STATUS=0
+Initial Mathlib.LinearAlgebra.BilinearForm.Properties: native=True, foundations=True
+Initial Mathlib.LinearAlgebra.BilinearForm.TensorProduct: native=False, foundations=False
+Initial Mathlib.LinearAlgebra.Dual.Lemmas: native=True, foundations=True
+Initial Mathlib.LinearAlgebra.FiniteDimensional.Lemmas: native=True, foundations=True
+Initial Mathlib.LinearAlgebra.Matrix.SchurComplement: native=True, foundations=True
+Initial GlobalEmbedding.Paper.SupportedRankKernelGraphVariation: native=False, foundations=False
+Initial GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull: native=False, foundations=False
+Initial GlobalEmbedding.Targets.FiniteParameterAvoidance: native=False, foundations=False
+
+COMMAND=/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +Mathlib.LinearAlgebra.BilinearForm.TensorProduct:olean
+✔ [1714/1714] Built Mathlib.LinearAlgebra.BilinearForm.TensorProduct (5.3s)
+Build completed successfully (1714 jobs).
+EXIT_STATUS=0
+
+COMMAND=/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +GlobalEmbedding.Paper.SupportedRankKernelGraphVariation:olean
+⚠ [2080/2115] Replayed GlobalEmbedding.Paper.SupportedKernelBlockChart
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2560/2562] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2561/2562] Replayed GlobalEmbedding.Paper.SupportedRankKernelComplementInverse
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:140:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:141:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:142:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:143:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:144:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:145:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_mem_kernelComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:146:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:147:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:148:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_symm_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:149:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_symm_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2562/2562] Built GlobalEmbedding.Paper.SupportedRankKernelGraphVariation (6.8s)
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:163:0: 'GlobalEmbedding.Paper.supportedRankKernelCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:164:0: 'GlobalEmbedding.Paper.supportedRankKernelCoordinates_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:165:0: 'GlobalEmbedding.Paper.supportedRankKernelChartOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:166:0: 'GlobalEmbedding.Paper.supportedRankKernelChartOperator_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:167:0: 'GlobalEmbedding.Paper.supportedRankKernelChartOperator_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:168:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:169:0: 'GlobalEmbedding.Paper.supportedRankKernelGraphDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:170:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:171:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:172:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_mem_kernel_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:173:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:174:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2562 jobs).
+EXIT_STATUS=0
+
+COMMAND=/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull:olean
+✔ [2274/2279] Built Mathlib.LinearAlgebra.AffineSpace.Simplex.Centroid (3.5s)
+✔ [2277/2283] Built Mathlib.LinearAlgebra.AffineSpace.Dimension (2.8s)
+✔ [2281/2283] Built Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional (3.3s)
+✔ [2282/2337] Built Mathlib.Analysis.Convex.Between (5.1s)
+✔ [2665/2674] Built Mathlib.Analysis.Convex.NNReal (1.1s)
+✔ [2671/2678] Built Mathlib.Topology.MetricSpace.MetricSeparated (1.5s)
+✔ [2672/2678] Built Mathlib.Analysis.Normed.Affine.AddTorsorBases (1.0s)
+✔ [2674/2678] Built Mathlib.Topology.MetricSpace.Holder (2.3s)
+✔ [2675/2678] Built Mathlib.Analysis.Convex.Intrinsic (4.0s)
+✔ [2676/2678] Built Mathlib.MeasureTheory.Measure.Hausdorff (4.4s)
+✔ [2677/2678] Built Mathlib.Topology.MetricSpace.HausdorffDimension (3.1s)
+⚠ [2678/2678] Built GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull (4.4s)
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean:37:0: 'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2678 jobs).
+EXIT_STATUS=0
+
+COMMAND=/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +GlobalEmbedding.Targets.FiniteParameterAvoidance:olean
+✔ [2675/2677] Built Mathlib.Analysis.Normed.Module.Complemented (3.6s)
+✔ [2676/2690] Built Mathlib.Analysis.Calculus.Implicit (5.5s)
+⚠ [2689/2710] Built GlobalEmbedding.Paper.RegularLevelLocalGraph (5.1s)
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2707/2715] Replayed GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean:37:0: 'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2710/2717] Built GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull (3.7s)
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean:78:0: 'GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2733/2736] Built GlobalEmbedding.Paper.AvoidanceCountableLocalNull (1.8s)
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2734/2736] Built GlobalEmbedding.Paper.AvoidanceManifoldChartRank (2.7s)
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean:74:0: 'GlobalEmbedding.Paper.avoidance_manifold_chart_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2735/2736] Built GlobalEmbedding.Paper.AvoidanceManifoldLocalNull (2.7s)
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldLocalNull.lean:68:0: 'GlobalEmbedding.Paper.avoidance_manifold_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2736/2736] Built GlobalEmbedding.Targets.FiniteParameterAvoidance (3.2s)
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean:201:0: 'GlobalEmbedding.Paper.finite_parameter_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean:202:0: 'GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2736 jobs).
+EXIT_STATUS=0
+
+COMMAND=/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake env /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 /workspace/scratch/f5a7ae6d542e/checks/ReuseProbe.lean
+LinearMap.BilinForm.{u_2, u_5} (R : Type u_2) [CommSemiring R] (M : Type u_5) [AddCommMonoid M] [Module R M] :
+  Type (max u_2 u_5)
+LinearMap.BilinForm.IsSymm.{u_1, u_2} {R : Type u_1} {M : Type u_2} [CommSemiring R] [AddCommMonoid M] [Module R M]
+  (B : LinearMap.BilinForm R M) : Prop
+LinearMap.BilinForm.baseChange.{uR, uA, uM₂} {R : Type uR} (A : Type uA) {M₂ : Type uM₂} [CommSemiring R]
+  [CommSemiring A] [AddCommMonoid M₂] [Algebra R A] [Module R M₂] (B : LinearMap.BilinForm R M₂) :
+  LinearMap.BilinForm A (TensorProduct R A M₂)
+LinearMap.flip.{u_1, u_2, u_3, u_4, u_5, u_7, u_9} {R : Type u_1} {R₂ : Type u_2} {S : Type u_3} {S₂ : Type u_4}
+  [Semiring R] [Semiring R₂] [Semiring S] [Semiring S₂] {M : Type u_5} {N : Type u_7} {P : Type u_9} [AddCommMonoid M]
+  [AddCommMonoid N] [AddCommMonoid P] [Module R M] [Module S N] [Module R₂ P] [Module S₂ P] [SMulCommClass S₂ R₂ P]
+  {ρ₁₂ : R →+* R₂} {σ₁₂ : S →+* S₂} (f : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P) : N →ₛₗ[σ₁₂] M →ₛₗ[ρ₁₂] P
+LinearMap.lflip.{u_1, u_2, u_3, u_4, u_5, u_7, u_9, u_14} {R : Type u_1} {R₂ : Type u_2} {S : Type u_3} {S₂ : Type u_4}
+  [Semiring R] [Semiring R₂] [Semiring S] [Semiring S₂] {M : Type u_5} {N : Type u_7} {P : Type u_9} [AddCommMonoid M]
+  [AddCommMonoid N] [AddCommMonoid P] [Module R M] [Module S N] [Module R₂ P] [Module S₂ P] [SMulCommClass S₂ R₂ P]
+  {ρ₁₂ : R →+* R₂} {σ₁₂ : S →+* S₂} {R₀ : Type u_14} [Semiring R₀] [Module R₀ P] [SMulCommClass S₂ R₀ P]
+  [SMulCommClass R₂ R₀ P] : (M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P) ≃ₗ[R₀] N →ₛₗ[σ₁₂] M →ₛₗ[ρ₁₂] P
+LinearMap.domRestrict₁₂.{u_1, u_2, u_3, u_4, u_5, u_7, u_9} {R : Type u_1} {R₂ : Type u_2} {S : Type u_3}
+  {S₂ : Type u_4} [Semiring R] [Semiring R₂] [Semiring S] [Semiring S₂] {M : Type u_5} {N : Type u_7} {P : Type u_9}
+  [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P] [Module R M] [Module S N] [Module R₂ P] [Module S₂ P]
+  [SMulCommClass S₂ R₂ P] {ρ₁₂ : R →+* R₂} {σ₁₂ : S →+* S₂} (f : M →ₛₗ[ρ₁₂] N →ₛₗ[σ₁₂] P) (p : Submodule R M)
+  (q : Submodule S N) : ↥p →ₛₗ[ρ₁₂] ↥q →ₛₗ[σ₁₂] P
+Module.Dual.{u_3, u_4} (R : Type u_3) (M : Type u_4) [Semiring R] [AddCommMonoid M] [Module R M] : Type (max u_4 u_3)
+LinearMap.range_dualMap_eq_dualAnnihilator_ker_of_surjective.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2}
+  {M' : Type u_3} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M'] (f : M →ₗ[R] M')
+  (hf : Function.Surjective ⇑f) : f.dualMap.range = f.ker.dualAnnihilator
+LinearMap.finrank_range_add_finrank_ker.{u, v, v'} {K : Type u} {V : Type v} [Ring K] [HasRankNullity.{v, u} K]
+  [StrongRankCondition K] [AddCommGroup V] [Module K V] {V₂ : Type v'} [AddCommGroup V₂] [Module K V₂]
+  [Module.Finite K V] (f : V →ₗ[K] V₂) : Module.finrank K ↥f.range + Module.finrank K ↥f.ker = Module.finrank K V
+Matrix.fromBlocks_eq_of_invertible₁₁.{u_1, u_2, u_3, u_4} {l : Type u_1} {m : Type u_2} {n : Type u_3} {α : Type u_4}
+  [Fintype l] [Fintype m] [Fintype n] [DecidableEq l] [DecidableEq m] [DecidableEq n] [CommRing α] (A : Matrix m m α)
+  (B : Matrix m n α) (C : Matrix l m α) (D : Matrix l n α) [Invertible A] :
+  Matrix.fromBlocks A B C D =
+    Matrix.fromBlocks 1 0 (C * ⅟A) 1 * Matrix.fromBlocks A 0 0 (D - C * ⅟A * B) * Matrix.fromBlocks 1 (⅟A * B) 0 1
+Matrix.det_fromBlocks₁₁.{u_2, u_3, u_4} {m : Type u_2} {n : Type u_3} {α : Type u_4} [Fintype m] [Fintype n]
+  [DecidableEq m] [DecidableEq n] [CommRing α] (A : Matrix m m α) (B : Matrix m n α) (C : Matrix n m α)
+  (D : Matrix n n α) [Invertible A] : (Matrix.fromBlocks A B C D).det = A.det * (D - C * ⅟A * B).det
+GlobalEmbedding.Paper.supportedRankKernelGraph_hasFDerivAt.{u_1, u_2} {S : Type u_1} {W : Type u_2}
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+  (B : S →L[ℝ] W) (hB : Function.Surjective ⇑B) :
+  HasFDerivAt (GlobalEmbedding.Paper.supportedRankKernelGraph B hB)
+    (GlobalEmbedding.Paper.supportedRankKernelGraphDerivative B hB) B
+GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne.{u_1, u_2} {S : Type u_1} {W : Type u_2}
+  [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+  (B : S →L[ℝ] W) (hB : Function.Surjective ⇑B) (l : S →L[ℝ] ℝ) (ν : W) (q : ↥(↑B).ker) :
+  ((fderiv ℝ (GlobalEmbedding.Paper.supportedRankKernelGraph B hB) B) (l.smulRight ν)) q =
+    -(l ↑q • (GlobalEmbedding.Paper.supportedRankKernelComplementEquiv B hB).symm ν)
+GlobalEmbedding.Paper.avoidance_differentiable_image_null.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {p : ℕ} (hdp : Module.finrank ℝ E < p) (s : Set E) (f : E → Fin p → ℝ)
+  (hf : DifferentiableOn ℝ f s) : MeasureTheory.volume (f '' s) = 0
+GlobalEmbedding.Paper.finite_parameter_avoidance.{u_1, u_2} {p a b : ℕ} {E : Type u_1} {Y : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace Y] [ChartedSpace E Y]
+  [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) Y] [SecondCountableTopology Y] (hDim : Module.finrank ℝ E = a)
+  (P : Set (Fin p → ℝ)) (hP : IsOpen P) (D : (Fin p → ℝ) × Y → Fin b → ℝ)
+  (hD :
+    ContMDiffOn ((modelWithCornersSelf ℝ (Fin p → ℝ)).prod (modelWithCornersSelf ℝ E))
+      (modelWithCornersSelf ℝ (Fin b → ℝ)) (↑⊤) D (P ×ˢ Set.univ))
+  (R : Set ((Fin p → ℝ) × Y)) (hRelevant : ∀ z ∈ R, z.1 ∈ P ∧ D z = 0) {k : ℕ} (hak : a < k)
+  (hRank : ∀ z ∈ R, Module.finrank ℝ ↥(↑(mfderiv% D z)).range ≥ k) : MeasureTheory.volume (Prod.fst '' R) = 0
+'LinearMap.range_dualMap_eq_dualAnnihilator_ker_of_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.supportedRankKernelGraph_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.finite_parameter_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_STATUS=0

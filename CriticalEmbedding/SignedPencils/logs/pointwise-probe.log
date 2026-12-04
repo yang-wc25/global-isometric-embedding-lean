@@ -1,0 +1,4 @@
+COMMAND=['timeout', '60', '/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake', 'env', 'lean', '-j1', '--root=/workspace/scratch/f5a7ae6d542e', '/workspace/scratch/f5a7ae6d542e/checks/PointwiseProbe.lean']
+CWD=/workspace/scratch/17c4b3643eda/repo
+
+EXIT_STATUS=124

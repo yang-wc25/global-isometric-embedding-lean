@@ -1,0 +1,29 @@
+COMMAND=['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '/workspace/scratch/f5a7ae6d542e/checks/WeakReadingProbe.lean']
+LEAN_PATH=/workspace/scratch/f5a7ae6d542e/checks/build
+SOURCE_SHA256=64311858dc2ac3e825e73a0be018c324b8180b6ded86cbf300067d115871d3de
+/workspace/scratch/f5a7ae6d542e/checks/WeakReadingProbe.lean:41:16: error: unexpected token 'λ'; expected '⟩'
+/workspace/scratch/f5a7ae6d542e/checks/WeakReadingProbe.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (LinearMap.dualMap ?m.205).range
+in the target expression
+  read ∈ C.dualMap.range
+
+𝕜 : Type u_1
+X : Type u_2
+E : Type u_3
+inst✝⁴ : Field 𝕜
+inst✝³ : AddCommGroup X
+inst✝² : Module 𝕜 X
+inst✝¹ : AddCommGroup E
+inst✝ : Module 𝕜 E
+W : Submodule 𝕜 (LinearMap.BilinForm 𝕜 X)
+C : ↥W →ₗ[𝕜] E
+hC : Function.Surjective ⇑C
+u : X
+b : ↥(rightAt W C u)
+read : Module.Dual 𝕜 ↥W := (W.subtype.flip u).flip ↑b
+hright : (pencilAt W C u) ↑b = 0
+hann : read ∈ C.ker.dualAnnihilator
+⊢ read ∈ C.dualMap.range
+'SignedPencilScratch.existsUnique_weakReading' depends on axioms: [propext, sorryAx, Quot.sound]
+
+EXIT_STATUS=1

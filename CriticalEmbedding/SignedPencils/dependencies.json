@@ -1,0 +1,1639 @@
+{
+  "schema": 1,
+  "window": 6,
+  "phase": 1,
+  "frozen": false,
+  "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "tex_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "owned_path": "CriticalEmbedding/SignedPencils/",
+  "blueprint_sha256": "0a7299623c97fcfa6c554d678a50edac3ff55a436d4cdc360e5caaa1029c8b83",
+  "notes": [
+    "P05 is only a proposed split of the original coarse P03; the public DAG is unchanged.",
+    "Parent nodes summarize all children. Only leaf edges express proof order; do not infer an order from the parent numbering.",
+    "K-theory is used on compact subcomplexes: P02.04.a -> P02.06.a -> P02.04.b -> P02.04.c -> P02.06.b.",
+    "Compact parametrices need the independent P02.03.a bridge before Fredholm index use.",
+    "The incoming external obligations are not assumed axioms or accepted typeclasses."
+  ],
+  "external_obligations": {
+    "F04": "Actual symmetric tensors, evaluation, duality, complexification and transported fiber pairing; owner 1.",
+    "C04": "Uniform high complex rank, one/two-vector radical bounds and real positive/negative indices of the same held kernel; owner 4.",
+    "C05": "Original character differentials, their common span, erasures, masks and uniform square-score span; owner 4.",
+    "S04": "One actual smooth residual coefficient family on prescribed positive energy spheres, rank at least three, onto C over all marks; owner 5.",
+    "R01": "Compact finite slow charts, local trivializations and bump/partition constructions; owner 2 and Foundations.",
+    "NumericalConditions": "The explicit pure-n inequalities listed in PROOF_BLUEPRINT.md. They are hypotheses of dimension-indexed intermediate lemmas, to be discharged by independent numerical lemmas and assembled by Endpoint; this is not a dependency on Endpoint E01."
+  },
+  "nodes": [
+    {
+      "id": "P01.01",
+      "tex_location": "1575, 1579",
+      "inputs": "above fibre data",
+      "target_shape": "Square pencil, Schur normal formula, independent `(δGᵢ,δG′ᵢ)` at one mark, and a finite slow rotation family submersive to `Gr(n,W)` at each mark.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P01.01.a",
+        "P01.01.b",
+        "P01.01.c",
+        "P01.01.d",
+        "P01.01.e"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.01.a",
+      "tex_location": "1567–1575",
+      "inputs": "held symmetric inclusion, `C` onto",
+      "target_shape": "`dim K=n`; construct `M:Xℂ→ₗ(Xℂ→ₗKℂ*)`, `(M u b)Q=Q(u,b)`, identify the two kernels with `Rᵤ` and `K∩Wᵤ`.",
+      "kind": "proof_leaf",
+      "dependencies": [],
+      "external_obligations": [
+        "F04",
+        "C04",
+        "S04"
+      ],
+      "candidate_reuse": [
+        "LinearMap.BilinForm",
+        "Module.Dual",
+        "LinearMap.finrank_range_add_finrank_ker"
+      ],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.01.b",
+      "tex_location": "1575",
+      "inputs": "P01.01.a, invertible pivot",
+      "target_shape": "`corank M(u′)=corank Schur(u′)` on the pivot domain; at an exact-`j` basepoint `dSchur(u)(η)ₐₜ=Qₐ(η,bₜ)` in the null bases and `dSchur(u)(u)=0`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.01.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [
+        "Matrix.fromBlocks_eq_of_invertible₁₁",
+        "Matrix.det_fromBlocks₁₁"
+      ],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.01.c",
+      "tex_location": "1573–1579",
+      "inputs": "fixed weighted coefficient, two readings, rank ≥3",
+      "target_shape": "`∀ y y′∈E, ∃ H, ⟨A,H⟩=0 ∧ H r=y ∧ H r′=y′` (for each label).",
+      "kind": "proof_leaf",
+      "dependencies": [],
+      "external_obligations": [
+        "F04",
+        "S04"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.01.d",
+      "tex_location": "1579",
+      "inputs": "P01.01.a, P01.01.c, active scores span `W*`",
+      "target_shape": "`∀ T:W→ₗE, ∃ Hᵢ, δC(H)=T`; in the graph chart `d(ker)_C(T)=−s T|K mod K` with `Cs=id`. Hence its range is all `Hom(K,W/K)`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.01.a",
+        "P01.01.c"
+      ],
+      "external_obligations": [
+        "C05"
+      ],
+      "candidate_reuse": [
+        "GlobalEmbedding.Paper.supportedRankKernelGraph_hasFDerivAt",
+        "GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne"
+      ],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.01.e",
+      "tex_location": "1579",
+      "inputs": "P01.01.c, P01.01.d, compact slow base, smooth sphere bundles",
+      "target_shape": "`∃ finite rotation family ρ, ∀ z, onto(dρ→sphereTangents at z)` at the identity; compose with fixed-mark readings and `d(ker)` to give both submersions.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.01.c",
+        "P01.01.d"
+      ],
+      "external_obligations": [
+        "R01",
+        "S04"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.02",
+      "tex_location": "1588–1590",
+      "inputs": "one- and two-vector radical bounds",
+      "target_shape": "Bound the exceptional directions for `[ub]∈L`. Count corank strata, remove the identically zero matrix for any projective direction and bound the dimension of the radial-null locus.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P01.02.a",
+        "P01.02.b",
+        "P01.02.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.02.a",
+      "tex_location": "1588",
+      "inputs": "one- and two-vector bounds on complex `W`",
+      "target_shape": "`∀ L≤Wℂ*, projDim{[u] : ∃ b≠0,[ub]∈L}≤2J+dim L+2`; for `L=0` obtain the exceptional evaluation locus.",
+      "kind": "proof_leaf",
+      "dependencies": [],
+      "external_obligations": [
+        "C04"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.02.b",
+      "tex_location": "1575, 1590",
+      "inputs": "P01.01.a–b, `W→X*` onto at `u`",
+      "target_shape": "Fix `u`; the nonempty stratum of `K` with exact corank `j` has codimension `j²` in `Gr(n,W)` by moving frames and quotient.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.01.a",
+        "P01.01.b"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.02.c",
+      "tex_location": "1590",
+      "inputs": "P01.02.a–b, numerical tail",
+      "target_shape": "Allow directions in the onto locus for `j≥2S`: bad parameter cost `≥(2S)²−(n−1)`; for any direction, `M_K(u)=0` costs `≥n(n−J)−(n−1)`. A `t₀`-dimensional radial-null fibre costs `≥2+2t₀` by two independent score rows.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.02.a",
+        "P01.02.b"
+      ],
+      "external_obligations": [
+        "NumericalConditions"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.03",
+      "tex_location": "1592–1603",
+      "inputs": "P01.02, minimum rank, label span",
+      "target_shape": "At each fixed mark the multi-point frame count bounds the bad `K` parameters by the displayed codimensions for full and restricted Schur transversality. For each `K` outside those loci there is `A` such that outside `A` of dimension `≤n−d−2`, evaluation is onto, exact coranks are `<2⌈√n⌉`, both Schur maps are onto, and `u∉Rᵤ` whenever `Rᵤ≠0`. Some pencil value is invertible.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P01.03.a",
+        "P01.03.b",
+        "P01.03.c",
+        "P01.03.d"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.03.a",
+      "tex_location": "1592",
+      "inputs": "P01.02.a, P01.02.c, minimum complex stress rank",
+      "target_shape": "On a `t′≥t₀` candidate bad component a generic `L`-tuple has `⊕ Fᵢ` and `⊕ Uᵢ` direct; `Aᵤᵢ∩Ann K=Fᵢ`, so `Aᵤᵢ` meets the sum of other `F`s only in 0.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.02.a",
+        "P01.02.c"
+      ],
+      "external_obligations": [
+        "C04",
+        "NumericalConditions"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.03.b",
+      "tex_location": "1594–1598",
+      "inputs": "P01.03.a, onto evaluations",
+      "target_shape": "`dim (X₀∩Wᵤᵢ)=h−(j*−jᵢ)` and the incidence for `Rᵢ,Uᵢ,K` at fixed directions has dimension `≤nh−Σjᵢ²`. Count ordered row frames before quotient.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.03.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.03.c",
+      "tex_location": "1599–1603",
+      "inputs": "P01.01.b, P01.02.c, P01.03.b",
+      "target_shape": "A nonzero failed-Schur witness costs at least `l′−1−(j*−jᵢ)−J` equations for a nominated row; witness dimension `jᵢ²−1`. Summing and recovering `Lt₀` gives bad-`K` codimension `≥L(l′−J−2LS−d)` for each test space.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.01.b",
+        "P01.02.c",
+        "P01.03.b"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.03.d",
+      "tex_location": "1586, 1603",
+      "inputs": "P01.02.a–c, P01.03.c",
+      "target_shape": "At each fixed mark remove the bad-`K` loci; for every surviving `K` take the fibre closure `A` with the P01.03 contract. If every pencil value is singular, on a constant least positive corank open the Schur block vanishes, contradicting transversality.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.02.a",
+        "P01.02.b",
+        "P01.02.c",
+        "P01.03.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.04",
+      "tex_location": "1605–1615",
+      "inputs": "P01.03, erasure bound",
+      "target_shape": "At each fixed mark bound the extra bad-`K` locus. For `K` outside the listed bad loci and directions outside `A ∪ B`, with `dim B≤n−r²−2`, each exact-`r` point has a right pair with `rank [mⱼ u′ⱼ⊗vⱼ] = 2r²`.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P01.04.a",
+        "P01.04.b",
+        "P01.04.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.04.a",
+      "tex_location": "1605–1614",
+      "inputs": "P01.03.a–d applied at `tᵣ` with `L=4`, restricted Schur onto",
+      "target_shape": "Choose pair by pivot. `P→ℂ^(2r)` of the linear readings is onto; after freezing them every row still has difference space `V₀` of dimension `≥h−3r−2p`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.03.a",
+        "P01.03.b",
+        "P01.03.c",
+        "P01.03.d"
+      ],
+      "external_obligations": [
+        "NumericalConditions"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.04.b",
+      "tex_location": "1615",
+      "inputs": "P01.04.a, any `p` labels span `P`, erasure and mask bounds",
+      "target_shape": "For `Λ≠0`, at most `p−1` labels have `Λvⱼ=0`; choose `dim V₀` surviving independent square scores. Fixed-witness linear constraints on the row-frame chart have rank `≥dim V₀`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.04.a"
+      ],
+      "external_obligations": [
+        "C05"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.04.c",
+      "tex_location": "1615–1617",
+      "inputs": "P01.04.b, four-direction incidence, numerical tail",
+      "target_shape": "Include `2r²−1` witness parameters per group. Recover `4tᵣ` direction-fibre dimensions. Outside a bad-`K` locus costing `≥4(h−3r−2p−2r²+1)` the direction closure of the complex all-pairs failure has `dim B≤n−r²−2`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.04.b"
+      ],
+      "external_obligations": [
+        "NumericalConditions"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.05",
+      "tex_location": "1617",
+      "inputs": "P01.01–04, smooth incidence strata and Sard",
+      "target_shape": "The first bad parameter image is measure zero in the common small ball, hence one arbitrarily small rotation works at **all** marks. The exceptional directions may be chosen separately in each elected fibre.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P01.05.a",
+        "P01.05.b",
+        "P01.05.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.05.a",
+      "tex_location": "1617",
+      "inputs": "P01.02.c, P01.03.d, P01.04.c, complex incidence and fibre dimension strata",
+      "target_shape": "Define constructible exceptional parameter projections over qualifying numerical base data; `dimℝ Z(ℝ)≤dimℂ Z` for each resulting real-defined constructible stratum. Complex witnesses are already eliminated here.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.02.c",
+        "P01.03.d",
+        "P01.04.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.05.b",
+      "tex_location": "1617",
+      "inputs": "P01.05.a, smooth real stratifications of images/projections",
+      "target_shape": "For smooth material data mapping into possibly varying base strata, cover the pullback of each bad fibre by countably many smooth parametrizations, with at most `nh−e` variables extra to material parameters. Prove using constant-rank charts and a local smooth retraction.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.05.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P01.05.c",
+      "tex_location": "1579, 1617",
+      "inputs": "P01.01.e, P01.05.b, `e>n+1+p`, Sard",
+      "target_shape": "`∀ neighborhood V of 0, ∃ ρ∈V, ∀ z, K(ρ,z) outside all first-election loci` for the one finite slow sphere-rotation model. Retain the stronger proof output that its bad union has Lebesgue measure zero in the small ball; two independently dense choices alone would not imply joint avoidance.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.01.e",
+        "P01.05.b"
+      ],
+      "external_obligations": [
+        "NumericalConditions"
+      ],
+      "candidate_reuse": [
+        "GlobalEmbedding.Paper.avoidance_differentiable_image_null",
+        "GlobalEmbedding.Paper.finite_parameter_avoidance"
+      ],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.01",
+      "tex_location": "1636–1673",
+      "inputs": "compact `RP²ᵐ⁻¹`, actual complexified tautological line",
+      "target_shape": "Stable triviality of `N λℂ` gives an equivariant unitary symbol on the antipodal sphere.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P02.01.a",
+        "P02.01.b"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.01.a",
+      "tex_location": "1651–1657",
+      "inputs": "compact projective model, actual `K0` equality",
+      "target_shape": "`0<N → N • z = 0 → ∃ s, BundleIso ((N • λℂ) ⊕ 1^s) (1^(N+s))`. Embed the auxiliary stabilizing bundle by a finite partition of unity.",
+      "kind": "proof_leaf",
+      "dependencies": [],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.01.b",
+      "tex_location": "1658–1673",
+      "inputs": "P02.01.a",
+      "target_shape": "`stableIso → ∃ U : C(Sphere(2*m−1), U(N+s)), ∀ z, U(−z) * τV = τW * U(z)`. Pull back the sign action and take fibrewise polar.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P02.01.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.02",
+      "tex_location": "1675–1708",
+      "inputs": "P02.01",
+      "target_shape": "Hardy shifts on normalized monomials; compact commutators, Toeplitz product formula and an explicit two-sided parametrix modulo compacts for `T_U`. Fredholmness follows only after P02.03.a.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P02.02.a",
+        "P02.02.b",
+        "P02.02.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.02.a",
+      "tex_location": "1675–1689",
+      "inputs": "normalized sphere measure",
+      "target_shape": "`⟪mon α,mon β⟫ = if α=β then α!*(m−1)!/(|α|+m−1)! else 0`. Compare Cartesian and radial Gaussian integrals, using `m≥1`.",
+      "kind": "proof_leaf",
+      "dependencies": [],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.02.b",
+      "tex_location": "1686–1697",
+      "inputs": "P02.02.a",
+      "target_shape": "`S j eα = weight j α • e(α+eⱼ)` and `IsCompactOperator (adjoint (S j) ∘ S l − S l ∘ adjoint (S j))`. Treat the finitely many degree-zero exceptions before truncating.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P02.02.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.02.c",
+      "tex_location": "1697–1708",
+      "inputs": "P02.01.b, P02.02.b",
+      "target_shape": "`∀ f g continuous, IsCompactOperator (T f ∘ T g − T(f*g))`; specialize to `U,U*` in both orders to obtain equivariant two-sided inverse modulo compact errors. Needed for matrices between two representation fibres.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P02.01.b",
+        "P02.02.b"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.03",
+      "tex_location": "1710–1784",
+      "inputs": "P02.02.c, P02.03.a as a child-level bridge, graded polynomial complex",
+      "target_shape": "Koszul operator has equivariant index 1; composition and the sign trace imply `2^(m−1) ∣ N`.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P02.03.a",
+        "P02.03.b",
+        "P02.03.c",
+        "P02.03.d"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.03.a",
+      "tex_location": "1710–1738",
+      "inputs": "ordinary Hilbert-space Fredholm model (independent of all Toeplitz and Koszul operators)",
+      "target_shape": "`inverseModCompact T ↔ Fredholm T`, compact perturbation invariance and `index(S∘T)=index S+index T`; prove the Atkinson compact-error-to-Fredholm implication for closed range and finite kernel/cokernel directly, then give the corresponding restrictions to the ±1 subspaces and tensor compatibility in `R(C₂)`.",
+      "kind": "proof_leaf",
+      "dependencies": [],
+      "external_obligations": [],
+      "candidate_reuse": [
+        "ContinuousLinearMap.IsFredholm.index_comp",
+        "ContinuousLinearMap.IsFredholm.eventually_nhds_index_eq"
+      ],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.03.b",
+      "tex_location": "1740–1751",
+      "inputs": "P02.02.b, P02.03.a",
+      "target_shape": "For the Koszul `δ`, prove `δ²=0`, equivariance of `D=δ+δ*`, and `D²−1` compact; conclude `Fredholm D⁺`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P02.02.b",
+        "P02.03.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.03.c",
+      "tex_location": "1753–1765",
+      "inputs": "P02.03.b",
+      "target_shape": "Prove `δs+sδ=(k+q)I` on each finite homogeneous piece. Project harmonic vectors to these pieces; deduce `indexG D⁺ = 1` including parity and action on constants.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P02.03.b"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.03.d",
+      "tex_location": "1767–1784",
+      "inputs": "P02.01.b, P02.02.c, P02.03.a, P02.03.c",
+      "target_shape": "Apply the compact-parametrix bridge to `T_U` to obtain its equivariant Fredholm index, then compare swapped compositions modulo compacts and take the sign trace. Target `∀ m N : ℕ, 1≤m → 0<N → N • z_RP(2*m−1)=0 → 2^(m−1) ∣ N`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P02.01.b",
+        "P02.02.c",
+        "P02.03.a",
+        "P02.03.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.04",
+      "tex_location": "1787–1837, 1865–1871",
+      "inputs": "arbitrary real linear pencil, assumption of everywhere corank `<c` for contradiction, closed subcomplexes from P02.06.a after P02.04.a",
+      "target_shape": "Spectral gap cover; rank-`j` bundles on each gap. On each subordinate compact subcomplex the exterior-power coefficients give an explicit integral determinant annihilating the restricted tautological class.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P02.04.a",
+        "P02.04.b",
+        "P02.04.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.04.a",
+      "tex_location": "1791–1807",
+      "inputs": "general real test-plane pencil and contradiction hypothesis",
+      "target_shape": "`∀ x, corank(A x)<c` on projective lines implies a finite open gap cover with actual rank-`j` complex bundles `Kⱼ,Cⱼ` and an isomorphism of the complementary bundles.",
+      "kind": "proof_leaf",
+      "dependencies": [],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.04.b",
+      "tex_location": "1809–1825, 1865–1871",
+      "inputs": "P02.04.a, P02.06.a, exterior powers",
+      "target_shape": "Restrict the gap bundles and complement isomorphism to compact `Yⱼ` first. Multiplicativity gives the lambda-series equality in `K⁰(Yⱼ)[[t]]`. For `s≥1`, `coeff s (((1+t)/(1+ℓ*t))^n) = −aₛ*(ℓ−1)` in the universal rank-two ring before specialization.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P02.04.a",
+        "P02.06.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.04.c",
+      "tex_location": "1827–1837",
+      "inputs": "P02.04.b",
+      "target_shape": "Using degrees `j+1,…,2j+1`, prove `Dⱼ • restrict z Yⱼ = 0` by the adjugate and `Λ⁰Kⱼ=1`. Include the full-rank `j=0` gap, for which `D₀=n`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P02.04.b"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.05",
+      "tex_location": "1839–1863",
+      "inputs": "integers `1≤c≤n`, `0≤j<c`",
+      "target_shape": "The determinants are positive with the uniform bound `Dⱼ ≤ (j+1)! (3n)^((j+1)²)`. Independent arithmetic and linear algebra.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P02.05.a",
+        "P02.05.b"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.05.a",
+      "tex_location": "1839–1854",
+      "inputs": "explicit integer `aₛ`, `j+1≤n`",
+      "target_shape": "`0 < D n j` by totally nonnegative bidiagonal and cumulative-sum factors, iterated Cauchy–Binet and an explicit unit-weight chain.",
+      "kind": "proof_leaf",
+      "dependencies": [],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.05.b",
+      "tex_location": "1856–1863",
+      "inputs": "explicit integer `aₛ`, `1≤n`",
+      "target_shape": "Establish the coefficient recurrence, induction bound, then `D n j ≤ ((j+1)!:ℤ)*(3*n)^((j+1)^2)` by determinant expansion.",
+      "kind": "proof_leaf",
+      "dependencies": [],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.06",
+      "tex_location": "1865–1905",
+      "inputs": "P02.04.c, P02.05.a–b, and subordinate cover P02.06.a",
+      "target_shape": "Tensor two-term complexes exact pointwise on the cover. Obtain `I z=0`, `I=2^(c−1)∏Dⱼ>0`, and `I<2^(m−1)`.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P02.06.a",
+        "P02.06.b",
+        "P02.06.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.06.a",
+      "tex_location": "1865–1871",
+      "inputs": "P02.04.a, triangulation of finite real projective space",
+      "target_shape": "Obtain closed subcomplexes `Y j ⊆ gap j` whose union is all of `RPᵈ`, with a common subdivision subordinate to the opens.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P02.04.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.06.b",
+      "tex_location": "1873–1899",
+      "inputs": "P02.04.c, P02.05.a, P02.06.a",
+      "target_shape": "Extend stabilized isomorphisms from the individual `Yⱼ` as global maps; tensor their complexes. Show fibrewise exactness, local constant image ranks and `I • z_RP(d) = 0`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P02.04.c",
+        "P02.05.a",
+        "P02.06.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.06.c",
+      "tex_location": "1897–1905",
+      "inputs": "P02.05.a, P02.05.b",
+      "target_shape": "For the stated `d` and `m=(d+1)/2` with natural division, prove `0<I ∧ I<2^(m−1)` using the floor, factorial and sum-of-squares bounds.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P02.05.a",
+        "P02.05.b"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.07",
+      "tex_location": "1622–1634, 1899–1911",
+      "inputs": "P02.03, P02.06",
+      "target_shape": "On **every** real `(d+1)`-plane, **every** linear `n×n` pencil attains corank `≥c` at a nonzero vector. This universal theorem has no P01 input.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P02.07.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P02.07.a",
+      "tex_location": "1899–1911",
+      "inputs": "P02.03.d, P02.06.b, P02.06.c",
+      "target_shape": "Restrict to the linear `RP²ᵐ⁻¹`; divisibility contradicts strict smallness. Instantiate every plane by restricting the arbitrary pencil to the subspace.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P02.03.d",
+        "P02.06.b",
+        "P02.06.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P03.01",
+      "tex_location": "1916–1921",
+      "inputs": "P01.05, P02.07, inertia",
+      "target_shape": "For a nominated real unit stress and either sign, slice a definite `k=⌊n/9⌋` plane then a `d+1` plane. Obtain a real signed transverse exact-`r` sheet of dimension `k−1−r²` inside the first plane.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P03.01.a",
+        "P03.01.b",
+        "P03.01.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P03.01.a",
+      "tex_location": "1916–1920",
+      "inputs": "elected P01.05.c, real inertia, Grassmann incidences",
+      "target_shape": "For either sign of a nominated unit stress, `∃ real D`, `dim D=k`, definite on `D`, `dim(A∩PD)≤k−d−2`, `dim(B∩PD)≤k−r²−2`, generic transversality and some invertible value in `D`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.05.c"
+      ],
+      "external_obligations": [
+        "C04"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P03.01.b",
+      "tex_location": "1921",
+      "inputs": "P03.01.a, P02.07.a, `d+1≤k`",
+      "target_shape": "Select a real `(d+1)`-plane in `D` missing complex `A` with transverse good rank strata. Obtain a real nonzero direction of corank `j≥r` and its onto real Schur derivative on that plane.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P02.07.a",
+        "P03.01.a"
+      ],
+      "external_obligations": [
+        "NumericalConditions"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P03.01.c",
+      "tex_location": "1921",
+      "inputs": "P03.01.b, P01.01.b, real submersion theorem",
+      "target_shape": "By prescribing rank `j−r` in the Schur block produce nearby signed real exact-`r` points. The sheet in `PD` has dimension `k−1−r²`; `B∩PD` contains no relatively open piece.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.01.b",
+        "P03.01.b"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P03.02",
+      "tex_location": "1923",
+      "inputs": "P03.01, P01.04, rank/radical bounds, actual `C`",
+      "target_shape": "On that sheet choose `G=⌊n/(17r)⌋` groups with left `r`-planes in direct sum, one common family of `2G` independent physical weak readings, and a nonzero cubic minor in each group.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P03.02.a",
+        "P03.02.b",
+        "P03.02.c",
+        "P03.02.d"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P03.02.a",
+      "tex_location": "1923",
+      "inputs": "actual onto `C`, P01.01.a",
+      "target_shape": "For `b∈Rᵤ`, `∃! λ_b, λ_b∘C=[ub]`; for `W′=C⁻¹(S₀ᵒ)` obtain `λ_b∈S₀ ↔ b∈N_{W′}(u)`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.01.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [
+        "LinearMap.range_dualMap_eq_dualAnnihilator_ker_of_surjective"
+      ],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P03.02.b",
+      "tex_location": "1923",
+      "inputs": "P03.02.a, two-vector radical and minimum stress rank",
+      "target_shape": "`projDim{[u]:dim N_{W′}(u)≥2}≤dim S₀+J` by constant-rank pivots, differentiation and radial quotient. The union of radicals in an `H₀`-dimensional earlier left span has projective dimension `≤n−⌊.97n⌋+H₀−2` for `H₀>0`; for `H₀=0` the union is empty.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P03.02.a"
+      ],
+      "external_obligations": [
+        "C04"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P03.02.c",
+      "tex_location": "1923",
+      "inputs": "P03.01.c, P03.02.b, P01.04.c, tail",
+      "target_shape": "In each induction step avoid both low-dimensional loci and `A,B`; on that real high node, select a right pair satisfying the complex minor and real weak independence modulo the earlier span, via a real polynomial nonvanishing on a real open.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.04.c",
+        "P03.01.c",
+        "P03.02.b"
+      ],
+      "external_obligations": [
+        "NumericalConditions"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P03.02.d",
+      "tex_location": "1923",
+      "inputs": "P03.02.a–c, actual limiting Euclidean normal Gram",
+      "target_shape": "Iterate for `G` groups, maintain direct left sum and all `2G` weak readings jointly independent. Normalize each pair in its positive physical Gram; prove all tested ranks invariant under that nonsingular change.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P03.02.a",
+        "P03.02.b",
+        "P03.02.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.01",
+      "tex_location": "1927–1941",
+      "inputs": "P03.02, held table, residual sphere variations",
+      "target_shape": "Compute the actual leading physical derivative; at fixed values prescribe both complete complex contraction arrays in each group simultaneously.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P04.01.a",
+        "P04.01.b",
+        "P04.01.c",
+        "P04.01.d"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.01.a",
+      "tex_location": "1927–1936",
+      "inputs": "actual full shape and its derivative in native chart, P03.02.a",
+      "target_shape": "For actual `e_b`, prove `f_Q(k)=−(DₖQ)(ξ,b)=⟨e_b,(DₖB̂)Q⟩` and the split into both held master terms and the common-character masked residual cubic. This uses the native `D_fast=Σ dΨₐ∂θₐ`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P03.02.a"
+      ],
+      "external_obligations": [
+        "F04",
+        "C05",
+        "S04"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.01.b",
+      "tex_location": "1939",
+      "inputs": "P04.01.a, a smooth fixed-rank orthogonal projector, smooth coordinate change",
+      "target_shape": "On `Q∈K`, `(DΠ)Q=−B̂†(DB̂)Q`; for `x=φ(y)` derive `f′ₐ(k)=fₐ(Lk)+ξD²φ[k,L⁻¹Xₐ]` and the corresponding transformation law for a Hessian with positive imaginary part.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P04.01.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.01.c",
+      "tex_location": "1941",
+      "inputs": "P03.02.d, nonzero discrete cubic minors, elementary Euclidean Gram inverse",
+      "target_shape": "For every prescribed `2r²`-vector `Y` and weak component in group `i`, `sⱼ=mⱼRⱼᵗ(Σmₗ²RₗRₗᵗ)⁻¹Y` produces `Y`. Solve all `2G` readings at each label with one simultaneous right inverse, including zero masks.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P03.02.d"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.01.d",
+      "tex_location": "1931–1936, 1941–1948",
+      "inputs": "P01.01.c–e, P04.01.a, P04.01.c",
+      "target_shape": "Realize all the solved angle-derivative readings fixing every value at the mark. Conclude independent variations of both complex contraction arrays, hence of all three real alternating forms and the symmetric form.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.01.c",
+        "P01.01.d",
+        "P01.01.e",
+        "P04.01.a",
+        "P04.01.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.02",
+      "tex_location": "1943–1950",
+      "inputs": "P04.01, P01.05, marked stress bundle",
+      "target_shape": "Elect one section with a successful group for every marked unit stress. At that group `rank S′≥9` and an evaluation of the three alternating forms has rank 3. Reinstate all first-election inequalities.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P04.02.a",
+        "P04.02.b",
+        "P04.02.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.02.a",
+      "tex_location": "1948",
+      "inputs": "real alternating trilinear evaluation of three two-forms",
+      "target_shape": "`∀a, rank (A a,B a,J a)≤2 → ∃ α∈ℝ³, α≠0 ∧ rank(α₁ A+α₂ B+α₃ J)≤2`, by the wedge argument at maximal evaluation rank 0, 1 or 2.",
+      "kind": "proof_leaf",
+      "dependencies": [],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.02.b",
+      "tex_location": "1948",
+      "inputs": "P04.02.a, rank-stratum dimensions",
+      "target_shape": "The two bad components cost `3916` and `≥4369`; with independent group targets the all-fail product costs `≥3916G`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P04.02.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.02.c",
+      "tex_location": "1948–1950",
+      "inputs": "P04.01.d, P04.02.b, P01.05.b–c (including small-ball measure-zero avoidance), compact unit-stress mark family",
+      "target_shape": "Smoothly continue the groups by Schur pivots depending on zeroth-order data. Use finite smaller patches, submersion and Sard for `3916G>2n+p`, re-excluding the first bad loci in the same parameter ball. Obtain one final coefficient field.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.05.b",
+        "P01.05.c",
+        "P04.01.d",
+        "P04.02.b"
+      ],
+      "external_obligations": [
+        "R01",
+        "NumericalConditions"
+      ],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.03",
+      "tex_location": "1952–1957",
+      "inputs": "P04.02, Schur submersivity on the definite slice",
+      "target_shape": "Produce simple complex polarization roots on opened real ordinary doubles, a positive Gaussian completion and a varying positive eigenvalue ratio, for a nontrivial signed family of actual directions.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P04.03.a",
+        "P04.03.b",
+        "P04.03.c",
+        "P04.03.d"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.03.a",
+      "tex_location": "1952",
+      "inputs": "P04.02.c, inertia of `S′`, independence of 3 rows",
+      "target_shape": "After conjugation choose `a,c₀,c₁` as in the construction; `Ω=0`, `T>0` and `Im T₁₂` crosses zero with nonzero derivative. For small `t≠0`, the compatibility polynomial has simple nonreal root `b` by its derivative along `conj b`.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P04.02.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.03.b",
+      "tex_location": "1954",
+      "inputs": "P04.03.a, P03.01.b–c, real Schur submersion on definite `D`",
+      "target_shape": "On a smaller closed `t`-interval away from zero, lift a small rank-`r−2` block with prescribed left and right kernels to an actual ordinary node; continue the simple root, sign, weak floors and positivity.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P03.01.b",
+        "P03.01.c",
+        "P04.03.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.03.c",
+      "tex_location": "1956",
+      "inputs": "P04.03.b, real symplectic complement and Darboux pairs",
+      "target_shape": "Extend the positive isotropic two-plane `span{(Xₐ,fₐ)}` on a pivot patch to a positive Lagrangian graph. `∃ H, Hᵗ=H ∧ Im H>0 ∧ ∀a∈{1,2}, H Xₐ=fₐ`, with smooth local dependence.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P04.03.b"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P04.03.d",
+      "tex_location": "1952, 1954, 1956–1957",
+      "inputs": "P04.03.a–c, two-column Hermitian Gram",
+      "target_shape": "`tr=4 Im T₁₂`, product `=−4 det T`, hence `√R−1/√R=2 Im T₁₂/√det T` and a nonzero angular ratio derivative persists after opening. Select endpoints in a regular interval bracketing a positive quadratic irrational.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P04.03.a",
+        "P04.03.b",
+        "P04.03.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P05.01",
+      "tex_location": "1959–1961",
+      "inputs": "**P04.03**, real-analytic Schur submersion at original high node",
+      "target_shape": "On every smaller nonempty ambient ordinary patch through these openings, no nonzero real homogeneous quadratic vanishes identically.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P05.01.a",
+        "P05.01.b",
+        "P05.01.c",
+        "P05.01.d"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P05.01.a",
+      "tex_location": "1959",
+      "inputs": "P04.03.b, full ambient Schur derivative from P01.05.c, analytic inverse function theorem",
+      "target_shape": "Get analytic coordinates `(Z,y)` on the full ambient chart and an open ordinary host of projective dimension `n−5` using 4 independent pivots, with all other ambient angular coordinates free.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.05.c",
+        "P04.03.b"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P05.01.b",
+      "tex_location": "1959–1961",
+      "inputs": "P05.01.a, analytic continuation on connected real analytic charts, SVD, connected real Stiefel manifolds of frames of codimension 2",
+      "target_shape": "The rank-`r−2` slice inside the open Frobenius ball times the free ball is connected and its closure *inside that product* contains every lower-rank point. Continue an analytic quadratic vanishing on a nonempty ordinary open to that closure.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P05.01.a"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P05.01.c",
+      "tex_location": "1961",
+      "inputs": "elementary coordinate matrices and real polarization",
+      "target_shape": "For all free coordinates, homogeneous forms of degrees 0, 1, 2 vanishing on the rank-`≤2` matrix cone times the full free space are zero. Evaluate on axes and pairwise sums. No analytic or pencil hypothesis enters this leaf.",
+      "kind": "proof_leaf",
+      "dependencies": [],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P05.01.d",
+      "tex_location": "1961",
+      "inputs": "P05.01.b–c, analytic coordinate change, `r−2≥2`",
+      "target_shape": "A nonzero ambient homogeneous quadratic dehomogenizes to a nonzero degree-`≤2` polynomial. Its first nonzero Taylor term, after invertible coordinate change, would vanish on the cone by radial testing; contradiction.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P05.01.b",
+        "P05.01.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P05.02",
+      "tex_location": "1963–1965",
+      "inputs": "P05.01, compact shrunken charts, finite smooth dependence of low jets",
+      "target_shape": "Nonzero determinant Hessian, finite directional derivative floors, broad sublevel estimate, and persistence at the same realized low jets. Together with P04.03 these feed 1971–1994 and 2380–2430.",
+      "kind": "summary_of_children",
+      "dependencies": [
+        "P05.02.a",
+        "P05.02.b",
+        "P05.02.c",
+        "P05.02.d"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P05.02.a",
+      "tex_location": "1963",
+      "inputs": "P01.01.b at an ordinary transverse point, block determinant formula",
+      "target_shape": "The first nonzero determinant term at an ordinary double is `det(complement) det(dSchur(η))`; choose `η` mapping to the identity `2×2` matrix to prove the determinant Hessian quadratic nonzero.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P01.01.b"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [
+        "Matrix.det_fromBlocks₁₁"
+      ],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P05.02.b",
+      "tex_location": "1963",
+      "inputs": "P05.01.d, compact smaller charts and unit quadratic sphere",
+      "target_shape": "Each restricted unit quadratic has a finite nonzero directional derivative at each interior point; a finite cover supplies one maximum order and a positive minimum floor, including order zero. Positive smooth normalization preserves the first nonzero order.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P05.01.d"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P05.02.c",
+      "tex_location": "1963",
+      "inputs": "one-dimensional divided-difference mean-value theorem, product integration",
+      "target_shape": "On a box with `abs(∂ₑᵃ f)≥c>0`, `a≥1`, bound directional sublevel length by `Cₐ(t/c)^(1/a)` using `a+1` separated sublevel points; integrate to bound volume. Handle `a=0` separately.",
+      "kind": "proof_leaf",
+      "dependencies": [],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    },
+    {
+      "id": "P05.02.d",
+      "tex_location": "1963–1965",
+      "inputs": "P05.02.a–c, P04.01.b, P04.03.c–d, smooth dependence of finite Schur/root/graph equations",
+      "target_shape": "Persist all finite angular derivative floors, sublevels, weak speeds, signs and ratio endpoints on a common sufficiently small neighborhood of the physical low jet. Window 7 must place its installed map in this neighborhood.",
+      "kind": "proof_leaf",
+      "dependencies": [
+        "P04.01.b",
+        "P04.03.c",
+        "P04.03.d",
+        "P05.02.a",
+        "P05.02.b",
+        "P05.02.c"
+      ],
+      "external_obligations": [],
+      "candidate_reuse": [],
+      "status": "not_proved_in_target_repository",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+    }
+  ],
+  "topological_order": [
+    "P01.01.a",
+    "P01.01.b",
+    "P01.01.c",
+    "P01.01.d",
+    "P01.01.e",
+    "P01.01",
+    "P01.02.a",
+    "P01.02.b",
+    "P01.02.c",
+    "P01.02",
+    "P01.03.a",
+    "P01.03.b",
+    "P01.03.c",
+    "P01.03.d",
+    "P01.03",
+    "P01.04.a",
+    "P01.04.b",
+    "P01.04.c",
+    "P01.04",
+    "P01.05.a",
+    "P01.05.b",
+    "P01.05.c",
+    "P01.05",
+    "P02.01.a",
+    "P02.01.b",
+    "P02.01",
+    "P02.02.a",
+    "P02.02.b",
+    "P02.02.c",
+    "P02.02",
+    "P02.03.a",
+    "P02.03.b",
+    "P02.03.c",
+    "P02.03.d",
+    "P02.03",
+    "P02.04.a",
+    "P02.06.a",
+    "P02.04.b",
+    "P02.04.c",
+    "P02.04",
+    "P02.05.a",
+    "P02.05.b",
+    "P02.05",
+    "P02.06.b",
+    "P02.06.c",
+    "P02.06",
+    "P02.07.a",
+    "P02.07",
+    "P03.01.a",
+    "P03.01.b",
+    "P03.01.c",
+    "P03.01",
+    "P03.02.a",
+    "P03.02.b",
+    "P03.02.c",
+    "P03.02.d",
+    "P03.02",
+    "P04.01.a",
+    "P04.01.b",
+    "P04.01.c",
+    "P04.01.d",
+    "P04.01",
+    "P04.02.a",
+    "P04.02.b",
+    "P04.02.c",
+    "P04.02",
+    "P04.03.a",
+    "P04.03.b",
+    "P04.03.c",
+    "P04.03.d",
+    "P04.03",
+    "P05.01.a",
+    "P05.01.b",
+    "P05.01.c",
+    "P05.01.d",
+    "P05.01",
+    "P05.02.a",
+    "P05.02.b",
+    "P05.02.c",
+    "P05.02.d",
+    "P05.02"
+  ],
+  "high_fanout_leaves": [
+    {
+      "id": "P01.01.a",
+      "downstream_leaf_count": 4
+    },
+    {
+      "id": "P01.01.b",
+      "downstream_leaf_count": 4
+    },
+    {
+      "id": "P01.02.c",
+      "downstream_leaf_count": 4
+    },
+    {
+      "id": "P01.01.c",
+      "downstream_leaf_count": 3
+    },
+    {
+      "id": "P01.02.a",
+      "downstream_leaf_count": 3
+    },
+    {
+      "id": "P01.05.c",
+      "downstream_leaf_count": 3
+    },
+    {
+      "id": "P03.02.a",
+      "downstream_leaf_count": 3
+    },
+    {
+      "id": "P04.03.b",
+      "downstream_leaf_count": 3
+    },
+    {
+      "id": "P01.01.d",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P01.01.e",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P01.02.b",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P01.03.a",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P01.03.b",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P01.03.c",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P01.03.d",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P01.04.c",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P01.05.b",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P02.01.b",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P02.02.b",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P02.03.a",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P02.04.a",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P02.05.a",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P02.06.a",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P03.01.b",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P03.01.c",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P03.02.b",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P04.01.a",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P04.03.a",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P04.03.c",
+      "downstream_leaf_count": 2
+    },
+    {
+      "id": "P01.04.a",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P01.04.b",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P01.05.a",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P02.01.a",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P02.02.a",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P02.02.c",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P02.03.b",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P02.03.c",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P02.03.d",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P02.04.b",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P02.04.c",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P02.05.b",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P02.06.b",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P02.06.c",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P02.07.a",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P03.01.a",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P03.02.c",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P03.02.d",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P04.01.b",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P04.01.c",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P04.01.d",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P04.02.a",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P04.02.b",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P04.02.c",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P04.03.d",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P05.01.a",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P05.01.b",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P05.01.c",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P05.01.d",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P05.02.a",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P05.02.b",
+      "downstream_leaf_count": 1
+    },
+    {
+      "id": "P05.02.c",
+      "downstream_leaf_count": 1
+    }
+  ],
+  "downstream_contracts": {
+    "I01": [
+      "P04.03",
+      "P05.02"
+    ],
+    "I04": [
+      "P04.03",
+      "P05.02"
+    ],
+    "Q01": [
+      "P04.03",
+      "P05.02"
+    ],
+    "E01": [
+      "P02.07"
+    ]
+  }
+}

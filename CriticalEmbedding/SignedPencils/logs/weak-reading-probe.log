@@ -1,0 +1,18 @@
+COMMAND=['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '/workspace/scratch/f5a7ae6d542e/checks/WeakReadingProbe.lean']
+LEAN_PATH=/workspace/scratch/f5a7ae6d542e/checks/build
+SOURCE_SHA256=45a04a958bda8fdab1d6922b1b0099d4e32435e1723fec5ba6838dff76a01346
+/workspace/scratch/f5a7ae6d542e/checks/WeakReadingProbe.lean:40:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommGroup ↥W
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/f5a7ae6d542e/checks/WeakReadingProbe.lean:40:97: error: Application type mismatch: The argument
+  hC
+has type
+  Function.Surjective ⇑C
+but is expected to have type
+  Function.Surjective ⇑?m.239
+in the application
+  LinearMap.range_dualMap_eq_dualAnnihilator_ker_of_surjective ?m.239 hC
+'SignedPencilScratch.existsUnique_weakReading' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+EXIT_STATUS=1

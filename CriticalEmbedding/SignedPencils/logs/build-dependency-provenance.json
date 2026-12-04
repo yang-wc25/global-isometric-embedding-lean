@@ -1,0 +1,52 @@
+[
+  {
+    "name": "globalEmbedding",
+    "sha": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "shared_build_cache": "/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build"
+  },
+  {
+    "name": "mathlib",
+    "sha": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "shared_build_cache": "/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build"
+  },
+  {
+    "name": "plausible",
+    "sha": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+    "shared_build_cache": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build"
+  },
+  {
+    "name": "LeanSearchClient",
+    "sha": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+    "shared_build_cache": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build"
+  },
+  {
+    "name": "importGraph",
+    "sha": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+    "shared_build_cache": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build"
+  },
+  {
+    "name": "proofwidgets",
+    "sha": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+    "shared_build_cache": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build"
+  },
+  {
+    "name": "aesop",
+    "sha": "4a174c490d8707121c4a9290800489f105d85e07",
+    "shared_build_cache": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build"
+  },
+  {
+    "name": "Qq",
+    "sha": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+    "shared_build_cache": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build"
+  },
+  {
+    "name": "batteries",
+    "sha": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+    "shared_build_cache": "/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build"
+  },
+  {
+    "name": "Cli",
+    "sha": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+    "shared_build_cache": null
+  }
+]

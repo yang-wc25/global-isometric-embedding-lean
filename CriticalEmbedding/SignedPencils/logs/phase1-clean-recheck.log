@@ -1,0 +1,42 @@
+Source checkpoint: 7c99b985a69323ae05c52f1eee903bcb1fd18e6b plus only this window phase1 files.
+Original Lake configuration and exact fixed dependencies; LEAN_NUM_THREADS=1.
+
+COMMAND: lake build
+⚠ [2565/2608] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2606/2608] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2608 jobs).
+
+EXIT_STATUS=0
+
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/Checks/Pointwise.lean
+
+EXIT_STATUS=0
+
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/Checks/WeakReading.lean
+CriticalEmbedding/SignedPencils/Checks/WeakReading.lean:34:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'SignedPencilScratch.existsUnique_weakReading' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/Checks/Numeric.lean
+'SignedPencilsScratch.dyadic_test_plane_budget' depends on axioms: [propext, Quot.sound]
+'SignedPencilsScratch.election_cost' depends on axioms: [propext, Quot.sound]
+'SignedPencilsScratch.symmetric_bad_codim' does not depend on any axioms
+'SignedPencilsScratch.alternating_bad_codim' does not depend on any axioms
+'SignedPencilsScratch.annihilator_exclusion' depends on axioms: [propext, Quot.sound]
+
+EXIT_STATUS=0

@@ -1,0 +1,6 @@
+COMMAND=['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '/workspace/scratch/f5a7ae6d542e/checks/PointwiseProbe.lean']
+LEAN_PATH=/workspace/scratch/f5a7ae6d542e/checks/build
+
+EXIT_STATUS=0
+
+The tool session returned exit 0 when queried/interrupted after completion. No interrupted or failed result is claimed for this successful attempt.

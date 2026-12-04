@@ -1,0 +1,52 @@
+{
+  "nodes": 81,
+  "leaves": 62,
+  "leaf_dependency_edges": 101,
+  "all_dependency_edges": 163,
+  "acyclic": true,
+  "no_unresolved_local_refs": true,
+  "blueprint_sha256": "0a7299623c97fcfa6c554d678a50edac3ff55a436d4cdc360e5caaa1029c8b83",
+  "dependencies_sha256": "6f6be5ebd4382e5a1d9e5fa51611c7a30ae8e449527e48c9518981577baea4a5",
+  "high_fanout": [
+    [
+      "P01.01.a",
+      4
+    ],
+    [
+      "P01.01.b",
+      4
+    ],
+    [
+      "P01.02.c",
+      4
+    ],
+    [
+      "P01.01.c",
+      3
+    ],
+    [
+      "P01.02.a",
+      3
+    ],
+    [
+      "P01.05.c",
+      3
+    ],
+    [
+      "P03.02.a",
+      3
+    ],
+    [
+      "P04.03.b",
+      3
+    ],
+    [
+      "P01.01.d",
+      2
+    ],
+    [
+      "P01.01.e",
+      2
+    ]
+  ]
+}
