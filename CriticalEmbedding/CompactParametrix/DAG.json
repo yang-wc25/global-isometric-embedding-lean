@@ -545,7 +545,7 @@
         "TensorEuclidean.lean",
         "TensorEuclideanChecks.lean"
       ],
-      "status": "joint_import_and_fresh_native_axioms_verified_before_publication",
+      "status": "published_observer_readback_and_actual_reconstruction_verified",
       "publish": true,
       "new_mathematical_declarations": 0,
       "native_query_count": 71,
@@ -554,7 +554,9 @@
       "claim": 7445852715,
       "source_sha256": "ae0728e8ae28e1a3accb0aa1ec09d4bb6b6b963e8f86936fc0437e46e5a88e15",
       "verification": "PUBLISHED_IMPORT_VERIFICATION.json",
-      "actual_fresh_native_queries": 71
+      "actual_fresh_native_queries": 71,
+      "source_commit": "925ca9762631c14ca6eb936233e78ce8e28c92b0",
+      "post_verification": "PUBLISHED_IMPORT_POST_PUBLICATION_VERIFICATION.json"
     }
   ],
   "outgoing": [

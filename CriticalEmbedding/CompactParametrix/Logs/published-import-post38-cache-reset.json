@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-05T21:59:46.451275+00:00",
+  "source_commit": "925ca9762631c14ca6eb936233e78ce8e28c92b0",
+  "materialized_at": "2026-12-05T21:59:46.444151+00:00",
+  "observer": "CriticalEmbedding/CompactParametrix/PublishedChecks.lean",
+  "count": 8,
+  "removed_artifacts": [
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PublishedChecks.ilean",
+      "bytes": 16807,
+      "sha256": "e55be0bae96385b4e905218f23b1cbe672921ee05b49fb9ff4666261320b9ee1"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PublishedChecks.ilean.hash",
+      "bytes": 16,
+      "sha256": "ac996bf2847a5893f8a5d5ea3370879fe8d2d0fa7b9a58fb3988bff02fb6c1b8"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PublishedChecks.olean",
+      "bytes": 5416,
+      "sha256": "63a188edcefc679475c4610e616858c3ffafffc54890c8b952bb63bc2895bc97"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PublishedChecks.olean.hash",
+      "bytes": 16,
+      "sha256": "23069573717322672a19b2d5b9cd8b61d6726c8aa21f65678026595d3a91c37d"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/PublishedChecks.trace",
+      "bytes": 27291,
+      "sha256": "89a5749bbd182a4383a6a90e601ebd8a5c3bdcbdadc006a86a2b6638a8b94a8b"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/PublishedChecks.c",
+      "bytes": 13394,
+      "sha256": "041e53a6c26bedc36e6970f714497742bdbcd52a88f97b5dacc5b5a6ad79c8f6"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/PublishedChecks.c.hash",
+      "bytes": 16,
+      "sha256": "ee876d3f164a8e37331bd625870485f91a3c67661f004e3f95c1194a4e7e5139"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/PublishedChecks.setup.json",
+      "bytes": 2121357,
+      "sha256": "aaede97af14cb37b3d92b6f7e0f2c87e0ddac7f255334296979a1f839d422c5a"
+    }
+  ],
+  "scope": "Only the downloaded observer; all validated dependencies retained"
+}

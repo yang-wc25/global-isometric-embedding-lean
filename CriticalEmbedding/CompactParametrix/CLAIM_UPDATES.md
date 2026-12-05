@@ -433,3 +433,40 @@ source/document/control blobs matched. None changes the47 joint inputs or
 the root/pins. Claims through7446104081 were read (434 total), and the
 subsequent own handoff was fully read back. All publication and downloaded
 reconstruction gates remain separate; Theorem1 remains open.
+
+## Published observer readback and reconstruction
+
+Source commit 925ca9762631c14ca6eb936233e78ce8e28c92b0 was published with expected parent
+326829d73ea80eb19e0baf931c9a082f7bb817b5 and force=false. All 34 files matched immutable full UTF-8,
+SHA-256 and Git-blob readback; the comparison contains exactly those paths.
+The downloaded observer was materialized at 2026-12-05T21:59:46.444151+00:00.
+Only its eight ordinary Lean build artifacts were cleared, retaining the
+previously validated dependencies. The actual postpublication Lake command
+started at 2026-12-05T22:00:21.087611+00:00, freshly built the observer and completed
+3114 jobs in 4.748838s with exit0. Its own71 axiom
+queries matched the exact historical mapping. A fresh direct Lean process
+at 2026-12-05T22:00:25.838672+00:00 returned0 in 2.121154s and
+reproduced the same71 reports. Both commands kept all47 project inputs and
+the controls unchanged. Lake retained12 existing warnings; the observer
+and direct invocation had none. Their actual default warning policy was
+preserved. This verifies the published observation entry and adds no
+mathematical declaration. The embedding theorem remains open.
+
+## I1 reconstruction evidence and same-history review
+
+The actual source925ca976 full34 readback, one-source materialization,
+eight-artifact reset and post38 Lake/native gates are separately recorded.
+The post audit also independently verifies the two endpoint handoffs and
+their precise original-owner boundaries. These are zero-Lean metadata
+changes. The cumulative mathematical declaration count remains71 and the
+published source/check/observer count36.
+
+Before preparing this packet, main8a4c0b1a1d7ecdc28aa4786ee68487f88543194b
+was synchronized: its32 B01 changes were inspected and all15 selected
+source/document/control blobs matched, without changing any of our47
+project inputs or controls. All444 Issue comments through7446269960 were
+reviewed. B04's six independent-factor and four matrix-antipodal successor
+nodes, B10's Whitney projections, and B01's moving-pencil construction are
+already claimed and remain with their owners. The original three agents
+continue the actual-operator and index-interface review without creating
+another team, descendant, timer or branch. Theorem1 remains open.

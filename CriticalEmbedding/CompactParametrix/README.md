@@ -475,3 +475,38 @@ reject invalid quantifier shortcuts; the named-template producers remain
 with original window4. The earlier global-phase and stalled-square audits
 have the same read-only scope. These documents do not supply the missing
 global embedding proof. The public root still defines its target proposition.
+
+## Published observer readback and reconstruction
+
+Source commit 925ca9762631c14ca6eb936233e78ce8e28c92b0 was published with expected parent
+326829d73ea80eb19e0baf931c9a082f7bb817b5 and force=false. All 34 files matched immutable full UTF-8,
+SHA-256 and Git-blob readback; the comparison contains exactly those paths.
+The downloaded observer was materialized at 2026-12-05T21:59:46.444151+00:00.
+Only its eight ordinary Lean build artifacts were cleared, retaining the
+previously validated dependencies. The actual postpublication Lake command
+started at 2026-12-05T22:00:21.087611+00:00, freshly built the observer and completed
+3114 jobs in 4.748838s with exit0. Its own71 axiom
+queries matched the exact historical mapping. A fresh direct Lean process
+at 2026-12-05T22:00:25.838672+00:00 returned0 in 2.121154s and
+reproduced the same71 reports. Both commands kept all47 project inputs and
+the controls unchanged. Lake retained12 existing warnings; the observer
+and direct invocation had none. Their actual default warning policy was
+preserved. This verifies the published observation entry and adds no
+mathematical declaration. The embedding theorem remains open.
+
+## Endpoint handoffs and remaining actual-history inputs
+
+SAME_SEQUENCE_ENDPOINT_AUDIT.md checks the final manuscript argument on one
+history of physical increments, including fixed-chart residual constants,
+all derivative orders, and the two separate height budgets. Its examples
+show why amplitude decay alone does not bound a changing residual constant
+and why derivative control alone does not preserve separation of components.
+They refute only the omitted-hypothesis shortcuts, not the manuscript.
+
+ENDPOINT_REUSE_HANDOFF.md identifies the already published terminal theorems
+for the same physical series, metric and projected height. It records the
+actual source blobs and pinned external dependencies. The genuine upstream
+obligation is to construct legal operations and their simultaneous estimates
+for that same history. Original windows8,9,10 keep these nodes; no duplicate
+endpoint or mathematical declaration is added. The postpublication audit
+independently checks both documents alongside the actual observer rebuild.
