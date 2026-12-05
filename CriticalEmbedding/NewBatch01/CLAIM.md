@@ -418,3 +418,32 @@ the actual normal block. A future physical angular-neighborhood consumer
 and a future same-elected native-family assembly remain planning only.
 They have no production in this publication and retain the original
 owners' actual high point, geometry, frame and signed ordinary election.
+
+SchurNormalTransport is published asa994be8f5ea5261a788b96f783e41bfbf994c4df,
+parent/expected88af3ffbaa769c14b3eee9bdd64b9d1f458633aa, force=false,
+with30 complete immutable readbacks and exact full-tree preservation
+(Issue7447622648). AH37's complete RecenteredSchur/DAG.md was frozen with
+SHA2560b099e48daef2379d5d161555fcd9d376f59d7a60a48ab4ea5039459dac095d8
+before Physical.lean existed. Fresh maina994be8f and490 Issue comments
+show no conflicting claim. After registration7447643336 the original
+reuse_bridge agent implements its single same-physical-pencil neighborhood
+producer, using the now published AH36. The common high neighborhood
+precedes the ordinary anchor. Each anchor has its own zero/corank local
+equivalence. The statement adds no square, high-corank-number, finite
+E/Y or complete-space premise. The actual high point, legal transverse
+packet and placement of the same signed ordinary mark remain original
+#6's inputs. NativeOrdinaryFamily is planning only; its production and
+registration await the predecessor and separate scope review. No new
+team, descendant, branch or scheduled activity is created.
+
+AH37 has completed its author, independent and canonical gates on the
+registered statement. Before freezing its one-source, one-name packet,
+main advanced from a994be8f5ea5261a788b96f783e41bfbf994c4df to
+9ded5c45e50c7af100d8e6199d923ed46fa49285.
+The137 B05/B09/B10 blobs were synchronized against the full immutable tree.
+There is one reviewed existing Lean change: B10 exposes an already proved
+normal inclusion by deleting exactly the eight bytes `private ` at offset3905
+in StabilizedNormalColumns.lean. Every other byte is unchanged and that
+module is outside all31 current gate inputs. No owned, root-control or pin
+path changed. This is recorded as a real source visibility change, not as
+zero existing-source changes. AH38 remains a separate planning-only scope.

@@ -1,0 +1,5 @@
+CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean:56:4: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  HasFDerivAt.continuousAt (hA 0) (rankQBlockA_eventually_isInvertible (A 0))
+has type
+  (𝓝 0).1 (A ⁻¹' {x | (fun C_1 => (rankQBlockA (A 0) C_1).IsInvertible) x})
+which does not have the necessary form.

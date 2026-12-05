@@ -54,7 +54,8 @@ def main() -> int:
                                  'CriticalEmbedding.NewBatch01.MovingGram',
                                  'CriticalEmbedding.NewBatch01.NativeRadialImmersion',
                                  'CriticalEmbedding.NewBatch01.SchurScaling',
-                                 'CriticalEmbedding.NewBatch01.SchurNormalTransport'])
+                                 'CriticalEmbedding.NewBatch01.SchurNormalTransport',
+                                 'CriticalEmbedding.NewBatch01.RecenteredSchur'])
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
     packet = root / 'CriticalEmbedding/NewBatch01'
@@ -114,7 +115,8 @@ def main() -> int:
                   'MovingGram': 'moving-gram',
                   'NativeRadialImmersion': 'native-radial-immersion',
                   'SchurScaling': 'schur-scaling',
-                  'SchurNormalTransport': 'schur-normal-transport'}[args.namespace.rsplit('.', 1)[1]]
+                  'SchurNormalTransport': 'schur-normal-transport',
+                  'RecenteredSchur': 'recentered-schur'}[args.namespace.rsplit('.', 1)[1]]
     jobs = [
         (gate_label,
          [args.lake, 'build', args.namespace + '.All', args.namespace + '.Checks']),

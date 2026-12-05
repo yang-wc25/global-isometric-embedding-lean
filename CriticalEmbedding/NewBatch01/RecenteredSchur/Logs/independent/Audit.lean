@@ -1,0 +1,6 @@
+import CriticalEmbedding.NewBatch01.RecenteredSchur.Physical
+open CriticalEmbedding.NewBatch01
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+#check @exists_mixedStress_recentered_schur_neighborhood
+#print axioms exists_mixedStress_recentered_schur_neighborhood

@@ -1,0 +1,18 @@
+{
+  "phase": "registered-before-production",
+  "issue_comment": 7447643336,
+  "main": "a994be8f5ea5261a788b96f783e41bfbf994c4df",
+  "tree": "c6437ce64994a722bf786538b9df233e65007eb2",
+  "issue_comments_read": 490,
+  "last_comment_read": 7447622648,
+  "dag_sha256": "0b099e48daef2379d5d161555fcd9d376f59d7a60a48ab4ea5039459dac095d8",
+  "production_source_exists": false,
+  "lean_commands_run": 0,
+  "root_full_contract_review": true,
+  "original_proof_review": true,
+  "original_independent_review": true,
+  "AH36_published_source_blob": "98fe4e68a2f0a81901a898bd909664acf835e396",
+  "AH36_full_readback_verified": true,
+  "author": "/root/reuse_bridge",
+  "observed_utc": "2026-12-05T23:32:08.768881+00:00"
+}

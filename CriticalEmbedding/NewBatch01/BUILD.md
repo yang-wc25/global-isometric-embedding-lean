@@ -295,3 +295,19 @@ The source and query had no failed author attempt. Its single public
 closure contains only propext, Classical.choice and Quot.sound.
 These gates establish the conditional normal-transport result, while
 the prescribed-metric global embedding theorem remains open.
+
+SchurNormalTransport was published as `a994be8f5ea5261a788b96f783e41bfbf994c4df`
+with30 complete immutable readbacks and exact compare/full-tree preservation.
+The next one-source, one-name scope is
+[RecenteredSchur/BUILD.md](RecenteredSchur/BUILD.md). The third author source
+and query, independent46-source/45-prerequisite fresh source and query,
+and all three canonical gates actually exited zero. The first author
+elaboration budget failure and second conjunction-typing failure remain
+with exact source snapshots and raw output. Explicit intermediate types
+and the existing local synthesis-depth policy fixed those proof terms;
+the954-byte public header did not change. The canonical explicit2660-job
+build took31.226756464 seconds, default2608-job build4.839548016 seconds,
+and fresh strict query2.832592187 seconds, with31 unchanged inputs. Its
+single native closure contains only propext, Classical.choice and Quot.sound.
+The mathematical output is the common pre-election angular neighborhood,
+not an election of an ordinary point or a proof of the global embedding.

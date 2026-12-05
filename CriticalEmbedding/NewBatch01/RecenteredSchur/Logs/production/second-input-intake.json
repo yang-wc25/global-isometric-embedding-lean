@@ -1,0 +1,2288 @@
+{
+  "modules": {
+    "CriticalEmbedding.NewBatch01.RecenteredSchur.Physical": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean",
+        "size": 4194,
+        "sha256": "1a9f385dc0bbb053339edd9cb001360d6c9982b67c3f4ae8b6ae33bab0c963bc",
+        "git_blob": "7e7c13caa5a3dd8b15f8a48c57a57ef895d2caaf"
+      }
+    },
+    "CriticalEmbedding.Stress.KernelSurjectivityPersistence": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean",
+        "size": 7007,
+        "sha256": "99b4e9f91eedb2f872faf7686b18cdb4325463d759a709f60d6996992e96c027",
+        "git_blob": "e5e1f814fedc447814ceffac47632d0bdd76d91a"
+      },
+      "objects": [
+        {
+          "path": "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Stress/KernelSurjectivityPersistence.olean",
+          "realpath": "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Stress/KernelSurjectivityPersistence.olean",
+          "size": 523920,
+          "sha256": "ab66cf42010539c84f47794f9942e728477e937177e772ca869dd30e4e5cec72",
+          "git_blob": "b8b47590b60e555dfa1d491b851096898cfd91e2"
+        }
+      ],
+      "producer_trace": {
+        "path": "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Stress/KernelSurjectivityPersistence.trace",
+        "realpath": "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Stress/KernelSurjectivityPersistence.trace",
+        "size": 4214,
+        "sha256": "ff95a66ab33e5a84eedf5963b0d3f907d1724bcad697c78098616b4acdc55493",
+        "git_blob": "f0b6c91a268da3adfaa0267c0e8c93aa99a97c10"
+      },
+      "producer_source": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean",
+        "realpath": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Stress/KernelSurjectivityPersistence.lean",
+        "size": 7007,
+        "sha256": "99b4e9f91eedb2f872faf7686b18cdb4325463d759a709f60d6996992e96c027",
+        "git_blob": "e5e1f814fedc447814ceffac47632d0bdd76d91a"
+      }
+    },
+    "Mathlib.Analysis.Normed.Operator.Prod": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Prod.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/Prod.lean",
+        "size": 7276,
+        "sha256": "c1c71d5a7c684ecc2c918aa09b9f3bf076aa46808c98d070c67419d287a8352e",
+        "git_blob": "0184b323e97f097fb4587f3de88a49fd879f7461"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/Prod.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/Prod.olean",
+          "size": 658968,
+          "sha256": "81c700dad91a3f9cc2953f9fbcd3bf71245cc182478611cd32705ff3eb1555a1",
+          "git_blob": "00249278c0911b738830ee84b49e5c1e2c9625b3"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/Prod.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/Prod.olean.private",
+          "size": 659080,
+          "sha256": "a073e22ed477bd57f0b3ad3587537d434cef734d99ec9063e5d1ca73a65df6cd",
+          "git_blob": "5ef147fa8ef5b4431da38d65527f4f30848b1baf"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/Prod.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/Prod.olean.server",
+          "size": 5152,
+          "sha256": "6c70411269b78dd0d213d94a59b224f694f6788ab28d2ae64d4bb247bfcaeddd",
+          "git_blob": "601f95ca5ce78787542eccf4cfc12bb192e8cb01"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/Prod.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/Prod.trace",
+        "size": 287,
+        "sha256": "86f1ae37d16cc50d463ebd7dcb33adc5d8e5ed0930d9dd6dcad4d4ca7bc8b48e",
+        "git_blob": "d8d1d36b9c54037b25c6fa7382ddfbfdcc361668"
+      }
+    },
+    "Mathlib.Analysis.Normed.Operator.BoundedLinearMaps": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.lean",
+        "size": 25075,
+        "sha256": "346ea5406bfca9843619b9f683b737a71da605f00204490fbfc2e29fd62ace6f",
+        "git_blob": "c395ae01086c6082615ff210dc321f0bfa40cc86"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.olean",
+          "size": 582120,
+          "sha256": "327a579a84598465a510363ba8638f1fd026fa4664dd7c625da70d6a7b7d9168",
+          "git_blob": "e88a270239a1d2aa03d0d7c354783be4a4db335f"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.olean.private",
+          "size": 573184,
+          "sha256": "b63f26aae0050bc4926d8d49f86a24835a9062020f206b73becead9f57b26005",
+          "git_blob": "e0950e258f8a79c2e69958d142d857ca61340895"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.olean.server",
+          "size": 24520,
+          "sha256": "96b4b021b41773699ec6d6b437143e3d9949ba02d99e04e8a91663c7d12bad46",
+          "git_blob": "10d1963005373668f4b9eca2903061992985410e"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Operator/BoundedLinearMaps.trace",
+        "size": 287,
+        "sha256": "3e93972b479437628ecfe274afbb3263157b682f24db1e71036104f6976b7ace",
+        "git_blob": "dafa93185bb12d1a1f1f5cce3fa1a7faff2b4d4e"
+      }
+    },
+    "Mathlib.Analysis.Normed.Module.FiniteDimension": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/FiniteDimension.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/FiniteDimension.lean",
+        "size": 37378,
+        "sha256": "29f678fceb142dc3500bef1cd6a0d6a18dbc4d20d2310c3c963a53cba5dfe4fe",
+        "git_blob": "2621b1116ba3fe77f7c9b9be75282a880e893b87"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/FiniteDimension.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/FiniteDimension.olean",
+          "size": 531528,
+          "sha256": "9473b61e2b62030b5f2bc8766cd36125efabf8a5027ebcff30603b9edbd0e013",
+          "git_blob": "9c6d518fccde340500c7fa8eecbe30932217b79c"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/FiniteDimension.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/FiniteDimension.olean.private",
+          "size": 1207008,
+          "sha256": "7c47f937f224c8455cfe0f02ae294b30b5311e59f4c38e750672bdb4370bdce0",
+          "git_blob": "3f13dfcfe19d16f17189ff863c357ef4eab19611"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/FiniteDimension.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/FiniteDimension.olean.server",
+          "size": 25728,
+          "sha256": "2dde2402d0d23c07e21a6d5db9fca46d68a7438f318b7b4022b08b1fa728da68",
+          "git_blob": "a2e1c9e0ab1913ac1d464bc94d534c4a92d3150b"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/FiniteDimension.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/FiniteDimension.trace",
+        "size": 287,
+        "sha256": "29b1536e633835fd97e078b6787b0c3068293fb76f225cdaf9accfe318c8e566",
+        "git_blob": "5d9403de79bf43f2aa2a981326bc72bdcb156c52"
+      }
+    },
+    "CriticalEmbedding.Stress.KernelSurjectivity": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Stress/KernelSurjectivity.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Stress/KernelSurjectivity.lean",
+        "size": 3520,
+        "sha256": "5af88b7e239b83928ac189cf98450a1b0ddc7beb66ef2acb462992a2199eefe4",
+        "git_blob": "c3722abbfa214e303b9342bad9dbd2b2f817078b"
+      },
+      "objects": [
+        {
+          "path": "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Stress/KernelSurjectivity.olean",
+          "realpath": "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Stress/KernelSurjectivity.olean",
+          "size": 211344,
+          "sha256": "b383e936f9b5840da9c439ea7c6b82b2ab1321a36bdefcb5290f76c5374c3d52",
+          "git_blob": "04e6dc1f478479d66d1273f3777977cddeb55bf7"
+        }
+      ],
+      "producer_trace": {
+        "path": "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Stress/KernelSurjectivity.trace",
+        "realpath": "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Stress/KernelSurjectivity.trace",
+        "size": 3639,
+        "sha256": "aec9dc5d11212ae6105208b2cbdbcb93299dfffecce4efbb5f72f24109ad163e",
+        "git_blob": "be3b75619bda90bc0b187baf13f5dafa9c0e6b68"
+      },
+      "producer_source": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Stress/KernelSurjectivity.lean",
+        "realpath": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Stress/KernelSurjectivity.lean",
+        "size": 3520,
+        "sha256": "5af88b7e239b83928ac189cf98450a1b0ddc7beb66ef2acb462992a2199eefe4",
+        "git_blob": "c3722abbfa214e303b9342bad9dbd2b2f817078b"
+      }
+    },
+    "CriticalEmbedding.Stress.Phase1.FiberInterface": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Stress/Phase1/FiberInterface.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Stress/Phase1/FiberInterface.lean",
+        "size": 2707,
+        "sha256": "f048a352c3237df503f6fa963b6a7b2caa5009432ab1769ac65fb9e9128eb02c",
+        "git_blob": "3d5f18f043b17903762e10abdd2882c350bb062c"
+      },
+      "objects": [
+        {
+          "path": "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Stress/Phase1/FiberInterface.olean",
+          "realpath": "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Stress/Phase1/FiberInterface.olean",
+          "size": 145224,
+          "sha256": "064638f62b2f6a0d37db7892518f43673a096f82e0238fe554deedc28e5bc706",
+          "git_blob": "c054b4dc1dde4dad00a135e33b4252af90abf6eb"
+        }
+      ],
+      "producer_trace": {
+        "path": "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Stress/Phase1/FiberInterface.trace",
+        "realpath": "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Stress/Phase1/FiberInterface.trace",
+        "size": 4278,
+        "sha256": "7d40ae6894b6c0126d11d74b345bc01a9aa0c09ea1ebaeffbe929377fd1b5ca7",
+        "git_blob": "e0696b89784a0d158c4f5419497f19a4fcb873b9"
+      },
+      "producer_source": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Stress/Phase1/FiberInterface.lean",
+        "realpath": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Stress/Phase1/FiberInterface.lean",
+        "size": 2707,
+        "sha256": "f048a352c3237df503f6fa963b6a7b2caa5009432ab1769ac65fb9e9128eb02c",
+        "git_blob": "3d5f18f043b17903762e10abdd2882c350bb062c"
+      }
+    },
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean",
+        "size": 19652,
+        "sha256": "2b8605db6e6ab3af905c1eeef5e66b3cffe59218ec0a0b7d7569e802d2271b54",
+        "git_blob": "df7fee03d9459669352f630d7631741e9f96314c"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean",
+          "size": 250552,
+          "sha256": "0e3590e3137076cb0c755e2b6393d4b04c92f18295b3e0e87f851eede442b00a",
+          "git_blob": "800702daab03c476ee5b6cc916468b53f5b90a8b"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean.private",
+          "size": 505088,
+          "sha256": "646e7726cf397e077ac684fd5a0c1e84b6c32322f1a8cc3f33829d2a85e7548c",
+          "git_blob": "ccda31c3c7bc5f04cf2d0eef576b4c13439f1d90"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.olean.server",
+          "size": 13344,
+          "sha256": "a13055f184df100c559b95e8567d7b464aa9bb4aa0e11ca88ace8beaa3885022",
+          "git_blob": "fd2d9fb185fa0be83aea6e7b41e7fdbc1c3ec9af"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.trace",
+        "size": 287,
+        "sha256": "296b47406a55b15b516910a0d30996ca5a713aa89d2a2560bcb98f25fd847628",
+        "git_blob": "7101ce0e97095de9650a474519ce0f1789c5e093"
+      }
+    },
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Trigonometric/Angle.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Trigonometric/Angle.lean",
+        "size": 40762,
+        "sha256": "d19e806cb80f0c5f4240f32f25fa8e81709edc078cabaaef997e298eaa4743d1",
+        "git_blob": "7bed4b186bd6902f6de43ef56b4a861dba3c33dd"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Angle.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Angle.olean",
+          "size": 233480,
+          "sha256": "8af8e7562038540744d2ba279fcc66a086c863ae0ec44a40f405fc136c70cdc2",
+          "git_blob": "2befe73754ff724dbea014c737cca135aaa44529"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Angle.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Angle.olean.private",
+          "size": 1392160,
+          "sha256": "73289f3d7eaf7104a9f523b5be276d87beb0f23912a88573f9f578555d217f32",
+          "git_blob": "3e4a2c39d7198591a74a85c685fd6457c8c47845"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Angle.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Angle.olean.server",
+          "size": 46584,
+          "sha256": "43483d10f25e1c7606e9cb5b6685b0cd03ab01e361878148db5317598047aa05",
+          "git_blob": "2e55d3e55ae51da5f3f17311e75e3b6f34be29b2"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Angle.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Trigonometric/Angle.trace",
+        "size": 287,
+        "sha256": "131b60e0a3efbf197044000025c9802bbed139c2917f71aabde8d41308f29754",
+        "git_blob": "21daea65cebfcc5522586068907d519045ed5236"
+      }
+    },
+    "Mathlib.Analysis.InnerProductSpace.PiL2": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+        "size": 58210,
+        "sha256": "09f7411be71df0ce97a761db4551b3d9cf090fd5d771492a570dfa8b6c1de57a",
+        "git_blob": "faca794e57c6dbf186f94af4036b58d449d0d0d9"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/PiL2.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/PiL2.olean",
+          "size": 1677128,
+          "sha256": "c223e8f88bed92891e4ee9bb1c35f04f29fcf86af57bbb533fa63c1386203a11",
+          "git_blob": "dabb7789c9bfa7e16688b98f856e8d2fb8170cbb"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/PiL2.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/PiL2.olean.private",
+          "size": 2609936,
+          "sha256": "861f0525038fb3fc8c38ddb68452ccbaba7c174b82d35aebf8bdc7922cd567ce",
+          "git_blob": "9739fd7651555ca065ddc60a1c5182be89cef055"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/PiL2.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/PiL2.olean.server",
+          "size": 53640,
+          "sha256": "b8f5dd3ed1439d1ccb50c4eeb3be954307df3e769e548a68bfdf31c4de3ccf2f",
+          "git_blob": "77c565d784ad984dfdd922101dae1ffc5713a8ad"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/PiL2.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/InnerProductSpace/PiL2.trace",
+        "size": 287,
+        "sha256": "09b3f65ee2183fc1c6d576dce92722823114f1ac4b2efccc046e765392a9c3f4",
+        "git_blob": "a2c22c64b91282d10b684bc40eb5c204413361a2"
+      }
+    },
+    "Mathlib.Algebra.Module.Submodule.Ker": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Algebra/Module/Submodule/Ker.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Algebra/Module/Submodule/Ker.lean",
+        "size": 12046,
+        "sha256": "c0877ba18ce5944c8f8495483b110a1bf02f419f4eac7fd2333f6f79876491bd",
+        "git_blob": "333173947819a9f3e753404454639fb7511cc57b"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/Submodule/Ker.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/Submodule/Ker.olean",
+          "size": 265448,
+          "sha256": "b46aacd9722401fefa93a040204658f7fa03f9996f350ce19794ee1c5c880f6f",
+          "git_blob": "d0162c6c715a4bf3e8eee1d5ddaa733962f24558"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/Submodule/Ker.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/Submodule/Ker.olean.private",
+          "size": 274192,
+          "sha256": "f4a52a41ba1d10f7e6974984d017549f96f85aaa0e184ae8a2119adf5cda8be9",
+          "git_blob": "0e59d38b985a706608619a89b18b447fbac80ec7"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/Submodule/Ker.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/Submodule/Ker.olean.server",
+          "size": 13248,
+          "sha256": "f09813a087bfe8d71a7230019fcc4b4c841f364874053dfc1d98ed38fad5b84f",
+          "git_blob": "936b4f7229e7ecf3005c5cbe374ed36283fe6620"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/Submodule/Ker.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/Submodule/Ker.trace",
+        "size": 287,
+        "sha256": "846c62f96751d7fe05960ddb201dbe6c63cd5e19877b6b53053b2f6d7400dc73",
+        "git_blob": "1a3fb6d378e6dd7db2cec44026870660f714eaf2"
+      }
+    },
+    "Mathlib.Algebra.Module.LinearMap.End": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Algebra/Module/LinearMap/End.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Algebra/Module/LinearMap/End.lean",
+        "size": 14665,
+        "sha256": "1638d1dba23d7c013f3e527146cc6c5b2c138ef56dfbf13d3db4d2dbf836f720",
+        "git_blob": "92cb2b2ce191a91ff9e899cf47aa0d383b2da51e"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/End.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/End.olean",
+          "size": 763856,
+          "sha256": "1ffa20a8105a66c9be5237311717e069c0413808dc871bf3a1a567376bf34515",
+          "git_blob": "8ef926354c5f67a173f9fcd69870ab8afbf74bc4"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/End.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/End.olean.private",
+          "size": 360752,
+          "sha256": "097e9760e7ee6b4377f26f59592540c3e7fde2f34691d64fd157860a0ecefe6f",
+          "git_blob": "0f0458147d6d19234db6f634c09e960c2a523023"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/End.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/End.olean.server",
+          "size": 20936,
+          "sha256": "cf4e9730483dddfcdb208bce2f0f2deb6ed388caf83e867d445144f2b15f9545",
+          "git_blob": "23431c48f094148ecd917c1b326f8f2d717b3268"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/End.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/End.trace",
+        "size": 287,
+        "sha256": "043e0115552313c9cdab27ba22bc9bc47a86342b1bf38e74fb8ca1d463b51972",
+        "git_blob": "a180c76b8c005f99a156b2501366849f3f92648c"
+      }
+    },
+    "Mathlib.Algebra.Module.LinearMap.Prod": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Algebra/Module/LinearMap/Prod.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Algebra/Module/LinearMap/Prod.lean",
+        "size": 1026,
+        "sha256": "ebd4201be98cea3cc5a3c446096f593fb62e7a7cf6c444e88c8cd8ce5652317a",
+        "git_blob": "88a852b3bcc1a0b80b5bcc0ae4c3b46f18954f1a"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/Prod.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/Prod.olean",
+          "size": 10640,
+          "sha256": "d3370ca77d36c4ad877a5e0f32f01efcb9bb2bcc96bd45d289ddc096f695f789",
+          "git_blob": "db1c95df0014d495cb0b437ddae28502c74e4d88"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/Prod.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/Prod.olean.private",
+          "size": 35856,
+          "sha256": "fcbaccaec3f4a4f1f954eaf3cbf1581cdf2a297bc37a0240efafc691ac61e7a6",
+          "git_blob": "303f4f92e5ad3b51230e4e5f89be9f225fee925c"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/Prod.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/Prod.olean.server",
+          "size": 1512,
+          "sha256": "d31e0677dd3780f3c1bdfb51c8b12931ca697e66a56d3f8dcf949373871ab81c",
+          "git_blob": "56de85a941089f6b1b60b173db1c83e431bbfc80"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/Prod.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Module/LinearMap/Prod.trace",
+        "size": 287,
+        "sha256": "422b1b39b3199b52540a390667008bbcb7f4a4b4df4eaf2422e75f1d19d84eeb",
+        "git_blob": "dc77984c7e3482220abba531ea7b7bc34c6fb784"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.SchurNormalTransport.Transport": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean",
+        "size": 3623,
+        "sha256": "1e3f4ef82110e4211ee413cb29f09e6ad14b5b5276b0c04feed7b8f2ae890f2f",
+        "git_blob": "98fe4e68a2f0a81901a898bd909664acf835e396"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.olean",
+          "size": 581800,
+          "sha256": "50ed59accf3b86b57cea508ad02ec578a9adba0e393b18bd73213b758dc2cba5",
+          "git_blob": "78a21e714568ca1bf6cded7ced8e64c0e270c2fb"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.trace",
+        "size": 2900,
+        "sha256": "025f8d27ad2f19e7b3c0189ef6fe51c1676e4c0feaecf9d537320b59ec26eb03",
+        "git_blob": "f53b21e089c46343e99292713b533e26e1e1b966"
+      },
+      "canonical_receipt": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-schur-normal-transport-01/receipt.json",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-schur-normal-transport-01/receipt.json",
+        "size": 6065,
+        "sha256": "8b3a3786a5ee459923b415e551baa62099681b0ff00bbbf9fa8bde5361f76baf",
+        "git_blob": "4adbca446e42ae16543187a146a72e91769b648e"
+      }
+    },
+    "Upgrade.RankQLegalSchurDerivative": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQLegalSchurDerivative.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Upgrade/Upgrade/RankQLegalSchurDerivative.lean",
+        "size": 4040,
+        "sha256": "457baa6f55afd4b30afd94f4c44231c112bb59a029ed72492fc1e3d6d122f28e",
+        "git_blob": "0face82e22baafbf5de864c5aacfc40252882f7f"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQLegalSchurDerivative.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQLegalSchurDerivative.olean",
+          "size": 344272,
+          "sha256": "3efe737bd6bcf86d3ffe99750e82bbba734ac8bd048c4853ecab7726f0942a50",
+          "git_blob": "592fff51d9067835ed6de3978dc378182cc743df"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQLegalSchurDerivative.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Upgrade/RankQLegalSchurDerivative.trace",
+        "size": 3528,
+        "sha256": "a7672a29620bc2d19ab91f54bff4c86b1d600c401f91f8829db3a02d2a5a3860",
+        "git_blob": "570e45f54a5e102a859bbed9a022fb96167fd912"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.Continuation.PhysicalPencil": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.lean",
+        "size": 4918,
+        "sha256": "b0fed7d3565c5e6763606cde6a9617de4fc1bc632f3344fe144a3ee76b8b0186",
+        "git_blob": "2d9bb07c1d77c1c5a618f1af993ea20fecd93c24"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.olean",
+          "size": 932400,
+          "sha256": "221fe24012343ce0228c19c6989528154e3daa6845f7b34c66eb7abe2312e384",
+          "git_blob": "272eaa153d6b34ed2a8ba34fa3feb24b5d88442d"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/Continuation/PhysicalPencil.trace",
+        "size": 3339,
+        "sha256": "687640bf282e35d4009e7b49209a94caf66c821cefcc622312d56246e70e8fd2",
+        "git_blob": "1235c5cb3922620fbbdddbc57c9bff9671b82757"
+      }
+    },
+    "Mathlib.LinearAlgebra.Dual.Lemmas": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Dual/Lemmas.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Dual/Lemmas.lean",
+        "size": 49287,
+        "sha256": "fa4f5b3bd8cc11bb0edd7621a6852854bca2c163164b0a32a9be2cf88318f588",
+        "git_blob": "a58f21cdf0d0e6c37697685f7bb5aec73b6e87fd"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dual/Lemmas.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dual/Lemmas.olean",
+          "size": 947920,
+          "sha256": "eabc74336b36e8628a06d88def132eeaf0abd36f19ca10c5dd5e32afd5e0a990",
+          "git_blob": "90091668b6b887a4a5e7e95543bbab0f3b8e6545"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dual/Lemmas.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dual/Lemmas.olean.private",
+          "size": 2512504,
+          "sha256": "1644805fbf21e1e2a5b20b6ad4d3a17a00da8cd262422ff213b536dcd0be14f0",
+          "git_blob": "fbd45ee57cb901c689046ae58bce265d611e3293"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dual/Lemmas.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dual/Lemmas.olean.server",
+          "size": 41352,
+          "sha256": "ff475474ae4979978dbaea001d6c864af04df0a45a3adf9ee601100cd63e8cbb",
+          "git_blob": "96e2e0814503736e7c15755f64cf42a7450d5d8f"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dual/Lemmas.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Dual/Lemmas.trace",
+        "size": 287,
+        "sha256": "06e47ab38aca0a0f11043e1ffbdc177ce245cbaf4c157adc4049f0ecfd2da1f9",
+        "git_blob": "b76be183f74d294d55d231b2e950186260bc913c"
+      }
+    },
+    "CriticalEmbedding.Foundations.Phase1.PhysicalReading": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/PhysicalReading.lean",
+        "size": 5393,
+        "sha256": "2757660284ca481c4c87e64745567d92bc4cfb7e82f14cb5211d1aa2a9007dd1",
+        "git_blob": "f753aa2070d9316f2ee05919d99865fa80a644df"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/PhysicalReading.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/PhysicalReading.olean",
+          "size": 645448,
+          "sha256": "84c2d48865b29fba14da7a6a740d256d6ee364324d44c135b7cc492e89451ca1",
+          "git_blob": "76f4289837504c446a3e83b3df25ae9f4e6e162b"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/PhysicalReading.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/PhysicalReading.trace",
+        "size": 3905,
+        "sha256": "abb252485af4348ed347ce0d75667b9deccc51c155e65c764fd2a5dd5ae60c97",
+        "git_blob": "9e27e79218728fffad781905ae76b2d3985e5fd3"
+      }
+    },
+    "CriticalEmbedding.Foundations.Phase1.ProjectionGeometry": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.lean",
+        "size": 8171,
+        "sha256": "2ebea402b2d9652cd2f3ebab1117e00cd2272850079102207b83649d2057b7f1",
+        "git_blob": "5f56cf24f8ada56eb8c2d46603af099b4c4d8a27"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.olean",
+          "size": 850440,
+          "sha256": "88236e9a9f0fe360f95d9ad5049b90fbdb7451b99a775e1ce984adba57fdbff6",
+          "git_blob": "375a90876aa3d4889ef949b781918a6889d0150f"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionGeometry.trace",
+        "size": 3542,
+        "sha256": "eb840293c7e793077d53e8cf6c77f5bb98afb6a0ff971e68a78d1fe04d8000bc",
+        "git_blob": "46a4f87f972675a4ecfe392c04a8c18fe13e95ac"
+      }
+    },
+    "Mathlib.Analysis.Calculus.ContDiff.Operations": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+        "size": 48056,
+        "sha256": "295a9046dc10940e75f63cab7cd2d14f6b2b76c00b96821e5e5840941abcabfd",
+        "git_blob": "c36d516222b580b03d899cddcf972f6447575dc9"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Operations.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Operations.olean",
+          "size": 606296,
+          "sha256": "6cf27475bd8fa970082740a9e8313afb983ea146d55b11f8a0741090221c9ce3",
+          "git_blob": "ddb1cbf3f9a20eebf1e02558ef2d6e6ded985158"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Operations.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Operations.olean.private",
+          "size": 1308288,
+          "sha256": "61ed31f43580814b93628a769feb448fdbf29a2f2b462b1a831c93100952600e",
+          "git_blob": "015a07551b3ea1dd926846e0b71681e1d9c04562"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Operations.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Operations.olean.server",
+          "size": 48080,
+          "sha256": "fc1688e9b7aa7784a0f504359242109fd6a9b8dbf4a78f9a9a2959f18cbefd96",
+          "git_blob": "3ce8ecce8978d18a748629608e2765e204f8d7f5"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Operations.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Operations.trace",
+        "size": 287,
+        "sha256": "146c0ad3bb446ce93902056c6ad251d4e9fede4d25391c8905e2ca94ba687e11",
+        "git_blob": "ec1076a669565c96232aea8d27b5f91a92893c32"
+      }
+    },
+    "Mathlib.Analysis.Calculus.ContDiff.Comp": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/Comp.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/Comp.lean",
+        "size": 44691,
+        "sha256": "8872dfd6fab21e7e267d5bbe898dc70d2f695e405f5f34588518c9ace8deda92",
+        "git_blob": "e6c0c59e63096669d9f85c48ec8e52c43624d987"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Comp.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Comp.olean",
+          "size": 544984,
+          "sha256": "b353ecee922de041cc6e6fe5bd833b81c0997663113d46fa285406d855844d75",
+          "git_blob": "7c33b72b443361ced8f2809b17f1dfb33e9cb436"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Comp.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Comp.olean.private",
+          "size": 1044008,
+          "sha256": "f350b0db4edd143db23813275103de16e0281d3c463218d488bb1cfa04e4ed99",
+          "git_blob": "a45e52e20b24ba9f68fb00e898df703a402a3bf9"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Comp.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Comp.olean.server",
+          "size": 35416,
+          "sha256": "18878537bedc5c29bd065ab75728ded48dcb028495ba05dc763d2ea64f57aa77",
+          "git_blob": "16736e51eb9e80764ed92c2346fc21135c7a6386"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Comp.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ContDiff/Comp.trace",
+        "size": 287,
+        "sha256": "b5e40ad3a061252535bdbbca01eb5fa3ae8f4369265914825adf8be9c33ba67b",
+        "git_blob": "dae85abdbadea1dd24e049e5dfd702abd6511596"
+      }
+    },
+    "GlobalEmbedding.Paper.ContractionCovectorFamily": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/ContractionCovectorFamily.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/ContractionCovectorFamily.lean",
+        "size": 6270,
+        "sha256": "8540d9da90be77d5b18b480ff5abbb4d0cd1aeb08245a3d8e10aef5b26cc3d45",
+        "git_blob": "d1a630e7243c98b479cea7fbe2bfb7badab28e06"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/ContractionCovectorFamily.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/ContractionCovectorFamily.olean",
+          "size": 444768,
+          "sha256": "974611ff0f5e9a647c94c638e31a81cafdf2a904358beb598c08c9d336639e75",
+          "git_blob": "76c0e4eb8dafc04ca9f7fbbe3a3888d0e569c74d"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/ContractionCovectorFamily.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/ContractionCovectorFamily.trace",
+        "size": 3846,
+        "sha256": "2894a166cd7b9d7e928e6ab9eefbeed5c2322459be965ffe7f56392bb5e6c61e",
+        "git_blob": "d3e54deba96c5deda5f8a854f19a701572e682ab"
+      }
+    },
+    "CriticalEmbedding.Foundations.Phase1.ProjectionDerivative": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.lean",
+        "size": 7949,
+        "sha256": "a2f79b96a4b522f824d1c2a80f18a3810b9ce09a8cce5677eb366ab1b1fa0856",
+        "git_blob": "6fe2daf97f5e5dcd6e0c4b00b23a9fbeff2a3a1f"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.olean",
+          "size": 566752,
+          "sha256": "4cc7685476c45b748a1cff103018a652beb5d0d6d4409d2fe166e499c16085f8",
+          "git_blob": "074f4de62a6d75e8575139f1df21c0ccbc0a42fe"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.trace",
+        "size": 4233,
+        "sha256": "9d22ce81f610b0aa67d34b8a29e98c820ac61d67cbca4689c610c91691faee1a",
+        "git_blob": "f7974bae56fc9ae999c2c043437afc580caa0e49"
+      }
+    },
+    "Mathlib.Analysis.Calculus.FDeriv.CompCLM": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/CompCLM.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/CompCLM.lean",
+        "size": 14333,
+        "sha256": "b10c028ec8c0f4372cedb132de640d86e6db1f433247a3df4a509cf7ba27707e",
+        "git_blob": "6c8da1e83ab3c16724395d878ad1cfb8d1c2d2f0"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/CompCLM.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/CompCLM.olean",
+          "size": 1383800,
+          "sha256": "f5f060eb0d748e40f124d04591a83dcbb4394f798c6379283b78e45b07bd1641",
+          "git_blob": "8124e0c375729d299d7a0be7a1e2213fab3b2f85"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/CompCLM.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/CompCLM.olean.private",
+          "size": 239824,
+          "sha256": "b3e932ec0f97a16b4ead8e15e19934828b172e343def102044d74f2709d64d7f",
+          "git_blob": "76e6bb055bd1633a1d9a1e3b435e7d55e825efbd"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/CompCLM.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/CompCLM.olean.server",
+          "size": 12248,
+          "sha256": "3bc805f72734b24789ab19d90581d71fda2d13d305b67c2a1407a0596a166ea7",
+          "git_blob": "26bf1412bdccbe9b5d78b447ac61c51e6f9405fe"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/CompCLM.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/CompCLM.trace",
+        "size": 287,
+        "sha256": "f526f3b9be5e9e8c68427ff37e8d3d54056f47bf0b97e25adc75d7708eb10c58",
+        "git_blob": "68c85bcf92300cb11618f91aedbf50fc427e6dbf"
+      }
+    },
+    "GlobalEmbedding.Paper.FreeGramRightInverse": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FreeGramRightInverse.lean",
+        "size": 3603,
+        "sha256": "d206a06d4700d1b3727a0d59446c5e8918c6a6567b4f9b05c966da97f1548256",
+        "git_blob": "4f3af343033c50dd3842b36ab7a6a6f731c8972b"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeGramRightInverse.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeGramRightInverse.olean",
+          "size": 262232,
+          "sha256": "fcc77ac578b07d8736dbb5a8403779369c27406134612f4a0fea917aa0feba93",
+          "git_blob": "153ba7e81c56ea6dff5cc5a2e9cb635f12041792"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeGramRightInverse.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeGramRightInverse.trace",
+        "size": 3911,
+        "sha256": "247a8a20796196bfc554d5d716872d9e21dd0cd0e5a0e4f7c48213a8efdd2a37",
+        "git_blob": "d1873e639973e9990b64718f33393b531f92206a"
+      }
+    },
+    "CriticalEmbedding.Foundations.Phase1.ProjectionInterfaces": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.lean",
+        "size": 3329,
+        "sha256": "b02676b89d7c76456a69b4f2712efc35b5a2a374090b8309c2b461d645456956",
+        "git_blob": "322e090c61218628b4bc96b59eb63418ce9b12d0"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.olean",
+          "size": 251640,
+          "sha256": "71856c20c6db20dbd4b56f91963faa7353a54f4a5626e42a1e2cc7379c46ed97",
+          "git_blob": "5afca3d2fc19b07101d17e4823be0973571222e7"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.trace",
+        "size": 3138,
+        "sha256": "556fc766e000222b4d609db4c73f55a9d276a1f4b381b449e893be2ab207429f",
+        "git_blob": "775eb8aa563a149bfe7bf95f3d3248df6ca776d0"
+      }
+    },
+    "GlobalEmbedding.Paper.SupportedKernelRadicalClosed": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SupportedKernelRadicalClosed.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SupportedKernelRadicalClosed.lean",
+        "size": 4735,
+        "sha256": "20d51adb66c3df3c01d21c743c3380c7ac122647c525428dd3a123b1a47b8ec5",
+        "git_blob": "91496a97938a8113d6714a5e12e7512f5d5f5cec"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedKernelRadicalClosed.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedKernelRadicalClosed.olean",
+          "size": 420816,
+          "sha256": "5da15a4965873ffe8f3f5e6ff24e51d0b1323a619c1ea407bc85a76a08a8609a",
+          "git_blob": "e871bf9ad010d2b95dd348e58c46e0e01edac2f2"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedKernelRadicalClosed.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SupportedKernelRadicalClosed.trace",
+        "size": 3759,
+        "sha256": "a4e0e0a6edc2334558d1a5c3b11d34558ed16463a12adf39c6b0bf8e854ec792",
+        "git_blob": "ba767a0a8aff93bf3fcdeeb3e32118ec179eab35"
+      }
+    },
+    "GlobalEmbedding.Paper.SmoothFrameNormalProjection": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SmoothFrameNormalProjection.lean",
+        "size": 2021,
+        "sha256": "95cacce422a45fa21bc72b6d73a6cc40b933476ba830cb5b4e244adb5428d664",
+        "git_blob": "2cbbe9a9394895557b8c18d49a65cfff92252753"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.olean",
+          "size": 191248,
+          "sha256": "ad8590aca16e689c2a61b536115afaf221aee1221bdfcbee5b8140ea9cf73393",
+          "git_blob": "b7787d2ff88070473f55d159f1abf02771707a37"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothFrameNormalProjection.trace",
+        "size": 3282,
+        "sha256": "056a1cf237a2507261d1bea58da9ad33047514d7a512a02876aa318212fff35b",
+        "git_blob": "a9d4c6bc70156a42d5698dcc2d2d131b381d9b28"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.Continuation.ProjectivePencil": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.lean",
+        "size": 3557,
+        "sha256": "6c1eced454d30f4ab53637d067ddbfba649f328dabd7eab692281860408c373c",
+        "git_blob": "87ee75fd60817d830ffd9b312eb66f101a94a7ae"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.olean",
+          "size": 635440,
+          "sha256": "a1f0602c810ab1cbcc7c43031586c95a018ab518677361bea11b05ae05415f1a",
+          "git_blob": "9423f553dcb955061d8be75471d75058e4b41c21"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/Continuation/ProjectivePencil.trace",
+        "size": 2943,
+        "sha256": "45551f6621bbba5eef8f05d574cfc89610853c0c1570c6f604a3dc55f4ea69c0",
+        "git_blob": "5d8c548028606344adb5a86e8dc7b904e10cdb94"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.Continuation.PencilSchurBlock": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.lean",
+        "size": 8700,
+        "sha256": "9c2f94530130df1352f5f3dcc4b669bb14b2c38e7070d614e162f6df7bb74f35",
+        "git_blob": "520fb3027630c6a309309be178dd6fb69904c5bb"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.olean",
+          "size": 1210968,
+          "sha256": "1a93d0a5e52a2b437f65f75d5c46360314f3e55d7a92b195985d4f5bbf4115d7",
+          "git_blob": "7daec581433942bb95d3a59f2a9357c26de05438"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/Continuation/PencilSchurBlock.trace",
+        "size": 3461,
+        "sha256": "d84f0ebb68a800ba13cdb665d134812c8b5a14af363dc78655273df7259c6aa0",
+        "git_blob": "59329bfc886f7647942e58348bac4eea995d77bb"
+      }
+    },
+    "Mathlib.LinearAlgebra.Matrix.ToLin": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ToLin.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/ToLin.lean",
+        "size": 52625,
+        "sha256": "cb34fc40e341dc840f47af1ff95acda3fb55018ba92c866c598784b7bd09e3e3",
+        "git_blob": "fc44d74e5cb3b081d54914397ea74ea4fe9bfecc"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ToLin.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ToLin.olean",
+          "size": 1996000,
+          "sha256": "b518cd7676557522f85a22a0ece64c1a123fa75028d8909e15fea9d4c464b7cd",
+          "git_blob": "52038e5d3b0373398ff7d1ef92a978fe5a4786ef"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ToLin.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ToLin.olean.private",
+          "size": 1987080,
+          "sha256": "e7ad4d82f8982a05403b3350747331c4dadf53da18ffda46341a5339e90e9a92",
+          "git_blob": "0ae15e9de9a4591ef0c2520d0fac9f8c8405eb58"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ToLin.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ToLin.olean.server",
+          "size": 52832,
+          "sha256": "a56620f6935a470ee3f78ab8817ccb66a4146a51785cb19a1215aadbfac2108c",
+          "git_blob": "c3e76cbdf591f4b3bf84a3871b328330052f8d97"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ToLin.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/ToLin.trace",
+        "size": 287,
+        "sha256": "e2351bfce0345da8657ed24999c688ae4121a68abfcd322550fcf44a4a209285",
+        "git_blob": "ba279881f853c83cd86231343775b36c346a7bef"
+      }
+    },
+    "Mathlib.Analysis.Matrix.Normed": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Matrix/Normed.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Matrix/Normed.lean",
+        "size": 28354,
+        "sha256": "5e737d140faf1a27e87900485f751f8f9d861408867a4f04e6bcdfcca4116c46",
+        "git_blob": "8c650b1f1df281498fe6697e24127ed0d0b74312"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.olean",
+          "size": 598624,
+          "sha256": "261aa2b2f280a52b460d3ff4e440d64f9c77a245132a7f3a582491fab2ee7a6d",
+          "git_blob": "51480dd3c79f2696269f359278cec524d7f25c7d"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.olean.private",
+          "size": 645504,
+          "sha256": "abb7dfb74a9204c4716485217e0a4f3d537aadc616534ba27da66522347107a3",
+          "git_blob": "57476048a60bb7c6abda696bfe771f098dc6ed7f"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.olean.server",
+          "size": 28976,
+          "sha256": "94fd8df4ea17d9bacb61e6d3ece75564b8270cebfef073c9933a131054ca85e5",
+          "git_blob": "3bc70cdccff4fac350bbef4ac10beb5ae2defa13"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Matrix/Normed.trace",
+        "size": 287,
+        "sha256": "538f448dbe4e453067f3cf3c1eb74f7dbbfb5f39f47baf2bf4c637b30bb6965e",
+        "git_blob": "0f12084ae74da4a779fce16757343c72ead0ca21"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.SubmersiveOrdinary": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.lean",
+        "size": 3213,
+        "sha256": "3054c81f07ab0135ff4de952922ede0fe62080ba2a4a3e361e271988cefce9bb",
+        "git_blob": "adb75c2ac6dc347f13ea45d89a496a848e9561c2"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.olean",
+          "size": 40360,
+          "sha256": "b451730b93b9d047d87e4d8d8ee7c0131550dc46fdd7d683caf87dd5c59c2e5c",
+          "git_blob": "c213c7a0965c562c94b7f450f417b35254af9a7f"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.olean.private",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.olean.private",
+          "size": 434920,
+          "sha256": "29db2bd0cf46b0eb0c45dc8faf38446747f047f0bf2e79157ecb54882172fcc0",
+          "git_blob": "9de85a10c2d84b987bddb0a43ffffd2cec0d183f"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.olean.server",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.olean.server",
+          "size": 2072,
+          "sha256": "52cef3be340de71d6cb2f8c190051a1ecc18b6dd14c9a43088dc86147d2ce50b",
+          "git_blob": "2512b5f0de345383548f9527140fc759859cf701"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SubmersiveOrdinary.trace",
+        "size": 3188,
+        "sha256": "9b3243dc7bf2c425a3260a6b2fd2e2b22483eae5661ec77bbccd48430957479d",
+        "git_blob": "fb80343785e572722c5290d5f4b65fda5dee84c3"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.OrdinaryQuadratic": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean",
+        "size": 3840,
+        "sha256": "7dc4173b52286896f270d22225b7f73c7d4ef3a60ed8e741e984224abd5af91d",
+        "git_blob": "05dad170ffc503586fe8e01625077f0a1161db77"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean",
+          "size": 52248,
+          "sha256": "d74f7c5ee6526ccf7b577bd00038ef55efecc2073afa3b122cc0e6475cc01973",
+          "git_blob": "0048c81bf46b5d6fce5e387aa17e0427548d0221"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean.private",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean.private",
+          "size": 119848,
+          "sha256": "37d34fa113ebd6a4c99409eca16a87bc6830fde53522db2e2615cde513608235",
+          "git_blob": "85bc2622b1ca354848855c905c4dac09c9dd6f9f"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean.server",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean.server",
+          "size": 2632,
+          "sha256": "698f5316ade20139828fe5525903ff7af31b37474ad57b3e181b72527f69f50b",
+          "git_blob": "004c330f01927d8efc36e3ca3cc5981731b3145b"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.trace",
+        "size": 3181,
+        "sha256": "539d93635749f09cdb0a386619db37294670a8c6567419939f8e8967ff69b5a7",
+        "git_blob": "503334325100d6ba093a7df6bc5bc8620bf7821b"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.ProjectiveQuadratic": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.lean",
+        "size": 3303,
+        "sha256": "d138e1a3631a0b3cd6271f6c2e872ab2c1b86aa6b8a896011d29cef60d441c78",
+        "git_blob": "85792952fffe8e111c926ad37e6bdc9ecb6c9c49"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean",
+          "size": 80768,
+          "sha256": "5ff1ddfd685a4ef421d63e8786ee763221ef0ad161a8beffdf3e16187f74cc4e",
+          "git_blob": "2fe03eaa4b7939dd967fb3c446a0c42bf5034d52"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean.private",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean.private",
+          "size": 117016,
+          "sha256": "b4b0c16cf6adbb5278ce0d0b147b700ee347cd70d6db52e87bce51b9b6a5ee3f",
+          "git_blob": "f1e2f3e30b728bd3e8d6de9164b4a9aa1ea4eebe"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean.server",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean.server",
+          "size": 3032,
+          "sha256": "51b7fbf4e3d0d6a52e20a46b3f33224b43668850c7395a1c336b5bcf929b2938",
+          "git_blob": "4572a4e56cbff8bd3c6fd83cc5b02eb5c97393dd"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.trace",
+        "size": 3320,
+        "sha256": "4535095d6ad44e11cf80c6a19d5d19a5f274944446759203f7f6610351f9093a",
+        "git_blob": "a0aa27c6f6f95e9909154d46a1c2a74191bbcf08"
+      }
+    },
+    "Mathlib.LinearAlgebra.Prod": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Prod.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Prod.lean",
+        "size": 36612,
+        "sha256": "a1d63809dcfb0b31c2ce1072a7ee319172a6b420db315d786c429616c5686e94",
+        "git_blob": "f8c185f261b25d8acec08802fbda20b3c4974188"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.olean",
+          "size": 1413672,
+          "sha256": "c26aa53617492b0d833b884e2b383fe0d41753b5a47fd2099ab16c057efab0ac",
+          "git_blob": "3238a6a86d4f82f3b72d1d35c832fe53d88d758a"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.olean.private",
+          "size": 1583672,
+          "sha256": "94508c64afde082ac9750d21f090337d99194cbce27c68b5d1b2025cfc6173b3",
+          "git_blob": "4ac1c8501c42cd5844efffc8281ca5400067b8b7"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.olean.server",
+          "size": 43296,
+          "sha256": "e2141220b92b629314d6306922c1bcd62b2e496d106fc5610e15564b78ebad77",
+          "git_blob": "f9cb5393545d9585bb17b60d2108b2a559f90200"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Prod.trace",
+        "size": 287,
+        "sha256": "2df856533c9638ee1a8a3b6f7018f4a57dfa9cd0d1c06f2ba7c5b1b7eeefa14e",
+        "git_blob": "5512f1da6aaac44f2bfdde71234eac57f9d7889b"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.SchurCoordinateGerm": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean",
+        "size": 2217,
+        "sha256": "e91080f137ba9a399149565591005aacf85dd7243e0513d51d7c37d555c2d542",
+        "git_blob": "090277fe9218ae2bd085558895521b3a80df3233"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean",
+          "size": 37720,
+          "sha256": "516b6cdee69e351321e55c02e4614656b96ae07975f11703ab5ed254e5f2f0d1",
+          "git_blob": "96a83cf1f6be89f8d96827e99bbcbc76572afb3a"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean.private",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean.private",
+          "size": 64984,
+          "sha256": "0ad415a0aa0622211a8d86602f4ea124334b43ddce2487deb664d876e0ed32ce",
+          "git_blob": "ec0adadbc034f8cbdf575c173a89e880a6cf6f20"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean.server",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean.server",
+          "size": 1728,
+          "sha256": "8a0205e56dcae5f5d3cde9181b63c0b9930c7aaec90ae25b658bd8533209c3de",
+          "git_blob": "4cd87df5b83e421cf11d61ffeaefa2851533585f"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.trace",
+        "size": 3345,
+        "sha256": "257f8df30e12ab7b6387d84ec21722f82e11e5215e639a578f632126176d740d",
+        "git_blob": "3cfbda2c3e8db0aceb7bffcff913366a6fbc8e52"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.LowRankCone": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/LowRankCone.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/LowRankCone.lean",
+        "size": 3854,
+        "sha256": "9c612cbb85e9326226fb10b9f809bfce1915ae446fe50715a390dbf811f9225d",
+        "git_blob": "e5df52ce214e6db1c37a875b48e5daef185f2b9e"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/LowRankCone.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/LowRankCone.olean",
+          "size": 31168,
+          "sha256": "ed57757c6971ab96545cf20fc7a5ba61d51e00ea6c005db6d92ad4fc7d53310a",
+          "git_blob": "bcbd6e9494e2d0bfbd327d3768f0f9d7be5900df"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/LowRankCone.olean.private",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/LowRankCone.olean.private",
+          "size": 120768,
+          "sha256": "caac63ad02f13c6c02527060aea16775a30caf4c427f0a2d99e3aa3e49660c09",
+          "git_blob": "38ace27ad607a8e46e78e10c165403d35e9cd481"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/LowRankCone.olean.server",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/LowRankCone.olean.server",
+          "size": 3912,
+          "sha256": "640c69e777a63f7bee4bbe4d8539048aaa4bbb75e1e5bcba602c9b1418c58617",
+          "git_blob": "78f6fa3a7da83c97966b8a44e6ac082939700bfb"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/LowRankCone.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/LowRankCone.trace",
+        "size": 3415,
+        "sha256": "f88ee168c1e70a6189916d8d0c98f944fdc76dc5331e29fdb1d395c3ab127f5f",
+        "git_blob": "02d9e698f9588e95dd8a9724b61aafa4ade5b230"
+      }
+    },
+    "Mathlib.LinearAlgebra.Matrix.StdBasis": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/StdBasis.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/StdBasis.lean",
+        "size": 2019,
+        "sha256": "72b40833975d985e232b3cf6861452272ce3cc4a70e175edd9240e62a077c2aa",
+        "git_blob": "a43a5810ca8761121591fc8ed1dda42887a564e2"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/StdBasis.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/StdBasis.olean",
+          "size": 43280,
+          "sha256": "7d773962a9626ae0970bc1fd5e9b1a9c749b24e2d0446ca0651f76c36e78d204",
+          "git_blob": "5922caf05da7b0cdec8f39b7df3e42dd84ee3d59"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/StdBasis.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/StdBasis.olean.private",
+          "size": 48688,
+          "sha256": "f2abb8309195e4dc3a8c488437ff309bc937fd7be8ead825c0db7b4628177ecd",
+          "git_blob": "92bd1d25e442e2dd0ee9a2c817e091a8a1ca4538"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/StdBasis.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/StdBasis.olean.server",
+          "size": 2656,
+          "sha256": "71c41732a586dd55fd64e2134c437011557a3732c9e774eabf777564d5169fdf",
+          "git_blob": "72864d0e4ce64f3f4d8dd486e9b825015238e9f5"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/StdBasis.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/StdBasis.trace",
+        "size": 287,
+        "sha256": "91e8320e86be22b4775e37ba4d828ddf7ca159cdb4f9c62a45ec9c4f040a91e1",
+        "git_blob": "39b621260373b59dba6981dc9e416220b06418e1"
+      }
+    },
+    "Mathlib.LinearAlgebra.Matrix.Rank": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Rank.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Rank.lean",
+        "size": 31712,
+        "sha256": "0df19925c641b9d3bbec179130c5af54be7efa28955a668447e0cb51d451a284",
+        "git_blob": "a8e14c43f0691063d81c08cb1fae57f663518077"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean",
+          "size": 249656,
+          "sha256": "a4163faac80f368a0a6ca598645a614c30775faa27fe9973d8929005c6f1eacb",
+          "git_blob": "088b2a9deea5707c07da94b9cd5ab2959ed91cc3"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean.private",
+          "size": 1761608,
+          "sha256": "0148097fa463f9af36c0e789b8158cb9f9d2086251d9ea635aec431f2746f4fd",
+          "git_blob": "ad570722dc4f12f15d09e0f20e10194710618e03"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.olean.server",
+          "size": 24168,
+          "sha256": "c6fd4ed643fbdb432d0a4baa6901e228cb81fc88e36e03bbc9b68d82b0fab527",
+          "git_blob": "99d7aa2061e80d69907ef9eba2c1731b3bf5f67a"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Rank.trace",
+        "size": 287,
+        "sha256": "c31ef32be5033a715e62ac320836ae76811a71cd2df8bc12cf09f9e5e13ba3bc",
+        "git_blob": "467d31a50f78f56cc9d790365b1aebb0e6432cda"
+      }
+    },
+    "Mathlib.LinearAlgebra.Basis.Prod": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Basis/Prod.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Basis/Prod.lean",
+        "size": 3594,
+        "sha256": "d94ea6b9d1ed54084064d4f6e16dae9237ead8a3c1188bd9437a86865368dedf",
+        "git_blob": "f4cf63a91e5f424b85af0811d5835fc66528ff5f"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Prod.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Prod.olean",
+          "size": 60528,
+          "sha256": "c6d02834801908d072e0234ba5410dffd58af1e434964b461bbc88937eb0852d",
+          "git_blob": "5684210469cd4ef6a9cc1f595da7faa46c18ab30"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Prod.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Prod.olean.private",
+          "size": 74192,
+          "sha256": "eefa4a3a8c37a82da6d58769827bd418730ede9d0238d3cbafcf56acb69bc25e",
+          "git_blob": "6baf6416bd308d95d37cf315ecaaaffcc44d5536"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Prod.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Prod.olean.server",
+          "size": 3440,
+          "sha256": "3a90ac27e63162452946194f651b657f7d29e2441bab2fba61286806308b71a0",
+          "git_blob": "6d3e83f3e35e6c57eecf1855c6d863f86465d76d"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Prod.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Basis/Prod.trace",
+        "size": 287,
+        "sha256": "50b8dc6378dba231b651988ad5f8954f5b02ed04bd029a461ce5cfb0979231be",
+        "git_blob": "4ad8f578834fa2b530d7b9e9f31da5ddc24391e8"
+      }
+    },
+    "Mathlib.Basic.Real.Basic": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Basic/Real/Basic.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Basic/Real/Basic.lean",
+        "size": 19159,
+        "sha256": "f15de163c14198d9b60aeb8ac845b4540c198bbb2e80d6153d0dbc8a6c08936f",
+        "git_blob": "0ecdc2aca32e50f6f09fb0566e8346fd951a5319"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.olean",
+          "size": 325968,
+          "sha256": "f366e79ea30b1e4b2b34e9f057fe4d2bd7cd72e3fc05ce50267ea1738c5c2073",
+          "git_blob": "69ff3f80076f21cf396ee28aff6c27743f1bc2f7"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.olean.private",
+          "size": 426688,
+          "sha256": "ef57e0d306ce70ef81512dd431f58b9cf1a9c89a3fe6642ed46f73261d1dda12",
+          "git_blob": "1f9daece3d2f51f15eb235cea5b4f968801f38fc"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.olean.server",
+          "size": 34048,
+          "sha256": "6b5326e5148b55f0087f8d5fec3304436959a31034b29493cc11f8d313bb95e8",
+          "git_blob": "92e4098f54ab3f6f76a1a77e41711aeb6e102ba2"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Basic/Real/Basic.trace",
+        "size": 287,
+        "sha256": "ea67065798b10cef3f927243cdaf42cda2e5a738b82192ba4161e42e591f3b16",
+        "git_blob": "40afb4baac7b33c60542454300ffcee7aef7c6c8"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.CoordinateGerm": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/CoordinateGerm.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/CoordinateGerm.lean",
+        "size": 5296,
+        "sha256": "c7b117cf104a5f302318b0b8f4cff9c62849fcce3bc987a8f3525168680eb481",
+        "git_blob": "c3a07a470c12aac44523a6f65a221f9d4914c6f2"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateGerm.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateGerm.olean",
+          "size": 55528,
+          "sha256": "79882ac3775c93efdad224c14b5898259c8f29608c35b29d04cd5db9f6bd15a9",
+          "git_blob": "eb6cda6485403ebd82de0fe3834e37de6c2d3023"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateGerm.olean.private",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateGerm.olean.private",
+          "size": 250800,
+          "sha256": "373cd7eb37e7f817d42b30ac314ab62071b4167e37d361744c54454c29776cf9",
+          "git_blob": "2bbb4030b696718f7fbb31a7048fa81c2a06b9c4"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateGerm.olean.server",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateGerm.olean.server",
+          "size": 2632,
+          "sha256": "8da9627d6796d9e8cd4b34f20a3e10330e1f015d545b8cf8280bdaba8f30d75f",
+          "git_blob": "07aaa5a8d8efa0a5b4f382711370e012e28db25d"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateGerm.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateGerm.trace",
+        "size": 4076,
+        "sha256": "21e06b855bdde40aea954717af65233dfa18ceb670a320d78da9409436d25ec6",
+        "git_blob": "5908407e8bc0d9a838d4e6e5e0343872817c7690"
+      }
+    },
+    "Mathlib.Tactic.Ring": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Tactic/Ring.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Tactic/Ring.lean",
+        "size": 166,
+        "sha256": "d3ef5c49ebbd1108ce3f935e5ad95485e143abf02f28c027dba4bb6f3be8196e",
+        "git_blob": "a0dab621a2ef7cf31047a5144a31a5fcde10b1ee"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean",
+          "size": 1648,
+          "sha256": "d63e8217a9f5786c3f673020dd6db2ac45b5d72ff1185a899d431b3e80005c7e",
+          "git_blob": "eb33f964ebfc0f13bc17e5a6b958b24bd9498328"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.private",
+          "size": 96,
+          "sha256": "dbbb276d7fe776829e6ce7e41554a36ce52bbbb11d48d2c35a167a5d42ff4051",
+          "git_blob": "65dc9b69684916108e5d09d852c45214583c4b80"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.olean.server",
+          "size": 96,
+          "sha256": "05df02c5243ff646f2ec87da2117c4f30f9fb9d5fc39007285827214d75b49eb",
+          "git_blob": "9fa4daf318d2d060056bcb3b75187809d246e8d9"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Tactic/Ring.trace",
+        "size": 287,
+        "sha256": "3e76a2ed54a9e8f89cebead706ff09ab3b617797ae996ef0fe15c0d3cb102fbe",
+        "git_blob": "763186eb1db7cd03afb471ee4dc24e25a066adcc"
+      }
+    },
+    "Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.lean",
+        "size": 2647,
+        "sha256": "0cdd9130e1219b30725b80af1f662ffa85456f2ca030536dbf03be299de9bb42",
+        "git_blob": "406b522ef7d5a3ec8f9e77134a1145a5f741a117"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.olean",
+          "size": 210264,
+          "sha256": "be08b18d80ccdf80964915f349ee0bed239b1dac0c47e0f372da0ee7ab716595",
+          "git_blob": "03313371e6ae84fe1be9b41a006712edb803f149"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.olean.private",
+          "size": 50936,
+          "sha256": "54de06aee8a610bcf2a88c7339e73a498c0d12eb20c86452fb777212b6d10452",
+          "git_blob": "819e06c4e4b18020aeaad6754f7a6fbd253f6d7f"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.olean.server",
+          "size": 3576,
+          "sha256": "11e459c3122b9453bade72de4d88d43c3b7948a885deb058e113079f73ac843f",
+          "git_blob": "915bf521cbabcdf537730b41a587b1c86a9de321"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.trace",
+        "size": 287,
+        "sha256": "a1f6094a750aa3fc94aa5be95bb88cf9dbd9eb9701a21041e6af8bed970ab6f9",
+        "git_blob": "cb38ded74afef84800ea511b76a2d20098e50ccf"
+      }
+    },
+    "Mathlib.Analysis.Calculus.Deriv.Mul": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Mul.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Mul.lean",
+        "size": 28796,
+        "sha256": "16d6196abd7f8ecc721b31498c65180fb07483dd305e48224db1537e94bd60cf",
+        "git_blob": "40faa742a337d66ca4d56a9083b411290333584c"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Mul.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Mul.olean",
+          "size": 620488,
+          "sha256": "6df815dcfcc5d873310af586028dc9ebe70c4b6ff33f68791577915cf12a0efd",
+          "git_blob": "bcaffddd2a25aa8fb544635a3aa68bc853f2d073"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Mul.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Mul.olean.private",
+          "size": 954888,
+          "sha256": "e94d098322d61d03cb8826efaa50b2a466c3ecf328d0a36e621046fe2b9c7092",
+          "git_blob": "85b3c104475661e011e4e2fd7635864190972e14"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Mul.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Mul.olean.server",
+          "size": 33752,
+          "sha256": "6fb6dd5056961702cc9295effdb9bacd9c602459cc8709ec4b595f74103c3458",
+          "git_blob": "d8f787a76ddfb539872e94a9428feea2fb3254a2"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Mul.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Mul.trace",
+        "size": 287,
+        "sha256": "385e9d51c15f7c9144e5adba4933b5b3c40ab128b44baa27069218e65a5b3446",
+        "git_blob": "41b377a0a4bc33acc2ec4768d44f6a740c0f9559"
+      }
+    },
+    "Mathlib.Analysis.Calculus.Deriv.Comp": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Comp.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Comp.lean",
+        "size": 20960,
+        "sha256": "4e9fe6ea155c453158432d02e291ece4458b4fd331bdac00c3030e7537ab1e28",
+        "git_blob": "3d6cb1a2031a8745b122acae3c3b9b7ddcb4a73f"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Comp.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Comp.olean",
+          "size": 348104,
+          "sha256": "cffb40e5ad1f91fd04374417b9509835a1e5940972f9aa0be0eb0d23f7bee095",
+          "git_blob": "04d41bd959831c15e4ee50ba805017e2ed4e5593"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Comp.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Comp.olean.private",
+          "size": 420000,
+          "sha256": "437a072e3fce75e8ade68e2683a4dcc7e09debffe743504322d23582acbdf0c6",
+          "git_blob": "e09a3bd10d1408aa0087fb5fddab700c88173b5f"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Comp.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Comp.olean.server",
+          "size": 18368,
+          "sha256": "cdb448de7af12b65666a9d5d20b9ed3915fcf821a6d0c62f1871da6b1569e604",
+          "git_blob": "ddf9b9819d52b674540e0725ab64f9f3156d70d4"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Comp.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Comp.trace",
+        "size": 287,
+        "sha256": "cf005ed8113d56b097bdca85e42622ab83d9ebf487fa792afe556f0dc3f2db76",
+        "git_blob": "866a9dfb3bb8fbb1fe0396cb2382a999201ccbae"
+      }
+    },
+    "Mathlib.Analysis.Calculus.Deriv.Slope": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Slope.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Slope.lean",
+        "size": 15062,
+        "sha256": "6eb8a54304caac1b8a37d8fa4206d868c4dc1aeb4722b37f281f2d74fbe3f81e",
+        "git_blob": "6a258b1131e8405d3180328b403e87085cf811db"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Slope.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Slope.olean",
+          "size": 116720,
+          "sha256": "c8ca5ad7c627afe8beda6fbcf9c2fa92cd3222f78bc98002377134f2b5d21762",
+          "git_blob": "250ea51dcce47918ca88097a7ee54dd07ea175e7"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Slope.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Slope.olean.private",
+          "size": 350320,
+          "sha256": "b198f05dea056e17a219a9bf5da6ea7a62892390a772330d5949c75a355d1950",
+          "git_blob": "460a255f4098d2d8be6ecc5f234b949a861201c9"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Slope.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Slope.olean.server",
+          "size": 12968,
+          "sha256": "69f8ad58856d4a35edb70063d825c57e36c3115bcae140395f7ad1dcfe9c4cd5",
+          "git_blob": "ebedfd23788212601fc106cea7d0cb2c1d92aafa"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Slope.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Deriv/Slope.trace",
+        "size": 287,
+        "sha256": "60135a1e17d3e2bb7c0580fbcb8dba681182563167eb50904496597d5278fc4c",
+        "git_blob": "3ae5770477371320ec649d35c32b0b870d26c543"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.CoordinateDetection": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/CoordinateDetection.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/CoordinateDetection.lean",
+        "size": 1073,
+        "sha256": "e4bf4991e09501b616ddb554133a3c055a22deb6e9ecaed3af50396406a82144",
+        "git_blob": "279695deed53a8ccc0ca339e772ad32f1034dec3"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateDetection.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateDetection.olean",
+          "size": 19192,
+          "sha256": "76d90ca321a5c2f723d0b8bd82b8f9fb12626283cdbf016927287bf593817a3b",
+          "git_blob": "fb11b6888111fcb8e5df176ceb786c68c1019a47"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateDetection.olean.private",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateDetection.olean.private",
+          "size": 16248,
+          "sha256": "6fa980a7557185f0c6f6dbfb0bed6ece3d34740b3dee404ad47b5b5cbb8464d9",
+          "git_blob": "cde74dfdbdb01308c2be29867b0b228c8ec32b31"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateDetection.olean.server",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateDetection.olean.server",
+          "size": 1664,
+          "sha256": "ade4fdf9acbe249ef43b024b076e50183a2728eb0cf814882fa70b736a74b39f",
+          "git_blob": "1e632cb809eec4cf2351c07cd43c3af5e7ffb01d"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateDetection.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateDetection.trace",
+        "size": 2986,
+        "sha256": "ba07411806887e74aac8dc08e5b9750eed08adb4c868ceb33a7b4a1bd481a5fd",
+        "git_blob": "b28de23b77e927ca3d48a9849e8cd53a8698f8cf"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.QuadraticDetection": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/QuadraticDetection.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/QuadraticDetection.lean",
+        "size": 1289,
+        "sha256": "4dc81d32f9f33dfcb35b825734920aba9a84af6dbd16f2441ecc6749cfff1c1a",
+        "git_blob": "741cef5a29683a5e864aca0c4e3f1a258cbd9cc1"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/QuadraticDetection.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/QuadraticDetection.olean",
+          "size": 18288,
+          "sha256": "0021bdc54b4068c8e5f8ed0249d532cda584395fcc6edca98db8fd9d3197c63d",
+          "git_blob": "b90a960b54f68df95beb3e6985518628508fa263"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/QuadraticDetection.olean.private",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/QuadraticDetection.olean.private",
+          "size": 44400,
+          "sha256": "5c7e86410828da6def555d26678e787a7a89c5a84f87127342460ffc8f36e1e5",
+          "git_blob": "039daf89b0351e1198256021f359ce070cbb52a6"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/QuadraticDetection.olean.server",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/QuadraticDetection.olean.server",
+          "size": 1992,
+          "sha256": "bb94bedad9fc1b44ca0cd1125074119af2bed847570a0e404063d8c3cd986ab6",
+          "git_blob": "4f20bbb941a942f0fd4d1fd8ba623d340d0b0fe3"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/QuadraticDetection.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/QuadraticDetection.trace",
+        "size": 3125,
+        "sha256": "6eaf11624d7bd2514c95638450470eb785f7b94f75c811245e8914cb07e7b25f",
+        "git_blob": "b91e7e4d6b52be7ef6dc0492374aace97a2dd04c"
+      }
+    },
+    "Mathlib.LinearAlgebra.QuadraticForm.Basic": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/QuadraticForm/Basic.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/QuadraticForm/Basic.lean",
+        "size": 54477,
+        "sha256": "d685e80b245e1ff7e5dfaf2b5e7f6933e918d6982ee32b735c51d86ae72163fa",
+        "git_blob": "bdf8022d67a8de08b90eb856447002562136ea9a"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.olean",
+          "size": 1934856,
+          "sha256": "c66e01380ffa8a6cea207247ff2697e5cdb06ff60149fed97eb8e45900d57f05",
+          "git_blob": "7ef705e8ea857875f71ba50b6f8c356ef2fe86fc"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.olean.private",
+          "size": 2232960,
+          "sha256": "9cd2c9077ea278c7ac63f8f4dff6d768090a80b295c88d485c4607edc7bd6092",
+          "git_blob": "e16c009c034d3c8ceaaa31f5cd42cc785c7eb33b"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.olean.server",
+          "size": 65200,
+          "sha256": "da06bc4cb97190f2e6d2d8f9f7a3640d6a8ef3f7b250e1d13c1feca312cde4c4",
+          "git_blob": "fa4c23fdd2699e6a47b0e4fbfe457b9773414613"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/QuadraticForm/Basic.trace",
+        "size": 287,
+        "sha256": "5fad0d7a0d9196a723e285bb8b7379a7df0f4bf35bed2452bc78aee9b88a1533",
+        "git_blob": "9c16cb05478313e1a5d32f03760de1ddd95e47a5"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.AnalyticRankCone": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/AnalyticRankCone.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/AnalyticRankCone.lean",
+        "size": 6004,
+        "sha256": "ca72917b8612433207d7bf4add606256d3e185d46cf6ab33c38b852d0d541a2a",
+        "git_blob": "100855a4daddee863ef2b70cffafe8c690565682"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticRankCone.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticRankCone.olean",
+          "size": 46544,
+          "sha256": "15aa02795923b1c32b4e674900f4aedd3d78c50a8c54fd603f1577ac5c56fb21",
+          "git_blob": "7f4f24277823b543e2f0e50f55d1f4d9293757d9"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticRankCone.olean.private",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticRankCone.olean.private",
+          "size": 267184,
+          "sha256": "09d6c2ad08cf16a5626845bbfaee02956f3e6b5f0489f6b4f1d74a12cd522003",
+          "git_blob": "08de7de7ae7e25922d3221f61d832f8b41962a2a"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticRankCone.olean.server",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticRankCone.olean.server",
+          "size": 4328,
+          "sha256": "040410574aa33220bafffac7ba8580143c8074aaa9433bb9ed5628783c7c5cb6",
+          "git_blob": "a5dc674d94cc7bf7e120f50c3222bb367f2fc543"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticRankCone.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticRankCone.trace",
+        "size": 4302,
+        "sha256": "dfb8c2f733182ef5ab386974280d0471008fd5686156645c368181f850f60723",
+        "git_blob": "592df8c6e48ea64a3e9c50290eaa0a7a3ce2549a"
+      }
+    },
+    "Mathlib.LinearAlgebra.Matrix.Bilinear": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Bilinear.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Bilinear.lean",
+        "size": 6579,
+        "sha256": "a61a7c104cb672c084d257e44e363a89345fa9af1e27ff427b23ed760e29ce5a",
+        "git_blob": "6d61890da1c4f74a85fb43c8a8df2f0b4b979fc6"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Bilinear.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Bilinear.olean",
+          "size": 207680,
+          "sha256": "7b0f2933a8ec00c785a84a18359b9c09902dbdea09d634023b1bd03cedc93107",
+          "git_blob": "991357ebd0ec3b089b30bfc42f17b89fbc2c3b1d"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Bilinear.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Bilinear.olean.private",
+          "size": 178376,
+          "sha256": "ee572ce0dc47eb51872d1c6d7d44f3fd220e5d5dfc830b15a01c1a0d5589e100",
+          "git_blob": "e196131a871f5c07cf6f4e27d5b4bca36ccb741a"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Bilinear.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Bilinear.olean.server",
+          "size": 7912,
+          "sha256": "33294a6f5393ce21ff60afe571cb7121b9b1a0fb737935dd8e3c3c28797623e3",
+          "git_blob": "cb9fc40cc4c3ccfd744e2843431d537942716a62"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Bilinear.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Matrix/Bilinear.trace",
+        "size": 287,
+        "sha256": "0800e0bb4486991258440a1894f65d21e406e9d46886999aa421634ef054f78e",
+        "git_blob": "741c65105992e563efb1139030db90db42245f0d"
+      }
+    },
+    "Mathlib.Analysis.Convex.PathConnected": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Convex/PathConnected.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Convex/PathConnected.lean",
+        "size": 5241,
+        "sha256": "61c2894b4710ca8aaa1cd1c3cb439061c4a3ae0906084f27bf4d18960b8022cd",
+        "git_blob": "335bd9c06b4b8b5beedd3a8595ab0b205cf19292"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/PathConnected.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/PathConnected.olean",
+          "size": 88960,
+          "sha256": "516f9a76369ae53b146b0b77eb1d1a548e02bfacc689a9c6f4ea1c251f50bf99",
+          "git_blob": "8803b4d54eb16bddbd8bd60a052ede3b1628caea"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/PathConnected.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/PathConnected.olean.private",
+          "size": 258392,
+          "sha256": "89bf1e6b8047ea67769fd454cc0cf64378efe13a135a8eb35f78254b0f724247",
+          "git_blob": "998e3fbe17a163256d4965d4dc5a31bbb1e7568c"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/PathConnected.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/PathConnected.olean.server",
+          "size": 6792,
+          "sha256": "6d5302205df22696a90ec5c9bdb1d8a7d0d1edae45f3a703c7b9d4a355a48801",
+          "git_blob": "046bd5fab39724cdd6d5376f25f42f6b539923b0"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/PathConnected.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/PathConnected.trace",
+        "size": 287,
+        "sha256": "b527bb62781067c5624209415cb05dae7aaaa2e6c44247724afe635de3badebc",
+        "git_blob": "9a808c4ffdbd3ec33d8d9380ea78551e3018d87e"
+      }
+    },
+    "Mathlib.Analysis.Analytic.Uniqueness": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Analytic/Uniqueness.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Analytic/Uniqueness.lean",
+        "size": 13162,
+        "sha256": "2405a55d3588bd06528df3985734fe12038fe1662ad89a8a5dcb2661d6be1b9b",
+        "git_blob": "fdc0cb497563fea12c2a6d5425ce53e8fcf36594"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.olean",
+          "size": 112976,
+          "sha256": "13b71a73874cb3f79a2be3ada852386d538f609ba4f9e842667ea561487e7757",
+          "git_blob": "800498d7ad288c7447f47e39316c79a5969524f5"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.olean.private",
+          "size": 532104,
+          "sha256": "def069aed2e15a62394f42a4166faf8eaa33fef55a63e4ad21f7f2a3f2a0aff3",
+          "git_blob": "eafe602b4e488a17488465823ff860a1b8fc4d9a"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.olean.server",
+          "size": 7672,
+          "sha256": "ff8273e36c0fa4fbe91fcdaa89c0f24748519b9c739345d02956fe3f4c34f9c8",
+          "git_blob": "d6ae2bb25d415cde42f88ecef2ed860bd5455df0"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Uniqueness.trace",
+        "size": 287,
+        "sha256": "cd6dcb36adb0ddff58c4dd248481423009a50e95b3b4bdbf7919a71acd5e8afc",
+        "git_blob": "8829b4f4e6d7faed2358117887b0259398361d55"
+      }
+    },
+    "Mathlib.Analysis.Analytic.Constructions": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Analytic/Constructions.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Analytic/Constructions.lean",
+        "size": 57352,
+        "sha256": "4dd1c7411a5c81f41bdce6185fe5e3acf1d278bfb1964d17b4014c48d4261e81",
+        "git_blob": "531f74dbc630b3199326254a917f2a53df3bdc59"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Constructions.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Constructions.olean",
+          "size": 844528,
+          "sha256": "a151973d312b9a75519508275611b947c23f4c91712b6ecf61af5257fb51d883",
+          "git_blob": "1a11bc219563438993a122ee45f0ba2a7f8247ca"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Constructions.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Constructions.olean.private",
+          "size": 1780728,
+          "sha256": "67d6923b6b50eadc3ff63a309405bd5a0d5a9b5c196ffe055e248916bac623f6",
+          "git_blob": "9d1e24dc00915d51d6cdc0e4908bd353f1039e9a"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Constructions.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Constructions.olean.server",
+          "size": 63624,
+          "sha256": "dbe8c5b2e4b169dcd83e462e70bc42bd6850f9a6ae72111bf846566db59b8eca",
+          "git_blob": "d1b8ff581ae6dcf12e14cf77833fe801ca55e368"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Constructions.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Analytic/Constructions.trace",
+        "size": 287,
+        "sha256": "532f150a67aa30871e8a64be35e0f9dd42db1cfab2498c4a23543830804cc818",
+        "git_blob": "208cd85c1609429b2c9762205a543ba11cb6e9a9"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.RankFactorization": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RankFactorization.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RankFactorization.lean",
+        "size": 1370,
+        "sha256": "5e5cc5c8d3b59ab46989533549eb735eca77c229e991218c664c7846e90c0034",
+        "git_blob": "630509a2be50a6090836c2ec68d4b919f46ba83d"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankFactorization.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankFactorization.olean",
+          "size": 11240,
+          "sha256": "b3c5ed873b3cd33f19f7f88d7efcd5d0e036d5f8924fa91d7c799a80254d8fe8",
+          "git_blob": "cee1d60e128fe03ec8fcf1c88d64c576c02b2f95"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankFactorization.olean.private",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankFactorization.olean.private",
+          "size": 112896,
+          "sha256": "21c2045e0b707ca3d507e68e23476938f2729e9832501f2f27b38b7ddccc36b0",
+          "git_blob": "ec497ea4a8c4f7b56fe5e9d014db7b90938490c6"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankFactorization.olean.server",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankFactorization.olean.server",
+          "size": 1552,
+          "sha256": "379c282d1c7f1bde5fa713662e5e22edb292c4db58a154d3bde33893a5e737d7",
+          "git_blob": "16f0642fb6c85541a82f4734cbefc06ec6bd5c1b"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankFactorization.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankFactorization.trace",
+        "size": 2937,
+        "sha256": "a5e4e51022898ac7b015f0a2388957bb449fea015622aa918ff17dad76fedea3",
+        "git_blob": "c7e7035c7ec58628d6ee59d31a56455402218103"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.RankClosure": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RankClosure.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RankClosure.lean",
+        "size": 4601,
+        "sha256": "0161764ef731d1c54ebbafa718fd0a8de5e7f0f36ccb7871402ad0652339e6a7",
+        "git_blob": "a743caecb1d2ac4016a1f7d5bddaf3c14a25beea"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankClosure.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankClosure.olean",
+          "size": 21016,
+          "sha256": "aaeaa35cb280d26a17877a3dfeb82ea60cc99c0f7a214a63afd464fbbc2b47a7",
+          "git_blob": "a6e30bda51a7e9114d8595c9983a3cbd3abd0abf"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankClosure.olean.private",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankClosure.olean.private",
+          "size": 146120,
+          "sha256": "7241b822eb17cef6f43e2adaea7307162e7a035916fbaa40d001f7eef91cc382",
+          "git_blob": "5d3adfd9cc848ecdd6e3f5d743249821404a83ee"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankClosure.olean.server",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankClosure.olean.server",
+          "size": 2656,
+          "sha256": "f64948546ad8be0a0bebaa9455dd3df5468a8950aaefd297df07fcf44541e9fa",
+          "git_blob": "c7dc11e5476b143b25818d5600fbdb2c9a178543"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankClosure.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RankClosure.trace",
+        "size": 3267,
+        "sha256": "cbccd7e1a8070d249955d3124ebdca247a73b14671f93bcf6e6f1831ddb7fb4a",
+        "git_blob": "63cee40b1ea7ef06bc1efd676d020bece76e657b"
+      }
+    },
+    "Mathlib.Topology.Algebra.Ring.Real": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Topology/Algebra/Ring/Real.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Topology/Algebra/Ring/Real.lean",
+        "size": 4584,
+        "sha256": "d132542492e51f7ffe899f4e13af6d8fc6b170958b632b763f37310707503456",
+        "git_blob": "53f4e1b6c9e5932edb8e155eb5d97f934ff58ebc"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Ring/Real.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Ring/Real.olean",
+          "size": 31336,
+          "sha256": "a3f1894f2c4c11d8bb079910931c30327286f520caa908ee0c2b18576e1bcbc3",
+          "git_blob": "6fbe913d5569a4bd68d9b8f40d1c408c7cabe785"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Ring/Real.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Ring/Real.olean.private",
+          "size": 95376,
+          "sha256": "be55bf4dd8f6ac585a21e1b361e497fa81460d324016d7f6cef9ca9d15fc4f3e",
+          "git_blob": "d242e6a423fcc11d8e4c8d3e5a2f5fd7e3c76a85"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Ring/Real.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Ring/Real.olean.server",
+          "size": 5832,
+          "sha256": "dbaeaea0702ccd35675ff05455c9cefee0d177c0221878c173022c802b6a894b",
+          "git_blob": "e595947393b81081dcacde8fa8b160fd7be4bc11"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Ring/Real.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Ring/Real.trace",
+        "size": 287,
+        "sha256": "83431633b057da66fac7fb9042e243665492ad4d2eef5790dedcbc1f047cb70e",
+        "git_blob": "64b720ba4ebcf238394e910e7606c52fd927eaa5"
+      }
+    },
+    "Mathlib.Topology.Instances.Matrix": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Topology/Instances/Matrix.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Topology/Instances/Matrix.lean",
+        "size": 20955,
+        "sha256": "ac497268bcceab1bec286c4837554ebda1cead3cf6286f546b1decfb06771bc8",
+        "git_blob": "a0a3ed020a77d174483622f1276b69f7173b4c9a"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Instances/Matrix.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Instances/Matrix.olean",
+          "size": 211504,
+          "sha256": "b2db13782d18a10c8bc5c1054281ac40a1544e5220e9c58e3550e1fcdfcd7a45",
+          "git_blob": "241450fe94a262e6b32c834f5f92d55c0a177443"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Instances/Matrix.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Instances/Matrix.olean.private",
+          "size": 258368,
+          "sha256": "22107785bd9dcfdee383ef49cbdce70c5aa2389d4d655bf599c555bdf24f9db0",
+          "git_blob": "5cf0f201f7bc17f3115bea223d09004745c1f237"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Instances/Matrix.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Instances/Matrix.olean.server",
+          "size": 20968,
+          "sha256": "2fdf0f9c556ffcd8ca8e5a89377f045a43cb0e33d1587b74a364e4d0aa166283",
+          "git_blob": "1174f4cc344c228d047859b5bbe04c2837cf06f7"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Instances/Matrix.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Instances/Matrix.trace",
+        "size": 287,
+        "sha256": "5e4f5eeae115d7193dd1b718bfc11713d94ee090638c4592e642e3a5e3bc9357",
+        "git_blob": "69b8a834f0bf51cb0bf1ebea0e25f9f6a88bcb8f"
+      }
+    },
+    "CriticalEmbedding.NewBatch01.AnalyticSubmersion": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean",
+        "size": 3887,
+        "sha256": "de30340b5e54b38c9c3e642338200f99bfc60aeb61c2ac16fbf640804e69f2db",
+        "git_blob": "bcce802fe080239dc4efe64d65b2319b5a3ce80c"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean",
+          "size": 82776,
+          "sha256": "bc924a621802349acbdc14360f2fe724b3ce0162d70480f96c547bca48595fc7",
+          "git_blob": "29b5824f9898e29e4a26bcd3e8f4451bd054cbdc"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean.private",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean.private",
+          "size": 284952,
+          "sha256": "1fab4bc9c8ce027a2c2d9b149d7da235cd3e6a7b0b635af2d2218ba3a02970a7",
+          "git_blob": "d3137034fcf1141e5cc8ea53d0c0360885720607"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean.server",
+          "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean.server",
+          "size": 2256,
+          "sha256": "cf0f0353933a99bcf03430d7fb4a2fb1e845602fd3cceea0b2f12967f922cb58",
+          "git_blob": "4634381013687d8494e459655d2312f1a3a68258"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.trace",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.trace",
+        "size": 3772,
+        "sha256": "f3ecb6f3bb52c1712d867d61cbe20936ed675669a1da359e9c58539edc62fcf9",
+        "git_blob": "da3507d5046a3d5232ebf564299ad7e12526a4b8"
+      }
+    },
+    "Mathlib.LinearAlgebra.Projection": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Projection.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/LinearAlgebra/Projection.lean",
+        "size": 36389,
+        "sha256": "675d812122f84821e9d2300527f912a737c855969ff7bea037c6b69837741b8c",
+        "git_blob": "ee8e2da094ad7b150881c52490138a35da4226f2"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Projection.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Projection.olean",
+          "size": 630616,
+          "sha256": "5cea03ec502ccd5aeaf7ede0a4e3c518262056b441d5750c396c161aa7069626",
+          "git_blob": "6297dc6fd586f40d2af40369010c3081a591be3c"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Projection.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Projection.olean.private",
+          "size": 1096344,
+          "sha256": "7806828bd4f1e917c7765db5a22b8b5c603b9def990067abaab84a107ee19e44",
+          "git_blob": "cb9e330727e8a8d5cc70efebd44485f34770634a"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Projection.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Projection.olean.server",
+          "size": 51872,
+          "sha256": "42c3282375fc8f7032be15b51657eda75e6b2dff1388a8f9cb9e92937d5002bf",
+          "git_blob": "90076b743ece53f3ff107c73c3d1ef00e755965d"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Projection.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/LinearAlgebra/Projection.trace",
+        "size": 287,
+        "sha256": "f4ecb7ce093cac8a5f1f992b2b093ca35c5caeb039ca051f9737d604a10b7254",
+        "git_blob": "b44480b7e909baa6652fddcaeaeea7fb8950b5ad"
+      }
+    },
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+        "size": 9804,
+        "sha256": "095c6add6eff9ef813a87d3f3e12d930d8880452cfe16b463609bb9743e8e516",
+        "git_blob": "71e98c3155fb5d88695caa53e59bf526432e74a8"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.olean",
+          "size": 156608,
+          "sha256": "8e81a7ff37c6f9a8ad7decff7e049a2fcb7f65577aeb2c772dd3106283185f92",
+          "git_blob": "9ba27f1e899a6f38acae7650c367e80f5abeedaa"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.olean.private",
+          "size": 141496,
+          "sha256": "8abae4db3b64581bee0d4ddbab837579c053af24c2935c438d535e227fdb6791",
+          "git_blob": "ec371db8d557d1ad78269af9e5db203255d9133d"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.olean.server",
+          "size": 9096,
+          "sha256": "04f3ab5774acdce73f4df6362d6432aec225f0c96191edb930a7e5c1949bea19",
+          "git_blob": "e07ce9cb68cf11e2dc2ad052d577542ab11f3f5e"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.trace",
+        "size": 287,
+        "sha256": "15f337fdea71d18962ad605390ee661c0a1a87123e540fcd03330a6ef33d323d",
+        "git_blob": "ecf63ab2743d1b940483e3a6fb085e66c1fa8a94"
+      }
+    },
+    "Mathlib.Analysis.Calculus.FDeriv.Analytic": {
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/Analytic.lean",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/Analytic.lean",
+        "size": 46773,
+        "sha256": "1b847de647fba9c872cc951d78c0cc149e06a7035f809a6d2dffe7b58155fb82",
+        "git_blob": "1e029c5bc5d71f3daf7507fc455994d9087f8c2c"
+      },
+      "objects": [
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/Analytic.olean",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/Analytic.olean",
+          "size": 677368,
+          "sha256": "564da4a1ef3aff840e1eeead774840f3a750bb59006c18601c24172deefc3f1e",
+          "git_blob": "68e1468e60594dad49a51ede5da84408a9679c17"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/Analytic.olean.private",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/Analytic.olean.private",
+          "size": 2355784,
+          "sha256": "6bea0fccda3abb2d059b164443c1b32b3a46f002a9b87782c0a4e97cad823d68",
+          "git_blob": "cbe9d89a68b4d988b82a2bf2a9b66746841bd254"
+        },
+        {
+          "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/Analytic.olean.server",
+          "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/Analytic.olean.server",
+          "size": 30752,
+          "sha256": "552b19b73f817b49e590720c9935c13fbbe121fea76d301dff5c4e3b8b2d5f29",
+          "git_blob": "436f2fbbe05013b1b98563562765d76fb60a25d3"
+        }
+      ],
+      "producer_trace": {
+        "path": "/workspace/scratch/bba1b095a077/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/Analytic.trace",
+        "realpath": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/FDeriv/Analytic.trace",
+        "size": 287,
+        "sha256": "e44b780c2edc69e56fa9b4950c7f7f402c2e5ad7a9b755987cfbfd4f187dde27",
+        "git_blob": "b02d5dec29e2c5d97bfa6a8dcc2b134108e48bec"
+      }
+    }
+  },
+  "manifest": {
+    "path": "/workspace/scratch/bba1b095a077/repo/lake-manifest.json",
+    "realpath": "/workspace/scratch/bba1b095a077/repo/lake-manifest.json",
+    "size": 3531,
+    "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0"
+  },
+  "toolchain": {
+    "path": "/workspace/scratch/bba1b095a077/repo/lean-toolchain",
+    "realpath": "/workspace/scratch/bba1b095a077/repo/lean-toolchain",
+    "size": 25,
+    "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915"
+  }
+}

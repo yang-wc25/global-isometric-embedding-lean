@@ -299,3 +299,18 @@ finite-dimensional W, which is explicit; X needs only a real normed-space
 structure. This lemma supplies no high point, geometric direction packet,
 ordinary mark or signed opening. At an ordinary reference the zero equation
 must be reanchored there, rather than borrowed from a higher-corank center.
+
+AH37 begins with the actual fixed mixed-stress Riesz pencil and its given
+high-angle covector surjectivity. The published radial-zero lemma restricts
+that same packet to affine angular directions. The original Stress theorem
+on openness of surjectivity with a finite-dimensional target, together with
+the pinned Schur derivative's continuity and pivot openness, chooses one
+high neighborhood before any new anchor is supplied. AH36 applies at every
+anchor in that neighborhood. Its own Schur chain rule then gives the actual
+angular derivative's surjectivity. A separate local pivot neighborhood of
+each anchor combines the published zero/rank identity, rank-nullity on the
+fixed source and the exact Riesz/physical kernel equality. This proves the
+local equivalence with that anchor's physical kernel dimension. It does not
+claim a single lower-rank pivot throughout the whole high neighborhood.
+The same result can be used before the original signed opening selects its
+mark and afterward by the planned same-elected native-family consumer.

@@ -1,0 +1,53 @@
+{
+  "start_utc": "2026-12-05T23:41:30.369236+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "RecenteredSchur/Physical": "7dd902bbb17209a173bac3124445cd191df2bba433afa0b6f691703338b35554"
+  },
+  "fresh_sources": [
+    "RecenteredSchur/Physical"
+  ],
+  "independent_graph_sha256": "7b2ba994a3099b4cec4d776ec161ac7ce8dec7794885f6c86c2a40704ade843a",
+  "project_source_count": 46,
+  "prerequisite_object_count": 45,
+  "query_sha256": "1bde756dff63bf300145cca781c553bf1cdb85b1cde2e41c224135807d1fe7d7",
+  "entries": [
+    {
+      "source": "RecenteredSchur/Physical",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/recentered-mb3f2loe/CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.olean",
+        "CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean"
+      ],
+      "start_utc": "2026-12-05T23:41:30.589790+00:00",
+      "finish_utc": "2026-12-05T23:41:40.431696+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/recentered-mb3f2loe/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T23:41:40.433373+00:00",
+      "finish_utc": "2026-12-05T23:41:43.079760+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "575eccc0093818a046e806359b0eee6f25ff4b2b92c46401d4f01a445460c225"
+    }
+  ],
+  "axioms": {
+    "exists_mixedStress_recentered_schur_neighborhood": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T23:41:43.080667+00:00"
+}

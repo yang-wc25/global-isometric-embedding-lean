@@ -1,0 +1,45 @@
+{
+  "prefix": "/workspace/scratch/bba1b095a077/reuse_notes/ah37-3bzisdof",
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "queued_utc": "2026-12-05T23:35:53.952744+00:00",
+  "acquired_utc": "2026-12-05T23:36:00.213079+00:00",
+  "entries": [
+    {
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/reuse_notes/ah37-3bzisdof/CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.olean",
+        "CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean",
+        "size": 4194,
+        "sha256": "1a9f385dc0bbb053339edd9cb001360d6c9982b67c3f4ae8b6ae33bab0c963bc",
+        "git_blob": "7e7c13caa5a3dd8b15f8a48c57a57ef895d2caaf"
+      },
+      "start_utc": "2026-12-05T23:36:00.531850+00:00",
+      "end_utc": "2026-12-05T23:36:12.912840+00:00",
+      "exit_code": 1,
+      "log": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-Physical.log",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-Physical.log",
+        "size": 417,
+        "sha256": "9e5e23dc6b7ac69f13ba5758718263a213a7f49ffc9a1a8a13f46ddb182aba13",
+        "git_blob": "4598b3af6c19bafc997d57b1c5c81f1d79e4ff01"
+      },
+      "source_unchanged": true,
+      "input_fingerprints_unchanged": true
+    }
+  ],
+  "intake": {
+    "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-input-intake.json",
+    "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/second-input-intake.json",
+    "size": 145561,
+    "sha256": "dbfa52fe8c6193ce0d6b4d7358199b7e1c02eba9c7b1987b3dc7e5f234605e2a",
+    "git_blob": "398595a82212a09190c683870e5869331e1396d5"
+  }
+}

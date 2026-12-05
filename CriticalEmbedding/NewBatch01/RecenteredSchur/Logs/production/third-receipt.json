@@ -1,0 +1,80 @@
+{
+  "prefix": "/workspace/scratch/bba1b095a077/reuse_notes/ah37-crjra8er",
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "queued_utc": "2026-12-05T23:36:33.195495+00:00",
+  "acquired_utc": "2026-12-05T23:40:43.578618+00:00",
+  "entries": [
+    {
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/reuse_notes/ah37-crjra8er/CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.olean",
+        "CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean",
+        "size": 4378,
+        "sha256": "7dd902bbb17209a173bac3124445cd191df2bba433afa0b6f691703338b35554",
+        "git_blob": "d4a1afa25c0f1d35a8651fb790608282e7f7e63a"
+      },
+      "start_utc": "2026-12-05T23:40:43.999038+00:00",
+      "end_utc": "2026-12-05T23:41:00.324212+00:00",
+      "exit_code": 0,
+      "log": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Physical.log",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Physical.log",
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "source_unchanged": true,
+      "object": {
+        "path": "/workspace/scratch/bba1b095a077/reuse_notes/ah37-crjra8er/CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.olean",
+        "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/ah37-crjra8er/CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.olean",
+        "size": 1100536,
+        "sha256": "0a1f8a3c0f6afbd5e407393e10294f9284982c3528ac876c59edf202ad490db1",
+        "git_blob": "d8810af67ebefff67631c4799737885441a13a89"
+      },
+      "input_fingerprints_unchanged": true
+    },
+    {
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "Queries.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production",
+      "source": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/Queries.lean",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/Queries.lean",
+        "size": 270,
+        "sha256": "da9bfa922c84acc8d1d42060bdb9eb7e538587f6eb6c8cb324c4fce9b9b7273d",
+        "git_blob": "39ba8396c3046bf5d8426cd2415267ac93093e82"
+      },
+      "start_utc": "2026-12-05T23:41:00.492917+00:00",
+      "end_utc": "2026-12-05T23:41:03.365873+00:00",
+      "exit_code": 0,
+      "log": {
+        "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Queries.log",
+        "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-Queries.log",
+        "size": 1460,
+        "sha256": "3d1b37257595c24d411e0fe8fce672bbd1df08bc7fbde4256e2a8fc99d296961",
+        "git_blob": "6b431c0882b5e31e0a2daca8b441620408d7fd61"
+      },
+      "source_unchanged": true,
+      "input_fingerprints_unchanged": true
+    }
+  ],
+  "intake": {
+    "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-input-intake.json",
+    "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RecenteredSchur/Logs/production/third-input-intake.json",
+    "size": 145561,
+    "sha256": "621d10d7a25520cea249033fcabf27ddaf2deff1222f623c9eebb362353e5d31",
+    "git_blob": "e41120dbcdf937e6c81bb5166c50a149ce8284e5"
+  }
+}

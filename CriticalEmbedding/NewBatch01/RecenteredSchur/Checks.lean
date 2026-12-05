@@ -1,0 +1,10 @@
+import CriticalEmbedding.NewBatch01.RecenteredSchur.All
+
+set_option pp.deepTerms true
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @exists_mixedStress_recentered_schur_neighborhood
+#print axioms exists_mixedStress_recentered_schur_neighborhood
+
+end CriticalEmbedding.NewBatch01

@@ -1,0 +1,33 @@
+{
+  "scope": "RecenteredSchur",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Physical.lean",
+      "bytes": 4378,
+      "sha256": "7dd902bbb17209a173bac3124445cd191df2bba433afa0b6f691703338b35554",
+      "git_blob": "d4a1afa25c0f1d35a8651fb790608282e7f7e63a",
+      "declarations": [
+        "exists_mixedStress_recentered_schur_neighborhood"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/All.lean",
+      "bytes": 62,
+      "sha256": "c2cf70a2bf089e8150b297b2b6282895a514ae06a9bd87ff83964675d71d7c1f",
+      "git_blob": "757b8132b815e1fa0025143e50622ec52cbcda4d",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RecenteredSchur/Checks.lean",
+      "bytes": 281,
+      "sha256": "3210fd5bcbcddd030c4b8c4d7aba0652578c62b789a13ecea5f85a8dd67d9d5e",
+      "git_blob": "e6bd3462b6b20a99c9ae79445650339af1d21d7b",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}
