@@ -1,0 +1,40 @@
+import CriticalEmbedding.NewBatch04.SphereMatrixToeplitz
+import CriticalEmbedding.CompactParametrix.TensorEuclidean
+
+/-! Continuous rectangular Toeplitz symbols acting on the actual finite-factor Hilbert tensor. -/
+
+noncomputable section
+
+namespace CriticalEmbedding.NewBatch04
+
+open scoped TensorProduct
+open CriticalEmbedding.CompactParametrix
+
+variable {m : ℕ} {I J K : Type*} [Fintype I] [Fintype J] [Fintype K]
+
+private def sphereTensorCoordinates (hm : 0 < m) (A : Type*) [Fintype A] :
+    SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ A ≃L[ℂ] (A → SphereHardySpace hm) :=
+  (tensorEuclideanEquivPiLp ℂ (SphereHardySpace hm) A).toContinuousLinearEquiv.trans
+    (PiLp.continuousLinearEquiv 2 ℂ (fun _ : A => SphereHardySpace hm))
+
+/-- Transport the entrywise rectangular compression to the original Hilbert tensor factors. -/
+def sphereTensorToeplitz (hm : 0 < m) (F : C(ComplexUnitSphere m, Matrix I J ℂ)) :
+    (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ J) →L[ℂ]
+      (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I) :=
+  (sphereTensorCoordinates hm I).symm.toContinuousLinearMap.comp
+    ((sphereMatrixToeplitz hm F).comp (sphereTensorCoordinates hm J).toContinuousLinearMap)
+
+
+variable (hm : 0 < m)
+#synth NormedAddCommGroup (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I)
+#synth IsTopologicalAddGroup (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I)
+#synth Sub ((SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K) →L[ℂ] (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I))
+variable (F : C(ComplexUnitSphere m, Matrix I J ℂ)) (G : C(ComplexUnitSphere m, Matrix J K ℂ)) (P : C(ComplexUnitSphere m, Matrix I K ℂ))
+#check ((sphereTensorToeplitz hm F).comp (sphereTensorToeplitz hm G) - sphereTensorToeplitz hm P :
+  (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K) →L[ℂ] (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I))
+set_option backward.isDefEq.respectTransparency false in
+#check ((sphereTensorToeplitz hm F).comp (sphereTensorToeplitz hm G) - sphereTensorToeplitz hm P :
+  (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K) →L[ℂ] (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I))
+set_option pp.universes true in
+#check @sphereTensorToeplitz
+end CriticalEmbedding.NewBatch04

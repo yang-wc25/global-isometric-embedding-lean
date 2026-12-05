@@ -1,0 +1,34 @@
+[
+  {
+    "prefix": "antipodal-matrix-publish01",
+    "actual_process_exit_code": 0,
+    "final_state": {
+      "phase": "released",
+      "label": "antipodal-matrix-publish01-r1",
+      "parent_sha": "c07e47bcaa459d743976f448033e281dfbf5d911",
+      "end_utc": "2026-12-05T21:49:35.973095+00:00"
+    },
+    "release_instruction_issued": true,
+    "start_utc": "2026-12-05T21:48:14.475872+00:00",
+    "end_utc": "2026-12-05T21:49:36.070371+00:00",
+    "git_operations_performed_by_driver": false,
+    "controller_log": "logs/antipodal-matrix-publish01-controller.log",
+    "controller_log_sha256": "9c03493ac5d3cc7487352ac2704cf1d790d34f25edbfc42a739eaba9e91759b0"
+  },
+  {
+    "prefix": "antipodal-matrix-publish02",
+    "actual_process_exit_code": 0,
+    "final_state": {
+      "phase": "released",
+      "label": "antipodal-matrix-publish02-r1",
+      "parent_sha": "eafd718ad2232e4f1e6f3e673fba1fb820e0d83c",
+      "end_utc": "2026-12-05T21:50:19.656168+00:00"
+    },
+    "release_instruction_issued": true,
+    "start_utc": "2026-12-05T21:49:38.412205+00:00",
+    "end_utc": "2026-12-05T21:50:19.762234+00:00",
+    "git_operations_performed_by_driver": false,
+    "controller_log": "logs/antipodal-matrix-publish02-controller.log",
+    "controller_log_sha256": "0f16cf0dc833ce258dc6a34fc924344ca6009c102a552f6a21f7d7b9618d0005"
+  }
+]

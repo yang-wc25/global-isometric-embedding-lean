@@ -1,0 +1,18 @@
+'CriticalEmbedding.NewBatch04.sphereNeg_measurePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereAntipodalLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereAntipodalLp_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereAntipodalLp_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereAntipodalLp_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereHardyAntipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereHardyAntipodal_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereMatrixToeplitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereMatrixToeplitz_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereMatrixToeplitz_comp_sub_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereTensorToeplitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereTensorToeplitz_comp_sub_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,24 @@
+{
+  "commit": "6045657af4aab039070d9a3a529b09b1295f27f3",
+  "producer": "B03 unique CP23",
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpPullback.lean",
+      "git_blob": "d37e290d198b83c58120c4cc5056cc28cecc57cf",
+      "sha256": "fb23f1b57bc112684ff89ae3740d5124203802fcbfd2e4e5e75636d60a9eabaf",
+      "bytes": 1511,
+      "full_content_readback": true,
+      "local_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean",
+      "git_blob": "22b98428c9602a22a677fa93141674414c0703e9",
+      "sha256": "6d9f5c4cace5ca24a4d040d4f35e4ed995922f4d71c60d17236fe25adc9acef9",
+      "bytes": 3763,
+      "full_content_readback": true,
+      "local_content_matches": true
+    }
+  ],
+  "consumed_theorem": "CriticalEmbedding.CompactParametrix.compMeasurePreserving_holder",
+  "new_generic_producer": false
+}

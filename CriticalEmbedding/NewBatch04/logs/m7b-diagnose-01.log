@@ -1,0 +1,27 @@
+TensorProduct.instNormedAddCommGroup
+SeminormedAddCommGroup.toIsTopologicalAddGroup
+<stdin>:31:0: error: failed to synthesize
+  Sub (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K →L[ℂ] SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+<stdin>:33:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K →L[ℂ] SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I)
+    (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K →L[ℂ] SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I) ?m.73
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+<stdin>:36:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K →L[ℂ] SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I)
+    (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K →L[ℂ] SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I) ?m.73
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+@sphereTensorToeplitz.{u_4,
+    u_5} : {m : ℕ} →
+  {I : Type u_4} →
+    {J : Type u_5} →
+      [inst : Fintype.{u_4} I] →
+        [inst_1 : Fintype.{u_5} J] →
+          (hm : LT.lt.{0} 0 m) →
+            ContinuousMap.{0, max u_5 u_4} (ComplexUnitSphere m) (Matrix.{u_4, u_5, 0} I J ℂ) →
+              ContinuousLinearMap.{0, 0, u_5, u_4} (RingHom.id.{0} ℂ)
+                (TensorProduct.{0, 0, u_5} ℂ (SphereHardySpace hm) (EuclideanSpace.{0, u_5} ℂ J))
+                (TensorProduct.{0, 0, u_4} ℂ (SphereHardySpace hm) (EuclideanSpace.{0, u_4} ℂ I))

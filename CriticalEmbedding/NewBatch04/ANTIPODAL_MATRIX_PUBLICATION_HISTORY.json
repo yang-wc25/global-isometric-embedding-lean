@@ -1,0 +1,16 @@
+[
+  {
+    "label": "antipodal-matrix-publish01-r1",
+    "parent": "c07e47bcaa459d743976f448033e281dfbf5d911",
+    "exit_code": 0,
+    "sources_unchanged": true,
+    "log_sha256": "5abacdd8c603cad4722866de758d8ae0366cf218597c6108675cf9c19c72c3da"
+  },
+  {
+    "label": "antipodal-matrix-publish02-r1",
+    "parent": "eafd718ad2232e4f1e6f3e673fba1fb820e0d83c",
+    "exit_code": 0,
+    "sources_unchanged": true,
+    "log_sha256": "cf28b260ae38296b0233c8238690b4079900d67cb7cf20d3d3f11cac5773cd22"
+  }
+]

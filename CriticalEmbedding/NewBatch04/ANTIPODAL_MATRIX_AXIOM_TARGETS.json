@@ -1,0 +1,14 @@
+[
+  "CriticalEmbedding.NewBatch04.sphereNeg_measurePreserving",
+  "CriticalEmbedding.NewBatch04.sphereAntipodalLp",
+  "CriticalEmbedding.NewBatch04.sphereAntipodalLp_coeFn",
+  "CriticalEmbedding.NewBatch04.sphereAntipodalLp_involutive",
+  "CriticalEmbedding.NewBatch04.sphereAntipodalLp_mem",
+  "CriticalEmbedding.NewBatch04.sphereHardyAntipodal",
+  "CriticalEmbedding.NewBatch04.sphereHardyAntipodal_intertwines",
+  "CriticalEmbedding.NewBatch04.sphereMatrixToeplitz",
+  "CriticalEmbedding.NewBatch04.sphereMatrixToeplitz_apply",
+  "CriticalEmbedding.NewBatch04.sphereMatrixToeplitz_comp_sub_compact",
+  "CriticalEmbedding.NewBatch04.sphereTensorToeplitz",
+  "CriticalEmbedding.NewBatch04.sphereTensorToeplitz_comp_sub_compact"
+]

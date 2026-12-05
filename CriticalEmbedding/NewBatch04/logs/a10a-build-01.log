@@ -1,0 +1,20 @@
+✔ [2896/2897] Built CriticalEmbedding.NewBatch04.SphereAntipodalPullback (4.0s)
+ℹ [2897/2897] Built CriticalEmbedding.NewBatch04.SphereAntipodalPullbackAxioms (1.8s)
+info: CriticalEmbedding/NewBatch04/SphereAntipodalPullbackAxioms.lean:5:0: @CriticalEmbedding.NewBatch04.sphereNeg_measurePreserving : ∀ {m : ℕ} (hm : 0 < m),
+  MeasureTheory.MeasurePreserving (fun u => -u) (CriticalEmbedding.NewBatch04.complexSphereProbability hm)
+    (CriticalEmbedding.NewBatch04.complexSphereProbability hm)
+info: CriticalEmbedding/NewBatch04/SphereAntipodalPullbackAxioms.lean:6:0: @CriticalEmbedding.NewBatch04.sphereAntipodalLp : {m : ℕ} →
+  (hm : 0 < m) →
+    ↥(MeasureTheory.Lp ℂ 2 (CriticalEmbedding.NewBatch04.complexSphereProbability hm)) →ₗᵢ[ℂ]
+      ↥(MeasureTheory.Lp ℂ 2 (CriticalEmbedding.NewBatch04.complexSphereProbability hm))
+info: CriticalEmbedding/NewBatch04/SphereAntipodalPullbackAxioms.lean:7:0: @CriticalEmbedding.NewBatch04.sphereAntipodalLp_coeFn : ∀ {m : ℕ} (hm : 0 < m)
+  (x : ↥(MeasureTheory.Lp ℂ 2 (CriticalEmbedding.NewBatch04.complexSphereProbability hm))),
+  ↑↑((CriticalEmbedding.NewBatch04.sphereAntipodalLp hm) x) =ᵐ[CriticalEmbedding.NewBatch04.complexSphereProbability hm]
+    fun u => ↑↑x (-u)
+info: CriticalEmbedding/NewBatch04/SphereAntipodalPullbackAxioms.lean:8:0: @CriticalEmbedding.NewBatch04.sphereAntipodalLp_involutive : ∀ {m : ℕ} (hm : 0 < m),
+  Function.Involutive ⇑(CriticalEmbedding.NewBatch04.sphereAntipodalLp hm)
+info: CriticalEmbedding/NewBatch04/SphereAntipodalPullbackAxioms.lean:10:0: 'CriticalEmbedding.NewBatch04.sphereNeg_measurePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/SphereAntipodalPullbackAxioms.lean:11:0: 'CriticalEmbedding.NewBatch04.sphereAntipodalLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/SphereAntipodalPullbackAxioms.lean:12:0: 'CriticalEmbedding.NewBatch04.sphereAntipodalLp_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/SphereAntipodalPullbackAxioms.lean:13:0: 'CriticalEmbedding.NewBatch04.sphereAntipodalLp_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2897 jobs).

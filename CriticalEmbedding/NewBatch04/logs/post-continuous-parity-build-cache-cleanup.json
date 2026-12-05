@@ -1,0 +1,10 @@
+{
+  "snapshot": "readback_continuous_f725909",
+  "removed_directory": ".lake/build",
+  "scope": "only completed immutable seventh snapshot generated cache",
+  "files": 1112,
+  "bytes": 130786184,
+  "source_and_evidence_files_unchanged": true,
+  "postpublication_status_before_removal": "passed",
+  "end_utc": "2026-12-05T21:41:04.663360+00:00"
+}

@@ -1,0 +1,14 @@
+import CriticalEmbedding.NewBatch04.AntipodalMatrixAll
+
+#print axioms CriticalEmbedding.NewBatch04.sphereNeg_measurePreserving
+#print axioms CriticalEmbedding.NewBatch04.sphereAntipodalLp
+#print axioms CriticalEmbedding.NewBatch04.sphereAntipodalLp_coeFn
+#print axioms CriticalEmbedding.NewBatch04.sphereAntipodalLp_involutive
+#print axioms CriticalEmbedding.NewBatch04.sphereAntipodalLp_mem
+#print axioms CriticalEmbedding.NewBatch04.sphereHardyAntipodal
+#print axioms CriticalEmbedding.NewBatch04.sphereHardyAntipodal_intertwines
+#print axioms CriticalEmbedding.NewBatch04.sphereMatrixToeplitz
+#print axioms CriticalEmbedding.NewBatch04.sphereMatrixToeplitz_apply
+#print axioms CriticalEmbedding.NewBatch04.sphereMatrixToeplitz_comp_sub_compact
+#print axioms CriticalEmbedding.NewBatch04.sphereTensorToeplitz
+#print axioms CriticalEmbedding.NewBatch04.sphereTensorToeplitz_comp_sub_compact

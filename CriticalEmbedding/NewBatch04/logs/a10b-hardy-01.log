@@ -1,0 +1,35 @@
+CriticalEmbedding/NewBatch04/SphereHardyAntipodal.lean:53:72: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiniteDimensional ℂ ↥(HardySpace m)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch04/SphereHardyAntipodal.lean:54:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiniteDimensional ℂ ↥(HardySpace m)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch04/SphereHardyAntipodal.lean:70:33: error: Application type mismatch: The argument
+  z
+has type
+  ℂ
+but is expected to have type
+  ?m.379 a
+in the application
+  lp.single_smul 2 a s z
+CriticalEmbedding/NewBatch04/SphereHardyAntipodal.lean:71:4: error: 'change' tactic failed, pattern
+  (sphereAntipodalLp hm) ↑(U.symm (lp.single 2 a z)) = ↑(U.symm ((hardyDegreeInvolution m) (lp.single 2 a z)))
+is not definitionally equal to target
+  (L ∘SL lp.singleContinuousLinearMap ℂ (fun x => ℂ) 2 a) z = (R ∘SL lp.singleContinuousLinearMap ℂ (fun x => ℂ) 2 a) z
+CriticalEmbedding/NewBatch04/SphereHardyAntipodal.lean:77:2: error: Type mismatch
+  congrArg (fun B => B x) h
+has type
+  L x = R x
+but is expected to have type
+  (sphereAntipodalLp hm) ↑((sphereHardyCoefficientUnitary hm).symm x) =
+    ↑((sphereHardyCoefficientUnitary hm).symm ((hardyDegreeInvolution m) x))
+CriticalEmbedding/NewBatch04/SphereHardyAntipodal.lean:100:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (↥(Lp ℂ 2 (complexSphereProbability hm))) ((sphereAntipodalLp hm) ↑v)
+    ↑((sphereHardyCoefficientUnitary hm).symm ((hardyDegreeInvolution m) ((sphereHardyCoefficientUnitary hm) v)))
+but is expected to have type
+  @Eq ↥(Lp ℂ 2 (complexSphereProbability hm)) ↑((sphereHardyAntipodal hm) v)
+    ↑((sphereHardyCoefficientUnitary hm).symm ((hardyDegreeInvolution m) ((sphereHardyCoefficientUnitary hm) v)))

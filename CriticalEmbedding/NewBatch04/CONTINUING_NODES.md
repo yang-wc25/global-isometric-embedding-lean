@@ -58,3 +58,19 @@ A10c's three Toeplitz covariance targets are deferred pending fixed CP23 publica
 ## Verification update after the registration snapshots
 
 The earlier paragraphs record the states at their respective preimplementation registrations. At 21:23:17 UTC on 2026-12-05, the eight-source ContinuousParityAll build and the exact thirty-two-name native query both completed with exit 0 (3203 jobs and standard axioms only). The sixth immutable postpublication check has also passed its 1733-file build and exact 289-name query. The new A10/M7 production remains excluded from this thirty-two-name scope; its plans and ownership were registered separately at 7445550202.
+
+## K10 actual exterior symbol, before implementation
+
+At fresh f7259096 and 418 comments through 7445751160, both proposed production files were absent and the root/original reviewer had read SPHERE_KOSZUL_SYMBOL_PLAN.md in full. K10a SphereTensorToeplitzCoordinates.lean has one public tensor-coordinate formula, consuming M7 and CP15. K10b SphereKoszulSymbol.lean has the actual continuous exterior matrix G(z)=sum_j(z_j W_j*+conj(z_j)W_j) and the exact same-unitary tensor intertwining with hilbertKoszulDirac. Both are owned by the original reuse_bridge agent and use legacy plain imports. This three-name scope excludes the original stable polar family, generic Clifford/unitary or Fredholm/index production, CP23, and A10c. It is separate from the twelve-name A10/M7 packet.
+
+## M8 concrete identity and specified inverse, before implementation
+
+Before SphereToeplitzIdentity.lean and SphereToeplitzParametrix.lean existed, the root and original reviewer read SPHERE_TOEPLITZ_PARAMETRIX_PLAN.md and the immutable original FredholmParametrix source. M8a has two constant-identity compression theorems, derived from the existing empty holomorphic word and the exact M7 coordinate model. M8b has two theorems giving both compact errors for the specified inverse symbol G, and one actual Hilbert-tensor IsFredholm theorem by the original producer. Both pointwise identities GF=I and FG=I are explicit local symbol hypotheses; no particular inverse or polar family is assumed constructed. The original proof agent owns these two plain-import files and their five names. They are excluded from the A10/M7 twelve-name packet.
+
+## Published CP23 releases the existing A10c specialization
+
+CP23 is immutable at 6045657af4aab039070d9a3a529b09b1295f27f3; CP23_REUSE.json binds the two full fixed readbacks. ANTIPODAL_COVARIANCE_RELEASE.md releases the original C signatures only after that publication. The root owns SphereAntipodalToeplitz.lean and its three exact multiplier/projection/compression covariance theorems; the original independent reviewer checks them. No generic producer is duplicated. Its source did not exist at release, and it remains excluded from the separately verified twelve-name A10/M7 packet. Fresh intake is 8baf34cc, 1202 foreign blobs and 700 unchanged published owned paths; the B01 repair does not enter this dependency closure.
+
+## Verification update for the twelve-name A10/M7 packet
+
+At 21:41:50 UTC on 2026-12-05, all four-source combined checks had actually exited 0: 3176 Lake jobs and twelve exact native results, with 41/42 input hashes unchanged. The seventh immutable 1899-file cold reproduction and 321-name query had also passed. ANTIPODAL_MATRIX_MANIFEST.json binds these actual receipts. Earlier registration paragraphs describe their historical state and are not current failure reports. K10, M8 and A10c source/query/receipt paths remain excluded from the twelve-name packet even when their individual work advances.

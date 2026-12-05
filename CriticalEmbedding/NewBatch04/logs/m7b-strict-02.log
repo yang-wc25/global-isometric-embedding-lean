@@ -1,0 +1,4 @@
+CriticalEmbedding/NewBatch04/SphereTensorToeplitz.lean:27:0: error: Definition `_private.CriticalEmbedding.NewBatch04.SphereTensorToeplitz.0.CriticalEmbedding.NewBatch04.sphereTensorMapSub` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+CriticalEmbedding/NewBatch04/SphereTensorToeplitz.lean:35:17: error: Definition `_private.CriticalEmbedding.NewBatch04.SphereTensorToeplitz.0.CriticalEmbedding.NewBatch04.sphereTensorMapSub` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.

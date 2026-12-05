@@ -1,0 +1,13 @@
+module
+
+public import CriticalEmbedding.NewBatch04.SphereAntipodalPullback
+
+#check @CriticalEmbedding.NewBatch04.sphereNeg_measurePreserving
+#check @CriticalEmbedding.NewBatch04.sphereAntipodalLp
+#check @CriticalEmbedding.NewBatch04.sphereAntipodalLp_coeFn
+#check @CriticalEmbedding.NewBatch04.sphereAntipodalLp_involutive
+
+#print axioms CriticalEmbedding.NewBatch04.sphereNeg_measurePreserving
+#print axioms CriticalEmbedding.NewBatch04.sphereAntipodalLp
+#print axioms CriticalEmbedding.NewBatch04.sphereAntipodalLp_coeFn
+#print axioms CriticalEmbedding.NewBatch04.sphereAntipodalLp_involutive

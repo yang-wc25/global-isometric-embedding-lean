@@ -1,0 +1,12 @@
+{
+  "commit": "f7259096ee141996594fd06b59638a3c67a1639f",
+  "path": "CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean",
+  "git_blob": "a23e50f57e9dcadbad73e528a900025e5de3dd5a",
+  "sha256": "0483e344c7961896edeb7afff856fd4daa87ec8d0dc92459cdd6a602d5490d6b",
+  "bytes": 8328,
+  "complete_utf8_readback": true,
+  "local_content_matches": true,
+  "producer": "original window 6",
+  "consumed_theorem": "CriticalEmbedding.SignedPencils.P02.fredholm_of_compact_parametrix",
+  "generic_producer_reimplemented": false
+}

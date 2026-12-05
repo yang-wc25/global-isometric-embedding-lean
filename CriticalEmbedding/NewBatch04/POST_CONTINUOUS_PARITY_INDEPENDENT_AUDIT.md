@@ -1,0 +1,14 @@
+# Independent postpublication audit of the seventh packet
+
+The seventh commit is `f7259096ee141996594fd06b59638a3c67a1639f`, with expected parent `af9f54d0abf6e2ab50731e6732bcd35d55bf808b`. I obtained a separate GitHub comparison of the two commits. It reported one commit ahead, zero behind, and exactly the 134 B04 paths in the final payload. These comprise 131 additions and updates to README, BUILD_STATUS and DEPENDENCIES. A fresh comparison found main at the published commit at the time of that read. I fetched the publication metadata, control and build histories, source-sync record and terminal gate receipt at the fixed commit. Each remote file matched its local bytes and Git blob.
+
+The frozen 127 files and seven publication evidence files total 1,420,935 UTF-8 bytes. Their serialized payload has SHA-256 `01b2b9a31e3a2f4bcefaad176d56deae78a04149f2955462b3e8f64ecd34f780`. All 134 files match the fixed downloaded changes and corresponding cumulative owned file contents by bytes, SHA-256 and Git blob. The expected-parent Lake gate used the seven group targets and project root, completed 3280 jobs in 2.271 seconds, and exited zero. It tracked 75 project inputs and has raw SHA-256 `46df9bd5ff36a5610ecd04f4ecdc95479c8262c6f329c2f541c7d551c353b69d`. The single publication controller exited zero in the released state.
+
+The independent-commit snapshot contains 1199 upstream files and 700 cumulative B04 files, a total of 1899. I checked all original SHA-256 and Git blob IDs before and after the postpublication run. Its local build directory was absent on materialization. The additional query `PostContinuousParityAxioms.lean` has SHA-256 `a7d40c27c50e7650d3e80bfefeb3bd08f1e0b5631992946cc7b7ccc05fd122e6` and lies outside the published snapshot manifest. Its seven plain imports and the ordered 289 plus 32 targets give 321 distinct queries read from the fixed files.
+
+| Fixed-commit check | Exit | Tracked files | Actual result | Raw log SHA-256 |
+|---|---:|---:|---|---|
+| `post-continuous-parity-build` | 0 | 75 | 3280 Lake jobs in 213.783 s | `f64ceaeb9fc917e7c50a5b03a9a54bf495f81ce9f3589034f4a9fae4715a4d46` |
+| `post-continuous-parity-axioms` | 0 | 74 | 321 fresh outputs in 3.549 s | `832bfc11bfb5a3feb94337e3c9b34489d94e5cbfd5a1c933decf7579aae341e2` |
+
+I verified each command's snapshot directory, fixed commit, actual exit, unchanged tracked source hashes and raw output hash. The recorded 360-second timeout and unchanged runner SHA-256 `8fc197ea5936ae727497de03ab29e1bf411f19bb8d7177c39abc433d97df6213` match both receipts. Every expected name occurs once in order. Of these declarations, 315 use the three standard axioms, three use only `propext`, two use `propext` and `Quot.sound`, and one uses no axioms. The fixed cumulative checks cover the scalar continuous-symbol compact defect and the two parity actions. The later antipodal and rectangular matrix leaves and the global embedding theorem remain outside this packet.

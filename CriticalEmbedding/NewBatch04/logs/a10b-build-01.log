@@ -1,0 +1,20 @@
+✔ [3149/3150] Built CriticalEmbedding.NewBatch04.SphereHardyAntipodal (3.8s)
+ℹ [3150/3150] Built CriticalEmbedding.NewBatch04.SphereHardyAntipodalAxioms (1.6s)
+info: CriticalEmbedding/NewBatch04/SphereHardyAntipodalAxioms.lean:5:0: @CriticalEmbedding.NewBatch04.sphereAntipodalLp_mem : ∀ {m : ℕ} (hm : 0 < m)
+  (v : CriticalEmbedding.NewBatch04.SphereHardySpace hm),
+  (CriticalEmbedding.NewBatch04.sphereAntipodalLp hm) ↑v ∈ CriticalEmbedding.NewBatch04.sphereHardySubmodule hm
+info: CriticalEmbedding/NewBatch04/SphereHardyAntipodalAxioms.lean:6:0: @CriticalEmbedding.NewBatch04.sphereHardyAntipodal : {m : ℕ} →
+  (hm : 0 < m) →
+    CriticalEmbedding.NewBatch04.SphereHardySpace hm →ₗᵢ[ℂ] CriticalEmbedding.NewBatch04.SphereHardySpace hm
+info: CriticalEmbedding/NewBatch04/SphereHardyAntipodalAxioms.lean:7:0: @CriticalEmbedding.NewBatch04.sphereHardyAntipodal_intertwines : ∀ {m : ℕ} (hm : 0 < m)
+  (v : CriticalEmbedding.NewBatch04.SphereHardySpace hm),
+  (CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary hm)
+      ((CriticalEmbedding.NewBatch04.sphereHardyAntipodal hm) v) =
+    (CriticalEmbedding.NewBatch04.hardyDegreeInvolution m)
+      ((CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary hm) v)
+info: CriticalEmbedding/NewBatch04/SphereHardyAntipodalAxioms.lean:9:0: 'CriticalEmbedding.NewBatch04.sphereAntipodalLp_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/SphereHardyAntipodalAxioms.lean:10:0: 'CriticalEmbedding.NewBatch04.sphereHardyAntipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/SphereHardyAntipodalAxioms.lean:11:0: 'CriticalEmbedding.NewBatch04.sphereHardyAntipodal_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3150 jobs).

@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch04.SphereTensorToeplitz
+
+#print axioms CriticalEmbedding.NewBatch04.sphereTensorToeplitz
+#print axioms CriticalEmbedding.NewBatch04.sphereTensorToeplitz_comp_sub_compact

@@ -1,0 +1,17 @@
+@CriticalEmbedding.NewBatch04.sphereAntipodalLp_mem : ∀ {m : ℕ} (hm : 0 < m)
+  (v : CriticalEmbedding.NewBatch04.SphereHardySpace hm),
+  (CriticalEmbedding.NewBatch04.sphereAntipodalLp hm) ↑v ∈ CriticalEmbedding.NewBatch04.sphereHardySubmodule hm
+@CriticalEmbedding.NewBatch04.sphereHardyAntipodal : {m : ℕ} →
+  (hm : 0 < m) →
+    CriticalEmbedding.NewBatch04.SphereHardySpace hm →ₗᵢ[ℂ] CriticalEmbedding.NewBatch04.SphereHardySpace hm
+@CriticalEmbedding.NewBatch04.sphereHardyAntipodal_intertwines : ∀ {m : ℕ} (hm : 0 < m)
+  (v : CriticalEmbedding.NewBatch04.SphereHardySpace hm),
+  (CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary hm)
+      ((CriticalEmbedding.NewBatch04.sphereHardyAntipodal hm) v) =
+    (CriticalEmbedding.NewBatch04.hardyDegreeInvolution m)
+      ((CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary hm) v)
+'CriticalEmbedding.NewBatch04.sphereAntipodalLp_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereHardyAntipodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereHardyAntipodal_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

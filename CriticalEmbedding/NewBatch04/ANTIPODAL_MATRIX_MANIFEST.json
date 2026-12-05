@@ -1,0 +1,76 @@
+{
+  "preceding_commit": "f7259096ee141996594fd06b59638a3c67a1639f",
+  "production_modules": 4,
+  "public_declarations": 12,
+  "prior_public_declarations": 321,
+  "cumulative_public_declarations_after_this_packet": 333,
+  "sources": [
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereAntipodalPullback.lean",
+      "sha256": "97098f34a2b76ea2084b4529da430f6980e615ae674ca144fd138502df0a5729",
+      "public_declarations": 4,
+      "target_file": "SPHERE_ANTIPODAL_PULLBACK_AXIOM_TARGETS.json",
+      "strict_receipt": "logs/a10a-pullback-01.json",
+      "lake_receipt": "logs/a10a-build-01.json",
+      "native_receipt": "logs/a10a-axioms-01.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereHardyAntipodal.lean",
+      "sha256": "10ee907996c7f089e21d8d0cdd4a79c61c2ef7e11112d37d07b0ee49a52f41f0",
+      "public_declarations": 3,
+      "target_file": "SPHERE_HARDY_ANTIPODAL_AXIOM_TARGETS.json",
+      "strict_receipt": "logs/a10b-hardy-02.json",
+      "lake_receipt": "logs/a10b-build-01.json",
+      "native_receipt": "logs/a10b-axioms-01.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereMatrixToeplitz.lean",
+      "sha256": "34bc08be70eb08db456f0a54b9561c52a13585e101cdceda3096c12ba728521b",
+      "public_declarations": 3,
+      "target_file": "SPHERE_MATRIX_TOEPLITZ_AXIOM_TARGETS.json",
+      "strict_receipt": "logs/m7a-strict-02.json",
+      "lake_receipt": "logs/m7a-build-02.json",
+      "native_receipt": "logs/m7a-axioms-02.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereTensorToeplitz.lean",
+      "sha256": "5aa38a1066a958bdc6f3cd809684b89d8dd8fea99ffa934e233908fd2538f30d",
+      "public_declarations": 2,
+      "target_file": "SPHERE_TENSOR_TOEPLITZ_AXIOM_TARGETS.json",
+      "strict_receipt": "logs/m7b-strict-03.json",
+      "lake_receipt": "logs/m7b-build-03.json",
+      "native_receipt": "logs/m7b-axioms-03.json"
+    }
+  ],
+  "public_target_file": "ANTIPODAL_MATRIX_AXIOM_TARGETS.json",
+  "combined_validation_status": "passed",
+  "combined_build_receipt": "logs/antipodal-matrix-build01.json",
+  "combined_axioms_receipt": "logs/antipodal-matrix-axioms01.json",
+  "combined_exact_targets": 12,
+  "only_standard_axioms": true,
+  "postpublication_previous_packet": "READBACK_CONTINUOUS_PARITY.json",
+  "sphere_dimension_premise": "0 < m",
+  "actual_antipodal_pullback": true,
+  "hardy_invariance_produced_internally": true,
+  "same_coefficient_unitary_intertwining": true,
+  "matrix_indices_empty_allowed": true,
+  "matrix_symbol_order": "F z * G z, with G applied first",
+  "matrix_product_model": "ordinary finite product with its existing norm",
+  "tensor_model": "same actual Hilbert tensor through CP15 isometry then PiLp continuous equivalence",
+  "failed_attempts_retained": [
+    "a10b-hardy-01",
+    "m7a-strict-01",
+    "m7b-strict-01",
+    "m7b-diagnose-01",
+    "m7b-strict-02"
+  ],
+  "excluded_production": [
+    "SphereAntipodalToeplitz",
+    "SphereTensorToeplitzCoordinates",
+    "SphereKoszulSymbol",
+    "SphereToeplitzIdentity",
+    "SphereToeplitzParametrix",
+    "equivariant Fredholm index and real pencil"
+  ],
+  "main_theorem_proved": false
+}

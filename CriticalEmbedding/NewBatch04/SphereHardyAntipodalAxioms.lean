@@ -1,0 +1,11 @@
+module
+
+public import CriticalEmbedding.NewBatch04.SphereHardyAntipodal
+
+#check @CriticalEmbedding.NewBatch04.sphereAntipodalLp_mem
+#check @CriticalEmbedding.NewBatch04.sphereHardyAntipodal
+#check @CriticalEmbedding.NewBatch04.sphereHardyAntipodal_intertwines
+
+#print axioms CriticalEmbedding.NewBatch04.sphereAntipodalLp_mem
+#print axioms CriticalEmbedding.NewBatch04.sphereHardyAntipodal
+#print axioms CriticalEmbedding.NewBatch04.sphereHardyAntipodal_intertwines

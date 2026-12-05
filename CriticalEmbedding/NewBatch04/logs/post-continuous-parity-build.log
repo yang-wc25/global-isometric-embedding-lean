@@ -1,0 +1,121 @@
+✔ [2495/2517] Built CriticalEmbedding.NewBatch04.L2Operators (1.9s)
+✔ [2513/2518] Built CriticalEmbedding.NewBatch04.WeightBounds (1.2s)
+✔ [2514/2519] Built CriticalEmbedding.NewBatch04.HardyModel (2.8s)
+✔ [2516/2520] Built CriticalEmbedding.NewBatch04.CompactDiagonal (2.2s)
+✔ [2517/2521] Built CriticalEmbedding.NewBatch04.CompactDegree (1.5s)
+✔ [2518/2522] Built CriticalEmbedding.NewBatch04.Commutator (3.8s)
+✔ [2519/2522] Built CriticalEmbedding.NewBatch04.SphereRelation (2.3s)
+ℹ [2520/2523] Built CriticalEmbedding.NewBatch04.Checks (2.5s)
+info: CriticalEmbedding/NewBatch04/Checks.lean:72:0: @hardyCommutator_factorization : ∀ {m : ℕ} (j l : Fin m) (hm : 0 < m),
+  hardyCommutator j l = hardyCommutatorFactor j l ∘SL degreeReciprocal m hm
+info: CriticalEmbedding/NewBatch04/Checks.lean:73:0: @isCompactOperator_hardyCommutator : ∀ {m : ℕ} (j l : Fin m), IsCompactOperator ⇑(hardyCommutator j l)
+info: CriticalEmbedding/NewBatch04/Checks.lean:74:0: @hardyCommutator_constant : ∀ {m : ℕ} (j l : Fin m) (z : ℂ),
+  (hardyCommutator j l) (lp.single 2 0 z) = if j = l then lp.single 2 0 ((↑m)⁻¹ * z) else 0
+info: CriticalEmbedding/NewBatch04/Checks.lean:75:0: CriticalEmbedding.NewBatch04.hardyCommutator_fin_one :
+  hardyCommutator 0 0 = lp.singleContinuousLinearMap ℂ (fun x => ℂ) 2 0 ∘SL lp.evalCLM ℂ (fun x => ℂ) 2 0
+info: CriticalEmbedding/NewBatch04/Checks.lean:77:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_scaled_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:78:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:79:0: 'CriticalEmbedding.NewBatch04.isCompactOperator_hardyCommutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:80:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:81:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_fin_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2521/2525] Built CriticalEmbedding.NewBatch04.HardyWords (2.5s)
+✔ [2522/2525] Built CriticalEmbedding.NewBatch04.MatrixBlocks (1.6s)
+ℹ [2523/2525] Built CriticalEmbedding.NewBatch04.H5Audit (3.3s)
+info: CriticalEmbedding/NewBatch04/H5Audit.lean:92:0: 'CriticalEmbedding.NewBatch04.matrixSymbolValue_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/H5Audit.lean:93:0: 'CriticalEmbedding.NewBatch04.normalMonomial_sphere_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/H5Audit.lean:94:0: 'CriticalEmbedding.NewBatch04.disk_hol_anti_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/H5Audit.lean:95:0: 'CriticalEmbedding.NewBatch04.disk_anti_hol_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2524/2528] Built CriticalEmbedding.NewBatch04.All (1.5s)
+⚠ [2525/2530] Built CriticalEmbedding.SignedPencils.P02.CompactCommutators (2.4s)
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Analysis.Normed.Operator.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:110:0: 'CriticalEmbedding.SignedPencils.P02.CompactCommutes.mul_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:111:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_list_prod_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:112:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:113:0: 'CriticalEmbedding.SignedPencils.P02.compact_multiplicative_defect_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2526/2530] Built CriticalEmbedding.NewBatch04.CompactCongruence (2.3s)
+warning: CriticalEmbedding/NewBatch04/CompactCongruence.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch04/CompactCongruence.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch04/CompactCongruence.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2527/2530] Built CriticalEmbedding.NewBatch04.MonomialToeplitz (3.2s)
+✔ [2528/2530] Built CriticalEmbedding.NewBatch04.MatrixPolynomial (3.7s)
+✔ [2529/2556] Built CriticalEmbedding.NewBatch04.H5All (1.7s)
+✔ [2555/2570] Built CriticalEmbedding.NewBatch04.ExteriorNumber (2.3s)
+✔ [2564/2572] Built CriticalEmbedding.NewBatch04.DegreeProjections (3.1s)
+✔ [2568/2572] Built CriticalEmbedding.NewBatch04.HardyNormalization (1.9s)
+✔ [2569/2572] Built CriticalEmbedding.NewBatch04.PolynomialKoszul (2.1s)
+✔ [2570/2572] Built CriticalEmbedding.NewBatch04.PolynomialHardy (1.0s)
+✔ [2571/2591] Built CriticalEmbedding.NewBatch04.ContinuationAll (2.4s)
+✔ [2587/2591] Built CriticalEmbedding.NewBatch04.HomogeneousKoszul (1.9s)
+✔ [2589/2591] Built CriticalEmbedding.NewBatch04.DegreeCompletion (1.8s)
+✔ [2590/2679] Built CriticalEmbedding.NewBatch04.PolynomialHardyTensor (2.1s)
+✔ [2950/2953] Built CriticalEmbedding.NewBatch04.SphereGaussianMoments (1.8s)
+✔ [2951/2954] Built CriticalEmbedding.NewBatch04.ComplexAmbientHaar (1.8s)
+✔ [2952/2957] Built CriticalEmbedding.NewBatch04.BridgeAll (1.5s)
+✔ [2956/2968] Built CriticalEmbedding.NewBatch04.RadialGaussianMoments (1.8s)
+✔ [2963/2971] Built CriticalEmbedding.NewBatch04.SphereMonomialMoments (2.4s)
+✔ [2965/2976] Built CriticalEmbedding.NewBatch04.M2All (1.5s)
+✔ [2971/2977] Built CriticalEmbedding.NewBatch04.SphereRotations (2.2s)
+✔ [2975/2977] Built CriticalEmbedding.NewBatch04.NormalizedKoszulAlgebra (2.1s)
+✔ [2976/2995] Built CriticalEmbedding.NewBatch04.SphereMonomialOrthogonality (2.3s)
+✔ [2992/2995] Built CriticalEmbedding.CompactParametrix.ExteriorHilbert (1.9s)
+✔ [2993/2995] Built CriticalEmbedding.CompactParametrix.ExteriorMatrix (3.0s)
+✔ [2994/3068] Built CriticalEmbedding.CompactParametrix.ExteriorAdjoint (2.0s)
+✔ [3192/3201] Built CriticalEmbedding.CompactParametrix.TensorEuclidean (2.7s)
+✔ [3193/3201] Built CriticalEmbedding.NewBatch04.PolynomialSphereEvaluation (2.1s)
+✔ [3194/3201] Built CriticalEmbedding.NewBatch04.HilbertKoszul (4.7s)
+✔ [3196/3201] Built CriticalEmbedding.NewBatch04.SphereKoszulAll (1.4s)
+✔ [3198/3206] Built CriticalEmbedding.NewBatch04.PolynomialSphereGram (2.3s)
+✔ [3199/3206] Built CriticalEmbedding.NewBatch04.SphereHardyUnitary (2.8s)
+✔ [3201/3207] Built CriticalEmbedding.NewBatch04.PolynomialSphereAll (1.4s)
+✔ [3202/3210] Built CriticalEmbedding.NewBatch04.SphereMultipliers (3.0s)
+✔ [3203/3210] Built CriticalEmbedding.NewBatch04.KoszulSquare (6.6s)
+✔ [3204/3210] Built CriticalEmbedding.NewBatch04.SphereToeplitz (4.1s)
+✔ [3205/3211] Built CriticalEmbedding.CompactParametrix.TensorCompact (3.6s)
+✔ [3206/3212] Built CriticalEmbedding.NewBatch04.SphereCoordinateShift (2.6s)
+✔ [3207/3212] Built CriticalEmbedding.NewBatch04.KoszulCompact (3.5s)
+✔ [3208/3213] Built CriticalEmbedding.NewBatch04.HomotopyWeights (1.7s)
+✔ [3209/3213] Built CriticalEmbedding.NewBatch04.SphereToeplitzAll (1.4s)
+✔ [3210/3214] Built CriticalEmbedding.NewBatch04.HardyDerivative (2.8s)
+✔ [3211/3214] Built CriticalEmbedding.NewBatch04.HilbertVacuum (2.2s)
+✔ [3212/3215] Built CriticalEmbedding.NewBatch04.ToeplitzKoszulAll (1.4s)
+✔ [3213/3215] Built CriticalEmbedding.NewBatch04.KoszulEnergy (5.4s)
+✔ [3214/3219] Built CriticalEmbedding.NewBatch04.KernelCoordinates (2.8s)
+✔ [3215/3219] Built CriticalEmbedding.CompactParametrix.SquareZeroHilbert (2.5s)
+✔ [3216/3219] Built CriticalEmbedding.NewBatch04.SphereCoordinateDensity (1.9s)
+✔ [3217/3220] Built CriticalEmbedding.NewBatch04.HilbertHarmonicKernel (3.9s)
+✔ [3218/3220] Built CriticalEmbedding.NewBatch04.HarmonicDensityAll (1.6s)
+✔ [3219/3223] Built CriticalEmbedding.NewBatch04.SphereCoordinateWords (2.8s)
+✔ [3220/3223] Built CriticalEmbedding.CompactParametrix.LpMultiplierAdjoint (2.3s)
+✔ [3221/3223] Built CriticalEmbedding.NewBatch04.SphereNormalSymbolSpan (2.1s)
+✔ [3222/3226] Built CriticalEmbedding.NewBatch04.SphereNormalSymbols (4.8s)
+✔ [3223/3227] Built CriticalEmbedding.CompactParametrix.ExteriorScalar (1.5s)
+✔ [3224/3227] Built CriticalEmbedding.NewBatch04.HardyDegreeInvolution (2.5s)
+✔ [3225/3228] Built CriticalEmbedding.NewBatch04.HilbertKoszulParity (4.8s)
+✔ [3226/3230] Built CriticalEmbedding.NewBatch04.HilbertKoszulJointInvolution (13s)
+✔ [3227/3230] Built CriticalEmbedding.NewBatch04.SphereNormalSymbolCompact (10s)
+⚠ [3228/3231] Built CriticalEmbedding.NewBatch04.SphereContinuousSymbolCompact (4.0s)
+warning: CriticalEmbedding/NewBatch04/SphereContinuousSymbolCompact.lean: imports `Mathlib.Topology.Sequences` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3230/3280] Built CriticalEmbedding.NewBatch04.ContinuousParityAll (1.9s)
+⚠ [3247/3280] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3278/3280] Built CriticalEmbedding.Foundations.Target (2.4s)
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3279/3280] Built CriticalEmbedding (1.9s)
+Build completed successfully (3280 jobs).

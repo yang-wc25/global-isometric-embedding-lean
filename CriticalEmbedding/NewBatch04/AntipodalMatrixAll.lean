@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch04.SphereAntipodalPullback
+import CriticalEmbedding.NewBatch04.SphereHardyAntipodal
+import CriticalEmbedding.NewBatch04.SphereMatrixToeplitz
+import CriticalEmbedding.NewBatch04.SphereTensorToeplitz

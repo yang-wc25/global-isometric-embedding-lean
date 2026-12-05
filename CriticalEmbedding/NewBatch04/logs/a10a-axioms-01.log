@@ -1,0 +1,17 @@
+@CriticalEmbedding.NewBatch04.sphereNeg_measurePreserving : ∀ {m : ℕ} (hm : 0 < m),
+  MeasureTheory.MeasurePreserving (fun u => -u) (CriticalEmbedding.NewBatch04.complexSphereProbability hm)
+    (CriticalEmbedding.NewBatch04.complexSphereProbability hm)
+@CriticalEmbedding.NewBatch04.sphereAntipodalLp : {m : ℕ} →
+  (hm : 0 < m) →
+    ↥(MeasureTheory.Lp ℂ 2 (CriticalEmbedding.NewBatch04.complexSphereProbability hm)) →ₗᵢ[ℂ]
+      ↥(MeasureTheory.Lp ℂ 2 (CriticalEmbedding.NewBatch04.complexSphereProbability hm))
+@CriticalEmbedding.NewBatch04.sphereAntipodalLp_coeFn : ∀ {m : ℕ} (hm : 0 < m)
+  (x : ↥(MeasureTheory.Lp ℂ 2 (CriticalEmbedding.NewBatch04.complexSphereProbability hm))),
+  ↑↑((CriticalEmbedding.NewBatch04.sphereAntipodalLp hm) x) =ᵐ[CriticalEmbedding.NewBatch04.complexSphereProbability hm]
+    fun u => ↑↑x (-u)
+@CriticalEmbedding.NewBatch04.sphereAntipodalLp_involutive : ∀ {m : ℕ} (hm : 0 < m),
+  Function.Involutive ⇑(CriticalEmbedding.NewBatch04.sphereAntipodalLp hm)
+'CriticalEmbedding.NewBatch04.sphereNeg_measurePreserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereAntipodalLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereAntipodalLp_coeFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereAntipodalLp_involutive' depends on axioms: [propext, Classical.choice, Quot.sound]

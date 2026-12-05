@@ -1,0 +1,15 @@
+CriticalEmbedding/NewBatch04/SphereTensorToeplitz.lean:31:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K →L[ℂ] SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I)
+    (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K →L[ℂ] SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I) ?m.88
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch04/SphereTensorToeplitz.lean:40:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K →L[ℂ] SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I)
+    (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K →L[ℂ] SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I) ?m.263
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch04/SphereTensorToeplitz.lean:53:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K →L[ℂ] SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I)
+    (SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ K →L[ℂ] SphereHardySpace hm ⊗[ℂ] EuclideanSpace ℂ I) ?m.454
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

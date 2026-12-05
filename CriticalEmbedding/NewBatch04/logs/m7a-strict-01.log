@@ -1,0 +1,7 @@
+CriticalEmbedding/NewBatch04/SphereMatrixToeplitz.lean:49:10: error: Function expected at
+  Matrix.mul_apply
+but this term has type
+  (?m.199 * ?m.200) ?m.201 ?m.202 = ∑ j, ?m.199 ?m.201 j * ?m.200 j ?m.202
+
+Note: Expected a function because this term is being applied to the argument
+  i

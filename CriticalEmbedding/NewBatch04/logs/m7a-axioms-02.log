@@ -1,0 +1,5 @@
+'CriticalEmbedding.NewBatch04.sphereMatrixToeplitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereMatrixToeplitz_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereMatrixToeplitz_comp_sub_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
