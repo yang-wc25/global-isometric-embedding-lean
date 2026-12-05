@@ -420,3 +420,36 @@ B04's remaining actual sphere/Hardy identification; the derivative-order
 and signed-pencil audits preserve the original owners and add no Lean
 claim. The main embedding theorem remains open. Complete immutable source
 readback and actual reconstruction are separate subsequent gates.
+
+## CP23 immutable readback and reconstruction
+
+Source commit 6045657af4aab039070d9a3a529b09b1295f27f3 has exactly 36 allowlisted file changes,
+all verified by full UTF-8, SHA-256 and Git-blob readback. The two downloaded
+Lean sources were materialized at 2026-12-05T21:33:39.677813+00:00; only their 32
+reproducible build artifacts were removed afterwards. The actual invocation
+started at 2026-12-05T21:41:50.827222+00:00 and freshly built both modules. It completed
+3030 jobs in 10.601168 seconds with exit zero and all four project
+source hashes unchanged. The actual full type and the sole public axiom
+closure were printed; the closure has only propext, Classical.choice and
+Quot.sound. There were 7 existing warnings and none in these
+two sources. The separate readback, reset and actual compilation receipts
+are bound in LP_PULLBACK_POST_PUBLICATION_VERIFICATION.json. This adds no
+declaration to the 71 already published. The main theorem remains open.
+
+## Joint import observation in progress
+
+Issue 7445852715 registers one observation entry for all 35 published
+source/check files and the same 71 public declarations. The complete
+source/provenance/name inventory and the absent-path phase are frozen in
+PUBLISHED_IMPORT_SCOPE.json and PUBLISHED_IMPORT_PHASE1.json. The actual
+joint gate is pending; PublishedChecks.lean is excluded from this evidence
+packet. This observation adds no mathematical declaration. B04 has
+separately unblocked and registered its antipodal covariance implementation after reading
+the two CP23 source files from commit6045657a (Issue7445840424).
+
+GLOBAL_PHASE_ABSOLUTE_BOUND_AUDIT.md and
+QUADRATIC_STALL_QUANTIFIER_AUDIT.md are read-only mathematical handoffs to
+the original coefficient owner. They preserve the actual rank and
+quantifier conditions and the complex-plane elimination order, and add no
+Lean proof or fatal-flaw finding. Their checks and the CP23 reconstruction
+are independently recorded in LP_PULLBACK_POST_PUBLICATION_AUDIT.md.

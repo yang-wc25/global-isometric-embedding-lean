@@ -1,0 +1,801 @@
+{
+  "phase": "Design before aggregate source and before aggregate compilation",
+  "inspected_at_utc": "2026-12-05T21:35:51.873603+00:00",
+  "source_baseline": "6045657af4aab039070d9a3a529b09b1295f27f3",
+  "lean_version": "4.35.0",
+  "lean_source_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "planned_observer": "CriticalEmbedding/CompactParametrix/PublishedChecks.lean",
+  "observer_absent_at_freeze": true,
+  "observer_new_declarations": 0,
+  "direct_import_count": 35,
+  "producer_count": 21,
+  "consumer_count": 14,
+  "counts": {
+    "theorem": 52,
+    "def": 15,
+    "abbrev": 4
+  },
+  "fully_qualified_query_count": 71,
+  "name_digest_encoding": "UTF-8, lexicographically sorted fully qualified names, one LF after each name",
+  "name_list_sha256": "654c333bf39a32ff9f18327a1cb19ce21829f07df47115cfeb9ed33e73a4911e",
+  "verification_sources": [
+    {
+      "scope": "Initial analytic and projected-map packet",
+      "source_commit": "719f2457637a27fa6349e88506932c879bfba1e3",
+      "verification_manifest": "CriticalEmbedding/CompactParametrix/VERIFICATION.json",
+      "readback_receipt": "CriticalEmbedding/CompactParametrix/READBACK_PACKET1.json",
+      "lean_source_count": 7
+    },
+    {
+      "scope": "CP13",
+      "source_commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+      "verification_manifest": "CriticalEmbedding/CompactParametrix/CHARACTER_VERIFICATION.json",
+      "readback_receipt": "CriticalEmbedding/CompactParametrix/READBACK_CHARACTER.json",
+      "lean_source_count": 3
+    },
+    {
+      "scope": "CP14, CP15",
+      "source_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+      "verification_manifest": "CriticalEmbedding/CompactParametrix/HILBERT_VERIFICATION.json",
+      "readback_receipt": "CriticalEmbedding/CompactParametrix/READBACK_HILBERT.json",
+      "lean_source_count": 6
+    },
+    {
+      "scope": "CP14e, CP16, CP17",
+      "source_commit": "221eb7596850b2416b6cf672b6581335b1846b23",
+      "verification_manifest": "CriticalEmbedding/CompactParametrix/DEGREE_VERIFICATION.json",
+      "readback_receipt": "CriticalEmbedding/CompactParametrix/READBACK_DEGREE.json",
+      "lean_source_count": 6
+    },
+    {
+      "scope": "CP18, CP19",
+      "source_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a",
+      "verification_manifest": "CriticalEmbedding/CompactParametrix/PARITY_VERIFICATION.json",
+      "readback_receipt": "CriticalEmbedding/CompactParametrix/READBACK_PARITY.json",
+      "lean_source_count": 5
+    },
+    {
+      "scope": "CP20",
+      "source_commit": "fe3b1384bb3308e73c09a433e51007c3d9841a4a",
+      "verification_manifest": "CriticalEmbedding/CompactParametrix/HARMONIC_VERIFICATION.json",
+      "readback_receipt": "CriticalEmbedding/CompactParametrix/READBACK_ENERGY.json",
+      "lean_source_count": 2
+    },
+    {
+      "scope": "CP21, CP22",
+      "source_commit": "8b64fcae5097893c918758075c4a1e99a55d1535",
+      "verification_manifest": "CriticalEmbedding/CompactParametrix/LP_GRADING_VERIFICATION.json",
+      "readback_receipt": "CriticalEmbedding/CompactParametrix/READBACK_LP_GRADING.json",
+      "lean_source_count": 4
+    },
+    {
+      "scope": "CP23",
+      "source_commit": "6045657af4aab039070d9a3a529b09b1295f27f3",
+      "verification_manifest": "CriticalEmbedding/CompactParametrix/LP_PULLBACK_VERIFICATION.json",
+      "readback_receipt": "CriticalEmbedding/CompactParametrix/READBACK_LP_PULLBACK.json",
+      "lean_source_count": 2
+    }
+  ],
+  "source_files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Adjoint.lean",
+      "sha256": "7b721b51c920b83353b4fa3a0013b718c241db0f624a542a2d3f448bcdf7ab14",
+      "git_blob": "9f5c1db0d32414d22e2dc34c6193b8f00d7f160f",
+      "source_commit": "719f2457637a27fa6349e88506932c879bfba1e3",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ClosedRange.lean",
+      "sha256": "a1a274ec0888e390fe4835db955709aa43c73a59b818bac5d2ec341846554e18",
+      "git_blob": "aee763b6365804b7f0ff0b428fc816364c1d9949",
+      "source_commit": "719f2457637a27fa6349e88506932c879bfba1e3",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CoreChecks.lean",
+      "sha256": "a59094cd2175c29c7f247a95d42714b99033740329ecd204461d6f6808565d32",
+      "git_blob": "3e105bc07f3128d479ce18455d02a03bf4b337f9",
+      "source_commit": "719f2457637a27fa6349e88506932c879bfba1e3",
+      "role": "consumer",
+      "lean_format": "ordinary"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean",
+      "sha256": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71",
+      "git_blob": "6d56fb380324d9c200c64e91584033fef07d7fc4",
+      "source_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorChecks.lean",
+      "sha256": "128a09d91b9cc5e5a578af186022d71465a2679299933e1f2106d9612ea9f564",
+      "git_blob": "6a9e14bffdeac4a21115edb08d3e414e7d17001e",
+      "source_commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+      "role": "consumer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean",
+      "sha256": "d90e8733ac277928dbe3672e106e2ea005814eeb818ba314e91d0ec6d730fa22",
+      "git_blob": "38dcdcf579dba6a6c0134c740fa6fcf72a5d6241",
+      "source_commit": "221eb7596850b2416b6cf672b6581335b1846b23",
+      "role": "consumer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
+      "sha256": "d6f0c2caeb87cb9c9d7816effd983984b08c50e1b336a55471923f5082c36ccd",
+      "git_blob": "06042ad14a97db47f1f176f7895c84b46881668d",
+      "source_commit": "221eb7596850b2416b6cf672b6581335b1846b23",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean",
+      "sha256": "46f824d1585495f77c5b884b01e7f4556f2f188919bb56331cbdccde0b970f22",
+      "git_blob": "1366d83184d172c390a7ed869e2ce01ce7057165",
+      "source_commit": "8b64fcae5097893c918758075c4a1e99a55d1535",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.lean",
+      "sha256": "18b1b500ba187d741fe6218aac9abdfc99275d3c0bd8b764fefe76e3be3c3a76",
+      "git_blob": "c7e49b40148fc3bbfa0413c0e8d843647ef71b90",
+      "source_commit": "8b64fcae5097893c918758075c4a1e99a55d1535",
+      "role": "consumer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean",
+      "sha256": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c",
+      "git_blob": "4d9c19304727108345a39b8dd6b1793f4276198a",
+      "source_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean",
+      "sha256": "9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7",
+      "git_blob": "71eb56cd3567ebad3cfac9aeb87c3adc7124c8dd",
+      "source_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+      "role": "consumer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean",
+      "sha256": "bac4d4d9358452e85c2639b3aaecd4fbe4f389a6832594ae5fd6fde2cac89af1",
+      "git_blob": "57a30499f6dd8f8333b7963dc84eb8622861eb26",
+      "source_commit": "221eb7596850b2416b6cf672b6581335b1846b23",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean",
+      "sha256": "dff546507fa6fe598603b33755a03ba0580a12d0fe769b0e871319967ac17a4f",
+      "git_blob": "a4c506534279bd4980b6f63d9ab9137090b7c59e",
+      "source_commit": "221eb7596850b2416b6cf672b6581335b1846b23",
+      "role": "consumer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean",
+      "sha256": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246",
+      "git_blob": "e6a70ff4e87b1ce5e141a947d639007d47cdb664",
+      "source_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorParity.lean",
+      "sha256": "96eba78eb5bf4341b88a46effd2902cf36e49fc2fc8613d3d661247fdb46d483",
+      "git_blob": "434beb0f917b529a953f5039a078718e5821c74a",
+      "source_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a",
+      "role": "producer",
+      "lean_format": "ordinary"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean",
+      "sha256": "4b98cf5441f8eaa03e4222ea9d680224292677e6267e6af57b8c39fc8e896dc3",
+      "git_blob": "4f24a0e5f2d5a461505478bf12c522d7c7d0d0f3",
+      "source_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a",
+      "role": "consumer",
+      "lean_format": "ordinary"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorParityProjection.lean",
+      "sha256": "7477853900692ff9f535b9f23a2b42f55916d95815c17868f906ddd2424657ce",
+      "git_blob": "538f8504fec8b3b316c4a4cd036624760ace8940",
+      "source_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a",
+      "role": "producer",
+      "lean_format": "ordinary"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorParityProjectionChecks.lean",
+      "sha256": "d70c6bf095d07244c6fcc41949455019223c51daf6a29c3cd9626f04f5f455a0",
+      "git_blob": "e8e222f085d66af70ef7bcaee683d6bf0b7af0ed",
+      "source_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a",
+      "role": "consumer",
+      "lean_format": "ordinary"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorParityTransport.lean",
+      "sha256": "b8b388c0b96d381e15b4b08c30bf361901f21d46c310b1f70067ea41f548b7b6",
+      "git_blob": "4203ddbdf9197cb989076dcf46517d0f0cc5a429",
+      "source_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a",
+      "role": "producer",
+      "lean_format": "ordinary"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean",
+      "sha256": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2",
+      "git_blob": "9ee82c0ffa86b9145b753b8b6d5b21aad8f16c03",
+      "source_commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorTrace.lean",
+      "sha256": "2b889612754c504c2ac5669e97c958335ceffad65a114fc2adb6ffe5e54ff925",
+      "git_blob": "973307eeca0f6ebb5192980d3613005ba7e17448",
+      "source_commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Kernel.lean",
+      "sha256": "38ed4d193f08a8d789bd0ffb6b2b68a1978e0456186dd3d3d730caa53053cbfb",
+      "git_blob": "98b2bdcc5fcbb17e156c82c773b32427700a8f4c",
+      "source_commit": "719f2457637a27fa6349e88506932c879bfba1e3",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean",
+      "sha256": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+      "git_blob": "4c92f11e771071e5bcf9ba3817c8b6b28e71c19a",
+      "source_commit": "8b64fcae5097893c918758075c4a1e99a55d1535",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean",
+      "sha256": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920",
+      "git_blob": "43060abbb32f3a71b0e27a3a9fbdfe5fd10d30c4",
+      "source_commit": "8b64fcae5097893c918758075c4a1e99a55d1535",
+      "role": "consumer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpPullback.lean",
+      "sha256": "fb23f1b57bc112684ff89ae3740d5124203802fcbfd2e4e5e75636d60a9eabaf",
+      "git_blob": "d37e290d198b83c58120c4cc5056cc28cecc57cf",
+      "source_commit": "6045657af4aab039070d9a3a529b09b1295f27f3",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean",
+      "sha256": "6d9f5c4cace5ca24a4d040d4f35e4ed995922f4d71c60d17236fe25adc9acef9",
+      "git_blob": "22b98428c9602a22a677fa93141674414c0703e9",
+      "source_commit": "6045657af4aab039070d9a3a529b09b1295f27f3",
+      "role": "consumer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean",
+      "sha256": "cdd6c98b39573b54997606aa14e526cf3fc44d9c981b0039b8c89869bda37989",
+      "git_blob": "69fc3b203892da24382c2c5fe817f6f8971107be",
+      "source_commit": "719f2457637a27fa6349e88506932c879bfba1e3",
+      "role": "consumer",
+      "lean_format": "ordinary"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ProjectedCokernel.lean",
+      "sha256": "d18fa4e0ea151c944964e870ae18759003f795667a73609315f02ee8e9418ea7",
+      "git_blob": "14af8e07743ba539a9593c0b31e01670ff261ca4",
+      "source_commit": "719f2457637a27fa6349e88506932c879bfba1e3",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean",
+      "sha256": "eb0dd910934f9234d41bbcd7ffd21d74a094f95c74f2fa9dd1322c0159a1d33c",
+      "git_blob": "06d9bd941895b58271fe5ce0f7e312965c5a6045",
+      "source_commit": "719f2457637a27fa6349e88506932c879bfba1e3",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean",
+      "sha256": "10789bf9973b5215acc9c469ac8675814e7afe3b26d7e62600c5bd5509814a74",
+      "git_blob": "211e197ce580390da50bc53e7717071b87498aa1",
+      "source_commit": "fe3b1384bb3308e73c09a433e51007c3d9841a4a",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean",
+      "sha256": "cb1de62cd9cb3290e98f9ecae9eb65c6c5762d97b388550937dfa64b9bc6e175",
+      "git_blob": "abdba24f5919d7faef200b9053b169c06ad650b9",
+      "source_commit": "fe3b1384bb3308e73c09a433e51007c3d9841a4a",
+      "role": "consumer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorCompact.lean",
+      "sha256": "5af72a49bcb0471eb09287f4a64342a199c65682f25aa22d1ff163a0d0ab8e70",
+      "git_blob": "5e4f8ba97ba1a73b2a246783726a80b1dd09dafa",
+      "source_commit": "221eb7596850b2416b6cf672b6581335b1846b23",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean",
+      "sha256": "613ee30e4adb9f15c055403a6551e24d0bde7591c91edf295c4a7be6f1c04c1d",
+      "git_blob": "746b368d80c0f9e76c705798bd0731ffe7102065",
+      "source_commit": "221eb7596850b2416b6cf672b6581335b1846b23",
+      "role": "consumer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean",
+      "sha256": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3",
+      "git_blob": "957b32e631e20c8c3f31d26bb76e2dd63df7a1ba",
+      "source_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+      "role": "producer",
+      "lean_format": "module"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean",
+      "sha256": "819fb5b3ad87199807217c37911873c2be5bc6d483cdbf5fd9c92ff8df84151c",
+      "git_blob": "46ab97cb60cb89e2951e7804071e39764ae887a2",
+      "source_commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+      "role": "consumer",
+      "lean_format": "module"
+    }
+  ],
+  "declarations": [
+    {
+      "name": "CriticalEmbedding.CompactParametrix.ExteriorDegreeHilbert",
+      "kind": "abbrev",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.ExteriorHilbert",
+      "kind": "abbrev",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.ExteriorParityDegrees",
+      "kind": "abbrev",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorParity.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.ExteriorParityHilbert",
+      "kind": "abbrev",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorParity.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.adjoint_holderL_mul",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.alternating_trace_exteriorPower_neg_id",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorTrace.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.compMeasurePreserving_holder",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/LpPullback.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.completeSpace_tensorEuclidean",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exists_antilipschitz_kerOrthogonal_of_compact_leftError",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ClosedRange.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/CoreChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorBladeBasis",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorContract_toMatrix_eq_wedge_conjTranspose",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorCreate_blade_of_mem",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv_basis",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_apply_equiv",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_basis",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_comp",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_range",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_single",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_adjoint",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply_equiv",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_comp_of_ne",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_idempotent",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_range",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv_basis",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_creation",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_of_toMatrix",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_apply_equiv",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_toMatrix",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorParityBladeIndexEquiv",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorParity.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorParityEquiv",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorParity.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorParityEquiv_apply",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorParity.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorParityInclusion",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorParityTransport.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorParityInclusion_action",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorParityTransport.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorParityInclusion_apply_equiv",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorParityTransport.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorPower_map_neg_id",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.exteriorPower_map_smul_id",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.finiteDimensional_adjoint_ker_of_compact_rightError",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/Adjoint.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/CoreChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.finiteDimensional_coker_of_compact_rightError",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/Kernel.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/CoreChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.finiteDimensional_ker_of_compact_leftError",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/Kernel.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/CoreChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.inner_exteriorDegreeInclusion_eq_zero",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.isClosed_range_of_compact_leftError",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ClosedRange.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/CoreChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.isCompactOperator_mapL_euclidean",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/TensorCompact.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.isCompactOperator_rTensor_euclidean",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/TensorCompact.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.ker_add_adjoint_eq_inf_of_square_zero",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.ker_mkQ_comp_rangeSubtype",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ProjectedCokernel.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.kernelProjection",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.kernelProjection_apply",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.norm_add_adjoint_sq_of_square_zero",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.projectedCokernelEquiv",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ProjectedCokernel.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.projectedCokernelEquiv_apply_mk",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ProjectedCokernel.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.projectedKernelEquiv",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.projectedKernelEquiv_apply",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.projectedKernelEquiv_symm_apply",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.quotientProjection",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.quotientProjection_mk",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.rangeRestriction",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.rangeRestriction_apply",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.range_mkQ_comp_rangeSubtype",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ProjectedCokernel.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection_parity_eq_starProjection",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorParityProjection.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorParityProjectionChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp",
+      "kind": "def",
+      "producer": "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_rTensor_apply",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/TensorCompact.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_symm_single",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_tmul_apply",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean"
+    },
+    {
+      "name": "CriticalEmbedding.CompactParametrix.trace_exteriorPower_neg_id",
+      "kind": "theorem",
+      "producer": "CriticalEmbedding/CompactParametrix/ExteriorTrace.lean",
+      "consumer": "CriticalEmbedding/CompactParametrix/ExteriorChecks.lean"
+    }
+  ],
+  "excluded_local_drafts": [
+    "CriticalEmbedding/CompactParametrix/Checks.lean",
+    "CriticalEmbedding/CompactParametrix/Eigenspace.lean",
+    "CriticalEmbedding/CompactParametrix/EquivariantParametrix.lean",
+    "CriticalEmbedding/CompactParametrix/Fredholm.lean",
+    "CriticalEmbedding/CompactParametrix/Invariant.lean",
+    "CriticalEmbedding/CompactParametrix/Perturbation.lean",
+    "CriticalEmbedding/CompactParametrix/Reverse.lean"
+  ],
+  "aggregate_verification": "pending",
+  "main_theorem": "open"
+}

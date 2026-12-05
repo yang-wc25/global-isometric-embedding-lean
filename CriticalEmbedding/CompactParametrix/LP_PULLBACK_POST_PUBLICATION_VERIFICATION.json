@@ -1,0 +1,54 @@
+{
+  "source_commit": "6045657af4aab039070d9a3a529b09b1295f27f3",
+  "status": "actual_downloaded_two_source_rebuild_verified",
+  "readback_file": "READBACK_LP_PULLBACK.json",
+  "readback_sha256": "055091951803b976ef2500e65c8061075b5ee89c1a2d23672a804ed9e550504c",
+  "readback_files": 36,
+  "downloaded_source_files": [
+    "CriticalEmbedding/CompactParametrix/LpPullback.lean",
+    "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean"
+  ],
+  "materialized_at": "2026-12-05T21:33:39.677813+00:00",
+  "cache_reset_file": "Logs/lp-pullback-post32-cache-reset.json",
+  "cache_reset_sha256": "fa7e4557a0a6eda038d29a59c7bab554accb79b175bc2636d861bada369fc494",
+  "cache_reset_at": "2026-12-05T21:33:39.775607+00:00",
+  "own_artifacts_removed": 32,
+  "actual_start": "2026-12-05T21:41:50.827222+00:00",
+  "seconds_after_materialization": 491.149409,
+  "seconds_after_cache_reset": 491.051615,
+  "lake_receipt": "Logs/selected-lake-lp_pullback_post32.json",
+  "receipt_sha256": "2bb7313341597e65d6d257474071bccfa7531476b2cb771be61dc679492e1c5b",
+  "lake_log": "Logs/selected-lake-lp_pullback_post32.log",
+  "log_sha256": "06def5aa689d23425de60e56179fb5fcf0319228696004f3efebd728f2a7edd5",
+  "exit_code": 0,
+  "seconds": 10.601167832995998,
+  "jobs": 3030,
+  "actual_built_own_modules": [
+    "CriticalEmbedding.CompactParametrix.LpPullback",
+    "CriticalEmbedding.CompactParametrix.LpPullbackChecks"
+  ],
+  "project_source_hashes": {
+    "CriticalEmbedding/CompactParametrix/LpPullback.lean": "fb23f1b57bc112684ff89ae3740d5124203802fcbfd2e4e5e75636d60a9eabaf",
+    "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean": "6d9f5c4cace5ca24a4d040d4f35e4ed995922f4d71c60d17236fe25adc9acef9",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+  },
+  "exact_public_axioms": {
+    "CriticalEmbedding.CompactParametrix.compMeasurePreserving_holder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "actual_signature_printed": true,
+  "warning_count": 7,
+  "own_warning_count": 0,
+  "warning_origins": [
+    "warning: CriticalEmbedding/Foundations/Target.lean",
+    "warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean"
+  ],
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "manifest_sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+  "main_theorem": "open; the public root defines the target proposition"
+}

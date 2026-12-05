@@ -222,7 +222,7 @@
       "file": "ExteriorMatrix.lean",
       "dependencies": [
         "Mathlib ExteriorAlgebra.basis_mul_of_disjoint",
-        "Mathlib CliffordAlgebra.contractLeft_\u03b9_mul"
+        "Mathlib CliffordAlgebra.contractLeft_ι_mul"
       ],
       "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
       "publish": true,
@@ -501,8 +501,58 @@
         "Mathlib QuasiMeasurePreserving.ae_eq_comp between the two actual measures",
         "Mathlib MeasureTheory.Lp.ext"
       ],
-      "status": "strict_and_explicit_lake_verified_before_source_publication",
+      "status": "published_readback_and_actual_downloaded_source_rebuild_verified",
       "publish": true
+    },
+    {
+      "id": "NB03.I1",
+      "kind": "published_source_joint_import_observation",
+      "file": "PublishedChecks.lean",
+      "dependencies": [
+        "Adjoint.lean",
+        "ClosedRange.lean",
+        "CoreChecks.lean",
+        "ExteriorAdjoint.lean",
+        "ExteriorChecks.lean",
+        "ExteriorGradeChecks.lean",
+        "ExteriorGrades.lean",
+        "ExteriorGradingProjection.lean",
+        "ExteriorGradingProjectionChecks.lean",
+        "ExteriorHilbert.lean",
+        "ExteriorHilbertChecks.lean",
+        "ExteriorHilbertProjection.lean",
+        "ExteriorHilbertProjectionChecks.lean",
+        "ExteriorMatrix.lean",
+        "ExteriorParity.lean",
+        "ExteriorParityChecks.lean",
+        "ExteriorParityProjection.lean",
+        "ExteriorParityProjectionChecks.lean",
+        "ExteriorParityTransport.lean",
+        "ExteriorScalar.lean",
+        "ExteriorTrace.lean",
+        "Kernel.lean",
+        "LpMultiplierAdjoint.lean",
+        "LpMultiplierAdjointChecks.lean",
+        "LpPullback.lean",
+        "LpPullbackChecks.lean",
+        "ProjectedChecks.lean",
+        "ProjectedCokernel.lean",
+        "ProjectedMaps.lean",
+        "SquareZeroHilbert.lean",
+        "SquareZeroHilbertChecks.lean",
+        "TensorCompact.lean",
+        "TensorCompactChecks.lean",
+        "TensorEuclidean.lean",
+        "TensorEuclideanChecks.lean"
+      ],
+      "status": "source_frozen_after_registration_actual_joint_gate_pending",
+      "publish": true,
+      "new_mathematical_declarations": 0,
+      "native_query_count": 71,
+      "source_plan": "PUBLISHED_IMPORT_PLAN.md",
+      "source_scope": "PUBLISHED_IMPORT_SCOPE.json",
+      "claim": 7445852715,
+      "source_sha256": "ae0728e8ae28e1a3accb0aa1ec09d4bb6b6b963e8f86936fc0437e46e5a88e15"
     }
   ],
   "outgoing": [
@@ -671,5 +721,8 @@
     "native_queries": 0,
     "direct_followups": "both skipped",
     "raw_sha256": "f5fb113300b4d2cecc8adff15800c9fe535268d8aaefa9bd468b1713efc7adad"
-  }
+  },
+  "lp_pullback_source_commit": "6045657af4aab039070d9a3a529b09b1295f27f3",
+  "lp_pullback_source_readback": "READBACK_LP_PULLBACK.json",
+  "lp_pullback_postpublication": "LP_PULLBACK_POST_PUBLICATION_VERIFICATION.json"
 }

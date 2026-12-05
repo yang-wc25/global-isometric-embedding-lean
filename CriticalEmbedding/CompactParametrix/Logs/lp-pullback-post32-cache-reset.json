@@ -1,0 +1,173 @@
+{
+  "at": "2026-12-05T21:33:39.775607+00:00",
+  "source_commit": "6045657af4aab039070d9a3a529b09b1295f27f3",
+  "materialized_at": "2026-12-05T21:33:39.677813+00:00",
+  "source_files": [
+    "CriticalEmbedding/CompactParametrix/LpPullback.lean",
+    "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean"
+  ],
+  "count": 32,
+  "removed_artifacts": [
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullback.ilean",
+      "bytes": 6100,
+      "sha256": "5e9799d56285f35a8aad623c6399bb14c5eb04599b932d3c3f5b2d7ce15a474b"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullback.ilean.hash",
+      "bytes": 16,
+      "sha256": "90a65f4f9453acd71815e6d1af6948e5f829e0abf7743d44f369261e31376f00"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullback.ir",
+      "bytes": 1520,
+      "sha256": "eb6bbba39ae6ddd5df59a219e4a0d497ce957a8137a140b7656ce95a5bfbaf39"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullback.ir.hash",
+      "bytes": 16,
+      "sha256": "9fa595800d237efa310f12da2323fa4d5fd90ff4cfc8c288c939ce857560fab2"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullback.ir.sig",
+      "bytes": 176,
+      "sha256": "58967dcadd6f55330b42f50de1ec7f9d8461dd2be0e31390f1ce89ba9e50c2b9"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullback.ir.sig.hash",
+      "bytes": 16,
+      "sha256": "eb7f3f8b9d799c0e783362b913c1e0a33bc4bceb8774ef2ae7670d0b1a580a18"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullback.olean",
+      "bytes": 66400,
+      "sha256": "e6dca900736ce9b19635a36dc80493b611d37b89a7d3acd999e7e4e8ff8aae96"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullback.olean.hash",
+      "bytes": 16,
+      "sha256": "228c60a294053702a7dc3777f41add230743c086d8cb51b1a3a53f3af7e91d6d"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullback.olean.private",
+      "bytes": 171032,
+      "sha256": "5095cbb3bd59c21199876a04055ec3cedf43821bf56b707aa8b6b758560c72b9"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullback.olean.private.hash",
+      "bytes": 16,
+      "sha256": "6fe42ff27fdef382f7181ae78d09da7dbc0851a4ffe3f7440e9b892f39c6796e"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullback.olean.server",
+      "bytes": 1456,
+      "sha256": "d0270c07a92ef0848fd7eb06af8459900df34f34c0e78081c7e3e8a8e9e0d208"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullback.olean.server.hash",
+      "bytes": 16,
+      "sha256": "e48af7b9c482d5ac80f17835cbbce2b796f293ae1bccb019381e15df23c963fb"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullback.trace",
+      "bytes": 2952,
+      "sha256": "5996c5d632f5ac44e93ca603a19534dc6a010f1618151092e565807061be7fff"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.ilean",
+      "bytes": 25788,
+      "sha256": "44cc4ad44be3a9f8a6fceb5719c76fba903590daa6c1753630c30bd4f103c398"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.ilean.hash",
+      "bytes": 16,
+      "sha256": "62f8f2b66449a5385d7d33e56818a0135db76807f1849843d7ea958395955ef7"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.ir",
+      "bytes": 2600,
+      "sha256": "b0c161376f884aef138f671a6b145b143ef8bbda0ee903fbd4442ac111bfe8a7"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.ir.hash",
+      "bytes": 16,
+      "sha256": "bef48779148f9ca9fd8ab063078a9dd0bab8417d79491c430231dce1d87a86a2"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.ir.sig",
+      "bytes": 176,
+      "sha256": "c43f911df469b019fffa94c169b7d73071756eba7195191204d5230042590e18"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.ir.sig.hash",
+      "bytes": 16,
+      "sha256": "459feb4ffe106fbb196368b1ca657ea24f0a601a93a676666cdbe20b1a32de69"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.olean",
+      "bytes": 3400,
+      "sha256": "db590323e925dd7621a929c6ddf538964024090214592636cf2364b4028c55eb"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.olean.hash",
+      "bytes": 16,
+      "sha256": "14cb7678673ef3f91fb1b98723cb53556856d67f4644a05e655068f3ca95d52e"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.olean.private",
+      "bytes": 20824,
+      "sha256": "167687d43395ea3ab81497db0c5ac1010688018a855de1f8a865e7fa31e34ce2"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.olean.private.hash",
+      "bytes": 16,
+      "sha256": "01a6ce6e498ac1e8806cfe5e4257518d730cf9caa85548ce19f148ecbff3c0c1"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.olean.server",
+      "bytes": 1488,
+      "sha256": "4e8cc78068dff7f91860da7860206d47b7079ece3afd6222d52e1c6409cc48c8"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.olean.server.hash",
+      "bytes": 16,
+      "sha256": "95b7f6aa995f1c75c7a6ac149664a07eff28f1d63a481b09d52aaed4dea00128"
+    },
+    {
+      "path": ".lake/build/lib/lean/CriticalEmbedding/CompactParametrix/LpPullbackChecks.trace",
+      "bytes": 5126,
+      "sha256": "21fde330dd8af177c3a0b9663e6972b053a876625f955c7142eddd0c26c94a09"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/LpPullback.c",
+      "bytes": 3080,
+      "sha256": "b4dad9c4f77b0436051e126bc9d30830a09980e4f042ca46587450b50992f600"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/LpPullback.c.hash",
+      "bytes": 16,
+      "sha256": "29de44f017e0e26db9e6c3aa58ee8a1f648ab4bfc3064ba4adba5f82f61fffa5"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/LpPullback.setup.json",
+      "bytes": 1421143,
+      "sha256": "19998f016de1b2775e992a756fbbba130529806d88e4d0ff3cff9a673e2ab859"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/LpPullbackChecks.c",
+      "bytes": 5780,
+      "sha256": "874211a017b2b484b861e18260046759cf638590b78b6ef4c9e81a41061050f8"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/LpPullbackChecks.c.hash",
+      "bytes": 16,
+      "sha256": "e7e3d01436e623e589ac1c85debb4d4d86866c8864a7266baf35dd6dccd346b2"
+    },
+    {
+      "path": ".lake/build/ir/CriticalEmbedding/CompactParametrix/LpPullbackChecks.setup.json",
+      "bytes": 1481051,
+      "sha256": "25db5f3d2664b8a332702a93691ea1e129f6f07a588be74c8fd0793779665194"
+    }
+  ],
+  "scope": "Only these two downloaded modules; no shared package or other source/cache"
+}

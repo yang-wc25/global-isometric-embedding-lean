@@ -1,0 +1,31 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +CriticalEmbedding.CompactParametrix.LpPullbackChecks:olean CriticalEmbedding
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+PROJECT_SOURCE_HASHES={"CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56", "CriticalEmbedding/CompactParametrix/LpPullback.lean": "fb23f1b57bc112684ff89ae3740d5124203802fcbfd2e4e5e75636d60a9eabaf", "CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean": "6d9f5c4cace5ca24a4d040d4f35e4ed995922f4d71c60d17236fe25adc9acef9", "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"}
+✔ [2615/2667] Built CriticalEmbedding.CompactParametrix.LpPullback (2.2s)
+ℹ [2977/3004] Built CriticalEmbedding.CompactParametrix.LpPullbackChecks (2.3s)
+info: CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean:74:0: @compMeasurePreserving_holder : ∀ {α : Type u_1} {β : Type u_2} {𝕜 : Type u_3} {E : Type u_4} {F : Type u_5}
+  {G : Type u_6} [inst : MeasurableSpace α] [inst_1 : MeasurableSpace β] [inst_2 : NontriviallyNormedField 𝕜]
+  [inst_3 : NormedAddCommGroup E] [inst_4 : NormedAddCommGroup F] [inst_5 : NormedAddCommGroup G]
+  [inst_6 : NormedSpace 𝕜 E] [inst_7 : NormedSpace 𝕜 F] [inst_8 : NormedSpace 𝕜 G] {μ : Measure α} {ν : Measure β}
+  {p q r : ℝ≥0∞} [inst_9 : p.HolderTriple q r] (φ : α → β) (hφ : MeasurePreserving φ μ ν) (B : E →L[𝕜] F →L[𝕜] G)
+  (u : ↥(Lp E p ν)) (v : ↥(Lp F q ν)),
+  (Lp.compMeasurePreserving φ hφ) (ContinuousLinearMap.holder r B u v) =
+    ContinuousLinearMap.holder r B ((Lp.compMeasurePreserving φ hφ) u) ((Lp.compMeasurePreserving φ hφ) v)
+info: CriticalEmbedding/CompactParametrix/LpPullbackChecks.lean:75:0: 'CriticalEmbedding.CompactParametrix.compMeasurePreserving_holder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2994/3004] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3028/3030] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (3030 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=10.601

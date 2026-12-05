@@ -365,3 +365,36 @@ sphere Toeplitz compact errors and Hilbert involutions are now published;
 their actual antipodal covariance remains that owner's consumer of CP23.
 Only the verification timestamp and publication parent were refreshed;
 no earlier build is relabeled as having run against a later source tree.
+
+## CP23 immutable readback and reconstruction
+
+Source commit 6045657af4aab039070d9a3a529b09b1295f27f3 has exactly 36 allowlisted file changes,
+all verified by full UTF-8, SHA-256 and Git-blob readback. The two downloaded
+Lean sources were materialized at 2026-12-05T21:33:39.677813+00:00; only their 32
+reproducible build artifacts were removed afterwards. The actual invocation
+started at 2026-12-05T21:41:50.827222+00:00 and freshly built both modules. It completed
+3030 jobs in 10.601168 seconds with exit zero and all four project
+source hashes unchanged. The actual full type and the sole public axiom
+closure were printed; the closure has only propext, Classical.choice and
+Quot.sound. There were 7 existing warnings and none in these
+two sources. The separate readback, reset and actual compilation receipts
+are bound in LP_PULLBACK_POST_PUBLICATION_VERIFICATION.json. This adds no
+declaration to the 71 already published. The main theorem remains open.
+
+---
+
+【新增 B03 I1先图登记｜71已发表声明的同一导入环境，零新增数学声明】
+
+fresh main8baf34cc64f130b669be3ecf58c183cb5f5efed0；6045657→8baf的40条B01修复变化完整检查，12选定源码/文档Gitblob精确同步，无本窗/root/Lake/pin或本轮closure改动。已完整读423条Issue至7445820091。B01 7445566567真实joint-import匿名实例撞名及其8baf修复提供具体集成风险；B10 I1为独立自有路径，本窗不接管。
+
+PublishedChecks.lean不存在时，21:37:46.042499UTC先冻结PUBLISHED_IMPORT_PLAN.md SHA0a012427044a978889072c0f3c972d5a5a2fda7a4a68b3c425d3e30290626023、PUBLISHED_IMPORT_SCOPE.json SHA88072774d3fe4c4594ed15716d10db4532513b26644d6cf43b627f4ed04acd75和DAG SHA4ca0619a707929223ebdaf17decc36f445ab527d530f4ed2513639349bee8d51。phase1 e1ebbab7f200d4721d79f64970bff8833ceed8cf47c1c37c732dc1d0f13daa10记录absent/原计划hash/控制与46实际项目闭包；root/reuse/独审逐文件、逐名独立核。
+
+仅新增CompactParametrix/PublishedChecks.lean普通观察入口：按清单显式import八原source包35已发源（21producer+14checks），然后71完全限定#print axioms；零def/theorem/instance/alias、新数学节点或历史源码改动。52theorem+15def+4abbrev=71，producer/原消费者名字双向全等；sorted names含末LF的SHA654c333bf39a32ff9f18327a1cb19ce21829f07df47115cfeb9ed33e73a4911e。七个未发/让渡探索稿全部排除。28modern+7普通须普通root，Lean4.35 loader与我方既有真实失败已核，不能用modern root导入legacy。
+
+本条后才创建入口，原共享锁下唯一root依次Lake selected observer+不变root，再fresh direct Lean的71查询，核实际标准公理子集（含空公理报告）、47实际project输入双hash和全部warning/失败。direct采用默认warning policy保留既有linters及普通→modern格式警告，不将其冒称warning-as-error strict。CP23 post32当前仍排同一原共享锁，尚未开始I1实编；不会开第二编译流。
+
+原三直属继续，余下C03全局相位/绝对维数界及C04 stall量词为只读审查，零新增Lean和原#4所有权转移。公开根仍只定义目标Prop；Theorem1未闭合。无新队、孙代理、分支、强推、定时或自动唤醒，阶段检查不作为停止条件。
+
+Issue registration: 7445852715; complete body readback matched.
+
+Before the reconstruction-evidence packet, main29da96685ab360ed5a10128910627abda3fbb113 was synchronized: its59 B09 changes were inspected and all11 selected source/document/control blobs matched. None changes our published sources, the47 I1 project inputs, the root or the pins. All426 Issue comments through7445909826 were read, including B04's CP23 consumer release7445840424. No I1 result is claimed in this packet.
