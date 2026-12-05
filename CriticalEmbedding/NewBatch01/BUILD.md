@@ -153,3 +153,16 @@ full-type query all exited zero with 73 unchanged inputs. The common
 radial constants are proved uniform on a compact material guard using
 the actual joint map. The native prescribed-metric consumer, moving
 pencil and joint inverse-germ producers remain separate later scopes.
+
+RadialFamilySublevel was published as `7feced08c68e50c63f8d924df8c46480442fe0b4`
+with35 full readbacks and exact compare/full-tree preservation. Its receipt
+includes both intervening foreign synchronizations and the unchanged
+73-input gate evidence. The next single-source, single-name native
+prescribed-metric consumer has its separate verification in
+[NativeRadialSublevel/BUILD.md](NativeRadialSublevel/BUILD.md): explicit3204
+jobs, default2608 jobs and a fresh strict full-type query all exited zero
+with87 unchanged inputs. Its independent fresh109-source/108-prerequisite
+check also succeeded. This scope preserves the previously selected family,
+actual prescribed metric, angular guard and material-uniform constants.
+The target Theorem1 remains open; moving-pencil, joint-inverse and joint
+Schur producers are separate scopes and are not counted in this result.

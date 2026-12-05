@@ -1,0 +1,10 @@
+import CriticalEmbedding.NewBatch01.NativeRadialSublevel.All
+
+set_option pp.deepTerms true
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @exists_reference_family_tangent_cometric_radial_sublevel_guard
+#print axioms exists_reference_family_tangent_cometric_radial_sublevel_guard
+
+end CriticalEmbedding.NewBatch01

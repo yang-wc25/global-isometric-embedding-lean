@@ -1,0 +1,33 @@
+{
+  "scope": "NativeRadialSublevel",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Reference.lean",
+      "bytes": 7785,
+      "sha256": "921462b247f1724bfb9564f8135228f6a55bac3aebf3a8dd0b114ce753c7e716",
+      "git_blob": "b51462fcc9d3a1578d0265def4c096f47bead41e",
+      "declarations": [
+        "exists_reference_family_tangent_cometric_radial_sublevel_guard"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/All.lean",
+      "bytes": 67,
+      "sha256": "751beba9f4db5b1f4c35d1652e8a9b675cd7b536ad37b3369bb502f79a4d1af8",
+      "git_blob": "9bc3e8e854fc2392aa52468523d62a30a1b9974b",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Checks.lean",
+      "bytes": 314,
+      "sha256": "bef915e672fb7ba35b89a0a96a367a699755b2bbc5730be1a9a9071b44b8bb05",
+      "git_blob": "3d48cd32404e17e14c743866f32e9ed7c187d277",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}

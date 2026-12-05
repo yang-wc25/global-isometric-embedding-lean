@@ -1,0 +1,67 @@
+[
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/NativeRadialSublevel/Reference.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/NativeRadialSublevel/Reference.lean",
+      "size": 7785,
+      "sha256": "921462b247f1724bfb9564f8135228f6a55bac3aebf3a8dd0b114ce753c7e716",
+      "git_blob": "b51462fcc9d3a1578d0265def4c096f47bead41e"
+    },
+    "source_snapshot_sha256": "921462b247f1724bfb9564f8135228f6a55bac3aebf3a8dd0b114ce753c7e716",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/native-radial-oleans/CriticalEmbedding/NewBatch01/NativeRadialSublevel/Reference.olean",
+      "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Reference.lean"
+    ],
+    "start_utc": "2026-12-05T21:50:19.911141+00:00",
+    "end_utc": "2026-12-05T21:50:28.008820+00:00",
+    "exit": 0,
+    "log": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/native-radial-logs/first-Reference.log",
+      "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/native-radial-logs/first-Reference.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "unchanged": true,
+    "inputs_unchanged": true,
+    "object": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/native-radial-oleans/CriticalEmbedding/NewBatch01/NativeRadialSublevel/Reference.olean",
+      "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/native-radial-oleans/CriticalEmbedding/NewBatch01/NativeRadialSublevel/Reference.olean",
+      "size": 4145696,
+      "sha256": "b8d4ea64f7baf02567053b4cfbb1c06303339ffcab1d2db0d7dc873c88eee875",
+      "git_blob": "c44380452ebf222da2559f09bb1aebda857006ef"
+    }
+  },
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/AuditNativeRadial.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/AuditNativeRadial.lean",
+      "size": 273,
+      "sha256": "f06a3346bec72b9cd06c5fc14b9f4aa55d597e0891dc3f0acc48a5d2903bbbb7",
+      "git_blob": "d3ff69894b768c08b33cb07b8a9feb977e8841a1"
+    },
+    "source_snapshot_sha256": "f06a3346bec72b9cd06c5fc14b9f4aa55d597e0891dc3f0acc48a5d2903bbbb7",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "AuditNativeRadial.lean"
+    ],
+    "start_utc": "2026-12-05T21:50:28.020261+00:00",
+    "end_utc": "2026-12-05T21:50:30.030176+00:00",
+    "exit": 0,
+    "log": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/native-radial-logs/first-AuditNativeRadial.log",
+      "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/native-radial-logs/first-AuditNativeRadial.log",
+      "size": 1789,
+      "sha256": "42c1d64cd7c76a003d2ed47c92614623360e275529b75528b769cc13cf3640b5",
+      "git_blob": "8382e16738341d86185b83aacf2abf9a2a9a3dd9"
+    },
+    "unchanged": true,
+    "inputs_unchanged": true
+  }
+]

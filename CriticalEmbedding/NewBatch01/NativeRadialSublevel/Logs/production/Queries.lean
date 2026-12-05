@@ -1,0 +1,3 @@
+import CriticalEmbedding.NewBatch01.NativeRadialSublevel.Reference
+#check @CriticalEmbedding.NewBatch01.exists_reference_family_tangent_cometric_radial_sublevel_guard
+#print axioms CriticalEmbedding.NewBatch01.exists_reference_family_tangent_cometric_radial_sublevel_guard

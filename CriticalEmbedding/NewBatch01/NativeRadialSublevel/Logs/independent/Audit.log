@@ -1,0 +1,246 @@
+@exists_reference_family_tangent_cometric_radial_sublevel_guard : ∀ {D : Type u_1} {E : Type u_2} {F : Type u_3}
+  {Z : Type u_4} {V : Type u_5} {S : Type u_6} {Y : Type u_7} {M : Type u_8} [inst : NormedAddCommGroup D]
+  [inst_1 : NormedSpace ℝ D] [CompleteSpace D] [inst_3 : NormedAddCommGroup E] [inst_4 : NormedSpace ℝ E]
+  [inst_5 : FiniteDimensional ℝ E] [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace ℝ F] [FiniteDimensional ℝ F]
+  [inst_9 : NormedAddCommGroup Z] [inst_10 : NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [Nontrivial Z]
+  [inst_13 : MeasurableSpace Z] [BorelSpace Z] [inst_15 : NormedAddCommGroup V] [inst_16 : NormedSpace ℝ V]
+  [inst_17 : FiniteDimensional ℝ V] [inst_18 : NormedAddCommGroup S] [inst_19 : InnerProductSpace ℝ S]
+  [inst_20 : FiniteDimensional ℝ S] [inst_21 : NormedAddCommGroup Y] [inst_22 : InnerProductSpace ℝ Y]
+  [inst_23 : TopologicalSpace M] [inst_24 : ChartedSpace V M] [inst_25 : IsManifold (modelWithCornersSelf ℝ V) (↑⊤) M]
+  (R : D × E → F) (σ₀ : Z → E) (Ψ : E → Z) (p₀ : D) (z₀ : Z) {O : Set (D × E)},
+  IsOpen O →
+    (p₀, σ₀ z₀) ∈ O →
+      ContDiffOn ℝ (↑⊤) R O →
+        AnalyticAt ℝ σ₀ z₀ →
+          AnalyticAt ℝ Ψ (σ₀ z₀) →
+            (fun z => R (p₀, σ₀ z)) =ᶠ[nhds z₀] 0 →
+              Ψ ∘ σ₀ =ᶠ[nhds z₀] id →
+                Function.Surjective ⇑(fderiv ℝ (fun x => R (p₀, x)) (σ₀ z₀)) →
+                  Module.finrank ℝ E = Module.finrank ℝ F + Module.finrank ℝ Z →
+                    ∀ {B : Set Z},
+                      IsOpen B →
+                        z₀ ∈ B →
+                          (∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ∀ z ∈ B, ¬(fun y => Q (1, σ₀ y)) =ᶠ[nhds z] 0) →
+                            ∀ (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] Y)
+                              (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V)
+                              (g :
+                                Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ V) (↑⊤) V
+                                  (TangentSpace (modelWithCornersSelf ℝ V)))
+                              (x : D → M) {P : Set D},
+                              IsOpen P →
+                                p₀ ∈ P →
+                                  ContMDiffOn (modelWithCornersSelf ℝ D) (modelWithCornersSelf ℝ V) (↑⊤) x P →
+                                    let Fₜ := TangentSpace (modelWithCornersSelf ℝ V);
+                                    have i := x p₀;
+                                    have P' := P ∩ x ⁻¹' (trivializationAt V Fₜ i).baseSet;
+                                    have A := fun p =>
+                                      ContinuousLinearMap.inCoordinates V Fₜ (StrongDual ℝ V)
+                                        (fun y => StrongDual ℝ (Fₜ y)) i (x p) i (x p) (g.inner (x p));
+                                    have G := fun p =>
+                                      LinearMap.BilinMap.toQuadraticMap
+                                        (ContinuousLinearMap.toLinearMap₁₂
+                                          (CriticalEmbedding.Phase1.dualMetricInCoordinates (A p)));
+                                    IsOpen P' ∧
+                                      p₀ ∈ P' ∧
+                                        (∀ p ∈ P',
+                                            (G p).PosDef ∧ ∀ (η : StrongDual ℝ V), (G p) η = η ((A p).inverse η)) ∧
+                                          ∃ U W X ψ,
+                                            IsOpen U ∧
+                                              p₀ ∈ U ∧
+                                                IsOpen W ∧
+                                                  z₀ ∈ W ∧
+                                                    W ⊆ B ∧
+                                                      IsOpen X ∧
+                                                        σ₀ z₀ ∈ X ∧
+                                                          U ×ˢ X ⊆ O ∧
+                                                            ContDiffOn ℝ (↑⊤) ψ (U ×ˢ W) ∧
+                                                              (∀ p ∈ U,
+                                                                  ∀ z ∈ W,
+                                                                    ψ (p, z) ∈ X ∧
+                                                                      R (p, ψ (p, z)) = 0 ∧
+                                                                        Ψ (ψ (p, z)) = z ∧
+                                                                          ∀ x ∈ X,
+                                                                            R (p, x) = 0 ∧ Ψ x = z ↔ ψ (p, z) = x) ∧
+                                                                (∀ z ∈ W, ψ (p₀, z) = σ₀ z) ∧
+                                                                  AnalyticOnNhd ℝ (fun z => ψ (p₀, z)) W ∧
+                                                                    (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                                                        Q ≠ 0 →
+                                                                          ∀ z ∈ W,
+                                                                            ¬(fun y => Q (e (1, ψ (p₀, y)))) =ᶠ[nhds z]
+                                                                                0) ∧
+                                                                      ∃ δ,
+                                                                        0 < δ ∧
+                                                                          have K := Metric.closedBall z₀ δ;
+                                                                          IsCompact K ∧
+                                                                            K ⊆ W ∧
+                                                                              ∃ V₀,
+                                                                                IsOpen V₀ ∧
+                                                                                  p₀ ∈ V₀ ∧
+                                                                                    V₀ ⊆ U ∩ P' ∧
+                                                                                      have ξ := fun w => e (1, ψ w);
+                                                                                      have ν := fun w =>
+                                                                                        (√((G w.1) (ξ w)))⁻¹ • ξ w;
+                                                                                      (∀ p ∈ V₀,
+                                                                                          ∀ z ∈ W,
+                                                                                            (G p) (ν (p, z)) = 1 ∧
+                                                                                              (↑(CriticalEmbedding.Phase1.mixedStressPencil
+                                                                                                      j C
+                                                                                                      (ν (p, z)))).ker =
+                                                                                                (↑(CriticalEmbedding.Phase1.mixedStressPencil
+                                                                                                      j C
+                                                                                                      (ξ
+                                                                                                        (p, z)))).ker) ∧
+                                                                                        ∀ (T : Set D),
+                                                                                          IsCompact T →
+                                                                                            T ⊆ V₀ →
+                                                                                              ∀
+                                                                                                (μ :
+                                                                                                  MeasureTheory.Measure
+                                                                                                    Z),
+                                                                                                μ.IsAddHaarMeasure →
+                                                                                                  ∃ C₀ ε N,
+                                                                                                    0 < C₀ ∧
+                                                                                                      0 < ε ∧
+                                                                                                        0 < N ∧
+                                                                                                          (∀ p ∈ T,
+                                                                                                              ∀
+                                                                                                                (Q :
+                                                                                                                  QuadraticForm
+                                                                                                                    ℝ
+                                                                                                                    (StrongDual
+                                                                                                                      ℝ
+                                                                                                                      V)),
+                                                                                                                homogeneousCoefficientNorm
+                                                                                                                      (QuadraticMap.comp
+                                                                                                                        Q
+                                                                                                                        ↑↑e) =
+                                                                                                                    1 →
+                                                                                                                  ∀
+                                                                                                                    (t :
+                                                                                                                      ℝ),
+                                                                                                                    0 <
+                                                                                                                        t →
+                                                                                                                      t <
+                                                                                                                          ε →
+                                                                                                                        μ
+                                                                                                                            {z |
+                                                                                                                              z ∈
+                                                                                                                                  K ∧
+                                                                                                                                |Q
+                                                                                                                                      (ν
+                                                                                                                                        (p,
+                                                                                                                                          z))| ≤
+                                                                                                                                  t} ≤
+                                                                                                                          ENNReal.ofReal
+                                                                                                                            (C₀ *
+                                                                                                                              t ^
+                                                                                                                                (↑N)⁻¹)) ∧
+                                                                                                            ∀
+                                                                                                              (I :
+                                                                                                                Set ℝ),
+                                                                                                              IsCompact
+                                                                                                                  I →
+                                                                                                                I ⊆
+                                                                                                                    Set.Ioi
+                                                                                                                      0 →
+                                                                                                                  have
+                                                                                                                    χ :=
+                                                                                                                    fun
+                                                                                                                      p
+                                                                                                                      w =>
+                                                                                                                    w.1 •
+                                                                                                                      ν
+                                                                                                                        (p,
+                                                                                                                          w.2);
+                                                                                                                  have
+                                                                                                                    J :=
+                                                                                                                    I ×ˢ
+                                                                                                                      K;
+                                                                                                                  have
+                                                                                                                    Marea :=
+                                                                                                                    fun
+                                                                                                                      p =>
+                                                                                                                    (MeasureTheory.Measure.hausdorffMeasure
+                                                                                                                          ↑(Module.finrank
+                                                                                                                              ℝ
+                                                                                                                              (ℝ ×
+                                                                                                                                Z))).restrict
+                                                                                                                      (χ
+                                                                                                                          p ''
+                                                                                                                        J);
+                                                                                                                  ∃
+                                                                                                                    mRad,
+                                                                                                                    0 <
+                                                                                                                        mRad ∧
+                                                                                                                      (∀
+                                                                                                                          ρ ∈
+                                                                                                                            I,
+                                                                                                                          mRad ≤
+                                                                                                                            ρ ^
+                                                                                                                              2) ∧
+                                                                                                                        0 <
+                                                                                                                            mRad *
+                                                                                                                              ε ∧
+                                                                                                                          ∀
+                                                                                                                            (η :
+                                                                                                                              MeasureTheory.Measure
+                                                                                                                                (ℝ ×
+                                                                                                                                  Z)),
+                                                                                                                            η.IsAddHaarMeasure →
+                                                                                                                              ∃
+                                                                                                                                B₁
+                                                                                                                                b,
+                                                                                                                                0 <
+                                                                                                                                    B₁ ∧
+                                                                                                                                  0 <
+                                                                                                                                      b ∧
+                                                                                                                                    ∀
+                                                                                                                                      p ∈
+                                                                                                                                        T,
+                                                                                                                                      ∀
+                                                                                                                                        (Q :
+                                                                                                                                          QuadraticForm
+                                                                                                                                            ℝ
+                                                                                                                                            (StrongDual
+                                                                                                                                              ℝ
+                                                                                                                                              V)),
+                                                                                                                                        homogeneousCoefficientNorm
+                                                                                                                                              (QuadraticMap.comp
+                                                                                                                                                Q
+                                                                                                                                                ↑↑e) =
+                                                                                                                                            1 →
+                                                                                                                                          ∀
+                                                                                                                                            (t :
+                                                                                                                                              ℝ),
+                                                                                                                                            0 <
+                                                                                                                                                t →
+                                                                                                                                              t <
+                                                                                                                                                  mRad *
+                                                                                                                                                    ε →
+                                                                                                                                                η
+                                                                                                                                                      {w |
+                                                                                                                                                        w ∈
+                                                                                                                                                            J ∧
+                                                                                                                                                          |Q
+                                                                                                                                                                (χ
+                                                                                                                                                                  p
+                                                                                                                                                                  w)| ≤
+                                                                                                                                                            t} ≤
+                                                                                                                                                    ENNReal.ofReal
+                                                                                                                                                      (B₁ *
+                                                                                                                                                        t ^
+                                                                                                                                                          (↑N)⁻¹) ∧
+                                                                                                                                                  (Marea
+                                                                                                                                                        p)
+                                                                                                                                                      {ζ |
+                                                                                                                                                        |Q
+                                                                                                                                                              ζ| ≤
+                                                                                                                                                          t} ≤
+                                                                                                                                                    ENNReal.ofReal
+                                                                                                                                                      (↑b *
+                                                                                                                                                          B₁ *
+                                                                                                                                                        t ^
+                                                                                                                                                          (↑N)⁻¹)
+'CriticalEmbedding.NewBatch01.exists_reference_family_tangent_cometric_radial_sublevel_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

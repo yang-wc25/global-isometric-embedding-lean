@@ -258,3 +258,25 @@ AH16a and AH20; B07's unpublished HD5/HD6 candidates are not prerequisites.
 AH29, AH30, AH31 and the unclaimed NativeRadialMeasure proposal remain
 outside the current single-name publication. The original three agents
 continue under the existing roles and shared lock without descendants.
+
+RadialFamilySublevel is published as7feced08c68e50c63f8d924df8c46480442fe0b4,
+parent/expectedcb125d4026b38e85e5de5d439d9d1b0da3f24f5f, force=false,
+with35 full readbacks and exact tree preservation (Issue7446589011).
+The next publication contains only AH29 NativeRadialSublevel, one source
+and one public declaration, whose author, independent and canonical gates
+are complete. The original same-metric family and angular guard are retained.
+
+AH32's complete joint Schur transport contract was frozen in
+MovingSchur/DAG.md (SHA256 a654b434a80d4c7f69add74dcdb6e82d9cf7cc10d3a040c06ae2d45093506937)
+before Transport.lean existed. Root and the original independent reviewer
+checked the full head and public dependencies. The fresh main was
+228db5b7bac1a11cc653fa677eb3756f5f41fd6e after456 Issue comments;
+the50 intervening B03/B09 blobs were synchronized exactly, without
+existing Lean, root-control or pin changes. Only the original proof agent
+will implement the single complete material-and-angle derivative after
+Issue registration7446687352. AH30 supplies the same physical kernel chart and full
+angular pencil once. Actual rank/corank, legal-angle normal surjectivity,
+ordinary roots, geometric frame election and signed persistence remain
+with original #6. AH30, AH31, AH32 and NativeRadialMeasure production are
+excluded from the next AH29 publication. The same three direct agents
+continue; no new team, descendants, branches or scheduled work is created.

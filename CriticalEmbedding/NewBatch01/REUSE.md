@@ -187,3 +187,15 @@ Hausdorff-image factor then give common model and image sublevel bounds.
 The same angular compact guard, normalized quadratic tests and exponent
 are retained. No inverse, weighted law or per-material-to-uniform
 quantifier exchange is assumed; B07 keeps its generic two-way comparison.
+
+AH29 consumes AH25 once for the original prescribed metric and selected
+implicit family. AH23, applied again to the same metric, preferred chart,
+marking map and fixed pullback, recovers coefficient regularity which AH25
+does not export. Pullback along the material projection supplies AH28's
+joint coefficient hypothesis, so AH28 applies on the original compact
+angular guard with the original uniform angular estimate. No new family
+or smaller angular guard is selected. The result retains that estimate
+and gives common radial model and image bounds for each compact positive
+radius set. Its fixed-C kernel clause remains fixed-C; moving physical
+operators require a separate explicit pointwise application of the
+physical normalization theorem and cannot be silently substituted here.

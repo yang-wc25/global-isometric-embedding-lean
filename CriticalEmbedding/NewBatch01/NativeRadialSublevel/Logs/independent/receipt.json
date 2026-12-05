@@ -1,0 +1,53 @@
+{
+  "start_utc": "2026-12-05T21:53:00.111998+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "NativeRadialSublevel/Reference": "921462b247f1724bfb9564f8135228f6a55bac3aebf3a8dd0b114ce753c7e716"
+  },
+  "fresh_sources": [
+    "NativeRadialSublevel/Reference"
+  ],
+  "independent_graph_sha256": "c0ef713ec26fac1bb0cd10abf6e21183d2541ab8e4da10810e2945e9a45e172f",
+  "project_source_count": 109,
+  "prerequisite_object_count": 108,
+  "query_sha256": "91732b578b2cc2974c2fc5ab6e59e3e2ec93e63cc320b5f541a8d870336de58e",
+  "entries": [
+    {
+      "source": "NativeRadialSublevel/Reference",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/native-radial-m5nowkrz/CriticalEmbedding/NewBatch01/NativeRadialSublevel/Reference.olean",
+        "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Reference.lean"
+      ],
+      "start_utc": "2026-12-05T21:53:00.182548+00:00",
+      "finish_utc": "2026-12-05T21:53:08.501296+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/native-radial-m5nowkrz/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T21:53:08.501817+00:00",
+      "finish_utc": "2026-12-05T21:53:10.677671+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "7d1f6c59c9168cf0ab71c75190e553cb12ab9195c57de1307bdde39d60beda9f"
+    }
+  ],
+  "axioms": {
+    "exists_reference_family_tangent_cometric_radial_sublevel_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T21:53:10.678257+00:00"
+}
