@@ -1,0 +1,24 @@
+CriticalEmbedding.NewBatch05.exists_compact_prescribed_metric_kernel_adjoint_floor.{u_1, u_2, u_3, u_4, u_5, u_6, u_7,
+    u_8}
+  {P : Type u_1} {K : Type u_2} {S : Type u_3} {T : Type u_4} {R : Type u_5} [TopologicalSpace P] [CompactSpace P]
+  [TopologicalSpace K] [CompactSpace K] [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup T] [NormedSpace ℝ T] [FiniteDimensional ℝ T] [NormedAddCommGroup R] [NormedSpace ℝ R]
+  [FiniteDimensional ℝ R] {V : P × K → Type u_6} {W : P × K → Type u_7} {E : P × K → Type u_8}
+  [(z : P × K) → TopologicalSpace (V z)] [(z : P × K) → AddCommGroup (V z)] [(z : P × K) → Module ℝ (V z)]
+  [∀ (z : P × K), IsTopologicalAddGroup (V z)] [∀ (z : P × K), ContinuousSMul ℝ (V z)]
+  [(z : P × K) → NormedAddCommGroup (W z)] [(z : P × K) → NormedSpace ℝ (W z)] [(z : P × K) → TopologicalSpace (E z)]
+  [(z : P × K) → AddCommGroup (E z)] [(z : P × K) → Module ℝ (E z)] [∀ (z : P × K), IsTopologicalAddGroup (E z)]
+  [∀ (z : P × K), ContinuousSMul ℝ (E z)] [TopologicalSpace (Bundle.TotalSpace S V)] [FiberBundle S V]
+  [VectorBundle ℝ S V] [TopologicalSpace (Bundle.TotalSpace T W)] [FiberBundle T W] [VectorBundle ℝ T W]
+  [TopologicalSpace (Bundle.TotalSpace R E)] [FiberBundle R E] [VectorBundle ℝ R E]
+  (gV : Bundle.ContinuousRiemannianMetric S V) (gE : Bundle.ContinuousRiemannianMetric R E)
+  (H : (z : P × K) → V z →L[ℝ] W z) (A : (z : P × K) → V z →L[ℝ] E z) :
+  ∃ D,
+    (∀ (z : P × K) (y : E z) (w : ↥(↑(H z)).ker), ((gV.inner z) ↑((D z) y)) ↑w = ((gE.inner z) y) ((A z) ↑w)) ∧
+      ((Continuous fun z => Bundle.TotalSpace.mk' (S →L[ℝ] T) z (H z)) →
+        (Continuous fun z => Bundle.TotalSpace.mk' (S →L[ℝ] R) z (A z)) →
+          (∀ (z : P × K), Function.Surjective ⇑(H z) ∧ Function.Surjective ⇑((↑(A z)).domRestrict (↑(H z)).ker)) →
+            ∃ κ, 0 < κ ∧ ∀ (z : P × K) (y : E z), κ * √(((gE.inner z) y) y) ≤ √(((gV.inner z) ↑((D z) y)) ↑((D z) y)))
+'CriticalEmbedding.NewBatch05.exists_compact_prescribed_metric_kernel_adjoint_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

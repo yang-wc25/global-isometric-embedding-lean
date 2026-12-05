@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-05T23:27:57.265983+00:00",
+  "first_sync_exit_code": 1,
+  "first_sync_output": {
+    "tag": "main-sync-44",
+    "matched": 39,
+    "missing": [
+      "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py"
+    ]
+  },
+  "missing_source": "no exact local workspace donor; fetched full immutable published source",
+  "downloaded_ref": "789b3743256e1ef3e0a6d149e00bbe61b5d912f5",
+  "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+  "git_blob": "28dcc054323e5a473db9fab97591e54390f48b5a",
+  "sha256": "6b3972c9089188d45e8362c5f1fabd5aa6f11e772f7670044b92dded064e0ab8",
+  "bytes": 21487,
+  "executed_downloaded_code": false,
+  "retry_result_not_yet_recorded": true
+}

@@ -1,0 +1,162 @@
+CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean:167:31: error: Type mismatch
+  (D z) y
+has type
+  ↥(↑(H z)).ker
+but is expected to have type
+  (⇑floorMaterialProjection *ᵖ V) z
+CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean:167:46: error: Type mismatch
+  w
+has type
+  ↥(↑(H z)).ker
+but is expected to have type
+  (⇑floorMaterialProjection *ᵖ V) z
+CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean:167:77: error: Type mismatch
+  w
+has type
+  ↥(↑(H z)).ker
+but is expected to have type
+  (⇑floorMaterialProjection *ᵖ V) z
+CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean:173:45: error: Type mismatch
+  w
+has type
+  UZ z
+but is expected to have type
+  (⇑floorMaterialProjection *ᵖ V) z
+CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean:176:48: error: Type mismatch
+  (D z) y
+has type
+  ↥(↑(H z)).ker
+but is expected to have type
+  (⇑floorMaterialProjection *ᵖ V) z
+CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean:176:63: error: Type mismatch
+  (D z) y
+has type
+  ↥(↑(H z)).ker
+but is expected to have type
+  (⇑floorMaterialProjection *ᵖ V) z
+CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean:176:83: error: unsolved goals
+GM : Type u_1
+GT : Type u_2
+M : Type u_3
+Θ : Type u_4
+F : Type u_5
+inst✝³⁵ : NormedAddCommGroup GM
+inst✝³⁴ : NormedSpace ℝ GM
+inst✝³³ : TopologicalSpace M
+inst✝³² : ChartedSpace GM M
+inst✝³¹ : NormedAddCommGroup GT
+inst✝³⁰ : NormedSpace ℝ GT
+inst✝²⁹ : TopologicalSpace Θ
+inst✝²⁸ : ChartedSpace GT Θ
+inst✝²⁷ : NormedAddCommGroup F
+inst✝²⁶ : InnerProductSpace ℝ F
+V : M → Type u_6
+inst✝²⁵ : (m : M) → NormedAddCommGroup (V m)
+inst✝²⁴ : (m : M) → NormedSpace ℝ (V m)
+inst✝²³ : TopologicalSpace (TotalSpace F V)
+inst✝²² : FiberBundle F V
+inst✝²¹ : VectorBundle ℝ F V
+G : Type u_7
+inst✝²⁰ : NormedAddCommGroup G
+inst✝¹⁹ : NormedSpace ℝ G
+inst✝¹⁸ : FiniteDimensional ℝ G
+E : M → Type u_8
+inst✝¹⁷ : (m : M) → TopologicalSpace (E m)
+inst✝¹⁶ : (m : M) → AddCommGroup (E m)
+inst✝¹⁵ : (m : M) → Module ℝ (E m)
+inst✝¹⁴ : ∀ (m : M), IsTopologicalAddGroup (E m)
+inst✝¹³ : ∀ (m : M), ContinuousSMul ℝ (E m)
+inst✝¹² : TopologicalSpace (TotalSpace G E)
+inst✝¹¹ : FiberBundle G E
+inst✝¹⁰ : VectorBundle ℝ G E
+q : ℕ
+H : (z : (M × ↑I) × Θ) → V z.1.1 →L[ℝ] W
+hH : floorMaterialRowRegular H
+ho : ∀ (z : (M × ↑I) × Θ), Function.Surjective ⇑(H z)
+d₀ : ↑I
+θ₀ : Θ
+inst✝⁹ : ContMDiffVectorBundle ∞ F V 𝓘(ℝ, GM)
+inst✝⁸ : FiniteDimensional ℝ GM
+inst✝⁷ : IsManifold 𝓘(ℝ, GM) ∞ M
+inst✝⁶ : T2Space M
+inst✝⁵ : CompactSpace M
+inst✝⁴ : FiniteDimensional ℝ GT
+inst✝³ : IsManifold 𝓘(ℝ, GT) ∞ Θ
+inst✝² : T2Space Θ
+inst✝¹ : CompactSpace Θ
+inst✝ : FiniteDimensional ℝ F
+g : ContMDiffRiemannianMetric 𝓘(ℝ, GM) ∞ F V
+hdim : Module.finrank ℝ GM + Module.finrank ℝ GT < Module.finrank ℝ F - q
+originalAtlas : VectorPrebundle ℝ Q fun x => ↥(↑(H x)).ker :=
+  euclideanModelPrebundle
+    (bundleKernelPrebundle F W ((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)) (⇑floorMaterialProjection *ᵖ V)
+      (Trivial ((M × ↑I) × Θ) W) H hH ho)
+materialAtlas : VectorPrebundle ℝ Q fun x => ↥(↑(L₀ x)).ker :=
+  euclideanModelPrebundle (bundleKernelPrebundle F W 𝓘(ℝ, GM) V (Trivial M W) L₀ ⋯ ⋯)
+x✝⁸ : TopologicalSpace (TotalSpace Q UZ) := originalAtlas.totalSpaceTopology
+x✝⁷ : FiberBundle Q UZ := originalAtlas.toFiberBundle
+x✝⁶ : VectorBundle ℝ Q UZ := VectorPrebundle.toVectorBundle originalAtlas
+x✝⁵ : TopologicalSpace (TotalSpace Q K₀) := materialAtlas.totalSpaceTopology
+x✝⁴ : FiberBundle Q K₀ := materialAtlas.toFiberBundle
+x✝³ : VectorBundle ℝ Q K₀ := VectorPrebundle.toVectorBundle materialAtlas
+x✝² : TopologicalSpace (TotalSpace Q (⇑floorMaterialProjection *ᵖ K₀)) :=
+  Pullback.TotalSpace.topologicalSpace Q K₀ ⇑floorMaterialProjection
+x✝¹ : FiberBundle Q (⇑floorMaterialProjection *ᵖ K₀) := FiberBundle.pullback floorMaterialProjection
+x✝ : VectorBundle ℝ Q (⇑floorMaterialProjection *ᵖ K₀) := VectorBundle.pullback ℝ floorMaterialProjection
+S :
+  (z : (M × ↑I) × Θ) →
+    UZ z ≃L[ℝ]
+      (⇑CriticalEmbedding.NewBatch05.materialHomProjection✝ *ᵖ
+          (NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.materialHomFixedRow✝ H d₀ θ₀)))
+        z
+hS :
+  ContMDiff ((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)) (((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod 𝓘(ℝ, Q →L[ℝ] Q)) ∞
+    fun z => ⟨z, ↑(S z)⟩
+hSi :
+  ContMDiff ((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)) (((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod 𝓘(ℝ, Q →L[ℝ] Q)) ∞
+    fun z => ⟨z, ↑(S z).symm⟩
+raw :
+  TotalSpace Q UZ ≃ₘ⟮((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+    ((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+    TotalSpace Q
+      (⇑CriticalEmbedding.NewBatch05.materialHomProjection✝ *ᵖ
+        (NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.materialHomFixedRow✝ H d₀ θ₀)))
+hf : ∀ (z : TotalSpace Q UZ), raw z = ⟨z.proj, (S z.proj) z.snd⟩
+hi :
+  ∀
+    (z :
+      TotalSpace Q
+        (⇑CriticalEmbedding.NewBatch05.materialHomProjection✝ *ᵖ
+          (NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.materialHomFixedRow✝ H d₀ θ₀)))),
+    raw.symm z = ⟨z.proj, (S z.proj).symm z.snd⟩
+Ψ : TotalSpace Q UZ ≃ₘ⟮((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+  ((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+  TotalSpace Q (⇑floorMaterialProjection *ᵖ K₀) :=
+  raw
+R : (m : M) → K₀ m →L[ℝ] E m
+gE : ContinuousRiemannianMetric G (⇑floorMaterialProjection *ᵖ E)
+gZ : ContMDiffRiemannianMetric ((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)) ∞ F (⇑floorMaterialProjection *ᵖ V) :=
+  floorPulseMetric g
+⊢ ∃ D,
+    (∀ (z : (M × ↑I) × Θ) (y : (⇑floorMaterialProjection *ᵖ E) z) (w : ↥(↑(H z)).ker),
+        ((g.inner (floorMaterialProjection z)) sorry) sorry =
+          ((gE.inner z) y) (((R (floorMaterialProjection z) ∘SL ↑(S z)) ∘SL floorProjection H ho g z) sorry)) ∧
+      (ContMDiff 𝓘(ℝ, GM) (𝓘(ℝ, GM).prod 𝓘(ℝ, Q →L[ℝ] G)) ∞ (T% R) →
+        (∀ (m : M), Function.Surjective ⇑(R m)) →
+          (ContMDiff ((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT))
+              (((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod 𝓘(ℝ, F →L[ℝ] G)) ∞ fun z =>
+              ⟨z, (R (floorMaterialProjection z) ∘SL ↑(S z)) ∘SL floorProjection H ho g z⟩) ∧
+            (∀ (z : (M × ↑I) × Θ) (w : UZ z),
+                ((R (floorMaterialProjection z) ∘SL ↑(S z)) ∘SL floorProjection H ho g z) sorry =
+                  (R (floorMaterialProjection z)) ((S z) w)) ∧
+              ∃ κ,
+                0 < κ ∧
+                  ∀ (z : (M × ↑I) × Θ) (y : (⇑floorMaterialProjection *ᵖ E) z),
+                    κ * √(((gE.inner z) y) y) ≤ √(((g.inner (floorMaterialProjection z)) sorry) sorry))
+'CriticalEmbedding.NewBatch05.exists_compact_prescribed_metric_kernel_adjoint_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMaterialFloor.original_material_extension_with_uniform_floor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

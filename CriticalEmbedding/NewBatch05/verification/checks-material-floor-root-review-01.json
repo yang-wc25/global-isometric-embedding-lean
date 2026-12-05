@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-05T22:26:11.144016+00:00",
+  "plan_sha256": "e707a068c79a9c7919ead8eaad420985c37e9c63cf3c24e053709209541ff8e6",
+  "source_sha256": "1e102f095a3564ec4ea8790df13f151a162e812763a6e96e5135a2eef058818d",
+  "receipt_sha256": "117c47d7cddb17f404e6e4d8d2d8cbb7b429c965e79dd969dc4153c6f5eba162",
+  "raw_log_sha256": "22a0344cc5e8e1ac831691d08125e6a1e55bbb1b355e793a9f7d6a7f5be7afaf",
+  "whole_strict_exit": 0,
+  "elapsed_seconds": 39.11885810300009,
+  "seven_inputs_unchanged": true,
+  "exact_two_native_names_and_standard_axioms": true,
+  "root_full_source_and_plan_reviewed": true,
+  "original_quantifier_order_preserved": true,
+  "given_material_reference_map_not_constructed": true,
+  "literal_physical_kernel_subtype_values": true,
+  "smooth_kernel_instances_derived_from_native_prebundles": true,
+  "source_scope_not_in_packets7_or8": true,
+  "lake_integration_and_publication_pending": true
+}

@@ -1,0 +1,41 @@
+{
+  "start_utc": "2026-12-05T22:22:56.348677+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/independent_review/build/CriticalEmbedding/NewBatch05/ChecksMaterialFloor.olean",
+    "CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean"
+  ],
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "e09c1d1ec2e20793b3fc2640c9a2a6d8a621956a5ff1e28ee7027472f3fba144",
+  "exit_code": 1,
+  "inputs_sha256": {
+    "CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean": "e09c1d1ec2e20793b3fc2640c9a2a6d8a621956a5ff1e28ee7027472f3fba144",
+    "CriticalEmbedding/NewBatch05/OriginalMaterialKernelHom.lean": "98dcdabcdfd19e82e68bc1bf053abcf3cd194750564eed396e0f0eda7badff12",
+    "CriticalEmbedding/NewBatch05/OriginalMaterialKernelHom.olean": "fad46d279f54255586817a794ac9a914033ed48d370feb27b0b682bd50c1c0ea",
+    "CriticalEmbedding/NewBatch05/MetricKernelExtension.lean": "4e596f4a01d7fa123b241e7279ae7c514ab854af49ab52693d3f7a662084f26c",
+    "CriticalEmbedding/NewBatch05/MetricKernelExtension.olean": "230dce621493b919d580600e3703ad9273eb6d17a7846b2d6d8e896d66023a5f",
+    "CriticalEmbedding/NewBatch05/CompactMetricFloor.lean": "6fc72d3b399e1f6431d41bb52a19b786c38bccc219cad97455239499176c7148",
+    "CriticalEmbedding/NewBatch05/CompactMetricFloor.olean": "66f4fcf3cf64b5c26d9c2fa918b4491c4e0e7b688e7626d16372c072165a3321"
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "8086cbf5ffdfcc8bc8ccc73a697def0cbffaa11c60452a8a728260764fa87667",
+  "axioms": {
+    "CriticalEmbedding.NewBatch05.exists_compact_prescribed_metric_kernel_adjoint_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksMaterialFloor.original_material_extension_with_uniform_floor": [
+      "propext",
+      "sorryAx",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "all_queries_verified": false,
+  "elapsed_seconds": 40.04687552098767
+}

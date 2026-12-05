@@ -1,0 +1,29 @@
+{
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/CompactMetricFloorImport.lean"
+  ],
+  "outer_flock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "6fc72d3b399e1f6431d41bb52a19b786c38bccc219cad97455239499176c7148",
+  "reader_sha256": "3d53b33e1c19908bae3f20f5f87f3c15e0310a2c86b46b8324113370322edebd",
+  "snapshot": "CriticalEmbedding/NewBatch05/verification/attempt-sources/CompactMetricFloorReader-01.lean",
+  "snapshot_sha256": "3d53b33e1c19908bae3f20f5f87f3c15e0310a2c86b46b8324113370322edebd",
+  "object_before": "66f4fcf3cf64b5c26d9c2fa918b4491c4e0e7b688e7626d16372c072165a3321",
+  "object_after": "66f4fcf3cf64b5c26d9c2fa918b4491c4e0e7b688e7626d16372c072165a3321",
+  "inputs": {
+    "UT28_source": "4dac8743af7a9c2255874ef74a8586781745cc4293885534129a8aed25e7be79",
+    "UT28_object": "716d5743641fd6e449b15c511ed627dceb83981fe5dd1703adce8df5209746d7",
+    "plan": "eef359ce349e1abf0271f2396b47f622b44b731ef6221f8ba8b2cecd0c2a67ea"
+  },
+  "inputs_after": {
+    "UT28_source": "4dac8743af7a9c2255874ef74a8586781745cc4293885534129a8aed25e7be79",
+    "UT28_object": "716d5743641fd6e449b15c511ed627dceb83981fe5dd1703adce8df5209746d7",
+    "plan": "eef359ce349e1abf0271f2396b47f622b44b731ef6221f8ba8b2cecd0c2a67ea"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 2.3034776279964717,
+  "raw_log_sha256": "182691a466ae9bba5347295a4cec972a826bb8cfe0e0a6f330e9eaaf2cc95f1a"
+}

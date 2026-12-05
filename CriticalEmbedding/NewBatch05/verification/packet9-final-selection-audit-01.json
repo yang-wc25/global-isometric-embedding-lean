@@ -1,0 +1,158 @@
+{
+  "result": "passed",
+  "utc": "2026-12-05T23:25:42.901066+00:00",
+  "stage": "Prepublication independent static audit of the frozen initial 43-file ninth candidate, before addition of this report and the two explicit historical copies. No Lean, Lake, packaging helper, or Git action executed.",
+  "candidate_sha256": "83ed6e582e6b385f7e4590850f0cb0de062c69b0ac8c597a75f1a42bab464ba4",
+  "manifest_sha256": "5f1d0135b891f04444e90d71a5c9c22cc2cb893acf466316fc8f26db0298cd07",
+  "packing_script_sha256": "8934393a967d6a1d4a5b7efeb5de6c6a7b7d2d52964cfd3559adf1229b317059",
+  "initial_candidate_copy": "packet9-initial-candidate-01.json",
+  "initial_manifest_copy": "packet9-initial-manifest-01.json",
+  "candidate_parent": "114d165353599d0037fba05597528607898ab4da",
+  "candidate_parent_tree": "3613c6007ceb2272dd1bfacd61459d048db8341f",
+  "initial_file_count": 43,
+  "utf8_bytes": 814075,
+  "batches": 55,
+  "unicode_fragments": 78,
+  "all_original_utf8_current_disk_frozen_sha256_git_blob_and_reassembled_fragments_checked": true,
+  "exact_owned_allowlist": true,
+  "modified_existing": [
+    "CriticalEmbedding/NewBatch05/CLAIM.md",
+    "CriticalEmbedding/NewBatch05/DEPENDENCIES.md",
+    "CriticalEmbedding/NewBatch05/README.md",
+    "CriticalEmbedding/NewBatch05/VERIFICATION.md"
+  ],
+  "new_files": 39,
+  "previous_packet8": {
+    "immutable_readback": {
+      "commit": "114d165353599d0037fba05597528607898ab4da",
+      "tree": "3613c6007ceb2272dd1bfacd61459d048db8341f",
+      "manifest_sha256": "02084a53fcf05c9335292e54173882fba1e0fd434ffaaabb60ee01b654b9f233",
+      "manifest_git_blob": "e791c4bc0892e36e3c4135e453b38acc80fb9e96",
+      "readback_receipt_sha256": "b99aa2708b7affcd102f708eb3bfd94ee00ea50cafb9342e7e7c9efe6a3bfb80"
+    },
+    "all_eighth_frozen_records_actual_immutable_receipt_and_git_blobs_compared": 78,
+    "all_eighth_original_upload_bytes_reassembled": 1482182,
+    "previous_batches": 99,
+    "previous_fragments": 141,
+    "recursive_git_tree_objects_independently_reconstructed": 515,
+    "post_download_build_source_count": 53,
+    "post_download_exit": 0,
+    "post_download_jobs": 4136,
+    "post_download_elapsed_seconds": 8.018622136994964,
+    "post_download_log_sha256": "3677e1ee86a71423380418fdfe6aee51b8471c32baaf4dc2b33efd035ac2325f"
+  },
+  "scoped_sources": {
+    "inherited": 53,
+    "new": [
+      "CompactMetricFloor",
+      "ChecksMaterialFloor",
+      "AllMaterialFloor"
+    ],
+    "total": 56,
+    "all_before_after_current_and_three_scope_maps_agree": true,
+    "unfiltered_runner_inventory_count": 60,
+    "runner_extra_identifiers": [
+      "CriticalEmbedding/NewBatch05/ChecksTorusApproximation.lean",
+      "CriticalEmbedding/NewBatch05/FourierAngleBridge.lean",
+      "CriticalEmbedding/NewBatch05/TorusPolynomialDensity.lean",
+      "CriticalEmbedding/NewBatch05/TorusSamplingWeights.lean"
+    ]
+  },
+  "scope_native_queries": {
+    "CriticalEmbedding.NewBatch05.exists_compact_prescribed_metric_kernel_adjoint_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksMaterialFloor.original_material_extension_with_uniform_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "exact_historical_seven_inputs": {
+    "CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean": "1e102f095a3564ec4ea8790df13f151a162e812763a6e96e5135a2eef058818d",
+    "CriticalEmbedding/NewBatch05/OriginalMaterialKernelHom.lean": "98dcdabcdfd19e82e68bc1bf053abcf3cd194750564eed396e0f0eda7badff12",
+    "CriticalEmbedding/NewBatch05/OriginalMaterialKernelHom.olean": "fad46d279f54255586817a794ac9a914033ed48d370feb27b0b682bd50c1c0ea",
+    "CriticalEmbedding/NewBatch05/MetricKernelExtension.lean": "4e596f4a01d7fa123b241e7279ae7c514ab854af49ab52693d3f7a662084f26c",
+    "CriticalEmbedding/NewBatch05/MetricKernelExtension.olean": "230dce621493b919d580600e3703ad9273eb6d17a7846b2d6d8e896d66023a5f",
+    "CriticalEmbedding/NewBatch05/CompactMetricFloor.lean": "6fc72d3b399e1f6431d41bb52a19b786c38bccc219cad97455239499176c7148",
+    "CriticalEmbedding/NewBatch05/CompactMetricFloor.olean": "66f4fcf3cf64b5c26d9c2fa918b4491c4e0e7b688e7626d16372c072165a3321"
+  },
+  "native_reader_receipt_sha256": "117c47d7cddb17f404e6e4d8d2d8cbb7b429c965e79dd969dc4153c6f5eba162",
+  "native_reader_raw_log_sha256": "22a0344cc5e8e1ac831691d08125e6a1e55bbb1b355e793a9f7d6a7f5be7afaf",
+  "historical_vs_canonical_object_receipt": {
+    "sha256": "d607facfce4e454bf2a27f4ff8230b201c93aade0e09bb28a11510bd836d7820",
+    "three_historical_objects_differ_from_present_canonical_objects": true,
+    "current_objects_source_identities_and_actual_traces_verified": true
+  },
+  "mathematical_scope": "One comparison S and its inverse precede every supplied material row R; the same physical projection produces the same ambient A, prior to the target metric, and the UT30 adjoint D precedes the regularity and surjectivity hypotheses used for a global positive floor. The consumer has no constructed reference epimorphism or physical row.",
+  "attempts": [
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/CompactMetricFloor-01.lean",
+      "sha256": "0f92c0af3fedd51acea54a119358c4ca134f40a8ad71e46ded5e10e751926fa7",
+      "receipt": "compact-metric-floor-source-01.json",
+      "exit_code": 1
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/CompactMetricFloor-02.lean",
+      "sha256": "6fc72d3b399e1f6431d41bb52a19b786c38bccc219cad97455239499176c7148",
+      "receipt": "compact-metric-floor-source-02.json",
+      "exit_code": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/CompactMetricFloorReader-01.lean",
+      "sha256": "3d53b33e1c19908bae3f20f5f87f3c15e0310a2c86b46b8324113370322edebd",
+      "receipt": "compact-metric-floor-reader-01.json",
+      "exit_code": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMaterialFloor-01.lean",
+      "sha256": "3e4ea854212978f27871e566c148b6be70479fa7b311b65076410fac3cbf5b8c",
+      "receipt": "checks-material-floor-independent-01.json",
+      "exit_code": 1
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMaterialFloor-02.lean",
+      "sha256": "e09c1d1ec2e20793b3fc2640c9a2a6d8a621956a5ff1e28ee7027472f3fba144",
+      "receipt": "checks-material-floor-independent-02.json",
+      "exit_code": 1
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksMaterialFloor-03.lean",
+      "sha256": "1e102f095a3564ec4ea8790df13f151a162e812763a6e96e5135a2eef058818d",
+      "receipt": "checks-material-floor-independent-03.json",
+      "exit_code": 0
+    }
+  ],
+  "raw_receipt_log_pairs_rehashed": 9,
+  "integration": {
+    "targets": [
+      "CriticalEmbedding.NewBatch05.AllMaterialFloor",
+      "CriticalEmbedding.NewBatch05.ChecksMaterialFloor",
+      "CriticalEmbedding.NewBatch05.ChecksMetricOperators",
+      "CriticalEmbedding.NewBatch05.ChecksHomAngle",
+      "CriticalEmbedding.NewBatch05.ChecksMaterialComparison",
+      "CriticalEmbedding.NewBatch05.ChecksFullKernelComparison",
+      "CriticalEmbedding.NewBatch05.ChecksKernelChain",
+      "CriticalEmbedding.NewBatch05.ChecksCancellation",
+      "CriticalEmbedding.NewBatch05.ChecksNext",
+      "CriticalEmbedding.NewBatch05.Checks",
+      "CriticalEmbedding"
+    ],
+    "exit_code": 0,
+    "jobs": 4139,
+    "elapsed_seconds": 67.8747134150035,
+    "log_sha256": "af43a25768cdfc505c64f9cd1ffedae3367eb3b593c41ad9520a83c13f8c84d2"
+  },
+  "future_implementation_modules_excluded": [
+    "AllTorusApproximation",
+    "ChecksTorusApproximation",
+    "FourierAngleBridge",
+    "TorusPolynomialDensity",
+    "TorusSamplingWeights",
+    "TorusSmoothness"
+  ],
+  "documented_checkpoint": "Eight published scopes total 175; ninth candidate contains two queries; ten independently verified local scopes total 182. UT31–34 sources and evidence are outside this publishing scope; the main theorem remains open.",
+  "ninth_publication_and_post_download_not_certified_here": true
+}

@@ -240,3 +240,5 @@ The 61-source packet-10 scope is separately frozen. Physical common bounds
 and angular modulus, original onto held-table existence and the final
 Theorem 1 proof term remain missing upstream; none is replaced by these
 conditional approximation or regularity interfaces.
+
+Packet 8 is now immutable `114d165353599d0037fba05597528607898ab4da`: 53 published sources, four new native queries, 78/78 full readback and actual ten-target post-readback Lake exit 0. This updates the earlier checkpoint without altering its recorded historical state. Packet 9 remains separately scoped to 56 source files.

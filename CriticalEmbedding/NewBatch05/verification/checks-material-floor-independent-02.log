@@ -1,0 +1,11 @@
+CriticalEmbedding/NewBatch05/ChecksMaterialFloor.lean:217:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContMDiffVectorBundle ∞ Q UZ ((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'CriticalEmbedding.NewBatch05.exists_compact_prescribed_metric_kernel_adjoint_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMaterialFloor.original_material_extension_with_uniform_floor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

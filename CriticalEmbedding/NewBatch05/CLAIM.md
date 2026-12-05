@@ -79,3 +79,20 @@ These claims retain the original Stress ownership of physical rows, common
 physical bounds and angular modulus, reference epimorphism and endpoint.
 Only the original three direct agents are active; there are no descendant
 agents, schedules, wake-ups, new branches or force pushes.
+
+## Packet 8 publication checkpoint 2026-12-05T23:23:00.013284+00:00
+
+Commit `114d165353599d0037fba05597528607898ab4da`, parent/expected
+`46036e0e7b3177e80ae7e2b70660c2f4256d3c3a`, tree
+`3613c6007ceb2272dd1bfacd61459d048db8341f`, one successful force=false CAS.
+All 78 submitted UTF-8 files (1,482,182 bytes) matched the immutable full
+readback and recomputed Git blobs; exact own delta, 515 binary tree objects
+reconstructed. Receipt SHA256 `b99aa2708b7affcd102f708eb3bfd94ee00ea50cafb9342e7e7c9efe6a3bfb80`.
+After four fetched Lean sources were materialized, the exact ten-target
+post-readback command exited 0: 4136 jobs in 8.018622136994964 seconds.
+Raw SHA256 `3677e1ee86a71423380418fdfe6aee51b8471c32baaf4dc2b33efd035ac2325f`. All 53 frozen source hashes were identical
+before/after/current. The raw inventory contains 62 current local files,
+including later scopes as historical metadata only. Published query scopes
+now total 175; the ten separately checked local scopes total 182. The main
+theorem remains open. Packet 9's genuine 56-source integration is already
+0; its own publication/readback is the next gate.

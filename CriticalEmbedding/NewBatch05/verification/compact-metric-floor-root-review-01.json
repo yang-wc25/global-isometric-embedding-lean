@@ -1,0 +1,20 @@
+{
+  "reviewed_utc": "2026-12-05T22:12:46.373556+00:00",
+  "source_sha256": "6fc72d3b399e1f6431d41bb52a19b786c38bccc219cad97455239499176c7148",
+  "object_sha256": "66f4fcf3cf64b5c26d9c2fa918b4491c4e0e7b688e7626d16372c072165a3321",
+  "source_receipt_sha256": "f1f00b18ca3926ec3c2c53cbec33b2139a2d507a9e6574cf1b45800e44ece903",
+  "reader_receipt_sha256": "f1a0d1329a4d300fb9c02751b77e58fdf0cf79b122f9c133bd073e6815990c06",
+  "source_exit": 0,
+  "reader_exit": 0,
+  "source_raw_sha256": "2b59b8b03d54d9cc8aa6a127f7b60b2043855acc98d44d1be00a3148a3e0dfc0",
+  "reader_raw_sha256": "182691a466ae9bba5347295a4cec972a826bb8cfe0e0a6f330e9eaaf2cc95f1a",
+  "full_public_statement_matches_frozen_plan_modulo_whitespace": true,
+  "inputs_unchanged_both_runs": true,
+  "query_count_each_run": 1,
+  "native_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "joint_material_consumer_not_yet_implemented": true
+}

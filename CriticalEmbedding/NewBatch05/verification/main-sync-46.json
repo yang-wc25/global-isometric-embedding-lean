@@ -1,0 +1,160 @@
+{
+  "from_commit": "88af3ffbaa769c14b3eee9bdd64b9d1f458633aa",
+  "to_commit": "a994be8f5ea5261a788b96f783e41bfbf994c4df",
+  "tree": "c6437ce64994a722bf786538b9df233e65007eb2",
+  "utc": "2026-12-05T23:30:36.611484+00:00",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "sha": "f41dba554239def5929deed2f17b206f1fcd67d5",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/BUILD.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "sha": "97b94486979fa8ce15ca3e23c337ac9ae3acf1f8",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/CLAIM.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-schur-normal-transport-01/canonical-axioms.log",
+      "sha": "68dbc16cf3aac584f9d73946ba7a649ecdc6a742",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-schur-normal-transport-01/canonical-axioms.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-schur-normal-transport-01/default.log",
+      "sha": "85fde9c0cc97afa8b47b996ba85e1f495f5e0a1d",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-schur-normal-transport-01/default.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-schur-normal-transport-01/receipt.json",
+      "sha": "4adbca446e42ae16543187a146a72e91769b648e",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-schur-normal-transport-01/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-schur-normal-transport-01/schur-normal-transport.log",
+      "sha": "cda66675ca022967f0f8bc65f039c91b64cfa14c",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-schur-normal-transport-01/schur-normal-transport.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/publication-88af3ffb.json",
+      "sha": "43cec9583dd29c6cb03c3df15a3f29e8d41ada90",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/publication-88af3ffb.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "sha": "793227767dbcdbbe28a1ad50f6038c8e5a34a3fe",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/REUSE.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/All.lean",
+      "sha": "1d0364570c9d48946b498a196e75ab3cca097668",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/All.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Audit.md",
+      "sha": "d64e0a247c0a4473b3f8a154b04805cb3de39cbd",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Audit.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/BUILD.md",
+      "sha": "3e1749935803e6dad31923b703c2e5770a627d87",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/BUILD.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Checks.lean",
+      "sha": "8b133beb731215ebbb3775f1bc93a587df55f4ce",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Checks.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/DAG.md",
+      "sha": "3a6cb4541fad88acc14ddc56a5129ec137aa7e38",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/DAG.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Exports.json",
+      "sha": "47402383fc02126f23027bdcc68608e1b6b4cf1b",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Exports.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/Queries.lean",
+      "sha": "772a730e03eeaeff558de6c9f4e91569917d121a",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/Queries.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/author-01/Query-input.lean.txt",
+      "sha": "772a730e03eeaeff558de6c9f4e91569917d121a",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/author-01/Query-input.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/author-01/Query.log",
+      "sha": "68dbc16cf3aac584f9d73946ba7a649ecdc6a742",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/author-01/Query.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/author-01/Source-input.lean.txt",
+      "sha": "98fe4e68a2f0a81901a898bd909664acf835e396",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/author-01/Source-input.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/author-01/Source.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/author-01/Source.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/author-01/receipt.json",
+      "sha": "cc0e4831e7e9bd4aa64233f7b556a698251fc12a",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/author-01/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/dependency-intake.json",
+      "sha": "31a00c3348ce641e861be65ac4244d3aeadd3583",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/dependency-intake.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/independent/Audit.lean",
+      "sha": "ac3380599178397626141877cca22fa16a3f2386",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/independent/Audit.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/independent/Audit.log",
+      "sha": "68dbc16cf3aac584f9d73946ba7a649ecdc6a742",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/independent/Audit.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/independent/Transport.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/independent/Transport.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/independent/graph.json",
+      "sha": "3dbc2524825b473db0b395f543968da5accbb7f2",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/independent/graph.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/independent/receipt.json",
+      "sha": "4b251377b6fabb63b2004b32c5a6b4ce76bdae17",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/independent/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/phase1.json",
+      "sha": "206006f7fc304484af3d0d420a6d37e9a0af7fd1",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Logs/phase1.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/REUSE.md",
+      "sha": "c8d027f18ff952a360a6385a2922387d6ddcbf99",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/REUSE.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean",
+      "sha": "98fe4e68a2f0a81901a898bd909664acf835e396",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/SchurNormalTransport/Transport.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+      "sha": "18fc4956dda2526e332bbfa994010384e75c0200",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py"
+    }
+  ],
+  "all_git_blobs_match": true,
+  "own_subtree_untouched": true
+}

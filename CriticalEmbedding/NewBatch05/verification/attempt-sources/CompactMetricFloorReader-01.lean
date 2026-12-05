@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch05.CompactMetricFloor
+
+#check CriticalEmbedding.NewBatch05.exists_compact_prescribed_metric_kernel_adjoint_floor
+#print axioms CriticalEmbedding.NewBatch05.exists_compact_prescribed_metric_kernel_adjoint_floor

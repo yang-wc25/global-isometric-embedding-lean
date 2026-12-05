@@ -6,23 +6,23 @@ The mathematical source remains 60a95780c6dbbfca98a43b67b6837965cf17ff1d, TeX bl
 
 ## Current integration boundary
 
-Seven packets are published. The latest is
-`4d3379b332b2ab00283979b8aa3277386fff0542`, with expected parent
-`68ef0ec26210aa910fc44cb3f0dc6615144e8c1d` and `force=false`.
-All 660 submitted files, totaling 8,766,861 UTF-8 bytes, were read in full
+Eight packets are published. The latest is
+`114d165353599d0037fba05597528607898ab4da`, with expected parent
+`46036e0e7b3177e80ae7e2b70660c2f4256d3c3a` and `force=false`.
+All 78 submitted files, totaling 1,482,182 UTF-8 bytes, were read in full
 at that immutable commit and compared literally with the frozen content.
 Their Git blobs and the exact owned tree delta match. Independent binary
-reconstruction of 498 tree objects returns the same root tree. After five
-downloaded Lean files were materialized, the same nine-target Lake command
-passed again: 4,124 jobs in 8.497012 seconds, exit 0. All 49 published
-source hashes remained unchanged. The seven published scopes contain 171
-native axiom queries; the onto-substitution lemma has an empty closure,
-and the others use only the standard Lean axioms. These are scope query
-counts, not a claim that the global embedding theorem has been proved.
+reconstruction of 515 tree objects returns the same root tree. After four
+downloaded Lean files were materialized, the same ten-target Lake command
+passed again: 4,136 jobs in 8.018622 seconds, exit 0.
+All 53 published source hashes remained unchanged. The eight published
+scopes contain 175 native axiom queries; the onto-substitution lemma has
+an empty closure, and the others use only the standard Lean axioms. These
+are scope query counts, not a claim that the global theorem is proved.
 
 | Subsequent fixed scope | Independent native gate | Actual integration gate | Publication status at this checkpoint |
 | --- | --- | --- | --- |
-| UT28–29, prescribed two-metric floor and actual metric-projection extension | Four queries, whole-file strict attempt 03, exit 0; two substantive numerical consumers | Ten targets, 53 frozen sources, 4,136 jobs, 24.212691 seconds, exit 0 | Preparing packet 8 |
+| UT28–29, prescribed two-metric floor and actual metric-projection extension | Four queries, whole-file strict attempt 03, exit 0; two substantive numerical consumers | Ten targets, 53 frozen sources, 4,136 jobs, 24.212691 seconds, exit 0 | Published as `114d1653` and fully read back |
 | UT30 and the original material comparison/extension/floor consumer | Two queries, whole-file strict attempt 03, exit 0 | Eleven targets, 56 frozen sources, 4,139 jobs, 67.874713 seconds, exit 0 | Preparing packet 9 |
 | UT31–33, physical Fourier character, scalar density and target-independent finite sampling | Five queries including two consumers, first whole-file strict attempt, 18.964632 seconds, exit 0 | 61-source scope fixed before its separate Lake integration | Preparing packet 10 |
 
