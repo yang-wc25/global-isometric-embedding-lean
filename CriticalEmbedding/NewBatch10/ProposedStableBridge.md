@@ -1,5 +1,22 @@
 # Two-column inverse for an oblique stable splitting
 
+**T5e is published.** Commit `7181940ad1f671f73dd4bacb3622b8fb40455a5b`
+includes the eight declarations that passed strict verification in `TwoProjectedStableEquiv.lean`,
+Git blob `1b359b8f3a49f9e164136b4e66f5700896e2122e`. All 18 files in the
+twelve-declaration tangent release were read back from the commit. The algebraic
+version takes an arbitrary real module as its source, which lets the whole-bundle
+construction use the same inverse on nontrivial auxiliary fibers.
+[Published source](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/7181940ad1f671f73dd4bacb3622b8fb40455a5b/CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean) · [Strict receipt](verification/extensions-2026-12-05/round-1/receipt.json)
+
+The three generic total-space declarations and the nine whole-bundle declarations
+have also passed strict verification. The whole-bundle source has Git blob
+`ec3c8019f3ade19241d793fdfec1d9d84ebd3677`. Round 5 verified all 24
+extension axiom queries with only `propext`, `Classical.choice` and `Quot.sound`,
+and the 3,222-job Lake build exited zero. The whole-bundle sources are included
+in the completion packet accompanying this plan. T7g has a separate verification queue and contributes no
+declarations to this count. The proposal below preserves the original design.
+[Generic source](SmoothBundleTrivialization.lean) · [Whole-bundle source](StableBundleCancellation.lean) · [Round 5 receipt](verification/extensions-2026-12-05/round-5/receipt.json)
+
 **Proposed interface.** The present one-column theorem is `projectedStableContinuousEquiv`. Its inverse evaluates to the first coordinate of the original stable trivialization. The proposed two-column version would provide this inverse when a later proof needs to reconstruct the *whole complementary summand*. The formal tangent injection in manuscript lines 162–174 already follows from projecting an injected summand and cancelling the two orthonormal columns. That step requires only injectivity, so it can use the existing two-column projection and B02 coordinate analysis directly.
 
 ## Fiber statement
@@ -35,4 +52,8 @@ At Mathlib revision `56a005855ea17e0b0958f73ec801ae140b0a1679`, `Submodule.quoti
 
 For fixed Banach `W` and fixed `V`, a smooth field `x ↦ (e x).toContinuousLinearMap` gives a smooth ambient inverse evaluation `(x,v) ↦ ((e x).symm v).1` on `M × V`. The proof would use `contDiffAt_map_inverse` on `(W × (ℝ × ℝ)) ≃L[ℝ] V`, followed by evaluation and the first-coordinate projection. Restricting that same function to `v ∈ K x` yields the stated fiberwise inverse. Endowing the moving subspaces with a smooth bundle structure and identifying this restriction as a smooth total-space map is a separate assertion for a downstream consumer. [Mathlib source](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Calculus/ContDiff/Operations.lean#L847-L855)
 
-The displayed two-column extension has been checked against the pinned source interfaces. It is a proof proposal and has no Lean build receipt. Existence of the initial stable splitting for arbitrary closed manifolds, integration of the formal tangent injection, and the prescribed-metric iteration remain upstream or downstream proof obligations.
+At the time of this design, only the pinned source interfaces had been checked.
+The published T5e theorem consumes a supplied stable splitting. Producing the
+initial splitting for arbitrary closed manifolds remains the upstream
+Reference.L28 obligation. The eventual prescribed-metric conclusion also
+requires a metric correction of the embedding.

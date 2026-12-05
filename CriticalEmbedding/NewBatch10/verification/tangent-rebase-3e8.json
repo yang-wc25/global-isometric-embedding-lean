@@ -1,0 +1,78 @@
+{
+  "head": "3e8dce032a5906c03f7683e16dccb92a7dda1db9",
+  "previous": "78b81fa5167c954496b28462b5d38e06a164c099",
+  "synchronized_at": "2026-12-05T17:51:18.575385+00:00",
+  "verified_sources_and_docs": 952,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch05/AUDIT_NEXT.md",
+      "sha": "2d97cbdd7fa833686cdfe5c93d544f650f3e9b1a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/AUDIT_SMOOTHING_PLAN.md",
+      "sha": "0577ccf7320577f31eb06a19df45a233cf5d8db2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/AllNext.lean",
+      "sha": "f5ec527f62e3895113eb21f84d82a64db16d5681"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/CLAIM.md",
+      "sha": "396e69e4d2806ea0498513f809c0af4e2ffc9c9c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/ChecksNext.lean",
+      "sha": "722019b8d3b52376b57c862d36e780fc83a34956"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/ContinuousUnitTransport.lean",
+      "sha": "76e322c86b005e9bfed06d01545afd12ef1f07b9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/DEPENDENCIES.md",
+      "sha": "13cbb0c4678decfa09cb294916566c65f7be516a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/DimensionPulseTransport.lean",
+      "sha": "41e5c9fe1341883968472db5169ec401cc7f7ce0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/HemisphereApproximation.lean",
+      "sha": "3be137abb09c67c737819b630628a77b58025fcb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/PositivePairingSelection.lean",
+      "sha": "9cac05ac6d349e9ce4495ba2f24f070ef3655467"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/PullbackTransport.lean",
+      "sha": "54410d1843a82b1d1ad722a6f2260430f4be03af"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/README.md",
+      "sha": "4680d0b1b45deecbc237a47a64e1a4e5d4b1e2de"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/ROW_CANCELLATION_PLAN.md",
+      "sha": "27200821f8461ba9464f372e43b5d44af53bd7be"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/RelativePullbackTransport.lean",
+      "sha": "fd0966a8bfaf1851c55d13eaf16935ee17e2fee9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/SmoothBundleIsomorphism.lean",
+      "sha": "8b417e4f9edb2ec45e20c4f393e15af6f772c687"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/TwoLineElection.lean",
+      "sha": "851c5e7eb3eca03f9fec7cd6e7d55179f4d05e84"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/VERIFICATION.md",
+      "sha": "4440f366afd1f2fd3567456916f5bf73d2a07594"
+    }
+  ],
+  "changed_import_closure": [],
+  "all_18_release_blobs_unchanged": true
+}

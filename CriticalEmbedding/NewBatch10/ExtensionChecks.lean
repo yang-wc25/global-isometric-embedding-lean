@@ -1,0 +1,40 @@
+import CriticalEmbedding.NewBatch10.ObliqueTangentCancellation
+import CriticalEmbedding.NewBatch10.CancellationChecks
+import CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv
+import CriticalEmbedding.NewBatch10.SmoothBundleTrivialization
+import CriticalEmbedding.NewBatch10.StableBundleCancellation
+
+/-! # Kernel checks for the whole-bundle and formal tangent cancellations -/
+
+open CriticalEmbedding.NewBatch10
+
+#print axioms stableFst_twoNormalProjection
+#print axioms twoProjectedStableLinearEquiv
+#print axioms twoProjectedStableLinearEquiv_apply
+#print axioms twoProjectedStableLinearEquiv_symm_apply
+#print axioms twoProjectedStableEquiv
+#print axioms twoProjectedStableEquiv_apply
+#print axioms twoProjectedStableEquiv_symm_apply
+#print axioms contMDiff_twoProjectedStableInverse_eval
+
+#print axioms smoothBundleTrivialization
+#print axioms smoothBundleTrivialization_apply
+#print axioms smoothBundleTrivialization_symm_apply
+
+#print axioms complementCoordinateEquiv
+#print axioms complementCoordinateEquiv_apply
+#print axioms complementCoordinateEquiv_symm_apply
+#print axioms cancelledStableLinearEquiv
+#print axioms cancelledStableLinearEquiv_apply
+#print axioms cancelledStableLinearEquiv_symm_apply
+#print axioms contMDiff_stableLeftInclusion
+#print axioms contMDiff_cancelledStableLinearEquiv
+#print axioms exists_critical_stable_bundle_trivialization
+
+#print axioms exists_critical_oblique_tangent_cancellation
+#print axioms exists_critical_tangent_injection_of_stable_trivialization
+#print axioms exists_critical_tangent_injection_of_full_stable_bundle
+#print axioms CriticalEmbedding.NewBatch10.Checks.critical_injection_gram_from_stable_trivialization
+
+#check @exists_critical_stable_bundle_trivialization
+#check @exists_critical_tangent_injection_of_full_stable_bundle

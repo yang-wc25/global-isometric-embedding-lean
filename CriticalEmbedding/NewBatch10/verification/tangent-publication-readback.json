@@ -1,0 +1,121 @@
+{
+  "commit": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+  "parent": "3e8dce032a5906c03f7683e16dccb92a7dda1db9",
+  "tree": "5a43f734d9fe026dc637e2006eb16102ef78e107",
+  "force": false,
+  "expected_sha": "3e8dce032a5906c03f7683e16dccb92a7dda1db9",
+  "reference_update_success": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.lean",
+      "sha": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+      "size": 5651,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+      "sha": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "size": 8006,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/CancellationChecks.lean",
+      "sha": "a59b8b2ba2ce41f0dcf9e5a7922b78c5f996e742",
+      "size": 2886,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/TANGENT_RELEASE.md",
+      "sha": "c574acd35ba81e4f36fa44b5710e9e2e561d324a",
+      "size": 5282,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/tangent-release-audit.json",
+      "sha": "1cf4d9c5abf1f43bdb22a7e0096e1a13bccfc17c",
+      "size": 19886,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/core-publication-readback.json",
+      "sha": "cfffb2c304657e5e1144a803e1e612f150524a42",
+      "size": 3703,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-a85.json",
+      "sha": "1a7f8f97ed219b55c2e833d9aaf079f7cad7fcda",
+      "size": 37866,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-a249.json",
+      "sha": "ef741749c169b2d042a8032eb8e2b015eefb8915",
+      "size": 5691,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-541.json",
+      "sha": "d4d378252a115ac3203457e13ba6ac2412feb7d9",
+      "size": 8325,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/oblique-cancellation-1.json",
+      "sha": "329531a77438d88c471f7cba646abc7fe1d1ce25",
+      "size": 757,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/oblique-cancellation-1.log",
+      "sha": "caf0972e7b5eb0e82ee9e306cc00a01ffc0af5c1",
+      "size": 661,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/extension-dependencies-1.json",
+      "sha": "bf792a5ea5739eb20d7649e17728b1a746aac237",
+      "size": 526,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/extension-dependencies-1.log",
+      "sha": "fe2c7e12979082819705c40ad9d9913b28dc414a",
+      "size": 52303,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-1/receipt.json",
+      "sha": "b2466dae17973f08e630046cf321b486b3418c16",
+      "size": 5475,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-1/TwoProjectedStableEquiv-strict.log",
+      "sha": "79ae46db912c69c8f401aa68d0b171ed5c75c97a",
+      "size": 1214,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-1/CancellationChecks-strict.log",
+      "sha": "522c9569ff99f8e2b10525532fe770b89967ed7b",
+      "size": 795,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-1/SmoothBundleTrivialization-strict.log",
+      "sha": "15fb067d7259c1d81309796423381bf0dafb6efd",
+      "size": 909,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-78b.json",
+      "sha": "5726a8b60396703e20472788dd99fd8eda53f236",
+      "size": 8190,
+      "full_text_equal": true
+    }
+  ],
+  "changed_files": 18,
+  "protected_paths_unchanged": true,
+  "scope": "12 distinct public declarations in three release sources; full 24-declaration extension and T7g excluded."
+}

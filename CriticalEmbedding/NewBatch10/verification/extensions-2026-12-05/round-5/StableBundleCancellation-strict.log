@@ -1,0 +1,22 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/StableBundleCancellation.olean', 'CriticalEmbedding/NewBatch10/StableBundleCancellation.lean']
+'CriticalEmbedding.NewBatch10.complementCoordinateEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.complementCoordinateEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.complementCoordinateEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.contMDiff_stableLeftInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.contMDiff_cancelledStableLinearEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.exists_critical_stable_bundle_trivialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

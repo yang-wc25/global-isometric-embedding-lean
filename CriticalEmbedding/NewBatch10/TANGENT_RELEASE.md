@@ -1,5 +1,10 @@
 # Verified tangent cancellation and two-column inverse
 
+This page records the 12-declaration release at `7181940`. The subsequently
+verified whole-bundle extension and its 24-name combined audit are documented
+in [the extension status](EXTENSION_STATUS.md). The scope and original evidence
+of this earlier release remain as recorded below.
+
 This release adds **12 distinct public declarations** to the previously published
 46-declaration core. It supplies a formal tangent injection into exactly
 `E (2*n-1)` from a given ordinary stable splitting, together with the full

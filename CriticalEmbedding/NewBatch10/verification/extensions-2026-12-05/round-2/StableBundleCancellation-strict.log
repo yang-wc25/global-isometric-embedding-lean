@@ -1,0 +1,149 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/StableBundleCancellation.olean', 'CriticalEmbedding/NewBatch10/StableBundleCancellation.lean']
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:35:38: error: Application type mismatch: The argument
+  LinearMap.mem_range_self ?m.220 v
+has type
+  ?m.220 v ∈ LinearMap.range ?m.220
+but is expected to have type
+  ↑(c.synthesis x) v ∈ (↑(c.synthesis x)).range
+in the application
+  Eq.le (c.range_synthesis x) (LinearMap.mem_range_self ?m.220 v)
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:45:0: error: Not a definitional equality: the left-hand side
+  (complementCoordinateEquiv c x) v
+is not definitionally equal to the right-hand side
+  (ContinuousLinearMap.adjoint (c.synthesis x)) ↑v
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:48:75: error: Type mismatch
+  rfl
+has type
+  ?m.68 = ?m.68
+but is expected to have type
+  (complementCoordinateEquiv c x) v = (ContinuousLinearMap.adjoint (c.synthesis x)) ↑v
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:50:0: error: Not a definitional equality: the left-hand side
+  ↑((complementCoordinateEquiv c x).symm v)
+is not definitionally equal to the right-hand side
+  (c.synthesis x) v
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:52:72: error: Type mismatch
+  rfl
+has type
+  ?m.41 = ?m.41
+but is expected to have type
+  ↑((complementCoordinateEquiv c x).symm v) = (c.synthesis x) v
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:65:0: error: Not a definitional equality: the left-hand side
+  DFunLike.coe.{u_2 + 1, u_2 + 1, 1} (cancelledStableLinearEquiv e c x ha hb hab hspan) w
+is not definitionally equal to the right-hand side
+  DFunLike.coe.{1, 1, 1} (ContinuousLinearMap.adjoint (c.synthesis x)) ((twoNormalProjection (a x) (b x)) (e (w, 0)))
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:72:78: error: Type mismatch
+  rfl
+has type
+  ?m.122 = ?m.122
+but is expected to have type
+  (cancelledStableLinearEquiv e c x ha hb hab hspan) w =
+    (ContinuousLinearMap.adjoint (c.synthesis x)) ((twoNormalProjection (a x) (b x)) (e (w, 0)))
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:74:0: error: Not a definitional equality: the left-hand side
+  (cancelledStableLinearEquiv e c x ha hb hab hspan).symm v
+is not definitionally equal to the right-hand side
+  (e.symm ((c.synthesis x) v)).1
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:81:38: error: Type mismatch
+  rfl
+has type
+  ?m.133 = ?m.133
+but is expected to have type
+  (cancelledStableLinearEquiv e c x ha hb hab hspan).symm v = (e.symm ((c.synthesis x) v)).1
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:93:15: error(lean.unknownIdentifier): Unknown identifier `«IM».prod`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:93:33: error(lean.unknownIdentifier): Unknown identifier `«IM».prod`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:97:26: error(lean.unknownIdentifier): Unknown identifier `«IM».prod`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:97:44: error(lean.unknownIdentifier): Unknown identifier `«IM».prod`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:95:80: error: unsolved goals
+M : Type u_1
+inst✝⁸ : TopologicalSpace M
+F : Type u_2
+inst✝⁷ : NormedAddCommGroup F
+inst✝⁶ : NormedSpace ℝ F
+H : M → Type u_3
+inst✝⁵ : (x : M) → AddCommGroup (H x)
+inst✝⁴ : (x : M) → Module ℝ (H x)
+inst✝³ : (x : M) → TopologicalSpace (H x)
+inst✝² : TopologicalSpace (TotalSpace F H)
+inst✝¹ : FiberBundle F H
+inst✝ : VectorBundle ℝ F H
+z : TotalSpace F H
+⊢ ContMDiffAt sorry sorry ∞ (fun z => ⟨z.proj, (z.snd, 0)⟩) z
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:107:21: error(lean.unknownIdentifier): Unknown identifier `«IM».prod`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:114:15: error(lean.unknownIdentifier): Unknown identifier `«IM».prod`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:117:24: error(lean.unknownIdentifier): Unknown identifier `«IM».prod`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:119:13: error(lean.unknownIdentifier): Unknown identifier `contMDiff_stableLeftInclusion`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:134:21: error(lean.unknownIdentifier): Unknown identifier `«IM».prod`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:139:24: error(lean.unknownIdentifier): Unknown identifier `«IM».prod`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:139:48: error(lean.unknownIdentifier): Unknown identifier `«IM».prod`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:158:13: error(lean.unknownIdentifier): Unknown identifier `contMDiff_cancelledStableLinearEquiv`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:150:51: error: unsolved goals
+n : ℕ
+M : Type u_1
+inst✝¹² : TopologicalSpace M
+inst✝¹¹ : ChartedSpace (E n) M
+inst✝¹⁰ : IsManifold 𝓘(ℝ, E n) ∞ M
+inst✝⁹ : CompactSpace M
+hn : 2 ≤ n
+F : Type u_2
+inst✝⁸ : NormedAddCommGroup F
+inst✝⁷ : NormedSpace ℝ F
+inst✝⁶ : FiniteDimensional ℝ F
+U : M → Type u_3
+inst✝⁵ : (x : M) → AddCommGroup (U x)
+inst✝⁴ : (x : M) → Module ℝ (U x)
+inst✝³ : (x : M) → TopologicalSpace (U x)
+inst✝² : TopologicalSpace (TotalSpace F U)
+inst✝¹ : FiberBundle F U
+inst✝ : VectorBundle ℝ F U
+e : (x : M) → ((TangentSpace 𝓘(ℝ, E n) x × U x) × ℝ × ℝ) ≃ₗ[ℝ] E (2 * n + 1)
+he : ContMDiff sorry 𝓘(ℝ, E (2 * n + 1)) ∞ fun z => (e z.proj) z.snd
+a b : M → E (2 * n + 1)
+A : (x : M) → TangentSpace 𝓘(ℝ, E n) x →L[ℝ] E (2 * n + 1)
+ha : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n + 1)) ∞ a
+hb : ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n + 1)) ∞ b
+hu : ∀ (x : M), ‖a x‖ = 1 ∧ ‖b x‖ = 1 ∧ inner ℝ (a x) (b x) = 0
+hspan : ∀ (x : M), Submodule.span ℝ {stableFirstColumn (e x), stableSecondColumn (e x)} = Submodule.span ℝ {a x, b x}
+hA : ContMDiff 𝓘(ℝ, E n).tangent 𝓘(ℝ, E (2 * n + 1)) ∞ fun z => (A z.proj) z.snd
+hproj : ∀ (x : M), A x = twoNormalProjection (a x) (b x) ∘SL LinearMap.toContinuousLinearMap (stableTangentPart (e x))
+hinj : ∀ (x : M), Function.Injective ⇑(A x)
+hperp : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x), inner ℝ (a x) ((A x) v) = 0 ∧ inner ℝ (b x) ((A x) v) = 0
+c : TwoColumnCoordinates (2 * n - 1) a b
+D : (x : M) → (TangentSpace 𝓘(ℝ, E n) x × U x) ≃ₗ[ℝ] E (2 * n - 1) :=
+  fun x => cancelledStableLinearEquiv (e x) c x ⋯ ⋯ ⋯ ⋯
+⊢ ∃ a b c d,
+    ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n + 1)) ∞ a ∧
+      ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (2 * n + 1)) ∞ b ∧
+        (∀ (x : M), ‖a x‖ = 1 ∧ ‖b x‖ = 1 ∧ inner ℝ (a x) (b x) = 0) ∧
+          (∀ (x : M), Submodule.span ℝ {(e x) (0, 1, 0), (e x) (0, 0, 1)} = Submodule.span ℝ {a x, b x}) ∧
+            (∀ (z : TotalSpace (E n × F) fun x => TangentSpace 𝓘(ℝ, E n) x × U x),
+                d z =
+                  (z.proj,
+                    (ContinuousLinearMap.adjoint (c.synthesis z.proj))
+                      ((twoNormalProjection (a z.proj) (b z.proj)) ((e z.proj) (z.snd, 0))))) ∧
+              ∀ (z : M × E (2 * n - 1)), d.symm z = ⟨z.1, ((e z.1).symm ((c.synthesis z.1) z.2)).1⟩
+'CriticalEmbedding.NewBatch10.complementCoordinateEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.complementCoordinateEquiv_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.complementCoordinateEquiv_symm_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv_symm_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:172:14: error(lean.unknownIdentifier): Unknown constant `contMDiff_stableLeftInclusion`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:173:14: error(lean.unknownIdentifier): Unknown constant `contMDiff_cancelledStableLinearEquiv`
+CriticalEmbedding/NewBatch10/StableBundleCancellation.lean:174:14: error(lean.unknownIdentifier): Unknown constant `exists_critical_stable_bundle_trivialization`

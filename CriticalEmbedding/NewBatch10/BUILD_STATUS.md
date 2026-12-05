@@ -1,5 +1,15 @@
 # B10 verification status — 2026-12-05
 
+The core below is published at `fd305bfd033c7263af928a9a93cc68c01304e10d`;
+all 19 changed files were read back in full and matched their Git blobs.
+The subsequent T5e/T7e/T7f package has its separate command-by-command status in
+[`EXTENSION_STATUS.md`](EXTENSION_STATUS.md). Its 24 distinct public declarations
+now all have standard-only axiom closures. Strict source elaboration and the
+explicit 3222-job integration build passed. Twelve tangent/inverse declarations
+are already published in `7181940ad1f671f73dd4bacb3622b8fb40455a5b`; the other
+twelve concern the generic total-space construction and whole-bundle cancellation.
+These results do not change the 46-declaration scope of the original core receipt.
+
 ## Verified core
 
 The first package comprises these eight proof modules, plus `All.lean` and
@@ -77,14 +87,19 @@ Current open boundaries are explicit:
 1. Original Reference must construct the stable splitting from an arbitrary closed
    manifold. The Euler parity, zero cancellation and preceding normal-bundle
    geometry are not hypotheses discharged by this package.
-2. B02's published orthogonal coordinates are needed to finish the same-map
-   formal injection into exactly `E (2*n-1)`. The candidate consumer preserves
-   the projected Gram, not the original non-isometric Gram.
+2. B02's orthogonal coordinates are now published at `39fa74c5`, and their
+   three actual B10 tangent consumers have passed strict elaboration. They
+   preserve the projected Gram, not the original non-isometric Gram. B02's
+   separately registered HB7 owns the subsequent immersion/seed composition.
 3. The entire complementary bundle equivalence at manuscript line 173 is stronger
-   than the tangent injection at line 174. T5e and the full-bundle consumer are
-   being treated separately, with actual inverse formulas.
-4. Integrating a formal injection into a genuine immersion, the subsequent
-   prescribed-metric iteration, and the unconditional Theorem 1 remain open.
+   than the tangent injection at line 174. The whole-bundle consumer now has a
+   verified smooth inverse and explicit full-fiber formulas, conditional on the
+   original full smooth stable input. T7g additionally ties both lines to one
+   choice of coordinates; its five declarations are still under separate verification.
+4. B02's published h-principle adapter now proves the formal-injection-to-immersion
+   implication and supplies the original strictly short seed. The paper's finite
+   corrugation proof is still a separate Reference route. The initial formal input,
+   subsequent exact prescribed-metric iteration, and unconditional Theorem 1 remain open.
 
 No fatal mathematical counterexample to the manuscript is established here.
 The oblique Gram example rejects a false adapter strengthening, while the

@@ -1,0 +1,8 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.olean', 'CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean']
+'CriticalEmbedding.NewBatch10.smoothBundleTrivialization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.smoothBundleTrivialization_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.smoothBundleTrivialization_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

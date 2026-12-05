@@ -46,19 +46,24 @@ unconditional stable-splitting theorem for arbitrary closed manifolds.
 | T5b | T5a; transverse injective linear map | Projection preserves injectivity; a full transverse complement projects onto `u⊥`, giving `projectedStableEquiv`. |
 | T5c | T5a; orthonormal pair | `TwoNormalProjection`: `Q=P_b∘P_a`, precise formula, kernel `ℝa+ℝb`, range `a⊥∩b⊥`, smoothness and transverse injectivity. |
 | T5d | T5b; continuous linear stable equivalence | `ProjectedStableInverse`: explicit inverse from the first component of the original inverse, continuity and smooth parameter evaluation. Verified in the core receipt. |
-| T5e | T5c/d; the same full two-line splitting | `TwoProjectedStableEquiv`: the entire left factor is equivalent to the common perpendicular, with forward map `Q∘e(·,0)` and inverse `(e⁻¹·).fst`. Registered in comment 7441365091; extension in progress, excluded from the core receipt. |
+| T5e | T5c/d; the same full two-line splitting | `TwoProjectedStableEquiv`: the entire left factor is equivalent to the common perpendicular, with forward map `Q∘e(·,0)` and inverse `(e⁻¹·).fst`. Registered in comment 7441365091; eight declarations have strict exit 0 and are published in `7181940`. |
 | T6a | smooth norm off zero and scalar inverse | `SmoothTwoFrame`: normalize the first column, subtract its component from the second and normalize the nonzero residual. |
 | T6b | T6a; pointwise independence | The same output fields are smooth and orthonormal, and span the original two-column plane at every point. |
 | T7a | linear equivalence and summand inclusions | `StableSplitAlgebra`: extract tangent map and columns from one `e`; prove joint injectivity, column independence and transversality. |
 | T7b | T5c, T6b, T7a; tangent total-space smoothness | `ObliqueTangentProjection`: same smooth orthonormal fields and `A'_x=Q_x∘A_x`, total-space smoothness, fiber injectivity and orthogonality. |
 | T7c | T7a–b; zero section and product slices | `StableTrivializationInput`: the one smooth restriction `(x,v,s,t)↦e_x((v,0),(s,t))` supplies all inputs. The auxiliary fiber varies with `x`. |
 | T7d | smooth product-bundle total spaces; T7c | `StableBundleRestriction`: derive restricted smoothness from the genuine full stable bundle's smooth forward map, without a global tangent chart. Verified in the core receipt. |
-| T7e | T7b/c; B02 critical tangent cancellation | `ObliqueTangentCancellation`: for compact `M`, `2≤n` and ambient `E(2*n+1)`, obtain `D_x=(c.synthesis x).adjoint∘Q_x∘A_x` into exactly `E(2*n-1)`. Publication requires B02 on main. |
+| T7e | T7b/c; B02 critical tangent cancellation | `ObliqueTangentCancellation`: for compact `M`, `2≤n` and ambient `E(2*n+1)`, obtain `D_x=(c.synthesis x).adjoint∘Q_x∘A_x` into exactly `E(2*n-1)`. B02 is published at `39fa74c5`; the three consumer endpoints and same-witness Gram regression have strict exit 0 and are published in `7181940`. |
+| T7f | T5e; B02 coordinates; original Phase1 frame criterion and bundle inverse | `SmoothBundleTrivialization` derives both smooth directions from full forward evaluation. `StableBundleCancellation` composes the actual whole-left-factor equivalence with the same synthesis coordinates, yielding a base-preserving diffeomorphism of the full `TM ⊕ U` bundle and its explicit inverse. Registered in comment 7441480206; the three generic and nine whole-bundle declarations have strict exit 0. Round 5 verifies all 24 extension names and the 3222-job Lake build. |
+| T7g | T7f; the same `e,a,b,c,d`; B02 tangent analysis | `TangentStableCompatibility` identifies the whole map restricted to `(v,0)`, proves that its inverse recovers `(v,0)`, and characterizes the tangent image by the zero auxiliary coordinate in the original inverse. Registered in comment 7442151066 after fixing `TangentCompatibilityPlan.md`; five candidate declarations, not yet compiled. |
 | Review | all implemented modules | `Checks`: all public axiom closures, exact Gram error, a genuine oblique example and same-witness consumer. `AUDIT.md` records mathematical boundaries. |
 
 T5 and T6 are independent; T7a is algebraic; T7b joins them; T7c/d produce genuine
-inputs; T7e only consumes B02. In-progress extensions are not verified nodes or
-aggregate imports until their actual compiler receipts are recorded.
+inputs; T7e only consumes B02. T7f additionally uses smooth evaluation on the
+entire auxiliary summand. T7g restricts that very T7f witness; it never equates
+independent existential choices. The second package's individual verification
+states are recorded in `EXTENSION_STATUS.md`. In-progress extensions are not
+verified nodes or aggregate imports until their actual compiler receipts are recorded.
 
 ## Exact outputs and remaining frontiers
 
@@ -72,6 +77,10 @@ After T7e, reconstruction is `c.synthesis_x(D_xv)=Q_x(A_xv)` and the Gram equali
 is `⟨D_xv,D_xw⟩=⟨Q_xA_xv,Q_xA_xw⟩`. Replacing the right side by the unprojected
 Gram is generally false. The independent three-space example changes squared
 norm from two to one despite an injective joint stable map.
+
+The B02 HB7 consumer owns the subsequent stable-input-to-immersion and strict-seed
+composition under comment 7442018865. Our unimplemented duplicate proposal is
+marked superseded in `SeedConsumerPlan.md`; no competing consumer is introduced.
 
 The normal-bundle Euler argument, zero cancellation and stable-splitting existence
 in manuscript lines 95–166 remain with original Reference. Integrating the formal
