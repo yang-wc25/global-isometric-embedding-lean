@@ -1,0 +1,364 @@
+START_UTC: 2026-12-05T20:58:53.280669+00:00
+CWD: /workspace/scratch/331958c84fb6/intake/readback-7170a6bf73ce/repo
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean"]
+LEAN_NUM_THREADS=1
+
+CriticalEmbedding.NewBatch06.exists_physical_crossing_certificate.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) (hrank : 9 ≤ ((phaseRowGram X F).map Complex.re).rank)
+  (hgood : ∃ g, LinearIndependent ℝ fun i => (physicalReadingForms X F i) g) :
+  ∃ X' F',
+    (X' = X ∧ F' = F ∨ X' = X.map ⇑(starRingEnd ℂ) ∧ F' = F.map ⇑(starRingEnd ℂ)) ∧
+      ∃ a c₀ c₁,
+        have S := physicalRealForm X' F';
+        (LinearIndependent ℝ fun i => (physicalReadingForms X' F' i) a) ∧
+          0 < (S a) a ∧
+            0 < (S c₀) c₀ ∧
+              (S a) c₀ = 0 ∧
+                ∀ (s : ℝ),
+                  ((physicalCompatibilityRealForm X' F') a) (c₀ + s • c₁) = 0 ∧
+                    ((physicalCompatibilityImagForm X' F') a) (c₀ + s • c₁) = 0 ∧
+                      ((physicalImagForm X' F') a) (c₀ + s • c₁) = s
+CriticalEmbedding.NewBatch06.exists_physical_right_crossing_certificate.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2}
+  [Fintype ι] [Fintype κ] [DecidableEq κ] {W : Type u_3} [AddCommGroup W] [Module ℝ W] (X F : W →ₗ[ℝ] Matrix ι κ ℝ)
+  (b₁ b₂ : W)
+  (hrank : 9 ≤ ((phaseRowGram (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂))).map Complex.re).rank)
+  (hgood :
+    ∃ g,
+      LinearIndependent ℝ fun i =>
+        (physicalReadingForms (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂)) i) g) :
+  ∃ d,
+    (d = b₂ ∨ d = -b₂) ∧
+      LinearIndependent ℝ ![b₁, d] ∧
+        ∃ a c₀ c₁,
+          have X' := columnsOfRealImag (X b₁) (X d);
+          have F' := columnsOfRealImag (F b₁) (F d);
+          have S := physicalRealForm X' F';
+          (LinearIndependent ℝ fun i => (physicalReadingForms X' F' i) a) ∧
+            0 < (S a) a ∧
+              0 < (S c₀) c₀ ∧
+                (S a) c₀ = 0 ∧
+                  ∀ (s : ℝ),
+                    ((physicalCompatibilityRealForm X' F') a) (c₀ + s • c₁) = 0 ∧
+                      ((physicalCompatibilityImagForm X' F') a) (c₀ + s • c₁) = 0 ∧
+                        ((physicalImagForm X' F') a) (c₀ + s • c₁) = s
+CriticalEmbedding.NewBatch06.exists_physical_plane_election.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) (hrank : 9 ≤ ((phaseRowGram X F).map Complex.re).rank)
+  (hgood : ∃ g, LinearIndependent ℝ fun i => (physicalReadingForms X F i) g) {δ : ℝ} (hδ : 0 < δ) :
+  ∃ X' F',
+    (X' = X ∧ F' = F ∨ X' = X.map ⇑(starRingEnd ℂ) ∧ F' = F.map ⇑(starRingEnd ℂ)) ∧
+      ∃ a c₀ c₁,
+        have S := physicalRealForm X' F';
+        have J := physicalImagForm X' F';
+        have R := planeSpectralRatio S J a c₀ c₁;
+        0 < planeDiscriminant S J a c₀ ∧
+          (LinearIndependent ℝ fun i => (physicalReadingForms X' F' i) a) ∧
+            ∃ l r q η t,
+              0 < l ∧
+                l < r ∧
+                  r < δ ∧
+                    0 < η ∧
+                      0 < quadraticSurd q ∧
+                        R l + η < quadraticSurd q ∧
+                          quadraticSurd q + η < R r ∧
+                            t ∈ Set.Ioo l r ∧
+                              R t = quadraticSurd q ∧
+                                (∀ s ∈ Set.Icc l r, R s = quadraticSurd q ↔ s = t) ∧
+                                  (∀ s ∈ Set.Icc l r,
+                                      |s - t| ≤ |R s - quadraticSurd q| / (1 / √(planeDiscriminant S J a c₀))) ∧
+                                    ∀ s ∈ Set.Icc l r,
+                                      have P := realPairColumns a (c₀ + s • c₁);
+                                      phaseCompatibilityMatrix (X' * P) (F' * P) = 0 ∧
+                                        (phaseRowGram (X' * P) (F' * P)).PosDef ∧
+                                          (phaseRowGram (X' * P) (F' * P) 0 1).im = s ∧
+                                            1 / √(planeDiscriminant S J a c₀) < deriv R s
+CriticalEmbedding.NewBatch06.exists_physical_right_election.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {W : Type u_3}
+  [Fintype ι] [Fintype κ] [DecidableEq κ] [AddCommGroup W] [Module ℝ W] (X F : W →ₗ[ℝ] Matrix ι κ ℝ) (b₁ b₂ : W)
+  (hrank : 9 ≤ ((phaseRowGram (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂))).map Complex.re).rank)
+  (hgood :
+    ∃ g,
+      LinearIndependent ℝ fun i =>
+        (physicalReadingForms (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂)) i) g)
+  {δ : ℝ} (hδ : 0 < δ) :
+  ∃ d,
+    (d = b₂ ∨ d = -b₂) ∧
+      ∃ a c₀ c₁,
+        have X' := columnsOfRealImag (X b₁) (X d);
+        have F' := columnsOfRealImag (F b₁) (F d);
+        have S := physicalRealForm X' F';
+        have J := physicalImagForm X' F';
+        have R := planeSpectralRatio S J a c₀ c₁;
+        0 < planeDiscriminant S J a c₀ ∧
+          (LinearIndependent ℝ fun i => (physicalReadingForms X' F' i) a) ∧
+            ∃ l r q η t,
+              0 < l ∧
+                l < r ∧
+                  r < δ ∧
+                    0 < η ∧
+                      0 < quadraticSurd q ∧
+                        R l + η < quadraticSurd q ∧
+                          quadraticSurd q + η < R r ∧
+                            t ∈ Set.Ioo l r ∧
+                              R t = quadraticSurd q ∧
+                                (∀ s ∈ Set.Icc l r, R s = quadraticSurd q ↔ s = t) ∧
+                                  (∀ s ∈ Set.Icc l r,
+                                      |s - t| ≤ |R s - quadraticSurd q| / (1 / √(planeDiscriminant S J a c₀))) ∧
+                                    ∀ τ ∈ Set.Icc l r,
+                                      have c := c₀ + τ • c₁;
+                                      have U := physicalRightColumns (restrictPhysicalLeftPair X a c) ![b₁, d];
+                                      have V := physicalRightColumns (restrictPhysicalLeftPair F a c) ![b₁, d];
+                                      have slope := ↑(-4 * τ);
+                                      phaseCompatibilityMatrix U V = 0 ∧
+                                        (phaseRowGram U V).PosDef ∧
+                                          (phaseRowGram U V 0 1).im = τ ∧
+                                            1 / √(planeDiscriminant S J a c₀) < deriv R τ ∧
+                                              HasDerivAt (physicalCompatibilityCurve U V) slope 0 ∧
+                                                slope ≠ 0 ∧ ∀ (z : ℂ), physicalCompatibilityCurve U V z = 0 ↔ z = 0
+CriticalEmbedding.NewBatch06.exists_elected_physical_spectral_chart.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2}
+  {W : Type u_3} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] [AddCommGroup W] [Module ℝ W]
+  (X F : W →ₗ[ℝ] Matrix ι κ ℝ) (b₁ b₂ : W)
+  (hrank : 9 ≤ ((phaseRowGram (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂))).map Complex.re).rank)
+  (hgood :
+    ∃ g,
+      LinearIndependent ℝ fun i =>
+        (physicalReadingForms (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂)) i) g)
+  {δ : ℝ} (hδ : 0 < δ) :
+  LinearIndependent ℝ ![b₁, b₂] ∧
+    ∃ d,
+      (d = b₂ ∨ d = -b₂) ∧
+        LinearIndependent ℝ ![b₁, d] ∧
+          ∃ a c₀ c₁,
+            have X' := columnsOfRealImag (X b₁) (X d);
+            have F' := columnsOfRealImag (F b₁) (F d);
+            have S := physicalRealForm X' F';
+            have J := physicalImagForm X' F';
+            have D := planeDiscriminant S J a c₀;
+            have μ := 1 / √D;
+            have plane := planeSpectralRatio S J a c₀ c₁;
+            0 < D ∧
+              (LinearIndependent ℝ fun i => (physicalReadingForms X' F' i) a) ∧
+                ∃ l r q t H L R η,
+                  have weighted := fun s => weightedPhysicalPair (H s) X' a (c₀ + s • c₁);
+                  have p := fun s => spectralPlus (gramCross (weighted s)) (gramDet (weighted s));
+                  have m := fun s => spectralMinus (gramCross (weighted s)) (gramDet (weighted s));
+                  have actual := fun s => p s / |m s|;
+                  0 < l ∧
+                    l < L ∧
+                      L < t ∧
+                        t < R ∧
+                          R < r ∧
+                            r < δ ∧
+                              0 < η ∧
+                                0 < quadraticSurd q ∧
+                                  Irrational (quadraticSurd q) ∧
+                                    actual L + η < quadraticSurd q ∧
+                                      quadraticSurd q + η < actual R ∧
+                                        actual t = quadraticSurd q ∧
+                                          (∀ s ∈ Set.Icc L R, actual s = quadraticSurd q ↔ s = t) ∧
+                                            (∀ s ∈ Set.Icc L R, |s - t| ≤ |actual s - quadraticSurd q| / μ) ∧
+                                              ∀ τ ∈ Set.Icc L R,
+                                                have c := c₀ + τ • c₁;
+                                                have U :=
+                                                  physicalRightColumns (restrictPhysicalLeftPair X a c) ![b₁, d];
+                                                have V :=
+                                                  physicalRightColumns (restrictPhysicalLeftPair F a c) ![b₁, d];
+                                                have slope := ↑(-4 * τ);
+                                                phaseCompatibilityMatrix U V = 0 ∧ (phaseRowGram U V).PosDef ∧ ⋯ ∧ ⋯
+CriticalEmbedding.NewBatch06.exists_contDiffOn_bracket_time_of_residual.{u_1} {P : Type u_1} [NormedAddCommGroup P]
+  [NormedSpace ℝ P] [CompleteSpace P] (f : P × ℝ → ℝ) {O : Set P} (hO : IsOpen O) (L R α μ : ℝ) (hμ : 0 < μ)
+  (hwin :
+    ∀ p ∈ O,
+      ∃ u ∈ Set.Ioo L R,
+        f (p, u) = α ∧
+          (∀ s ∈ Set.Icc L R, |s - u| ≤ |f (p, s) - α| / μ) ∧
+            ContDiffAt ℝ (↑⊤) f (p, u) ∧ deriv (fun s => f (p, s)) u ≠ 0) :
+  ∃ τ,
+    ContDiffOn ℝ (↑⊤) τ O ∧
+      ∀ p ∈ O,
+        τ p ∈ Set.Ioo L R ∧
+          f (p, τ p) = α ∧
+            (∀ s ∈ Set.Icc L R, f (p, s) = α ↔ s = τ p) ∧ ∀ s ∈ Set.Icc L R, |s - τ p| ≤ |f (p, s) - α| / μ
+CriticalEmbedding.NewBatch06.exists_smooth_continued_physical_spectral_time.{u_1, u_2, u_3, u_4} {P : Type u_1}
+  {W : Type u_2} {ι : Type u_3} {κ : Type u_4} [NormedAddCommGroup P] [NormedSpace ℝ P] [CompleteSpace P]
+  [AddCommGroup W] [Module ℝ W] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+  (X F : P × ℝ → W →ₗ[ℝ] Matrix ι (Fin 2) ℝ) (b : Fin 2 → W) (p₀ : P) (X₀ F₀ : Matrix ι κ ℂ) (a c₀ c₁ : κ → ℝ) (q : ℚ)
+  {l t₀ r μ : ℝ} (hlt : l < t₀) (htr : t₀ < r) (hμ : 0 < μ)
+  (hX : ∀ (v : Fin 2), ∀ᶠ (z : P × ℝ) in nhds (p₀, t₀), ContDiffAt ℝ (↑⊤) (fun y => (X y) (b v)) z)
+  (hF : ∀ (v : Fin 2), ∀ᶠ (z : P × ℝ) in nhds (p₀, t₀), ContDiffAt ℝ (↑⊤) (fun y => (F y) (b v)) z)
+  (hmatch :
+    ∀ᶠ (s : ℝ) in nhds t₀,
+      physicalRightColumns (X (p₀, s)) b = X₀ * realPairColumns a (c₀ + s • c₁) ∧
+        physicalRightColumns (F (p₀, s)) b = F₀ * realPairColumns a (c₀ + s • c₁))
+  (hzero :
+    ∀ᶠ (s : ℝ) in nhds t₀,
+      ∀ (u : ℂ),
+        physicalCompatibilityCurve (X₀ * realPairColumns a (c₀ + s • c₁)) (F₀ * realPairColumns a (c₀ + s • c₁)) u = 0 ↔
+          u = 0)
+  (hbase : (phaseRowGram (X₀ * realPairColumns a (c₀ + t₀ • c₁)) (F₀ * realPairColumns a (c₀ + t₀ • c₁))).PosDef)
+  (him : (phaseRowGram (X₀ * realPairColumns a (c₀ + t₀ • c₁)) (F₀ * realPairColumns a (c₀ + t₀ • c₁)) 0 1).im ≠ 0)
+  (hfloor :
+    ∀ s ∈ Set.Icc l r, μ ≤ deriv (planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁) s)
+  (hcenter : planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ t₀ = quadraticSurd q) :
+  ∃ g H,
+    g (p₀, t₀) = 0 ∧
+      (∀ᶠ (w : (P × ℝ) × ℂ) in nhds ((p₀, t₀), 0),
+          physicalCompatibilityCurve (physicalRightColumns (X w.1) b) (physicalRightColumns (F w.1) b) w.2 = 0 ↔
+            g w.1 = w.2) ∧
+        have U := fun y => rightChartColumns (physicalRightColumns (X y) b) (g y);
+        have V := fun y => rightChartColumns (physicalRightColumns (F y) b) (g y);
+        have Z := fun y => sqrtWeightedColumns (phaseImaginaryWeight (H y)) (U y);
+        have actual := fun y => spectralRatio (gramCross (Z y)) (gramDet (Z y));
+        have plane := planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁;
+        (fun s => actual (p₀, s)) =ᶠ[nhds t₀] plane ∧
+          actual (p₀, t₀) = quadraticSurd q ∧
+            ∃ L R η c C ρ τ,
+              l < L ∧
+                L < t₀ ∧
+                  t₀ < R ∧
+                    R < r ∧
+                      0 < η ∧
+                        0 < c ∧
+                          c < C ∧
+                            0 < ρ ∧
+                              τ p₀ = t₀ ∧
+                                ∀ (p : P),
+                                  dist p p₀ ≤ ρ →
+                                    ContDiffAt ℝ (↑⊤) τ p ∧
+                                      actual (p, L) + η < quadraticSurd q ∧
+                                        quadraticSurd q + η < actual (p, R) ∧
+                                          (∀ s ∈ Set.Icc L R,
+                                              have y := (p, s);
+                                              have T := phaseRowGram (U y) (V y);
+                                              have pos := spectralPlus (gramCross (Z y)) (gramDet (Z y));
+                                              have neg := spectralMinus (gramCross (Z y)) (gramDet (Z y));
+                                              (μ / 2 < deriv (fun u => actual (p, u)) s ∧
+                                                  ContDiffAt ℝ (↑⊤) actual y ∧
+                                                    ContDiffAt ℝ (↑⊤) g y ∧
+                                                      ‖g y‖ < 1 ∧
+                                                        ContDiffAt ℝ (↑⊤) U y ∧
+                                                          ContDiffAt ℝ (↑⊤) V y ∧
+                                                            phaseCompatibilityMatrix (U y) (V y) = 0 ∧
+                                                              ContDiffAt ℝ (↑⊤) H y ∧
+                                                                (H y).transpose = H y ∧
+                                                                  ⋯ = V y ∧ (phaseImaginaryWeight (H y)).PosDef ∧ ⋯) ∧
+                                                c < pos ∧ pos < C ∧ c < |neg| ∧ |neg| < C) ∧
+                                            τ p ∈ Set.Ioo L R ∧
+                                              actual (p, τ p) = quadraticSurd q ∧
+                                                (∀ s ∈ Set.Icc L R, actual (p, s) = quadraticSurd q ↔ s = τ p) ∧
+                                                  ∀ s ∈ Set.Icc L R,
+                                                    |s - τ p| ≤ |actual (p, s) - quadraticSurd q| / (μ / 2)
+CriticalEmbedding.NewBatch06.exists_quadraticSurd_diophantine_bound (q : ℚ) :
+  ∃ ε, 0 < ε ∧ ∀ (j : ℕ), 0 < j → ∀ (i : ℤ), ε / ↑j ^ 2 ≤ |↑j * quadraticSurd q - ↑i|
+CriticalEmbedding.NewBatch06.exists_uniform_quadratic_shifted_floor.{u_1} {P : Type u_1}
+  (lambdaPlus lambdaMinus : P → ℝ) (q : ℚ) {S : Set P} {c : ℝ} (hc : 0 < c) (hminus : ∀ p ∈ S, lambdaMinus p < 0)
+  (hfloor : ∀ p ∈ S, c ≤ |lambdaMinus p|) (hratio : ∀ p ∈ S, quadraticSurd q = lambdaPlus p / |lambdaMinus p|) :
+  ∃ ε,
+    0 < ε ∧
+      (∀ (j : ℕ), 0 < j → ∀ (i : ℤ), ε / ↑j ^ 2 ≤ |↑j * quadraticSurd q - ↑i|) ∧
+        ∀ p ∈ S,
+          ∀ (a b : ℕ),
+            c * ε / (↑a + 1) ^ 2 ≤ |(↑a + 1) * lambdaPlus p + (↑b + 1) * lambdaMinus p| ∧
+              0 < |(↑a + 1) * lambdaPlus p + (↑b + 1) * lambdaMinus p|
+CriticalEmbedding.NewBatch06.exists_uniform_physical_shifted_divisor_reserve.{u_1, u_2, u_3, u_4} {P : Type u_1}
+  {W : Type u_2} {ι : Type u_3} {κ : Type u_4} [NormedAddCommGroup P] [NormedSpace ℝ P] [CompleteSpace P]
+  [AddCommGroup W] [Module ℝ W] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+  (X F : P × ℝ → W →ₗ[ℝ] Matrix ι (Fin 2) ℝ) (b : Fin 2 → W) (p₀ : P) (X₀ F₀ : Matrix ι κ ℂ) (a c₀ c₁ : κ → ℝ) (q : ℚ)
+  {l t₀ r μ : ℝ} (hlt : l < t₀) (htr : t₀ < r) (hμ : 0 < μ)
+  (hX : ∀ (v : Fin 2), ∀ᶠ (z : P × ℝ) in nhds (p₀, t₀), ContDiffAt ℝ (↑⊤) (fun y => (X y) (b v)) z)
+  (hF : ∀ (v : Fin 2), ∀ᶠ (z : P × ℝ) in nhds (p₀, t₀), ContDiffAt ℝ (↑⊤) (fun y => (F y) (b v)) z)
+  (hmatch :
+    ∀ᶠ (s : ℝ) in nhds t₀,
+      physicalRightColumns (X (p₀, s)) b = X₀ * realPairColumns a (c₀ + s • c₁) ∧
+        physicalRightColumns (F (p₀, s)) b = F₀ * realPairColumns a (c₀ + s • c₁))
+  (hzero :
+    ∀ᶠ (s : ℝ) in nhds t₀,
+      ∀ (u : ℂ),
+        physicalCompatibilityCurve (X₀ * realPairColumns a (c₀ + s • c₁)) (F₀ * realPairColumns a (c₀ + s • c₁)) u = 0 ↔
+          u = 0)
+  (hbase : (phaseRowGram (X₀ * realPairColumns a (c₀ + t₀ • c₁)) (F₀ * realPairColumns a (c₀ + t₀ • c₁))).PosDef)
+  (him : (phaseRowGram (X₀ * realPairColumns a (c₀ + t₀ • c₁)) (F₀ * realPairColumns a (c₀ + t₀ • c₁)) 0 1).im ≠ 0)
+  (hfloor :
+    ∀ s ∈ Set.Icc l r, μ ≤ deriv (planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁) s)
+  (hcenter : planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ t₀ = quadraticSurd q) :
+  ∃ g H,
+    g (p₀, t₀) = 0 ∧
+      (∀ᶠ (w : (P × ℝ) × ℂ) in nhds ((p₀, t₀), 0),
+          physicalCompatibilityCurve (physicalRightColumns (X w.1) b) (physicalRightColumns (F w.1) b) w.2 = 0 ↔
+            g w.1 = w.2) ∧
+        have U := fun y => rightChartColumns (physicalRightColumns (X y) b) (g y);
+        have V := fun y => rightChartColumns (physicalRightColumns (F y) b) (g y);
+        have Z := fun y => sqrtWeightedColumns (phaseImaginaryWeight (H y)) (U y);
+        have actual := fun y => spectralRatio (gramCross (Z y)) (gramDet (Z y));
+        have plane := planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁;
+        (fun s => actual (p₀, s)) =ᶠ[nhds t₀] plane ∧
+          actual (p₀, t₀) = quadraticSurd q ∧
+            ∃ L R η c C ρ ε τ,
+              l < L ∧
+                L < t₀ ∧
+                  t₀ < R ∧
+                    R < r ∧
+                      0 < η ∧
+                        0 < c ∧
+                          c < C ∧
+                            0 < ρ ∧
+                              0 < ε ∧
+                                (∀ (j : ℕ), 0 < j → ∀ (i : ℤ), ε / ↑j ^ 2 ≤ |↑j * quadraticSurd q - ↑i|) ∧
+                                  τ p₀ = t₀ ∧
+                                    ∀ (p : P),
+                                      dist p p₀ ≤ ρ →
+                                        ContDiffAt ℝ (↑⊤) τ p ∧
+                                          actual (p, L) + η < quadraticSurd q ∧
+                                            quadraticSurd q + η < actual (p, R) ∧
+                                              (∀ s ∈ Set.Icc L R,
+                                                  have y := (p, s);
+                                                  have T := phaseRowGram (U y) (V y);
+                                                  have pos := spectralPlus (gramCross (Z y)) (gramDet (Z y));
+                                                  have neg := spectralMinus (gramCross (Z y)) (gramDet (Z y));
+                                                  (μ / 2 < deriv (fun u => actual (p, u)) s ∧
+                                                      ContDiffAt ℝ (↑⊤) actual y ∧
+                                                        ContDiffAt ℝ (↑⊤) g y ∧
+                                                          ‖g y‖ < 1 ∧
+                                                            ContDiffAt ℝ (↑⊤) U y ∧
+                                                              ContDiffAt ℝ (↑⊤) V y ∧
+                                                                phaseCompatibilityMatrix (U y) (V y) = 0 ∧ ⋯ ∧ ⋯) ∧
+                                                    c < pos ∧ pos < C ∧ c < |neg| ∧ |neg| < C) ∧
+                                                τ p ∈ Set.Ioo L R ∧
+                                                  actual (p, τ p) = quadraticSurd q ∧
+                                                    (∀ s ∈ Set.Icc L R, actual (p, s) = quadraticSurd q ↔ s = τ p) ∧
+                                                      (∀ s ∈ Set.Icc L R,
+                                                          |s - τ p| ≤ |actual (p, s) - quadraticSurd q| / (μ / 2)) ∧
+                                                        have pos :=
+                                                          spectralPlus (gramCross (Z (p, τ p))) (gramDet (Z (p, τ p)));
+                                                        have neg :=
+                                                          spectralMinus (gramCross (Z (p, τ p))) (gramDet (Z (p, τ p)));
+                                                        ∀ (u v : ℕ),
+                                                          c * ε / (↑u + 1) ^ 2 ≤ |(↑u + 1) * pos + (↑v + 1) * neg| ∧
+                                                            0 < |(↑u + 1) * pos + (↑v + 1) * neg|
+'CriticalEmbedding.NewBatch06.exists_physical_crossing_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_physical_right_crossing_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_physical_plane_election' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_physical_right_election' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_elected_physical_spectral_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_contDiffOn_bracket_time_of_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_smooth_continued_physical_spectral_time' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_quadraticSurd_diophantine_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_uniform_quadratic_shifted_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_uniform_physical_shifted_divisor_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.327

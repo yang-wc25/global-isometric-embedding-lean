@@ -1,0 +1,51 @@
+QUEUED_UTC: 20261205T203931.506026Z
+START_UTC: 2026-12-05T20:40:47.470708+00:00
+SOURCE: CriticalEmbedding/NewBatch06/FixedMaterialCentral.lean
+SHA256: 3e852938e1309f731f9b84cebfed74fcb9be215e8bb24c92ee74f0cf3e574a0d
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/FixedMaterialCentral.olean CriticalEmbedding/NewBatch06/FixedMaterialCentral.lean
+
+CriticalEmbedding/NewBatch06/FixedMaterialCentral.lean:19:68: error: unsolved goals
+K : Type u_1
+T : Type u_2
+κ : Type u_3
+inst✝⁶ : NormedAddCommGroup K
+inst✝⁵ : NormedSpace ℝ K
+inst✝⁴ : NormedAddCommGroup T
+inst✝³ : NormedSpace ℝ T
+inst✝² : FiniteDimensional ℝ T
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq κ
+target : Basis κ ℝ T
+red : K →L[ℝ] T
+v : κ → ℝ
+x : K
+⊢ ∑ d, (v d • target.coord d) (red x) = ∑ i, (v i • LinearMap.toContinuousLinearMap (target.coord i) ∘SL red) x
+CriticalEmbedding/NewBatch06/FixedMaterialCentral.lean:34:35: error: Application type mismatch: The argument
+  1
+has type
+  ℝ
+but is expected to have type
+  ?m.88 ν ν
+in the application
+  Pi.single ν 1
+CriticalEmbedding/NewBatch06/FixedMaterialCentral.lean:105:2: error: `dsimp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun i h =>
+      (e.coord i)
+        (((contractionKernelCovectorOperator ↑j) (r s 0)) ↑((InnerProductSpace.toDual ℝ ↥(↑Bhat).ker).symm (left s h)))
+  has type
+    ι → Fin 2 → ℝ
+  but is expected to have type
+    Matrix ι (Fin 2) ℝ
+  in the application
+    columnsOfRealImag fun i h =>
+      (e.coord i)
+        (((contractionKernelCovectorOperator ↑j) (r s 0)) ↑((InnerProductSpace.toDual ℝ ↥(↑Bhat).ker).symm (left s h)))
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.582
+FINAL_SOURCE_SHA256: 3e852938e1309f731f9b84cebfed74fcb9be215e8bb24c92ee74f0cf3e574a0d

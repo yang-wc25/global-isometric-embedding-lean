@@ -233,3 +233,37 @@ signatures/axiom queries (7 new,3 existing), all standard-only. Historical
 E1 declaration/suffix and complete E2/H6 files match before and after.
 Independent audit SHA2e7c7dc2c6415ee0f8c84ed56af5e6bafa0a82822fa7b2ab13d4e2ea80e1ff55.
 This is not the unrestricted Theorem1 or the H25/H26/H27 producer scope.
+
+### H28/H29 frozen before implementation, 2026-12-05T20:49:34.040979+00:00
+
+Fresh main7170a6bf73ce656de91a95354f95de7cc25feb16,1503 external
+source/docs/control files verified against the preceding current parent;
+all387 Issue comments read through7445101322. Both production files were
+absent. Root and original audit reviewed full plans RIESZ_LEFT_READING_PLAN.md
+(SHA25ec3102c6db0dbf28e0d7ef853d0047fc91565212fad176504187fb9a288bf1)
+and FIXED_MATERIAL_INPUT_PLAN.md
+(SHA16b4d65f52745dbd880df1b8cd3f24734280e0c9625002a263c8a76ba048f913).
+Original proof owns H28 and original reuse_bridge owns H29. The original
+opening, frame and election producers retain their ownership. Registration
+precedes source creation and no compilation success is claimed here.
+
+### Thirteenth source group actual complete gate
+
+H25/H26/H27 passed4 actual commands in
+logs/20261205T204424.468109Z-physical-readings-prepublication. Four source
+hashes unchanged, exact3 full signatures/axiom reports allstandard-only.
+Public contracts match frozen plans1458/2395/1677bytes. Independent audit
+SHA3e2d5a8b8300c8dcf6f1e5dae4e64f2e628d6d08219effcda9f3c9b2d8e85024.
+No global physical-family producer or unrestricted main theorem is inferred.
+
+
+### H30 complementary root claim (preimplementation)
+
+Only CriticalEmbedding/NewBatch06/CrossingSpectralInputs.lean, public
+exists_spectral_inputs_of_physical_crossing, plus owned check/evidence.
+Fresh main e02599d0e33b32fe7399238ca1b99d7d8a25ff26; 1536 external
+blobs exactly checked and 395 Issue comments through 7445273602 read.
+Frozen complete plan hash 242ae4cadd2773d794348697717c573a4ca4037906d55b73318008214f41140c
+was independently reviewed before source creation. Root + the same three
+existing direct agents continue; no descendants, new teams, branches,
+force pushes, scheduled reports or automatic wake-ups.

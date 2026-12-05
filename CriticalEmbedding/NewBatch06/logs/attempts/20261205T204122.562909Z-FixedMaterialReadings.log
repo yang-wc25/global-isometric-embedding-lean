@@ -1,0 +1,17 @@
+QUEUED_UTC: 20261205T204122.562909Z
+START_UTC: 2026-12-05T20:41:46.412411+00:00
+SOURCE: CriticalEmbedding/NewBatch06/FixedMaterialReadings.lean
+SHA256: 738f394d536750e004622eb86cb4b7627a1c27eb891d36d7239d095326d52745
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/FixedMaterialReadings.olean CriticalEmbedding/NewBatch06/FixedMaterialReadings.lean
+
+CriticalEmbedding/NewBatch06/FixedMaterialReadings.lean:50:4: error: Type mismatch
+  ContinuousLinearMap.contDiff ?m.568
+has type
+  ContDiff ?m.559 ?m.567 ⇑?m.568
+but is expected to have type
+  ContDiff ℝ ∞ fun z => lift z
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.026
+FINAL_SOURCE_SHA256: 738f394d536750e004622eb86cb4b7627a1c27eb891d36d7239d095326d52745

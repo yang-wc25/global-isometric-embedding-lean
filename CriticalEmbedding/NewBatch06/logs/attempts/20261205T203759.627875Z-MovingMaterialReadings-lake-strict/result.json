@@ -1,0 +1,19 @@
+{
+  "source": "CriticalEmbedding/NewBatch06/MovingMaterialReadings.lean",
+  "source_sha256_before": "04942bc907bfd337175ba5f258f35dddd8d2f5fda71f73c5c2c2badbb92775f1",
+  "source_sha256_after": "04942bc907bfd337175ba5f258f35dddd8d2f5fda71f73c5c2c2badbb92775f1",
+  "commands": [
+    {
+      "label": "lake-source",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.MovingMaterialReadings"
+      ],
+      "exit_status": 1,
+      "elapsed_seconds": 34.473,
+      "log": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T203759.627875Z-MovingMaterialReadings-lake-strict/lake-source.log"
+    }
+  ],
+  "exit_status": 1
+}

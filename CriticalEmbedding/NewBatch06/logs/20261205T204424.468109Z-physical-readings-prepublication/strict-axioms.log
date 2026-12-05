@@ -1,0 +1,79 @@
+START_UTC: 2026-12-05T20:45:22.442384+00:00
+CWD: /workspace/scratch/331958c84fb6/repo
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "CriticalEmbedding/NewBatch06/PhysicalReadingsChecks.lean"]
+LEAN_NUM_THREADS=1
+
+CriticalEmbedding.NewBatch06.eventually_contDiffAt_fixed_material_readings.{u_1, u_2, u_3, u_4, u_5} {P : Type u_1}
+  {V : Type u_2} {S : Type u_3} {N : Type u_4} {ι : Type u_5} [NormedAddCommGroup P] [NormedSpace ℝ P]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup S] [InnerProductSpace ℝ S]
+  [FiniteDimensional ℝ S] [NormedAddCommGroup N] [NormedSpace ℝ N] [FiniteDimensional ℝ N] [Fintype ι] [DecidableEq ι]
+  (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (Hmetric : S ≃L[ℝ] StrongDual ℝ S) (Bhat : S →L[ℝ] N)
+  (Dshape : V →L[ℝ] S →L[ℝ] N) (e : Module.Basis ι ℝ V) (ξ : P → StrongDual ℝ V) (r : P → Fin 2 → StrongDual ℝ V)
+  (left : P → Fin 2 → StrongDual ℝ ↥(↑Bhat).ker) (p₀ : P)
+  (hjoint :
+    ∀ᶠ (p : P) in nhds p₀,
+      ContDiffAt ℝ (↑⊤) ξ p ∧
+        (∀ (ν : Fin 2), ContDiffAt ℝ (↑⊤) (fun y => r y ν) p) ∧
+          ∀ (h : Fin 2), ContDiffAt ℝ (↑⊤) (fun y => left y h) p) :
+  have A := GlobalEmbedding.Paper.contractionKernelCovectorOperator ↑j;
+  have Q := fun p h => ↑((InnerProductSpace.toDual ℝ ↥(↑Bhat).ker).symm (left p h));
+  have X := fun p ν i h => (e.coord i) ((A (r p ν)) (Q p h));
+  have F := fun p ν i h =>
+    (Phase1.metricRowCoefficient Hmetric Bhat (Phase1.mixedStressCovector j (ξ p) (r p ν))) ((Dshape (e i)) (Q p h));
+  ∀ᶠ (p : P) in nhds p₀, ∀ (ν : Fin 2), ContDiffAt ℝ (↑⊤) (fun y => X y ν) p ∧ ContDiffAt ℝ (↑⊤) (fun y => F y ν) p
+CriticalEmbedding.NewBatch06.fixedMaterial_central_readings_eq_reference_pair.{u_1, u_2, u_3, u_4, u_5, u_6}
+  {V : Type u_1} {S : Type u_2} {N : Type u_3} {T : Type u_4} {ι : Type u_5} {κ : Type u_6} [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup S] [InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup N] [NormedSpace ℝ N] [FiniteDimensional ℝ N] [NormedAddCommGroup T] [NormedSpace ℝ T]
+  [FiniteDimensional ℝ T] [Fintype κ] [DecidableEq κ] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V)
+  (Hmetric : S ≃L[ℝ] StrongDual ℝ S) (Bhat : S →L[ℝ] N) (Dshape : V →L[ℝ] S →L[ℝ] N) (e : Module.Basis ι ℝ V)
+  (target : Module.Basis κ ℝ T) (red : ↥(↑Bhat).ker →L[ℝ] T) (ξ₀ : StrongDual ℝ V) (b : Fin 2 → StrongDual ℝ V)
+  (a c₀ c₁ : κ → ℝ) (t₀ : ℝ) (ξ : ℝ → StrongDual ℝ V) (r : ℝ → Fin 2 → StrongDual ℝ V)
+  (left : ℝ → Fin 2 → StrongDual ℝ ↥(↑Bhat).ker)
+  (hcentral :
+    have row := fun v => LinearMap.toContinuousLinearMap (target.dualBasis.equivFun.symm v) ∘SL red;
+    ∀ᶠ (s : ℝ) in nhds t₀, ξ s = ξ₀ ∧ r s = b ∧ left s = ![row a, row (c₀ + s • c₁)]) :
+  have A := GlobalEmbedding.Paper.contractionKernelCovectorOperator ↑j;
+  have Q := fun u => ↑((InnerProductSpace.toDual ℝ ↥(↑Bhat).ker).symm u);
+  have pos := fun β u i => (e.coord i) ((A β) (Q u));
+  have cov := fun angle β u i =>
+    (Phase1.metricRowCoefficient Hmetric Bhat (Phase1.mixedStressCovector j angle β)) ((Dshape (e i)) (Q u));
+  have rowRef := fun k => LinearMap.toContinuousLinearMap (target.coord k) ∘SL red;
+  have Xref := fun ν i k => pos (b ν) (rowRef k) i;
+  have Fref := fun ν i k => cov ξ₀ (b ν) (rowRef k) i;
+  have X := fun s ν i h => pos (r s ν) (left s h) i;
+  have F := fun s ν i h => cov (ξ s) (r s ν) (left s h) i;
+  ∀ᶠ (s : ℝ) in nhds t₀,
+    columnsOfRealImag (X s 0) (X s 1) = columnsOfRealImag (Xref 0) (Xref 1) * realPairColumns a (c₀ + s • c₁) ∧
+      columnsOfRealImag (F s 0) (F s 1) = columnsOfRealImag (Fref 0) (Fref 1) * realPairColumns a (c₀ + s • c₁)
+CriticalEmbedding.NewBatch06.contDiffOn_moving_material_readings.{u_1, u_2, u_3, u_4, u_5} {P : Type u_1} {V : Type u_2}
+  {S : Type u_3} {N : Type u_4} {ι : Type u_5} [NormedAddCommGroup P] [NormedSpace ℝ P] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup S] [NormedSpace ℝ S] [FiniteDimensional ℝ S]
+  [NormedAddCommGroup N] [NormedSpace ℝ N] [FiniteDimensional ℝ N] [Fintype ι] [DecidableEq ι]
+  (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (e : Module.Basis ι ℝ V) (O : Set P) (hO : IsOpen O) (m : P → V)
+  (B : P × V → S →L[ℝ] N) (Hmetric : P → S ≃L[ℝ] StrongDual ℝ S) (ξ : P → StrongDual ℝ V)
+  (r : P → Fin 2 → StrongDual ℝ V) (Q : P → Fin 2 → S) (hm : ContDiffOn ℝ (↑⊤) m O)
+  (hB : ∀ p ∈ O, ContDiffAt ℝ (↑⊤) B (p, m p)) (hH : ContDiffOn ℝ (↑⊤) (fun p => ↑(Hmetric p)) O)
+  (hpos : ∀ p ∈ O, ∀ (v : S), v ≠ 0 → 0 < ((Hmetric p) v) v) (hsurj : ∀ p ∈ O, Function.Surjective ⇑(B (p, m p)))
+  (hξ : ContDiffOn ℝ (↑⊤) ξ O) (hr : ∀ (ν : Fin 2), ContDiffOn ℝ (↑⊤) (fun p => r p ν) O)
+  (hQ : ∀ (h : Fin 2), ContDiffOn ℝ (↑⊤) (fun p => Q p h) O) :
+  have A := GlobalEmbedding.Paper.contractionKernelCovectorOperator ↑j;
+  have B₀ := fun p => B (p, m p);
+  have Dmaterial := fun p => fderiv ℝ (fun x => B (p, x)) (m p);
+  have X := fun p ν i h => (e.coord i) ((A (r p ν)) (Q p h));
+  have F := fun p ν i h =>
+    (Phase1.metricRowCoefficient (Hmetric p) (B₀ p) (Phase1.mixedStressCovector j (ξ p) (r p ν)))
+      (((Dmaterial p) (e i)) (Q p h));
+  ∀ (ν : Fin 2), ContDiffOn ℝ (↑⊤) (fun p => X p ν) O ∧ ContDiffOn ℝ (↑⊤) (fun p => F p ν) O
+'CriticalEmbedding.NewBatch06.eventually_contDiffAt_fixed_material_readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.fixedMaterial_central_readings_eq_reference_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.contDiffOn_moving_material_readings' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.177

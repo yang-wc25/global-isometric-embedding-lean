@@ -326,3 +326,35 @@ logs/20261205T203513.108912Z-postpublication-e19957e/. Result SHA-256:
 The root default target still only defines the unrestricted main theorem
 proposition. Later complete-frame, smooth-time and arithmetic consumers
 retain separate verified scopes; none is counted by this single H17 query.
+
+
+## Twelfth publication: actual downloaded retry passed
+
+Commit `7170a6bf73ce656de91a95354f95de7cc25feb16`, parent/expected SHA
+`1bab1f1209b54ac018f4109d68e10d187b5d16bd`, tree
+`f16603757e8a6359738bd9d1dc3e4da994444b5c`, non-force CAS succeeded.
+All 78 changed files were read back as full UTF-8 and exact Git blobs; the
+parent comparison contains exactly those 78 paths (ahead 1, behind 0).
+The downloaded snapshot contains 1503 verified external files and 389
+actual downloaded owned files, excluding unpublished production.
+
+The first postpublication run failed with ENOSPC: only versions succeeded;
+the partial explicit-build log did not durably establish a final status.
+Default/strict did not run. Its original logs and separate storage failure
+receipt remain failures. Own caches were copied byte-for-byte to `/tmp`,
+with file-set, size and SHA256 checks before replacing paths by symlinks.
+The retry used a new empty build target and the actual downloaded verifier.
+It did not reuse the failed build products.
+
+Retry logs: `logs/20261205T205617.709489Z-postpublication-7170a6b-retry/`.
+Actual versions / explicit Lake / default Lake / strict native queries:
+all exit 0, elapsed 0.114 / 149.256 / 6.198 / 2.327 seconds.
+Ten signatures and ten actual axiom queries contain only Classical.choice,
+Quot.sound and propext. All nine source hashes stayed fixed. Historical E1
+full public declaration and proof suffix are identical; E2 and H6 remain
+byte-for-byte unchanged, checked before and after.
+Result SHA256: `48d18317f060c23ad91ba9208b7b5e09a5e52970ea8e0a2bca94b62cbbf08b34`.
+This validates the seven new results and three established consumers in
+this release scope. The unrestricted PrescribedMetricTarget / Theorem 1
+is still unproved; the default target's proposition definition is not a
+proof of that theorem.

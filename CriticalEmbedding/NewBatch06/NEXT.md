@@ -696,3 +696,46 @@ physical tables on an open host. It assumes no derivative-family, row-coefficien
 or final-matrix smoothness. The geometric construction of the same ambient
 stresses and right-null vectors remains upstream, as do the precise metric,
 trivialization and reference-table identities needed by the global application.
+
+## H28/H29: same left stress and direct spectral-input bridge
+
+RIESZ_LEFT_READING_PLAN.md freezes H28: one pointwise public theorem
+identifies the original left evaluation on the actual Riesz pencil with the
+mixed physical stress reading, and identifies annihilation of the pencil
+range with the actual contraction vector being zero. It uses the same
+Riesz representative in the literal shape kernel. Original proof agent
+owns MixedStressLeftReading.lean; B01's pencil and original P04 frame
+producers are imported or consumed, not duplicated.
+
+FIXED_MATERIAL_INPUT_PLAN.md freezes H29: one public theorem takes only
+the primitive joint smoothness and three central source germs from the same
+fixed-material frame. H25 once and H26 once produce H24's two actual
+matrix-smoothness germs and simultaneous table match. Fin2 coefficient
+vectors bundle the original moving right pair without another election.
+Original reuse_bridge owns FixedMaterialSpectralInputs.lean. The original
+central compatibility, positivity, nonzero cross entry, slope floor and
+quadratic center remain separately identified upstream obligations.
+
+
+## H30: one crossing certificate supplies the spectral-window inputs
+
+2026-12-05: root owns only CrossingSpectralInputs.lean, one public theorem
+exists_spectral_inputs_of_physical_crossing. The complete signature and
+dependency chain were frozen in CROSSING_SPECTRAL_INPUT_PLAN.md, SHA256
+242ae4cadd2773d794348697717c573a4ca4037906d55b73318008214f41140c,
+while the production source did not exist; original audit independently
+reviewed it. Fresh main e02599d0e33b32fe7399238ca1b99d7d8a25ff26 has
+1536 external source/docs/control blobs verified, 41 changes since the
+twelfth baseline. All 395 Issue comments were read through 7445273602.
+No new root configuration or other-owner modifications are introduced.
+
+The same H19 positive/orthogonal/full-line crossing certificate, plus
+actual hX/hF/hmatch neighborhoods at zero, yields a positive quadratic
+center within any positive time budget. Filter neighborhood idempotence
+keeps joint C-infinity germs at that center. Existing SpectralCenter is
+called once; PhysicalCompatibilityForms and the true physical simple-root
+theorem supply the original Gram and all-complex-zero classification.
+This returns exactly the remaining H24 inputs without another frame or
+right-sign election. P is normed, not assumed complete here. The original
+opening still supplies one identified physical frame and its raw germs.
+This paragraph records a claim/plan only, not compilation or completion.

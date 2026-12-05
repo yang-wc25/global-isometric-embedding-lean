@@ -1,0 +1,28 @@
+{
+  "time_utc": "2026-12-05T20:56:17.224843+00:00",
+  "session_id": 9380,
+  "runner_exit_status": 1,
+  "error": "OSError [Errno 28] No space left on device while buffering/closing the lake-explicit log; final result.json was not written.",
+  "versions": {
+    "exit_status": 0,
+    "elapsed_seconds": 0.064
+  },
+  "lake_explicit_status": "not established: raw output is partial and final return/elapsed was not durably recorded",
+  "lake_default": "not started",
+  "strict_axioms": "not started",
+  "overall_success": false,
+  "raw_files": [
+    {
+      "file": "lake-explicit.log",
+      "size": 36864,
+      "sha256": "3bff34521feb9196888f3edccd1e2545591af8d396f9f7111fb4e6aed423fa94"
+    },
+    {
+      "file": "versions.log",
+      "size": 378,
+      "sha256": "dab70e0edbe766122aa20b5932630b0595fdafc12e8a69bedb61fac968af141a"
+    }
+  ],
+  "source_files": "Published source remains unchanged; not a completed postpublication build.",
+  "recovery": "Failed generated build files migrated byte-for-byte to independent temporary filesystem; retry uses a new empty build target."
+}

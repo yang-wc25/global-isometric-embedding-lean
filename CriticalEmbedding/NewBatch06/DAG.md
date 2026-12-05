@@ -131,3 +131,18 @@ in NEXT.md and is blocked on their actual publication.
 | H25 | Jointly smooth fixed-material position/covector tables from the same lifted frames and actual physical formulas | Public contraction/metric row coefficient, fixed kernel Riesz, Mathlib CLM calculus | FixedMaterialReadings.lean |
 | H26 | Actual central complex tables equal the reference tables times the same real left-pair columns | Physical primitive central germs, dual basis expansion, real linearity, R3 | FixedMaterialCentral.lean |
 | H27 | Jointly smooth moving-material tables from the original joint shape family and true material partial derivative | Mathlib parametric fderiv, original KernelUniform canonical inverse, CLM calculus | MovingMaterialReadings.lean |
+
+| H28 | Left evaluation of the actual Riesz pencil equals the same stress reading, and left annihilation is equivalent to the true material contraction vector vanishing | B01 mixedStressRieszPencil, Riesz symmetry, original stress symmetry, dual separation | MixedStressLeftReading.lean |
+| H29 | Produce the two joint smoothness germs and same-table central matching required by H24 from the primitive frame | H25 once, H26 once, Fintype linearCombination at single vectors | FixedMaterialSpectralInputs.lean |
+
+
+### H30 claimed: preserve one crossing frame through quadratic centering
+
+H19 same complete crossing certificate + actual H29-at-zero hX/hF/hmatch
+-> neighborhood-of-neighborhood host -> one SpectralCenter quadratic
+center under min(delta,host radius) -> actual real-pair Gram identities
++ physicalCompatibility_simple_root -> all H24 input germs, positive
+Gram, imaginary pivot, derivative floor and same quadratic ratio.
+One new public theorem in CrossingSpectralInputs.lean; no new definitions
+or independent frame choices. Full contract: CROSSING_SPECTRAL_INPUT_PLAN.md.
+Original geometric family/identity producers remain original-window work.

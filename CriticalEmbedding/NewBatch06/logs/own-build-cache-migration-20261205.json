@@ -1,0 +1,42 @@
+{
+  "time_utc": "2026-12-05T20:56:03.287213+00:00",
+  "reason": "Actual ENOSPC interrupted this window source runners and twelfth downloaded verification; move only own regenerable build outputs to independent temporary filesystem.",
+  "disk_before": {
+    "total": 20957446144,
+    "used": 19812405248,
+    "free": 54521856
+  },
+  "temporary_before": {
+    "total": 5225701376,
+    "used": 993595392,
+    "free": 4232105984
+  },
+  "migrations": [
+    {
+      "source_path": "/workspace/scratch/331958c84fb6/repo/.lake/build",
+      "target_path": "/tmp/critical-newbatch06-331958c84fb6/primary-build",
+      "files": 984,
+      "bytes": 223308840,
+      "all_file_hashes_matched": true,
+      "manifest_sha256": "249b705768786786fa848a466f81972786eabefcaa2bcba1d2008f12522c1e0f"
+    },
+    {
+      "source_path": "/workspace/scratch/331958c84fb6/intake/readback-7170a6bf73ce/repo/.lake/build",
+      "target_path": "/tmp/critical-newbatch06-331958c84fb6/failed-post-7170a6b-build",
+      "files": 482,
+      "bytes": 117632726,
+      "all_file_hashes_matched": true,
+      "manifest_sha256": "8895b0a37758e6de766a61b5f5df91dddb8bf878160f9cbfd8d665d68957988f"
+    }
+  ],
+  "disk_after": {
+    "total": 20957446144,
+    "used": 19463380992,
+    "free": 403546112
+  },
+  "temporary_after": {
+    "total": 5225701376,
+    "used": 1338904576,
+    "free": 3886796800
+  }
+}

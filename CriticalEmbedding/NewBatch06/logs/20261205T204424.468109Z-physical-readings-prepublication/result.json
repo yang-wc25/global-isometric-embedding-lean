@@ -1,0 +1,92 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/FixedMaterialReadings.lean": "2c0a9243ec998efd60e81b42f8c05c9d585e5c8bae4eb68eb2438acff9425bb4",
+    "CriticalEmbedding/NewBatch06/FixedMaterialCentral.lean": "58e9816e0d8960ee61664b370e60b20338305b7fa17d5d16654cde5737f90aba",
+    "CriticalEmbedding/NewBatch06/MovingMaterialReadings.lean": "c2e4e99cba1b1661f493bb27f6be9dc45be134b3c47d89c883953c3a38ef53b2",
+    "CriticalEmbedding/NewBatch06/PhysicalReadingsChecks.lean": "b45f949d5115849e678acd58b851a9699ab96de54893bfecebad18c324ef7308"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/FixedMaterialReadings.lean": "2c0a9243ec998efd60e81b42f8c05c9d585e5c8bae4eb68eb2438acff9425bb4",
+    "CriticalEmbedding/NewBatch06/FixedMaterialCentral.lean": "58e9816e0d8960ee61664b370e60b20338305b7fa17d5d16654cde5737f90aba",
+    "CriticalEmbedding/NewBatch06/MovingMaterialReadings.lean": "c2e4e99cba1b1661f493bb27f6be9dc45be134b3c47d89c883953c3a38ef53b2",
+    "CriticalEmbedding/NewBatch06/PhysicalReadingsChecks.lean": "b45f949d5115849e678acd58b851a9699ab96de54893bfecebad18c324ef7308"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.068,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T204424.468109Z-physical-readings-prepublication/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.PhysicalReadingsChecks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 20.908,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T204424.468109Z-physical-readings-prepublication/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 1.927,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T204424.468109Z-physical-readings-prepublication/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/PhysicalReadingsChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.177,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T204424.468109Z-physical-readings-prepublication/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 3,
+    "signature_count": 3,
+    "declarations": {
+      "CriticalEmbedding.NewBatch06.eventually_contDiffAt_fixed_material_readings": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.fixedMaterial_central_readings_eq_reference_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.contDiffOn_moving_material_readings": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_axiom_names": [],
+    "unexpected_axiom_names": [],
+    "missing_signature_names": [],
+    "unexpected_signature_names": [],
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "exit_status": 0,
+  "scope": "Regularity of fixed and moving material readings and the two reference-matrix identities on the central slice."
+}

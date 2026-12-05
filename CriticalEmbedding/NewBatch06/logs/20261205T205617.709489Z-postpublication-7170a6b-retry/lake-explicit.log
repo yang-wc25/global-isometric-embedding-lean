@@ -1,0 +1,691 @@
+START_UTC: 2026-12-05T20:56:17.826008+00:00
+CWD: /workspace/scratch/331958c84fb6/intake/readback-7170a6bf73ce/repo
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake", "build", "CriticalEmbedding.NewBatch06.PhysicalClosureChecks"]
+LEAN_NUM_THREADS=1
+
+⚠ [2372/2409] Built CriticalEmbedding.NewBatch06.GramSpectrum (2.3s)
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2580/2582] Built CriticalEmbedding.NewBatch06.SpectralRatio (2.2s)
+✔ [2581/2606] Built CriticalEmbedding.NewBatch06.GramEigenvaluePair (2.4s)
+⚠ [2817/2824] Built CriticalEmbedding.NewBatch06.GramTransport (2.4s)
+warning: CriticalEmbedding/NewBatch06/GramTransport.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2819/2824] Built CriticalEmbedding.NewBatch06.PhysicalGram (2.3s)
+⚠ [2821/2827] Built CriticalEmbedding.NewBatch06.Inertia (1.8s)
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.LinearAlgebra.QuadraticForm.Signature` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2822/2827] Built CriticalEmbedding.NewBatch06.ConjugateInertia (2.7s)
+warning: CriticalEmbedding/NewBatch06/ConjugateInertia.lean: imports `Mathlib.LinearAlgebra.Matrix.BilinearForm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/ConjugateInertia.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2823/2827] Built CriticalEmbedding.NewBatch06.TransversePlane (2.6s)
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2824/2827] Built CriticalEmbedding.NewBatch06.PhysicalRightIndependence (2.1s)
+warning: CriticalEmbedding/NewBatch06/PhysicalRightIndependence.lean: imports `Mathlib.LinearAlgebra.LinearIndependent.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/PhysicalRightIndependence.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2825/2830] Built CriticalEmbedding.NewBatch06.PhysicalPairRestriction (2.7s)
+✔ [2826/2832] Built CriticalEmbedding.NewBatch06.PhysicalCompatibilityForms (3.1s)
+⚠ [2827/2832] Built CriticalEmbedding.SignedPencils.P04.PolarizationDirections (1.7s)
+warning: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean: imports `Mathlib.Algebra.Order.Field.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean:64:0: 'CriticalEmbedding.SignedPencils.P04.exists_common_null_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean:65:0: 'CriticalEmbedding.SignedPencils.P04.exists_separating_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean:66:0: 'CriticalEmbedding.SignedPencils.P04.exists_normalized_crossing_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2829/2832] Built CriticalEmbedding.SignedPencils.P04.PositiveConeElection (2.4s)
+warning: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean: imports `Mathlib.Algebra.Polynomial.Roots` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean:72:0: 'CriticalEmbedding.SignedPencils.P04.exists_independent_positive_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean:73:0: 'CriticalEmbedding.SignedPencils.P04.exists_independent_evaluation_in_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2830/2832] Built CriticalEmbedding.SignedPencils.P04.HermitianCrossing (2.2s)
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean: imports `Mathlib.Analysis.Calculus.Deriv.Inv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:68:55: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:68:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:70:0: 'CriticalEmbedding.SignedPencils.P04.exists_positive_crossing_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:71:0: 'CriticalEmbedding.SignedPencils.P04.crossingDeterminant_transverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2831/2833] Built CriticalEmbedding.NewBatch06.PhysicalCrossingCertificate (2.3s)
+warning: CriticalEmbedding/NewBatch06/PhysicalCrossingCertificate.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2832/2836] Built CriticalEmbedding.NewBatch06.TransversePlaneRestriction (2.3s)
+warning: CriticalEmbedding/NewBatch06/TransversePlaneRestriction.lean: imports `Mathlib.LinearAlgebra.LinearIndependent.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2834/2838] Built CriticalEmbedding.NewBatch06.SpectralRatioSmooth (1.7s)
+✔ [2835/2860] Built CriticalEmbedding.NewBatch06.TransverseSpectralCurve (2.1s)
+⚠ [2852/2860] Built CriticalEmbedding.SignedPencils.P04.BinaryCompatibility (2.1s)
+warning: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean:93:0: 'CriticalEmbedding.SignedPencils.P04.compatibilityChart_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean:94:0: 'CriticalEmbedding.SignedPencils.P04.compatibility_simple_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2853/2860] Built CriticalEmbedding.NewBatch06.QuadraticRatioBracket (2.3s)
+warning: CriticalEmbedding/NewBatch06/QuadraticRatioBracket.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/QuadraticRatioBracket.lean: imports `Mathlib.NumberTheory.Real.Irrational` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2855/2860] Built CriticalEmbedding.NewBatch06.PhysicalCompatibilityChart (2.3s)
+⚠ [2856/2860] Built CriticalEmbedding.NewBatch06.SpectralCenter (2.2s)
+warning: CriticalEmbedding/NewBatch06/SpectralCenter.lean: imports `Mathlib.Topology.Order.IntermediateValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2857/2860] Built CriticalEmbedding.NewBatch06.PhysicalLeftRestriction (2.1s)
+warning: CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean: imports `Mathlib.LinearAlgebra.Matrix.Bilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2858/2860] Built CriticalEmbedding.NewBatch06.PhysicalPlaneElection (2.4s)
+✔ [2859/2863] Built CriticalEmbedding.NewBatch06.PhysicalRightElection (2.4s)
+⚠ [2860/2864] Built CriticalEmbedding.SignedPencils.P04.PositivePhaseGraph (1.9s)
+warning: CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean:89:0: 'CriticalEmbedding.SignedPencils.P04.positive_position_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean:90:0: 'CriticalEmbedding.SignedPencils.P04.exists_unique_positive_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2861/2867] Built CriticalEmbedding.SignedPencils.P04.PhaseOrthogonal (2.5s)
+warning: CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean: imports `Mathlib.LinearAlgebra.Matrix.ConjTranspose` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean:105:0: 'CriticalEmbedding.SignedPencils.P04.phaseForm_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean:106:0: 'CriticalEmbedding.SignedPencils.P04.phaseForm_zero_of_hermitian_diagonal_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean:107:0: 'CriticalEmbedding.SignedPencils.P04.exists_positive_in_phase_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2862/2867] Built CriticalEmbedding.SignedPencils.P04.ConjugatePlane (2.8s)
+warning: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean: imports `Mathlib.LinearAlgebra.Dimension.Free` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:21:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.finrank_conjugatePhaseSpace`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:50:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.conjugate_closed_double`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:103:0: 'CriticalEmbedding.SignedPencils.P04.finrank_conjugatePhaseSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:104:0: 'CriticalEmbedding.SignedPencils.P04.doubled_phase_separating' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:105:0: 'CriticalEmbedding.SignedPencils.P04.phaseValue_add_of_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:106:0: 'CriticalEmbedding.SignedPencils.P04.phaseValue_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2863/2868] Built CriticalEmbedding.SignedPencils.P04.MarkedPhaseSpan (1.8s)
+warning: CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean: imports `Mathlib.Analysis.Complex.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean:60:0: 'CriticalEmbedding.SignedPencils.P04.markedPhaseGram_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean:61:0: 'CriticalEmbedding.SignedPencils.P04.markedPhaseSpan_positive_isotropic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2865/2872] Built CriticalEmbedding.SignedPencils.P04.LagrangianExtension (2.7s)
+warning: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Orthogonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean: imports `Mathlib.Data.Nat.Find` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean:116:0: 'CriticalEmbedding.SignedPencils.P04.exists_larger_positive_isotropic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean:117:0: 'CriticalEmbedding.SignedPencils.P04.exists_positive_lagrangian_extension' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean:118:0: 'CriticalEmbedding.SignedPencils.P04.exists_positive_interpolating_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2866/2872] Built CriticalEmbedding.SignedPencils.P04.SymmetricInterpolation (1.5s)
+warning: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean: imports `Mathlib.LinearAlgebra.Matrix.NonsingularInverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean: imports `Mathlib.Basic.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:18:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.symmetricCorrection_transpose`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:32:8: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.symmetricCorrection_zero`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:37:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.phase_residual_compatible`:
+  [Fintype κ]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:65:0: 'CriticalEmbedding.SignedPencils.P04.corrected_graph_interpolates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:66:0: 'CriticalEmbedding.SignedPencils.P04.leftInverse_on_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2867/2874] Built CriticalEmbedding.SignedPencils.P04.MarkedPhasePivots (2.4s)
+warning: CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean: imports `Mathlib.LinearAlgebra.Matrix.ToLin` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean:21:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.markedPhaseGram_eq_matrix`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean:59:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.exists_marked_phase_hessian`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean:70:0: 'CriticalEmbedding.SignedPencils.P04.markedPhaseGram_eq_matrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean:71:0: 'CriticalEmbedding.SignedPencils.P04.exists_marked_position_pivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean:72:0: 'CriticalEmbedding.SignedPencils.P04.exists_marked_phase_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2868/2877] Built CriticalEmbedding.SignedPencils.P04.PositiveGraphNeighborhood (2.3s)
+warning: CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean: imports `Mathlib.Topology.Instances.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean:59:0: 'CriticalEmbedding.SignedPencils.P04.isOpen_positive_imaginary_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2869/2877] Built CriticalEmbedding.NewBatch06.PhysicalPairSpectrum (2.5s)
+⚠ [2870/2877] Built CriticalEmbedding.SignedPencils.P04.SmoothPhaseGraph (2.8s)
+warning: CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:98:25: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵S̲e̲t̲.̲m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+info: CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean:106:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_positive_graph_on_pivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2871/2877] Built CriticalEmbedding.NewBatch06.InnerSpectralBracket (2.1s)
+warning: CriticalEmbedding/NewBatch06/InnerSpectralBracket.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/InnerSpectralBracket.lean: imports `Mathlib.Topology.Order.DenselyOrdered` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2872/2877] Built CriticalEmbedding.SignedPencils.P04.MarkedPhaseNeighborhood (2.4s)
+warning: CriticalEmbedding/SignedPencils/P04/MarkedPhaseNeighborhood.lean:15:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.marked_transpose_compatible`:
+  [Fintype κ]
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+info: CriticalEmbedding/SignedPencils/P04/MarkedPhaseNeighborhood.lean:45:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_marked_phase_hessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2873/2877] Built CriticalEmbedding.NewBatch06.PhysicalHessian (2.3s)
+✔ [2874/2877] Built CriticalEmbedding.NewBatch06.PhysicalSpectralRealization (2.8s)
+✔ [2875/2877] Built CriticalEmbedding.NewBatch06.PhysicalSpectralWindow (2.5s)
+✔ [2876/2893] Built CriticalEmbedding.NewBatch06.ElectedPhysicalSpectralChart (3.1s)
+⚠ [2883/2894] Built CriticalEmbedding.NewBatch06.PhysicalGramPersistence (2.0s)
+warning: CriticalEmbedding/NewBatch06/PhysicalGramPersistence.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2885/2896] Built CriticalEmbedding.NewBatch06.PhysicalRootSlice (2.1s)
+⚠ [2887/2896] Built CriticalEmbedding.NewBatch06.PhysicalSpectralSmooth (2.8s)
+warning: CriticalEmbedding/NewBatch06/PhysicalSpectralSmooth.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2888/2896] Built CriticalEmbedding.NewBatch06.PartialDerivativeFloor (2.1s)
+warning: CriticalEmbedding/NewBatch06/PartialDerivativeFloor.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/PartialDerivativeFloor.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/PartialDerivativeFloor.lean: imports `Mathlib.Topology.Compactness.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2889/2896] Built CriticalEmbedding.SignedPencils.P04.SmoothImplicitPatch (2.3s)
+warning: CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean: imports `Mathlib.Analysis.Calculus.ImplicitContDiff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean:49:0: 'CriticalEmbedding.SignedPencils.P04.smoothAt_implicit_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean:50:0: 'CriticalEmbedding.SignedPencils.P04.smoothNear_implicit_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2890/2896] Built CriticalEmbedding.SignedPencils.P04.CompatibilityContinuation (3.0s)
+warning: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean: imports `Mathlib.Analysis.Calculus.ImplicitContDiff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:107:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_root_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:108:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_compatibility_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2891/2896] Built CriticalEmbedding.SignedPencils.P04.CompatibilityNeighborhood (2.5s)
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityNeighborhood.lean:109:0: 'CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_root_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityNeighborhood.lean:110:0: 'CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_compatibility_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2892/2902] Built CriticalEmbedding.NewBatch06.PhysicalCompatibilityContinuation (2.2s)
+warning: CriticalEmbedding/NewBatch06/PhysicalCompatibilityContinuation.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2893/2904] Built CriticalEmbedding.NewBatch06.PhysicalRootHessian (2.6s)
+✔ [2895/2904] Built CriticalEmbedding.NewBatch06.PhysicalRootSpectrum (3.0s)
+⚠ [2897/2905] Built CriticalEmbedding.NewBatch06.SmoothBracketTime (2.4s)
+warning: CriticalEmbedding/NewBatch06/SmoothBracketTime.lean: imports `Mathlib.Analysis.Calculus.Deriv.Add` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2898/2905] Built CriticalEmbedding.NewBatch06.PhysicalRootWindow (2.9s)
+⚠ [2899/2905] Built CriticalEmbedding.Stress.Phase1.TopologyChecks (1.5s)
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Maps.Proper.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean: imports `Mathlib.Topology.Instances.Real.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:61:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedProjectionClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:62:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedConditionOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:63:0: 'CriticalEmbedding.Stress.Phase1.compactMarkedEvaluationOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Stress/Phase1/TopologyChecks.lean:64:0: 'CriticalEmbedding.Stress.Phase1.compactPositiveFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2900/2906] Built CriticalEmbedding.Correction.Phase1.AlgebraChecks (1.2s)
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:66:0: 'CriticalEmbedding.Correction.Phase1.shiftedCurlFloor_of_diophantine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:67:0: 'CriticalEmbedding.Correction.Phase1.finiteCorrection_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2902/2911] Built CriticalEmbedding.Installation.UniformMargins (1.5s)
+warning: CriticalEmbedding/Installation/UniformMargins.lean: imports `Mathlib.Topology.MetricSpace.Thickening` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/UniformMargins.lean:113:0: 'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/UniformMargins.lean:114:0: 'CriticalEmbedding.Installation.UniformMargins.finiteWindowReserve_of_drift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2904/2911] Built CriticalEmbedding.NewBatch06.PhysicalSpectralBounds (3.3s)
+warning: CriticalEmbedding/NewBatch06/PhysicalSpectralBounds.lean: imports `Mathlib.Topology.Instances.Matrix` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2906/2911] Built CriticalEmbedding.NewBatch06.PhysicalRootReserve (3.0s)
+✔ [2908/2911] Built CriticalEmbedding.NewBatch06.PhysicalRootTime (3.4s)
+⚠ [2909/2911] Built CriticalEmbedding.NewBatch06.QuadraticDiophantine (2.2s)
+warning: CriticalEmbedding/NewBatch06/QuadraticDiophantine.lean: imports `Mathlib.Algebra.Polynomial.Degree.SmallDegree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/QuadraticDiophantine.lean: imports `Mathlib.NumberTheory.Transcendental.Liouville.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2910/2911] Built CriticalEmbedding.NewBatch06.PhysicalRootDivisors (3.2s)
+ℹ [2911/2911] Built CriticalEmbedding.NewBatch06.PhysicalClosureChecks (2.5s)
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:8:0: CriticalEmbedding.NewBatch06.exists_physical_crossing_certificate.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) (hrank : 9 ≤ ((phaseRowGram X F).map Complex.re).rank)
+  (hgood : ∃ g, LinearIndependent ℝ fun i => (physicalReadingForms X F i) g) :
+  ∃ X' F',
+    (X' = X ∧ F' = F ∨ X' = X.map ⇑(starRingEnd ℂ) ∧ F' = F.map ⇑(starRingEnd ℂ)) ∧
+      ∃ a c₀ c₁,
+        have S := physicalRealForm X' F';
+        (LinearIndependent ℝ fun i => (physicalReadingForms X' F' i) a) ∧
+          0 < (S a) a ∧
+            0 < (S c₀) c₀ ∧
+              (S a) c₀ = 0 ∧
+                ∀ (s : ℝ),
+                  ((physicalCompatibilityRealForm X' F') a) (c₀ + s • c₁) = 0 ∧
+                    ((physicalCompatibilityImagForm X' F') a) (c₀ + s • c₁) = 0 ∧
+                      ((physicalImagForm X' F') a) (c₀ + s • c₁) = s
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:9:0: CriticalEmbedding.NewBatch06.exists_physical_right_crossing_certificate.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2}
+  [Fintype ι] [Fintype κ] [DecidableEq κ] {W : Type u_3} [AddCommGroup W] [Module ℝ W] (X F : W →ₗ[ℝ] Matrix ι κ ℝ)
+  (b₁ b₂ : W)
+  (hrank : 9 ≤ ((phaseRowGram (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂))).map Complex.re).rank)
+  (hgood :
+    ∃ g,
+      LinearIndependent ℝ fun i =>
+        (physicalReadingForms (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂)) i) g) :
+  ∃ d,
+    (d = b₂ ∨ d = -b₂) ∧
+      LinearIndependent ℝ ![b₁, d] ∧
+        ∃ a c₀ c₁,
+          have X' := columnsOfRealImag (X b₁) (X d);
+          have F' := columnsOfRealImag (F b₁) (F d);
+          have S := physicalRealForm X' F';
+          (LinearIndependent ℝ fun i => (physicalReadingForms X' F' i) a) ∧
+            0 < (S a) a ∧
+              0 < (S c₀) c₀ ∧
+                (S a) c₀ = 0 ∧
+                  ∀ (s : ℝ),
+                    ((physicalCompatibilityRealForm X' F') a) (c₀ + s • c₁) = 0 ∧
+                      ((physicalCompatibilityImagForm X' F') a) (c₀ + s • c₁) = 0 ∧
+                        ((physicalImagForm X' F') a) (c₀ + s • c₁) = s
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:10:0: CriticalEmbedding.NewBatch06.exists_physical_plane_election.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) (hrank : 9 ≤ ((phaseRowGram X F).map Complex.re).rank)
+  (hgood : ∃ g, LinearIndependent ℝ fun i => (physicalReadingForms X F i) g) {δ : ℝ} (hδ : 0 < δ) :
+  ∃ X' F',
+    (X' = X ∧ F' = F ∨ X' = X.map ⇑(starRingEnd ℂ) ∧ F' = F.map ⇑(starRingEnd ℂ)) ∧
+      ∃ a c₀ c₁,
+        have S := physicalRealForm X' F';
+        have J := physicalImagForm X' F';
+        have R := planeSpectralRatio S J a c₀ c₁;
+        0 < planeDiscriminant S J a c₀ ∧
+          (LinearIndependent ℝ fun i => (physicalReadingForms X' F' i) a) ∧
+            ∃ l r q η t,
+              0 < l ∧
+                l < r ∧
+                  r < δ ∧
+                    0 < η ∧
+                      0 < quadraticSurd q ∧
+                        R l + η < quadraticSurd q ∧
+                          quadraticSurd q + η < R r ∧
+                            t ∈ Set.Ioo l r ∧
+                              R t = quadraticSurd q ∧
+                                (∀ s ∈ Set.Icc l r, R s = quadraticSurd q ↔ s = t) ∧
+                                  (∀ s ∈ Set.Icc l r,
+                                      |s - t| ≤ |R s - quadraticSurd q| / (1 / √(planeDiscriminant S J a c₀))) ∧
+                                    ∀ s ∈ Set.Icc l r,
+                                      have P := realPairColumns a (c₀ + s • c₁);
+                                      phaseCompatibilityMatrix (X' * P) (F' * P) = 0 ∧
+                                        (phaseRowGram (X' * P) (F' * P)).PosDef ∧
+                                          (phaseRowGram (X' * P) (F' * P) 0 1).im = s ∧
+                                            1 / √(planeDiscriminant S J a c₀) < deriv R s
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:11:0: CriticalEmbedding.NewBatch06.exists_physical_right_election.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {W : Type u_3}
+  [Fintype ι] [Fintype κ] [DecidableEq κ] [AddCommGroup W] [Module ℝ W] (X F : W →ₗ[ℝ] Matrix ι κ ℝ) (b₁ b₂ : W)
+  (hrank : 9 ≤ ((phaseRowGram (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂))).map Complex.re).rank)
+  (hgood :
+    ∃ g,
+      LinearIndependent ℝ fun i =>
+        (physicalReadingForms (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂)) i) g)
+  {δ : ℝ} (hδ : 0 < δ) :
+  ∃ d,
+    (d = b₂ ∨ d = -b₂) ∧
+      ∃ a c₀ c₁,
+        have X' := columnsOfRealImag (X b₁) (X d);
+        have F' := columnsOfRealImag (F b₁) (F d);
+        have S := physicalRealForm X' F';
+        have J := physicalImagForm X' F';
+        have R := planeSpectralRatio S J a c₀ c₁;
+        0 < planeDiscriminant S J a c₀ ∧
+          (LinearIndependent ℝ fun i => (physicalReadingForms X' F' i) a) ∧
+            ∃ l r q η t,
+              0 < l ∧
+                l < r ∧
+                  r < δ ∧
+                    0 < η ∧
+                      0 < quadraticSurd q ∧
+                        R l + η < quadraticSurd q ∧
+                          quadraticSurd q + η < R r ∧
+                            t ∈ Set.Ioo l r ∧
+                              R t = quadraticSurd q ∧
+                                (∀ s ∈ Set.Icc l r, R s = quadraticSurd q ↔ s = t) ∧
+                                  (∀ s ∈ Set.Icc l r,
+                                      |s - t| ≤ |R s - quadraticSurd q| / (1 / √(planeDiscriminant S J a c₀))) ∧
+                                    ∀ τ ∈ Set.Icc l r,
+                                      have c := c₀ + τ • c₁;
+                                      have U := physicalRightColumns (restrictPhysicalLeftPair X a c) ![b₁, d];
+                                      have V := physicalRightColumns (restrictPhysicalLeftPair F a c) ![b₁, d];
+                                      have slope := ↑(-4 * τ);
+                                      phaseCompatibilityMatrix U V = 0 ∧
+                                        (phaseRowGram U V).PosDef ∧
+                                          (phaseRowGram U V 0 1).im = τ ∧
+                                            1 / √(planeDiscriminant S J a c₀) < deriv R τ ∧
+                                              HasDerivAt (physicalCompatibilityCurve U V) slope 0 ∧
+                                                slope ≠ 0 ∧ ∀ (z : ℂ), physicalCompatibilityCurve U V z = 0 ↔ z = 0
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:12:0: CriticalEmbedding.NewBatch06.exists_elected_physical_spectral_chart.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2}
+  {W : Type u_3} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] [AddCommGroup W] [Module ℝ W]
+  (X F : W →ₗ[ℝ] Matrix ι κ ℝ) (b₁ b₂ : W)
+  (hrank : 9 ≤ ((phaseRowGram (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂))).map Complex.re).rank)
+  (hgood :
+    ∃ g,
+      LinearIndependent ℝ fun i =>
+        (physicalReadingForms (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂)) i) g)
+  {δ : ℝ} (hδ : 0 < δ) :
+  LinearIndependent ℝ ![b₁, b₂] ∧
+    ∃ d,
+      (d = b₂ ∨ d = -b₂) ∧
+        LinearIndependent ℝ ![b₁, d] ∧
+          ∃ a c₀ c₁,
+            have X' := columnsOfRealImag (X b₁) (X d);
+            have F' := columnsOfRealImag (F b₁) (F d);
+            have S := physicalRealForm X' F';
+            have J := physicalImagForm X' F';
+            have D := planeDiscriminant S J a c₀;
+            have μ := 1 / √D;
+            have plane := planeSpectralRatio S J a c₀ c₁;
+            0 < D ∧
+              (LinearIndependent ℝ fun i => (physicalReadingForms X' F' i) a) ∧
+                ∃ l r q t H L R η,
+                  have weighted := fun s => weightedPhysicalPair (H s) X' a (c₀ + s • c₁);
+                  have p := fun s => spectralPlus (gramCross (weighted s)) (gramDet (weighted s));
+                  have m := fun s => spectralMinus (gramCross (weighted s)) (gramDet (weighted s));
+                  have actual := fun s => p s / |m s|;
+                  0 < l ∧
+                    l < L ∧
+                      L < t ∧
+                        t < R ∧
+                          R < r ∧
+                            r < δ ∧
+                              0 < η ∧
+                                0 < quadraticSurd q ∧
+                                  Irrational (quadraticSurd q) ∧
+                                    actual L + η < quadraticSurd q ∧
+                                      quadraticSurd q + η < actual R ∧
+                                        actual t = quadraticSurd q ∧
+                                          (∀ s ∈ Set.Icc L R, actual s = quadraticSurd q ↔ s = t) ∧
+                                            (∀ s ∈ Set.Icc L R, |s - t| ≤ |actual s - quadraticSurd q| / μ) ∧
+                                              ∀ τ ∈ Set.Icc L R,
+                                                have c := c₀ + τ • c₁;
+                                                have U :=
+                                                  physicalRightColumns (restrictPhysicalLeftPair X a c) ![b₁, d];
+                                                have V :=
+                                                  physicalRightColumns (restrictPhysicalLeftPair F a c) ![b₁, d];
+                                                have slope := ↑(-4 * τ);
+                                                phaseCompatibilityMatrix U V = 0 ∧ (phaseRowGram U V).PosDef ∧ ⋯ ∧ ⋯
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:13:0: CriticalEmbedding.NewBatch06.exists_contDiffOn_bracket_time_of_residual.{u_1} {P : Type u_1} [NormedAddCommGroup P]
+  [NormedSpace ℝ P] [CompleteSpace P] (f : P × ℝ → ℝ) {O : Set P} (hO : IsOpen O) (L R α μ : ℝ) (hμ : 0 < μ)
+  (hwin :
+    ∀ p ∈ O,
+      ∃ u ∈ Set.Ioo L R,
+        f (p, u) = α ∧
+          (∀ s ∈ Set.Icc L R, |s - u| ≤ |f (p, s) - α| / μ) ∧
+            ContDiffAt ℝ (↑⊤) f (p, u) ∧ deriv (fun s => f (p, s)) u ≠ 0) :
+  ∃ τ,
+    ContDiffOn ℝ (↑⊤) τ O ∧
+      ∀ p ∈ O,
+        τ p ∈ Set.Ioo L R ∧
+          f (p, τ p) = α ∧
+            (∀ s ∈ Set.Icc L R, f (p, s) = α ↔ s = τ p) ∧ ∀ s ∈ Set.Icc L R, |s - τ p| ≤ |f (p, s) - α| / μ
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:14:0: CriticalEmbedding.NewBatch06.exists_smooth_continued_physical_spectral_time.{u_1, u_2, u_3, u_4} {P : Type u_1}
+  {W : Type u_2} {ι : Type u_3} {κ : Type u_4} [NormedAddCommGroup P] [NormedSpace ℝ P] [CompleteSpace P]
+  [AddCommGroup W] [Module ℝ W] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+  (X F : P × ℝ → W →ₗ[ℝ] Matrix ι (Fin 2) ℝ) (b : Fin 2 → W) (p₀ : P) (X₀ F₀ : Matrix ι κ ℂ) (a c₀ c₁ : κ → ℝ) (q : ℚ)
+  {l t₀ r μ : ℝ} (hlt : l < t₀) (htr : t₀ < r) (hμ : 0 < μ)
+  (hX : ∀ (v : Fin 2), ∀ᶠ (z : P × ℝ) in nhds (p₀, t₀), ContDiffAt ℝ (↑⊤) (fun y => (X y) (b v)) z)
+  (hF : ∀ (v : Fin 2), ∀ᶠ (z : P × ℝ) in nhds (p₀, t₀), ContDiffAt ℝ (↑⊤) (fun y => (F y) (b v)) z)
+  (hmatch :
+    ∀ᶠ (s : ℝ) in nhds t₀,
+      physicalRightColumns (X (p₀, s)) b = X₀ * realPairColumns a (c₀ + s • c₁) ∧
+        physicalRightColumns (F (p₀, s)) b = F₀ * realPairColumns a (c₀ + s • c₁))
+  (hzero :
+    ∀ᶠ (s : ℝ) in nhds t₀,
+      ∀ (u : ℂ),
+        physicalCompatibilityCurve (X₀ * realPairColumns a (c₀ + s • c₁)) (F₀ * realPairColumns a (c₀ + s • c₁)) u = 0 ↔
+          u = 0)
+  (hbase : (phaseRowGram (X₀ * realPairColumns a (c₀ + t₀ • c₁)) (F₀ * realPairColumns a (c₀ + t₀ • c₁))).PosDef)
+  (him : (phaseRowGram (X₀ * realPairColumns a (c₀ + t₀ • c₁)) (F₀ * realPairColumns a (c₀ + t₀ • c₁)) 0 1).im ≠ 0)
+  (hfloor :
+    ∀ s ∈ Set.Icc l r, μ ≤ deriv (planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁) s)
+  (hcenter : planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ t₀ = quadraticSurd q) :
+  ∃ g H,
+    g (p₀, t₀) = 0 ∧
+      (∀ᶠ (w : (P × ℝ) × ℂ) in nhds ((p₀, t₀), 0),
+          physicalCompatibilityCurve (physicalRightColumns (X w.1) b) (physicalRightColumns (F w.1) b) w.2 = 0 ↔
+            g w.1 = w.2) ∧
+        have U := fun y => rightChartColumns (physicalRightColumns (X y) b) (g y);
+        have V := fun y => rightChartColumns (physicalRightColumns (F y) b) (g y);
+        have Z := fun y => sqrtWeightedColumns (phaseImaginaryWeight (H y)) (U y);
+        have actual := fun y => spectralRatio (gramCross (Z y)) (gramDet (Z y));
+        have plane := planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁;
+        (fun s => actual (p₀, s)) =ᶠ[nhds t₀] plane ∧
+          actual (p₀, t₀) = quadraticSurd q ∧
+            ∃ L R η c C ρ τ,
+              l < L ∧
+                L < t₀ ∧
+                  t₀ < R ∧
+                    R < r ∧
+                      0 < η ∧
+                        0 < c ∧
+                          c < C ∧
+                            0 < ρ ∧
+                              τ p₀ = t₀ ∧
+                                ∀ (p : P),
+                                  dist p p₀ ≤ ρ →
+                                    ContDiffAt ℝ (↑⊤) τ p ∧
+                                      actual (p, L) + η < quadraticSurd q ∧
+                                        quadraticSurd q + η < actual (p, R) ∧
+                                          (∀ s ∈ Set.Icc L R,
+                                              have y := (p, s);
+                                              have T := phaseRowGram (U y) (V y);
+                                              have pos := spectralPlus (gramCross (Z y)) (gramDet (Z y));
+                                              have neg := spectralMinus (gramCross (Z y)) (gramDet (Z y));
+                                              (μ / 2 < deriv (fun u => actual (p, u)) s ∧
+                                                  ContDiffAt ℝ (↑⊤) actual y ∧
+                                                    ContDiffAt ℝ (↑⊤) g y ∧
+                                                      ‖g y‖ < 1 ∧
+                                                        ContDiffAt ℝ (↑⊤) U y ∧
+                                                          ContDiffAt ℝ (↑⊤) V y ∧
+                                                            phaseCompatibilityMatrix (U y) (V y) = 0 ∧
+                                                              ContDiffAt ℝ (↑⊤) H y ∧
+                                                                (H y).transpose = H y ∧
+                                                                  ⋯ = V y ∧ (phaseImaginaryWeight (H y)).PosDef ∧ ⋯) ∧
+                                                c < pos ∧ pos < C ∧ c < |neg| ∧ |neg| < C) ∧
+                                            τ p ∈ Set.Ioo L R ∧
+                                              actual (p, τ p) = quadraticSurd q ∧
+                                                (∀ s ∈ Set.Icc L R, actual (p, s) = quadraticSurd q ↔ s = τ p) ∧
+                                                  ∀ s ∈ Set.Icc L R,
+                                                    |s - τ p| ≤ |actual (p, s) - quadraticSurd q| / (μ / 2)
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:15:0: CriticalEmbedding.NewBatch06.exists_quadraticSurd_diophantine_bound (q : ℚ) :
+  ∃ ε, 0 < ε ∧ ∀ (j : ℕ), 0 < j → ∀ (i : ℤ), ε / ↑j ^ 2 ≤ |↑j * quadraticSurd q - ↑i|
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:16:0: CriticalEmbedding.NewBatch06.exists_uniform_quadratic_shifted_floor.{u_1} {P : Type u_1}
+  (lambdaPlus lambdaMinus : P → ℝ) (q : ℚ) {S : Set P} {c : ℝ} (hc : 0 < c) (hminus : ∀ p ∈ S, lambdaMinus p < 0)
+  (hfloor : ∀ p ∈ S, c ≤ |lambdaMinus p|) (hratio : ∀ p ∈ S, quadraticSurd q = lambdaPlus p / |lambdaMinus p|) :
+  ∃ ε,
+    0 < ε ∧
+      (∀ (j : ℕ), 0 < j → ∀ (i : ℤ), ε / ↑j ^ 2 ≤ |↑j * quadraticSurd q - ↑i|) ∧
+        ∀ p ∈ S,
+          ∀ (a b : ℕ),
+            c * ε / (↑a + 1) ^ 2 ≤ |(↑a + 1) * lambdaPlus p + (↑b + 1) * lambdaMinus p| ∧
+              0 < |(↑a + 1) * lambdaPlus p + (↑b + 1) * lambdaMinus p|
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:17:0: CriticalEmbedding.NewBatch06.exists_uniform_physical_shifted_divisor_reserve.{u_1, u_2, u_3, u_4} {P : Type u_1}
+  {W : Type u_2} {ι : Type u_3} {κ : Type u_4} [NormedAddCommGroup P] [NormedSpace ℝ P] [CompleteSpace P]
+  [AddCommGroup W] [Module ℝ W] [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
+  (X F : P × ℝ → W →ₗ[ℝ] Matrix ι (Fin 2) ℝ) (b : Fin 2 → W) (p₀ : P) (X₀ F₀ : Matrix ι κ ℂ) (a c₀ c₁ : κ → ℝ) (q : ℚ)
+  {l t₀ r μ : ℝ} (hlt : l < t₀) (htr : t₀ < r) (hμ : 0 < μ)
+  (hX : ∀ (v : Fin 2), ∀ᶠ (z : P × ℝ) in nhds (p₀, t₀), ContDiffAt ℝ (↑⊤) (fun y => (X y) (b v)) z)
+  (hF : ∀ (v : Fin 2), ∀ᶠ (z : P × ℝ) in nhds (p₀, t₀), ContDiffAt ℝ (↑⊤) (fun y => (F y) (b v)) z)
+  (hmatch :
+    ∀ᶠ (s : ℝ) in nhds t₀,
+      physicalRightColumns (X (p₀, s)) b = X₀ * realPairColumns a (c₀ + s • c₁) ∧
+        physicalRightColumns (F (p₀, s)) b = F₀ * realPairColumns a (c₀ + s • c₁))
+  (hzero :
+    ∀ᶠ (s : ℝ) in nhds t₀,
+      ∀ (u : ℂ),
+        physicalCompatibilityCurve (X₀ * realPairColumns a (c₀ + s • c₁)) (F₀ * realPairColumns a (c₀ + s • c₁)) u = 0 ↔
+          u = 0)
+  (hbase : (phaseRowGram (X₀ * realPairColumns a (c₀ + t₀ • c₁)) (F₀ * realPairColumns a (c₀ + t₀ • c₁))).PosDef)
+  (him : (phaseRowGram (X₀ * realPairColumns a (c₀ + t₀ • c₁)) (F₀ * realPairColumns a (c₀ + t₀ • c₁)) 0 1).im ≠ 0)
+  (hfloor :
+    ∀ s ∈ Set.Icc l r, μ ≤ deriv (planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁) s)
+  (hcenter : planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ t₀ = quadraticSurd q) :
+  ∃ g H,
+    g (p₀, t₀) = 0 ∧
+      (∀ᶠ (w : (P × ℝ) × ℂ) in nhds ((p₀, t₀), 0),
+          physicalCompatibilityCurve (physicalRightColumns (X w.1) b) (physicalRightColumns (F w.1) b) w.2 = 0 ↔
+            g w.1 = w.2) ∧
+        have U := fun y => rightChartColumns (physicalRightColumns (X y) b) (g y);
+        have V := fun y => rightChartColumns (physicalRightColumns (F y) b) (g y);
+        have Z := fun y => sqrtWeightedColumns (phaseImaginaryWeight (H y)) (U y);
+        have actual := fun y => spectralRatio (gramCross (Z y)) (gramDet (Z y));
+        have plane := planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁;
+        (fun s => actual (p₀, s)) =ᶠ[nhds t₀] plane ∧
+          actual (p₀, t₀) = quadraticSurd q ∧
+            ∃ L R η c C ρ ε τ,
+              l < L ∧
+                L < t₀ ∧
+                  t₀ < R ∧
+                    R < r ∧
+                      0 < η ∧
+                        0 < c ∧
+                          c < C ∧
+                            0 < ρ ∧
+                              0 < ε ∧
+                                (∀ (j : ℕ), 0 < j → ∀ (i : ℤ), ε / ↑j ^ 2 ≤ |↑j * quadraticSurd q - ↑i|) ∧
+                                  τ p₀ = t₀ ∧
+                                    ∀ (p : P),
+                                      dist p p₀ ≤ ρ →
+                                        ContDiffAt ℝ (↑⊤) τ p ∧
+                                          actual (p, L) + η < quadraticSurd q ∧
+                                            quadraticSurd q + η < actual (p, R) ∧
+                                              (∀ s ∈ Set.Icc L R,
+                                                  have y := (p, s);
+                                                  have T := phaseRowGram (U y) (V y);
+                                                  have pos := spectralPlus (gramCross (Z y)) (gramDet (Z y));
+                                                  have neg := spectralMinus (gramCross (Z y)) (gramDet (Z y));
+                                                  (μ / 2 < deriv (fun u => actual (p, u)) s ∧
+                                                      ContDiffAt ℝ (↑⊤) actual y ∧
+                                                        ContDiffAt ℝ (↑⊤) g y ∧
+                                                          ‖g y‖ < 1 ∧
+                                                            ContDiffAt ℝ (↑⊤) U y ∧
+                                                              ContDiffAt ℝ (↑⊤) V y ∧
+                                                                phaseCompatibilityMatrix (U y) (V y) = 0 ∧ ⋯ ∧ ⋯) ∧
+                                                    c < pos ∧ pos < C ∧ c < |neg| ∧ |neg| < C) ∧
+                                                τ p ∈ Set.Ioo L R ∧
+                                                  actual (p, τ p) = quadraticSurd q ∧
+                                                    (∀ s ∈ Set.Icc L R, actual (p, s) = quadraticSurd q ↔ s = τ p) ∧
+                                                      (∀ s ∈ Set.Icc L R,
+                                                          |s - τ p| ≤ |actual (p, s) - quadraticSurd q| / (μ / 2)) ∧
+                                                        have pos :=
+                                                          spectralPlus (gramCross (Z (p, τ p))) (gramDet (Z (p, τ p)));
+                                                        have neg :=
+                                                          spectralMinus (gramCross (Z (p, τ p))) (gramDet (Z (p, τ p)));
+                                                        ∀ (u v : ℕ),
+                                                          c * ε / (↑u + 1) ^ 2 ≤ |(↑u + 1) * pos + (↑v + 1) * neg| ∧
+                                                            0 < |(↑u + 1) * pos + (↑v + 1) * neg|
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:19:0: 'CriticalEmbedding.NewBatch06.exists_physical_crossing_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:20:0: 'CriticalEmbedding.NewBatch06.exists_physical_right_crossing_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:21:0: 'CriticalEmbedding.NewBatch06.exists_physical_plane_election' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:22:0: 'CriticalEmbedding.NewBatch06.exists_physical_right_election' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:23:0: 'CriticalEmbedding.NewBatch06.exists_elected_physical_spectral_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:24:0: 'CriticalEmbedding.NewBatch06.exists_contDiffOn_bracket_time_of_residual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:25:0: 'CriticalEmbedding.NewBatch06.exists_smooth_continued_physical_spectral_time' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:26:0: 'CriticalEmbedding.NewBatch06.exists_quadraticSurd_diophantine_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:27:0: 'CriticalEmbedding.NewBatch06.exists_uniform_quadratic_shifted_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch06/PhysicalClosureChecks.lean:28:0: 'CriticalEmbedding.NewBatch06.exists_uniform_physical_shifted_divisor_reserve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2911 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=149.256

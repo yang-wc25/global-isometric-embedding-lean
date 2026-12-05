@@ -1,0 +1,17 @@
+import CriticalEmbedding.NewBatch06.FixedMaterialReadings
+import CriticalEmbedding.NewBatch06.FixedMaterialCentral
+import CriticalEmbedding.NewBatch06.MovingMaterialReadings
+
+/-! Joint signature and axiom checks for the four physical readings and their central restriction. -/
+
+namespace CriticalEmbedding.NewBatch06
+
+#check eventually_contDiffAt_fixed_material_readings
+#check fixedMaterial_central_readings_eq_reference_pair
+#check contDiffOn_moving_material_readings
+
+#print axioms eventually_contDiffAt_fixed_material_readings
+#print axioms fixedMaterial_central_readings_eq_reference_pair
+#print axioms contDiffOn_moving_material_readings
+
+end CriticalEmbedding.NewBatch06

@@ -248,3 +248,13 @@ nine immutable source hashes. See PHYSICAL_CLOSURE_VERIFICATION.md and
 PHYSICAL_CLOSURE_AUDIT.md. Seven theorems are new; the three existing
 election names are rechecked, not recounted as new. H25/H26/H27 and the
 actual upstream geometric producer remain outside this verified group.
+
+## Thirteenth source group: actual physical readings
+
+H25/H26/H27 have separately actual strict success and a combined explicit
+Lake/default Lake/fresh strict3-name gate, all0. The same fixed-material
+frames give the four smooth matrices and their actual central reference
+identities; the moving-material consumer derives true material partial
+regularity from the original joint shape. PHYSICAL_READINGS_VERIFICATION.md
+and PHYSICAL_READINGS_AUDIT.md retain precise hypotheses and geometric
+identification boundaries. H28/H29 and globalTheorem1 are outside this scope.

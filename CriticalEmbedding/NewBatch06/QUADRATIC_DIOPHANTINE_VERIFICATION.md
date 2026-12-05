@@ -28,3 +28,12 @@ Strict log SHA-256: `075a6159076a1f9a3d5c50658b534a4679f29a3b042af483d26b4405087
 Independent review: QUADRATIC_DIOPHANTINE_AUDIT.md, SHA-256 `8ebae0bd0bad257a57c88a514301892e544c19668ffdd2fc8fa41f96d1e81343`.
 
 Publication and downloaded rebuilding are recorded only after they actually occur. These exact-name scopes stay separate from H25/H26/H27 and from the unrestricted main theorem.
+
+
+## Twelfth downloaded combined recheck
+
+The same published declarations were included in the ten-name downloaded
+combined recheck at commit 7170a6bf73ce656de91a95354f95de7cc25feb16.
+See PHYSICAL_CLOSURE_VERIFICATION.md and the preserved first ENOSPC attempt.
+The second attempt used a new empty build target; all four commands exit 0
+(0.114 / 149.256 / 6.198 / 2.327 seconds), with only standard axioms.

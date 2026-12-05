@@ -28,3 +28,12 @@ Strict log SHA-256: `f00cd5b007448c94931433edffc4748973a0be71d4e4c8b48016fb1b3ce
 Independent review: PHYSICAL_ROOT_DIVISORS_AUDIT.md, SHA-256 `497bd9ada5d716b4df03dc5a549e0f734b15caa6e839a84c0527419518bb5680`.
 
 Publication and downloaded rebuilding are recorded only after they actually occur. These exact-name scopes stay separate from H25/H26/H27 and from the unrestricted main theorem.
+
+
+## Twelfth downloaded combined recheck
+
+The same published declarations were included in the ten-name downloaded
+combined recheck at commit 7170a6bf73ce656de91a95354f95de7cc25feb16.
+See PHYSICAL_CLOSURE_VERIFICATION.md and the preserved first ENOSPC attempt.
+The second attempt used a new empty build target; all four commands exit 0
+(0.114 / 149.256 / 6.198 / 2.327 seconds), with only standard axioms.

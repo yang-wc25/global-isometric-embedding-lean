@@ -35,3 +35,12 @@ Publication and downloaded rebuilding are recorded only after they actually occu
 ## Historical proof contract
 
 The complete old E1 source and its statement are archived in logs/history/e1-complete-certificate-refactor/. The verifier checks the saved old source, the 1472-byte unchanged statement, the unchanged proof suffix, and the complete E2/H6 source hashes both before and after its commands. Earlier fixed-commit evidence remains historical evidence for the former proof body. It is not reused as proof of the new body.
+
+
+## Twelfth downloaded combined recheck
+
+The same published declarations were included in the ten-name downloaded
+combined recheck at commit 7170a6bf73ce656de91a95354f95de7cc25feb16.
+See PHYSICAL_CLOSURE_VERIFICATION.md and the preserved first ENOSPC attempt.
+The second attempt used a new empty build target; all four commands exit 0
+(0.114 / 149.256 / 6.198 / 2.327 seconds), with only standard axioms.

@@ -33,3 +33,12 @@ Publication and downloaded rebuilding are recorded only after they actually occu
 ## Preserved first failure
 
 The first H20 strict attempt exited1 and remains in logs/attempts/20261205T195337.187992Z-SmoothBracketTime.log. Its local CLM equality, branch-definition and composition inference errors were repaired without changing the planned statement. The second H20 strict attempt and the first H21 strict attempt succeeded before the combined gate above. No failed attempt is counted as success.
+
+
+## Twelfth downloaded combined recheck
+
+The same published declarations were included in the ten-name downloaded
+combined recheck at commit 7170a6bf73ce656de91a95354f95de7cc25feb16.
+See PHYSICAL_CLOSURE_VERIFICATION.md and the preserved first ENOSPC attempt.
+The second attempt used a new empty build target; all four commands exit 0
+(0.114 / 149.256 / 6.198 / 2.327 seconds), with only standard axioms.

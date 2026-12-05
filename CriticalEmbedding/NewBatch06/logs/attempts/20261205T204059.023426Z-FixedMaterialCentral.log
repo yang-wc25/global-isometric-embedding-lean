@@ -1,0 +1,15 @@
+QUEUED_UTC: 20261205T204059.023426Z
+START_UTC: 2026-12-05T20:41:37.294466+00:00
+SOURCE: CriticalEmbedding/NewBatch06/FixedMaterialCentral.lean
+SHA256: 4baf546f661fff7e299409298b70a77af971ab27a6658aba03aa785083c075f3
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/FixedMaterialCentral.olean CriticalEmbedding/NewBatch06/FixedMaterialCentral.lean
+
+CriticalEmbedding/NewBatch06/FixedMaterialCentral.lean:39:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HMul (Matrix ι κ ℝ) (κ → Fin 2 → ℝ) ?m.134
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=5.435
+FINAL_SOURCE_SHA256: 4baf546f661fff7e299409298b70a77af971ab27a6658aba03aa785083c075f3
