@@ -1,0 +1,27 @@
+theorem exists_physical_plane_election (X F : Matrix ι κ ℂ)
+    (hrank : 9 ≤ ((phaseRowGram X F).map Complex.re).rank)
+    (hgood : ∃ g : κ → ℝ,
+      LinearIndependent ℝ (fun i => physicalReadingForms X F i g))
+    {δ : ℝ} (hδ : 0 < δ) :
+    ∃ X' F' : Matrix ι κ ℂ,
+      ((X' = X ∧ F' = F) ∨ (X' = X.map conj ∧ F' = F.map conj)) ∧
+      ∃ a c₀ c₁ : κ → ℝ,
+        let S := physicalRealForm X' F'
+        let J := physicalImagForm X' F'
+        let R := planeSpectralRatio S J a c₀ c₁
+        0 < planeDiscriminant S J a c₀ ∧
+        LinearIndependent ℝ (fun i => physicalReadingForms X' F' i a) ∧
+        ∃ l r : ℝ, ∃ q : ℚ, ∃ η t : ℝ,
+          0 < l ∧ l < r ∧ r < δ ∧ 0 < η ∧ 0 < quadraticSurd q ∧
+          R l + η < quadraticSurd q ∧ quadraticSurd q + η < R r ∧
+          t ∈ Ioo l r ∧ R t = quadraticSurd q ∧
+          (∀ s ∈ Icc l r, R s = quadraticSurd q ↔ s = t) ∧
+          (∀ s ∈ Icc l r,
+            |s - t| ≤ |R s - quadraticSurd q| /
+              (1 / Real.sqrt (planeDiscriminant S J a c₀))) ∧
+          ∀ s ∈ Icc l r,
+            let P := realPairColumns a (c₀ + s • c₁)
+            phaseCompatibilityMatrix (X' * P) (F' * P) = 0 ∧
+              (phaseRowGram (X' * P) (F' * P)).PosDef ∧
+              ((phaseRowGram (X' * P) (F' * P)) 0 1).im = s ∧
+              1 / Real.sqrt (planeDiscriminant S J a c₀) < deriv R s := by

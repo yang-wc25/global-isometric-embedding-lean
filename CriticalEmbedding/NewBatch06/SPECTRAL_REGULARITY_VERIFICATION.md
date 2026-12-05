@@ -61,3 +61,14 @@ Run verify_spectral_regularity.py to reproduce the complete sequence, with
 downloaded empty-build snapshot are recorded only when they occur. H14,
 H15, H16 and the upstream physical-family handoff are outside this exact
 three-name proof scope.
+
+## Actual published readback rebuild
+
+The eighth publication at `90cdafb3ad620b7bfffa44d2221b8705de9a9507`
+was fully read back:27 exact files and Git blobs. The independent downloaded
+snapshot started without build outputs and actually returned versions0,
+explicit Lake0 (24.443 s), default Lake0 (5.850 s), and strict0 (2.073 s).
+The same three source hashes, three complete signatures and standard-only
+axiom reports matched. The immutable result SHA-256 is `71fc419e385d98857611acee606b58414486dcb41f050deb4c40d467a3eb3a81`; full logs and
+eighth-publication-readback.json are retained. This closes this group's
+publication verification, not the unrestricted main theorem.

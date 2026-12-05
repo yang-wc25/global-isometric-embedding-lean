@@ -1,0 +1,26 @@
+QUEUED_UTC: 20261205T192252.296591Z
+START_UTC: 2026-12-05T19:34:29.590853+00:00
+SOURCE: CriticalEmbedding/NewBatch06/PhysicalRootWindow.lean
+SHA256: ce188417546ce2e11ef0faeddd940d789cac6abe09f32ff0046899534dad06be
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/PhysicalRootWindow.olean CriticalEmbedding/NewBatch06/PhysicalRootWindow.lean
+
+CriticalEmbedding/NewBatch06/PhysicalRootWindow.lean:130:4: error: Type mismatch
+  ContinuousAt.comp (ContDiffAt.continuousAt (hrect (Eventually.self_of_nhds hQ) hL.left).left.right) ?m.1574
+has type
+  ContinuousAt.{0, 0} (actual ∘ Prod.mk p₀) L
+but is expected to have type
+  ContinuousAt.{u_1, 0} (fun p => actual (p, L)) p₀
+CriticalEmbedding/NewBatch06/PhysicalRootWindow.lean:130:55: error: Application type mismatch: The argument
+  ContinuousAt.prodMk continuousAt_id continuousAt_const
+has type
+  ContinuousAt (fun x => (id x, ?m.1573)) ?m.1572
+but is expected to have type
+  ContinuousAt (Prod.mk p₀) L
+in the application
+  ContinuousAt.comp (ContDiffAt.continuousAt (hrect (Eventually.self_of_nhds hQ) hL.left).left.right)
+    (ContinuousAt.prodMk continuousAt_id continuousAt_const)
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.877
+FINAL_SOURCE_SHA256: ce188417546ce2e11ef0faeddd940d789cac6abe09f32ff0046899534dad06be

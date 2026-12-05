@@ -1,0 +1,90 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalSpectralSmooth.lean": "4962d05b51acb9896ffdece39597e448dc943bc7dca87230cd0227f20aa9f336",
+    "CriticalEmbedding/NewBatch06/PartialDerivativeFloor.lean": "5ff84fd92e4abf66425d3f15819f82ae9d0a0140c3b6b15d48a3548aeae0908f",
+    "CriticalEmbedding/NewBatch06/SpectralRegularityChecks.lean": "8c7c26c32f96cc67fa7a3f8c9446a91fecf7466351bab78e4a95dae926522064"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalSpectralSmooth.lean": "4962d05b51acb9896ffdece39597e448dc943bc7dca87230cd0227f20aa9f336",
+    "CriticalEmbedding/NewBatch06/PartialDerivativeFloor.lean": "5ff84fd92e4abf66425d3f15819f82ae9d0a0140c3b6b15d48a3548aeae0908f",
+    "CriticalEmbedding/NewBatch06/SpectralRegularityChecks.lean": "8c7c26c32f96cc67fa7a3f8c9446a91fecf7466351bab78e4a95dae926522064"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.065,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T193438.390022Z-postpublication-90cdafb/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.SpectralRegularityChecks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 24.443,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T193438.390022Z-postpublication-90cdafb/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 5.85,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T193438.390022Z-postpublication-90cdafb/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/SpectralRegularityChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.073,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T193438.390022Z-postpublication-90cdafb/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 3,
+    "signature_count": 3,
+    "declarations": {
+      "CriticalEmbedding.NewBatch06.contDiffAt_physical_signed_spectrum_and_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.eventually_partial_deriv_gt_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.eventually_uniform_partial_deriv_gt_on_compact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_axiom_names": [],
+    "unexpected_axiom_names": [],
+    "missing_signature_names": [],
+    "unexpected_signature_names": [],
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "exit_status": 0,
+  "scope": "Smoothness of the physical signed spectrum and local or compact-time bounds on signed partial derivatives."
+}

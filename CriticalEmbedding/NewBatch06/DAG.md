@@ -117,3 +117,8 @@ in NEXT.md and is blocked on their actual publication.
 | H16 | Uniform positive lower and finite upper bounds for the same actual two spectral values over a compact mark set and a genuine parameter ball | G1c, G3, original finiteWindowReserve, continuous scalar branch formulas | PhysicalSpectralBounds.lean |
 
 | H17 | One genuine closed parameter ball retains the same continued physical spectral window, unique crossing, inverse bound and both signed spectral magnitude bounds | H15 once, H16 once, Mathlib closed-ball neighborhood basis | PhysicalRootReserve.lean |
+
+| H18/H19 | Retain the original complete physical crossing certificate and realize its common conjugation by one actual right sign; preserve old E1 statement | Original HermitianCrossing once, I2, R2, R4 | PhysicalCrossingCertificate.lean; PhysicalPlaneElection.lean proof-prefix refactor |
+
+| H20 | Select a smooth time from the same open-window residual certificate | Original smoothAt_implicit_branch, residual continuity, scalar vertical derivative | SmoothBracketTime.lean |
+| H21 | Keep one smooth hitting time and all actual physical spectrum data on a smaller closed ball | H17 once, H20 once, old unique center | PhysicalRootTime.lean |

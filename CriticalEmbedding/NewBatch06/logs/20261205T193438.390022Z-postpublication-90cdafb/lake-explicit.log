@@ -1,0 +1,57 @@
+START_UTC: 2026-12-05T19:38:38.417750+00:00
+CWD: /workspace/scratch/331958c84fb6/intake/readback-90cdafb3ad62/repo
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake", "build", "CriticalEmbedding.NewBatch06.SpectralRegularityChecks"]
+LEAN_NUM_THREADS=1
+
+⚠ [2372/2417] Built CriticalEmbedding.NewBatch06.GramSpectrum (2.5s)
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2580/2582] Built CriticalEmbedding.NewBatch06.SpectralRatio (2.3s)
+✔ [2581/2656] Built CriticalEmbedding.NewBatch06.GramEigenvaluePair (2.0s)
+⚠ [2813/2821] Built CriticalEmbedding.NewBatch06.PartialDerivativeFloor (1.0s)
+warning: CriticalEmbedding/NewBatch06/PartialDerivativeFloor.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/PartialDerivativeFloor.lean: imports `Mathlib.Analysis.Calculus.Deriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/PartialDerivativeFloor.lean: imports `Mathlib.Topology.Compactness.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2817/2821] Built CriticalEmbedding.NewBatch06.SpectralRatioSmooth (1.6s)
+⚠ [2818/2821] Built CriticalEmbedding.NewBatch06.GramTransport (2.4s)
+warning: CriticalEmbedding/NewBatch06/GramTransport.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2819/2821] Built CriticalEmbedding.NewBatch06.PhysicalGram (2.6s)
+⚠ [2820/2821] Built CriticalEmbedding.NewBatch06.PhysicalSpectralSmooth (2.5s)
+warning: CriticalEmbedding/NewBatch06/PhysicalSpectralSmooth.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2821/2821] Built CriticalEmbedding.NewBatch06.SpectralRegularityChecks (2.2s)
+info: CriticalEmbedding/NewBatch06/SpectralRegularityChecks.lean:8:0: CriticalEmbedding.NewBatch06.contDiffAt_physical_signed_spectrum_and_ratio.{u_1, u_2} {E : Type u_1} {ι : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype ι] [DecidableEq ι] (X F : E → Matrix ι (Fin 2) ℂ)
+  (H : E → Matrix ι ι ℂ) (x : E) {n : WithTop ℕ∞} (hX : ContDiffAt ℝ n X x) (hF : ContDiffAt ℝ n F x)
+  (hphase : ∀ᶠ (y : E) in nhds x, (H y).transpose = H y ∧ H y * X y = F y ∧ (phaseImaginaryWeight (H y)).PosSemidef)
+  (hdet : 0 < (phaseRowGram (X x) (F x)).det.re) :
+  have Z := fun y => sqrtWeightedColumns (phaseImaginaryWeight (H y)) (X y);
+  ContDiffAt ℝ n (fun y => spectralPlus (gramCross (Z y)) (gramDet (Z y))) x ∧
+    ContDiffAt ℝ n (fun y => spectralMinus (gramCross (Z y)) (gramDet (Z y))) x ∧
+      ContDiffAt ℝ n
+        (fun y => spectralPlus (gramCross (Z y)) (gramDet (Z y)) / |spectralMinus (gramCross (Z y)) (gramDet (Z y))|) x
+info: CriticalEmbedding/NewBatch06/SpectralRegularityChecks.lean:9:0: CriticalEmbedding.NewBatch06.eventually_partial_deriv_gt_half.{u_1} {P : Type u_1} [NormedAddCommGroup P]
+  [NormedSpace ℝ P] (f : P × ℝ → ℝ) (p₀ : P) (t₀ : ℝ) (hf : ContDiffAt ℝ 1 f (p₀, t₀))
+  (hpos : 0 < deriv (fun s => f (p₀, s)) t₀) :
+  ∀ᶠ (z : P × ℝ) in nhds (p₀, t₀), deriv (fun s => f (p₀, s)) t₀ / 2 < deriv (fun s => f (z.1, s)) z.2
+info: CriticalEmbedding/NewBatch06/SpectralRegularityChecks.lean:10:0: CriticalEmbedding.NewBatch06.eventually_uniform_partial_deriv_gt_on_compact.{u_1} {P : Type u_1} [NormedAddCommGroup P]
+  [NormedSpace ℝ P] (f : P × ℝ → ℝ) (p₀ : P) {K : Set ℝ} (hK : IsCompact K) {μ : ℝ}
+  (hf : ∀ t ∈ K, ContDiffAt ℝ 1 f (p₀, t)) (hfloor : ∀ t ∈ K, μ < deriv (fun s => f (p₀, s)) t) :
+  ∀ᶠ (p : P) in nhds p₀, ∀ t ∈ K, μ < deriv (fun s => f (p, s)) t
+info: CriticalEmbedding/NewBatch06/SpectralRegularityChecks.lean:12:0: 'CriticalEmbedding.NewBatch06.contDiffAt_physical_signed_spectrum_and_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch06/SpectralRegularityChecks.lean:13:0: 'CriticalEmbedding.NewBatch06.eventually_partial_deriv_gt_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch06/SpectralRegularityChecks.lean:14:0: 'CriticalEmbedding.NewBatch06.eventually_uniform_partial_deriv_gt_on_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2821 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=24.443

@@ -211,3 +211,29 @@ The complete raw output is in
 logs/20261205T191832.678173Z-postpublication-b74fc09/ and
 seventh-publication-readback.json. Later regularity, common-window and
 physical-reading consumers are not counted in this group's four names.
+
+## Eighth group: published, fully read back and rebuilt
+
+Commit `90cdafb3ad620b7bfffa44d2221b8705de9a9507` has parent and
+expected_sha `5141253d4fad314a0e434eb17ea376110eb2055b` and tree
+`cb46ef0dcd72785c88fd9220541d50895a6eb592`. Its force=false update
+succeeded. All27 changed files were fetched in full with exact UTF-8 and
+Git blob equality; the one-commit comparison equals the owned allowlist.
+
+The actual downloaded snapshot contains1260 verified external baseline
+files and248 cumulative owned files, with an initially absent build
+directory. Its downloaded verifier completed all four actual commands:
+
+| Command | Exit | Elapsed |
+|---|---:|---:|
+| versions | 0 | 0.065 s |
+| lake-explicit | 0 | 24.443 s |
+| lake-default | 0 | 5.850 s |
+| strict-axioms | 0 | 2.073 s |
+
+All three frozen source hashes stayed fixed. Exactly three signatures and
+three transitive axiom reports matched, with only the standard three axioms.
+The complete raw output is in
+logs/20261205T193438.390022Z-postpublication-90cdafb/ and
+eighth-publication-readback.json. Later same-root windows, actual spectral
+reserves and the physical-family producer are outside this three-name scope.

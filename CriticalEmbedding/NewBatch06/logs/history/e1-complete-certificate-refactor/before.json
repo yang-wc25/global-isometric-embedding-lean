@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-12-05T19:48:18.277100+00:00",
+  "historical_first_publication": "390285f369f4e53786cd272ccb2609dba6b7e463",
+  "sources_before": {
+    "PhysicalPlaneElection.lean": {
+      "sha256": "24a200194cea904813d541a4df7d249e27d5d9e9ed4862d4aee6c3a32bd61c18",
+      "size": 3981,
+      "public_statement_sha256": "ea1b1b4ee6f172354c118363153c4fe30f15bb90ce39107e83c9f418e84838bb"
+    },
+    "PhysicalRightElection.lean": {
+      "sha256": "8a32b569554fa45b46814c67fcc33e6a251a8800f93ff08028285b7cd28de14e",
+      "size": 4719
+    },
+    "ElectedPhysicalSpectralChart.lean": {
+      "sha256": "2261ab7ca4c1cdae151a8b0f10250dea41bbbb280ff39ed55a80e8bd201bcf6d",
+      "size": 6504
+    }
+  },
+  "scope": "Archive before owned proof-prefix extraction; original theorem signature and E2/H6 source bytes must remain unchanged."
+}

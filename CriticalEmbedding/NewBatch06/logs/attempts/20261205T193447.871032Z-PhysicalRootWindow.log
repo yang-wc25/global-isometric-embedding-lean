@@ -1,0 +1,392 @@
+QUEUED_UTC: 20261205T193447.871032Z
+START_UTC: 2026-12-05T19:39:10.793128+00:00
+SOURCE: CriticalEmbedding/NewBatch06/PhysicalRootWindow.lean
+SHA256: a0e5af5cbd095a882025c1b8e6128807897dea2749442d9cae35d9e05bbdc5c4
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/PhysicalRootWindow.olean CriticalEmbedding/NewBatch06/PhysicalRootWindow.lean
+
+CriticalEmbedding/NewBatch06/PhysicalRootWindow.lean:136:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun s => actual (p₀, s)) L
+in the target expression
+  actual (p₀, L) + η < quadraticSurd q
+
+P : Type u_1
+W : Type u_2
+ι : Type u_3
+κ : Type u_4
+inst✝⁷ : NormedAddCommGroup P
+inst✝⁶ : NormedSpace ℝ P
+inst✝⁵ : AddCommGroup W
+inst✝⁴ : Module ℝ W
+inst✝³ : Fintype ι
+inst✝² : DecidableEq ι
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq κ
+X F : P × ℝ → W →ₗ[ℝ] Matrix ι (Fin 2) ℝ
+b : Fin 2 → W
+p₀ : P
+X₀ F₀ : Matrix ι κ ℂ
+a c₀ c₁ : κ → ℝ
+q : ℚ
+l t₀ r μ : ℝ
+hlt : l < t₀
+htr : t₀ < r
+hμ : 0 < μ
+hX : ∀ (v : Fin 2), ∀ᶠ (z : P × ℝ) in 𝓝 (p₀, t₀), ContDiffAt ℝ ∞ (fun y => (X y) (b v)) z
+hF : ∀ (v : Fin 2), ∀ᶠ (z : P × ℝ) in 𝓝 (p₀, t₀), ContDiffAt ℝ ∞ (fun y => (F y) (b v)) z
+hmatch :
+  ∀ᶠ (s : ℝ) in 𝓝 t₀,
+    physicalRightColumns (X (p₀, s)) b = X₀ * realPairColumns a (c₀ + s • c₁) ∧
+      physicalRightColumns (F (p₀, s)) b = F₀ * realPairColumns a (c₀ + s • c₁)
+hzero :
+  ∀ᶠ (s : ℝ) in 𝓝 t₀,
+    ∀ (u : ℂ),
+      physicalCompatibilityCurve (X₀ * realPairColumns a (c₀ + s • c₁)) (F₀ * realPairColumns a (c₀ + s • c₁)) u = 0 ↔
+        u = 0
+hbase : (phaseRowGram (X₀ * realPairColumns a (c₀ + t₀ • c₁)) (F₀ * realPairColumns a (c₀ + t₀ • c₁))).PosDef
+him : (phaseRowGram (X₀ * realPairColumns a (c₀ + t₀ • c₁)) (F₀ * realPairColumns a (c₀ + t₀ • c₁)) 0 1).im ≠ 0
+hfloor : ∀ s ∈ Icc l r, μ ≤ deriv (planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁) s
+hcenter : planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ t₀ = quadraticSurd q
+A : P × ℝ → Matrix ι (Fin 2) ℂ := fun y => physicalRightColumns (X y) b
+B : P × ℝ → Matrix ι (Fin 2) ℂ := fun y => physicalRightColumns (F y) b
+C : ℝ → Matrix κ (Fin 2) ℂ := fun s => realPairColumns a (c₀ + s • c₁)
+plane : ℝ → ℝ := planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁
+hA₀ : A (p₀, t₀) = X₀ * C t₀
+hB₀ : B (p₀, t₀) = F₀ * C t₀
+hz : phaseCompatibilityMatrix (A (p₀, t₀)) (B (p₀, t₀)) 0 1 = 0
+hT : (phaseRowGram (A (p₀, t₀)) (B (p₀, t₀))).PosDef
+hI : (phaseRowGram (A (p₀, t₀)) (B (p₀, t₀)) 0 1).im ≠ 0
+g : P × ℝ → ℂ
+H : P × ℝ → Matrix ι ι ℂ
+hg₀ : g (p₀, t₀) = 0
+hwin :
+  have U := fun x => rightChartColumns (physicalRightColumns (X x) b) (g x);
+  have V := fun x => rightChartColumns (physicalRightColumns (F x) b) (g x);
+  ∀ᶠ (x : P × ℝ) in 𝓝 (p₀, t₀),
+    have T := phaseRowGram (U x) (V x);
+    have Z := sqrtWeightedColumns (phaseImaginaryWeight (H x)) (U x);
+    have p := spectralPlus (gramCross Z) (gramDet Z);
+    have m := spectralMinus (gramCross Z) (gramDet Z);
+    ContDiffAt ℝ ∞ g x ∧
+      ‖g x‖ < 1 ∧
+        ContDiffAt ℝ ∞ U x ∧
+          ContDiffAt ℝ ∞ V x ∧
+            phaseCompatibilityMatrix (U x) (V x) = 0 ∧
+              ContDiffAt ℝ ∞ H x ∧
+                (H x).transpose = H x ∧
+                  H x * U x = V x ∧
+                    (phaseImaginaryWeight (H x)).PosDef ∧
+                      LinearIndependent ℂ (U x).col ∧
+                        T.PosDef ∧
+                          twoColumnGram Z = T ∧
+                            0 < T.det.re ∧
+                              0 < p ∧
+                                m < 0 ∧
+                                  ↑p ∈ spectrum ℂ (twoColumnOperator Z) ∧
+                                    ↑m ∈ spectrum ℂ (twoColumnOperator Z) ∧
+                                      p / |m| = spectralRatio (T 0 1).im T.det.re ∧ 0 < p / |m|
+hgraph :
+  ∀ᶠ (w : (P × ℝ) × ℂ) in 𝓝 ((p₀, t₀), 0),
+    physicalCompatibilityCurve (physicalRightColumns (X w.1) b) (physicalRightColumns (F w.1) b) w.2 = 0 ↔ g w.1 = w.2
+U : P × ℝ → Matrix ι (Fin 2) ℂ := fun y => rightChartColumns (A y) (g y)
+V : P × ℝ → Matrix ι (Fin 2) ℂ := fun y => rightChartColumns (B y) (g y)
+Z : P × ℝ → Matrix ι (Fin 2) ℂ := fun y => sqrtWeightedColumns (phaseImaginaryWeight (H y)) (U y)
+actual : P × ℝ → ℝ := fun y => spectralRatio (gramCross (Z y)) (gramDet (Z y))
+hphase : ∀ᶠ (y : P × ℝ) in 𝓝 (p₀, t₀), (H y).transpose = H y ∧ H y * U y = V y ∧ (phaseImaginaryWeight (H y)).PosSemidef
+hc : ContinuousAt (fun s => (p₀, s)) t₀
+heq : (fun s => actual (p₀, s)) =ᶠ[𝓝 t₀] plane
+hder : deriv (fun s => actual (p₀, s)) t₀ = deriv plane t₀
+hμD : μ ≤ deriv (fun s => actual (p₀, s)) t₀
+hsmooth : ∀ᶠ (y : P × ℝ) in 𝓝 (p₀, t₀), ContDiffAt ℝ ∞ actual y
+hd : ∀ᶠ (z : P × ℝ) in 𝓝 (p₀, t₀), deriv (fun s => actual (p₀, s)) t₀ / 2 < deriv (fun s => actual (z.1, s)) z.2
+hhalf : μ / 2 ≤ deriv (fun s => actual (p₀, s)) t₀ / 2
+hnear :
+  ∀ᶠ (x : P × ℝ) in 𝓝 p₀ ×ˢ 𝓝 t₀,
+    ((have T :=
+          phaseRowGram ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) x)
+            ((fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) x);
+        have Z :=
+          sqrtWeightedColumns (phaseImaginaryWeight (H x))
+            ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) x);
+        have p := spectralPlus (gramCross Z) (gramDet Z);
+        have m := spectralMinus (gramCross Z) (gramDet Z);
+        ContDiffAt ℝ ∞ g x ∧
+          ‖g x‖ < 1 ∧
+            ContDiffAt ℝ ∞ (fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) x ∧
+              ContDiffAt ℝ ∞ (fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) x ∧
+                phaseCompatibilityMatrix ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) x)
+                      ((fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) x) =
+                    0 ∧
+                  ContDiffAt ℝ ∞ H x ∧
+                    (H x).transpose = H x ∧
+                      H x * (fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) x =
+                          (fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) x ∧
+                        (phaseImaginaryWeight (H x)).PosDef ∧
+                          LinearIndependent ℂ
+                              ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) x).col ∧
+                            T.PosDef ∧
+                              twoColumnGram Z = T ∧
+                                0 < T.det.re ∧
+                                  0 < p ∧
+                                    m < 0 ∧
+                                      ↑p ∈ spectrum ℂ (twoColumnOperator Z) ∧
+                                        ↑m ∈ spectrum ℂ (twoColumnOperator Z) ∧
+                                          p / |m| = spectralRatio (T 0 1).im T.det.re ∧ 0 < p / |m|) ∧
+        ContDiffAt ℝ ∞ actual x) ∧
+      μ / 2 < deriv (fun s => actual (x.1, s)) x.2
+Q : P → Prop
+hQ : ∀ᶠ (x : P) in 𝓝 p₀, Q x
+J : ℝ → Prop
+hJ : ∀ᶠ (y : ℝ) in 𝓝 t₀, J y
+hrect :
+  ∀ {x : P},
+    Q x →
+      ∀ {y : ℝ},
+        J y →
+          ((have T :=
+                phaseRowGram ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) (x, y))
+                  ((fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) (x, y));
+              have Z :=
+                sqrtWeightedColumns (phaseImaginaryWeight (H (x, y)))
+                  ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) (x, y));
+              have p := spectralPlus (gramCross Z) (gramDet Z);
+              have m := spectralMinus (gramCross Z) (gramDet Z);
+              ContDiffAt ℝ ∞ g (x, y) ∧
+                ‖g (x, y)‖ < 1 ∧
+                  ContDiffAt ℝ ∞ (fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) (x, y) ∧
+                    ContDiffAt ℝ ∞ (fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) (x, y) ∧
+                      phaseCompatibilityMatrix
+                            ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) (x, y))
+                            ((fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) (x, y)) =
+                          0 ∧
+                        ContDiffAt ℝ ∞ H (x, y) ∧
+                          (H (x, y)).transpose = H (x, y) ∧
+                            H (x, y) * (fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) (x, y) =
+                                (fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) (x, y) ∧
+                              (phaseImaginaryWeight (H (x, y))).PosDef ∧
+                                LinearIndependent ℂ
+                                    ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) (x, y)).col ∧
+                                  T.PosDef ∧
+                                    twoColumnGram Z = T ∧
+                                      0 < T.det.re ∧
+                                        0 < p ∧
+                                          m < 0 ∧
+                                            ↑p ∈ spectrum ℂ (twoColumnOperator Z) ∧
+                                              ↑m ∈ spectrum ℂ (twoColumnOperator Z) ∧
+                                                p / |m| = spectralRatio (T 0 1).im T.det.re ∧ 0 < p / |m|) ∧
+              ContDiffAt ℝ ∞ actual (x, y)) ∧
+            μ / 2 < deriv (fun s => actual ((x, y).1, s)) (x, y).2
+L R η : ℝ
+hlL : l < L
+hLt : L < t₀
+htR : t₀ < R
+hRr : R < r
+hη : 0 < η
+hlo :
+  planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ L + η <
+    planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ t₀
+hhi :
+  planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ t₀ + η <
+    planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ R
+hinside : ∀ s ∈ Icc L R, J s ∧ (fun s => actual (p₀, s)) s = plane s
+hLR : L < R
+hL : J L ∧ (fun s => actual (p₀, s)) L = plane L
+hR : J R ∧ (fun s => actual (p₀, s)) R = plane R
+hLc : ContinuousAt (fun p => actual (p, L)) p₀
+hRc : ContinuousAt (fun p => actual (p, R)) p₀
+⊢ actual (p₀, L) + η < quadraticSurd q
+CriticalEmbedding/NewBatch06/PhysicalRootWindow.lean:139:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun s => actual (p₀, s)) R
+in the target expression
+  quadraticSurd q + η < actual (p₀, R)
+
+P : Type u_1
+W : Type u_2
+ι : Type u_3
+κ : Type u_4
+inst✝⁷ : NormedAddCommGroup P
+inst✝⁶ : NormedSpace ℝ P
+inst✝⁵ : AddCommGroup W
+inst✝⁴ : Module ℝ W
+inst✝³ : Fintype ι
+inst✝² : DecidableEq ι
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq κ
+X F : P × ℝ → W →ₗ[ℝ] Matrix ι (Fin 2) ℝ
+b : Fin 2 → W
+p₀ : P
+X₀ F₀ : Matrix ι κ ℂ
+a c₀ c₁ : κ → ℝ
+q : ℚ
+l t₀ r μ : ℝ
+hlt : l < t₀
+htr : t₀ < r
+hμ : 0 < μ
+hX : ∀ (v : Fin 2), ∀ᶠ (z : P × ℝ) in 𝓝 (p₀, t₀), ContDiffAt ℝ ∞ (fun y => (X y) (b v)) z
+hF : ∀ (v : Fin 2), ∀ᶠ (z : P × ℝ) in 𝓝 (p₀, t₀), ContDiffAt ℝ ∞ (fun y => (F y) (b v)) z
+hmatch :
+  ∀ᶠ (s : ℝ) in 𝓝 t₀,
+    physicalRightColumns (X (p₀, s)) b = X₀ * realPairColumns a (c₀ + s • c₁) ∧
+      physicalRightColumns (F (p₀, s)) b = F₀ * realPairColumns a (c₀ + s • c₁)
+hzero :
+  ∀ᶠ (s : ℝ) in 𝓝 t₀,
+    ∀ (u : ℂ),
+      physicalCompatibilityCurve (X₀ * realPairColumns a (c₀ + s • c₁)) (F₀ * realPairColumns a (c₀ + s • c₁)) u = 0 ↔
+        u = 0
+hbase : (phaseRowGram (X₀ * realPairColumns a (c₀ + t₀ • c₁)) (F₀ * realPairColumns a (c₀ + t₀ • c₁))).PosDef
+him : (phaseRowGram (X₀ * realPairColumns a (c₀ + t₀ • c₁)) (F₀ * realPairColumns a (c₀ + t₀ • c₁)) 0 1).im ≠ 0
+hfloor : ∀ s ∈ Icc l r, μ ≤ deriv (planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁) s
+hcenter : planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ t₀ = quadraticSurd q
+A : P × ℝ → Matrix ι (Fin 2) ℂ := fun y => physicalRightColumns (X y) b
+B : P × ℝ → Matrix ι (Fin 2) ℂ := fun y => physicalRightColumns (F y) b
+C : ℝ → Matrix κ (Fin 2) ℂ := fun s => realPairColumns a (c₀ + s • c₁)
+plane : ℝ → ℝ := planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁
+hA₀ : A (p₀, t₀) = X₀ * C t₀
+hB₀ : B (p₀, t₀) = F₀ * C t₀
+hz : phaseCompatibilityMatrix (A (p₀, t₀)) (B (p₀, t₀)) 0 1 = 0
+hT : (phaseRowGram (A (p₀, t₀)) (B (p₀, t₀))).PosDef
+hI : (phaseRowGram (A (p₀, t₀)) (B (p₀, t₀)) 0 1).im ≠ 0
+g : P × ℝ → ℂ
+H : P × ℝ → Matrix ι ι ℂ
+hg₀ : g (p₀, t₀) = 0
+hwin :
+  have U := fun x => rightChartColumns (physicalRightColumns (X x) b) (g x);
+  have V := fun x => rightChartColumns (physicalRightColumns (F x) b) (g x);
+  ∀ᶠ (x : P × ℝ) in 𝓝 (p₀, t₀),
+    have T := phaseRowGram (U x) (V x);
+    have Z := sqrtWeightedColumns (phaseImaginaryWeight (H x)) (U x);
+    have p := spectralPlus (gramCross Z) (gramDet Z);
+    have m := spectralMinus (gramCross Z) (gramDet Z);
+    ContDiffAt ℝ ∞ g x ∧
+      ‖g x‖ < 1 ∧
+        ContDiffAt ℝ ∞ U x ∧
+          ContDiffAt ℝ ∞ V x ∧
+            phaseCompatibilityMatrix (U x) (V x) = 0 ∧
+              ContDiffAt ℝ ∞ H x ∧
+                (H x).transpose = H x ∧
+                  H x * U x = V x ∧
+                    (phaseImaginaryWeight (H x)).PosDef ∧
+                      LinearIndependent ℂ (U x).col ∧
+                        T.PosDef ∧
+                          twoColumnGram Z = T ∧
+                            0 < T.det.re ∧
+                              0 < p ∧
+                                m < 0 ∧
+                                  ↑p ∈ spectrum ℂ (twoColumnOperator Z) ∧
+                                    ↑m ∈ spectrum ℂ (twoColumnOperator Z) ∧
+                                      p / |m| = spectralRatio (T 0 1).im T.det.re ∧ 0 < p / |m|
+hgraph :
+  ∀ᶠ (w : (P × ℝ) × ℂ) in 𝓝 ((p₀, t₀), 0),
+    physicalCompatibilityCurve (physicalRightColumns (X w.1) b) (physicalRightColumns (F w.1) b) w.2 = 0 ↔ g w.1 = w.2
+U : P × ℝ → Matrix ι (Fin 2) ℂ := fun y => rightChartColumns (A y) (g y)
+V : P × ℝ → Matrix ι (Fin 2) ℂ := fun y => rightChartColumns (B y) (g y)
+Z : P × ℝ → Matrix ι (Fin 2) ℂ := fun y => sqrtWeightedColumns (phaseImaginaryWeight (H y)) (U y)
+actual : P × ℝ → ℝ := fun y => spectralRatio (gramCross (Z y)) (gramDet (Z y))
+hphase : ∀ᶠ (y : P × ℝ) in 𝓝 (p₀, t₀), (H y).transpose = H y ∧ H y * U y = V y ∧ (phaseImaginaryWeight (H y)).PosSemidef
+hc : ContinuousAt (fun s => (p₀, s)) t₀
+heq : (fun s => actual (p₀, s)) =ᶠ[𝓝 t₀] plane
+hder : deriv (fun s => actual (p₀, s)) t₀ = deriv plane t₀
+hμD : μ ≤ deriv (fun s => actual (p₀, s)) t₀
+hsmooth : ∀ᶠ (y : P × ℝ) in 𝓝 (p₀, t₀), ContDiffAt ℝ ∞ actual y
+hd : ∀ᶠ (z : P × ℝ) in 𝓝 (p₀, t₀), deriv (fun s => actual (p₀, s)) t₀ / 2 < deriv (fun s => actual (z.1, s)) z.2
+hhalf : μ / 2 ≤ deriv (fun s => actual (p₀, s)) t₀ / 2
+hnear :
+  ∀ᶠ (x : P × ℝ) in 𝓝 p₀ ×ˢ 𝓝 t₀,
+    ((have T :=
+          phaseRowGram ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) x)
+            ((fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) x);
+        have Z :=
+          sqrtWeightedColumns (phaseImaginaryWeight (H x))
+            ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) x);
+        have p := spectralPlus (gramCross Z) (gramDet Z);
+        have m := spectralMinus (gramCross Z) (gramDet Z);
+        ContDiffAt ℝ ∞ g x ∧
+          ‖g x‖ < 1 ∧
+            ContDiffAt ℝ ∞ (fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) x ∧
+              ContDiffAt ℝ ∞ (fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) x ∧
+                phaseCompatibilityMatrix ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) x)
+                      ((fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) x) =
+                    0 ∧
+                  ContDiffAt ℝ ∞ H x ∧
+                    (H x).transpose = H x ∧
+                      H x * (fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) x =
+                          (fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) x ∧
+                        (phaseImaginaryWeight (H x)).PosDef ∧
+                          LinearIndependent ℂ
+                              ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) x).col ∧
+                            T.PosDef ∧
+                              twoColumnGram Z = T ∧
+                                0 < T.det.re ∧
+                                  0 < p ∧
+                                    m < 0 ∧
+                                      ↑p ∈ spectrum ℂ (twoColumnOperator Z) ∧
+                                        ↑m ∈ spectrum ℂ (twoColumnOperator Z) ∧
+                                          p / |m| = spectralRatio (T 0 1).im T.det.re ∧ 0 < p / |m|) ∧
+        ContDiffAt ℝ ∞ actual x) ∧
+      μ / 2 < deriv (fun s => actual (x.1, s)) x.2
+Q : P → Prop
+hQ : ∀ᶠ (x : P) in 𝓝 p₀, Q x
+J : ℝ → Prop
+hJ : ∀ᶠ (y : ℝ) in 𝓝 t₀, J y
+hrect :
+  ∀ {x : P},
+    Q x →
+      ∀ {y : ℝ},
+        J y →
+          ((have T :=
+                phaseRowGram ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) (x, y))
+                  ((fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) (x, y));
+              have Z :=
+                sqrtWeightedColumns (phaseImaginaryWeight (H (x, y)))
+                  ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) (x, y));
+              have p := spectralPlus (gramCross Z) (gramDet Z);
+              have m := spectralMinus (gramCross Z) (gramDet Z);
+              ContDiffAt ℝ ∞ g (x, y) ∧
+                ‖g (x, y)‖ < 1 ∧
+                  ContDiffAt ℝ ∞ (fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) (x, y) ∧
+                    ContDiffAt ℝ ∞ (fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) (x, y) ∧
+                      phaseCompatibilityMatrix
+                            ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) (x, y))
+                            ((fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) (x, y)) =
+                          0 ∧
+                        ContDiffAt ℝ ∞ H (x, y) ∧
+                          (H (x, y)).transpose = H (x, y) ∧
+                            H (x, y) * (fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) (x, y) =
+                                (fun x => rightChartColumns (physicalRightColumns (F x) b) (g x)) (x, y) ∧
+                              (phaseImaginaryWeight (H (x, y))).PosDef ∧
+                                LinearIndependent ℂ
+                                    ((fun x => rightChartColumns (physicalRightColumns (X x) b) (g x)) (x, y)).col ∧
+                                  T.PosDef ∧
+                                    twoColumnGram Z = T ∧
+                                      0 < T.det.re ∧
+                                        0 < p ∧
+                                          m < 0 ∧
+                                            ↑p ∈ spectrum ℂ (twoColumnOperator Z) ∧
+                                              ↑m ∈ spectrum ℂ (twoColumnOperator Z) ∧
+                                                p / |m| = spectralRatio (T 0 1).im T.det.re ∧ 0 < p / |m|) ∧
+              ContDiffAt ℝ ∞ actual (x, y)) ∧
+            μ / 2 < deriv (fun s => actual ((x, y).1, s)) (x, y).2
+L R η : ℝ
+hlL : l < L
+hLt : L < t₀
+htR : t₀ < R
+hRr : R < r
+hη : 0 < η
+hlo :
+  planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ L + η <
+    planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ t₀
+hhi :
+  planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ t₀ + η <
+    planeSpectralRatio (physicalRealForm X₀ F₀) (physicalImagForm X₀ F₀) a c₀ c₁ R
+hinside : ∀ s ∈ Icc L R, J s ∧ (fun s => actual (p₀, s)) s = plane s
+hLR : L < R
+hL : J L ∧ (fun s => actual (p₀, s)) L = plane L
+hR : J R ∧ (fun s => actual (p₀, s)) R = plane R
+hLc : ContinuousAt (fun p => actual (p, L)) p₀
+hRc : ContinuousAt (fun p => actual (p, R)) p₀
+hlo₀ : actual (p₀, L) + η < quadraticSurd q
+⊢ quadraticSurd q + η < actual (p₀, R)
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.433
+FINAL_SOURCE_SHA256: a0e5af5cbd095a882025c1b8e6128807897dea2749442d9cae35d9e05bbdc5c4

@@ -1,0 +1,73 @@
+{
+  "created_at": "2026-12-05T19:49:45.677243+00:00",
+  "scope": "Only regenerable .lake/build outputs in eight completed own readback snapshots; all sources and raw verification logs retained. No active repo, packages, toolchain or other owner path touched.",
+  "precheck": "Initial broad result glob encountered cumulative historical receipts and aborted before any deletion. Corrected matching uses the exact snapshot commit prefix.",
+  "disk_before": {
+    "total": 20957446144,
+    "used": 19749466112,
+    "free": 117460992
+  },
+  "disk_after": {
+    "total": 20957446144,
+    "used": 19326152704,
+    "free": 540774400
+  },
+  "removed": [
+    {
+      "snapshot_commit_prefix": "d75ef15b3be1",
+      "path": "/workspace/scratch/331958c84fb6/intake/readback-d75ef15b3be1/repo/.lake/build",
+      "measured_bytes": 23343724,
+      "successful_result_sha256": "086dfadc531d905392abc32aa8fcd69c7c994ba1ef3d1595a5dade6b84c8049b",
+      "all_raw_logs_match_worktree_archive": true
+    },
+    {
+      "snapshot_commit_prefix": "af9b4fe67dd7",
+      "path": "/workspace/scratch/331958c84fb6/intake/readback-af9b4fe67dd7/repo/.lake/build",
+      "measured_bytes": 39548743,
+      "successful_result_sha256": "85d2a7c3db09a42083cef498d3717261ba9331397e34d1d1a4f3ce730e1822b4",
+      "all_raw_logs_match_worktree_archive": true
+    },
+    {
+      "snapshot_commit_prefix": "6956dcbb70a8",
+      "path": "/workspace/scratch/331958c84fb6/intake/readback-6956dcbb70a8/repo/.lake/build",
+      "measured_bytes": 36228722,
+      "successful_result_sha256": "102f806bc5015280e8111034250eed07c79f9a40d1f2c89ef37ccca1671310bd",
+      "all_raw_logs_match_worktree_archive": true
+    },
+    {
+      "snapshot_commit_prefix": "390285f369f4",
+      "path": "/workspace/scratch/331958c84fb6/intake/readback-390285f369f4/repo/.lake/build",
+      "measured_bytes": 51289298,
+      "successful_result_sha256": "915827579596a88f803895ec4fd9a6104234d31f837b75d2dd8fbbb3e668ac7a",
+      "all_raw_logs_match_worktree_archive": true
+    },
+    {
+      "snapshot_commit_prefix": "44cbd33f690d",
+      "path": "/workspace/scratch/331958c84fb6/intake/readback-44cbd33f690d/repo/.lake/build",
+      "measured_bytes": 89835305,
+      "successful_result_sha256": "a4b23e6a3cd4b4983e0a23d395f12a54eb527710f74abffc1069a231e7684f7b",
+      "all_raw_logs_match_worktree_archive": true
+    },
+    {
+      "snapshot_commit_prefix": "34763f93c434",
+      "path": "/workspace/scratch/331958c84fb6/intake/readback-34763f93c434/repo/.lake/build",
+      "measured_bytes": 89611016,
+      "successful_result_sha256": "7099368bd04f42cae65871b286c6be296efff7b7033e43ab9d06530c3560f713",
+      "all_raw_logs_match_worktree_archive": true
+    },
+    {
+      "snapshot_commit_prefix": "b74fc0943d15",
+      "path": "/workspace/scratch/331958c84fb6/intake/readback-b74fc0943d15/repo/.lake/build",
+      "measured_bytes": 67437757,
+      "successful_result_sha256": "cd4077f29ef18f262ace7b7ee1c2125e0e8ff27205948e2d6136bc94afeea0e6",
+      "all_raw_logs_match_worktree_archive": true
+    },
+    {
+      "snapshot_commit_prefix": "90cdafb3ad62",
+      "path": "/workspace/scratch/331958c84fb6/intake/readback-90cdafb3ad62/repo/.lake/build",
+      "measured_bytes": 20609420,
+      "successful_result_sha256": "71fc419e385d98857611acee606b58414486dcb41f050deb4c40d467a3eb3a81",
+      "all_raw_logs_match_worktree_archive": true
+    }
+  ]
+}

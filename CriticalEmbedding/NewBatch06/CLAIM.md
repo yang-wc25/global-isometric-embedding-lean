@@ -153,3 +153,27 @@ actual spectral prices share one produced positive closed-ball radius.
 Latest synced main078f11997b6a2493f372d446d44d1f9b1c704a0b,1249 external
 files,321 comments through7444047860; upstream gap separately registered.
 No implementation or compilation success is counted at this stage.
+
+### H18/H19 frozen before implementation, 2026-12-05T19:48:18.277100+00:00
+
+Only PhysicalCrossingCertificate.lean plus the owned E1 proof prefix,
+original proof direct agent. Two new public names and the complete
+same-frame contract are fixed in NEXT.md; old E1 public statement and
+E2/H6 sources must stay exact. Main76c54a399448c57ae01f35382b5da9eb8a97722d,
+1310 external blobs and332 comments through7444251877 checked. Historical
+E1 bytes will be archived before edits. No new theorem/build claimed.
+
+### H20/H21 frozen before implementation, 2026-12-05T19:51:50.986032+00:00
+
+Only SmoothBracketTime.lean (original reuse_bridge) and PhysicalRootTime.lean
+(root), one public theorem each. Full exact signatures in SMOOTH_TIME_PLAN.md;
+main3e63b49e978619294777fbfe4bb9a4aef6423f16,1316 external blobs,337
+comments through7444316172 checked. No new compile/proof claimed.
+
+### Ninth group actual complete gate
+
+H14/H15 have four-command actual exit0 in
+logs/20261205T194525.190212Z-physical-root-window-prepublication. All three
+source hashes stayed fixed; exactly two signatures/axiom queries matched
+with only the standard three axioms. Independent audit SHA
+eb56d487841a9505b032bce728c8ad4c233b02c93018c68017f2bd7b98785794.

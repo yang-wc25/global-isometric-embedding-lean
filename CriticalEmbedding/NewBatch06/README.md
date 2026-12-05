@@ -209,3 +209,13 @@ SPECTRAL_REGULARITY_AUDIT.md and verify_spectral_regularity.py.
 PHYSICAL_FAMILY_HANDOFF.md records the still-missing same-frame geometric
 readings needed by the later common physical window; it is a dependency
 record, not a completion claim for the unrestricted theorem.
+
+## Same-root central slice and uniform parameter window
+
+PhysicalRootSlice and PhysicalRootWindow form the ninth verified group:
+the same actual weighted ratio has the elected central germ, and one
+continued root/Hessian yields common endpoint margins, signed derivative
+floor, unique target time and residual bound on a fixed inner interval.
+Their exact two-name complete build and independent audit are documented
+in PHYSICAL_ROOT_WINDOW_VERIFICATION.md. No joint geometric X/F producer
+or global theorem proof is supplied by these conditional consumers.

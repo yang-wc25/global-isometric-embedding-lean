@@ -604,3 +604,55 @@ and all321 public comments through7444047860 were checked. The upstream
 same-frame physical-reading gap is separately recorded in
 PHYSICAL_FAMILY_HANDOFF.md and Issue7444055973. H17 is excluded from all
 earlier frozen verification groups, including H16's one-name group.
+
+## H18/H19: preserve the original complete same-frame certificate
+
+PhysicalCrossingCertificate.lean will contain exactly two new public
+theorems. H18 exists_physical_crossing_certificate takes precisely E1's
+X,F, real Gram rank>=9 and original good-reading hypothesis, without a
+time-radius parameter. It calls existing exists_positive_physical_columns
+once, transports the same good reading under the allowed common
+conjugation, and calls the ORIGINAL exists_positive_crossing_frame once.
+It returns the same Xprime,Fprime/common original-or-conjugate choice and
+the SAME a,c0,c1, their reading independence, positive S(a,a), positive
+S(c0,c0), S(a,c0)=0, and the WHOLE real-line identities
+A(a,c0+s*c1)=B(a,c0+s*c1)=0, J(a,c0+s*c1)=s. No a-in-positive-plane
+premise is added; original opening does not consume such a premise.
+
+H19 exists_physical_right_crossing_certificate takes exactly E2's real
+linear X,F and supplied b1,b2 with the same actual rank/good conditions,
+without delta. It calls H18 once and realizes the common conjugation by
+one d=b2 or -b2 for BOTH physical tables. It returns this common d,
+LinearIndependent real ![b1,d] (from existing R4 and sign transport), and
+the identical complete left certificate on columnsOfRealImag(X b1,X d)
+and columnsOfRealImag(F b1,F d). It does not make a second frame election.
+
+Minimal owned E1 refactor: retain the ENTIRE public statement byte for
+byte; extract only its existing table/frame selection prefix into H18.
+The remainder uses H18's same witnesses and existing given-frame spectral
+center. E2 and H6 sources stay byte-for-byte unchanged. Archive original
+E1 source bytes and hashes before edits, and retain all prior fixed-commit
+build/readback evidence as historical records. The new full verification
+will query both new names plus E1,E2,H6 (five exact names) and rebuild the
+affected consumers from a fresh downloaded publication snapshot. It will
+not reuse a previous source hash as evidence for the new proof body.
+
+The original proof direct agent owns the new source and this isolated
+proof-prefix refactor. Root reviewed main76c54a399448c57ae01f35382b5da9eb8a97722d,
+1310 external baseline blobs, and all332 Issue comments through7444251877.
+Root's existing H14/H15 and H16 full gates must finish before E1 is edited.
+This repairs the gap in PHYSICAL_FAMILY_HANDOFF.md: callers can pass one
+full certificate to the original opening and to given-frame spectral
+lemmas, instead of equating independent existential choices. The actual
+coordinate-to-Dual bridge and jointly smooth physical X/F construction
+remain with the original geometric producer; no opening theorem is
+duplicated or imported from unpublished live files. No new success is
+claimed at this plan freeze.
+
+## H20/H21: a smooth time for the same actual ratio
+
+The full preimplementation signatures and proof boundaries are frozen in
+SMOOTH_TIME_PLAN.md. H20 is one generic residual-to-smooth-time consumer
+of the existing original implicit API; H21 calls H17 once and H20 once,
+retaining all physical witnesses and returning half the old ball radius.
+Only the existing original reuse_bridge and root own these two sources.
