@@ -1,0 +1,157 @@
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateChecks.lean:26:13: error: This simp argument is unused:
+  ContinuousLinearMap.toSpanSingleton_apply_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [A, EuclideanSpace.inner_single_left, PiLp.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateChecks.lean:26:60: error: This simp argument is unused:
+  EuclideanSpace.inner_single_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [A, ContinuousLinearMap.toSpanSingleton_apply_one, PiLp.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateChecks.lean:27:6: error: This simp argument is unused:
+  PiLp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [A, ContinuousLinearMap.toSpanSingleton_apply_one, EuclideanSpace.inner_single_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+@inImage_originalResidual_update_eq : ∀ {n q : ℕ}
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (μ : ℝ),
+  μ ≠ 0 →
+    ∀ (F Fbar Werr : E n → E (criticalDim n)),
+      ContDiff ℝ (↑⊤) F →
+        ContDiff ℝ (↑⊤) Fbar →
+          ContDiff ℝ (↑⊤) Werr →
+            F - Fbar = μ • Werr →
+              ∀ (U : Fin q → E n → E (criticalDim n)) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+                IsOpen O →
+                  tsupport W ⊆ O →
+                    (∀ (i : Fin q), ContDiffOn ℝ (↑⊤) (U i) O) →
+                      ContDiffOn ℝ (↑⊤) W O →
+                        (∀ (i : Fin q), ContDiffOn ℝ (↑⊤) (normalizedNormalShapeRow μ Fbar (U i)) O) →
+                          (∀ (i : Fin q), ∀ x ∈ O, U i x ∈ (↑(fderiv ℝ Fbar x)).rangeᗮ) →
+                            (∀ x ∈ O, Function.Injective ⇑(normalRowEntryMap μ Fbar U x)) →
+                              (∀ x ∈ O, (bilinearEntries n) (W x) ∈ (↑(normalRowEntryMap μ Fbar U x)).range) →
+                                have N := inImageNormalDisplacement μ Fbar U W;
+                                have e := OpenPartialHomeomorph.refl (E n);
+                                (fun x =>
+                                    Convergence.chartHistoryTensor g μ (F + μ • N) e x -
+                                          Convergence.chartHistoryTensor g μ F e x -
+                                        W x +
+                                      normalMixedTensor Werr N x) =
+                                  fun x => -(orderedGram (fderiv ℝ N x)) (fderiv ℝ N x)
+@inImage_originalResidual_update_jetBudget : ∀ {n q : ℕ}
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (μ : ℝ),
+  μ ≠ 0 →
+    ∀ (F Fbar Werr : E n → E (criticalDim n)),
+      ContDiff ℝ (↑⊤) F →
+        ContDiff ℝ (↑⊤) Fbar →
+          ContDiff ℝ (↑⊤) Werr →
+            F - Fbar = μ • Werr →
+              ∀ (U : Fin q → E n → E (criticalDim n)) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+                IsOpen O →
+                  tsupport W ⊆ O →
+                    (∀ (i : Fin q), ContDiffOn ℝ (↑⊤) (U i) O) →
+                      ContDiffOn ℝ (↑⊤) W O →
+                        (∀ (i : Fin q), ContDiffOn ℝ (↑⊤) (normalizedNormalShapeRow μ Fbar (U i)) O) →
+                          (∀ (i : Fin q), ∀ x ∈ O, U i x ∈ (↑(fderiv ℝ Fbar x)).rangeᗮ) →
+                            (∀ x ∈ O, Function.Injective ⇑(normalRowEntryMap μ Fbar U x)) →
+                              (∀ x ∈ O, (bilinearEntries n) (W x) ∈ (↑(normalRowEntryMap μ Fbar U x)).range) →
+                                ∀ (J : ℕ) (δ : { r // 0 < r }) {P : ℝ},
+                                  Installation.NativeAccelerationJets.JetBudget (J + 1) δ Set.univ Set.univ
+                                      (inImageNormalDisplacement μ Fbar U W) P →
+                                    have N := inImageNormalDisplacement μ Fbar U W;
+                                    have e := OpenPartialHomeomorph.refl (E n);
+                                    Installation.NativeAccelerationJets.JetBudget J δ Set.univ Set.univ
+                                      (fun x =>
+                                        Convergence.chartHistoryTensor g μ (F + μ • N) e x -
+                                              Convergence.chartHistoryTensor g μ F e x -
+                                            W x +
+                                          normalMixedTensor Werr N x)
+                                      (2 ^ J * (P / ↑δ) ^ 2)
+@inImage_frame_originalResidual_update_jetBudget : ∀ {n q : ℕ}
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (μ : ℝ),
+  μ ≠ 0 →
+    ∀ (F Fbar Werr : E n → E (criticalDim n)),
+      ContDiff ℝ (↑⊤) F →
+        ContDiff ℝ (↑⊤) Fbar →
+          ContDiff ℝ (↑⊤) Werr →
+            F - Fbar = μ • Werr →
+              ∀ (frame : E n → E q →L[ℝ] E (criticalDim n)) (strength : E n → E q →L[ℝ] E q)
+                (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+                IsOpen O →
+                  tsupport W ⊆ O →
+                    ∀ (J : ℕ) (δ : { r // 0 < r }) (a T KE KA : ℝ) (R : Fin q → ℝ),
+                      0 < a →
+                        ContDiffOn ℝ (↑⊤) frame O →
+                          ContDiffOn ℝ (↑⊤) strength O →
+                            ContDiffOn ℝ (↑⊤) W O →
+                              (∀ (i : Fin q),
+                                  ContDiffOn ℝ (↑⊤)
+                                    (normalizedNormalShapeRow μ Fbar fun x =>
+                                      (frame x) ((strength x) (EuclideanSpace.single i 1)))
+                                    O) →
+                                (∀ (i : Fin q),
+                                    ∀ x ∈ O,
+                                      (frame x) ((strength x) (EuclideanSpace.single i 1)) ∈
+                                        (↑(fderiv ℝ Fbar x)).rangeᗮ) →
+                                  (∀ x ∈ O,
+                                      ∀ (v : E q),
+                                        a * ‖v‖ ≤
+                                          ‖(normalRowSynthesis μ Fbar
+                                                (fun i y => (frame y) ((strength y) (EuclideanSpace.single i 1))) x)
+                                              v‖) →
+                                    (∀ x ∈ O,
+                                        (bilinearEntries n) (W x) ∈
+                                          (↑(normalRowEntryMap μ Fbar
+                                                (fun i y => (frame y) ((strength y) (EuclideanSpace.single i 1)))
+                                                x)).range) →
+                                      (∀ (i : Fin q),
+                                          Installation.WeightedJetBound (J + 1) δ O
+                                            (normalizedNormalShapeRow μ Fbar fun x =>
+                                              (frame x) ((strength x) (EuclideanSpace.single i 1)))
+                                            (R i)) →
+                                        Installation.WeightedJetBound (J + 1) δ O W T →
+                                          Installation.WeightedJetBound (J + 1) δ O frame KE →
+                                            Installation.WeightedJetBound (J + 1) δ O strength KA →
+                                              have N :=
+                                                inImageNormalDisplacement μ Fbar
+                                                  (fun i x => (frame x) ((strength x) (EuclideanSpace.single i 1))) W;
+                                              have P :=
+                                                2 ^ (J + 1) * (2 ^ (J + 1) * KE * KA) *
+                                                  halfCoefficientJetBudget (J + 1) a (√↑n * ∑ i, R i) (√↑n * T);
+                                              have e := OpenPartialHomeomorph.refl (E n);
+                                              Installation.NativeAccelerationJets.JetBudget J δ Set.univ Set.univ
+                                                (fun x =>
+                                                  Convergence.chartHistoryTensor g μ (F + μ • N) e x -
+                                                        Convergence.chartHistoryTensor g μ F e x -
+                                                      W x +
+                                                    normalMixedTensor Werr N x)
+                                                (2 ^ J * (P / ↑δ) ^ 2)
+'CriticalEmbedding.Correction.Phase1.normalized_actual_metric_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.chartHistoryTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.velocity_selfGram_jetBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.inImage_originalResidual_update_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImage_originalResidual_update_jetBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImage_frame_originalResidual_update_jetBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

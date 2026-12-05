@@ -249,11 +249,12 @@ archived with all original sources and runners; no internal cause is inferred
 from an empty raw log. Independent and root static replays passed. This
 verified scope is the eighth release.
 
-## MU1–4: registered actual original-metric effect
+## MU1–4: verified actual original-metric effect
 
 `METRIC_EFFECT_PLAN.md` (7445325195) freezes three producer signatures in
 four source paths before implementation, after independent reuse and
-signature review. Only the graph enters the eighth package.
+signature review. Only the graph entered the eighth package; the complete
+four-source verified scope is the ninth package.
 
 | Node | File | Exact dependency and remaining input |
 |---|---|---|
@@ -265,5 +266,29 @@ signature review. Only the graph enters the eighth package.
 The native source is the actual Euclidean material manifold with its
 independently given smooth positive g and exactly criticalDim n ambient
 coordinates. Global chart gluing, physical scale/transition factors and the
-Q04 joint estimates are not supplied by these consumers. MU source, audit and
-runtime evidence are excluded from the eighth verified release.
+Q04 joint estimates are not supplied by these consumers. Actual Lake (3926
+jobs) and all four fresh strict processes passed in the fourth attempt.
+Three full types and six exact standard-only axiom reports cover three new
+producers and three reused exports. The independent validator and root
+repeat matched every actual raw output, source and runner. Earlier failed
+scope-name, tensor-negation elaboration and unused-simp-argument attempts
+remain fully archived. The mu=2 realized-velocity regression detects the
+history sign and the already divided normalization.
+
+## HC1–4: registered full supported history and uncompensated change
+
+`HISTORY_CROSS_PLAN.md` (7445550190) fixes all three heads and four source
+paths before implementation. Only the graph enters the ninth package.
+
+| Node | File | Exact reused edge and remaining input |
+|---|---|---|
+| HC1 | `Normal/SupportedHistoryCross.lean` | The original bilinear budget pays both full ordered Gram terms using history prices only on a set containing tsupport N. Actual derivative-support inclusions extend every paid order to univ. |
+| HC2 | `Normal/OriginalMetricChangeBudget.lean` | The same N position table on tsupport W, SP, PB2, MU2 and HC1 give the uncompensated original-residual price with the full history term. |
+| HC3 | `Normal/FrameMetricChangeBudget.lean` | Actual frame/strength/row/forcing tables and full-form floor generate the same P internally; only the genuine supported history price H remains an additional input. |
+| HC4 | `Normal/HistoryCrossChecks.lean` | Three full signatures and all closures; empty support and collinear actual velocities test the support and complete cross term. |
+
+The proposed price is `2^J * ((P/delta)^2 + 2*H*(P/delta))` in the
+original full bilinear operator norm. It does not follow from a zeroth-order
+history bound or from normality relative to Fbar. Actual smoothing must
+produce H through J on the true support. Source, audit and build evidence
+for this pending scope are excluded from the ninth verified release.

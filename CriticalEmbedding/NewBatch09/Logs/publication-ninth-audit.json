@@ -1,0 +1,428 @@
+{
+  "scope": "original56",
+  "base_main": "f7259096ee141996594fd06b59638a3c67a1639f",
+  "successful_build_base": "51681b9c78719bddd0a582f88438f776152a0541",
+  "manifest_sha256": "8a694484bcacc34cb00199199b5ab862aaaeb3fd21b115803988303334462f7f",
+  "serialized_payload_sha256": "b8fea1c68a042765bae8e6d219a1b964cb0a225794d29f14e4c0d8e90f180e5e",
+  "serialized_payload_utf8_bytes": 1037058,
+  "serialized_payload_codepoints": 1028734,
+  "net_file_utf8_bytes": 996306,
+  "net_file_codepoints": 987982,
+  "file_count": 56,
+  "changes": {
+    "modified": 2,
+    "added": 54
+  },
+  "modified_files": [
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+    "CriticalEmbedding/NewBatch09/README.md"
+  ],
+  "lean_source_sha256": {
+    "FrameMetricUpdateBudget": "552fe178cd2c31e9c1124b27fcb9df1df6b7afd89de0c13d3e865123fd095021",
+    "OriginalMetricUpdate": "3047cb298f71758941045ab863b5d627f62cb6ddbc45800edcc02ff320abf03e",
+    "OriginalMetricUpdateBudget": "a96667ce869acc4c4378ce4d96e6a7330233d82ae71f60a2706ae3712a67f31e",
+    "OriginalMetricUpdateChecks": "32cc479d7ed9e8eda87a4b4eea8e94bd7eef926770591528b0b3a32a08ed262c"
+  },
+  "successful_scope": {
+    "receipt_sha256": "432a8e50a1325619fae1ad241e9712606581d4247b8687d63bb9ee398a72ff0a",
+    "runner_sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+    "snapshot_manifest_sha256": "bc58561424c921244718aa82751fa44d0d6028d83d93f095b21ccc4d99475497",
+    "processes": {
+      "lake": {
+        "sha256": "2ea90adb1c6cb04c0bf1c117a1888d8a7c32ad485eb3b8c477b339746023eba4",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 11.13
+      },
+      "strict-OriginalMetricUpdate": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 14.45
+      },
+      "strict-OriginalMetricUpdateBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 7.39
+      },
+      "strict-FrameMetricUpdateBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 6.87
+      },
+      "strict-OriginalMetricUpdateChecks": {
+        "sha256": "91a61d1c06fcda4bcded3de063f67d8961dbdba2911866184339521daed79714",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.64
+      }
+    }
+  },
+  "archived_failures": [
+    {
+      "receipt_sha256": "2b3d48f27b9a4cd01f02eff5280aea2abdda1497c20ac029a08ed5a3b0aaf6d8",
+      "runner_sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+      "snapshot_manifest_sha256": "67ee272c1e960a51cd3f49e964fb8306f69636abaa8f0de98829d2c78e1c6249",
+      "processes": {
+        "lake": {
+          "sha256": "11c4ac97393eacd08f23c21a8692d6d31feb7985205602500699bc48a73b17e1",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 55.85
+        }
+      }
+    },
+    {
+      "receipt_sha256": "ea47ebdd153105a05a995288e9acaef32f8d7a2b847287f102ed5bca46e9818b",
+      "runner_sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+      "snapshot_manifest_sha256": "452b2e807eb5b945b46345a13a08e75030500117a5ba77716dc1c7ec1fec208e",
+      "processes": {
+        "lake": {
+          "sha256": "d9222c36dbfa2b72efc18b160eaca7d682c354e3db11fa240c58824ce2d7c71f",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 34.56
+        }
+      }
+    },
+    {
+      "receipt_sha256": "648c4cc1bdee80c828df9e98d856c7b81f0eb7b8173fa46ac59555ff3d0c2f6a",
+      "runner_sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+      "snapshot_manifest_sha256": "a636d76f21aed7f94827cd3b3fca1e3343680549c7a91dc0c133ca585ec43d05",
+      "processes": {
+        "lake": {
+          "sha256": "4249f44945861d1de3defaf4568dd17ad4322380c352ced8dcc8a84f066706bc",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 43.44
+        },
+        "strict-OriginalMetricUpdate": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 9.04
+        },
+        "strict-OriginalMetricUpdateBudget": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 6.46
+        },
+        "strict-FrameMetricUpdateBudget": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 6.89
+        },
+        "strict-OriginalMetricUpdateChecks": {
+          "sha256": "22bd872d49d65d88d650bb787dd8cf0b7aba8a57c543b4099007fb5f07a83e59",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 5.33
+        }
+      }
+    }
+  ],
+  "successful_processes": 5,
+  "total_archived_processes": 12,
+  "exact_signatures": 3,
+  "new_public_declarations": 3,
+  "new_axiom_queries": 6,
+  "anonymous_regressions": 1,
+  "only_standard_three": true,
+  "cumulative": {
+    "lean_sources": 70,
+    "distinct_public": 198,
+    "axiom_queries": 237,
+    "reused_queries": 39
+  },
+  "local_project_import_closure_files": 81,
+  "synchronized_f725_blobs": 323,
+  "sync_dependency_intersection": [],
+  "history_cross_scope_included": "preimplementation plan only",
+  "verified_file_digests": {
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md": {
+      "sha256": "00a383c071cf03e99a075e650907f259d5dd3943d302900910da4ddc46d370b4",
+      "git_blob": "212e2f2ad8f541f1104412279e68a9869463b9d7",
+      "status": "modified"
+    },
+    "CriticalEmbedding/NewBatch09/HISTORY_CROSS_PLAN.md": {
+      "sha256": "d0fffacbc7638b32e15d362e42e20ae645fd5132d8cd0f7ff73702e40cc90daa",
+      "git_blob": "f8cfcbcfbf617ace1b1a8e92bffd7367683ec6db",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/main-sync-516.json": {
+      "sha256": "f79495c3c1e5e7e1474b12a943a80dc945b800581e391df914b94111156fe822",
+      "git_blob": "4c82bb8f4e2f9e82c44078fbd62c0dd7f4a0d497",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/main-sync-f725.json": {
+      "sha256": "4f9eddbd3dcbb77f77e4b5bc05f55ace0ebe123743acb0a03b52c4342004ba52",
+      "git_blob": "9d4bf4281de7e05941091da6f341355930cc2604",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-audit.json": {
+      "sha256": "698ccb29322723e6f52e224efc7abe30a255c71098424e0f22246799e981fbe7",
+      "git_blob": "4d8e02653be411cc13fb0e9be8b201be807cd43f",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/lake.log": {
+      "sha256": "11c4ac97393eacd08f23c21a8692d6d31feb7985205602500699bc48a73b17e1",
+      "git_blob": "23470cabf5f72418a0c60eaf4d120b3092c05c10",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/receipts.json": {
+      "sha256": "2b3d48f27b9a4cd01f02eff5280aea2abdda1497c20ac029a08ed5a3b0aaf6d8",
+      "git_blob": "4aaa0cefb11df45cdb2f6da60d47a8ab92cea492",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/runner.py": {
+      "sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+      "git_blob": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/source-snapshots.json": {
+      "sha256": "67ee272c1e960a51cd3f49e964fb8306f69636abaa8f0de98829d2c78e1c6249",
+      "git_blob": "da1d723c5a257c0dc687c3dd7b1683936f58aca3",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/FrameMetricUpdateBudget.lean.txt": {
+      "sha256": "826eedd497c2fe55bbc9bf98b6d49e181ca7223cad13d3f4a15d18753dd38cc6",
+      "git_blob": "b7f8da31ed3cfe9b576dfab8c83a3526884e560e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/OriginalMetricUpdate.lean.txt": {
+      "sha256": "a879bc648cdf13135f07ad8937f16b5b7be7b862bbac58b106ca5a8bf1fbc0ff",
+      "git_blob": "41045df7327ded29ed7a101ed0a4c5b07977bb2c",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/OriginalMetricUpdateBudget.lean.txt": {
+      "sha256": "f976d65fb9d12c0e88e1dd31df7cd4daebcd5ecb2bf0b1b0b58d9cc9a3427eb5",
+      "git_blob": "2477335b1bcd60cea6d60a7ddbb56878cfa45721",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/OriginalMetricUpdateChecks.lean.txt": {
+      "sha256": "fb20515fdf46ddc43d1d653d9ebe23b2f2b83d4dac298aac32c0e1c5cd287dbe",
+      "git_blob": "98f77934d62826f496bfc787e94c1faad2a5c670",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/lake.log": {
+      "sha256": "2ea90adb1c6cb04c0bf1c117a1888d8a7c32ad485eb3b8c477b339746023eba4",
+      "git_blob": "0c4b8222f6814af49d22e26c49d5ef8b30c4a85e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/receipts.json": {
+      "sha256": "432a8e50a1325619fae1ad241e9712606581d4247b8687d63bb9ee398a72ff0a",
+      "git_blob": "c6067985bbf4cf1828248f07635ceb9a3b1b47ee",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/runner.py": {
+      "sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+      "git_blob": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/source-snapshots.json": {
+      "sha256": "bc58561424c921244718aa82751fa44d0d6028d83d93f095b21ccc4d99475497",
+      "git_blob": "657a2a773fd6c848f170b15a5a417f3f675039d1",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/FrameMetricUpdateBudget.lean.txt": {
+      "sha256": "552fe178cd2c31e9c1124b27fcb9df1df6b7afd89de0c13d3e865123fd095021",
+      "git_blob": "d65867a1bf2063d3a639ccb26aa095fafae646b1",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/OriginalMetricUpdate.lean.txt": {
+      "sha256": "3047cb298f71758941045ab863b5d627f62cb6ddbc45800edcc02ff320abf03e",
+      "git_blob": "18cc6f284e5524ab3bbf4d5ec8975a9c3cfed0e5",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/OriginalMetricUpdateBudget.lean.txt": {
+      "sha256": "a96667ce869acc4c4378ce4d96e6a7330233d82ae71f60a2706ae3712a67f31e",
+      "git_blob": "84f8207aa4c523101d31cce9d64addab4be562a0",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/OriginalMetricUpdateChecks.lean.txt": {
+      "sha256": "32cc479d7ed9e8eda87a4b4eea8e94bd7eef926770591528b0b3a32a08ed262c",
+      "git_blob": "f7b930788937dad33193358ff3bff62e33baf5da",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-FrameMetricUpdateBudget.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdate.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdateBudget.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdateChecks.log": {
+      "sha256": "91a61d1c06fcda4bcded3de063f67d8961dbdba2911866184339521daed79714",
+      "git_blob": "f45989fc4722feb6bd67c61ce5aebb9cff310ad3",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/lake.log": {
+      "sha256": "d9222c36dbfa2b72efc18b160eaca7d682c354e3db11fa240c58824ce2d7c71f",
+      "git_blob": "081cc62b30af9558634dbc1cb2fc0cc900b53b36",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/receipts.json": {
+      "sha256": "ea47ebdd153105a05a995288e9acaef32f8d7a2b847287f102ed5bca46e9818b",
+      "git_blob": "b60e36bd9791042f2cd8d1df501fbd36ccb16639",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/runner.py": {
+      "sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+      "git_blob": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/source-snapshots.json": {
+      "sha256": "452b2e807eb5b945b46345a13a08e75030500117a5ba77716dc1c7ec1fec208e",
+      "git_blob": "77db2182cbf9e6e950d4f05ed5e9ee44b2bf4191",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/FrameMetricUpdateBudget.lean.txt": {
+      "sha256": "552fe178cd2c31e9c1124b27fcb9df1df6b7afd89de0c13d3e865123fd095021",
+      "git_blob": "d65867a1bf2063d3a639ccb26aa095fafae646b1",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdate.lean.txt": {
+      "sha256": "3047cb298f71758941045ab863b5d627f62cb6ddbc45800edcc02ff320abf03e",
+      "git_blob": "18cc6f284e5524ab3bbf4d5ec8975a9c3cfed0e5",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdateBudget.lean.txt": {
+      "sha256": "f976d65fb9d12c0e88e1dd31df7cd4daebcd5ecb2bf0b1b0b58d9cc9a3427eb5",
+      "git_blob": "2477335b1bcd60cea6d60a7ddbb56878cfa45721",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdateChecks.lean.txt": {
+      "sha256": "fb20515fdf46ddc43d1d653d9ebe23b2f2b83d4dac298aac32c0e1c5cd287dbe",
+      "git_blob": "98f77934d62826f496bfc787e94c1faad2a5c670",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-source-scan.json": {
+      "sha256": "81ef14c89f28dd8bc43ec0e96639bf2edd92a76aee6b4f047f2266bf45b3b232",
+      "git_blob": "a5a938905a20bcc5bc5bb46961c87df41d4f4c51",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/lake.log": {
+      "sha256": "4249f44945861d1de3defaf4568dd17ad4322380c352ced8dcc8a84f066706bc",
+      "git_blob": "7d50dffedb0e998f34766fa0c6bba9c35a15695b",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/receipts.json": {
+      "sha256": "648c4cc1bdee80c828df9e98d856c7b81f0eb7b8173fa46ac59555ff3d0c2f6a",
+      "git_blob": "1b7d618e3f6974235b1c38f4077d18896522ecf8",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/runner.py": {
+      "sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+      "git_blob": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/source-snapshots.json": {
+      "sha256": "a636d76f21aed7f94827cd3b3fca1e3343680549c7a91dc0c133ca585ec43d05",
+      "git_blob": "65b861927833016edb764d8bdc3ae099968a62d4",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/FrameMetricUpdateBudget.lean.txt": {
+      "sha256": "552fe178cd2c31e9c1124b27fcb9df1df6b7afd89de0c13d3e865123fd095021",
+      "git_blob": "d65867a1bf2063d3a639ccb26aa095fafae646b1",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/OriginalMetricUpdate.lean.txt": {
+      "sha256": "3047cb298f71758941045ab863b5d627f62cb6ddbc45800edcc02ff320abf03e",
+      "git_blob": "18cc6f284e5524ab3bbf4d5ec8975a9c3cfed0e5",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/OriginalMetricUpdateBudget.lean.txt": {
+      "sha256": "a96667ce869acc4c4378ce4d96e6a7330233d82ae71f60a2706ae3712a67f31e",
+      "git_blob": "84f8207aa4c523101d31cce9d64addab4be562a0",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/OriginalMetricUpdateChecks.lean.txt": {
+      "sha256": "fb20515fdf46ddc43d1d653d9ebe23b2f2b83d4dac298aac32c0e1c5cd287dbe",
+      "git_blob": "98f77934d62826f496bfc787e94c1faad2a5c670",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-FrameMetricUpdateBudget.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-OriginalMetricUpdate.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-OriginalMetricUpdateBudget.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-OriginalMetricUpdateChecks.log": {
+      "sha256": "22bd872d49d65d88d650bb787dd8cf0b7aba8a57c543b4099007fb5f07a83e59",
+      "git_blob": "64e5cfc78d63f2df7402c3771cd14b9020cbf921",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/publication-readback-eighth.json": {
+      "sha256": "884b09a77292b529e3bfc4072b4fdb8c1d191c8fead87740fffe1f94c4aa8300",
+      "git_blob": "d1a1544fdb0628bae6888eb7ddc1dc715c6d28cc",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/METRIC_EFFECT_AUDIT.md": {
+      "sha256": "414b449d3e2ee6f153e306d5ac4e946e3b3673c7f64553284bc90c66a5cba0f9",
+      "git_blob": "4971b8804c57008df25271188dc09d99fa3ae486",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/FrameMetricUpdateBudget.lean": {
+      "sha256": "552fe178cd2c31e9c1124b27fcb9df1df6b7afd89de0c13d3e865123fd095021",
+      "git_blob": "d65867a1bf2063d3a639ccb26aa095fafae646b1",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdate.lean": {
+      "sha256": "3047cb298f71758941045ab863b5d627f62cb6ddbc45800edcc02ff320abf03e",
+      "git_blob": "18cc6f284e5524ab3bbf4d5ec8975a9c3cfed0e5",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateBudget.lean": {
+      "sha256": "a96667ce869acc4c4378ce4d96e6a7330233d82ae71f60a2706ae3712a67f31e",
+      "git_blob": "84f8207aa4c523101d31cce9d64addab4be562a0",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateChecks.lean": {
+      "sha256": "32cc479d7ed9e8eda87a4b4eea8e94bd7eef926770591528b0b3a32a08ed262c",
+      "git_blob": "f7b930788937dad33193358ff3bff62e33baf5da",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/README.md": {
+      "sha256": "88a06f394fd84415c498cc9f61ce5114c77f6a452ca9dfca977c4075521bad8f",
+      "git_blob": "65d86e8528caae78a37fea145d503ce117e05b1d",
+      "status": "modified"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/METRIC_EFFECT_BUILD_REPORT.md": {
+      "sha256": "f5b6194c12ba7af7cc1171d28473824d6b626c65f3ec0e87fec859b602b5f717",
+      "git_blob": "ef1cc6081a2ef02eb623f45c04a24a239ba2f069",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/validate_metric_effect.py": {
+      "sha256": "f92e40e557d5f5ac7a2b442464d3b71375876e3d1699828238e569fbd0af709d",
+      "git_blob": "571c7cf8a8d8f5feeb74ef09b28e77a99273bc20",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/verify_metric_effect.py": {
+      "sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+      "git_blob": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "status": "added"
+    }
+  },
+  "passed": true
+}

@@ -1,0 +1,34 @@
+{
+  "queued_unix": 1796504973.8404117,
+  "base_main": "f79769193c5c463d05a70005abec69f3177dd229",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "OriginalMetricUpdate": "3047cb298f71758941045ab863b5d627f62cb6ddbc45800edcc02ff320abf03e",
+    "OriginalMetricUpdateBudget": "f976d65fb9d12c0e88e1dd31df7cd4daebcd5ecb2bf0b1b0b58d9cc9a3427eb5",
+    "FrameMetricUpdateBudget": "552fe178cd2c31e9c1124b27fcb9df1df6b7afd89de0c13d3e865123fd095021",
+    "OriginalMetricUpdateChecks": "fb20515fdf46ddc43d1d653d9ebe23b2f2b83d4dac298aac32c0e1c5cd287dbe"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.OriginalMetricUpdateChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796505310.0629826,
+      "finished_unix": 1796505344.618168,
+      "exit_code": 1,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/lake.log",
+      "log_sha256": "d9222c36dbfa2b72efc18b160eaca7d682c354e3db11fa240c58824ce2d7c71f"
+    }
+  ],
+  "scope": "MU1\u20134 same generated field in the original-metric transfer with its complete compensated budget",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+  "lock_acquired_unix": 1796505310.0625572,
+  "finished_unix": 1796505344.6200118,
+  "passed": false
+}

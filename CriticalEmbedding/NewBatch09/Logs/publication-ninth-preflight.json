@@ -1,0 +1,44 @@
+{
+  "checked_utc": "2026-12-05T21:39:27.112800+00:00",
+  "original_frozen_base": "f7259096ee141996594fd06b59638a3c67a1639f",
+  "publication_parent_expected_sha": "8baf34cc64f130b669be3ecf58c183cb5f5efed0",
+  "force": false,
+  "original_frozen_entries": 56,
+  "original_payload_sha256": "b8fea1c68a042765bae8e6d219a1b964cb0a225794d29f14e4c0d8e90f180e5e",
+  "original_payload_bytes": 1037058,
+  "original_payload_characters": 1028734,
+  "original_payload_unchanged": true,
+  "independent_audit_sha256": "f805a0db00eba3ae87cd5224a1f2b2dc3a83c55cccfcd0f102c5efd9330fc51e",
+  "latest_claims_read": 425,
+  "claims_method": "complete comment ID set difference, not maximum ID",
+  "last_claims_read_ids": [
+    7445819887,
+    7445820091,
+    7445840424,
+    7445852715
+  ],
+  "foreign_changes": 76,
+  "existing_Lean_changes": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/Checks.lean",
+      "status": "modified",
+      "sha": "b987f9e8f5dda7716ecb8cbb6b36cc45dd276db3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean",
+      "status": "modified",
+      "sha": "0485b268a6d46205f3b0310fdb84311d46b9060a"
+    }
+  ],
+  "unchanged_actual_project_import_closure": 81,
+  "foreign_dependency_intersection": [],
+  "own_or_root_or_lake_or_pin_changes": [],
+  "cumulative_verified": {
+    "lean_sources": 70,
+    "distinct_public": 198,
+    "axiom_queries": 237,
+    "reused_queries": 39
+  },
+  "history_cross_included": "preimplementation plan only; sources and runtime excluded",
+  "preflight_only_not_publication_receipt": true
+}

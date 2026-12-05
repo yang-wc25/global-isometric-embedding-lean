@@ -1,0 +1,136 @@
+{
+  "scope": "MU1\u20134",
+  "base_main": "51681b9c78719bddd0a582f88438f776152a0541",
+  "success": {
+    "receipt_sha256": "432a8e50a1325619fae1ad241e9712606581d4247b8687d63bb9ee398a72ff0a",
+    "runner_sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+    "snapshot_manifest_sha256": "bc58561424c921244718aa82751fa44d0d6028d83d93f095b21ccc4d99475497",
+    "processes": {
+      "lake": {
+        "sha256": "2ea90adb1c6cb04c0bf1c117a1888d8a7c32ad485eb3b8c477b339746023eba4",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 11.13
+      },
+      "strict-OriginalMetricUpdate": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 14.45
+      },
+      "strict-OriginalMetricUpdateBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 7.39
+      },
+      "strict-FrameMetricUpdateBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 6.87
+      },
+      "strict-OriginalMetricUpdateChecks": {
+        "sha256": "91a61d1c06fcda4bcded3de063f67d8961dbdba2911866184339521daed79714",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.64
+      }
+    }
+  },
+  "passed": true,
+  "failed_attempts": [
+    {
+      "receipt_sha256": "2b3d48f27b9a4cd01f02eff5280aea2abdda1497c20ac029a08ed5a3b0aaf6d8",
+      "runner_sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+      "snapshot_manifest_sha256": "67ee272c1e960a51cd3f49e964fb8306f69636abaa8f0de98829d2c78e1c6249",
+      "processes": {
+        "lake": {
+          "sha256": "11c4ac97393eacd08f23c21a8692d6d31feb7985205602500699bc48a73b17e1",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 55.85
+        }
+      }
+    },
+    {
+      "receipt_sha256": "ea47ebdd153105a05a995288e9acaef32f8d7a2b847287f102ed5bca46e9818b",
+      "runner_sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+      "snapshot_manifest_sha256": "452b2e807eb5b945b46345a13a08e75030500117a5ba77716dc1c7ec1fec208e",
+      "processes": {
+        "lake": {
+          "sha256": "d9222c36dbfa2b72efc18b160eaca7d682c354e3db11fa240c58824ce2d7c71f",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 34.56
+        }
+      }
+    },
+    {
+      "receipt_sha256": "648c4cc1bdee80c828df9e98d856c7b81f0eb7b8173fa46ac59555ff3d0c2f6a",
+      "runner_sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+      "snapshot_manifest_sha256": "a636d76f21aed7f94827cd3b3fca1e3343680549c7a91dc0c133ca585ec43d05",
+      "processes": {
+        "lake": {
+          "sha256": "4249f44945861d1de3defaf4568dd17ad4322380c352ced8dcc8a84f066706bc",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 43.44
+        },
+        "strict-OriginalMetricUpdate": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 9.04
+        },
+        "strict-OriginalMetricUpdateBudget": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 6.46
+        },
+        "strict-FrameMetricUpdateBudget": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 0,
+          "source_unchanged": true,
+          "seconds": 6.89
+        },
+        "strict-OriginalMetricUpdateChecks": {
+          "sha256": "22bd872d49d65d88d650bb787dd8cf0b7aba8a57c543b4099007fb5f07a83e59",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 5.33
+        }
+      }
+    }
+  ],
+  "source_sha256": {
+    "OriginalMetricUpdate": "3047cb298f71758941045ab863b5d627f62cb6ddbc45800edcc02ff320abf03e",
+    "OriginalMetricUpdateBudget": "a96667ce869acc4c4378ce4d96e6a7330233d82ae71f60a2706ae3712a67f31e",
+    "FrameMetricUpdateBudget": "552fe178cd2c31e9c1124b27fcb9df1df6b7afd89de0c13d3e865123fd095021",
+    "OriginalMetricUpdateChecks": "32cc479d7ed9e8eda87a4b4eea8e94bd7eef926770591528b0b3a32a08ed262c"
+  },
+  "changed_across_retries": [
+    [
+      "OriginalMetricUpdate",
+      "FrameMetricUpdateBudget"
+    ],
+    [
+      "OriginalMetricUpdateBudget"
+    ],
+    [
+      "OriginalMetricUpdateChecks"
+    ]
+  ],
+  "public_producers": 3,
+  "public_regressions": 0,
+  "anonymous_regressions": 1,
+  "lake_jobs": 3926,
+  "query_count": 6,
+  "every_query_reports_all_three": true,
+  "reused": [
+    "CriticalEmbedding.Convergence.chartHistoryTensor",
+    "CriticalEmbedding.Correction.Phase1.normalized_actual_metric_transfer",
+    "CriticalEmbedding.NewBatch09.velocity_selfGram_jetBudget"
+  ]
+}

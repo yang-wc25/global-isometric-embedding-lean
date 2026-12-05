@@ -1,0 +1,118 @@
+{
+  "queued_unix": 1796505844.2859368,
+  "base_main": "51681b9c78719bddd0a582f88438f776152a0541",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "OriginalMetricUpdate": "3047cb298f71758941045ab863b5d627f62cb6ddbc45800edcc02ff320abf03e",
+    "OriginalMetricUpdateBudget": "a96667ce869acc4c4378ce4d96e6a7330233d82ae71f60a2706ae3712a67f31e",
+    "FrameMetricUpdateBudget": "552fe178cd2c31e9c1124b27fcb9df1df6b7afd89de0c13d3e865123fd095021",
+    "OriginalMetricUpdateChecks": "32cc479d7ed9e8eda87a4b4eea8e94bd7eef926770591528b0b3a32a08ed262c"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.OriginalMetricUpdateChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796505875.2835586,
+      "finished_unix": 1796505886.4177592,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/lake.log",
+      "log_sha256": "2ea90adb1c6cb04c0bf1c117a1888d8a7c32ad485eb3b8c477b339746023eba4"
+    },
+    {
+      "name": "strict-OriginalMetricUpdate",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdate.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdate.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdate.lean"
+      ],
+      "started_unix": 1796505895.4374547,
+      "finished_unix": 1796505909.8828442,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdate.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-OriginalMetricUpdateBudget",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateBudget.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateBudget.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateBudget.lean"
+      ],
+      "started_unix": 1796505909.8900352,
+      "finished_unix": 1796505917.2753453,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdateBudget.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-FrameMetricUpdateBudget",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameMetricUpdateBudget.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FrameMetricUpdateBudget.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/FrameMetricUpdateBudget.lean"
+      ],
+      "started_unix": 1796505917.2761104,
+      "finished_unix": 1796505924.1482062,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-FrameMetricUpdateBudget.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-OriginalMetricUpdateChecks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateChecks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateChecks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateChecks.lean"
+      ],
+      "started_unix": 1796505924.1500056,
+      "finished_unix": 1796505928.7897468,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdateChecks.log",
+      "log_sha256": "91a61d1c06fcda4bcded3de063f67d8961dbdba2911866184339521daed79714"
+    }
+  ],
+  "scope": "MU1\u20134 same generated field in the original-metric transfer with its complete compensated budget",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+  "lock_acquired_unix": 1796505875.2731776,
+  "finished_unix": 1796505928.7903416,
+  "passed": true
+}

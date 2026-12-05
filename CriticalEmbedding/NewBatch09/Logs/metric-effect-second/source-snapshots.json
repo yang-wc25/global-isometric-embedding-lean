@@ -1,0 +1,30 @@
+{
+  "scope": "MU1\u20134",
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdate.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdate.lean.txt",
+      "sha256": "3047cb298f71758941045ab863b5d627f62cb6ddbc45800edcc02ff320abf03e"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateBudget.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdateBudget.lean.txt",
+      "sha256": "f976d65fb9d12c0e88e1dd31df7cd4daebcd5ecb2bf0b1b0b58d9cc9a3427eb5"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/FrameMetricUpdateBudget.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/FrameMetricUpdateBudget.lean.txt",
+      "sha256": "552fe178cd2c31e9c1124b27fcb9df1df6b7afd89de0c13d3e865123fd095021"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdateChecks.lean.txt",
+      "sha256": "fb20515fdf46ddc43d1d653d9ebe23b2f2b83d4dac298aac32c0e1c5cd287dbe"
+    }
+  ],
+  "runner": {
+    "source": "CriticalEmbedding/NewBatch09/Verification/verify_metric_effect.py",
+    "snapshot": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/runner.py",
+    "sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150"
+  }
+}

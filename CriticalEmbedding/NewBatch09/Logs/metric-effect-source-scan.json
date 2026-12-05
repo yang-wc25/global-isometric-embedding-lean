@@ -1,0 +1,141 @@
+{
+  "scope": "MU1\u20134",
+  "base_main": "51681b9c78719bddd0a582f88438f776152a0541",
+  "success": {
+    "receipt_sha256": "432a8e50a1325619fae1ad241e9712606581d4247b8687d63bb9ee398a72ff0a",
+    "runner_sha256": "4796a83fb3b9a3ded289ec65dcb265ab4fdfe35fa0ee01f473a24aedb6bcb150",
+    "snapshot_manifest_sha256": "bc58561424c921244718aa82751fa44d0d6028d83d93f095b21ccc4d99475497",
+    "processes": {
+      "lake": {
+        "sha256": "2ea90adb1c6cb04c0bf1c117a1888d8a7c32ad485eb3b8c477b339746023eba4",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 11.13
+      },
+      "strict-OriginalMetricUpdate": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 14.45
+      },
+      "strict-OriginalMetricUpdateBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 7.39
+      },
+      "strict-FrameMetricUpdateBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 6.87
+      },
+      "strict-OriginalMetricUpdateChecks": {
+        "sha256": "91a61d1c06fcda4bcded3de063f67d8961dbdba2911866184339521daed79714",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.64
+      }
+    }
+  },
+  "passed": true,
+  "anonymous_regressions": 1,
+  "sources": {
+    "OriginalMetricUpdate": {
+      "sha256": "3047cb298f71758941045ab863b5d627f62cb6ddbc45800edcc02ff320abf03e",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImage_originalResidual_update_eq"
+      ],
+      "forbidden": []
+    },
+    "OriginalMetricUpdateBudget": {
+      "sha256": "a96667ce869acc4c4378ce4d96e6a7330233d82ae71f60a2706ae3712a67f31e",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImage_originalResidual_update_jetBudget"
+      ],
+      "forbidden": []
+    },
+    "FrameMetricUpdateBudget": {
+      "sha256": "552fe178cd2c31e9c1124b27fcb9df1df6b7afd89de0c13d3e865123fd095021",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImage_frame_originalResidual_update_jetBudget"
+      ],
+      "forbidden": []
+    },
+    "OriginalMetricUpdateChecks": {
+      "sha256": "32cc479d7ed9e8eda87a4b4eea8e94bd7eef926770591528b0b3a32a08ed262c",
+      "public": [],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.inImage_originalResidual_update_eq",
+    "CriticalEmbedding.NewBatch09.inImage_originalResidual_update_jetBudget",
+    "CriticalEmbedding.NewBatch09.inImage_frame_originalResidual_update_jetBudget"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 41,
+      "name": "CriticalEmbedding.Correction.Phase1.normalized_actual_metric_transfer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 42,
+      "name": "CriticalEmbedding.Convergence.chartHistoryTensor",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 43,
+      "name": "CriticalEmbedding.NewBatch09.velocity_selfGram_jetBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 44,
+      "name": "CriticalEmbedding.NewBatch09.inImage_originalResidual_update_eq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 45,
+      "name": "CriticalEmbedding.NewBatch09.inImage_originalResidual_update_jetBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 46,
+      "name": "CriticalEmbedding.NewBatch09.inImage_frame_originalResidual_update_jetBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 3,
+  "query_count": 6,
+  "reused": [
+    "CriticalEmbedding.Convergence.chartHistoryTensor",
+    "CriticalEmbedding.Correction.Phase1.normalized_actual_metric_transfer",
+    "CriticalEmbedding.NewBatch09.velocity_selfGram_jetBudget"
+  ],
+  "lake_jobs": 3926,
+  "every_query_reports_all_three": true
+}

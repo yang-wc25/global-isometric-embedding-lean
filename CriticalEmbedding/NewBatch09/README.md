@@ -392,18 +392,55 @@ Across eight packages there are 66 Lean sources, 195 distinct public
 definitions/theorems and 231 archived axiom-query occurrences, including
 36 queries of reused declarations. These are package verification counts.
 
-## Registered actual-metric continuation
+## Verified actual original-metric effect
 
 `METRIC_EFFECT_PLAN.md` (7445325195) fixes MU1–4 before implementation.
-It substitutes the same canonical displacement into the original
+The ninth package adds four verified sources and three public theorems.
+They substitute the same canonical displacement into the original
 `normalized_actual_metric_transfer` and the actual `chartHistoryTensor` of
-the independently specified g. The full compensated residual retains the
-historical cross term. Its proposed budget is obtained from PB's full Gram
-price, and the frame consumer produces its position table internally from
-the original geometric floor and four real input tables. This concerns the
-actual Euclidean material domain; it does not construct the global manifold
-update. MU sources, audit and runtime evidence are excluded from the eighth
-verified package; only the preimplementation graph is included.
+the independently specified g. For the same F, Fbar and Werr with
+`F-Fbar=mu*Werr`, the full divided residual change minus W plus the true
+history cross equals minus the complete self-Gram of DN. This is an equality
+of actual tensor-valued functions, with both ordered slots and mu nonzero.
+The already divided residual has no second mu-squared factor.
+
+The compensated budget is PB's full Gram price `2^J * (P/delta)^2`.
+The frame consumer produces P internally from the genuine full-form floor
+and the actual frame, strength, row and forcing tables through J+1, using
+the explicit sqrt(n) entry prices. No coefficient, entry-class or output
+error table is added as a premise. This concerns the actual Euclidean
+material domain with exactly criticalDim n ambient coordinates; it does
+not construct the global manifold update.
+
+The fourth actual MU batch passed Lake (3926 jobs in 11.13 seconds) and
+four fresh strict Lean processes. Three complete producer types and six
+distinct axiom queries were independently matched to the original logs;
+every query reports exactly the standard three axioms. An anonymous test
+uses realized critical-dimensional velocities with nonzero history and
+mu=2, detecting both a missing history term and an extra normalization
+factor. All four source and runner snapshots from the first three failed
+attempts remain archived. The third completed Lake and all producers, but
+its strict regression rejected three unused simp arguments; only those
+arguments changed before the fourth whole gate passed. The independent
+validator and its root repeat passed. See `METRIC_EFFECT_AUDIT.md` and
+`Verification/METRIC_EFFECT_BUILD_REPORT.md` for commands and full evidence.
+
+Across nine packages there are 70 Lean sources, 198 distinct public
+definitions/theorems and 237 archived axiom-query occurrences, including
+39 queries of reused declarations. These are package verification counts.
+
+## Registered full history-cross continuation
+
+`HISTORY_CROSS_PLAN.md` (7445550190) fixes HC1–4 before implementation.
+The proposed full operator budget pays the real history velocity only on
+the closed support of the forcing. Support of the same displacement and
+all derivative-support inclusions extend the actual mixed tensor's paid
+table to the whole material domain. The two consumers retain both orders
+of the historical cross and estimate the uncompensated original-residual
+change by `2^J * ((P/delta)^2 + 2*H*(P/delta))`. The frame consumer produces
+P internally. Actual production of H from the same chart smoothing is a
+further edge. HC source, audit and runtime evidence are excluded from the
+ninth verified package; only its preimplementation graph is included.
 
 Actual geometric image membership, common positive reserves and frame/shape
 tables remain upstream inputs. Global localization and means, Q04 joint
