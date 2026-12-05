@@ -1,0 +1,206 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/TangentStableCompatibility.olean', 'CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean']
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:29:15: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (twoNormalProjection (a y) (b y)).comp
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:42:7: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:50:5: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:56:27: error: elaboration function for `_private.CriticalEmbedding.NewBatch10.TangentStableCompatibility.0.CriticalEmbedding.NewBatch10.termProjectedTangent` has not been implemented
+  projectedTangent
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:58:2: error: Tactic `constructor` failed: no applicable constructor found
+
+N r : ℕ
+M : Type u_1
+inst✝ : TopologicalSpace M
+a b : M → E N
+x : M
+ha : ‖a x‖ = 1
+hb : ‖b x‖ = 1
+hab : inner ℝ (a x) (b x) = 0
+hspan : Submodule.span ℝ {sorry, sorry} = Submodule.span ℝ {a x, b x}
+y : E r
+⊢ y ∈ sorry ↔ sorry = 0
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:77:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace (E n × F) fun x => TangentSpace 𝓘(ℝ, E n) x × U x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:82:66: error: elaboration function for `_private.CriticalEmbedding.NewBatch10.TangentStableCompatibility.0.CriticalEmbedding.NewBatch10.termProjectedTangent` has not been implemented
+  projectedTangent
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:79:22: error(lean.invalidField): Invalid field notation: Type of
+  z
+is not known; cannot resolve field `proj`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AffineMap.proj`
+  • `ContinuousLinearMap.proj`
+  • `DirectedOn.proj`
+  • `EuclideanSpace.proj`
+  • `FiberBundleCore.proj`
+  • `LinearMap.proj`
+  • `PiLp.proj`
+  • `QuadraticMap.proj`
+  • `VectorBundleCore.proj`
+  • `Asymptotics.IsBigOTVS.proj`
+  • `Asymptotics.IsLittleOTVS.proj`
+  • `TotalSpace.proj`
+  • `Lean.Expr.proj`
+  • `Lean.HeadIndex.proj`
+  • `Tuple.graph.proj`
+  • `Lean.IR.Expr.proj`
+  • `Lean.Meta.Config.proj`
+  • `Lean.Meta.PProdN.proj`
+  • `Lean.Parser.Term.proj`
+  • `Lean.Compiler.LCNF.LetValue.proj`
+  • `Lean.Meta.DSimp.Config.proj`
+  • `Lean.Meta.DiscrTree.Key.proj`
+  • `Lean.Meta.LazyDiscrTree.Key.proj`
+  • `Lean.Meta.RefinedDiscrTree.Key.proj`
+  • `Lean.Meta.Simp.Config.proj`
+  • `Lean.Parser.Sym.DSimp.proj`
+  • `Lean.Compiler.LCNF.UnreachableBranches.Value.proj`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:79:43: error(lean.invalidField): Invalid field notation: Type of
+  z
+is not known; cannot resolve field `proj`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AffineMap.proj`
+  • `ContinuousLinearMap.proj`
+  • `DirectedOn.proj`
+  • `EuclideanSpace.proj`
+  • `FiberBundleCore.proj`
+  • `LinearMap.proj`
+  • `PiLp.proj`
+  • `QuadraticMap.proj`
+  • `VectorBundleCore.proj`
+  • `Asymptotics.IsBigOTVS.proj`
+  • `Asymptotics.IsLittleOTVS.proj`
+  • `TotalSpace.proj`
+  • `Lean.Expr.proj`
+  • `Lean.HeadIndex.proj`
+  • `Tuple.graph.proj`
+  • `Lean.IR.Expr.proj`
+  • `Lean.Meta.Config.proj`
+  • `Lean.Meta.PProdN.proj`
+  • `Lean.Parser.Term.proj`
+  • `Lean.Compiler.LCNF.LetValue.proj`
+  • `Lean.Meta.DSimp.Config.proj`
+  • `Lean.Meta.DiscrTree.Key.proj`
+  • `Lean.Meta.LazyDiscrTree.Key.proj`
+  • `Lean.Meta.RefinedDiscrTree.Key.proj`
+  • `Lean.Meta.Simp.Config.proj`
+  • `Lean.Parser.Sym.DSimp.proj`
+  • `Lean.Compiler.LCNF.UnreachableBranches.Value.proj`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:80:30: error(lean.invalidField): Invalid field notation: Type of
+  z
+is not known; cannot resolve field `proj`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AffineMap.proj`
+  • `ContinuousLinearMap.proj`
+  • `DirectedOn.proj`
+  • `EuclideanSpace.proj`
+  • `FiberBundleCore.proj`
+  • `LinearMap.proj`
+  • `PiLp.proj`
+  • `QuadraticMap.proj`
+  • `VectorBundleCore.proj`
+  • `Asymptotics.IsBigOTVS.proj`
+  • `Asymptotics.IsLittleOTVS.proj`
+  • `TotalSpace.proj`
+  • `Lean.Expr.proj`
+  • `Lean.HeadIndex.proj`
+  • `Tuple.graph.proj`
+  • `Lean.IR.Expr.proj`
+  • `Lean.Meta.Config.proj`
+  • `Lean.Meta.PProdN.proj`
+  • `Lean.Parser.Term.proj`
+  • `Lean.Compiler.LCNF.LetValue.proj`
+  • `Lean.Meta.DSimp.Config.proj`
+  • `Lean.Meta.DiscrTree.Key.proj`
+  • `Lean.Meta.LazyDiscrTree.Key.proj`
+  • `Lean.Meta.RefinedDiscrTree.Key.proj`
+  • `Lean.Meta.Simp.Config.proj`
+  • `Lean.Parser.Sym.DSimp.proj`
+  • `Lean.Compiler.LCNF.UnreachableBranches.Value.proj`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:80:41: error(lean.invalidField): Invalid field notation: Type of
+  z
+is not known; cannot resolve field `proj`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AffineMap.proj`
+  • `ContinuousLinearMap.proj`
+  • `DirectedOn.proj`
+  • `EuclideanSpace.proj`
+  • `FiberBundleCore.proj`
+  • `LinearMap.proj`
+  • `PiLp.proj`
+  • `QuadraticMap.proj`
+  • `VectorBundleCore.proj`
+  • `Asymptotics.IsBigOTVS.proj`
+  • `Asymptotics.IsLittleOTVS.proj`
+  • `TotalSpace.proj`
+  • `Lean.Expr.proj`
+  • `Lean.HeadIndex.proj`
+  • `Tuple.graph.proj`
+  • `Lean.IR.Expr.proj`
+  • `Lean.Meta.Config.proj`
+  • `Lean.Meta.PProdN.proj`
+  • `Lean.Parser.Term.proj`
+  • `Lean.Compiler.LCNF.LetValue.proj`
+  • `Lean.Meta.DSimp.Config.proj`
+  • `Lean.Meta.DiscrTree.Key.proj`
+  • `Lean.Meta.LazyDiscrTree.Key.proj`
+  • `Lean.Meta.RefinedDiscrTree.Key.proj`
+  • `Lean.Meta.Simp.Config.proj`
+  • `Lean.Parser.Sym.DSimp.proj`
+  • `Lean.Compiler.LCNF.UnreachableBranches.Value.proj`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:80:52: error(lean.invalidField): Invalid field notation: Type of
+  z
+is not known; cannot resolve field `proj`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AffineMap.proj`
+  • `ContinuousLinearMap.proj`
+  • `DirectedOn.proj`
+  • `EuclideanSpace.proj`
+  • `FiberBundleCore.proj`
+  • `LinearMap.proj`
+  • `PiLp.proj`
+  • `QuadraticMap.proj`
+  • `VectorBundleCore.proj`
+  • `Asymptotics.IsBigOTVS.proj`
+  • `Asymptotics.IsLittleOTVS.proj`
+  • `TotalSpace.proj`
+  • `Lean.Expr.proj`
+  • `Lean.HeadIndex.proj`
+  • `Tuple.graph.proj`
+  • `Lean.IR.Expr.proj`
+  • `Lean.Meta.Config.proj`
+  • `Lean.Meta.PProdN.proj`
+  • `Lean.Parser.Term.proj`
+  • `Lean.Compiler.LCNF.LetValue.proj`
+  • `Lean.Meta.DSimp.Config.proj`
+  • `Lean.Meta.DiscrTree.Key.proj`
+  • `Lean.Meta.LazyDiscrTree.Key.proj`
+  • `Lean.Meta.RefinedDiscrTree.Key.proj`
+  • `Lean.Meta.Simp.Config.proj`
+  • `Lean.Parser.Sym.DSimp.proj`
+  • `Lean.Compiler.LCNF.UnreachableBranches.Value.proj`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:83:28: error(lean.unknownIdentifier): Unknown identifier `F`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:129:8: error(lean.unknownIdentifier): Unknown identifier `stableTrivialization_tangent_apply`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:135:10: error(lean.unknownIdentifier): Unknown identifier `mem_tangentAnalysis_range_iff_aux_eq_zero`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:138:14: error(lean.unknownIdentifier): Unknown constant `tangentAnalysis_eq_cancelledStable_comp_inl`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:139:14: error(lean.unknownIdentifier): Unknown constant `cancelledStable_symm_tangentAnalysis`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:140:14: error(lean.unknownIdentifier): Unknown constant `mem_tangentAnalysis_range_iff_aux_eq_zero`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:141:14: error(lean.unknownIdentifier): Unknown constant `stableTrivialization_tangent_apply`
+'CriticalEmbedding.NewBatch10.exists_critical_stable_trivialization_with_tangent_restriction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

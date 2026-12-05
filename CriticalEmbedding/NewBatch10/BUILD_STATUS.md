@@ -7,7 +7,12 @@ The subsequent T5e/T7e/T7f package has its separate command-by-command status in
 now all have standard-only axiom closures. Strict source elaboration and the
 explicit 3222-job integration build passed. Twelve tangent/inverse declarations
 are already published in `7181940ad1f671f73dd4bacb3622b8fb40455a5b`; the other
-twelve concern the generic total-space construction and whole-bundle cancellation.
+twelve concern the generic total-space construction and whole-bundle cancellation,
+published in `a2126358e256146e65a78694361cb055e4707511` with 29/29 complete file
+readbacks. T7g is a separate five-declaration package: its third verification
+round passed strict elaboration and the explicit 3218-job Lake build, with all
+five actual axiom closures exactly the standard three. The original core and
+extension receipts keep their original 46 and 24 scopes.
 These results do not change the 46-declaration scope of the original core receipt.
 
 ## Verified core
@@ -95,7 +100,9 @@ Current open boundaries are explicit:
    than the tangent injection at line 174. The whole-bundle consumer now has a
    verified smooth inverse and explicit full-fiber formulas, conditional on the
    original full smooth stable input. T7g additionally ties both lines to one
-   choice of coordinates; its five declarations are still under separate verification.
+   choice of coordinates; its five declarations passed separate verification in
+   `verification/restriction-2026-12-05/round-3`. The two failed rounds remain
+   archived and are not proof evidence. See `TANGENT_COMPATIBILITY_RELEASE.md`.
 4. B02's published h-principle adapter now proves the formal-injection-to-immersion
    implication and supplies the original strictly short seed. The paper's finite
    corrugation proof is still a separate Reference route. The initial formal input,

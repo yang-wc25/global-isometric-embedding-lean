@@ -1,0 +1,16 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/TangentStableCompatibility.olean', 'CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean']
+'CriticalEmbedding.NewBatch10.tangentAnalysis_eq_cancelledStable_comp_inl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.cancelledStable_symm_tangentAnalysis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.mem_tangentAnalysis_range_iff_aux_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.stableTrivialization_tangent_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.exists_critical_stable_trivialization_with_tangent_restriction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

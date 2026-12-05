@@ -1,0 +1,187 @@
+{
+  "commit": "a2126358e256146e65a78694361cb055e4707511",
+  "parent": "6956dcbb70a8aac73a281b83a940c283be57aab1",
+  "tree": "42f1cc2441591970891790bc0e95527f658d65b6",
+  "expected_sha": "6956dcbb70a8aac73a281b83a940c283be57aab1",
+  "force": false,
+  "reference_update_success": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean",
+      "sha": "086cda2ea35ea328a0d330cf3adc8254eb95e12c",
+      "size": 4457,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean",
+      "sha": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "size": 9218,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/ExtensionChecks.lean",
+      "sha": "996b27c0b64877c43a6d4bec81f7dd0df2090d8f",
+      "size": 1790,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "sha": "5fdcaa753b4c78d8c3ba803c135f71b95a5ff619",
+      "size": 8950,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "sha": "bfb8a2eb63269639299a2d5cd0d820d4998c9f54",
+      "size": 6717,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/TANGENT_RELEASE.md",
+      "sha": "36ea5b74c03250ab0d6dd5dd34f7cd8d5d1d44e8",
+      "size": 5567,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/EXTENSION_STATUS.md",
+      "sha": "879171173b3294b5f574b1fa98ed3060728a4822",
+      "size": 4312,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/ExtensionAudit.md",
+      "sha": "970c28cda555f30a123ab06e75d78e3240acf728",
+      "size": 14224,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/ProposedStableBridge.md",
+      "sha": "032955ce0c5768a5d408fb8ad8c083ec9bef8c5b",
+      "size": 6332,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/FullBundleTrivializationPlan.md",
+      "sha": "a4043df2abd47eab325f3d0aede18687ca7951a8",
+      "size": 7827,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SeedConsumerPlan.md",
+      "sha": "b38dd85cf48352ec3f5a3dca62523876962276e7",
+      "size": 7868,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/TangentCompatibilityPlan.md",
+      "sha": "c5bd770711c81b66637e933b63d06663f1530a86",
+      "size": 5295,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/EndpointQuantifierReview.md",
+      "sha": "74f9b0fe329a854c9506bef1707993448a2f6e31",
+      "size": 5911,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verify_extensions.py",
+      "sha": "a456a3e0afdf6eeea3f7a66b87c4708c15fe07aa",
+      "size": 5807,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extension-declaration-index.json",
+      "sha": "207dd55f78b42a83a967771884e8551a1a7190bb",
+      "size": 24857,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/tangent-publication-readback.json",
+      "sha": "b47a7a322079d5dc91c0d94e6621425cb465c0de",
+      "size": 4355,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-3c0.json",
+      "sha": "67318be2448fe8b52fca7743b804b0608481f720",
+      "size": 16152,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/tangent-rebase-3e8.json",
+      "sha": "e731449ac702e199b354e0d4824c1fff5e0c8c2a",
+      "size": 2626,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-2/SmoothBundleTrivialization-strict.log",
+      "sha": "00aa5502579f9a2ef694a02f40dd08e520ff482e",
+      "size": 597,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-2/StableBundleCancellation-strict.log",
+      "sha": "e3986089c402f0f9a626877dac503e247fc3b23d",
+      "size": 8730,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-2/receipt.json",
+      "sha": "7191a916dc5f3dbb7c3068c9f700e6d8f54162ef",
+      "size": 5251,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-3/StableBundleCancellation-strict.log",
+      "sha": "b4f7b0e6d3d0af4d22d560e91d3a6a66f82e4f45",
+      "size": 1877,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-3/receipt.json",
+      "sha": "ef86b1b167ec93ba9cc23e524b796ff0de75ed86",
+      "size": 4736,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-4/StableBundleCancellation-strict.log",
+      "sha": "ff6b5a91e0cb1dbc1cfbbb85b7154fe2a41afc3e",
+      "size": 1821,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-4/receipt.json",
+      "sha": "ebac6ae06d15d2135e1ec8f8af1fb8b9d3a8ccaf",
+      "size": 4736,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-5/ExtensionChecks-strict.log",
+      "sha": "fa4387fe0d780095153306722bb9b44cf94a6631",
+      "size": 6965,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-5/StableBundleCancellation-strict.log",
+      "sha": "511db30256e5011da9ba5d8f21b273d5abae2764",
+      "size": 1348,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-5/lake-build.log",
+      "sha": "e3e10659f920890f25fdf473c8d03f63d8bf4460",
+      "size": 63049,
+      "full_text_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-5/receipt.json",
+      "sha": "662738f885dcbcec433f942db3a3ced508fce878",
+      "size": 9221,
+      "full_text_equal": true
+    }
+  ],
+  "changed_files": 29,
+  "protected_paths_unchanged": true,
+  "scope": "12 additional generic/whole-bundle declarations; 24 verified extension declarations in aggregate. The five T7g declarations are excluded."
+}

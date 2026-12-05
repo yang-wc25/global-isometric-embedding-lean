@@ -1,0 +1,165 @@
+{
+  "queued_at": "2026-12-05T18:12:06.422712+00:00",
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/TangentStableCompatibility.olean",
+        "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean"
+      ],
+      "started_at": "2026-12-05T18:17:54.092713+00:00",
+      "log": "restriction-strict.log",
+      "exit_code": 1,
+      "finished_at": "2026-12-05T18:18:38.191944+00:00"
+    }
+  ],
+  "input_hashes": {
+    "CriticalEmbedding/Foundations/Phase1/BundleHomOperations.lean": {
+      "git_blob_sha1": "06da10951982e7ff2da758e7a4a885805b2dc170",
+      "sha256": "329a20e1f1adb57a6345eedbc67d3ad950a87bbfc585ec8525d625033b9fab8c"
+    },
+    "CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean": {
+      "git_blob_sha1": "0df709a7a4eafd556bd3be4495e5b9c7820b1122",
+      "sha256": "70957656673fb4bd38f4479161ad5177614f245be90c37d60b48f5c5392adce3"
+    },
+    "CriticalEmbedding/Foundations/Phase1/StressBundleCore.lean": {
+      "git_blob_sha1": "99d1246f33a880fc60ba132815137b67f0d37ba5",
+      "sha256": "750b1f5f1d4af2a265fefd2cfff4d2f99646767bf0c902c22faa6b8d9135fd0d"
+    },
+    "CriticalEmbedding/Foundations/Phase1/StressMetric.lean": {
+      "git_blob_sha1": "d8fdd18890d0381fc4a3fd78653589f21ecd34f5",
+      "sha256": "f7a44c1aac2036a6cab46eed7fd2aee5d81b05cfc1867a89f932e7c78e6c40ff"
+    },
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding/Installation/PulsePrimitive.lean": {
+      "git_blob_sha1": "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6",
+      "sha256": "6844bd9bdfca8bec018779bacc974485d6e2e46ec4ac6fd0ed2bb6bd0ec4c694"
+    },
+    "CriticalEmbedding/Installation/PulseRotation.lean": {
+      "git_blob_sha1": "06960f75d3ec5a9b066a0bdc1aea4062e27f96d9",
+      "sha256": "ba0635417e6856d8a4eab51f954519436e0d53acd0449359583d5a78fc6016fa"
+    },
+    "CriticalEmbedding/Installation/PulseWindowAcceleration.lean": {
+      "git_blob_sha1": "17351a4b468225ef10b1841b366aa1c580bb6aa4",
+      "sha256": "a3fda9cc4050fd13709b691e4d4fcaedc2daac16f79bc7b96f1822528dfe6e77"
+    },
+    "CriticalEmbedding/Installation/PulseWindowReserve.lean": {
+      "git_blob_sha1": "69567f8baed516e6e2fb717ab35be70148c4f66d",
+      "sha256": "49a6e50065cba09be8462ddfbf6a506b968458dc4d9b66383692109ac9a828e4"
+    },
+    "CriticalEmbedding/Installation/PulseWindows.lean": {
+      "git_blob_sha1": "f367f417869a19e34a6f4e27afdb49b935a1e060",
+      "sha256": "577c28d2f5c85c0d99b3b9cc4090c7e08c919716c767d0ea67b32b71c4201f9f"
+    },
+    "CriticalEmbedding/NewBatch02/HyperplaneFrame.lean": {
+      "git_blob_sha1": "b5b5debac6911ae7e2e16b32584a3cddca3ec8c9",
+      "sha256": "9378e6bd42774eadf51e5ffd7a1722d958e9c7f8080cf4a067155553d3b99136"
+    },
+    "CriticalEmbedding/NewBatch02/OmittedDirections.lean": {
+      "git_blob_sha1": "30f60df1fd2c268ba6db1efcfb7e791e74057343",
+      "sha256": "0b0f5aef54d9d21bde21d6f6cdf36a1ce610388961365cb7bfe88bb46a2599f2"
+    },
+    "CriticalEmbedding/NewBatch02/SmoothHyperplane.lean": {
+      "git_blob_sha1": "c2268275d1b85d1b8ee6b0c6b8e92ddef89d9749",
+      "sha256": "d2c95546bc640bb0499c682ff1dc254b796d6f3df7ea2c8ddb5006bfabe6d589"
+    },
+    "CriticalEmbedding/NewBatch02/TangentCancellation.lean": {
+      "git_blob_sha1": "3b6a86b4380f11dbfe5eac865f5ad56f0fbffed1",
+      "sha256": "397d5297074b76c4e8848eda4e6d2e5241aa40105db85caa5d59e14be70f0712"
+    },
+    "CriticalEmbedding/NewBatch02/TwoColumnCancellation.lean": {
+      "git_blob_sha1": "9d4cfc35ff3ae3bbd887ed5301e9021db56f1361",
+      "sha256": "260afb16e20eb5cd96ba1d78091e9281a6afb0d295d5faac000c697862096caf"
+    },
+    "CriticalEmbedding/NewBatch10/ObliqueTangentProjection.lean": {
+      "git_blob_sha1": "2ea25ee2ab3462fe19e5cdacd8fd5717af4bd015",
+      "sha256": "a4ef9de10fb432e9aae5b1dfe821c3de281cc853b9055b37c0b1f9fdcb075450"
+    },
+    "CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean": {
+      "git_blob_sha1": "086cda2ea35ea328a0d330cf3adc8254eb95e12c",
+      "sha256": "b2f6113db9835e4f778e9c17d2da049131e2fa46d0aa7a0e5d4beaeec9929159"
+    },
+    "CriticalEmbedding/NewBatch10/SmoothTwoFrame.lean": {
+      "git_blob_sha1": "5cdd6c1b8ae10bb6b5024b56960d34f7f7ced536",
+      "sha256": "19fe5ef177faddc4018199bdb0f90bbe9896b56c4dadc5a6479ba1cbdc39a70b"
+    },
+    "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean": {
+      "git_blob_sha1": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "sha256": "d88691a29d74ec6dca994826611aaad2f6ee8f0ef872c8c24337967f5abd73c5"
+    },
+    "CriticalEmbedding/NewBatch10/StableBundleRestriction.lean": {
+      "git_blob_sha1": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+      "sha256": "1522088be11c2f92ab9020fc9d188ea85b3887bf03288c9cadb49cdf8c4a0cb7"
+    },
+    "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean": {
+      "git_blob_sha1": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "sha256": "d854c7346fe9a3b9b3e772209d74fc2ed9d4d6a70fe053b6933fd559ecc13cf1"
+    },
+    "CriticalEmbedding/NewBatch10/StableTrivializationInput.lean": {
+      "git_blob_sha1": "16074c0edd8e6283f11072b55e42108957b77187",
+      "sha256": "680b8d8d7e48e953a40197ffc052d171a0c7f45da50d63a8be816cc9514c4fcd"
+    },
+    "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean": {
+      "git_blob_sha1": "2bd1f556e7a2a9152189116563e267b1cea75656",
+      "sha256": "f46640dad20f5c98ac47267d7731439294acf715b31beffb3bbd6d52757d4afa"
+    },
+    "CriticalEmbedding/NewBatch10/TransverseComplement.lean": {
+      "git_blob_sha1": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "sha256": "670bbdffea81bb9b6d827d663d1ed88e6c40c10e4e14906f94f4fbad7fd91bff"
+    },
+    "CriticalEmbedding/NewBatch10/TwoNormalProjection.lean": {
+      "git_blob_sha1": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "sha256": "3a07a5108287e52d911499277b7078f0c064a49f67b085a4fcef53fddb4a6582"
+    },
+    "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean": {
+      "git_blob_sha1": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "sha256": "3f107d4366414e95cc8f447825d9e6422676701a85c6d7c2e05de1ba90d646a3"
+    },
+    "CriticalEmbedding/Reference/HeightExistence.lean": {
+      "git_blob_sha1": "ef5f794c157b91e98190574eacbd6f6c70e4060a",
+      "sha256": "c44f86609ab7f09d2fe4e51fe534a2a2e65bf00af9493f6378274465d3ea5bc3"
+    },
+    "CriticalEmbedding/Reference/InterfaceDraft.lean": {
+      "git_blob_sha1": "f87322759b8bb5121523bdc574a8dde7fd214a33",
+      "sha256": "212d7bd7f30b34831e6776de5ab9b443c455394d3c143e6955c3af8f51a9f5d7"
+    },
+    "CriticalEmbedding.lean": {
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "lake-manifest.json": {
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lakefile.lean": {
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "expected_axiom_names": [
+    "CriticalEmbedding.NewBatch10.cancelledStable_symm_tangentAnalysis",
+    "CriticalEmbedding.NewBatch10.exists_critical_stable_trivialization_with_tangent_restriction",
+    "CriticalEmbedding.NewBatch10.mem_tangentAnalysis_range_iff_aux_eq_zero",
+    "CriticalEmbedding.NewBatch10.stableTrivialization_tangent_apply",
+    "CriticalEmbedding.NewBatch10.tangentAnalysis_eq_cancelledStable_comp_inl"
+  ],
+  "core_release": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+  "tangent_release": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+  "scope": "The same supplied stable splitting, coordinate witnesses and tangent restriction.",
+  "lock_acquired_at": "2026-12-05T18:17:54.092178+00:00",
+  "inputs_unchanged": true,
+  "result": "failed"
+}

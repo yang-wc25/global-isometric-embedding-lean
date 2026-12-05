@@ -1,0 +1,39 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/TangentStableCompatibility.olean', 'CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean']
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:43:7: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:51:5: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:59:2: error: Unused tactic linter: `constructor` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:60:2: error: Unused tactic linter: `·
+  rintro ⟨v, rfl⟩
+  exact congrArg Prod.snd (cancelledStable_symm_tangentAnalysis e c x ha hb hab hspan v)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:62:2: error: Unused tactic linter: `·
+  intro hy
+  refine ⟨((wholeFiber).symm y).1, ?_⟩
+  change wholeFiber (((wholeFiber).symm y).1, 0) = y
+  have hpair : (((wholeFiber).symm y).1, (0 : U x)) = (wholeFiber).symm y := Prod.ext rfl hy.symm
+  rw [hpair, (wholeFiber).apply_symm_apply]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:25:39: error(lean.unknownIdentifier): Unknown constant `n✝`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:71:21: error(lean.unknownIdentifier): Unknown constant `n✝`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:130:8: error(lean.unknownIdentifier): Unknown identifier `stableTrivialization_tangent_apply`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:136:10: error(lean.unknownIdentifier): Unknown identifier `mem_tangentAnalysis_range_iff_aux_eq_zero`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:139:14: error(lean.unknownIdentifier): Unknown constant `tangentAnalysis_eq_cancelledStable_comp_inl`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:140:14: error(lean.unknownIdentifier): Unknown constant `cancelledStable_symm_tangentAnalysis`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:141:14: error(lean.unknownIdentifier): Unknown constant `mem_tangentAnalysis_range_iff_aux_eq_zero`
+CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean:142:14: error(lean.unknownIdentifier): Unknown constant `stableTrivialization_tangent_apply`
+'CriticalEmbedding.NewBatch10.exists_critical_stable_trivialization_with_tangent_restriction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

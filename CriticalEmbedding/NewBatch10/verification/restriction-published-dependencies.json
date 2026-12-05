@@ -1,0 +1,206 @@
+{
+  "parent": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+  "verifiedProjectAndControlInputs": [
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleHomOperations.lean",
+      "local": "06da10951982e7ff2da758e7a4a885805b2dc170",
+      "published": "06da10951982e7ff2da758e7a4a885805b2dc170",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean",
+      "local": "0df709a7a4eafd556bd3be4495e5b9c7820b1122",
+      "published": "0df709a7a4eafd556bd3be4495e5b9c7820b1122",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/StressBundleCore.lean",
+      "local": "99d1246f33a880fc60ba132815137b67f0d37ba5",
+      "published": "99d1246f33a880fc60ba132815137b67f0d37ba5",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Phase1/StressMetric.lean",
+      "local": "d8fdd18890d0381fc4a3fd78653589f21ecd34f5",
+      "published": "d8fdd18890d0381fc4a3fd78653589f21ecd34f5",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "local": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "published": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulsePrimitive.lean",
+      "local": "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6",
+      "published": "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseRotation.lean",
+      "local": "06960f75d3ec5a9b066a0bdc1aea4062e27f96d9",
+      "published": "06960f75d3ec5a9b066a0bdc1aea4062e27f96d9",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseWindowAcceleration.lean",
+      "local": "17351a4b468225ef10b1841b366aa1c580bb6aa4",
+      "published": "17351a4b468225ef10b1841b366aa1c580bb6aa4",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseWindowReserve.lean",
+      "local": "69567f8baed516e6e2fb717ab35be70148c4f66d",
+      "published": "69567f8baed516e6e2fb717ab35be70148c4f66d",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseWindows.lean",
+      "local": "f367f417869a19e34a6f4e27afdb49b935a1e060",
+      "published": "f367f417869a19e34a6f4e27afdb49b935a1e060",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/HyperplaneFrame.lean",
+      "local": "b5b5debac6911ae7e2e16b32584a3cddca3ec8c9",
+      "published": "b5b5debac6911ae7e2e16b32584a3cddca3ec8c9",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/OmittedDirections.lean",
+      "local": "30f60df1fd2c268ba6db1efcfb7e791e74057343",
+      "published": "30f60df1fd2c268ba6db1efcfb7e791e74057343",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/SmoothHyperplane.lean",
+      "local": "c2268275d1b85d1b8ee6b0c6b8e92ddef89d9749",
+      "published": "c2268275d1b85d1b8ee6b0c6b8e92ddef89d9749",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/TangentCancellation.lean",
+      "local": "3b6a86b4380f11dbfe5eac865f5ad56f0fbffed1",
+      "published": "3b6a86b4380f11dbfe5eac865f5ad56f0fbffed1",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/TwoColumnCancellation.lean",
+      "local": "9d4cfc35ff3ae3bbd887ed5301e9021db56f1361",
+      "published": "9d4cfc35ff3ae3bbd887ed5301e9021db56f1361",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/ObliqueTangentProjection.lean",
+      "local": "2ea25ee2ab3462fe19e5cdacd8fd5717af4bd015",
+      "published": "2ea25ee2ab3462fe19e5cdacd8fd5717af4bd015",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean",
+      "local": "086cda2ea35ea328a0d330cf3adc8254eb95e12c",
+      "published": "086cda2ea35ea328a0d330cf3adc8254eb95e12c",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SmoothTwoFrame.lean",
+      "local": "5cdd6c1b8ae10bb6b5024b56960d34f7f7ced536",
+      "published": "5cdd6c1b8ae10bb6b5024b56960d34f7f7ced536",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean",
+      "local": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "published": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/StableBundleRestriction.lean",
+      "local": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+      "published": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean",
+      "local": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "published": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/StableTrivializationInput.lean",
+      "local": "16074c0edd8e6283f11072b55e42108957b77187",
+      "published": "16074c0edd8e6283f11072b55e42108957b77187",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean",
+      "local": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "published": null,
+      "match": false
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "local": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "published": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/TwoNormalProjection.lean",
+      "local": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "published": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+      "local": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "published": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/HeightExistence.lean",
+      "local": "ef5f794c157b91e98190574eacbd6f6c70e4060a",
+      "published": "ef5f794c157b91e98190574eacbd6f6c70e4060a",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding/Reference/InterfaceDraft.lean",
+      "local": "f87322759b8bb5121523bdc574a8dde7fd214a33",
+      "published": "f87322759b8bb5121523bdc574a8dde7fd214a33",
+      "match": true
+    },
+    {
+      "path": "CriticalEmbedding.lean",
+      "local": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "published": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "match": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "local": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "published": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "match": true
+    },
+    {
+      "path": "lakefile.lean",
+      "local": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "published": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "match": true
+    },
+    {
+      "path": "lean-toolchain",
+      "local": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "published": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "match": true
+    }
+  ],
+  "matchedPublished": 31,
+  "unpublishedCandidates": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean",
+      "local": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "published": null,
+      "match": false
+    }
+  ]
+}

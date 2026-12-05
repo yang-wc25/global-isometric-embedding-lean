@@ -36,3 +36,22 @@ For T7g3, equip `U` with its actual vector-bundle structure and model `F`. The s
 ## Coordination
 
 The B02 HB7 consumer takes a stable input to an immersion or strict seed. B05 UT7 supplies a single-line cancellation from selected bundle data. T7g proves a restriction identity for the two-column trivialization and detects its tangent image by an explicit original auxiliary coordinate. Separate applications of existence theorems may choose different orthonormal columns or coordinates. An independently supplied tangent witness can enter these statements only with an equality to the displayed `c.tangentAnalysis A'`. [B02 HB7](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7442018865) · [B05 UT7](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7442090430)
+
+## Actual verification
+
+The third serial round on 2026-12-05 checked source Git blob
+`bc88967bd870a6dae05c57a54e0a2eaf85d99c9f`. Strict source elaboration and
+`lake build CriticalEmbedding.NewBatch10.TangentStableCompatibility CriticalEmbedding`
+both exited zero; Lake reported 3218 jobs. All five public declarations were
+queried and have exactly `propext`, `Classical.choice`, and `Quot.sound` as axioms.
+The 29 project sources and three configuration inputs remained byte-identical.
+Full commands, raw output and hashes are in
+`verification/restriction-2026-12-05/round-3`.
+
+The first two rounds failed during elaboration and remain in their own log
+directories. The fixes removed captured local notation, made dimension/model
+parameters explicit, used the already proved forward/inverse formulas, and
+supplied the order-one manifold instance only where the actual tangent total
+space is constructed. The final existence theorem already assumes smoothness.
+There was no heartbeat increase, disabled linter, new mathematical premise,
+custom axiom, admission, or successful result inferred from error recovery.

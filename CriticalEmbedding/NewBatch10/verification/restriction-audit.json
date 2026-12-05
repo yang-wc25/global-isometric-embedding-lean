@@ -1,0 +1,123 @@
+{
+  "status": "verified",
+  "scope": "Five T7g declarations on the tangent restriction of the same stable-bundle diffeomorphism.",
+  "source": {
+    "path": "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean",
+    "bytes": 8422,
+    "git_blob_sha1": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+    "sha256": "d346dbb1440a5ce88f2c722e9cec3b7367815b6f00b151d03c7b6795edb2f478"
+  },
+  "public_declarations": [
+    "CriticalEmbedding.NewBatch10.tangentAnalysis_eq_cancelledStable_comp_inl",
+    "CriticalEmbedding.NewBatch10.cancelledStable_symm_tangentAnalysis",
+    "CriticalEmbedding.NewBatch10.mem_tangentAnalysis_range_iff_aux_eq_zero",
+    "CriticalEmbedding.NewBatch10.stableTrivialization_tangent_apply",
+    "CriticalEmbedding.NewBatch10.exists_critical_stable_trivialization_with_tangent_restriction"
+  ],
+  "actual_axiom_queries_in_source_order": [
+    "CriticalEmbedding.NewBatch10.tangentAnalysis_eq_cancelledStable_comp_inl",
+    "CriticalEmbedding.NewBatch10.cancelledStable_symm_tangentAnalysis",
+    "CriticalEmbedding.NewBatch10.mem_tangentAnalysis_range_iff_aux_eq_zero",
+    "CriticalEmbedding.NewBatch10.stableTrivialization_tangent_apply",
+    "CriticalEmbedding.NewBatch10.exists_critical_stable_trivialization_with_tangent_restriction"
+  ],
+  "actual_kernel_axioms": {
+    "CriticalEmbedding.NewBatch10.tangentAnalysis_eq_cancelledStable_comp_inl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.cancelledStable_symm_tangentAnalysis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.mem_tangentAnalysis_range_iff_aux_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stableTrivialization_tangent_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.exists_critical_stable_trivialization_with_tangent_restriction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "distinct_names_in_source_receipt_and_kernel": 5,
+  "forbidden_source_tokens_found": [],
+  "verification": {
+    "receipt": "CriticalEmbedding/NewBatch10/verification/restriction-2026-12-05/round-3/receipt.json",
+    "commands": [
+      {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "-j",
+          "1",
+          "-DwarningAsError=true",
+          "-o",
+          ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/TangentStableCompatibility.olean",
+          "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean"
+        ],
+        "started_at": "2026-12-05T18:28:09.641892+00:00",
+        "log": "restriction-strict.log",
+        "exit_code": 0,
+        "finished_at": "2026-12-05T18:28:27.528011+00:00"
+      },
+      {
+        "command": [
+          "lake",
+          "build",
+          "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+          "CriticalEmbedding"
+        ],
+        "started_at": "2026-12-05T18:28:27.550207+00:00",
+        "log": "lake-build.log",
+        "exit_code": 0,
+        "finished_at": "2026-12-05T18:28:41.262526+00:00"
+      }
+    ],
+    "strict_log_sha256": "4be30ae36f5b6ad2a72bf10795fd0dce778c4b663113fa7f731acaa2329ac1cd",
+    "lake_log_sha256": "e34129f127b27be0880ba15465648db52071271263e3fb37eccf9584d8cd4695",
+    "lake_jobs": 3218,
+    "finished_at": "2026-12-05T18:28:41.264533+00:00",
+    "inputs_unchanged": true,
+    "working_tree_inputs_checked_by_both_hashes": 32
+  },
+  "published_dependency_check": {
+    "snapshot": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+    "roots": [
+      "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+      "CriticalEmbedding"
+    ],
+    "project_sources": 29,
+    "candidate_sources": 1,
+    "published_project_source_blobs_directly_read_at_snapshot": 28,
+    "configuration_blobs_directly_read_at_snapshot": [
+      "lake-manifest.json",
+      "lakefile.lean",
+      "lean-toolchain"
+    ],
+    "matching_published_blobs": 31,
+    "published_dependency_evidence": "CriticalEmbedding/NewBatch10/verification/restriction-published-dependencies.json",
+    "method": "Recursively compared project imports with the receipt source list, recomputed Git blob and SHA-256 hashes for all 32 local inputs, and independently compared 31 GitHub blob identifiers at the pinned commit."
+  },
+  "source_semantics": {
+    "full_stable_trivialization_unpacked": 1,
+    "same_coordinates_and_family": true,
+    "range_criterion": "A target vector lies in range G_x exactly when the auxiliary component of e_x.symm (c.synthesis x y) vanishes.",
+    "extra_inputs_or_outputs": "The initial full stable trivialization remains an input. These declarations produce neither a new normal section nor an exact prescribed metric embedding."
+  },
+  "counting": {
+    "already_published_core": 46,
+    "already_published_disjoint_extensions": 24,
+    "new_distinct_T7g": 5,
+    "StableInputAudit_md": "Mathematical audit, zero Lean declarations."
+  }
+}
