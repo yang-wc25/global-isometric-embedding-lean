@@ -12,7 +12,7 @@ Documentation, a source-aware serial verification runner, and selected raw verif
 
 `Fredholm.lean`, `Reverse.lean`, `Perturbation.lean`, `Invariant.lean`, `Eigenspace.lean`, `EquivariantParametrix.lean`, and the all-module `Checks.lean` remain local independent audit work. They are not in the publication tree and are not counted as newly supplied production nodes. The independent all-module check had 20 theorem queries plus one definition query, all using only the standard three axioms; that historical count must not be confused with the five endpoints in the analytic publication.
 
-The corresponding production results remain with original window 6 under `SignedPencils/P02/FredholmParametrix`, `FredholmInvolution`, `FredholmSignSectors`, and `FredholmTensorIndex`. Its `FredholmTraceSector` consuming draft and `TensorIndexTrace` work retain the specialized trace and tensor bridges; this packet does not certify the original owner's draft builds. Imports of those results require a confirmed published revision, not a copy of their live workspace.
+The corresponding production results remain with original window 6 under `SignedPencils/P02/FredholmParametrix`, `FredholmInvolution`, `FredholmSignSectors`, and `FredholmTensorIndex`. Its published `TensorIndexTrace` and, since commit `3c062c7457e72334ad54216eae6aaa8e7902a554`, `FredholmTraceSector` retain the specialized trace and tensor bridges. The latter directly consumes CP12's two actual subquotient equivalences. This packet neither duplicates those declarations nor claims independent verification of the original owner's whole build. Imports of those results require a confirmed published revision, not a copy of their live workspace.
 
 ## Complementary continuation
 

@@ -45,3 +45,16 @@ CP16a证明实际rTensor的坐标自然性：任意RCLike 𝕜、内积空间H,H
 CP16c对任意内积空间G及 `g:E_J→L G`，由CP16b后复合g.lTensor H得到同一 `IsCompactOperator (TensorProduct.mapL T g)`；G无需有限维/完备。消费Mathlib mapL_comp_rTensor 与紧算子复合理想。这样B04真实Hardy shift紧交换子可进入CP14同一外因子和稿件D²紧误差；实际Koszul展开、CAR、harmonic核、Fredholm指数全部仍归B04/原#6，不在本窗重新生产。
 
 reuse与独审已分别只读核验Mathlib和B04/原#6源码无上述tensor紧性producer，且一致要求复用B04矩阵叶。先在TENSOR_PLAN/DAG冻结精确界面，原proof直属实施，独审检查空J/无限维许可/一个实际Hardy commutator消费者。当前仍是root唯一短锁队列92871（CP13 Lake及CP14细叶），不另开编译流、团队、分支或定时任务。
+
+
+---
+
+【B03 CP17 真实有限外次数Hilbert投影｜先查重复用，再固化】
+
+已完整读取截至7442648388的226条登记，并同步最新main85d84da3cae1060f00e0c2e48a00d1539e2d54ba新增公开源码/文档，未触碰他组。三直属分别盘点后确认：原#6 live `P02/ExteriorBidegree.lean` 已有实际代数 `exteriorDegreeProjection : ExteriorAlgebra→Λ^q` 及same/other，原#6继续唯一生产；其ExteriorParitySum是代数奇偶空间/trace。B04 K3/K3b是Hardy P_k和cutoff强收敛。两者均不复制。
+
+只新增本窗 `ExteriorHilbertProjection.lean` 与Checks（CP17a–d），依赖已冻结CP14e：对同一实际 `exteriorDegreeInclusion` 的range，直接用Mathlib `Submodule.starProjection` 给 `exteriorHilbertDegreeProjection m q : ExteriorHilbert m→L[ℂ]ExteriorHilbert m`。所需子空间完备性由实际有限维导出，绝不作新输入。公共签名先固定为：逐blade坐标等于 `if s.card=q then x s else 0`；range严格等于同一真实Λ^q在exteriorHilbertEquiv下的image；真正self-adjoint、幂等、q≠r时两投影复合0；q=0,…,m的实际CLM有限和=id。m=0/q>m均包含。
+
+此叶不再定义或证明一份代数分级projection，不导入原#6未公开草稿；今后的代数投影相容性须沿其唯一producer接合。它仅把CP14e真实有限外次数空间变成可用的Hilbert正交投影，供B04原Hardy总次数完成链组合使用，Hardy P_k、k+q整体projection/strong convergence、homotopy/harmonic/index继续归原组，不偷算完成。
+
+先写EXTERIOR_PLAN/DAG精确类型，再由原proof直属实施，独审负责真q次元素/空m/超过顶次/有限和以及原生axioms。CP13已541e91e公开且21/21读回；当前唯一45646正在排队实际重编读回字符源并检查CP14adjoint和CP15，CP17不增加队列/团队/孙代理/定时任务，未验证草稿不进成功清单。

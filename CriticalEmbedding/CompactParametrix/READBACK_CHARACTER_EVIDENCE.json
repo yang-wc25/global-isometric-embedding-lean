@@ -1,0 +1,55 @@
+{
+  "commit": "3093c29a5e1566ae0765e7ebe3d6a9e4a50fbee2",
+  "parent": "3c062c7457e72334ad54216eae6aaa8e7902a554",
+  "rows": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CHARACTER_POST_PUBLICATION_AUDIT.md",
+      "sha": "82ce7b95ec9db366d2ae3c0c9a45d560f8e61312",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CHARACTER_POST_PUBLICATION_VERIFICATION.json",
+      "sha": "d875a3f82fe8be37e8ca0dd59473a468edf687f7",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_CHARACTER.json",
+      "sha": "0507abd437c135ce713298ee80cae237e349478a",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorChecks-lake-ext_post13.log",
+      "sha": "126739988a7dd233ec3afec105d4d4c932c17193",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorChecks-lake-ext_post13.json",
+      "sha": "e76fc2b342b47fc7c5ab6cd3e4cceb82ae3404c2",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/character-postpublication-cache-reset.json",
+      "sha": "c58992c87662307ade546154c39a4c3f4f7ea0c9",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CHARACTER_VERIFICATION.json",
+      "sha": "093a5a7ce6556369a40b8d46a2832ca11b96ee03",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "sha": "2960d660d21b7422f7a227ab89b38447c0efa7d4",
+      "text_equal": true,
+      "blob_equal": true
+    }
+  ],
+  "exactAllowlist": true
+}

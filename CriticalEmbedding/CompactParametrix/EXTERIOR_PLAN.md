@@ -72,3 +72,61 @@ preserving every frozen public type and basis law. Its existing single-coordinat
 and off-range-zero lemmas provide the actual inclusion and orthogonality. The
 first attempt's deterministic type-inference timeout is retained in local CP14 logs;
 it is not counted as a successful check.
+
+## CP17 — actual Hilbert projections onto exterior degrees
+
+Claim: [Issue 1 comment 7442683587](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7442683587).
+The following signatures are frozen before source implementation. The producer
+is `ExteriorHilbertProjection.lean`, owned by proof; independent_audit owns
+`ExteriorHilbertProjectionChecks.lean`. Namespace remains
+`CriticalEmbedding.CompactParametrix`.
+
+Original window 6 already owns an actual algebraic `exteriorDegreeProjection`
+in its `ExteriorBidegree` work. CP17 defines no new algebraic projection and
+does not import an unpublished original-team file. B04 retains Hardy degree
+projections, total-degree completion, and the harmonic argument.
+
+Use the actual range of CP14e's `exteriorDegreeInclusion` and Mathlib's
+`Submodule.starProjection`. Derive the subspace's completeness from its actual
+finite dimension. No extra completeness premise is allowed in the public API.
+
+```lean
+def exteriorHilbertDegreeProjection (m q : ℕ) :
+    ExteriorHilbert m →L[ℂ] ExteriorHilbert m
+
+theorem exteriorHilbertDegreeProjection_apply (m q : ℕ)
+    (x : ExteriorHilbert m) (s : Finset (Fin m)) :
+    exteriorHilbertDegreeProjection m q x s =
+      if s.card = q then x s else 0
+
+theorem exteriorHilbertDegreeProjection_range (m q : ℕ) :
+    (exteriorHilbertDegreeProjection m q).toLinearMap.range =
+      (⋀[ℂ]^q (Fin m → ℂ)).map (exteriorHilbertEquiv m).toLinearMap
+
+theorem exteriorHilbertDegreeProjection_adjoint (m q : ℕ) :
+    (exteriorHilbertDegreeProjection m q).adjoint =
+      exteriorHilbertDegreeProjection m q
+
+theorem exteriorHilbertDegreeProjection_idempotent (m q : ℕ) :
+    (exteriorHilbertDegreeProjection m q).comp
+        (exteriorHilbertDegreeProjection m q) =
+      exteriorHilbertDegreeProjection m q
+
+theorem exteriorHilbertDegreeProjection_comp_of_ne {m q r : ℕ}
+    (hqr : q ≠ r) :
+    (exteriorHilbertDegreeProjection m q).comp
+        (exteriorHilbertDegreeProjection m r) = 0
+
+theorem sum_exteriorHilbertDegreeProjection (m : ℕ) :
+    (∑ q ∈ Finset.range (m + 1), exteriorHilbertDegreeProjection m q) =
+      ContinuousLinearMap.id ℂ (ExteriorHilbert m)
+```
+
+Fine dependency order: CP17a actual `starProjection` and range; CP17b coordinate
+formula using the same included unit vectors and the existing off-range-zero
+lemma; CP17c adjoint/idempotence from Mathlib and mutually distinct degrees from
+the coordinate formula; CP17d the finite sum from `Finset.card_le_univ`.
+Degree zero with m=0, q>m, same-degree actual elements, distinct-degree actual
+elements, and all seven transitive axiom queries are audit boundaries. No
+second direct-sum grading, Hilbert tensor, Hardy cutoff, or algebraic exactness
+is introduced by this leaf.

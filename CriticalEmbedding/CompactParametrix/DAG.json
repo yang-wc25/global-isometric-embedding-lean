@@ -181,7 +181,7 @@
         "Mathlib exteriorPower.map",
         "Mathlib alternating multilinearity"
       ],
-      "status": "strict_and_explicit_lake_verified_public_scope",
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
       "publish": true
     },
     {
@@ -192,7 +192,7 @@
         "Mathlib exteriorPower.finrank_eq",
         "Mathlib LinearMap.trace"
       ],
-      "status": "strict_and_explicit_lake_verified_public_scope",
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
       "publish": true
     },
     {
@@ -202,7 +202,7 @@
         "NB03.CP13b",
         "Mathlib Nat.sum_range_choose"
       ],
-      "status": "strict_and_explicit_lake_verified_public_scope",
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
       "publish": true
     },
     {
@@ -244,7 +244,7 @@
         "NB03.CP14c",
         "Mathlib actual matrix-adjoint identity"
       ],
-      "status": "interface_frozen_before_implementation",
+      "status": "actual_strict_exit1_unused_tactic_repaired_pending",
       "publish": false
     },
     {
@@ -266,7 +266,7 @@
         "Mathlib tensor inner_tmul",
         "Mathlib finite PiLp inner product"
       ],
-      "status": "interface_frozen_before_implementation",
+      "status": "production_strict_exit0_consumer_style_failure_repaired_pending",
       "publish": false
     },
     {
@@ -276,7 +276,7 @@
         "NB03.CP15a",
         "actual pure-tensor coordinate law"
       ],
-      "status": "interface_frozen_before_implementation",
+      "status": "production_strict_exit0_consumer_style_failure_repaired_pending",
       "publish": false
     },
     {
@@ -287,7 +287,7 @@
         "Mathlib finite PiLp completeness",
         "Mathlib IsometryEquiv.completeSpace"
       ],
-      "status": "interface_frozen_before_implementation",
+      "status": "production_strict_exit0_consumer_style_failure_repaired_pending",
       "publish": false
     },
     {
@@ -323,6 +323,49 @@
       ],
       "status": "interface_frozen_before_implementation",
       "publish": false
+    },
+    {
+      "id": "NB03.CP17a",
+      "file": "ExteriorHilbertProjection.lean",
+      "dependencies": [
+        "NB03.CP14e",
+        "Mathlib Submodule.starProjection",
+        "actual finite-dimensional subspace completeness"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP17b",
+      "file": "ExteriorHilbertProjection.lean",
+      "dependencies": [
+        "NB03.CP17a",
+        "NB03.CP14e inclusion single",
+        "Mathlib piLpExtendByZero off-range zero"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP17c",
+      "file": "ExteriorHilbertProjection.lean",
+      "dependencies": [
+        "NB03.CP17b",
+        "Mathlib starProjection adjoint and idempotence"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
+    },
+    {
+      "id": "NB03.CP17d",
+      "file": "ExteriorHilbertProjection.lean",
+      "dependencies": [
+        "NB03.CP17b",
+        "Mathlib Finset.card_le_univ",
+        "finite coordinate partition"
+      ],
+      "status": "interface_frozen_before_implementation",
+      "publish": false
     }
   ],
   "outgoing": [
@@ -334,7 +377,7 @@
     {
       "from": "NB03.CP12",
       "to": "SignedPencils:P02 actual equivariant kernel/cokernel trace bridge",
-      "integration": "new algebraic bridge registered; original trace/sign/tensor definitions retained"
+      "integration": "actual FredholmTraceSector source published by original window 6 in 3c062c7457e72334ad54216eae6aaa8e7902a554; directly uses both equivalences"
     },
     {
       "from": "NB03.CP15",
@@ -348,5 +391,8 @@
   "cp13_claim": 7441357131,
   "cp14_claim": 7441537606,
   "cp15_claim": 7442172887,
-  "cp16_claim": 7442251168
+  "cp16_claim": 7442251168,
+  "cp17_claim": 7442683587,
+  "cp13_published_commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+  "cp13_postpublication_evidence": "3093c29a5e1566ae0765e7ebe3d6a9e4a50fbee2"
 }

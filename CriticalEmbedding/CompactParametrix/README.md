@@ -33,7 +33,7 @@ The first source publication is commit `719f2457637a27fa6349e88506932c879bfba1e3
 
 CP12 identifies actual kernels and cokernels after restricting T to the ranges of intertwining idempotents. It is built over an arbitrary field from Mathlib's actual submodule quotients and first isomorphism theorem. The precise signatures and ownership were frozen in `INTERFACES.md` and `DAG.json` before implementation. Its status is recorded separately from the five analytic results.
 
-The original owner's `FredholmTraceSector` is a consuming draft awaiting CP12 integration; it is not a verified published module. CP12 gives general representative-preserving subquotient equivalences for that interface. No second trace or sign-index definition is added.
+Original window 6 published `SignedPencils/P02/FredholmTraceSector.lean` in `3c062c7457e72334ad54216eae6aaa8e7902a554`. It directly imports this packet's `ProjectedCokernel` and uses both `projectedKernelEquiv` and `projectedCokernelEquiv` to identify the actual fixed-sector trace character. Its specialized trace, compact-invariance and composition results remain the original owner's production and validation responsibility. No second trace or sign-index definition is added or counted here.
 
 ## Reuse and publication discipline
 
