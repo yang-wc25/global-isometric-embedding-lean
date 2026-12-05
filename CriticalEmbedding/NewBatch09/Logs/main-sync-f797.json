@@ -1,0 +1,84 @@
+{
+  "from": "e02599d0e33b32fe7399238ca1b99d7d8a25ff26",
+  "to": "f79769193c5c463d05a70005abec69f3177dd229",
+  "matched": 8,
+  "records": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "sha": "b4254da8395c91860c7414ea3f95bf39d5c4bc9d",
+      "status": "modified",
+      "from_local_exact_blob": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "sha256": "e89798d26a28e12b13bb4c25a8f63b95474dde5d3c9ecb9e0f487c9da0327318",
+      "bytes": 28892,
+      "prior_local_git_blob": "8307cbab6ceb4c2c20e1ef28ee0ca1e48e63fbec"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "sha": "d28386161f5d5eeb8643f34390cffa5f6340fb87",
+      "status": "modified",
+      "from_local_exact_blob": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/DAG.json",
+      "sha256": "903cd22c6819c935d9bed2fa3c0cc9adb1b810690138bad815ac5a9b1f05aaf0",
+      "bytes": 22458,
+      "prior_local_git_blob": "6b656fb79fe8008d9c87d494c2c677cd6cff3c3c"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/completed-own-cache-reclamation-20261205T2050.json",
+      "sha": "4419e6c9788bf23dc374caa3d5ae1b3ae0537c25",
+      "status": "added",
+      "from_local_exact_blob": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/Logs/completed-own-cache-reclamation-20261205T2050.json",
+      "sha256": "d0a0f0e38fb6a194f51488343f9923626e0c05205c4ce7ab3db67a1066d50c7a",
+      "bytes": 133933,
+      "prior_local_git_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_LP_GRADING_EVIDENCE.json",
+      "sha": "60f25f0848636eb5192b0271c43a8e3f2cd75d71",
+      "status": "added",
+      "from_local_exact_blob": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/READBACK_LP_GRADING_EVIDENCE.json",
+      "sha256": "6f7010af7ef48a51d3c98fec4982f911dab452cecb822c0b148fa8ddffc2769c",
+      "bytes": 2941,
+      "prior_local_git_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "sha": "03bb57d6684398cd1ce21785f2c905487bf64607",
+      "status": "modified",
+      "from_local_exact_blob": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/README.md",
+      "sha256": "7202e32bc41c3e540b1874c4fc37dcf9830899d340c22dd03879949389a09b3e",
+      "bytes": 27560,
+      "prior_local_git_blob": "9624dd9a4aaf3d43315b46bd9312ebeefde15c99"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TARGET_SIGNATURE_AUDIT.md",
+      "sha": "ae7ec99f4513e1e91cb8b6db5527f8354f0dcacd",
+      "status": "added",
+      "from_local_exact_blob": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/TARGET_SIGNATURE_AUDIT.md",
+      "sha256": "52d817aa8607c23487f17f9f5e901acbf8821dfd39c69636e0b4f58b2f16b4be",
+      "bytes": 10479,
+      "prior_local_git_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TARGET_SIGNATURE_PACKET_AUDIT.md",
+      "sha": "d950e69af6f471b82f84248f23eb00fc12eb67d6",
+      "status": "added",
+      "from_local_exact_blob": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/TARGET_SIGNATURE_PACKET_AUDIT.md",
+      "sha256": "7e25cd3f9b9e1f80bf7bd8170e5e9377df5c2da4e732784d97d972f76d84773c",
+      "bytes": 2534,
+      "prior_local_git_blob": null
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TARGET_SIGNATURE_REVIEW_MANIFEST.json",
+      "sha": "2e6df16eadc58b7e42c81ea0655fbabc06233e67",
+      "status": "added",
+      "from_local_exact_blob": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/TARGET_SIGNATURE_REVIEW_MANIFEST.json",
+      "sha256": "fecba91526b65db7270c90dd647376e38d7f62ed0db0f66a8d875aa31e6cdf53",
+      "bytes": 1961,
+      "prior_local_git_blob": null
+    }
+  ],
+  "changed_existing_lean": [],
+  "own_changes": 0,
+  "root_lake_pin_changes": [],
+  "timestamp_unix": 1796504554.5373726,
+  "mode": "Exact immutable published Git blobs; no foreign publication"
+}

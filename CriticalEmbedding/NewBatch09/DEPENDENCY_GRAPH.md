@@ -228,7 +228,7 @@ derivative of a supplied cutoff. True geometric normality and image membership
 are needed separately for the exact strain; frame and strength higher jets
 are real inputs to these quantitative conclusions.
 
-## EN1–5: registered original-norm bridge, excluded from this package
+## EN1–5: verified original-norm bridge in the eighth package
 
 `ENTRY_NORM_PLAN.md` (7445035148) freezes six producer signatures across five
 source paths before implementation. The ordered-entry square norm is the
@@ -240,5 +240,30 @@ coefficient consumer takes that genuine floor, actual row and forcing tables,
 and produces the actual entry numerical class internally from the zeroth
 table grade. The same existing half coefficient gets the explicit sqrt(n)
 prices. This removes a redundant upper/class input without producing the
-geometric lower floor. EN source, audit and build evidence are excluded from
-the seventh package; only its preimplementation plan is included.
+geometric lower floor. All five sources passed actual Lake (3780 jobs) and
+five fresh strict processes, with six producer signatures and ten exact
+standard-only queries. Three anonymous regressions check dimension zero,
+nonsymmetric ordered slots and the actual synthesis operator. The first
+missing-scalar-argument failure and the second empty-log failure remain
+archived with all original sources and runners; no internal cause is inferred
+from an empty raw log. Independent and root static replays passed. This
+verified scope is the eighth release.
+
+## MU1–4: registered actual original-metric effect
+
+`METRIC_EFFECT_PLAN.md` (7445325195) freezes three producer signatures in
+four source paths before implementation, after independent reuse and
+signature review. Only the graph enters the eighth package.
+
+| Node | File | Exact dependency and remaining input |
+|---|---|---|
+| MU1 | `Normal/OriginalMetricUpdate.lean` | Original actual metric transfer, original chartHistoryTensor and SP identify the full compensated divided residual of the same g/F/Fbar/Werr/N with minus its complete self-Gram. The true history cross term and nonzero mu remain explicit. |
+| MU2 | `Normal/OriginalMetricUpdateBudget.lean` | MU1 and PB2 turn a genuine grade-(J+1) position table into the grade-J full compensated residual price, without another mu-squared factor or an output error-table premise. |
+| MU3 | `Normal/FrameMetricUpdateBudget.lean` | Actual frame/strength/row/forcing tables and genuine full-form floor, together with EN and PB4, produce the same global position table and feed MU2. Actual normality and image membership remain geometric inputs. |
+| MU4 | `Normal/OriginalMetricUpdateChecks.lean` | Three full signatures and all kernel closures; an independent nonzero-history, mu=2 test guards the sign and divided normalization. |
+
+The native source is the actual Euclidean material manifold with its
+independently given smooth positive g and exactly criticalDim n ambient
+coordinates. Global chart gluing, physical scale/transition factors and the
+Q04 joint estimates are not supplied by these consumers. MU source, audit and
+runtime evidence are excluded from the eighth verified release.

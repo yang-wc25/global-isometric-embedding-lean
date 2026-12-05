@@ -1,0 +1,35 @@
+{
+  "scope": "EN1\u20135",
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/BilinearEntryNorms.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/entry-norm-third/sources/BilinearEntryNorms.lean.txt",
+      "sha256": "1f6a5ee5d518739f06138a25876235b3253b5478328e4bb37d6e16a10e0b9ec5"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/BilinearEntryLower.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/entry-norm-third/sources/BilinearEntryLower.lean.txt",
+      "sha256": "d69a203d62a54650d81fcd3790084c082b7b19e13f8ee66de999c012060d566a"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/ShapeEntryReserve.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/entry-norm-third/sources/ShapeEntryReserve.lean.txt",
+      "sha256": "1e029b5a3017ca036501e897385c48ba9ea5664db56a25a54741b6f313b4a4dc"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/ShapeFloorCoefficients.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/entry-norm-third/sources/ShapeFloorCoefficients.lean.txt",
+      "sha256": "d89ee15b97035124349003a6ca1c7eb4760a9536ea3975f74d6b6ed484a5cfc6"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/EntryNormChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/entry-norm-third/sources/EntryNormChecks.lean.txt",
+      "sha256": "08acb245704a0af279605a88babb0b9dc0144d94558b41e89f393bae35451964"
+    }
+  ],
+  "runner": {
+    "source": "CriticalEmbedding/NewBatch09/Verification/verify_entry_norm.py",
+    "snapshot": "CriticalEmbedding/NewBatch09/Logs/entry-norm-third/runner.py",
+    "sha256": "be0379d502a52d2d8a31ba2b24d1555c79f3b8d92a28bc80398764bbb0f073da"
+  }
+}

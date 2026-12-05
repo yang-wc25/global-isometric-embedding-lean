@@ -1,0 +1,37 @@
+norm_bilinearEntries_sq : ∀ (n : ℕ) (T : E n →L[ℝ] E n →L[ℝ] ℝ),
+  ‖(bilinearEntries n) T‖ ^ 2 = ∑ i, ‖T (EuclideanSpace.single i 1)‖ ^ 2
+norm_bilinearEntries_le : ∀ (n : ℕ) (T : E n →L[ℝ] E n →L[ℝ] ℝ), ‖(bilinearEntries n) T‖ ≤ √↑n * ‖T‖
+norm_le_bilinearEntries : ∀ (n : ℕ) (T : E n →L[ℝ] E n →L[ℝ] ℝ), ‖T‖ ≤ ‖(bilinearEntries n) T‖
+norm_bilinearEntries : ∀ (n : ℕ), ‖bilinearEntries n‖ = √↑n
+@bilinearEntries_comp_mem_firstJets : ∀ {D : Type u_1} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] (n : ℕ)
+  (S : D →L[ℝ] E n →L[ℝ] E n →L[ℝ] ℝ) (B a : ℝ),
+  S ∈ FirstJetClass.firstJets B a → bilinearEntries n ∘SL S ∈ FirstJetClass.firstJets (√↑n * B) a
+@inImageNormalCoefficient_weightedJetBound_of_shape_floor : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p)
+  (U : Fin q → E n → E p) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+  IsOpen O →
+    ∀ (J : ℕ) (δ : { r // 0 < r }) (a T : ℝ) (R : Fin q → ℝ),
+      0 < a →
+        (∀ (i : Fin q), ContDiffOn ℝ (↑⊤) (normalizedNormalShapeRow μ F (U i)) O) →
+          ContDiffOn ℝ (↑⊤) W O →
+            (∀ x ∈ O, ∀ (e : E q), a * ‖e‖ ≤ ‖(normalRowSynthesis μ F U x) e‖) →
+              (∀ (i : Fin q), WeightedJetBound J δ O (normalizedNormalShapeRow μ F (U i)) (R i)) →
+                WeightedJetBound J δ O W T →
+                  ContDiffOn ℝ (↑⊤) (inImageNormalCoefficient μ F U W) O ∧
+                    WeightedJetBound J δ O (inImageNormalCoefficient μ F U W)
+                      (halfCoefficientJetBudget J a (√↑n * ∑ i, R i) (√↑n * T))
+'OrthonormalBasis.norm_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'innerSL_apply_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.FirstJetClass.firstJets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.norm_bilinearEntries_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.norm_bilinearEntries_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.norm_le_bilinearEntries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.norm_bilinearEntries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.bilinearEntries_comp_mem_firstJets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound_of_shape_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

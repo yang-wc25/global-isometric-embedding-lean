@@ -1,0 +1,140 @@
+{
+  "queued_unix": 1796504599.5723803,
+  "base_main": "f79769193c5c463d05a70005abec69f3177dd229",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "BilinearEntryNorms": "1f6a5ee5d518739f06138a25876235b3253b5478328e4bb37d6e16a10e0b9ec5",
+    "BilinearEntryLower": "d69a203d62a54650d81fcd3790084c082b7b19e13f8ee66de999c012060d566a",
+    "ShapeEntryReserve": "1e029b5a3017ca036501e897385c48ba9ea5664db56a25a54741b6f313b4a4dc",
+    "ShapeFloorCoefficients": "d89ee15b97035124349003a6ca1c7eb4760a9536ea3975f74d6b6ed484a5cfc6",
+    "EntryNormChecks": "08acb245704a0af279605a88babb0b9dc0144d94558b41e89f393bae35451964"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.EntryNormChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796504663.4918392,
+      "finished_unix": 1796504684.2607784,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/entry-norm-third/lake.log",
+      "log_sha256": "d4e939f3dd9e9627d02ffee52665c7c243ed42e01e60ae81937258c1ec3657d7"
+    },
+    {
+      "name": "strict-BilinearEntryNorms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/BilinearEntryNorms.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/BilinearEntryNorms.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/BilinearEntryNorms.lean"
+      ],
+      "started_unix": 1796504693.3165007,
+      "finished_unix": 1796504696.394164,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/entry-norm-third/strict-BilinearEntryNorms.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-BilinearEntryLower",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/BilinearEntryLower.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/BilinearEntryLower.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/BilinearEntryLower.lean"
+      ],
+      "started_unix": 1796504696.3952985,
+      "finished_unix": 1796504700.8555505,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/entry-norm-third/strict-BilinearEntryLower.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-ShapeEntryReserve",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ShapeEntryReserve.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ShapeEntryReserve.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/ShapeEntryReserve.lean"
+      ],
+      "started_unix": 1796504700.8612723,
+      "finished_unix": 1796504704.4116418,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/entry-norm-third/strict-ShapeEntryReserve.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-ShapeFloorCoefficients",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ShapeFloorCoefficients.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/ShapeFloorCoefficients.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/ShapeFloorCoefficients.lean"
+      ],
+      "started_unix": 1796504704.4124494,
+      "finished_unix": 1796504708.428876,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/entry-norm-third/strict-ShapeFloorCoefficients.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-EntryNormChecks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/EntryNormChecks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/EntryNormChecks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/EntryNormChecks.lean"
+      ],
+      "started_unix": 1796504708.430382,
+      "finished_unix": 1796504712.4533684,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/entry-norm-third/strict-EntryNormChecks.log",
+      "log_sha256": "2a82c256c70407ab9561eec2a876c5a4c44c27d3bfb6165abed11509f9944387"
+    }
+  ],
+  "scope": "EN1\u20135 actual ordered-entry norms, synthesis floor and produced coefficient budgets",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "be0379d502a52d2d8a31ba2b24d1555c79f3b8d92a28bc80398764bbb0f073da",
+  "lock_acquired_unix": 1796504663.4914296,
+  "finished_unix": 1796504712.4543803,
+  "passed": true
+}

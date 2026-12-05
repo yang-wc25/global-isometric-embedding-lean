@@ -352,16 +352,58 @@ definitions/theorems and 221 archived axiom-query occurrences, including
 32 queries of reused declarations. These are verification counts, not
 closed dependencies of Theorem 1.
 
-## Registered entry-norm continuation
+## Verified entry norms and the original numerical floor
 
-`ENTRY_NORM_PLAN.md` (7445035148) fixes EN1–5 before implementation. It keeps
+`ENTRY_NORM_PLAN.md` (7445035148) fixes EN1–5 before implementation. The
+eighth package contains five verified sources and six public theorems. For
 the original nested bilinear operator norm and the original Euclidean norm
-on the complete ordered entry array. The proposed bridge determines the
-reading operator's sharp norm, transports the genuine synthesis floor, and
-uses the row table's zeroth grade to produce the upper bound needed by the
-existing coefficient estimate. EN sources, audit and runtime evidence are
-excluded from the seventh verified package. No new Hilbert structure on the
-tensor space or identification with an arbitrary stress-fiber metric is used.
+on all ordered entries, they prove
+`norm T <= norm (bilinearEntries n T) <= sqrt(n) * norm T` and the exact
+operator norm `norm (bilinearEntries n) = sqrt(n)`. The row-square identity
+directly uses Mathlib's strong-dual Parseval theorem. The real inner-product
+form realizes the upper constant. Dimension zero and nonsymmetric tensors
+remain in scope; no Hilbert structure is added to the original form space.
+
+Composition with this reading keeps the genuine synthesis lower floor
+unchanged. In the actual coefficient consumer, the original row jet table's
+zeroth term produces the entry operator's upper bound internally. The true
+full-form floor supplies its lower bound, so the original half coefficient
+gets the explicit sqrt(n) prices without separately assuming B, the desired
+entry numerical class or a coefficient table. The geometric floor itself is
+still an input, and no arbitrary stress-fiber metric is identified with the
+Euclidean reading metric.
+
+The third actual EN batch passed Lake (3780 jobs in 20.77 seconds) and five
+fresh strict Lean processes. All six explicit producer signatures and ten
+distinct axiom queries matched the independent scan; every query reports
+exactly the standard three axioms. Three anonymous regressions check n=0,
+the two ordered entries of a nonsymmetric form and the actual normal-row
+synthesis class. The independent validator and root repeat both passed.
+The first failed attempt lacked an explicit real-field argument. The second
+returned one with an empty combined log, which does not establish its
+internal cause; a later archival mkdir actually failed with ENOSPC. Before
+the identical-source third attempt, only this workspace's regenerable IR
+was moved to a separate temporary filesystem, with all 421 file contents
+verified before and after and the original path preserved. All three full
+source/runner snapshots and original process logs remain archived. See
+`ENTRY_NORM_AUDIT.md` and `Verification/ENTRY_NORM_BUILD_REPORT.md`.
+
+Across eight packages there are 66 Lean sources, 195 distinct public
+definitions/theorems and 231 archived axiom-query occurrences, including
+36 queries of reused declarations. These are package verification counts.
+
+## Registered actual-metric continuation
+
+`METRIC_EFFECT_PLAN.md` (7445325195) fixes MU1–4 before implementation.
+It substitutes the same canonical displacement into the original
+`normalized_actual_metric_transfer` and the actual `chartHistoryTensor` of
+the independently specified g. The full compensated residual retains the
+historical cross term. Its proposed budget is obtained from PB's full Gram
+price, and the frame consumer produces its position table internally from
+the original geometric floor and four real input tables. This concerns the
+actual Euclidean material domain; it does not construct the global manifold
+update. MU sources, audit and runtime evidence are excluded from the eighth
+verified package; only the preimplementation graph is included.
 
 Actual geometric image membership, common positive reserves and frame/shape
 tables remain upstream inputs. Global localization and means, Q04 joint

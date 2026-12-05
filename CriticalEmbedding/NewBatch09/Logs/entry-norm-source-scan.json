@@ -1,0 +1,196 @@
+{
+  "scope": "EN1\u20135",
+  "base_main": "f79769193c5c463d05a70005abec69f3177dd229",
+  "passed": true,
+  "success": {
+    "receipt_sha256": "13ff72cfde50653a5071b68c02e2a909a1f2a9f0af4db15f69aa6d544f9f7716",
+    "runner_sha256": "be0379d502a52d2d8a31ba2b24d1555c79f3b8d92a28bc80398764bbb0f073da",
+    "snapshot_manifest_sha256": "b87da3228b1f29a159531caf72bc41ab58332b1fa358f14c1935d1bb1a33eef9",
+    "processes": {
+      "lake": {
+        "sha256": "d4e939f3dd9e9627d02ffee52665c7c243ed42e01e60ae81937258c1ec3657d7",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 20.77
+      },
+      "strict-BilinearEntryNorms": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.08
+      },
+      "strict-BilinearEntryLower": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.46
+      },
+      "strict-ShapeEntryReserve": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.55
+      },
+      "strict-ShapeFloorCoefficients": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.02
+      },
+      "strict-EntryNormChecks": {
+        "sha256": "2a82c256c70407ab9561eec2a876c5a4c44c27d3bfb6165abed11509f9944387",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.02
+      }
+    }
+  },
+  "anonymous_regressions": 3,
+  "sources": {
+    "BilinearEntryNorms": {
+      "sha256": "1f6a5ee5d518739f06138a25876235b3253b5478328e4bb37d6e16a10e0b9ec5",
+      "public": [
+        "CriticalEmbedding.NewBatch09.norm_bilinearEntries_sq",
+        "CriticalEmbedding.NewBatch09.norm_bilinearEntries_le"
+      ],
+      "forbidden": []
+    },
+    "BilinearEntryLower": {
+      "sha256": "d69a203d62a54650d81fcd3790084c082b7b19e13f8ee66de999c012060d566a",
+      "public": [
+        "CriticalEmbedding.NewBatch09.norm_le_bilinearEntries",
+        "CriticalEmbedding.NewBatch09.norm_bilinearEntries"
+      ],
+      "forbidden": []
+    },
+    "ShapeEntryReserve": {
+      "sha256": "1e029b5a3017ca036501e897385c48ba9ea5664db56a25a54741b6f313b4a4dc",
+      "public": [
+        "CriticalEmbedding.NewBatch09.bilinearEntries_comp_mem_firstJets"
+      ],
+      "forbidden": []
+    },
+    "ShapeFloorCoefficients": {
+      "sha256": "d89ee15b97035124349003a6ca1c7eb4760a9536ea3975f74d6b6ed484a5cfc6",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound_of_shape_floor"
+      ],
+      "forbidden": []
+    },
+    "EntryNormChecks": {
+      "sha256": "08acb245704a0af279605a88babb0b9dc0144d94558b41e89f393bae35451964",
+      "public": [],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.norm_bilinearEntries_sq",
+    "CriticalEmbedding.NewBatch09.norm_bilinearEntries_le",
+    "CriticalEmbedding.NewBatch09.norm_le_bilinearEntries",
+    "CriticalEmbedding.NewBatch09.norm_bilinearEntries",
+    "CriticalEmbedding.NewBatch09.bilinearEntries_comp_mem_firstJets",
+    "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound_of_shape_floor"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 48,
+      "name": "OrthonormalBasis.norm_dual",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 49,
+      "name": "innerSL_apply_norm",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 50,
+      "name": "CriticalEmbedding.Installation.FirstJetClass.firstJets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 51,
+      "name": "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 52,
+      "name": "CriticalEmbedding.NewBatch09.norm_bilinearEntries_sq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 53,
+      "name": "CriticalEmbedding.NewBatch09.norm_bilinearEntries_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 54,
+      "name": "CriticalEmbedding.NewBatch09.norm_le_bilinearEntries",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 55,
+      "name": "CriticalEmbedding.NewBatch09.norm_bilinearEntries",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 56,
+      "name": "CriticalEmbedding.NewBatch09.bilinearEntries_comp_mem_firstJets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 57,
+      "name": "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound_of_shape_floor",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 6,
+  "query_count": 10,
+  "reused": [
+    "CriticalEmbedding.Installation.FirstJetClass.firstJets",
+    "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound",
+    "OrthonormalBasis.norm_dual",
+    "innerSL_apply_norm"
+  ],
+  "lake_jobs": 3780,
+  "every_query_reports_all_three": true
+}

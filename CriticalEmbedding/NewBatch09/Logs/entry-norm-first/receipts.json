@@ -1,0 +1,35 @@
+{
+  "queued_unix": 1796503791.1293619,
+  "base_main": "7170a6bf73ce656de91a95354f95de7cc25feb16",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "BilinearEntryNorms": "1f6a5ee5d518739f06138a25876235b3253b5478328e4bb37d6e16a10e0b9ec5",
+    "BilinearEntryLower": "06418fa6c3c1c2955791a6cc7027d3f08746ef5e1639ef1b0bf850ea437a544c",
+    "ShapeEntryReserve": "1e029b5a3017ca036501e897385c48ba9ea5664db56a25a54741b6f313b4a4dc",
+    "ShapeFloorCoefficients": "d89ee15b97035124349003a6ca1c7eb4760a9536ea3975f74d6b6ed484a5cfc6",
+    "EntryNormChecks": "08acb245704a0af279605a88babb0b9dc0144d94558b41e89f393bae35451964"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.EntryNormChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796503871.9202302,
+      "finished_unix": 1796503883.9621763,
+      "exit_code": 1,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/entry-norm-first/lake.log",
+      "log_sha256": "511244e0ea0b7534148a34831a4c5da19b86d77c04865e6743cb6c9e6e482f3c"
+    }
+  ],
+  "scope": "EN1\u20135 actual ordered-entry norms, synthesis floor and produced coefficient budgets",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "be0379d502a52d2d8a31ba2b24d1555c79f3b8d92a28bc80398764bbb0f073da",
+  "lock_acquired_unix": 1796503871.912983,
+  "finished_unix": 1796503883.9635844,
+  "passed": false
+}

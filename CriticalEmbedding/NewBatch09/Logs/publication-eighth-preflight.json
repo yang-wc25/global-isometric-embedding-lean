@@ -1,0 +1,17 @@
+{
+  "base_main": "799d5b714f471e911dccd84754a02b352d8ce600",
+  "base_tree": "058a4c70368388732159c8df52f457ca09d617e9",
+  "original_payload_files": 49,
+  "original_payload_sha256": "3549ae44cccaf3c1d9a021ef188b8ebb8f1b40d10f3ba857873bbefc7dea5647",
+  "all_original49_current_bytes_match": true,
+  "claim_comments_read": 408,
+  "claim_read_through": 7445443473,
+  "post_build_sync": "Logs/main-sync-799.json",
+  "post_build_foreign_blobs": 146,
+  "changed_existing_lean": [],
+  "own_root_lake_pin_changes": [],
+  "independent_audit_sha256": "692c5ef078c8ea3eb384813fc349f68c0a65e102f3449ac7e2c840fe1e85a077",
+  "root_static_validator_rerun": "validate_entry_norm.py actually exited zero with all six public names and ten actual axiom queries",
+  "pending_metric_effect_scope_excluded": true,
+  "timestamp_unix": 1796505245.6546338
+}

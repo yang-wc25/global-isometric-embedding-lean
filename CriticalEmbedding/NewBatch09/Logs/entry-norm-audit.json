@@ -1,0 +1,105 @@
+{
+  "scope": "EN1\u20135",
+  "base_main": "f79769193c5c463d05a70005abec69f3177dd229",
+  "passed": true,
+  "success": {
+    "receipt_sha256": "13ff72cfde50653a5071b68c02e2a909a1f2a9f0af4db15f69aa6d544f9f7716",
+    "runner_sha256": "be0379d502a52d2d8a31ba2b24d1555c79f3b8d92a28bc80398764bbb0f073da",
+    "snapshot_manifest_sha256": "b87da3228b1f29a159531caf72bc41ab58332b1fa358f14c1935d1bb1a33eef9",
+    "processes": {
+      "lake": {
+        "sha256": "d4e939f3dd9e9627d02ffee52665c7c243ed42e01e60ae81937258c1ec3657d7",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 20.77
+      },
+      "strict-BilinearEntryNorms": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.08
+      },
+      "strict-BilinearEntryLower": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.46
+      },
+      "strict-ShapeEntryReserve": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.55
+      },
+      "strict-ShapeFloorCoefficients": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.02
+      },
+      "strict-EntryNormChecks": {
+        "sha256": "2a82c256c70407ab9561eec2a876c5a4c44c27d3bfb6165abed11509f9944387",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.02
+      }
+    }
+  },
+  "failed_attempts": [
+    {
+      "receipt_sha256": "ffa43b43eb7e9b6abd935a051d6f107817f02deb7854c29da5c3d8c62e063e04",
+      "runner_sha256": "be0379d502a52d2d8a31ba2b24d1555c79f3b8d92a28bc80398764bbb0f073da",
+      "snapshot_manifest_sha256": "bf8933e10adbafeaff269a3f0ed1d6a0f737de1981a6df6d881dfa07fd01a801",
+      "processes": {
+        "lake": {
+          "sha256": "511244e0ea0b7534148a34831a4c5da19b86d77c04865e6743cb6c9e6e482f3c",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 12.04
+        }
+      }
+    },
+    {
+      "receipt_sha256": "a58feb89f64fadc770d09b14d8add2295120c272b250a6e1eac4d46d7430e423",
+      "runner_sha256": "be0379d502a52d2d8a31ba2b24d1555c79f3b8d92a28bc80398764bbb0f073da",
+      "snapshot_manifest_sha256": "4a7f56399b7d5d739db83314c177622789fb1616c43c096a2c05ea33347dbd90",
+      "processes": {
+        "lake": {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 5.77
+        }
+      }
+    }
+  ],
+  "changed_first_to_second": [
+    "BilinearEntryLower"
+  ],
+  "changed_second_to_third": [],
+  "second_raw_bytes": 0,
+  "source_sha256": {
+    "BilinearEntryNorms": "1f6a5ee5d518739f06138a25876235b3253b5478328e4bb37d6e16a10e0b9ec5",
+    "BilinearEntryLower": "d69a203d62a54650d81fcd3790084c082b7b19e13f8ee66de999c012060d566a",
+    "ShapeEntryReserve": "1e029b5a3017ca036501e897385c48ba9ea5664db56a25a54741b6f313b4a4dc",
+    "ShapeFloorCoefficients": "d89ee15b97035124349003a6ca1c7eb4760a9536ea3975f74d6b6ed484a5cfc6",
+    "EntryNormChecks": "08acb245704a0af279605a88babb0b9dc0144d94558b41e89f393bae35451964"
+  },
+  "cache_relocation": {
+    "snapshot_sha256": "edc86266412fc18ef2fc1b158f7150f87ab05212a691a86699c2e4d7708e74af",
+    "files": 421,
+    "bytes": 312975775
+  },
+  "public_producers": 6,
+  "public_regressions": 0,
+  "anonymous_regressions": 3,
+  "query_count": 10,
+  "lake_jobs": 3780,
+  "every_query_reports_all_three": true,
+  "reused": [
+    "CriticalEmbedding.Installation.FirstJetClass.firstJets",
+    "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound",
+    "OrthonormalBasis.norm_dual",
+    "innerSL_apply_norm"
+  ]
+}
