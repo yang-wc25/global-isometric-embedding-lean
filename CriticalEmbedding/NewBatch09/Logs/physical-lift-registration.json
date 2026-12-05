@@ -1,0 +1,14 @@
+{
+  "main": "495cbbc731b7f50b1f2a934a537663915607a289",
+  "issue_comment": 7446886625,
+  "claim_count": 462,
+  "new_claim_ids": [
+    7446739119,
+    7446748742,
+    7446819393,
+    7446839361
+  ],
+  "plan_sha256": "ce1070b3a2ce03434feefabac6dcb0bb2596ba72f89eb02fa6709826441af3da",
+  "registration_precedes_production": true,
+  "recorded_at": "2026-12-05T22:35:32.499499+00:00"
+}

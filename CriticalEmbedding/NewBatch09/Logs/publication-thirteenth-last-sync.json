@@ -1,0 +1,180 @@
+{
+  "base_main": "983d15ea009d299b36681396c7c952d5fdad224f",
+  "synced_main": "b6e73956045684e95eb39f74583c9d17338d6565",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "status": "modified",
+      "sha": "dabbfc76aaaf713ea9ddaaa761db26a61b05ea1c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "status": "modified",
+      "sha": "67aebd1a2994ec3e760899b08a45b5950f4713d7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BlockParameterReuse.md",
+      "status": "added",
+      "sha": "7724557f0bf2b5b4947e47e72422e417f8c5a950"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SECTION_ZERO_DERIVATIVE_RELEASE.md",
+      "status": "added",
+      "sha": "f090ecf06a7eb01b98edcb2ae3aa7819985df886"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean",
+      "status": "added",
+      "sha": "7fb2a520115f6e639464caeda1707d614b0155ca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivativeAudit.md",
+      "status": "added",
+      "sha": "9e3511e1ebe08accf29ec6ab27137f70549d8b0e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivativeChecks.lean",
+      "status": "added",
+      "sha": "2f60717ed122fc122f8ee0038968694e21e47a9c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivativePlan.md",
+      "status": "added",
+      "sha": "487d1f92b8f7697c17a5d97e9e955a87cd15dd2f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/bundle-product-projections-packet-audit.json",
+      "status": "added",
+      "sha": "f409ce09f0a49c9e2fde5e5e7d452079944bd689"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/bundle-product-projections-publication-readback.json",
+      "status": "added",
+      "sha": "6aa7d301627c713942e25bc073849f265cb964f7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-071b.json",
+      "status": "added",
+      "sha": "5265c6cd030550866927d2448fc26a75197e6463"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-228d.json",
+      "status": "added",
+      "sha": "58347a40bc793a6aa8b78e24cb7aa7e3d0c7ea67"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-7fec.json",
+      "status": "added",
+      "sha": "6c191a58aea241b6d954518a4a2f84b436448e2c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-d2df.json",
+      "status": "added",
+      "sha": "415e99165e3840d8272b06751e55ff251ad8d3a8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/SectionZeroDerivative-strict.log",
+      "status": "added",
+      "sha": "b563f1ac82f693e0f4118896b9e968b4e7e8714d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/SectionZeroDerivative.lean.txt",
+      "status": "added",
+      "sha": "363810feb7e52de8e306ad486e5157056f5ed650"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/SectionZeroDerivativeChecks.lean.txt",
+      "status": "added",
+      "sha": "2f60717ed122fc122f8ee0038968694e21e47a9c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/published-dependencies.log",
+      "status": "added",
+      "sha": "b4e7d2e0b48612dbb59812ff9b6520e36ad3a8aa"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/receipt.json",
+      "status": "added",
+      "sha": "709c482fe173503c1283535387681bf2f86636cd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-1/runner.py.txt",
+      "status": "added",
+      "sha": "a46688b33f50a8265b86638e4ee661107a7c4762"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivative-strict.log",
+      "status": "added",
+      "sha": "5ddda346c685988167c4d1c95d7fc7b24bc1b125"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivative.lean.txt",
+      "status": "added",
+      "sha": "7fb2a520115f6e639464caeda1707d614b0155ca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivativeChecks-strict.log",
+      "status": "added",
+      "sha": "74395fd44081f18a15581021fe3ea071e0527e22"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/SectionZeroDerivativeChecks.lean.txt",
+      "status": "added",
+      "sha": "2f60717ed122fc122f8ee0038968694e21e47a9c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/lake-build.log",
+      "status": "added",
+      "sha": "ccf077cd0ba384801182903347c167ea4ceeb8da"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/published-dependencies.log",
+      "status": "added",
+      "sha": "b4e7d2e0b48612dbb59812ff9b6520e36ad3a8aa"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/receipt.json",
+      "status": "added",
+      "sha": "0800f5c367fce3ed6b270a9cb942ef73faf25a85"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/runner.py.txt",
+      "status": "added",
+      "sha": "a46688b33f50a8265b86638e4ee661107a7c4762"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-audit.json",
+      "status": "added",
+      "sha": "3b4dca5fe2a7da7aeabe9848870c78a0a94b4a96"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-phase1.json",
+      "status": "added",
+      "sha": "86a84f0e1dbb851b09aa30a1adb7134aab2310a4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-prepublication.json",
+      "status": "added",
+      "sha": "9f488da6c62be8c8ddcf4bc830d69acec73545d2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-registration.json",
+      "status": "added",
+      "sha": "5eb841d27c60b3e0d41afddf69d1910257b4e0bd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verify_section_zero_derivative.py",
+      "status": "added",
+      "sha": "a46688b33f50a8265b86638e4ee661107a7c4762"
+    }
+  ],
+  "claim_count": 467,
+  "new_claim_ids": [],
+  "audit_timing": "Root reviewed this final disjoint main advance after independent audit of the frozen 71-entry original package. No publication attempt preceded this advance.",
+  "checked_at": "2026-12-05T22:48:18.443464+00:00",
+  "complete": true,
+  "existing_lean_modified": [],
+  "material_metric_project_inputs_unchanged": 30,
+  "controls_unchanged": 3,
+  "published_own_non_document_inputs_unchanged": 802
+}

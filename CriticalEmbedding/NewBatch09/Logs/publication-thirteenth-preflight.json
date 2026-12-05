@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-12-05T22:47:31.873618+00:00",
+  "parent": "983d15ea009d299b36681396c7c952d5fdad224f",
+  "original_entries": 71,
+  "frozen_original_payload_sha256": "5177f23eb2327f7ce4860df63adcce1fec248f81bf26e3a4e6baa9ab49df54be",
+  "original_contents_unchanged": true,
+  "actual_material_project_inputs_unchanged": 30,
+  "controls_unchanged": 3,
+  "sync_record": "CriticalEmbedding/NewBatch09/Logs/main-sync-983.json",
+  "claim_count": 467,
+  "new_claim_ids": [],
+  "pl_sources_and_runtime_excluded": true,
+  "publication_policy": {
+    "branch": "main",
+    "expected_sha": "983d15ea009d299b36681396c7c952d5fdad224f",
+    "force": false
+  }
+}

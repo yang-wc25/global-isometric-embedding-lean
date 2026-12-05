@@ -1,0 +1,184 @@
+{
+  "scope": "MC1\u20135",
+  "base_main": "228db5b7bac1a11cc653fa677eb3756f5f41fd6e",
+  "success": {
+    "receipt_sha256": "e196fd5492047c74cab0fff4726b351b203b068a2b672317df2258d525555486",
+    "runner_sha256": "f3938320c5aebdf38466dc987925d8bc1bc54da921807a426e1f317632254fa6",
+    "snapshot_manifest_sha256": "029b63b86ec58a4c435d0c37fa43d5f24f0c899a61dc9297f4c9143c2d5393fd",
+    "processes": {
+      "lake": {
+        "sha256": "e473cfe4da81478a2fad752c9eb2c4e4bd54675765ce06d82d92efe7b1e468e9",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 16.25
+      },
+      "strict-CutoffMetricForm": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 9.34
+      },
+      "strict-MaterialChartMetric": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 6.11
+      },
+      "strict-PhysicalMetricHistory": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 7.57
+      },
+      "strict-PhysicalMetricChangeBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 5.81
+      },
+      "strict-MaterialMetricChecks": {
+        "sha256": "d49c542598f834191ac37282b477fe4e15abe419d8a7a6f2271b29ce6bede152",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.52
+      }
+    }
+  },
+  "passed": true,
+  "anonymous_regressions": 4,
+  "sources": {
+    "CutoffMetricForm": {
+      "sha256": "7c7aa97118b6d473c8acdadd38aa9a927c79cfc07f09e8b88ccf38652b9b340a",
+      "public": [
+        "CriticalEmbedding.NewBatch09.cutoffChartMetricForm_smooth_positive"
+      ],
+      "forbidden": []
+    },
+    "MaterialChartMetric": {
+      "sha256": "9371037c25b29af6dd723b4e1c07798f861ac3ec854900caab595b315e3d5df4",
+      "public": [
+        "CriticalEmbedding.NewBatch09.exists_materialMetric_cutoffChart"
+      ],
+      "forbidden": []
+    },
+    "PhysicalMetricHistory": {
+      "sha256": "4be9d4e03e0d686db5f727589aeab303459f95a30ccd7207eebf27dc3d013812",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartHistoryTensor_eq_of_cutoffMetric_germ"
+      ],
+      "forbidden": []
+    },
+    "PhysicalMetricChangeBudget": {
+      "sha256": "74c3ad735baebe8596a3f0bae239fce5a074de7ddc11ca51c0953ba3d4dee2fa",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartHistoryChange_weightedJetBound_of_cutoffMetric"
+      ],
+      "forbidden": []
+    },
+    "MaterialMetricChecks": {
+      "sha256": "edde398bc624df97a7b6b5e9d682fcc253a12f320eeb6e92961363507ef575b0",
+      "public": [],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.cutoffChartMetricForm_smooth_positive",
+    "CriticalEmbedding.NewBatch09.exists_materialMetric_cutoffChart",
+    "CriticalEmbedding.NewBatch09.chartHistoryTensor_eq_of_cutoffMetric_germ",
+    "CriticalEmbedding.NewBatch09.chartHistoryChange_weightedJetBound_of_cutoffMetric"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 81,
+      "name": "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_contDiffOn",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 82,
+      "name": "CriticalEmbedding.Phase1.compactMetric_quadratic_bounds",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 83,
+      "name": "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 84,
+      "name": "CriticalEmbedding.Convergence.Smoothing.chartTensorField_originalResidual_eqOn",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 85,
+      "name": "CriticalEmbedding.Convergence.Smoothing.nativeRealInner_apply",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 86,
+      "name": "CriticalEmbedding.NewBatch09.cutoffChartMetricForm_smooth_positive",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 87,
+      "name": "CriticalEmbedding.NewBatch09.exists_materialMetric_cutoffChart",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 88,
+      "name": "CriticalEmbedding.NewBatch09.chartHistoryTensor_eq_of_cutoffMetric_germ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 89,
+      "name": "CriticalEmbedding.NewBatch09.chartHistoryChange_weightedJetBound_of_cutoffMetric",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 4,
+  "query_count": 9,
+  "reused": [
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorField_originalResidual_eqOn",
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_contDiffOn",
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self",
+    "CriticalEmbedding.Convergence.Smoothing.nativeRealInner_apply",
+    "CriticalEmbedding.Phase1.compactMetric_quadratic_bounds"
+  ],
+  "lake_jobs": 3232,
+  "every_query_reports_all_three": true
+}

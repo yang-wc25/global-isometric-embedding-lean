@@ -1,0 +1,239 @@
+{
+  "scope": "MC1\u20135",
+  "base_main": "228db5b7bac1a11cc653fa677eb3756f5f41fd6e",
+  "success": {
+    "receipt_sha256": "e196fd5492047c74cab0fff4726b351b203b068a2b672317df2258d525555486",
+    "runner_sha256": "f3938320c5aebdf38466dc987925d8bc1bc54da921807a426e1f317632254fa6",
+    "snapshot_manifest_sha256": "029b63b86ec58a4c435d0c37fa43d5f24f0c899a61dc9297f4c9143c2d5393fd",
+    "processes": {
+      "lake": {
+        "sha256": "e473cfe4da81478a2fad752c9eb2c4e4bd54675765ce06d82d92efe7b1e468e9",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 16.25
+      },
+      "strict-CutoffMetricForm": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 9.34
+      },
+      "strict-MaterialChartMetric": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 6.11
+      },
+      "strict-PhysicalMetricHistory": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 7.57
+      },
+      "strict-PhysicalMetricChangeBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 5.81
+      },
+      "strict-MaterialMetricChecks": {
+        "sha256": "d49c542598f834191ac37282b477fe4e15abe419d8a7a6f2271b29ce6bede152",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.52
+      }
+    }
+  },
+  "passed": true,
+  "failures": {
+    "first": {
+      "receipt_sha256": "cd0ff102c99f18bcc169cacca384b6917c13fd97a1e14b0c4ee084e414b4bc87",
+      "runner_sha256": "f3938320c5aebdf38466dc987925d8bc1bc54da921807a426e1f317632254fa6",
+      "snapshot_manifest_sha256": "434d1f28df0f44eb8736966099381fd61f7216c6d3a112b16fab66ed23de7675",
+      "processes": {
+        "lake": {
+          "sha256": "2ec935c0ad81e21f69d6da6b607eb84edfddefdde1124f34282051d347c1d84f",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 20.76
+        }
+      }
+    },
+    "second": {
+      "receipt_sha256": "fc29f33afedbd2055791de2bafb5ce09646a27722955ac3e5c79eb9f8aaa8950",
+      "runner_sha256": "f3938320c5aebdf38466dc987925d8bc1bc54da921807a426e1f317632254fa6",
+      "snapshot_manifest_sha256": "36697ee614e82d9b13d3c1e93140ee01075d99f43fb0b7695a32e1f601a3a0de",
+      "processes": {
+        "lake": {
+          "sha256": "b017ab91c8a4d22a8ec7e25103e8ed10c5f884a66b44b5783cd63f39e6dee4fa",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 28.11
+        }
+      }
+    },
+    "third": {
+      "receipt_sha256": "906bb38f276f98906415c3a3048eecebd57eae1f45ca60c79b114c32b0fcd067",
+      "runner_sha256": "f3938320c5aebdf38466dc987925d8bc1bc54da921807a426e1f317632254fa6",
+      "snapshot_manifest_sha256": "c284b1625b44985452adb6913992df4d2c4ab205a5b89b096c80b418ff246482",
+      "processes": {
+        "lake": {
+          "sha256": "562d56a9dc5ff56a4f8ceb04aed5c284544f1170351fbe8d3191dc651186a34c",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 21.37
+        }
+      }
+    },
+    "fourth": {
+      "receipt_sha256": "263457543880af345bbb609edff795e13c5da6546dfda076a9b8a12001bed727",
+      "runner_sha256": "f3938320c5aebdf38466dc987925d8bc1bc54da921807a426e1f317632254fa6",
+      "snapshot_manifest_sha256": "892030176bca41e55c4d53def99f44d937f51c00e871e850ccc2e9f80b2f69f9",
+      "processes": {
+        "lake": {
+          "sha256": "0653797998da092001b072b741a22f9a82597d54c1bee8f6784505ba3e78698c",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 12.72
+        }
+      }
+    }
+  },
+  "changed_on_each_retry": {
+    "second": [
+      "CutoffMetricForm",
+      "MaterialChartMetric",
+      "MaterialMetricChecks",
+      "PhysicalMetricChangeBudget",
+      "PhysicalMetricHistory"
+    ],
+    "third": [
+      "CutoffMetricForm",
+      "PhysicalMetricChangeBudget"
+    ],
+    "fourth": [
+      "MaterialChartMetric"
+    ],
+    "fifth": [
+      "MaterialMetricChecks"
+    ]
+  },
+  "exact_retry_diff_hunks": {
+    "second": {
+      "CutoffMetricForm": {
+        "patch_sha256": "9410567441ca0c64753cf7d1de439542bc19a7b00dc064e63169a0efb7a9ba32",
+        "changed_line_ranges": [
+          "-1,0 +2",
+          "-31 +32",
+          "-34 +35"
+        ]
+      },
+      "MaterialChartMetric": {
+        "patch_sha256": "037a758f18e3b3fcd426135f785cacdc866a729876164654be31533cfb434a91",
+        "changed_line_ranges": [
+          "-42 +42",
+          "-44 +44"
+        ]
+      },
+      "MaterialMetricChecks": {
+        "patch_sha256": "c5cc08ed37a90f4b4d3d1ea0aabec5eb91dc3662092a7cfb3ac9ff559b3674a1",
+        "changed_line_ranges": [
+          "-22,2 +22,2",
+          "-26 +26",
+          "-54,0 +55,6",
+          "-66,0 +73"
+        ]
+      },
+      "PhysicalMetricChangeBudget": {
+        "patch_sha256": "97cb748630018409a69f03eac849c3ed04e5c6d73749f40a0a2a456942052145",
+        "changed_line_ranges": [
+          "-36 +36"
+        ]
+      },
+      "PhysicalMetricHistory": {
+        "patch_sha256": "5ea73735ac45aa9b5f707da76adb7f00bae4ac0c2490352dc9c34d794acc5e13",
+        "changed_line_ranges": [
+          "-39 +39"
+        ]
+      }
+    },
+    "third": {
+      "CutoffMetricForm": {
+        "patch_sha256": "690322e72d6caed85ad0f0a3127790ee91db24314ce35dd5593652bfd157ae71",
+        "changed_line_ranges": [
+          "-16 +16,2",
+          "-23,0 +25,5"
+        ]
+      },
+      "PhysicalMetricChangeBudget": {
+        "patch_sha256": "96923cf1e83d42ba50e78478eb554dbf2585a7c08e6c16f255820de3fef77fa5",
+        "changed_line_ranges": [
+          "-59 +59,2"
+        ]
+      }
+    },
+    "fourth": {
+      "MaterialChartMetric": {
+        "patch_sha256": "b2e56c887d03093ed54ebfba6cdb334df29e699749ee89a41283d2de65f5a804",
+        "changed_line_ranges": [
+          "-13 +13"
+        ]
+      }
+    },
+    "fifth": {
+      "MaterialMetricChecks": {
+        "patch_sha256": "08bddec35602a4777f459564180b798112c1252efee307013eb794b25138372d",
+        "changed_line_ranges": [
+          "-31 +31,13"
+        ]
+      }
+    }
+  },
+  "source_sha256": {
+    "CutoffMetricForm": "7c7aa97118b6d473c8acdadd38aa9a927c79cfc07f09e8b88ccf38652b9b340a",
+    "MaterialChartMetric": "9371037c25b29af6dd723b4e1c07798f861ac3ec854900caab595b315e3d5df4",
+    "PhysicalMetricHistory": "4be9d4e03e0d686db5f727589aeab303459f95a30ccd7207eebf27dc3d013812",
+    "PhysicalMetricChangeBudget": "74c3ad735baebe8596a3f0bae239fce5a074de7ddc11ca51c0953ba3d4dee2fa",
+    "MaterialMetricChecks": "edde398bc624df97a7b6b5e9d682fcc253a12f320eeb6e92961363507ef575b0"
+  },
+  "project_inputs_each_attempt": 30,
+  "control_sha256": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "registered_headers": {
+    "cutoffChartMetricForm_smooth_positive": {
+      "original": "eefc22ec8b7933c1a49dc29b7c87cba615fa5e651763928a919ab81feeab5bef",
+      "corrected": "f00bd15f1b2337d1aa890800c74eee030bb32904229715aa3c14bc516fa9fc60"
+    },
+    "exists_materialMetric_cutoffChart": {
+      "original": "a459fb7c37bf1f5aebac3390422776497acac92dd9a3d6b2158dc0e507e8ba27",
+      "corrected": "8e1202284461292003a9ac89365a1d1b0fd6791e564ef2dff4953665685a2389"
+    },
+    "chartHistoryTensor_eq_of_cutoffMetric_germ": {
+      "original": "37550a8056beb95ad9c9a1cc012d4adb6005ab98bde537a077e47716e918bf15",
+      "corrected": "83fd2c8e4ff54cdb5276421cf41dc0898e0a0a28a9440462755987036d124d9a"
+    },
+    "chartHistoryChange_weightedJetBound_of_cutoffMetric": {
+      "original": "6b1454b93acc738a074e22ff3269b253e9e40f43912957a0843bcaf81e40a2d1",
+      "corrected": "8225d3dfe7dadd3019ff4ab4231d9baf85be60585bba06290552bd9081f7cc1b"
+    }
+  },
+  "archived_attempts": 5,
+  "archived_processes": 10,
+  "deep_signature_count": 4,
+  "public_producers": 4,
+  "public_regressions": 0,
+  "anonymous_regressions": 4,
+  "query_count": 9,
+  "lake_jobs": 3232,
+  "every_query_reports_all_three": true,
+  "reused": [
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorField_originalResidual_eqOn",
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_contDiffOn",
+    "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self",
+    "CriticalEmbedding.Convergence.Smoothing.nativeRealInner_apply",
+    "CriticalEmbedding.Phase1.compactMetric_quadratic_bounds"
+  ]
+}

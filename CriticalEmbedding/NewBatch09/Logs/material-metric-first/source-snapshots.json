@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/CutoffMetricForm.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/material-metric-first/sources/CutoffMetricForm.lean.txt",
+      "sha256": "005f7a930233b59df25ef9fdd197440c52a66dbefa353ee20496855957c78024"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/MaterialChartMetric.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/material-metric-first/sources/MaterialChartMetric.lean.txt",
+      "sha256": "2f7d759d8796d0e44d834484b1823c33fdf012f6a3b866fda403d65e50d2c25b"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalMetricHistory.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/material-metric-first/sources/PhysicalMetricHistory.lean.txt",
+      "sha256": "94683f8ef1e8e5081e0ac648240fc2d92118aa61fdb27a8de137257246d77815"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalMetricChangeBudget.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/material-metric-first/sources/PhysicalMetricChangeBudget.lean.txt",
+      "sha256": "30bcf56d8316c6b945d131d49587f89ca41e8cf4d72b74b6d5649aa25cf7c2dd"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/MaterialMetricChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/material-metric-first/sources/MaterialMetricChecks.lean.txt",
+      "sha256": "080e385b92bf12ebd8e399de194544dc9598577bfd18379bddd1c48510b7518c"
+    }
+  ],
+  "runner_sha256": "f3938320c5aebdf38466dc987925d8bc1bc54da921807a426e1f317632254fa6",
+  "project_input_count": 30,
+  "snapshotted_before_first_command": true
+}

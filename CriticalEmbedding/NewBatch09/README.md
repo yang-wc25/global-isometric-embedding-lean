@@ -529,19 +529,61 @@ Across twelve packages there are 83 Lean sources, 209 distinct public
 definitions/theorems and 259 archived axiom-query occurrences, including
 50 queries of reused declarations. These are package verification counts.
 
-## Registered original-metric realization
+## Verified realization of the original metric
 
-`MATERIAL_METRIC_PLAN.md` (7446534808) fixes four complete heads and five
-paths before implementation. It will construct an actual smooth positive
-material metric from the same independently given manifold metric using
-the real chart pullback and a [0,1] cutoff. Each point's singleton lower
-bound suffices to package the genuine native Riemannian metric; no positive
-global infimum is added. Its exact readout will identify each physical
-endpoint's complete normalized residual as a true germ, then transport
-the same update's existing weighted budget with the same forcing. The
-actual globally smooth physical increment and its representative germ
-remain inputs. Only this graph and registration evidence enter the twelfth
-verified package; MC production and runtime evidence are excluded.
+The thirteenth verified package contains MC1–5. The actual chart pullback
+of the independently given original manifold metric is mixed with the
+standard real inner product using the fixed geometric [0,1] cutoff.
+This literal full bilinear form is globally smooth, symmetric and positive
+on nonzero vectors. At each point the original singleton quadratic bound
+gives the strict unit-sublevel boundedness needed to construct a genuine
+material-domain ContMDiffRiemannianMetric. The complete identity-chart
+readout recovers the same form; no positive global metric infimum is assumed.
+
+Each actual physical endpoint and its material representative then have
+the same complete normalized residual as a true germ on the unit plateau,
+including the original metric term. Applying this twice transports the
+same physical update's weighted residual-change budget with the same
+forcing, order, width, set and price. The actual physical increment and
+its representative germ remain inputs to this transport theorem.
+
+The fifth finite batch passed Lake (3232 jobs in 16.25 seconds), followed
+by five fresh strict processes in 9.34, 6.11, 7.57, 5.81 and 3.52 seconds.
+All five attempts preserve five pre-command source snapshots and the
+same runner; ten actual processes are recorded. Each attempt checks its
+complete 30-file project import closure and three controls at every
+process boundary. Four deep-printed complete types, four anonymous
+consumers and nine native axiom queries passed; each query reports only
+the standard three axioms. Independent and root validators passed.
+
+The original signature's sesquilinear standard-inner-product expression
+failed to elaborate as a real bilinear sum. The registered repair uses
+the already published nativeRealInner with the same two actual real
+inner-product evaluations. This is explicitly a changed Lean expression,
+with its exact semantic equality independently checked. Later failures
+concerned standard typeclass selection, composition expansion, an unused
+namespace in an open command and scalar simplification in an anonymous
+consumer. All failed sources and raw output are retained. See
+`MATERIAL_METRIC_TYPE_REPAIR.md`, `MATERIAL_METRIC_AUDIT.md` and
+`Verification/MATERIAL_METRIC_BUILD_REPORT.md`.
+
+Across thirteen packages there are 88 Lean sources, 213 distinct public
+definitions/theorems and 268 successful consumer axiom-query occurrences,
+including 55 queries of reused declarations. These are package verification
+counts, not a claim that the main theorem has been proved.
+
+## Registered source-buffered physical lift
+
+`PHYSICAL_LIFT_PLAN.md` (7446886625) fixes four complete heads and five
+paths before implementation. The literal chart-source indicator supplies
+an actual physical increment. Exact support and target germs, followed
+by a true support-closure buffer in the original manifold, yield global
+smoothness. A compact coordinate window in the target and a Hausdorff
+physical space suffice to construct that buffer. The final consumer
+removes the separately supplied physical increment and its germ from MC4,
+using this same indicator, original metric, forcing and numerical budget.
+Only this graph and registration evidence enter the thirteenth verified
+package. PL production and runtime evidence are excluded.
 
 Actual geometric image membership, common positive reserves and frame/shape
 tables remain upstream inputs. Global localization and means, Q04 joint

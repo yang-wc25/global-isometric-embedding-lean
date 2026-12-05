@@ -1,0 +1,12 @@
+{
+  "recorded_at": "2026-12-05T22:22:26.617341+00:00",
+  "first_attempt": "material-metric-first",
+  "original_plan_sha256": "014e7c46b7f9b316b08e23a0a0d2b9a3960e3a64f69459bbf788e0385ad3bf73",
+  "repair_document_sha256": "0323ef1c8f3612dddad46395546c0d0a4ae487018ae165170a975a470c7fb096",
+  "old_term": "(innerSL ℝ (E := D) : Form)",
+  "new_term": "(nativeRealInner D : Form)",
+  "semantic_witness": "CriticalEmbedding.Convergence.Smoothing.nativeRealInner_apply",
+  "new_hypotheses": false,
+  "new_public_definitions": false,
+  "producer_edits_not_started": true
+}

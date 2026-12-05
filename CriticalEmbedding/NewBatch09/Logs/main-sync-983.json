@@ -1,0 +1,305 @@
+{
+  "base_main": "495cbbc731b7f50b1f2a934a537663915607a289",
+  "synced_main": "983d15ea009d299b36681396c7c952d5fdad224f",
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "status": "modified",
+      "sha": "9d4a59c710224cea276e5e233cfd77cf01919489"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "status": "modified",
+      "sha": "7e6c0b4e00e7a5e5d9840cf519c0dc65d30d68fc"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_FOURIER_HANDOFF.md",
+      "status": "added",
+      "sha": "2086e97ba94952e0f75eedee31190abdc1385cec"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_HANDOFF_AUDIT.md",
+      "status": "added",
+      "sha": "b1cc3a18ef808f08d79e404d2704a1f8ef6ffa4a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_HANDOFF_MANIFEST.json",
+      "status": "added",
+      "sha": "5a0aa5e31ac4fc1300eb0e0063719ac8a9b55437"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_HANDOFF_VERIFICATION.json",
+      "status": "added",
+      "sha": "2b6d0638f6b92ac6b3ef32c3b5a3ab2f7db5b306"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_PATH_FIBER_AUDIT.md",
+      "status": "added",
+      "sha": "8679dd1a3b00b03e9bd26b6b0d0086a0fd5f6626"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/FIXED_ENERGY_REUSE_HANDOFF.md",
+      "status": "added",
+      "sha": "ce2dd5320d68c02be9a5e2d4f312eed202807878"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/toeplitz-handoff-coordination.json",
+      "status": "added",
+      "sha": "2550c5a59d21976d6a655320fe0eca6cde94e290"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_TOEPLITZ_HANDOFF.json",
+      "status": "added",
+      "sha": "e90afacd404455b78698c8dd26cf560c089170c8"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "status": "modified",
+      "sha": "341e9e8911ec2aedc02e20a06ee5c2317452d957"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "status": "modified",
+      "sha": "1d9ffa65727470ee7d1e73f4d418ef195a9023bc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "status": "modified",
+      "sha": "814bdbeecbf3c2987a2e434af7675a009f66f8a7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-moving-pencil-01/canonical-axioms.log",
+      "status": "added",
+      "sha": "a76d8cb776cc28c860911161ba95da2691b3473e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-moving-pencil-01/default.log",
+      "status": "added",
+      "sha": "edf47cd0eb65184b406252158a766c3a3bf512be"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-moving-pencil-01/moving-pencil.log",
+      "status": "added",
+      "sha": "59bc51ebf17302b5814331eb7a44b26a92628523"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-moving-pencil-01/receipt.json",
+      "status": "added",
+      "sha": "47ff08f18d65340993883fd23f9fc5976a393b72"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/publication-495cbbc7.json",
+      "status": "added",
+      "sha": "c95fdc3fd3671cb57bc6bcb1e21e5908fcaca0f8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/All.lean",
+      "status": "added",
+      "sha": "2813faf606e6a0ea0c2f9ffaa9dc3067ac419769"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Audit.md",
+      "status": "added",
+      "sha": "20ef05fdf7fa66c430ea90ffc84ac604e2e0eb99"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/BUILD.md",
+      "status": "added",
+      "sha": "10fe95a6d608fee206271b2b369a3e988a777742"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/CLAIM.md",
+      "status": "added",
+      "sha": "c9093f4c524f193679587cd383d5072eb3e55df8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Checks.lean",
+      "status": "added",
+      "sha": "c4e8093985582920d7a4ec078a2c46cdfc72945b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/DAG.md",
+      "status": "added",
+      "sha": "795d0f5ef803793861b320b51fbbff123d9a864d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Exports.json",
+      "status": "added",
+      "sha": "cf7854110a11a9597d69fb9667c0757d60a6c524"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Family.lean",
+      "status": "added",
+      "sha": "c2d91bb78703993d043bb0a6fa49e3595757a9ca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/FamilyQueries.lean",
+      "status": "added",
+      "sha": "24da4bb3d6469ed53acc23050b0a5a3b00f44214"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-01/Source-input.lean.txt",
+      "status": "added",
+      "sha": "65262b746dc755f68ae73d79d01b8b5296926196"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-01/Source.log",
+      "status": "added",
+      "sha": "184bd70cd268707f38f030cf88223f38f8e61318"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-01/receipt.json",
+      "status": "added",
+      "sha": "062f5c0500056fd6758c248b699a0bee48f77c5f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-02/Source-input.lean.txt",
+      "status": "added",
+      "sha": "992293fb2553d0efed5b2e0f5c4efa3d1b122d2a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-02/Source.log",
+      "status": "added",
+      "sha": "bea89d922fa51b07cdfa30bfff119f179207d549"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-02/receipt.json",
+      "status": "added",
+      "sha": "79fcc4252203c98bba892721ba5a608d3d3d8940"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-03/Query-input.lean.txt",
+      "status": "added",
+      "sha": "24da4bb3d6469ed53acc23050b0a5a3b00f44214"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-03/Query.log",
+      "status": "added",
+      "sha": "ba24240017d5c862cecd9654416d6049759df408"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-03/Source-input.lean.txt",
+      "status": "added",
+      "sha": "c2d91bb78703993d043bb0a6fa49e3595757a9ca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-03/Source.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-03/receipt.json",
+      "status": "added",
+      "sha": "3d8dd305da42a5d04d34eff488de12768644dfd6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-deps01/KernelReadings-input.lean.txt",
+      "status": "added",
+      "sha": "4a1186cf6d4ff6563048ee3464b5d15554231006"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-deps01/KernelReadings.log",
+      "status": "added",
+      "sha": "5c78647103339306f5a2cb7f3516444a45565f1b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-deps01/receipt.json",
+      "status": "added",
+      "sha": "f1c27622abcd08c437a0eb9821a60deac5219b87"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-deps02/CoordinatePencil-input.lean.txt",
+      "status": "added",
+      "sha": "8ffd33470106d253cfb7f9b9bbbc8385c2cda119"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-deps02/CoordinatePencil.log",
+      "status": "added",
+      "sha": "45def09b2c9bab4e39df3e08f06b032f40b7288e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-deps02/KernelReadings-input.lean.txt",
+      "status": "added",
+      "sha": "4a1186cf6d4ff6563048ee3464b5d15554231006"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-deps02/KernelReadings.log",
+      "status": "added",
+      "sha": "adad7ca91d9a6d6acf5fef08931b06b1343b1183"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/author-deps02/receipt.json",
+      "status": "added",
+      "sha": "b3a984b033a368a8dd8b13c202bb309ce9d5efd7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/dependency-intake.json",
+      "status": "added",
+      "sha": "d1a322e387a1f8ebc753093087b9aa2270c88929"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/family-intake.json",
+      "status": "added",
+      "sha": "75e528d016cdcf441c1bbc9b969b18333e5fa7cc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/independent/Audit.lean",
+      "status": "added",
+      "sha": "cca66f2d3c8b6c5694a1a9c4ab6677f050d05edb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/independent/Audit.log",
+      "status": "added",
+      "sha": "d5b72e7de68694c068c6344e97bbe27c30f22d03"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/independent/Family.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/independent/graph.json",
+      "status": "added",
+      "sha": "84959d10c237fd0064598bad0860101908094102"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/independent/receipt.json",
+      "status": "added",
+      "sha": "f158b3ef9c18172a1a7207f5901897b62a333b9e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/REUSE.md",
+      "status": "added",
+      "sha": "3a4c37e08fdd242283c1b0e0c82de3162e93d0a0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "status": "modified",
+      "sha": "9fc622e17ebfda4bbf3cf7c96cb6856bcb6da64e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/build_continuation.py",
+      "status": "modified",
+      "sha": "fa2ef7a711956b175c37eead7f5ed29ff604702c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+      "status": "modified",
+      "sha": "8ee53708f4626ebf589ff1032330548abf26afc3"
+    }
+  ],
+  "claim_count": 467,
+  "new_claim_ids": [
+    7446886625,
+    7446935010,
+    7446950862,
+    7446972045,
+    7447007607
+  ],
+  "checked_at": "2026-12-05T22:44:57.711685+00:00",
+  "complete": true,
+  "existing_lean_modified": [],
+  "material_metric_project_inputs_unchanged": 30,
+  "controls_unchanged": 3,
+  "published_own_non_document_inputs_unchanged": 802
+}

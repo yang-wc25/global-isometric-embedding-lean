@@ -1,0 +1,72 @@
+{
+  "queued_unix": 1796509490.7826006,
+  "base_main": "228db5b7bac1a11cc653fa677eb3756f5f41fd6e",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "CutoffMetricForm": "27f24d2c3744aea57823d335e0cdb9a2238fcdbe316f0128205afaec38e38575",
+    "MaterialChartMetric": "59e5aab96d3c8b1b7c13341aeb97dfd7e84ca865208590a95855f29ba4fddc65",
+    "PhysicalMetricHistory": "4be9d4e03e0d686db5f727589aeab303459f95a30ccd7207eebf27dc3d013812",
+    "PhysicalMetricChangeBudget": "f2684df2d66e4be416abf79b7440185fc8c2c7e74ee259dc4bfe712405edc542",
+    "MaterialMetricChecks": "d4a23da7b3fe503375e8625dd921d45866f3080536b13c80176bd9f5e95ec7d2"
+  },
+  "project_source_sha256": {
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding/NewBatch09/Normal/MaterialMetricChecks.lean": "d4a23da7b3fe503375e8625dd921d45866f3080536b13c80176bd9f5e95ec7d2",
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalMetricChangeBudget.lean": "f2684df2d66e4be416abf79b7440185fc8c2c7e74ee259dc4bfe712405edc542",
+    "CriticalEmbedding/Installation/Bridges.lean": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalMetricHistory.lean": "4be9d4e03e0d686db5f727589aeab303459f95a30ccd7207eebf27dc3d013812",
+    "CriticalEmbedding/Convergence/Smoothing/TensorSectionCoordinates.lean": "4a2ff9941fca046d8334dab9b90c0cdb9f07a83edd9792dc923f8cfc1469983f",
+    "CriticalEmbedding/Convergence/Smoothing/TensorJetEvaluation.lean": "d117e0df2154423777c440b68f3f21ce1d982bb8ce96d6a8081b348c214993d9",
+    "CriticalEmbedding/Convergence/Smoothing/ChartTensorFrames.lean": "fd0a8c80135108812576768c86e3f6392300cb53df0b895ae4721d658a4f7424",
+    "CriticalEmbedding/Convergence/Smoothing/ChartTensorSmoothing.lean": "8c9f93f66f899657d235a8bbe9618be94571b5a7bba09c922c6cb9c26b509ff0",
+    "CriticalEmbedding/Convergence/Smoothing/ChartSmoothing.lean": "6fb4aa30f8d5b02b8f0e667d5bbf871868fd9ca224c470ab7a1fdc6aa5cef0e5",
+    "CriticalEmbedding/Convergence/ErrorTransferJets.lean": "4683d0a0f485c6d462280c0996030f83997f605a0dd3062fca71bcca3dcad37c",
+    "CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb",
+    "CriticalEmbedding/Convergence/Scales.lean": "ee363eefacf2816631f1a71a6c34b47817a80ba467723cb5e4ea6bcea07b528f",
+    "CriticalEmbedding/Convergence/Checks/ScaleMargins.lean": "3176eb659becc858b969e177d547dac2ac6987d3b5b47c698be8c194f344985d",
+    "CriticalEmbedding/Convergence/ErrorTransfer.lean": "3693f63aae477df0d5aaf00d5fc9793f25195b6ba8e80038f84108d8b799b8c0",
+    "CriticalEmbedding/Correction/Phase1/TransferChecks.lean": "5d741efd513b2cc985ae99f8833d68aa21bc7cd237f13a2aba6a4b36fbeaea00",
+    "CriticalEmbedding/Correction/Phase1/InterfaceChecks.lean": "94e49e031775a38e75c86f976ba7a036419db7bff33c5b50d31d307ab80b3ac0",
+    "CriticalEmbedding/Convergence/Smoothing/RealGramSmooth.lean": "a0edef83cada977ba3626ecae74ebe96b2d8950c8082942afccef1f2be49e7c2",
+    "CriticalEmbedding/Convergence/MetricHistory.lean": "c4bb1fd2d272037d68c5dbce9493cf6b0551d5721fd14fa0cb39d3d6c5e15ea2",
+    "CriticalEmbedding/Convergence/GradientTable.lean": "80644b340bafd8fa8d4bc6244bbed69728a16d2c599ac98a0e66e506823800ae",
+    "CriticalEmbedding/Convergence/PositionHistory.lean": "193035a2ecc3a455881ad9289c35b38a2320dfb90d9f790b40bfbabd92cbffec",
+    "CriticalEmbedding/Convergence/ScaleDecay.lean": "0cc0fd7934399675cad8f2c0721e53db2d3498ec7638ad9a4ffa004fb91a1b25",
+    "CriticalEmbedding/Convergence/BlockSchedule.lean": "45944d68cf8443248d844a6b49bdaa823455f6bdfbb730b441efb8001f406324",
+    "CriticalEmbedding/Convergence/Checks/BlockBudget.lean": "5a5f881372050cc06137486cea9643155589e4c6abf06ca78a8905c571d704ff",
+    "CriticalEmbedding/Convergence/Checks/BlockControl.lean": "ef55adca9672b6b78f6920dd423876b9e17dbac3260ffb2867577da6eca0688a",
+    "CriticalEmbedding/NewBatch09/Normal/MaterialChartMetric.lean": "59e5aab96d3c8b1b7c13341aeb97dfd7e84ca865208590a95855f29ba4fddc65",
+    "CriticalEmbedding/Convergence/Smoothing/MaximalChartTensorSmoothing.lean": "a1cb36b16196a81bdfd4ee458a0ffbc0d44d713bf49c344d96c56f6ff67a67f8",
+    "CriticalEmbedding/Foundations/Phase1/MetricBounds.lean": "787f113b6a2713f6d09bcf61756d65e507757dd036a93229b56f60ae87c6eed1",
+    "CriticalEmbedding/NewBatch09/Normal/CutoffMetricForm.lean": "27f24d2c3744aea57823d335e0cdb9a2238fcdbe316f0128205afaec38e38575"
+  },
+  "control_sha256": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.MaterialMetricChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796509492.7809796,
+      "finished_unix": 1796509520.8865914,
+      "exit_code": 1,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/material-metric-second/lake.log",
+      "log_sha256": "b017ab91c8a4d22a8ec7e25103e8ed10c5f884a66b44b5783cd63f39e6dee4fa"
+    }
+  ],
+  "scope": "MC1\u20135 actual prescribed chart metric and physical residual germs",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "f3938320c5aebdf38466dc987925d8bc1bc54da921807a426e1f317632254fa6",
+  "lock_acquired_unix": 1796509492.7798285,
+  "finished_unix": 1796509520.8889441,
+  "passed": false
+}

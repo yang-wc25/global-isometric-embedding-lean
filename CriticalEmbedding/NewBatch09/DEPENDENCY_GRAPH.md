@@ -355,7 +355,7 @@ report only the standard three axioms. Independent and root validators
 passed; two anonymous regressions compiled and there were no CF repairs.
 
 
-## MC1–5: preimplementation same prescribed metric in the material chart
+## MC1–5: verified same prescribed metric in the material chart
 
 `MATERIAL_METRIC_PLAN.md` (7446534808) fixes four complete heads while five production
 paths are absent. CF1 fixes geometry before g and later fields. The literal
@@ -367,4 +367,26 @@ physical update and forcing retain the existing weighted change budget
 (MC4). MC5 independently checks the four signatures and closures.
 No global positive metric floor or automatic source-side gluing is claimed.
 The real globally smooth Nphys and its representative germ remain explicit.
-Fresh claim registration precedes production.
+The original type expression is preserved in the plan and its exact real
+bilinear repair is recorded separately. Fifth Lake3232/16.25s and five
+fresh strict processes passed, with 30 actual project imports and three
+controls frozen in all five attempts. Four complete deep types, nine
+standard-only native queries and four anonymous consumers passed.
+Independent and root validators checked all ten actual processes and all
+25 pre-command source snapshots. The four failed attempts remain archived.
+
+
+## PL1–5: preimplementation physical lift with source-side support control
+
+`PHYSICAL_LIFT_PLAN.md` (7446886625) freezes four complete heads while all five production
+paths are absent. PL1 gives the literal source indicator's exact support
+and target germs; PL2 uses the true closure of a.symm''Q in M to prove
+global smoothness and physical support. PL3 produces that buffer from a
+compact coordinate set inside the target and T2 on M. PL4 removes the
+given Nphys and its germ from MC4 by constructing the same physical
+increment, keeping the original metric, forcing and budget. PL5 audits
+the real signatures and closures. The buffer is a sufficient fixed-window
+condition, not a necessary condition for every field. PL2 allows noncompact
+Q and does not inherit PL4's extra target or global-manifold assumptions.
+Global covariant forcing and off-support residual invariance are subsequent
+edges. Fresh registration precedes production.

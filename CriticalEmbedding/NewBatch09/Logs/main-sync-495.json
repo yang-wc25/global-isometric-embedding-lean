@@ -1,0 +1,174 @@
+{
+  "base": "228db5b7bac1a11cc653fa677eb3756f5f41fd6e",
+  "head": "495cbbc731b7f50b1f2a934a537663915607a289",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "status": "modified",
+      "sha": "841a650aac1a3616abdb44eecbdd9fddcfcabc6a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "status": "modified",
+      "sha": "2226b2ca80b3640b79a9f8962ea5fb6d93d4e383"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-native-radial-sublevel-01/canonical-axioms.log",
+      "status": "added",
+      "sha": "97a38cc47363842f5de1d68d54d8668d94e5c44f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-native-radial-sublevel-01/default.log",
+      "status": "added",
+      "sha": "edf47cd0eb65184b406252158a766c3a3bf512be"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-native-radial-sublevel-01/native-radial-sublevel.log",
+      "status": "added",
+      "sha": "c6ef9b64279f292dfd4cd1a8a069fc0a97081110"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-native-radial-sublevel-01/receipt.json",
+      "status": "added",
+      "sha": "2ad719c8273afe273e6ffa67fe871108fed49aca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/publication-7feced08.json",
+      "status": "added",
+      "sha": "667e9421c2f489a1da52710ed12946c166a00696"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/All.lean",
+      "status": "added",
+      "sha": "9bc3e8e854fc2392aa52468523d62a30a1b9974b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Audit.md",
+      "status": "added",
+      "sha": "c1dc6f82f1d2fcbd9803c007b09d578e88869a98"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/BUILD.md",
+      "status": "added",
+      "sha": "189d6880373220c13f8af5f5a8f3b3cd730f1462"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/CLAIM.md",
+      "status": "added",
+      "sha": "8e2cac7a026188846d33df2f0142f67633308207"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Checks.lean",
+      "status": "added",
+      "sha": "3d48cd32404e17e14c743866f32e9ed7c187d277"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/DAG.md",
+      "status": "added",
+      "sha": "b582d09812d23a1c72ba294d3ee94b6e1d13e631"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Exports.json",
+      "status": "added",
+      "sha": "c0c1012c9f618a2f606dbd4624f229ee68068bef"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Logs/independent/Audit.lean",
+      "status": "added",
+      "sha": "e8819a53b98354692b2294f706c305230022f0c5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Logs/independent/Audit.log",
+      "status": "added",
+      "sha": "b12fd4979e442909a20030ef47a7951422a910b9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Logs/independent/Reference.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Logs/independent/graph.json",
+      "status": "added",
+      "sha": "4110d6e0ef340b4c2b9791fb80507cc4a2af422c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Logs/independent/receipt.json",
+      "status": "added",
+      "sha": "300e83eecfc244808aeb4bd5ce512ee3a556fc0b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Logs/production/Queries.lean",
+      "status": "added",
+      "sha": "d3ff69894b768c08b33cb07b8a9feb977e8841a1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Logs/production/first-AuditNativeRadial.lean.txt",
+      "status": "added",
+      "sha": "d3ff69894b768c08b33cb07b8a9feb977e8841a1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Logs/production/first-AuditNativeRadial.log",
+      "status": "added",
+      "sha": "8382e16738341d86185b83aacf2abf9a2a9a3dd9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Logs/production/first-Reference.lean.txt",
+      "status": "added",
+      "sha": "b51462fcc9d3a1578d0265def4c096f47bead41e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Logs/production/first-Reference.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Logs/production/first-input-intake.json",
+      "status": "added",
+      "sha": "799757fa400ee4aaad515bd291b61ae71873d1b6"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Logs/production/first-receipt.json",
+      "status": "added",
+      "sha": "f1542cc6c8ffaf8a623bcf8c4c4ea0868765e7f8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Logs/production/first-runner.log",
+      "status": "added",
+      "sha": "ce96a8f42910081745e2d514ee2bd42e4acc76fe"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/REUSE.md",
+      "status": "added",
+      "sha": "7d981161239dc00b4b107ac6773ccf1c4dbc905c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeRadialSublevel/Reference.lean",
+      "status": "added",
+      "sha": "b51462fcc9d3a1578d0265def4c096f47bead41e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "status": "modified",
+      "sha": "795fd3e19260ffc1f47eb01c7f708d0b584a1a5e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+      "status": "modified",
+      "sha": "197bffd7249b1bbd8e848daf80a83b09bccb05a5"
+    }
+  ],
+  "claim_count": 462,
+  "new_claim_ids": [
+    7446739119,
+    7446748742,
+    7446819393,
+    7446839361
+  ],
+  "checked_at": "2026-12-05T22:33:55.506816+00:00",
+  "complete": true,
+  "existing_lean_modified": [],
+  "material_metric_project_inputs_unchanged": 30,
+  "controls_unchanged": 3,
+  "published_own_non_document_inputs_unchanged": 802
+}

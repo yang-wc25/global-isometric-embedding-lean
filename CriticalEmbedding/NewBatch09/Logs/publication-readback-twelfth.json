@@ -1,0 +1,233 @@
+{
+  "commit": "228db5b7bac1a11cc653fa677eb3756f5f41fd6e",
+  "parent": "3f5c6cd3ade03f69bd2e529c7c6034c88ea548f8",
+  "expected_sha": "3f5c6cd3ade03f69bd2e529c7c6034c88ea548f8",
+  "force": false,
+  "tree": "977a6eece0a4f8b96a44c200a8d716a677e74ae5",
+  "update_success": true,
+  "entry_count": 35,
+  "full_utf8_and_blob_readback": true,
+  "rows": [
+    {
+      "path": "CriticalEmbedding/NewBatch09/CUTOFF_HISTORY_AUDIT.md",
+      "git_blob": "300f95faff23b62b9460396aaa14f33706761d39",
+      "full_utf8_match": true,
+      "characters": 6648
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+      "git_blob": "af3802aa19dc2601e814dec5bf5bae1778828e49",
+      "full_utf8_match": true,
+      "characters": 31153
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-audit.json",
+      "git_blob": "ff27bc694e220e856634ebb66e06a7645f18d6b7",
+      "full_utf8_match": true,
+      "characters": 3589
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/lake.log",
+      "git_blob": "c207491ce8c7563ca50e6eb256fa3f170ab241eb",
+      "full_utf8_match": true,
+      "characters": 115543
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/receipts.json",
+      "git_blob": "7a1d2b21c5579d21e26f9a92b42f19cfbfafd79e",
+      "full_utf8_match": true,
+      "characters": 15591
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/runner.py",
+      "git_blob": "274cd2eeeaf1842767b805197ca463547ecafd74",
+      "full_utf8_match": true,
+      "characters": 6606
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/source-snapshots.json",
+      "git_blob": "d30c0c914c5df2d40ba8e5ece037d3399d167d21",
+      "full_utf8_match": true,
+      "characters": 1657
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/ClosedObservationCutoff.lean.txt",
+      "git_blob": "9da138022274493c1a9a0fd8a90f2c2b8f04f2c5",
+      "full_utf8_match": true,
+      "characters": 1550
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/ComparisonGermInvariance.lean.txt",
+      "git_blob": "b7b803f68baa74f1c58925f556a43479150ad78f",
+      "full_utf8_match": true,
+      "characters": 1661
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/CutoffHistoryChecks.lean.txt",
+      "git_blob": "6016a49ff12d840805ffe1108cba693ead4309be",
+      "full_utf8_match": true,
+      "characters": 2394
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/CutoffHistoryEndpoints.lean.txt",
+      "git_blob": "9bb0aa6a51725aab60255ffbe8d78d672bf99c78",
+      "full_utf8_match": true,
+      "characters": 2678
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/sources/CutoffSmoothingHistory.lean.txt",
+      "git_blob": "bc9df1cc069407fbba07349e569f8f83b7201163",
+      "full_utf8_match": true,
+      "characters": 4308
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/strict-ClosedObservationCutoff.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/strict-ComparisonGermInvariance.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/strict-CutoffHistoryChecks.log",
+      "git_blob": "02aa197e02c352bfffac0547958c6ae5cb7530f6",
+      "full_utf8_match": true,
+      "characters": 7638
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/strict-CutoffHistoryEndpoints.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-first/strict-CutoffSmoothingHistory.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/cutoff-history-source-scan.json",
+      "git_blob": "9c578be76fc261c1b78e4b456c13e95cbf5a2066",
+      "full_utf8_match": true,
+      "characters": 5414
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/material-metric-phase1.json",
+      "git_blob": "be5dc7bb9192189b2a838f5ad80e07df88521cef",
+      "full_utf8_match": true,
+      "characters": 747
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/material-metric-registration.json",
+      "git_blob": "42e1903381c0856c4ca2c45d66d25c637988cf20",
+      "full_utf8_match": true,
+      "characters": 365
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-readback-eleventh.json",
+      "git_blob": "74b0671f48efacba2a89e53cb06ed64d5bc23794",
+      "full_utf8_match": true,
+      "characters": 9870
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/MATERIAL_METRIC_PLAN.md",
+      "git_blob": "7d8e34f02922f146d9d4a74fbe27bc6928af0eae",
+      "full_utf8_match": true,
+      "characters": 12923
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/ClosedObservationCutoff.lean",
+      "git_blob": "9da138022274493c1a9a0fd8a90f2c2b8f04f2c5",
+      "full_utf8_match": true,
+      "characters": 1550
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/ComparisonGermInvariance.lean",
+      "git_blob": "b7b803f68baa74f1c58925f556a43479150ad78f",
+      "full_utf8_match": true,
+      "characters": 1661
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/CutoffHistoryChecks.lean",
+      "git_blob": "6016a49ff12d840805ffe1108cba693ead4309be",
+      "full_utf8_match": true,
+      "characters": 2394
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/CutoffHistoryEndpoints.lean",
+      "git_blob": "9bb0aa6a51725aab60255ffbe8d78d672bf99c78",
+      "full_utf8_match": true,
+      "characters": 2678
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/CutoffSmoothingHistory.lean",
+      "git_blob": "bc9df1cc069407fbba07349e569f8f83b7201163",
+      "full_utf8_match": true,
+      "characters": 4308
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/README.md",
+      "git_blob": "6413f414275ed298fda6aac5f925fb2630d7e3f6",
+      "full_utf8_match": true,
+      "characters": 33991
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/CUTOFF_HISTORY_BUILD_REPORT.md",
+      "git_blob": "c3da92591283877bdf05e25f0e955a2488dedc71",
+      "full_utf8_match": true,
+      "characters": 8683
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/validate_cutoff_history.py",
+      "git_blob": "e4492774198948f9d215fcabaefda7c0a03e63a1",
+      "full_utf8_match": true,
+      "characters": 4711
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/verify_cutoff_history.py",
+      "git_blob": "274cd2eeeaf1842767b805197ca463547ecafd74",
+      "full_utf8_match": true,
+      "characters": 6606
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-twelfth-audit.json",
+      "git_blob": "6866362cf0fc2b93b00a53d3bac7ab2731b3e1e9",
+      "full_utf8_match": true,
+      "characters": 12491
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-7fe.json",
+      "git_blob": "c9af514eb59a8c6bc9cca586029c9e2c9d4ca005",
+      "full_utf8_match": true,
+      "characters": 6785
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-twelfth-preflight.json",
+      "git_blob": "148602ce30a6f10ce06c9b855cc2092f03b2a1e6",
+      "full_utf8_match": true,
+      "characters": 686
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-twelfth-last-sync.json",
+      "git_blob": "1ad3a022f90598cf9ab55501095742fdea59bac1",
+      "full_utf8_match": true,
+      "characters": 3384
+    }
+  ],
+  "compare": {
+    "changed_paths_exact": true,
+    "ahead_by": 1,
+    "behind_by": 0,
+    "added": 33,
+    "modified": 2
+  },
+  "original_frozen_payload_sha256": "e4cc858c50616c9ea3bea92b17707413647c84d6cec691d6f70f5d7be802a179",
+  "original_31_independent_audit": "publication-twelfth-audit.json",
+  "last_root_sync_sha256": "9b48c146e7beb0d20dbb0cf330b226fedbe6fd61e50c4ea030b1d1535bdb3ef8",
+  "no_failed_cas": true
+}

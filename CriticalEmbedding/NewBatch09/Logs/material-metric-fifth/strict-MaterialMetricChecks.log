@@ -1,0 +1,97 @@
+@cutoffChartMetricForm_smooth_positive : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold 𝓘(ℝ, E n) ∞ M],
+  ∀ a ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M,
+    ∀ (ψ : E n → ℝ),
+      ContDiff ℝ ∞ ψ →
+        tsupport ψ ⊆ a.target →
+          (∀ (z : E n), ψ z ∈ Icc 0 1) →
+            ∀ (g : Bundle.ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n))),
+              have B := fun z => ψ z • maximalTensorCoordinates a g.inner z + (1 - ψ z) • nativeRealInner (E n);
+              ContDiff ℝ ∞ B ∧ (∀ (z v w : E n), ((B z) v) w = ((B z) w) v) ∧ ∀ (z v : E n), v ≠ 0 → 0 < ((B z) v) v
+@exists_materialMetric_cutoffChart : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold 𝓘(ℝ, E n) ∞ M],
+  ∀ a ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M,
+    ∀ (ψ : E n → ℝ),
+      ContDiff ℝ ∞ ψ →
+        tsupport ψ ⊆ a.target →
+          (∀ (z : E n), ψ z ∈ Icc 0 1) →
+            ∀ (g : Bundle.ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n))),
+              ∃ gMat,
+                ∀ (z : E n),
+                  maximalTensorCoordinates (OpenPartialHomeomorph.refl (E n)) gMat.inner z =
+                    ψ z • maximalTensorCoordinates a g.inner z + (1 - ψ z) • nativeRealInner (E n)
+@chartHistoryTensor_eq_of_cutoffMetric_germ : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold 𝓘(ℝ, E n) ∞ M],
+  ∀ a ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M,
+    ∀ (ψ : E n → ℝ) (g : Bundle.ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n)))
+      (gMat : Bundle.ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n))),
+      (∀ (z : E n),
+          maximalTensorCoordinates (OpenPartialHomeomorph.refl (E n)) gMat.inner z =
+            ψ z • maximalTensorCoordinates a g.inner z + (1 - ψ z) • nativeRealInner (E n)) →
+        ∀ (μ : ℝ) (P : M → E (criticalDim n)) (p : E n → E (criticalDim n)),
+          ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ P →
+            ContDiff ℝ ∞ p →
+              ∀ {z : E n},
+                z ∈ a.target →
+                  (ψ =ᶠ[𝓝 z] fun x => 1) →
+                    p =ᶠ[𝓝 z] P ∘ ↑a.symm →
+                      Convergence.chartHistoryTensor gMat μ p (OpenPartialHomeomorph.refl (E n)) =ᶠ[𝓝 z]
+                        Convergence.chartHistoryTensor g μ P a
+@chartHistoryChange_weightedJetBound_of_cutoffMetric : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold 𝓘(ℝ, E n) ∞ M],
+  ∀ a ∈ maximalAtlas 𝓘(ℝ, E n) ∞ M,
+    ∀ (ψ : E n → ℝ) (g : Bundle.ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n)))
+      (gMat : Bundle.ContMDiffRiemannianMetric 𝓘(ℝ, E n) ∞ (E n) (TangentSpace 𝓘(ℝ, E n))),
+      (∀ (z : E n),
+          maximalTensorCoordinates (OpenPartialHomeomorph.refl (E n)) gMat.inner z =
+            ψ z • maximalTensorCoordinates a g.inner z + (1 - ψ z) • nativeRealInner (E n)) →
+        ∀ (μ : ℝ) (Fphys Nphys : M → E (criticalDim n)) (F N : E n → E (criticalDim n))
+          (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ),
+          ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ Fphys →
+            ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ Nphys →
+              ContDiff ℝ ∞ F →
+                ContDiff ℝ ∞ N →
+                  ∀ {Q : Set (E n)},
+                    Q ⊆ a.target →
+                      (∀ z ∈ Q, ψ =ᶠ[𝓝 z] fun x => 1) →
+                        (∀ z ∈ Q, F =ᶠ[𝓝 z] Fphys ∘ ↑a.symm) →
+                          (∀ z ∈ Q, N =ᶠ[𝓝 z] Nphys ∘ ↑a.symm) →
+                            ∀ (J : ℕ) (δ : { r // 0 < r }) {L : ℝ},
+                              Installation.WeightedJetBound J δ Q
+                                  (fun z =>
+                                    Convergence.chartHistoryTensor gMat μ (F + μ • N) (OpenPartialHomeomorph.refl (E n))
+                                          z -
+                                        Convergence.chartHistoryTensor gMat μ F (OpenPartialHomeomorph.refl (E n)) z -
+                                      W z)
+                                  L →
+                                Installation.WeightedJetBound J δ Q
+                                  (fun z =>
+                                    Convergence.chartHistoryTensor g μ (Fphys + μ • Nphys) a z -
+                                        Convergence.chartHistoryTensor g μ Fphys a z -
+                                      W z)
+                                  L
+'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Phase1.compactMetric_quadratic_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_reconstruct_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.chartTensorField_originalResidual_eqOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.nativeRealInner_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.cutoffChartMetricForm_smooth_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.exists_materialMetric_cutoffChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartHistoryTensor_eq_of_cutoffMetric_germ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartHistoryChange_weightedJetBound_of_cutoffMetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

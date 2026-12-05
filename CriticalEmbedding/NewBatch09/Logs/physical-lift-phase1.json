@@ -1,0 +1,23 @@
+{
+  "frozen_at": "2026-12-05T22:33:03.831748+00:00",
+  "plan_sha256": "ce1070b3a2ce03434feefabac6dcb0bb2596ba72f89eb02fa6709826441af3da",
+  "head_digests": [
+    "80b6ca91d0693b1ac554589fcd9cad181be15c050fc5fcbfd973c54be62800fe",
+    "5f525941192985d48d604bb7eee2cf9f0e83804b3586e037224d0e13128f3fc0"
+  ],
+  "production_paths": [
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalChartSupport.lean",
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtension.lean",
+    "CriticalEmbedding/NewBatch09/Normal/CompactChartBuffer.lean",
+    "CriticalEmbedding/NewBatch09/Normal/LiftedPhysicalMetricBudget.lean",
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtensionChecks.lean"
+  ],
+  "all_paths_absent": true,
+  "heads_reviewed_by": [
+    "root",
+    "reuse_bridge",
+    "proof",
+    "audit"
+  ],
+  "registered": false
+}
