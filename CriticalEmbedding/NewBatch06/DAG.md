@@ -38,6 +38,8 @@ the same actual a,c₀,c₁ and does not add the unnecessary hypothesis a ∈ P.
 | G1d | Restrict the SAME physical tables by the actual real pair; identify its whole phaseRowGram with the Hermitian block and its weighted-column Gram. | G1c, I2, T4, rectangular pullback | PhysicalPairRestriction.lean; second verified group |
 | G7 | Choose a positive explicit quadratic irrational and strict margins inside the SAME noncentral closed plane interval, preserving the actual tests and derivative floor. | T6, G4, rational density, mean-value theorem | QuadraticRatioBracket.lean; second verified group |
 | T7 | Call the original public frame producer ONCE and pass its same witnesses to the spectral-window consumer. | Original HermitianCrossing, T6 | SelectedFrame.lean; second verified group |
+| G1e | For the SAME physical two-column restriction and interpolating H, identify the actual weighted operator's signed ratio and its local derivative germ. | G1d, G3, G4, eventual equality | PhysicalPairSpectrum.lean; third source group |
+| G7b | Produce the unique interior quadratic center and residual-to-distance inverse bound on G7's SAME closed interval and same ratio. | G7, intermediate-value and mean-value theorems | SpectralCenter.lean; third source group |
 
 G1c fixes phaseRowGram(X,F)=(2*Complex.I)⁻¹ • (XᴴF−FᴴX), for any column
 index κ; only its spectral consumer specializes κ=Fin 2. The square-root

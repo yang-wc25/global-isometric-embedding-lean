@@ -91,3 +91,20 @@ default Lake build and fresh strict audit also exited 0. See
 `verify_continuation.py` for exact scope and reproducible evidence.
 The later physical-ratio germ, unique-center and compatibility/election
 consumers remain separately counted; these groups do not prove Theorem 1.
+
+## Third source group: actual weighted spectrum and a unique center
+
+| Source | Result |
+|---|---|
+| PhysicalPairSpectrum | Identify the same square-root-weighted physical operator's signed spectrum and ratio; transport the ratio germ and derivative from eventual interpolation without assuming a smooth square root |
+| SpectralCenter | Use a true endpoint bracket and positive derivative floor to obtain one interior solution, uniqueness on the whole closed interval, and a quantitative inverse bound |
+| SpectralConsumersChecks | Check all six public signatures and their individual transitive axiom lists |
+
+These are one definition and five proved theorems. The independent strict
+audit checks all six names and finds only the standard three axioms; exact
+source hashes and raw output are in SPECTRAL_CONSUMERS_AUDIT.md.
+The reproducible full sequence is verify_spectral_consumers.py. Its actual
+explicit Lake, default Lake and fresh strict check all exited 0 with
+unchanged source hashes and exact six-name matches. See
+SPECTRAL_CONSUMERS_VERIFICATION.md and its complete raw logs. No pending
+compatibility, frame-election or Hessian adapter enters these counts.

@@ -123,7 +123,7 @@ After the R1/R2 registrations and a fresh check of all 207 Issue comments,
 isolate PhysicalLeftRestriction.lean. For a real-linear table map
 M : W →ₗ[ℝ] Matrix ι κ ℝ and the same real a,c : κ → ℝ, define
 restrictPhysicalLeftPair M a c as right multiplication by the actual real
-two-column matrix [a,c], using Matrix.mulRightLinearMap and LinearMap.comp.
+two-column matrix [a,c], using mulRightLinearMap and LinearMap.comp.
 Prove that physicalRightColumns of this map at the same b : Fin 2 → W
 equals columnsOfRealImag (M (b 0)) (M (b 1)) * realPairColumns a c.
 Only the contracted left index κ needs Fintype; no right-basis independence,
@@ -132,3 +132,97 @@ missing semantic exchange needed to feed R2's actual compatibility and
 Gram identity into R1. The complex right-chart parameter and real
 left-plane parameter remain distinct. The proof agent owns this new file;
 all already frozen sources remain unchanged.
+
+## E2: the same real right pair through the elected plane and simple root
+
+PhysicalRightElection.lean consumes E1, R3 and R1. Start from the same two
+real-linear large table maps X,F : W →ₗ[ℝ] Matrix ι κ ℝ and b₁,b₂ : W.
+The rank≥9 and independent-reading hypotheses refer to their actual
+columnsOfRealImag (X b₁) (X b₂) and (F b₁) (F b₂). E1's single table choice
+determines one common d=b₂ or d=−b₂ for BOTH maps; no uniqueness of this
+existential sign choice is asserted. The elected a,c₀,c₁, noncentral interval,
+quadratic surd, margins, center and inverse bound are exactly E1's witnesses.
+For every fixed real τ in that interval, R3 identifies the actual right
+columns of restrictPhysicalLeftPair X/F a (c₀+τ c₁) at [b₁,d] with E1's
+selected two-column matrices. Retain Ω=0, T.PosDef, Im T₀₁=τ and the ratio
+floor. Then call R1 at the distinct complex right-chart variable z, giving
+HasDerivAt of the SAME physicalCompatibilityCurve at z=0 with derivative
+(-4τ : ℂ), nonzero, and its unique zero in this affine chart. Positivity
+0<l≤τ produces the nonzero premise. Neither compatibility nor Gram identity
+is assumed; neither frame election nor quadratic expansion is duplicated.
+No right-pair basis premise or positive-H/Schur existence producer is added.
+The reuse_bridge agent owns this new file after registration; E1 and R3
+remain dependencies requiring their own actual successful checks.
+
+## R4: the actual right pair is independent from the existing rank input
+
+PhysicalRightIndependence.lean is a consequence of the given physical data,
+not a new election of right vectors. For real-linear X,F on W, prove that
+0 < rank(Re(phaseRowGram (columnsOfRealImag (X b₁) (X b₂))
+  (columnsOfRealImag (F b₁) (F b₂))))
+implies LinearIndependent ℝ [b₁,b₂]. The private algebraic step proves that
+columns reconstructed from cA,dA and cB,dB, with the same real scalars c,d,
+have zero real Gram part. Reuse Mathlib linearIndependent_fin2 and rank_zero.
+This adds no right-basis assumption to E2: its rank≥9 already suffices.
+The original OpenedCompatibility keeps the coordinate determinant and
+smooth continuation producer; the present leaf does not reproduce either
+the determinant calculation or its chart-opening result. It only verifies
+that the original real frame in that chart is an actual independent pair.
+The root owns this file; no already frozen source is changed.
+
+## R5: pull back the published smooth root along the actual physical tables
+
+PhysicalCompatibilityContinuation.lean uses the original published
+CompatibilityNeighborhood producer, without a new implicit-function proof.
+Let E be any real normed parameter space and W any real module. Families
+X,F : E → (W →ₗ[ℝ] Matrix ι (Fin 2) ℝ) use one fixed b : Fin 2 → W.
+Near x₀, assume ContDiffAt ℝ ∞ only for the four actual evaluated matrix
+families X(·)(b v), F(·)(b v), v : Fin 2. First prove smoothness of the
+actual finite-sum rightPhysicalTable X(·) F(·) b i j. At the base point,
+the actual Ω₀₁=0 and Im T₀₁≠0 provide the original root hypotheses through
+R1's identities. Directly consume exists_nearby_smooth_compatibility_root
+and rewrite its output as the same physicalCompatibilityCurve: one g with
+g(x₀)=0, C∞ at every nearby parameter, vanishing actual curve at g(x),
+and the original joint local graph uniqueness near (x₀,0).
+The eventual C∞ premise matches the published upstream theorem and is not
+silently weakened to one ContDiffAt ∞ assertion. W needs no topology, and
+no smoothness of an entire unevaluated LinearMap family is introduced.
+This is a semantic pullback of given families, not a physical Schur-family
+producer, Hessian continuation, or a global uniqueness assertion.
+The proof agent owns this file after R3; the first 20-declaration election
+audit remains a separate frozen group.
+
+## H1/H2: direct matrix consumers of the original marked-Hessian producers
+
+PhysicalHessian.lean is reserved for two thin semantic adapters, to be
+implemented only after the original MarkedPhasePivots and
+MarkedPhaseNeighborhood sources are publicly available on main. Their
+existence and smooth-extension proofs remain entirely with the original
+team. For the SAME X,F define the mark j as (X.col j,F.col j). Use the
+original markedPhaseGram_eq_matrix to identify its Hermitian array with
+phaseRowGram X F, and identify phaseSymplectic of two marks with the
+corresponding entry of phaseCompatibilityMatrix X F.
+
+H1 consumes exists_marked_phase_hessian from the two actual hypotheses
+phaseRowGram(X,F).PosDef and phaseCompatibilityMatrix(X,F)=0. Its output
+is one H with H.transpose=H, H*X=F, and phaseImaginaryWeight(H).PosDef;
+the last conclusion directly uses the already verified
+phaseImaginaryWeight_posDef_of_real_test. No H existence proof is copied.
+
+H2 consumes exists_smooth_marked_phase_hessian for families X,F on an
+arbitrary real normed parameter space: the same eventual C∞ assumptions
+on X,F and eventual full compatibility, with Gram positivity at the base.
+Return the same G from that producer, with nearby C∞, symmetry, G*X=F
+and positive definite imaginary weight. Use its real quadratic positivity
+and the same H1 weight conversion. The topology on finite matrix spaces
+is the source's elementwise topology. Do not assume a smooth square root.
+These adapters will feed the existing PhysicalPairSpectrum germ theorem
+on a single elected frame, without rerunning the frame election.
+
+Availability update: both original producers are now public in main
+3093c29a5e1566ae0765e7ebe3d6a9e4a50fbee2 and have been synchronized by
+their Git blob hashes: MarkedPhasePivots
+13a3609d4d12bf4893f5e4368de034098a2b4fcc and MarkedPhaseNeighborhood
+7a432327faeec1db1096be6dc5d3f1ab386a0cc5. The existing reuse_bridge
+agent may implement these two owned adapters. Their local implementation
+and verification are separate from the already checked third source group.

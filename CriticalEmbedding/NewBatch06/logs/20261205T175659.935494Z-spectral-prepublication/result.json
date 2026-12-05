@@ -1,0 +1,105 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalPairSpectrum.lean": "2372e94eefaf5ef598e03448fc4c4a5bafeba9e339aa4350894abfa8c9ef260b",
+    "CriticalEmbedding/NewBatch06/SpectralCenter.lean": "cdcb76555c5afdd69f4969611297b74dec1d3230338ad8e7e675f0d132af3de6",
+    "CriticalEmbedding/NewBatch06/SpectralConsumersChecks.lean": "b6c122b51184c9391e0dfcdccee1a35a7988200acaf1def94cce811ca7a55a2d"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalPairSpectrum.lean": "2372e94eefaf5ef598e03448fc4c4a5bafeba9e339aa4350894abfa8c9ef260b",
+    "CriticalEmbedding/NewBatch06/SpectralCenter.lean": "cdcb76555c5afdd69f4969611297b74dec1d3230338ad8e7e675f0d132af3de6",
+    "CriticalEmbedding/NewBatch06/SpectralConsumersChecks.lean": "b6c122b51184c9391e0dfcdccee1a35a7988200acaf1def94cce811ca7a55a2d"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.064,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T175659.935494Z-spectral-prepublication/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.SpectralConsumersChecks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 7.747,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T175659.935494Z-spectral-prepublication/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 1.622,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T175659.935494Z-spectral-prepublication/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/SpectralConsumersChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 1.97,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T175659.935494Z-spectral-prepublication/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 6,
+    "signature_count": 6,
+    "declarations": {
+      "CriticalEmbedding.NewBatch06.weightedPhysicalPair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.weightedPhysicalPair_invariants": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.weightedPhysicalPair_signed_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.weightedPhysicalPair_ratio_germ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_unique_interior_center_of_deriv_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.planeSpectralRatio_quadratic_center": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_axiom_names": [],
+    "unexpected_axiom_names": [],
+    "missing_signature_names": [],
+    "unexpected_signature_names": [],
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "exit_status": 0,
+  "scope": "Physical spectrum and interior center on the stated matrix and derivative hypotheses."
+}

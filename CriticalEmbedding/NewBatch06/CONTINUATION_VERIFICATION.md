@@ -35,3 +35,14 @@ not copied. The positive Hessian existence and physical ordinary opening are
 still upstream obligations. PhysicalPairSpectrum, SpectralCenter and subsequent
 compatibility/election modules are not included in this 35-declaration count.
 No statement here is a proof of the unrestricted embedding theorem.
+
+## Publication and isolated verification of the downloaded bytes
+
+Commit af9b4fe67dd755247e8c2466f095686384d8de0a published this group with
+41 owned changes, all fully read back with matching Git blob hashes.
+The isolated downloaded verifier subsequently completed version, explicit
+Lake, default Lake and fresh strict 35-axiom checking with four exit-0
+results and unchanged six-source hashes. Actual times were 0.065, 50.816,
+7.201 and 3.492 seconds respectively. PUBLICATION.md and
+second-publication-readback.json record the exact immutable snapshot and
+complete logs/20261205T174147.014378Z-postpublication-af9b4fe/ receipt.

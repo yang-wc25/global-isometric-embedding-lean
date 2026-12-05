@@ -39,3 +39,32 @@ logs/20261205T171218.600047Z-postpublication-d75ef15/.
 This closes only the first helper-group publication/verification checkpoint.
 The global embedding theorem is still open; later physical and spectral
 consumers have separate verification records.
+
+## Second group: published, fully read back and rebuilt
+
+Published on main as `af9b4fe67dd755247e8c2466f095686384d8de0a`, with
+parent/expected_sha `a249026dce380858371e56fe2700fc467569c6f2` and tree
+`2d01fdec79884a71d33632cb319045ffe83e3e2c`; force=false succeeded.
+All 41 changed files are inside CriticalEmbedding/NewBatch06/ and match
+their complete downloaded contents and Git blob hashes. All submitted
+bytes, including historical logs, were preserved in this second payload.
+
+The independent downloaded snapshot contains 904 verified public baseline
+source/document files and 100 cumulative owned files read back from the
+two immutable publications. It began with an empty local .lake/build and
+used only the pinned shared package cache. The downloaded second verifier
+then completed all four actual commands:
+
+| Command | Exit | Elapsed |
+|---|---:|---:|
+| lean --version | 0 | 0.065 s |
+| lake build CriticalEmbedding.NewBatch06.ContinuationChecks | 0 | 50.816 s |
+| lake build | 0 | 7.201 s |
+| strict Lean ContinuationChecks | 0 | 3.492 s |
+
+All six checked source hashes agree before and after. The fresh audit
+prints 35 declarations' axiom reports, with only propext, Classical.choice
+and Quot.sound. See second-publication-readback.json and the complete
+logs/20261205T174147.014378Z-postpublication-af9b4fe/ outputs.
+Further spectral, compatibility and physical-election consumers continue
+with their separate actual checks; this checkpoint is not the global theorem.
