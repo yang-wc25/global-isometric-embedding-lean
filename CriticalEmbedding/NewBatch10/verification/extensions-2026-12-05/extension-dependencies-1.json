@@ -1,0 +1,15 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+    "CriticalEmbedding.NewBatch10.CancellationChecks",
+    "CriticalEmbedding.Foundations.Phase1.BundleHomOperations",
+    "CriticalEmbedding.Foundations.Phase1.StressMetric"
+  ],
+  "queued_at": "2026-12-05T16:58:55.626221+00:00",
+  "baseline_main": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+  "lock_acquired_at": "2026-12-05T17:06:21.349935+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-05T17:08:00.308271+00:00"
+}

@@ -1,0 +1,463 @@
+{
+  "status": "verified_for_subset",
+  "checked_at": "2026-12-05 17:47:03 UTC",
+  "scope": "Only the three listed sources and their twelve distinct public declarations.",
+  "public_declarations": 12,
+  "strict_axiom_reports": 15,
+  "distinct_queried_declarations": 12,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "strict_source_checks": [
+    {
+      "module": "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+      "source": "CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.lean",
+      "git_blob_sha1": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+      "sha256": "e7c3e489fb9783bc9cd44fa03c63b0f8904a55950d12254364cd64eb2b82eece",
+      "bytes": 5651,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.olean",
+        "CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.lean"
+      ],
+      "exit_code": 0,
+      "finished_at": "2026-12-05T16:57:36.028737+00:00",
+      "log": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/oblique-cancellation-1.log",
+      "receipt": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/oblique-cancellation-1.json",
+      "log_sha256": "76b5284d36d27a8ad7df9a211f99ce2b3e8eae91af7360fc3b4a0af2e3ac1b7e",
+      "axiom_reports": {
+        "CriticalEmbedding.NewBatch10.exists_critical_oblique_tangent_cancellation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_stable_trivialization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_full_stable_bundle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch10.exists_critical_oblique_tangent_cancellation",
+        "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_stable_trivialization",
+        "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_full_stable_bundle"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "source": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+      "git_blob_sha1": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "sha256": "3f107d4366414e95cc8f447825d9e6422676701a85c6d7c2e05de1ba90d646a3",
+      "bytes": 8006,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.olean",
+        "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean"
+      ],
+      "exit_code": 0,
+      "finished_at": "2026-12-05T17:16:33.800044+00:00",
+      "log": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-1/TwoProjectedStableEquiv-strict.log",
+      "receipt": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-1/receipt.json",
+      "log_sha256": "596184e617d09ac2d6040cd8c0650a918958e0cd35c75080b200037e46880746",
+      "axiom_reports": {
+        "CriticalEmbedding.NewBatch10.stableFst_twoNormalProjection": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_symm_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_symm_apply": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch10.contMDiff_twoProjectedStableInverse_eval": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch10.stableFst_twoNormalProjection",
+        "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv",
+        "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_apply",
+        "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_symm_apply",
+        "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv",
+        "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_apply",
+        "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_symm_apply",
+        "CriticalEmbedding.NewBatch10.contMDiff_twoProjectedStableInverse_eval"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.CancellationChecks",
+      "source": "CriticalEmbedding/NewBatch10/CancellationChecks.lean",
+      "git_blob_sha1": "a59b8b2ba2ce41f0dcf9e5a7922b78c5f996e742",
+      "sha256": "6ef2cab0edcb58eaa165242c88692183316f1eed2092468c06dc775754b5af22",
+      "bytes": 2886,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/CancellationChecks.olean",
+        "CriticalEmbedding/NewBatch10/CancellationChecks.lean"
+      ],
+      "exit_code": 0,
+      "finished_at": "2026-12-05T17:16:41.176364+00:00",
+      "log": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-1/CancellationChecks-strict.log",
+      "receipt": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-1/receipt.json",
+      "log_sha256": "73984051512c983267d296979ba60d8c6417579fd278d4177e6b3fd17c5e1a14",
+      "axiom_reports": {
+        "CriticalEmbedding.NewBatch10.exists_critical_oblique_tangent_cancellation": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_stable_trivialization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_full_stable_bundle": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CriticalEmbedding.NewBatch10.Checks.critical_injection_gram_from_stable_trivialization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch10.Checks.critical_injection_gram_from_stable_trivialization"
+      ]
+    }
+  ],
+  "successful_lake_build": {
+    "command": [
+      "lake",
+      "build",
+      "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "CriticalEmbedding.NewBatch10.CancellationChecks",
+      "CriticalEmbedding.Foundations.Phase1.BundleHomOperations",
+      "CriticalEmbedding.Foundations.Phase1.StressMetric"
+    ],
+    "exit_code": 0,
+    "finished_at": "2026-12-05T17:08:00.308271+00:00",
+    "jobs": 3213,
+    "log": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/extension-dependencies-1.log",
+    "receipt": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/extension-dependencies-1.json",
+    "log_sha256": "249c76962eb43fd6c49c2cd55d4ec1b57fce1e472ee14d89c261b4d0850263ae"
+  },
+  "dependency_check": {
+    "project_roots": [
+      "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+      "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "CriticalEmbedding.NewBatch10.CancellationChecks"
+    ],
+    "project_closure_count": 25,
+    "subset_sources": 3,
+    "published_dependencies": 22,
+    "published_B10_core_dependencies": 9,
+    "other_published_project_dependencies": 13,
+    "project_closure": [
+      {
+        "source": "CriticalEmbedding/Foundations/Target.lean",
+        "module": "CriticalEmbedding.Foundations.Target",
+        "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": []
+      },
+      {
+        "source": "CriticalEmbedding/Installation/PulsePrimitive.lean",
+        "module": "CriticalEmbedding.Installation.PulsePrimitive",
+        "git_blob_sha1": "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": []
+      },
+      {
+        "source": "CriticalEmbedding/Installation/PulseRotation.lean",
+        "module": "CriticalEmbedding.Installation.PulseRotation",
+        "git_blob_sha1": "06960f75d3ec5a9b066a0bdc1aea4062e27f96d9",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.Installation.PulseWindowReserve"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/Installation/PulseWindowAcceleration.lean",
+        "module": "CriticalEmbedding.Installation.PulseWindowAcceleration",
+        "git_blob_sha1": "17351a4b468225ef10b1841b366aa1c580bb6aa4",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.Installation.PulseWindows"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/Installation/PulseWindowReserve.lean",
+        "module": "CriticalEmbedding.Installation.PulseWindowReserve",
+        "git_blob_sha1": "69567f8baed516e6e2fb717ab35be70148c4f66d",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.Installation.PulseWindowAcceleration"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/Installation/PulseWindows.lean",
+        "module": "CriticalEmbedding.Installation.PulseWindows",
+        "git_blob_sha1": "f367f417869a19e34a6f4e27afdb49b935a1e060",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.Installation.PulsePrimitive"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch02/HyperplaneFrame.lean",
+        "module": "CriticalEmbedding.NewBatch02.HyperplaneFrame",
+        "git_blob_sha1": "b5b5debac6911ae7e2e16b32584a3cddca3ec8c9",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.NewBatch02.OmittedDirections",
+          "CriticalEmbedding.NewBatch02.SmoothHyperplane"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch02/OmittedDirections.lean",
+        "module": "CriticalEmbedding.NewBatch02.OmittedDirections",
+        "git_blob_sha1": "30f60df1fd2c268ba6db1efcfb7e791e74057343",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.Installation.PulseRotation",
+          "CriticalEmbedding.Reference.HeightExistence"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch02/SmoothHyperplane.lean",
+        "module": "CriticalEmbedding.NewBatch02.SmoothHyperplane",
+        "git_blob_sha1": "c2268275d1b85d1b8ee6b0c6b8e92ddef89d9749",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.Installation.PulseRotation"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch02/TangentCancellation.lean",
+        "module": "CriticalEmbedding.NewBatch02.TangentCancellation",
+        "git_blob_sha1": "3b6a86b4380f11dbfe5eac865f5ad56f0fbffed1",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.NewBatch02.TwoColumnCancellation"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch02/TwoColumnCancellation.lean",
+        "module": "CriticalEmbedding.NewBatch02.TwoColumnCancellation",
+        "git_blob_sha1": "9d4cfc35ff3ae3bbd887ed5301e9021db56f1361",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.NewBatch02.HyperplaneFrame"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch10/CancellationChecks.lean",
+        "module": "CriticalEmbedding.NewBatch10.CancellationChecks",
+        "git_blob_sha1": "a59b8b2ba2ce41f0dcf9e5a7922b78c5f996e742",
+        "status": "hash matched to successful strict source receipt",
+        "project_imports": [
+          "CriticalEmbedding.NewBatch10.Checks",
+          "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch10/Checks.lean",
+        "module": "CriticalEmbedding.NewBatch10.Checks",
+        "git_blob_sha1": "efb652cc401664115342356185087a026b085223",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+          "CriticalEmbedding.NewBatch10.StableBundleRestriction"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.lean",
+        "module": "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+        "git_blob_sha1": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+        "status": "hash matched to successful strict source receipt",
+        "project_imports": [
+          "CriticalEmbedding.NewBatch02.TangentCancellation",
+          "CriticalEmbedding.NewBatch10.StableBundleRestriction"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch10/ObliqueTangentProjection.lean",
+        "module": "CriticalEmbedding.NewBatch10.ObliqueTangentProjection",
+        "git_blob_sha1": "2ea25ee2ab3462fe19e5cdacd8fd5717af4bd015",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.Foundations.Target",
+          "CriticalEmbedding.NewBatch10.SmoothTwoFrame",
+          "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+          "CriticalEmbedding.NewBatch10.TwoNormalProjection"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch10/ProjectedStableInverse.lean",
+        "module": "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+        "git_blob_sha1": "418c54ba3671679c549b77a1c8fb553ae873792c",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.NewBatch10.TransverseComplement"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch10/SmoothTwoFrame.lean",
+        "module": "CriticalEmbedding.NewBatch10.SmoothTwoFrame",
+        "git_blob_sha1": "5cdd6c1b8ae10bb6b5024b56960d34f7f7ced536",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": []
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch10/StableBundleRestriction.lean",
+        "module": "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+        "git_blob_sha1": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.NewBatch10.StableTrivializationInput"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean",
+        "module": "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+        "git_blob_sha1": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": []
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch10/StableTrivializationInput.lean",
+        "module": "CriticalEmbedding.NewBatch10.StableTrivializationInput",
+        "git_blob_sha1": "16074c0edd8e6283f11072b55e42108957b77187",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.NewBatch10.ObliqueTangentProjection"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+        "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+        "git_blob_sha1": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": []
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch10/TwoNormalProjection.lean",
+        "module": "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+        "git_blob_sha1": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.NewBatch10.TransverseComplement"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+        "module": "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+        "git_blob_sha1": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+        "status": "hash matched to successful strict source receipt",
+        "project_imports": [
+          "CriticalEmbedding.NewBatch10.TwoNormalProjection"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/Reference/HeightExistence.lean",
+        "module": "CriticalEmbedding.Reference.HeightExistence",
+        "git_blob_sha1": "ef5f794c157b91e98190574eacbd6f6c70e4060a",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.Reference.InterfaceDraft"
+        ]
+      },
+      {
+        "source": "CriticalEmbedding/Reference/InterfaceDraft.lean",
+        "module": "CriticalEmbedding.Reference.InterfaceDraft",
+        "git_blob_sha1": "f87322759b8bb5121523bdc574a8dde7fd214a33",
+        "status": "published dependency directly checked by remote blob SHA",
+        "project_imports": [
+          "CriticalEmbedding.Foundations.Target"
+        ]
+      }
+    ],
+    "remote_sha_readback": {
+      "commit": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+      "repository": "yang-wc25/global-isometric-embedding-lean",
+      "files_checked": 22,
+      "matches": 22,
+      "method": "Read each published dependency at the pinned commit and compared the GitHub SHA for its entire blob with the local Git blob SHA."
+    },
+    "comparison": {
+      "base": "a249026dce380858371e56fe2700fc467569c6f2",
+      "head": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+      "comparison_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/compare/a249026dce380858371e56fe2700fc467569c6f2...541e91e33af26eacbdcdc49251db6d27b56ef945",
+      "ahead_by": 2,
+      "behind_by": 0,
+      "files_changed": 62,
+      "changed_directory_counts": {
+        "CriticalEmbedding/CompactParametrix": 21,
+        "CriticalEmbedding/NewBatch06": 41
+      },
+      "closure_file_changes": 0
+    },
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "lake_manifest_sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+  },
+  "limits": {
+    "twenty_four_declaration_extension_batch": "pending",
+    "T7g_five_declaration_candidate": "pending",
+    "unconditional_prescribed_metric_target": "open"
+  }
+}

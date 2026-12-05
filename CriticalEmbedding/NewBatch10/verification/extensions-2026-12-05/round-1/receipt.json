@@ -1,0 +1,129 @@
+{
+  "queued_at": "2026-12-05T17:09:04.976660+00:00",
+  "source_hashes": {
+    "CriticalEmbedding/NewBatch10/TransverseComplement.lean": {
+      "git_blob_sha1": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "sha256": "670bbdffea81bb9b6d827d663d1ed88e6c40c10e4e14906f94f4fbad7fd91bff"
+    },
+    "CriticalEmbedding/NewBatch10/TwoNormalProjection.lean": {
+      "git_blob_sha1": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "sha256": "3a07a5108287e52d911499277b7078f0c064a49f67b085a4fcef53fddb4a6582"
+    },
+    "CriticalEmbedding/NewBatch10/SmoothTwoFrame.lean": {
+      "git_blob_sha1": "5cdd6c1b8ae10bb6b5024b56960d34f7f7ced536",
+      "sha256": "19fe5ef177faddc4018199bdb0f90bbe9896b56c4dadc5a6479ba1cbdc39a70b"
+    },
+    "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean": {
+      "git_blob_sha1": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "sha256": "d854c7346fe9a3b9b3e772209d74fc2ed9d4d6a70fe053b6933fd559ecc13cf1"
+    },
+    "CriticalEmbedding/NewBatch10/ObliqueTangentProjection.lean": {
+      "git_blob_sha1": "2ea25ee2ab3462fe19e5cdacd8fd5717af4bd015",
+      "sha256": "a4ef9de10fb432e9aae5b1dfe821c3de281cc853b9055b37c0b1f9fdcb075450"
+    },
+    "CriticalEmbedding/NewBatch10/StableTrivializationInput.lean": {
+      "git_blob_sha1": "16074c0edd8e6283f11072b55e42108957b77187",
+      "sha256": "680b8d8d7e48e953a40197ffc052d171a0c7f45da50d63a8be816cc9514c4fcd"
+    },
+    "CriticalEmbedding/NewBatch10/ProjectedStableInverse.lean": {
+      "git_blob_sha1": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "sha256": "7083fa016f47c5ca63c285b2c003f2dbdd04e85a2685b76a0eec4853feb9e848"
+    },
+    "CriticalEmbedding/NewBatch10/StableBundleRestriction.lean": {
+      "git_blob_sha1": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+      "sha256": "1522088be11c2f92ab9020fc9d188ea85b3887bf03288c9cadb49cdf8c4a0cb7"
+    },
+    "CriticalEmbedding/NewBatch10/All.lean": {
+      "git_blob_sha1": "bfc475d5184814704dbcff3acc153f985cea1468",
+      "sha256": "02d2b8ba63911462993dc0857a32dbfcc1f3a11af31ed1f37e85cc35f1c7fd01"
+    },
+    "CriticalEmbedding/NewBatch10/Checks.lean": {
+      "git_blob_sha1": "efb652cc401664115342356185087a026b085223",
+      "sha256": "615af2a02d34432241ace23706b325d0df2b1a241f8d4e184882c0d51e9e0a35"
+    },
+    "CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.lean": {
+      "git_blob_sha1": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+      "sha256": "e7c3e489fb9783bc9cd44fa03c63b0f8904a55950d12254364cd64eb2b82eece"
+    },
+    "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean": {
+      "git_blob_sha1": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "sha256": "3f107d4366414e95cc8f447825d9e6422676701a85c6d7c2e05de1ba90d646a3"
+    },
+    "CriticalEmbedding/NewBatch10/CancellationChecks.lean": {
+      "git_blob_sha1": "a59b8b2ba2ce41f0dcf9e5a7922b78c5f996e742",
+      "sha256": "6ef2cab0edcb58eaa165242c88692183316f1eed2092468c06dc775754b5af22"
+    },
+    "CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean": {
+      "git_blob_sha1": "bf6582f49a6105fc21549a094a02cd6c6139e82f",
+      "sha256": "b579867d423f6ae1b9e34b48ede5468840f0dd17cc69c624291bb029fda3a118"
+    },
+    "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean": {
+      "git_blob_sha1": "89ec8121d863c763ea3aa8ed9db82bdb9f94944a",
+      "sha256": "6e1c59d5217260771ca3bda339303ce763d336035a581b7c2b6cb33978bb7358"
+    },
+    "CriticalEmbedding/NewBatch10/ExtensionChecks.lean": {
+      "git_blob_sha1": "996b27c0b64877c43a6d4bec81f7dd0df2090d8f",
+      "sha256": "002dd950595fdb7bbeb1c94da747d6eb8ae58190e7a84fec40ce4564681ff6a3"
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.olean",
+        "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean"
+      ],
+      "started_at": "2026-12-05T17:16:25.292729+00:00",
+      "log": "TwoProjectedStableEquiv-strict.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T17:16:33.800044+00:00"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/CancellationChecks.olean",
+        "CriticalEmbedding/NewBatch10/CancellationChecks.lean"
+      ],
+      "started_at": "2026-12-05T17:16:33.801078+00:00",
+      "log": "CancellationChecks-strict.log",
+      "exit_code": 0,
+      "finished_at": "2026-12-05T17:16:41.176364+00:00"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.olean",
+        "CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean"
+      ],
+      "started_at": "2026-12-05T17:16:41.178166+00:00",
+      "log": "SmoothBundleTrivialization-strict.log",
+      "exit_code": 1,
+      "finished_at": "2026-12-05T17:16:45.704685+00:00"
+    }
+  ],
+  "core_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+  "b02_producer_commit": "39fa74c5c73065ee001b42b4e853d0925110895f",
+  "start_module_index": 0,
+  "scope": "conditional stable-bundle cancellation; Theorem 1 remains open",
+  "lock_acquired_at": "2026-12-05T17:16:25.292346+00:00",
+  "source_unchanged": true,
+  "result": "failed"
+}

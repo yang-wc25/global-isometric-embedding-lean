@@ -1,0 +1,17 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.olean', 'CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean']
+'CriticalEmbedding.NewBatch10.stableFst_twoNormalProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.twoProjectedStableEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.contMDiff_twoProjectedStableInverse_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

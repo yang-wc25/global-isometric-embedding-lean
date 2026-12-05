@@ -1,0 +1,13 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/CancellationChecks.olean', 'CriticalEmbedding/NewBatch10/CancellationChecks.lean']
+'CriticalEmbedding.NewBatch10.exists_critical_oblique_tangent_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_stable_trivialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_full_stable_bundle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.Checks.critical_injection_gram_from_stable_trivialization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

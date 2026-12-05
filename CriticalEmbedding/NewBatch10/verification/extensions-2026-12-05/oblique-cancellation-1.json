@@ -1,0 +1,23 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.olean",
+    "CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.lean"
+  ],
+  "queued_at": "2026-12-05T16:51:15.417776+00:00",
+  "baseline_main": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+  "source": {
+    "path": "CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.lean",
+    "git_blob_sha1": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+    "sha256": "e7c3e489fb9783bc9cd44fa03c63b0f8904a55950d12254364cd64eb2b82eece"
+  },
+  "lock_acquired_at": "2026-12-05T16:57:23.290558+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-05T16:57:36.028737+00:00"
+}

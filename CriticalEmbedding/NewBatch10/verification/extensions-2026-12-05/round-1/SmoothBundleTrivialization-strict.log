@@ -1,0 +1,19 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.olean', 'CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean']
+CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean:40:43: error: Type mismatch
+  VectorBundle.finiteDimensional ℝ F H
+has type
+  ∀ (b : M) [FiniteDimensional ℝ F], FiniteDimensional ℝ (H b)
+but is expected to have type
+  ∀ (x : M), FiniteDimensional ℝ (H x)
+'CriticalEmbedding.NewBatch10.smoothBundleTrivialization' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.smoothBundleTrivialization_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.smoothBundleTrivialization_symm_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
