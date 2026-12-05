@@ -1,0 +1,34 @@
+✔ [2514/2515] Built CriticalEmbedding.NewBatch04.HomotopyWeights (1.7s)
+ℹ [2515/2515] Built CriticalEmbedding.NewBatch04.HomotopyWeightsAxioms (1.2s)
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:5:0: CriticalEmbedding.NewBatch04.koszulHomotopyWeight : (m : ℕ) → ℕ → CriticalEmbedding.NewBatch04.HardyIndex m → ℝ
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:6:0: @CriticalEmbedding.NewBatch04.koszulHomotopyWeight_nonneg : ∀ {m : ℕ},
+  0 < m →
+    ∀ (q : ℕ) (a : CriticalEmbedding.NewBatch04.HardyIndex m),
+      0 ≤ CriticalEmbedding.NewBatch04.koszulHomotopyWeight m q a
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:7:0: @CriticalEmbedding.NewBatch04.koszulHomotopyWeight_le : ∀ {m : ℕ},
+  0 < m →
+    ∀ (q : ℕ) (a : CriticalEmbedding.NewBatch04.HardyIndex m),
+      CriticalEmbedding.NewBatch04.koszulHomotopyWeight m q a ≤ ↑m
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:8:0: CriticalEmbedding.NewBatch04.koszulHomotopyWeight_zero : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.koszulHomotopyWeight m 0 0 = 0
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:9:0: @CriticalEmbedding.NewBatch04.hardyHomotopyWeight : {m : ℕ} →
+  0 < m → ℕ → ↥(CriticalEmbedding.NewBatch04.HardySpace m) →L[ℂ] ↥(CriticalEmbedding.NewBatch04.HardySpace m)
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:10:0: @CriticalEmbedding.NewBatch04.hardyHomotopyWeight_apply : ∀ {m : ℕ} (hm : 0 < m) (q : ℕ)
+  (x : ↥(CriticalEmbedding.NewBatch04.HardySpace m)) (a : CriticalEmbedding.NewBatch04.HardyIndex m),
+  ↑((CriticalEmbedding.NewBatch04.hardyHomotopyWeight hm q) x) a =
+    ↑(CriticalEmbedding.NewBatch04.koszulHomotopyWeight m q a) * ↑x a
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:11:0: @CriticalEmbedding.NewBatch04.hardyHomotopyWeight_single : ∀ {m : ℕ} (hm : 0 < m) (q : ℕ)
+  (a : CriticalEmbedding.NewBatch04.HardyIndex m) (z : ℂ),
+  (CriticalEmbedding.NewBatch04.hardyHomotopyWeight hm q) (lp.single 2 a z) =
+    lp.single 2 a (↑(CriticalEmbedding.NewBatch04.koszulHomotopyWeight m q a) * z)
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:12:0: @CriticalEmbedding.NewBatch04.hardyHomotopyWeight_norm_le : ∀ {m : ℕ} (hm : 0 < m) (q : ℕ),
+  ‖CriticalEmbedding.NewBatch04.hardyHomotopyWeight hm q‖ ≤ ↑m
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:14:0: 'CriticalEmbedding.NewBatch04.koszulHomotopyWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:15:0: 'CriticalEmbedding.NewBatch04.koszulHomotopyWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:16:0: 'CriticalEmbedding.NewBatch04.koszulHomotopyWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:17:0: 'CriticalEmbedding.NewBatch04.koszulHomotopyWeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:18:0: 'CriticalEmbedding.NewBatch04.hardyHomotopyWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:19:0: 'CriticalEmbedding.NewBatch04.hardyHomotopyWeight_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:20:0: 'CriticalEmbedding.NewBatch04.hardyHomotopyWeight_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HomotopyWeightsAxioms.lean:21:0: 'CriticalEmbedding.NewBatch04.hardyHomotopyWeight_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2515 jobs).

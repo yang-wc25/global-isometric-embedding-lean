@@ -1,0 +1,16 @@
+module
+
+public import CriticalEmbedding.NewBatch04.HilbertVacuum
+
+#check @CriticalEmbedding.NewBatch04.hardyKoszulVacuum
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszulVacuum
+#check @CriticalEmbedding.NewBatch04.hardyKoszulVacuum_eq_tmul_single
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszulVacuum_eq_tmul_single
+#check @CriticalEmbedding.NewBatch04.norm_hardyKoszulVacuum
+#print axioms CriticalEmbedding.NewBatch04.norm_hardyKoszulVacuum
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulDelta_hardyKoszulVacuum
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta_hardyKoszulVacuum
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint_hardyKoszulVacuum
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint_hardyKoszulVacuum
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulDirac_hardyKoszulVacuum
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDirac_hardyKoszulVacuum

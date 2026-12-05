@@ -1,0 +1,26 @@
+CriticalEmbedding.NewBatch04.hardyKoszulVacuum : (m : ℕ) → CriticalEmbedding.NewBatch04.HardyKoszulSpace m
+'CriticalEmbedding.NewBatch04.hardyKoszulVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch04.hardyKoszulVacuum_eq_tmul_single : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.hardyKoszulVacuum m = lp.single 2 0 1 ⊗ₜ[ℂ] EuclideanSpace.single ∅ 1
+'CriticalEmbedding.NewBatch04.hardyKoszulVacuum_eq_tmul_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch04.norm_hardyKoszulVacuum : ∀ (m : ℕ), ‖CriticalEmbedding.NewBatch04.hardyKoszulVacuum m‖ = 1
+'CriticalEmbedding.NewBatch04.norm_hardyKoszulVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch04.hilbertKoszulDelta_hardyKoszulVacuum : ∀ (m : ℕ),
+  (CriticalEmbedding.NewBatch04.hilbertKoszulDelta m) (CriticalEmbedding.NewBatch04.hardyKoszulVacuum m) = 0
+'CriticalEmbedding.NewBatch04.hilbertKoszulDelta_hardyKoszulVacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint_hardyKoszulVacuum : ∀ (m : ℕ),
+  (ContinuousLinearMap.adjoint (CriticalEmbedding.NewBatch04.hilbertKoszulDelta m))
+      (CriticalEmbedding.NewBatch04.hardyKoszulVacuum m) =
+    0
+'CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint_hardyKoszulVacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch04.hilbertKoszulDirac_hardyKoszulVacuum : ∀ (m : ℕ),
+  (CriticalEmbedding.NewBatch04.hilbertKoszulDirac m) (CriticalEmbedding.NewBatch04.hardyKoszulVacuum m) = 0
+'CriticalEmbedding.NewBatch04.hilbertKoszulDirac_hardyKoszulVacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

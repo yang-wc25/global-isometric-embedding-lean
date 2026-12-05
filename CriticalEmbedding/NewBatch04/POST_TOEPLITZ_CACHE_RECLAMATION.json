@@ -1,0 +1,11 @@
+{
+  "path": "/workspace/scratch/8c259e0f2d13/readback_toeplitz_50c2853/.lake/build",
+  "completed_postpublication_snapshot": "50c28530118568bcde126f9ff333e96c4bf8db12",
+  "validated_snapshot_files": 1503,
+  "native_axiom_targets": 269,
+  "independent_audit": "POST_TOEPLITZ_KOSZUL_INDEPENDENT_AUDIT.md",
+  "file_count_removed": 816,
+  "file_bytes_removed": 93725264,
+  "sources_and_receipts_retained": true,
+  "utc": "2026-12-05T20:30:17.621546+00:00"
+}

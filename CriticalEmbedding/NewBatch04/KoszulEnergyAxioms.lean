@@ -1,0 +1,5 @@
+module
+
+public import CriticalEmbedding.NewBatch04.KoszulEnergy
+
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDirac_square_homogeneous_energy

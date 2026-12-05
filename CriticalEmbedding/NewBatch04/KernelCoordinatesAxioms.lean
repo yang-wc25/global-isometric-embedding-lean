@@ -1,0 +1,9 @@
+module
+
+public import CriticalEmbedding.NewBatch04.KernelCoordinates
+
+#check @CriticalEmbedding.NewBatch04.hardyKoszul_inner_single_tensor
+#check @CriticalEmbedding.NewBatch04.hardyKoszul_eq_smul_vacuum_of_nonvacuum_inner_eq_zero
+
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszul_inner_single_tensor
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszul_eq_smul_vacuum_of_nonvacuum_inner_eq_zero

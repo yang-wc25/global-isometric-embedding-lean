@@ -1,0 +1,6 @@
+module
+
+public import CriticalEmbedding.NewBatch04.HilbertHarmonicKernel
+
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulDirac_ker_eq_span_vacuum
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDirac_ker_eq_span_vacuum

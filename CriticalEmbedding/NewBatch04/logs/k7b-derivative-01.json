@@ -1,0 +1,41 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyDerivative.olean",
+    "CriticalEmbedding/NewBatch04/HardyDerivative.lean"
+  ],
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "start_utc": "2026-12-05T19:57:59.565027+00:00",
+  "lock_acquired_utc": "2026-12-05T20:08:55.991008+00:00",
+  "command_start_utc": "2026-12-05T20:08:55.991597+00:00",
+  "source_sha256_before": "185b9c2219c4f4e4e8f983caf4c72537dc4fe0b9737177e70f16b3bd84048b96",
+  "sources_sha256_before": {
+    "CriticalEmbedding/NewBatch04/HardyDerivative.lean": "185b9c2219c4f4e4e8f983caf4c72537dc4fe0b9737177e70f16b3bd84048b96",
+    "CriticalEmbedding/NewBatch04/PolynomialHardy.lean": "45eec5b1c157f9cb1db3c5a94903ca22d499023ef5c7ccd80beca89e7d51af19",
+    "CriticalEmbedding/NewBatch04/PolynomialKoszul.lean": "d3c366f0b46c04db8a15b09bc2af17a4642d6a8783ba4c39a9058bf77acde221",
+    "CriticalEmbedding/NewBatch04/ExteriorNumber.lean": "36a931acccfd78dac6d38d15190ecb8c61f6345fa7b7f38ee67bd9efc4b4bad7",
+    "CriticalEmbedding/NewBatch04/HardyNormalization.lean": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38"
+  },
+  "LEAN_PATH": "/workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "end_utc": "2026-12-05T20:08:58.618461+00:00",
+  "exit_code": 1,
+  "source_sha256_after": "185b9c2219c4f4e4e8f983caf4c72537dc4fe0b9737177e70f16b3bd84048b96",
+  "sources_sha256_after": {
+    "CriticalEmbedding/NewBatch04/HardyDerivative.lean": "185b9c2219c4f4e4e8f983caf4c72537dc4fe0b9737177e70f16b3bd84048b96",
+    "CriticalEmbedding/NewBatch04/PolynomialHardy.lean": "45eec5b1c157f9cb1db3c5a94903ca22d499023ef5c7ccd80beca89e7d51af19",
+    "CriticalEmbedding/NewBatch04/PolynomialKoszul.lean": "d3c366f0b46c04db8a15b09bc2af17a4642d6a8783ba4c39a9058bf77acde221",
+    "CriticalEmbedding/NewBatch04/ExteriorNumber.lean": "36a931acccfd78dac6d38d15190ecb8c61f6345fa7b7f38ee67bd9efc4b4bad7",
+    "CriticalEmbedding/NewBatch04/HardyNormalization.lean": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38"
+  },
+  "log_sha256": "c32bbb72b283ccc79d46a251ac551d0a7a408adafc6b1284d00f14aff865ea51",
+  "sources_unchanged": true
+}

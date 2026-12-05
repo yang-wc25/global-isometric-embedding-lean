@@ -1,0 +1,6 @@
+module
+
+public import CriticalEmbedding.NewBatch04.SphereCoordinateDensity
+
+#check @CriticalEmbedding.NewBatch04.sphereCoordinates_starAlgebra_dense
+#print axioms CriticalEmbedding.NewBatch04.sphereCoordinates_starAlgebra_dense

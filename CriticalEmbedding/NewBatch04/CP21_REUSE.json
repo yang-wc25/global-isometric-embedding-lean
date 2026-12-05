@@ -1,0 +1,22 @@
+{
+  "fixed_commit": "8b64fcae5097893c918758075c4a1e99a55d1535",
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean",
+      "sha256": "3212c8352e6759c58afc8300af358d4ca301a68fb1fb9a686acbfb564209e917",
+      "git_blob": "4c92f11e771071e5bcf9ba3817c8b6b28e71c19a",
+      "bytes": 1631,
+      "full_remote_content_matches_local": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean",
+      "sha256": "ffab4c03c071c71c09a4027ab6e88c1d2efa0c807442d06670bb0c2646ea5920",
+      "git_blob": "43060abbb32f3a71b0e27a3a9fbdfe5fd10d30c4",
+      "bytes": 2661,
+      "full_remote_content_matches_local": true
+    }
+  ],
+  "unique_upstream_producer": "CriticalEmbedding.CompactParametrix.adjoint_holderL_mul",
+  "actual_multiplier": "(ContinuousLinearMap.mul 𝕜 𝕜).holderL μ ∞ 2 2",
+  "extra_measure_premises": []
+}

@@ -1,0 +1,47 @@
+CriticalEmbedding/NewBatch04/KoszulEnergy.lean:63:4: error: unsolved goals
+case pos
+m : ℕ
+hm : 0 < m
+a : HardyIndex m
+z : ℂ
+q : ℕ
+ω : ExteriorFiber m
+hω : ω ∈ ⋀[ℂ]^q (Fin m → ℂ)
+x : ↥(HardySpace m) := lp.single 2 a z
+v : ExteriorHilbert m := (exteriorHilbertEquiv m) ω
+y : HardyKoszulSpace m := x ⊗ₜ[ℂ] v
+t : ℂ := ↑(degree a) + ↑m
+W : Fin m → Fin m → ExteriorHilbert m :=
+  fun i j => (exteriorHilbertOperator (exteriorContract i)) ((exteriorHilbertOperator (exteriorCreate j)) v)
+E : Fin m → Fin m → HardyKoszulSpace m := fun i j => (hardyCommutator j i) x ⊗ₜ[ℂ] W i j
+A : Fin m → Fin m → HardyKoszulSpace m :=
+  fun i j => (hardyShift i) ((ContinuousLinearMap.adjoint (hardyShift j)) x) ⊗ₜ[ℂ] W i j
+i : Fin m
+⊢ lp.single 2 a z ⊗ₜ[ℂ] W i i -
+      (hardyShift i) ((ContinuousLinearMap.adjoint (hardyShift i)) (lp.single 2 a z)) ⊗ₜ[ℂ] W i i =
+    x ⊗ₜ[ℂ] W i i - (hardyShift i) ((ContinuousLinearMap.adjoint (hardyShift i)) x) ⊗ₜ[ℂ] W i i
+CriticalEmbedding/NewBatch04/KoszulEnergy.lean:65:4: error: unsolved goals
+case neg
+m : ℕ
+hm : 0 < m
+a : HardyIndex m
+z : ℂ
+q : ℕ
+ω : ExteriorFiber m
+hω : ω ∈ ⋀[ℂ]^q (Fin m → ℂ)
+x : ↥(HardySpace m) := lp.single 2 a z
+v : ExteriorHilbert m := (exteriorHilbertEquiv m) ω
+y : HardyKoszulSpace m := x ⊗ₜ[ℂ] v
+t : ℂ := ↑(degree a) + ↑m
+W : Fin m → Fin m → ExteriorHilbert m :=
+  fun i j => (exteriorHilbertOperator (exteriorContract i)) ((exteriorHilbertOperator (exteriorCreate j)) v)
+E : Fin m → Fin m → HardyKoszulSpace m := fun i j => (hardyCommutator j i) x ⊗ₜ[ℂ] W i j
+A : Fin m → Fin m → HardyKoszulSpace m :=
+  fun i j => (hardyShift i) ((ContinuousLinearMap.adjoint (hardyShift j)) x) ⊗ₜ[ℂ] W i j
+i j : Fin m
+hij : ¬j = i
+⊢ (hardyShift i) ((ContinuousLinearMap.adjoint (hardyShift j)) (lp.single 2 a z)) ⊗ₜ[ℂ] W i j =
+    (hardyShift i) ((ContinuousLinearMap.adjoint (hardyShift j)) x) ⊗ₜ[ℂ] W i j
+CriticalEmbedding/NewBatch04/KoszulEnergy.lean:73:6: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information

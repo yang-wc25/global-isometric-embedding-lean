@@ -1,0 +1,5 @@
+CriticalEmbedding.NewBatch04.sphereCoordinates_starAlgebra_dense : ∀ (m : ℕ),
+  (StarAlgebra.adjoin ℂ (Set.range (CriticalEmbedding.NewBatch04.sphereCoordinate m))).topologicalClosure = ⊤
+'CriticalEmbedding.NewBatch04.sphereCoordinates_starAlgebra_dense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

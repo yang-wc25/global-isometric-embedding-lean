@@ -1,0 +1,26 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "fe3b1384bb3308e73c09a433e51007c3d9841a4a",
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean",
+      "bytes": 1767,
+      "sha256": "10789bf9973b5215acc9c469ac8675814e7afe3b26d7e62600c5bd5509814a74",
+      "git_blob": "211e197ce580390da50bc53e7717071b87498aa1",
+      "complete_remote_content_matches_local": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean",
+      "bytes": 1917,
+      "sha256": "cb1de62cd9cb3290e98f9ecae9eb65c6c5762d97b388550937dfa64b9bc6e175",
+      "git_blob": "abdba24f5919d7faef200b9053b169c06ad650b9",
+      "complete_remote_content_matches_local": true
+    }
+  ],
+  "public_producers": [
+    "CriticalEmbedding.CompactParametrix.norm_add_adjoint_sq_of_square_zero",
+    "CriticalEmbedding.CompactParametrix.ker_add_adjoint_eq_inf_of_square_zero"
+  ],
+  "assumptions": "Arbitrary complete RCLike Hilbert space and an actual bounded differential whose square is zero; no finite-dimensionality, normality or closed-range premise",
+  "planned_consumer": "Actual B04 Hardy-Koszul harmonic kernel; no copied generic proof"
+}

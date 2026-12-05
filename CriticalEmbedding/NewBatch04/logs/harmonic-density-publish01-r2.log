@@ -1,0 +1,50 @@
+ℹ [2519/2736] Replayed CriticalEmbedding.NewBatch04.Checks
+info: CriticalEmbedding/NewBatch04/Checks.lean:72:0: @hardyCommutator_factorization : ∀ {m : ℕ} (j l : Fin m) (hm : 0 < m),
+  hardyCommutator j l = hardyCommutatorFactor j l ∘SL degreeReciprocal m hm
+info: CriticalEmbedding/NewBatch04/Checks.lean:73:0: @isCompactOperator_hardyCommutator : ∀ {m : ℕ} (j l : Fin m), IsCompactOperator ⇑(hardyCommutator j l)
+info: CriticalEmbedding/NewBatch04/Checks.lean:74:0: @hardyCommutator_constant : ∀ {m : ℕ} (j l : Fin m) (z : ℂ),
+  (hardyCommutator j l) (lp.single 2 0 z) = if j = l then lp.single 2 0 ((↑m)⁻¹ * z) else 0
+info: CriticalEmbedding/NewBatch04/Checks.lean:75:0: CriticalEmbedding.NewBatch04.hardyCommutator_fin_one :
+  hardyCommutator 0 0 = lp.singleContinuousLinearMap ℂ (fun x => ℂ) 2 0 ∘SL lp.evalCLM ℂ (fun x => ℂ) 2 0
+info: CriticalEmbedding/NewBatch04/Checks.lean:77:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_scaled_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:78:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:79:0: 'CriticalEmbedding.NewBatch04.isCompactOperator_hardyCommutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:80:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/Checks.lean:81:0: 'CriticalEmbedding.NewBatch04.hardyCommutator_fin_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2523/2736] Replayed CriticalEmbedding.NewBatch04.H5Audit
+info: CriticalEmbedding/NewBatch04/H5Audit.lean:92:0: 'CriticalEmbedding.NewBatch04.matrixSymbolValue_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/H5Audit.lean:93:0: 'CriticalEmbedding.NewBatch04.normalMonomial_sphere_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/H5Audit.lean:94:0: 'CriticalEmbedding.NewBatch04.disk_hol_anti_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/H5Audit.lean:95:0: 'CriticalEmbedding.NewBatch04.disk_anti_hol_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2525/2736] Replayed CriticalEmbedding.SignedPencils.P02.CompactCommutators
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Analysis.Normed.Operator.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:110:0: 'CriticalEmbedding.SignedPencils.P02.CompactCommutes.mul_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:111:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_list_prod_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:112:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:113:0: 'CriticalEmbedding.SignedPencils.P02.compact_multiplicative_defect_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2526/2736] Replayed CriticalEmbedding.NewBatch04.CompactCongruence
+warning: CriticalEmbedding/NewBatch04/CompactCongruence.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch04/CompactCongruence.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch04/CompactCongruence.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3236/3269] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3267/3269] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (3269 jobs).

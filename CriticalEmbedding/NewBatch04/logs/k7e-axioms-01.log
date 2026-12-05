@@ -1,0 +1,27 @@
+@CriticalEmbedding.NewBatch04.hardyKoszul_inner_single_tensor : ∀ {m : ℕ}
+  (a : CriticalEmbedding.NewBatch04.HardyIndex m) (s : Finset (Fin m))
+  (x : CriticalEmbedding.NewBatch04.HardyKoszulSpace m),
+  inner ℂ (lp.single 2 a 1 ⊗ₜ[ℂ] EuclideanSpace.single s 1) x =
+    ↑(((CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp ℂ (↥(CriticalEmbedding.NewBatch04.HardySpace m))
+                (Finset (Fin m)))
+              x).ofLp
+          s)
+      a
+@CriticalEmbedding.NewBatch04.hardyKoszul_eq_smul_vacuum_of_nonvacuum_inner_eq_zero : ∀ {m : ℕ}
+  (x : CriticalEmbedding.NewBatch04.HardyKoszulSpace m),
+  (∀ (a : CriticalEmbedding.NewBatch04.HardyIndex m) (s : Finset (Fin m)),
+      0 < CriticalEmbedding.NewBatch04.degree a + s.card →
+        inner ℂ (lp.single 2 a 1 ⊗ₜ[ℂ] EuclideanSpace.single s 1) x = 0) →
+    x =
+      ↑(((CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp ℂ (↥(CriticalEmbedding.NewBatch04.HardySpace m))
+                    (Finset (Fin m)))
+                  x).ofLp
+              ∅)
+          0 •
+        CriticalEmbedding.NewBatch04.hardyKoszulVacuum m
+'CriticalEmbedding.NewBatch04.hardyKoszul_inner_single_tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyKoszul_eq_smul_vacuum_of_nonvacuum_inner_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

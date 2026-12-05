@@ -1,0 +1,31 @@
+CriticalEmbedding.NewBatch04.koszulHomotopyWeight : (m : ℕ) → ℕ → CriticalEmbedding.NewBatch04.HardyIndex m → ℝ
+@CriticalEmbedding.NewBatch04.koszulHomotopyWeight_nonneg : ∀ {m : ℕ},
+  0 < m →
+    ∀ (q : ℕ) (a : CriticalEmbedding.NewBatch04.HardyIndex m),
+      0 ≤ CriticalEmbedding.NewBatch04.koszulHomotopyWeight m q a
+@CriticalEmbedding.NewBatch04.koszulHomotopyWeight_le : ∀ {m : ℕ},
+  0 < m →
+    ∀ (q : ℕ) (a : CriticalEmbedding.NewBatch04.HardyIndex m),
+      CriticalEmbedding.NewBatch04.koszulHomotopyWeight m q a ≤ ↑m
+CriticalEmbedding.NewBatch04.koszulHomotopyWeight_zero : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.koszulHomotopyWeight m 0 0 = 0
+@CriticalEmbedding.NewBatch04.hardyHomotopyWeight : {m : ℕ} →
+  0 < m → ℕ → ↥(CriticalEmbedding.NewBatch04.HardySpace m) →L[ℂ] ↥(CriticalEmbedding.NewBatch04.HardySpace m)
+@CriticalEmbedding.NewBatch04.hardyHomotopyWeight_apply : ∀ {m : ℕ} (hm : 0 < m) (q : ℕ)
+  (x : ↥(CriticalEmbedding.NewBatch04.HardySpace m)) (a : CriticalEmbedding.NewBatch04.HardyIndex m),
+  ↑((CriticalEmbedding.NewBatch04.hardyHomotopyWeight hm q) x) a =
+    ↑(CriticalEmbedding.NewBatch04.koszulHomotopyWeight m q a) * ↑x a
+@CriticalEmbedding.NewBatch04.hardyHomotopyWeight_single : ∀ {m : ℕ} (hm : 0 < m) (q : ℕ)
+  (a : CriticalEmbedding.NewBatch04.HardyIndex m) (z : ℂ),
+  (CriticalEmbedding.NewBatch04.hardyHomotopyWeight hm q) (lp.single 2 a z) =
+    lp.single 2 a (↑(CriticalEmbedding.NewBatch04.koszulHomotopyWeight m q a) * z)
+@CriticalEmbedding.NewBatch04.hardyHomotopyWeight_norm_le : ∀ {m : ℕ} (hm : 0 < m) (q : ℕ),
+  ‖CriticalEmbedding.NewBatch04.hardyHomotopyWeight hm q‖ ≤ ↑m
+'CriticalEmbedding.NewBatch04.koszulHomotopyWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.koszulHomotopyWeight_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.koszulHomotopyWeight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.koszulHomotopyWeight_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyHomotopyWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyHomotopyWeight_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyHomotopyWeight_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyHomotopyWeight_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]

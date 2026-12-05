@@ -1,0 +1,38 @@
+{
+  "fixed_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a",
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorParity.lean",
+      "sha256": "96eba78eb5bf4341b88a46effd2902cf36e49fc2fc8613d3d661247fdb46d483",
+      "git_blob": "434beb0f917b529a953f5039a078718e5821c74a",
+      "bytes": 3421,
+      "full_remote_content_matches_local": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorParityTransport.lean",
+      "sha256": "b8b388c0b96d381e15b4b08c30bf361901f21d46c310b1f70067ea41f548b7b6",
+      "git_blob": "4203ddbdf9197cb989076dcf46517d0f0cc5a429",
+      "bytes": 4863,
+      "full_remote_content_matches_local": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorParityProjection.lean",
+      "sha256": "7477853900692ff9f535b9f23a2b42f55916d95815c17868f906ddd2424657ce",
+      "git_blob": "538f8504fec8b3b316c4a4cd036624760ace8940",
+      "bytes": 3071,
+      "full_remote_content_matches_local": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean",
+      "sha256": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2",
+      "git_blob": "9ee82c0ffa86b9145b753b8b6d5b21aad8f16c03",
+      "bytes": 1448,
+      "full_remote_content_matches_local": true
+    }
+  ],
+  "production_direct_import": "CriticalEmbedding.CompactParametrix.ExteriorScalar",
+  "legacy_parity_modules": "object-identity and sector interpretation; not public imports from a new module",
+  "new_public_parity_declarations": 6,
+  "proposed_six_declarations_not_yet_verified_at_fixed_readback": true,
+  "six_declarations_excluded_from_harmonic_density_packet": true
+}

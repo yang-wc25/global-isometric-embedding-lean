@@ -228,3 +228,90 @@ six-name refinement with K7d/e at 7444515495. All plans preceded production.
 Their implementations and later kernel result are excluded from the fifth
 30-declaration packet. The five plans included here are design and ownership
 records, not additional mathematical completion claims.
+
+## Actual kernel conclusion and continuous-symbol approximation
+
+K7f is registered at 7444617356, with its full single-node graph in
+HARMONIC_KERNEL_PLAN.md. It proves the exact kernel statement for the same
+Dirac operator in every natural dimension, using K7d positive-degree tests,
+fixed CP20 to obtain the adjoint equation, K7e actual coordinate reconstruction,
+and K7c vacuum annihilation. Its public signature has no coefficient-vanishing
+or compactness premise. Its implementation is subsequent to the fifth packet
+and requires its own genuine source/Lake/native gates.
+
+M6a is frozen in SPHERE_COORDINATE_DENSITY_PLAN.md: one declaration in
+SphereCoordinateDensity.lean, owned by the root. The star algebra generated
+by the same actual sphere coordinates is dense in C(ComplexUnitSphere m, C).
+Literal coordinate separation and pinned Mathlib's star Stone–Weierstrass
+theorem prove it directly, for every m including the empty sphere at m=0.
+This is density of the generated star algebra in the continuous sup norm;
+it does not claim that holomorphic polynomials are dense in ambient sphere L2.
+The remaining actual mixed-symbol and compact norm-limit bridges reuse
+B03 CP21 and original window 6's existing generic tools, respectively.
+Fresh main is 50c28530118568bcde126f9ff333e96c4bf8db12; its 1065 foreign
+source/control entries and 438 published B04 paths have been verified.
+All 370 Issue comments were read through the fifth publication at 7444782173.
+
+## Exact coordinate words and the concrete exterior grading
+
+The next two producers were independently reviewed and frozen before either
+production file existed. The fresh fixed intake is
+e19957e9f5d92c1286939be12f3b3b935d4cffa4: 1074 foreign source/control entries
+match their published Git blobs; the 438 previously published B04 files are
+unchanged in the tree. The 375 Issue comments through 7444901203 were read.
+
+M6b is SphereCoordinateWords.lean, four public names, owned by the original
+reuse agent. SPHERE_WORDS_PLAN.md fixes the actual continuous coordinate-word
+symbol, invariance of the same Hardy closure, its unitary intertwining with
+the existing holomorphicWord, and the exact right-word product law
+T_(f W_a) = T_f T_W_a for arbitrary continuous f. The right factor remains
+a holomorphic word. B03 CP21 is still unpublished at this intake: the three
+prospective adjoint/mixed-symbol names in the plan remain a later unclaimed
+leaf and are not released for production.
+
+K8 is HilbertKoszulParity.lean, six public names, owned by the original proof
+agent. HILBERT_PARITY_PLAN.md fixes the actual operator I_H tensor Lambda(-id)
+and its self-adjointness, square, oddness on delta and Dirac, and positive
+vacuum. Every declaration includes m=0. This is the very same full-fiber CLM
+on the right of B03 CP18's published parity transport theorem. The root read
+all four CP18/19/scalar files in full at immutable 7c9e53c85b32a9cd14019ade16807e8ee0967d7a;
+CP18_CP19_REUSE.json records exact bytes and Git blobs. Production imports
+only module-compatible HilbertVacuum and ExteriorScalar. Legacy CP18/19
+remain available to the original-window consumer and are not duplicated.
+The distinct joint involution on both factors and the final equivariant
+Fredholm/index and real-pencil assembly remain separate obligations.
+
+Neither new source belongs to the seven-source K7/M6a aggregate. No additional
+direct agent, descendant, branch, schedule or automatic wake is introduced.
+
+## Released CP21 and exact normal-symbol span
+
+B03 published CP21 in 8b64fcae5097893c918758075c4a1e99a55d1535. The root and
+original independent reviewer each fetched both full immutable files. Their
+exact bytes and Git blobs match CP21_REUSE.json. The unique theorem is the
+actual adjoint_holderL_mul on arbitrary-measure RCLike Lp infinity symbols,
+with no extra measure premise. The next fixed intake is
+db3a1cfb7ea284317f7ef3f8c1497778f1bf0f51, 1109 verified foreign source/control
+entries, 438 unchanged published B04 paths, and 382 Issue comments through
+7444999451. No new producer was found for the following concrete bridges.
+
+M6c now releases the three signatures already frozen in SPHERE_WORDS_PLAN.md.
+The original reuse agent owns SphereNormalSymbols.lean: specialize CP21 to
+the same continuous sphere multipliers, take the true orthogonal compression
+adjoint, then use M6b and the same unitary to identify the exact mixed symbol
+star(W_beta) W_alpha with the existing normalMonomial beta alpha. Only the
+right holomorphic word is known to preserve the Hardy space; the final
+projection on the arbitrary left symbol is retained.
+
+M6d is SphereNormalSymbolSpan.lean, owned by the original proof agent after
+K8 is frozen. NORMAL_SYMBOL_SPAN_PLAN.md precedes its production and fixes
+two all-m statements: equality of the coordinate star algebra's submodule
+with the span of the actual normal symbols, and density of that span in
+the same continuous sup norm. Mathlib's StarAlgebra.adjoin_eq_span reduces
+the first to a Submonoid.closure_induction with two finite coordinate lists;
+the second reuses M6a. No new symbol definition, unique representation,
+Stone-Weierstrass proof or compactness theorem is introduced.
+
+Both producers and their native queries are excluded from the sixth packet.
+Their final two-variable compact-error limit continues to use original
+window 6's published compact_multiplicative_defect_of_tendsto.

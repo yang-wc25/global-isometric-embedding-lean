@@ -1,0 +1,10 @@
+[
+  "CriticalEmbedding.NewBatch04.koszulHomotopyWeight",
+  "CriticalEmbedding.NewBatch04.koszulHomotopyWeight_nonneg",
+  "CriticalEmbedding.NewBatch04.koszulHomotopyWeight_le",
+  "CriticalEmbedding.NewBatch04.koszulHomotopyWeight_zero",
+  "CriticalEmbedding.NewBatch04.hardyHomotopyWeight",
+  "CriticalEmbedding.NewBatch04.hardyHomotopyWeight_apply",
+  "CriticalEmbedding.NewBatch04.hardyHomotopyWeight_single",
+  "CriticalEmbedding.NewBatch04.hardyHomotopyWeight_norm_le"
+]

@@ -1,0 +1,26 @@
+CriticalEmbedding/NewBatch04/HilbertHarmonicKernel.lean:56:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inner ?m.264 (?r • ?x) ?y
+in the target expression
+  inner ℂ ((↑(degree a) + ↑m) • (hilbertKoszulDirac m) ((hilbertKoszulDirac m) y)) x =
+    inner ℂ
+      ((↑(degree a) + ↑s.card) • y + (hilbertKoszulDelta m) ((ContinuousLinearMap.adjoint (hilbertKoszulDelta m)) y)) x
+
+m : ℕ
+hm : 0 < m
+x : HardyKoszulSpace m
+hx : (hilbertKoszulDirac m) x = 0
+a : HardyIndex m
+s : Finset (Fin m)
+hd : 0 < degree a + s.card
+y : HardyKoszulSpace m := lp.single 2 a 1 ⊗ₜ[ℂ] EuclideanSpace.single s 1
+hstar : (ContinuousLinearMap.adjoint (hilbertKoszulDelta m)) x = 0
+he :
+  (↑(degree a) + ↑m) • (hilbertKoszulDirac m) ((hilbertKoszulDirac m) y) =
+    (↑(degree a) + ↑s.card) • y + (hilbertKoszulDelta m) ((ContinuousLinearMap.adjoint (hilbertKoszulDelta m)) y)
+hD : inner ℂ ((hilbertKoszulDirac m) ((hilbertKoszulDirac m) y)) x = 0
+hδ : inner ℂ ((hilbertKoszulDelta m) ((ContinuousLinearMap.adjoint (hilbertKoszulDelta m)) y)) x = 0
+hpair :
+  inner ℂ ((↑(degree a) + ↑m) • (hilbertKoszulDirac m) ((hilbertKoszulDirac m) y)) x =
+    inner ℂ
+      ((↑(degree a) + ↑s.card) • y + (hilbertKoszulDelta m) ((ContinuousLinearMap.adjoint (hilbertKoszulDelta m)) y)) x
+⊢ inner ℂ (lp.single 2 a 1 ⊗ₜ[ℂ] EuclideanSpace.single s 1) x = 0

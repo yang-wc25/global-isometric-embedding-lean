@@ -1,0 +1,12 @@
+CriticalEmbedding/NewBatch04/HardyDerivative.lean:30:6: error: Type mismatch: After simplification, term
+  congrFun ha j
+ has type
+  @Eq ℕ ((hardyExponentEquiv m) α j) (b j + 1)
+but is expected to have type
+  @Eq ℕ (α j) (b j + 1)
+CriticalEmbedding/NewBatch04/HardyDerivative.lean:40:26: error: Type mismatch
+  ↑(hardyMonomialNorm b) * (c * ↑(α j))
+has type
+  ℂ
+but is expected to have type
+  ?m.333 b

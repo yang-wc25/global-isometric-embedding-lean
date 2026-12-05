@@ -1,0 +1,25 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lake",
+    "build",
+    "CriticalEmbedding.CompactParametrix.SquareZeroHilbert"
+  ],
+  "queue_entered_utc": "2026-12-05T20:33:24.718065+00:00",
+  "lock_acquired_utc": "2026-12-05T20:33:37.708531+00:00",
+  "start_utc": "2026-12-05T20:33:37.708835+00:00",
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "fixed_commit": null,
+  "source_sha256_before": {
+    "CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean": "10789bf9973b5215acc9c469ac8675814e7afe3b26d7e62600c5bd5509814a74"
+  },
+  "exit_code": 0,
+  "end_utc": "2026-12-05T20:33:42.062066+00:00",
+  "command_seconds": 4.352707554993685,
+  "source_sha256_after": {
+    "CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean": "10789bf9973b5215acc9c469ac8675814e7afe3b26d7e62600c5bd5509814a74"
+  },
+  "log_sha256": "5c6ff4e158552a896b57543accf860665f164a0fa886c5979994cca1c8606fef",
+  "sources_unchanged": true,
+  "accepted": true
+}

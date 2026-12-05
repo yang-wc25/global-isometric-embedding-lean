@@ -1,0 +1,67 @@
+{
+  "utc": "2026-12-05T20:45:36.168628+00:00",
+  "scope": "only the five completed B04 immutable snapshots; no working repo or shared dependency removed",
+  "records": [
+    {
+      "original_snapshot": "/workspace/scratch/8c259e0f2d13/readback_core_1042c1f",
+      "completed_verification": "READBACK_CORE.json",
+      "archive": "/workspace/scratch/8c259e0f2d13/completed_snapshot_archives/readback_core_1042c1f.tar.gz",
+      "archive_sha256": "923307aae18aeea7eb3add68f40b44d9258c816a33c49f2c88e075ca36e7177d",
+      "archive_bytes": 1710583,
+      "verified_regular_files": 805,
+      "verified_symlinks": 10,
+      "original_regular_bytes": 6704486,
+      "manifest_sha256": "8d281fead0e177bead67e7e868c8db61ef1cb46d70481a987d652739e20d173f",
+      "full_archive_readback_verified_before_removal": true
+    },
+    {
+      "original_snapshot": "/workspace/scratch/8c259e0f2d13/readback_continuation_503412c",
+      "completed_verification": "READBACK_CONTINUATION.json",
+      "archive": "/workspace/scratch/8c259e0f2d13/completed_snapshot_archives/readback_continuation_503412c.tar.gz",
+      "archive_sha256": "eec9e63220f9dd9bc402481bd8bc42c713b8ffcfe6e3f8a4b353c2fbd8cc5158",
+      "archive_bytes": 1915218,
+      "verified_regular_files": 992,
+      "verified_symlinks": 10,
+      "original_regular_bytes": 7539855,
+      "manifest_sha256": "cf2d18e60a5f39b2629ae9d8316ea8de4bf25788eee5826c26c8e444529435ab",
+      "full_archive_readback_verified_before_removal": true
+    },
+    {
+      "original_snapshot": "/workspace/scratch/8c259e0f2d13/readback_bridge_0a9f473",
+      "completed_verification": "READBACK_BRIDGE.json",
+      "archive": "/workspace/scratch/8c259e0f2d13/completed_snapshot_archives/readback_bridge_0a9f473.tar.gz",
+      "archive_sha256": "f47faaffee7c7f302683e9d818e8c361d143ec339b6b6aa80194fffe27246c6d",
+      "archive_bytes": 2153350,
+      "verified_regular_files": 1156,
+      "verified_symlinks": 10,
+      "original_regular_bytes": 8466397,
+      "manifest_sha256": "b11823fa4e63fd2f6fbfae420990a11ab53250315086df191e28e3a22f075b81",
+      "full_archive_readback_verified_before_removal": true
+    },
+    {
+      "original_snapshot": "/workspace/scratch/8c259e0f2d13/readback_sphere_c84f8c4",
+      "completed_verification": "READBACK_SPHERE_KOSZUL.json",
+      "archive": "/workspace/scratch/8c259e0f2d13/completed_snapshot_archives/readback_sphere_c84f8c4.tar.gz",
+      "archive_sha256": "4f2407fee074b8cbce9f429e6e8e1b985853c35c7b61f14defa8835f77dda210",
+      "archive_bytes": 2401117,
+      "verified_regular_files": 1325,
+      "verified_symlinks": 1,
+      "original_regular_bytes": 9507566,
+      "manifest_sha256": "7bb754dea510b7f7c61a0e64a9c73fc3429c8e6771b25f5368574b7fd557e50f",
+      "full_archive_readback_verified_before_removal": true
+    },
+    {
+      "original_snapshot": "/workspace/scratch/8c259e0f2d13/readback_toeplitz_50c2853",
+      "completed_verification": "READBACK_TOEPLITZ_KOSZUL.json",
+      "archive": "/workspace/scratch/8c259e0f2d13/completed_snapshot_archives/readback_toeplitz_50c2853.tar.gz",
+      "archive_sha256": "a01f6f2222c490c642ddcc319ecc1d2d664282ccf4c3bdb02a2095986f17f945",
+      "archive_bytes": 2679850,
+      "verified_regular_files": 1512,
+      "verified_symlinks": 1,
+      "original_regular_bytes": 10892489,
+      "manifest_sha256": "546faa222523f9bc494ec162164b64cf1b67ba84f5c40a682f9363c2e88c9970",
+      "full_archive_readback_verified_before_removal": true
+    }
+  ],
+  "free_bytes_after": 127979520
+}

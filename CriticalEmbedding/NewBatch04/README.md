@@ -79,7 +79,7 @@ closure, continuous-symbol Toeplitz compression and its norm bound, and the
 bounded Hilbert Koszul differential and compact Dirac square. The remaining
 Toeplitz bridge identifies general mixed symbols and passes their compact
 errors to arbitrary continuous symbols. The actual completed harmonic kernel
-still needs its own proof. H5 already consumes original window 6's published
+is proved in the separate sixth packet below. H5 already consumes original window 6's published
 compact-commutator calculus for finite scalar and matrix polynomials.
 See `TOEPLITZ_KOSZUL_STATUS.md` and the separate K7 plans.
 
@@ -115,7 +115,7 @@ and actual complex/product Gaussian monomial moments. Its entry is
 `CriticalEmbedding.NewBatch04.BridgeAll`. Exact scope, independent audit and
 command evidence are in `BRIDGE_STATUS.md`, `BRIDGE_INDEPENDENT_AUDIT.md` and
 `BRIDGE_MANIFEST.json`. M4 below supplies its sphere L² completion;
-the harmonic-kernel proof remains a further dependency.
+the later sixth packet below proves the actual harmonic kernel.
 
 The second packet is published at
 `503412ca3a8185d22246ae2d2cffee9ab0a7abe5`; all 77 changed files were read back
@@ -143,8 +143,8 @@ cumulative native axiom queries; see `READBACK_BRIDGE.json`.
 The polynomial sphere-L² unitary and the exact Dirac-square expansion have
 their own preimplementation plans, `POLYNOMIAL_SPHERE_PLAN.md` and
 `KOSZUL_SQUARE_PLAN.md`, and are excluded from the 48-declaration packet.
-The harmonic-kernel and equivariant index bridges, real-pencil theorem,
-and global geometric construction remain open.
+The later sixth packet proves the actual harmonic kernel. The equivariant
+index bridge, real-pencil theorem, and global geometric construction remain open.
 
 ## Actual Hardy completion, Toeplitz operators, and compact square
 
@@ -173,3 +173,27 @@ hashes match. `READBACK_SPHERE_KOSZUL.json` preserves the original failed
 audit-wrapper attempt as well as its successful corrected query. New K7
 production files are excluded from the fifth packet; their precise plans
 and continuing ownership are in `DEPENDENCIES.md`.
+
+## Exact harmonic kernel and coordinate star-algebra density
+
+The sixth seven-source packet has twenty verified public declarations. Its
+main conclusion is the exact equality of the actual Dirac kernel and the
+complex span of its norm-one constant vacuum, for every natural m, including
+zero. Positive-total-degree test vectors satisfy a proved energy identity;
+B03's immutable square-zero kernel theorem and the actual tensor coordinates
+then eliminate every non-vacuum coefficient. The final kernel theorem has
+no coefficient-vanishing, positive-dimension, compactness or closed-range
+premise. The same packet gives bounded coefficient weights, the normalized
+monomial derivative formula, and density of the actual sphere-coordinate
+star algebra in the continuous sup norm. See HARMONIC_DENSITY_STATUS.md.
+
+`HarmonicDensityAll` and the existing root entry passed a 3239-job Lake build.
+Its twenty exact native queries all return standard Lean axioms only.
+HARMONIC_DENSITY_MANIFEST.json and HARMONIC_DENSITY_INDEPENDENT_AUDIT.md
+enumerate the full checked scope. Coordinate-word and parity implementations
+are separately registered later work and are not included in these twenty.
+
+The fifth publication, 50c28530118568bcde126f9ff333e96c4bf8db12, has also passed
+an independent empty-build reproduction and all 269 cumulative native queries;
+all 1503 fixed source/evidence files retain their recorded hashes. The global
+isometric embedding theorem and its remaining geometric dependencies stay open.

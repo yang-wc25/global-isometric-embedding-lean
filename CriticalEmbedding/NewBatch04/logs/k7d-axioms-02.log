@@ -1,0 +1,3 @@
+'CriticalEmbedding.NewBatch04.hilbertKoszulDirac_square_homogeneous_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

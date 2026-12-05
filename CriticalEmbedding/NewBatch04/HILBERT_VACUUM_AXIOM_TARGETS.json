@@ -1,0 +1,8 @@
+[
+  "CriticalEmbedding.NewBatch04.hardyKoszulVacuum",
+  "CriticalEmbedding.NewBatch04.hardyKoszulVacuum_eq_tmul_single",
+  "CriticalEmbedding.NewBatch04.norm_hardyKoszulVacuum",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDelta_hardyKoszulVacuum",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint_hardyKoszulVacuum",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDirac_hardyKoszulVacuum"
+]

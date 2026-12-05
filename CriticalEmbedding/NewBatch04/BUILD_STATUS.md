@@ -49,8 +49,8 @@ compact errors; pointwise symbol multiplication order and sphere/disk audits.
 The separate later packets now also prove the actual sphere-L² unitary,
 continuous-symbol Toeplitz compression and its norm bound, the bounded
 complete Koszul Hilbert differential and adjoint, and its compact Dirac
-square error. Open: general continuous-symbol compact Toeplitz errors;
-the actual harmonic kernel; equivariant index and bundle obstruction;
+square error and, in the sixth packet below, the exact actual harmonic kernel.
+Open: general continuous-symbol compact Toeplitz errors; equivariant index and bundle obstruction;
 the real-pencil geometric producer; and the global construction of the
 same smooth isometric embedding in exact critical dimension. Theorem 1
 is not proved. No fatal mathematical contradiction has been established.
@@ -163,6 +163,40 @@ and raw failures remain explicitly distinguished; no original published
 source changed. The full 1316-file inventory still matches both hashes.
 READBACK_SPHERE_KOSZUL.json and its independent audit record these results.
 
-The actual harmonic kernel, continuous Toeplitz compact-error extension,
-parity/index, real-pencil assembly and exact global Theorem 1 remain open.
-K7 source implementations are not part of the fifth 30-name scope.
+At the fifth packet, the actual harmonic kernel, continuous Toeplitz compact-
+error extension, parity/index, real-pencil assembly and exact global Theorem 1
+were still open. K7 implementations are not part of that fifth 30-name scope;
+their later verified kernel result is recorded below.
+
+## Sixth packet and fifth immutable reproduction
+
+Seven new sources contain exactly twenty public declarations. Every source
+has a successful strict warning-as-error receipt and an exact native query.
+The aggregate HarmonicDensityAll plus root build completed 3239 jobs, exit 0,
+in 7.366505 seconds at 20:38:24 UTC on 2026-12-05. A separate fresh query
+checked all twenty names, exit 0 in 2.428271 seconds, each with exactly the
+three standard axioms. The build and query have 37 and 36 unchanged project
+source inputs respectively. HARMONIC_DENSITY_MANIFEST.json lists the seven
+source hashes, individual checks, and complete combined command receipts.
+
+The final kernel signature quantifies only over natural m and equates the
+actual Dirac kernel with the span of the actual norm-one vacuum. Its proof
+includes dimension zero, produces its own positive-degree coefficient
+vanishing, and uses the immutable CP20 generic theorem without duplicating
+it. The independent audits check the energy sign, conjugation convention,
+coordinate identity, and absence of additional logical premises. M6a's
+star-algebra density likewise includes dimension zero. K7f's missing-object
+and rewrite failures, and the earlier K7b/d/e failures, remain preserved.
+
+The fifth publication 50c28530118568bcde126f9ff333e96c4bf8db12 was reproduced
+from all 1503 fixed files, initially without local build artifacts. The
+actual cumulative build completed 3260 jobs, exit 0, in 125.527633 seconds;
+the fresh 269-name query exited 0 in 3.023210 seconds. All SHA-256 and Git
+blob checks match. READBACK_TOEPLITZ_KOSZUL.json and its independent audit
+preserve this evidence, including the separate historical parent-build exit
+0 and controller decision-timeout exit 124 from publication.
+
+The later coordinate-word, normal-symbol, and exterior-parity sources are
+excluded from this twenty-name scope. General continuous-symbol compact
+errors, the equivariant index, real-pencil theorem and global Theorem 1
+remain open. This local completion does not meet the project's final gate.

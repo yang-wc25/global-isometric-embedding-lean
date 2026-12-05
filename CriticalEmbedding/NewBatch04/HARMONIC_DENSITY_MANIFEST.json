@@ -1,0 +1,105 @@
+{
+  "preceding_commit": "50c28530118568bcde126f9ff333e96c4bf8db12",
+  "production_modules": 7,
+  "public_declarations": 20,
+  "prior_public_declarations": 269,
+  "cumulative_public_declarations_after_this_packet": 289,
+  "sources": [
+    {
+      "path": "CriticalEmbedding/NewBatch04/HomotopyWeights.lean",
+      "sha256": "c6bb335d001d1093d7170b3abab76d5dcdbb6be0b0403979d020ba1d075634d8",
+      "public_declarations": 8,
+      "strict_receipt": "logs/k7a-weights-01.json",
+      "lake_receipt": "logs/k7a-build-01.json",
+      "native_receipt": "logs/k7a-axioms-01.json",
+      "target_file": "HOMOTOPY_WEIGHTS_AXIOM_TARGETS.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HardyDerivative.lean",
+      "sha256": "9e356a6030912aff4a2e497722bab090831275eef50b186de421cfc825cc0e7d",
+      "public_declarations": 1,
+      "strict_receipt": "logs/k7b-derivative-02.json",
+      "lake_receipt": "logs/k7b-build-02.json",
+      "native_receipt": "logs/k7b-axioms-02.json",
+      "target_file": "HARDY_DERIVATIVE_AXIOM_TARGETS.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HilbertVacuum.lean",
+      "sha256": "afd248859d2033c2c2c78de475bb8d7ab55d3afe006c7dd5903cab0e7bc1b5d6",
+      "public_declarations": 6,
+      "strict_receipt": "logs/k7c-vacuum-01.json",
+      "lake_receipt": "logs/k7c-vacuum-build01.json",
+      "native_receipt": "logs/k7c-vacuum-axioms01.json",
+      "target_file": "HILBERT_VACUUM_AXIOM_TARGETS.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/KoszulEnergy.lean",
+      "sha256": "c7b3a3269d551997855ef2d62da7b8e1294ba7bdb43cfd6d77475045cdf693e9",
+      "public_declarations": 1,
+      "strict_receipt": "logs/k7d-energy-02.json",
+      "lake_receipt": "logs/k7d-build-02.json",
+      "native_receipt": "logs/k7d-axioms-02.json",
+      "target_file": "KOSZUL_ENERGY_AXIOM_TARGETS.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/KernelCoordinates.lean",
+      "sha256": "c8f03582d1445fb377575a90fad6c1913181b78f20bf5ec375dc5ff2144a3bea",
+      "public_declarations": 2,
+      "strict_receipt": "logs/k7e-coordinates-02.json",
+      "lake_receipt": "logs/k7e-build-01.json",
+      "native_receipt": "logs/k7e-axioms-01.json",
+      "target_file": "KERNEL_COORDINATE_AXIOM_TARGETS.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HilbertHarmonicKernel.lean",
+      "sha256": "1f3d524b642d034106fe7282c47a1c69baea49834a387934347fa202c5a96288",
+      "public_declarations": 1,
+      "strict_receipt": "logs/k7f-kernel-03.json",
+      "lake_receipt": "logs/harmonic-density-build01.json",
+      "native_receipt": "logs/k7f-kernel-03-axioms.json",
+      "target_file": "HARMONIC_KERNEL_AXIOM_TARGETS.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereCoordinateDensity.lean",
+      "sha256": "80e5b672ccaeae065ec6f77fb9e15ecda3bc9c88bfdb68268171841ddcfbd811",
+      "public_declarations": 1,
+      "strict_receipt": "logs/m6a-density-01.json",
+      "lake_receipt": "logs/m6a-density-01-build.json",
+      "native_receipt": "logs/m6a-density-01-axioms.json",
+      "target_file": "SPHERE_COORDINATE_DENSITY_AXIOM_TARGETS.json"
+    }
+  ],
+  "public_target_file": "HARMONIC_DENSITY_AXIOM_TARGETS.json",
+  "combined_validation_status": "passed",
+  "combined_build_receipt": "logs/harmonic-density-build01.json",
+  "combined_axioms_receipt": "logs/harmonic-density-axioms01.json",
+  "combined_exact_targets": 20,
+  "only_standard_axioms": true,
+  "upstream_square_zero_commit": "fe3b1384bb3308e73c09a433e51007c3d9841a4a",
+  "upstream_square_zero_readback": "CP20_REUSE.json",
+  "postpublication_previous_packet": "READBACK_TOEPLITZ_KOSZUL.json",
+  "kernel_signature": "forall m : Nat, ker (hilbertKoszulDirac m) = span C {hardyKoszulVacuum m}",
+  "kernel_extra_premises": [],
+  "kernel_includes_dimension_zero": true,
+  "coordinate_density_includes_dimension_zero": true,
+  "local_elaboration_option": {
+    "source": "KoszulEnergy.lean",
+    "scope": "the single public theorem",
+    "maxRecDepth": 2048
+  },
+  "failed_attempts_retained": [
+    "k7b-derivative-01",
+    "k7d-energy-01",
+    "k7e-coordinates-01",
+    "k7f-kernel-01",
+    "k7f-kernel-02"
+  ],
+  "excluded_production": [
+    "SphereCoordinateWords",
+    "SphereNormalSymbols",
+    "HilbertKoszulParity",
+    "continuous Toeplitz compact semicommutators",
+    "equivariant Fredholm index and real pencil"
+  ],
+  "main_theorem_proved": false
+}

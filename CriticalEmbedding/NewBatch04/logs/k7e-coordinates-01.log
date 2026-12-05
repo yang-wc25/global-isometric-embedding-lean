@@ -1,0 +1,7 @@
+CriticalEmbedding/NewBatch04/KernelCoordinates.lean:36:37: error: This simp argument is unused:
+  RCLike.inner_apply'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, lp.inner_single_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

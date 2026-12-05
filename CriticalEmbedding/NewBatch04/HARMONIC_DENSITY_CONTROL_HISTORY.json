@@ -1,0 +1,112 @@
+[
+  {
+    "prefix": "harmonic-density-publish01",
+    "actual_process_exit_code": 124,
+    "final_state": {
+      "phase": "decision_timeout",
+      "label": "harmonic-density-publish01-r2",
+      "parent_sha": "a78925621a872a7cc10eb515455729c00f09db8e",
+      "end_utc": "2026-12-05T20:51:11.905511+00:00"
+    },
+    "actual_builds": [
+      {
+        "label": "harmonic-density-publish01-r1",
+        "exit_code": 0
+      },
+      {
+        "label": "harmonic-density-publish01-r2",
+        "exit_code": 0
+      }
+    ],
+    "release_instruction_issued": false,
+    "git_operations_performed_before_main_advanced": false,
+    "reason": "Fresh main advanced before any Git write; the first controller subsequently exceeded its 60-second decision interval.",
+    "controller_log": "logs/harmonic-density-publish01-controller.log",
+    "controller_log_sha256": "e8d3f690b4e3e08389b115a3c37d831ea47d975067e9967a8098740e633a3f64"
+  },
+  {
+    "prefix": "harmonic-density-publish02",
+    "actual_process_exit_code": 1,
+    "final_state": {
+      "phase": "queued",
+      "queue_entered_utc": "2026-12-05T20:53:47.966105+00:00"
+    },
+    "release_instruction_issued": false,
+    "start_utc": "2026-12-05T20:53:47.938553+00:00",
+    "end_utc": "2026-12-05T20:54:31.149149+00:00",
+    "git_operations_performed_by_driver": false,
+    "controller_log": "logs/harmonic-density-publish02-controller.log",
+    "controller_log_sha256": "4b11cb4b613bbe7cba03cfbf64a98e2573928d2588ed09841b70471fd79c71bd",
+    "failure_reason": "ENOSPC while writing the building state before spawning any Lean/Lake command",
+    "lean_build_started": false
+  },
+  {
+    "prefix": "harmonic-density-publish03",
+    "actual_process_exit_code": 0,
+    "final_state": {
+      "phase": "released",
+      "label": "harmonic-density-publish03-r1",
+      "parent_sha": "5806c1e8f4349fe4f8ccd2213a8f277131dedc2d",
+      "end_utc": "2026-12-05T21:00:05.361909+00:00"
+    },
+    "release_instruction_issued": true,
+    "start_utc": "2026-12-05T20:56:46.364412+00:00",
+    "end_utc": "2026-12-05T21:00:05.465105+00:00",
+    "git_operations_performed_by_driver": false,
+    "controller_log": "logs/harmonic-density-publish03-controller.log",
+    "controller_log_sha256": "97a449d7ff5f39db41f73c767695b8afe2aa963086f4334aa92320fcd6da9180"
+  },
+  {
+    "prefix": "harmonic-density-publish04",
+    "actual_process_exit_code": 0,
+    "final_state": {
+      "phase": "released",
+      "label": "harmonic-density-publish04-r1",
+      "parent_sha": "e02599d0e33b32fe7399238ca1b99d7d8a25ff26",
+      "end_utc": "2026-12-05T21:02:30.906066+00:00"
+    },
+    "release_instruction_issued": true,
+    "start_utc": "2026-12-05T21:01:08.884107+00:00",
+    "end_utc": "2026-12-05T21:02:30.965378+00:00",
+    "git_operations_performed_by_driver": false,
+    "controller_log": "logs/harmonic-density-publish04-controller.log",
+    "controller_log_sha256": "4c4d08df0c8c23dc319e2a48085fa50d27e81d0d47107c0e2cf3773c227920dc"
+  },
+  {
+    "prefix": "harmonic-density-publish05",
+    "actual_process_exit_code": 124,
+    "final_state": {
+      "phase": "decision_timeout",
+      "label": "harmonic-density-publish05-r1",
+      "parent_sha": "11083a2da31f38a2bfd40eb43c0009b0eda7e1db",
+      "end_utc": "2026-12-05T21:08:51.092799+00:00"
+    },
+    "actual_builds": [
+      {
+        "label": "harmonic-density-publish05-r1",
+        "exit_code": 0
+      }
+    ],
+    "release_instruction_issued": false,
+    "git_operations_performed_before_main_advanced": false,
+    "reason": "Actual final build passed; foreground orchestration did not issue a release within the controller 60-second decision interval. No Git operation was performed.",
+    "controller_log": "logs/harmonic-density-publish05-controller.log",
+    "controller_log_sha256": "cb041dd8e0f0383cfe0ecd37d1229ac9a54b472b25bbb57aae037d063cc82df8"
+  },
+  {
+    "prefix": "harmonic-density-publish06",
+    "actual_process_exit_code": 0,
+    "final_state": {
+      "phase": "released",
+      "label": "harmonic-density-publish06-r1",
+      "parent_sha": "79bf877a435d97739bc3c0a57edfb6a7d3e8e748",
+      "end_utc": "2026-12-05T21:16:58.846375+00:00"
+    },
+    "release_instruction_issued": true,
+    "start_utc": "2026-12-05T21:15:43.173197+00:00",
+    "end_utc": "2026-12-05T21:16:58.861191+00:00",
+    "git_operations_performed_by_driver": false,
+    "controller_log": "logs/harmonic-density-publish06-controller.log",
+    "controller_log_sha256": "fab5c974edb0b448e90809f68da8939ae76a7d2a483eab5fa28957fbc50dba69"
+  }
+]

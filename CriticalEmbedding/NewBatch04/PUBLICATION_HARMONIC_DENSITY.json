@@ -1,0 +1,33 @@
+{
+  "parent_sha": "79bf877a435d97739bc3c0a57edfb6a7d3e8e748",
+  "force": false,
+  "publication_branch": "main",
+  "public_declarations": 20,
+  "production_modules": 7,
+  "prior_public_declarations": 269,
+  "cumulative_public_declarations_after_this_packet": 289,
+  "owned_prefix": "CriticalEmbedding/NewBatch04/",
+  "combined_build_receipt": "logs/harmonic-density-build01.json",
+  "combined_axioms_receipt": "logs/harmonic-density-axioms01.json",
+  "final_parent_build_receipt": "logs/harmonic-density-publish06-r1.json",
+  "final_parent_build_exit_code": 0,
+  "foreground_control_process_exit_code": 0,
+  "foreground_control_final_phase": "released",
+  "prior_control_history": "HARMONIC_DENSITY_CONTROL_HISTORY.json",
+  "final_import_closure_unchanged": true,
+  "source_sync_file": "HARMONIC_DENSITY_SOURCE_SYNC.json",
+  "native_axiom_targets": 20,
+  "only_standard_axioms": true,
+  "fifth_commit_postpublication_receipt": "READBACK_TOEPLITZ_KOSZUL.json",
+  "kernel_extra_premises": [],
+  "kernel_includes_dimension_zero": true,
+  "excluded_production": [
+    "SphereCoordinateWords",
+    "SphereNormalSymbols",
+    "SphereNormalSymbolSpan",
+    "HilbertKoszulParity",
+    "continuous Toeplitz compact semicommutators",
+    "equivariant index"
+  ],
+  "main_theorem_proved": false
+}

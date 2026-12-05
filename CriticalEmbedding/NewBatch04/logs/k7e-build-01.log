@@ -1,0 +1,30 @@
+✔ [2879/2880] Built CriticalEmbedding.NewBatch04.KernelCoordinates (2.4s)
+ℹ [2880/2880] Built CriticalEmbedding.NewBatch04.KernelCoordinatesAxioms (1.3s)
+info: CriticalEmbedding/NewBatch04/KernelCoordinatesAxioms.lean:5:0: @CriticalEmbedding.NewBatch04.hardyKoszul_inner_single_tensor : ∀ {m : ℕ}
+  (a : CriticalEmbedding.NewBatch04.HardyIndex m) (s : Finset (Fin m))
+  (x : CriticalEmbedding.NewBatch04.HardyKoszulSpace m),
+  inner ℂ (lp.single 2 a 1 ⊗ₜ[ℂ] EuclideanSpace.single s 1) x =
+    ↑(((CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp ℂ (↥(CriticalEmbedding.NewBatch04.HardySpace m))
+                (Finset (Fin m)))
+              x).ofLp
+          s)
+      a
+info: CriticalEmbedding/NewBatch04/KernelCoordinatesAxioms.lean:6:0: @CriticalEmbedding.NewBatch04.hardyKoszul_eq_smul_vacuum_of_nonvacuum_inner_eq_zero : ∀ {m : ℕ}
+  (x : CriticalEmbedding.NewBatch04.HardyKoszulSpace m),
+  (∀ (a : CriticalEmbedding.NewBatch04.HardyIndex m) (s : Finset (Fin m)),
+      0 < CriticalEmbedding.NewBatch04.degree a + s.card →
+        inner ℂ (lp.single 2 a 1 ⊗ₜ[ℂ] EuclideanSpace.single s 1) x = 0) →
+    x =
+      ↑(((CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp ℂ (↥(CriticalEmbedding.NewBatch04.HardySpace m))
+                    (Finset (Fin m)))
+                  x).ofLp
+              ∅)
+          0 •
+        CriticalEmbedding.NewBatch04.hardyKoszulVacuum m
+info: CriticalEmbedding/NewBatch04/KernelCoordinatesAxioms.lean:8:0: 'CriticalEmbedding.NewBatch04.hardyKoszul_inner_single_tensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/KernelCoordinatesAxioms.lean:9:0: 'CriticalEmbedding.NewBatch04.hardyKoszul_eq_smul_vacuum_of_nonvacuum_inner_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2880 jobs).

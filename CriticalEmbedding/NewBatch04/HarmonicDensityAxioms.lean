@@ -1,0 +1,24 @@
+module
+
+public import CriticalEmbedding.NewBatch04.HarmonicDensityAll
+
+#print axioms CriticalEmbedding.NewBatch04.koszulHomotopyWeight
+#print axioms CriticalEmbedding.NewBatch04.koszulHomotopyWeight_nonneg
+#print axioms CriticalEmbedding.NewBatch04.koszulHomotopyWeight_le
+#print axioms CriticalEmbedding.NewBatch04.koszulHomotopyWeight_zero
+#print axioms CriticalEmbedding.NewBatch04.hardyHomotopyWeight
+#print axioms CriticalEmbedding.NewBatch04.hardyHomotopyWeight_apply
+#print axioms CriticalEmbedding.NewBatch04.hardyHomotopyWeight_single
+#print axioms CriticalEmbedding.NewBatch04.hardyHomotopyWeight_norm_le
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardy_pderiv_monomial
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszulVacuum
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszulVacuum_eq_tmul_single
+#print axioms CriticalEmbedding.NewBatch04.norm_hardyKoszulVacuum
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta_hardyKoszulVacuum
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint_hardyKoszulVacuum
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDirac_hardyKoszulVacuum
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDirac_square_homogeneous_energy
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszul_inner_single_tensor
+#print axioms CriticalEmbedding.NewBatch04.hardyKoszul_eq_smul_vacuum_of_nonvacuum_inner_eq_zero
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulDirac_ker_eq_span_vacuum
+#print axioms CriticalEmbedding.NewBatch04.sphereCoordinates_starAlgebra_dense

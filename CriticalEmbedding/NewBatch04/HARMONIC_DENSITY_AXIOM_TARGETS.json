@@ -1,0 +1,22 @@
+[
+  "CriticalEmbedding.NewBatch04.koszulHomotopyWeight",
+  "CriticalEmbedding.NewBatch04.koszulHomotopyWeight_nonneg",
+  "CriticalEmbedding.NewBatch04.koszulHomotopyWeight_le",
+  "CriticalEmbedding.NewBatch04.koszulHomotopyWeight_zero",
+  "CriticalEmbedding.NewBatch04.hardyHomotopyWeight",
+  "CriticalEmbedding.NewBatch04.hardyHomotopyWeight_apply",
+  "CriticalEmbedding.NewBatch04.hardyHomotopyWeight_single",
+  "CriticalEmbedding.NewBatch04.hardyHomotopyWeight_norm_le",
+  "CriticalEmbedding.NewBatch04.polynomialHardy_pderiv_monomial",
+  "CriticalEmbedding.NewBatch04.hardyKoszulVacuum",
+  "CriticalEmbedding.NewBatch04.hardyKoszulVacuum_eq_tmul_single",
+  "CriticalEmbedding.NewBatch04.norm_hardyKoszulVacuum",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDelta_hardyKoszulVacuum",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDelta_adjoint_hardyKoszulVacuum",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDirac_hardyKoszulVacuum",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDirac_square_homogeneous_energy",
+  "CriticalEmbedding.NewBatch04.hardyKoszul_inner_single_tensor",
+  "CriticalEmbedding.NewBatch04.hardyKoszul_eq_smul_vacuum_of_nonvacuum_inner_eq_zero",
+  "CriticalEmbedding.NewBatch04.hilbertKoszulDirac_ker_eq_span_vacuum",
+  "CriticalEmbedding.NewBatch04.sphereCoordinates_starAlgebra_dense"
+]

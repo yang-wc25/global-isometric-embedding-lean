@@ -1,0 +1,21 @@
+module
+
+public import CriticalEmbedding.NewBatch04.HomotopyWeights
+
+#check @CriticalEmbedding.NewBatch04.koszulHomotopyWeight
+#check @CriticalEmbedding.NewBatch04.koszulHomotopyWeight_nonneg
+#check @CriticalEmbedding.NewBatch04.koszulHomotopyWeight_le
+#check @CriticalEmbedding.NewBatch04.koszulHomotopyWeight_zero
+#check @CriticalEmbedding.NewBatch04.hardyHomotopyWeight
+#check @CriticalEmbedding.NewBatch04.hardyHomotopyWeight_apply
+#check @CriticalEmbedding.NewBatch04.hardyHomotopyWeight_single
+#check @CriticalEmbedding.NewBatch04.hardyHomotopyWeight_norm_le
+
+#print axioms CriticalEmbedding.NewBatch04.koszulHomotopyWeight
+#print axioms CriticalEmbedding.NewBatch04.koszulHomotopyWeight_nonneg
+#print axioms CriticalEmbedding.NewBatch04.koszulHomotopyWeight_le
+#print axioms CriticalEmbedding.NewBatch04.koszulHomotopyWeight_zero
+#print axioms CriticalEmbedding.NewBatch04.hardyHomotopyWeight
+#print axioms CriticalEmbedding.NewBatch04.hardyHomotopyWeight_apply
+#print axioms CriticalEmbedding.NewBatch04.hardyHomotopyWeight_single
+#print axioms CriticalEmbedding.NewBatch04.hardyHomotopyWeight_norm_le

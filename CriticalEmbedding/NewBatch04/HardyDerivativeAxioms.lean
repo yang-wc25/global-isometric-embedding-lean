@@ -1,0 +1,5 @@
+module
+
+public import CriticalEmbedding.NewBatch04.HardyDerivative
+
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardy_pderiv_monomial

@@ -1,0 +1,36 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch04.HardyDerivative"
+  ],
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "start_utc": "2026-12-05T20:09:35.799517+00:00",
+  "lock_acquired_utc": "2026-12-05T20:21:13.228088+00:00",
+  "command_start_utc": "2026-12-05T20:21:16.058317+00:00",
+  "source_sha256_before": "9e356a6030912aff4a2e497722bab090831275eef50b186de421cfc825cc0e7d",
+  "sources_sha256_before": {
+    "CriticalEmbedding/NewBatch04/HardyDerivative.lean": "9e356a6030912aff4a2e497722bab090831275eef50b186de421cfc825cc0e7d",
+    "CriticalEmbedding/NewBatch04/PolynomialHardy.lean": "45eec5b1c157f9cb1db3c5a94903ca22d499023ef5c7ccd80beca89e7d51af19",
+    "CriticalEmbedding/NewBatch04/PolynomialKoszul.lean": "d3c366f0b46c04db8a15b09bc2af17a4642d6a8783ba4c39a9058bf77acde221",
+    "CriticalEmbedding/NewBatch04/ExteriorNumber.lean": "36a931acccfd78dac6d38d15190ecb8c61f6345fa7b7f38ee67bd9efc4b4bad7",
+    "CriticalEmbedding/NewBatch04/HardyNormalization.lean": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38"
+  },
+  "end_utc": "2026-12-05T20:21:21.061476+00:00",
+  "exit_code": 0,
+  "source_sha256_after": "9e356a6030912aff4a2e497722bab090831275eef50b186de421cfc825cc0e7d",
+  "sources_sha256_after": {
+    "CriticalEmbedding/NewBatch04/HardyDerivative.lean": "9e356a6030912aff4a2e497722bab090831275eef50b186de421cfc825cc0e7d",
+    "CriticalEmbedding/NewBatch04/PolynomialHardy.lean": "45eec5b1c157f9cb1db3c5a94903ca22d499023ef5c7ccd80beca89e7d51af19",
+    "CriticalEmbedding/NewBatch04/PolynomialKoszul.lean": "d3c366f0b46c04db8a15b09bc2af17a4642d6a8783ba4c39a9058bf77acde221",
+    "CriticalEmbedding/NewBatch04/ExteriorNumber.lean": "36a931acccfd78dac6d38d15190ecb8c61f6345fa7b7f38ee67bd9efc4b4bad7",
+    "CriticalEmbedding/NewBatch04/HardyNormalization.lean": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38"
+  },
+  "log_sha256": "3eeea9b578734b778d50ee708f033cbfce3cd54ddb4fb9c53f88c5ef266e5840",
+  "sources_unchanged": true
+}
