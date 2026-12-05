@@ -1,0 +1,383 @@
+COMMAND: ['lake', 'build', 'CriticalEmbedding.Foundations.Phase1.KernelSubbundle', 'CriticalEmbedding.Reference.CriticalSeed']
+⚠ [2081/2109] Replayed GlobalEmbedding.Paper.SupportedKernelBlockChart
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedKernelBlockChart.lean: imports `Mathlib.Analysis.Calculus.FDeriv.CompCLM` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2560/2594] Replayed GlobalEmbedding.Paper.FrameGramInvertible
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/FrameGramInvertible.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2561/2594] Replayed GlobalEmbedding.Paper.SupportedRankKernelComplementInverse
+warning: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:140:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:141:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementMap_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:142:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:143:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:144:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:145:0: 'GlobalEmbedding.Paper.supportedRank_adjoint_mem_kernelComplement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:146:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:147:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:148:0: 'GlobalEmbedding.Paper.supportedRankKernelAdjointEquiv_symm_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelComplementInverse.lean:149:0: 'GlobalEmbedding.Paper.supportedRankKernelComplementEquiv_symm_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2562/2594] Replayed GlobalEmbedding.Paper.SupportedRankKernelGraphVariation
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:163:0: 'GlobalEmbedding.Paper.supportedRankKernelCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:164:0: 'GlobalEmbedding.Paper.supportedRankKernelCoordinates_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:165:0: 'GlobalEmbedding.Paper.supportedRankKernelChartOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:166:0: 'GlobalEmbedding.Paper.supportedRankKernelChartOperator_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:167:0: 'GlobalEmbedding.Paper.supportedRankKernelChartOperator_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:168:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:169:0: 'GlobalEmbedding.Paper.supportedRankKernelGraphDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:170:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:171:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:172:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_mem_kernel_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:173:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_contDiffAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/SupportedRankKernelGraphVariation.lean:174:0: 'GlobalEmbedding.Paper.supportedRankKernelGraph_fderiv_rankOne_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2593/2617] Replayed CriticalEmbedding.Foundations.Phase1.KernelAtlas
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:97:16: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:104:16: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:112:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization_isLinear`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:119:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:115:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.pretrivialization_symm`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean:126:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.smooth_transition`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2611/2617] Replayed CriticalEmbedding.Foundations.Phase1.BundleKernel
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean: imports `Mathlib.Topology.Algebra.Module.Equiv.Submodule` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:71:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.bundleRowInChart_apply`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:79:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.bundleRowInChart_contMDiffOn`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:160:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.BundleKernelChart.smooth_transition`:
+  [FiniteDimensional ℝ S]
+  [VectorBundle ℝ W T]
+  [ContMDiffVectorBundle ∞ W T I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] [VectorBundle ℝ W T] [ContMDiffVectorBundle ∞ W T I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:169:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.BundleKernelChart.transition_apply`:
+  [FiniteDimensional ℝ S]
+  [VectorBundle ℝ W T]
+  [ContMDiffVectorBundle ∞ S V I]
+  [ContMDiffVectorBundle ∞ W T I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  S] [VectorBundle ℝ W T] [ContMDiffVectorBundle ∞ S V I] [ContMDiffVectorBundle ∞ W T I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:211:34: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:218:34: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:226:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization_isLinear`:
+  [FiniteDimensional ℝ S]
+  [VectorBundle ℝ W T]
+  [ContMDiffVectorBundle ∞ S V I]
+  [ContMDiffVectorBundle ∞ W T I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  S] [VectorBundle ℝ W T] [ContMDiffVectorBundle ∞ S V I] [ContMDiffVectorBundle ∞ W T I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:238:8: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:234:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.BundleKernelChart.pretrivialization_symm`:
+  [FiniteDimensional ℝ S]
+  [VectorBundle ℝ W T]
+  [ContMDiffVectorBundle ∞ S V I]
+  [ContMDiffVectorBundle ∞ W T I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  S] [VectorBundle ℝ W T] [ContMDiffVectorBundle ∞ S V I] [ContMDiffVectorBundle ∞ W T I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:244:71: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+warning: CriticalEmbedding/Foundations/Phase1/BundleKernel.lean:275:12: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+⚠ [2613/2629] Built CriticalEmbedding.Foundations.Phase1.KernelSubbundle (13s)
+warning: CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:44:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:45:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:46:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:66:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:67:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:68:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:69:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:70:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:88:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:89:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:90:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:91:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean:92:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2616/2629] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2623/2629] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2625/2629] Replayed CriticalEmbedding.Reference.GraphSeed
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Analysis.InnerProductSpace.ProdL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/GraphSeed.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2627/2629] Built CriticalEmbedding.Reference.Checks.Inventory (2.7s)
+info: CriticalEmbedding/Reference/Checks/Inventory.lean:29:0: 'CriticalEmbedding.Reference.Phase1Check.reference_inventory' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2628/2643] Built CriticalEmbedding.Reference.GraphEstimates (3.1s)
+warning: CriticalEmbedding/Reference/GraphEstimates.lean: imports `Mathlib.Analysis.Normed.Group.Bounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2642/2648] Built Mathlib.Analysis.Calculus.AddTorsor.AffineMap (1.9s)
+✔ [2645/2650] Built Mathlib.Topology.MetricSpace.TransferInstance (1.1s)
+✔ [2646/2651] Built Mathlib.Analysis.Normed.Module.TransferInstance (2.1s)
+✔ [2647/2651] Built Mathlib.Analysis.Normed.Module.ContinuousInverse (2.5s)
+✔ [2648/2651] Built Mathlib.Analysis.Normed.Module.Shrink (1.6s)
+✔ [2649/2651] Built Mathlib.Geometry.Manifold.LocalSourceTargetProperty (2.1s)
+✔ [2650/2657] Built Mathlib.Geometry.Manifold.ImmersionDiff (2.1s)
+✔ [2655/2660] Built Mathlib.Geometry.Manifold.Immersion (5.8s)
+✔ [2656/2663] Built Mathlib.Geometry.Manifold.SmoothEmbedding (1.7s)
+✔ [2662/2708] Built Mathlib.Geometry.Manifold.Instances.Icc (3.0s)
+✔ [2866/2899] Built Mathlib.MeasureTheory.Constructions.UnitInterval (2.2s)
+✔ [2911/2919] Built Mathlib.Geometry.Manifold.Riemannian.PathELength (2.8s)
+⚠ [2915/2919] Built CriticalEmbedding.Reference.HeightStability (2.5s)
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Analysis.Normed.Group.InfiniteSum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Topology.Algebra.InfiniteSum.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Topology.Separation.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightStability.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2916/2919] Built Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff (1.9s)
+✔ [2917/2919] Built Mathlib.Geometry.Manifold.Riemannian.Basic (6.7s)
+⚠ [2918/2928] Built CriticalEmbedding.Reference.HeightCharts (6.1s)
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Topology.MetricSpace.Antilipschitz` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightCharts.lean: imports `Mathlib.Geometry.Manifold.Riemannian.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2919/2928] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2924/2932] Built GlobalEmbedding.Paper.SymmetricSquareLinearMap (1.7s)
+✔ [2926/2932] Built GlobalEmbedding.Paper.SymmetricBilinearDescendUnique (1.4s)
+✔ [2928/2932] Built CriticalEmbedding.Foundations.Phase1.TensorInterfaces (4.3s)
+⚠ [2930/2932] Built CriticalEmbedding.Reference.MetricReserve (14s)
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Analysis.LocallyConvex.Bounded` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/MetricReserve.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2931/2954] Built CriticalEmbedding.Reference.ReferenceSeed (8.0s)
+warning: CriticalEmbedding/Reference/ReferenceSeed.lean:115:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2934/2954] Replayed GlobalEmbedding.Paper.RegularLevelLocalGraph
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.Implicit` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:145:0: 'GlobalEmbedding.Paper.regular_level_local_graph_euclidean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/RegularLevelLocalGraph.lean:147:0: 'GlobalEmbedding.Paper.regular_level_local_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2951/2987] Replayed GlobalEmbedding.Paper.AvoidanceDifferentiableImageNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean: imports `Mathlib.Topology.MetricSpace.HausdorffDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceDifferentiableImageNull.lean:37:0: 'GlobalEmbedding.Paper.avoidance_differentiable_image_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2952/2987] Replayed GlobalEmbedding.Paper.AvoidanceEuclideanLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.LinearAlgebra.Projection` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceEuclideanLocalNull.lean:78:0: 'GlobalEmbedding.Paper.avoidance_euclidean_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2953/2987] Replayed GlobalEmbedding.Paper.AvoidanceManifoldChartRank
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean: imports `Mathlib.LinearAlgebra.Dimension.Finrank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldChartRank.lean:74:0: 'GlobalEmbedding.Paper.avoidance_manifold_chart_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2954/2987] Replayed GlobalEmbedding.Paper.AvoidanceManifoldLocalNull
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceManifoldLocalNull.lean:68:0: 'GlobalEmbedding.Paper.avoidance_manifold_local_projection_null' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2955/2987] Replayed GlobalEmbedding.Paper.AvoidanceCountableLocalNull
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.Topology.Compactness.Lindelof` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.MeasureSpaceDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean: imports `Mathlib.MeasureTheory.Measure.Count` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.lean:40:0: 'GlobalEmbedding.Paper.avoidance_image_null_of_locally_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2956/2987] Replayed GlobalEmbedding.Targets.FiniteParameterAvoidance
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean:201:0: 'GlobalEmbedding.Paper.finite_parameter_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Targets/FiniteParameterAvoidance.lean:202:0: 'GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2986/2987] Replayed CriticalEmbedding.Reference.HeightExistence
+warning: CriticalEmbedding/Reference/HeightExistence.lean: imports `Mathlib.Geometry.Manifold.WhitneyEmbedding` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightExistence.lean: imports `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Reference/HeightExistence.lean: imports `Mathlib.Analysis.LocallyConvex.SeparatingDual` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2987/2987] Built CriticalEmbedding.Reference.CriticalSeed (4.3s)
+warning: CriticalEmbedding/Reference/CriticalSeed.lean:92:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Build completed successfully (2987 jobs).

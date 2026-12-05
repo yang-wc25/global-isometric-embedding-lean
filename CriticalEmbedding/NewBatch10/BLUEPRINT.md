@@ -1,4 +1,4 @@
-# B10: non-isometric stable splittings and transverse projection
+# B10: complementary bundle and polynomial bridges
 
 This is **new batch window 10**, independent of the original Endpoint window.
 Startup main: `a862fc21c96dc7041e485a5c4f620df6d0a19391`.
@@ -56,7 +56,12 @@ unconditional stable-splitting theorem for arbitrary closed manifolds.
 | T7e | T7b/c; B02 critical tangent cancellation | `ObliqueTangentCancellation`: for compact `M`, `2≤n` and ambient `E(2*n+1)`, obtain `D_x=(c.synthesis x).adjoint∘Q_x∘A_x` into exactly `E(2*n-1)`. B02 is published at `39fa74c5`; the three consumer endpoints and same-witness Gram regression have strict exit 0 and are published in `7181940`. |
 | T7f | T5e; B02 coordinates; original Phase1 frame criterion and bundle inverse | `SmoothBundleTrivialization` derives both smooth directions from full forward evaluation. `StableBundleCancellation` composes the actual whole-left-factor equivalence with the same synthesis coordinates, yielding a base-preserving diffeomorphism of the full `TM ⊕ U` bundle and its explicit inverse. Registered in comment 7441480206; the three generic and nine whole-bundle declarations have strict exit 0. Round 5 verifies all 24 extension names and the 3222-job Lake build. |
 | T7g | T7f; the same `e,a,b,c,d`; B02 tangent analysis | `TangentStableCompatibility` identifies the whole map restricted to `(v,0)`, proves that its inverse recovers `(v,0)`, and characterizes the tangent image by the zero auxiliary coordinate in the original inverse. Registered in comment 7442151066 after fixing `TangentCompatibilityPlan.md`; five declarations passed strict elaboration, all five standard-only axiom queries and the explicit 3218-job Lake build in restriction round 3. |
-| T8a–c | Original `GraphSeed` and Phase1 literal normal prebundle; given intrinsic stabilized sections | `StabilizedNormalColumns` and `StabilizedNormalSections` transport the same given sections of `νᵢ ⊕ ℝ` to actual normal columns of `graphLeft ∘ i`. The plan and eight public signatures were frozen before implementation and registered in comment 7443222651. This is an unverified successor, not part of T7g's five checks. |
+| T8a–c | Original `GraphSeed` and Phase1 literal normal prebundle; given intrinsic stabilized sections | `StabilizedNormalColumns` and `StabilizedNormalSections` transport the same given sections of `νᵢ ⊕ ℝ` to actual normal columns of `graphLeft ∘ i`. The plan and eight public signatures were frozen before implementation and registered in comment 7443222651. All eight passed strict source checks, eight exact standard-only native axiom queries and the explicit 3004-job Lake build in stabilized-normal round 5. The earlier four failures remain archived; this is a separate scope from T7g's five checks. |
+| T9a | Original Correction tensor-mode independence and cumulative cutoff span; Mathlib monomial basis | `HermiteWickCoordinates`: `hermiteWickEquiv` gives actual complex-linear equivalence from ordinary symbolic monomials to product-factorial-scaled Hermite modes. No matrix parameter. |
+| T9b | T9a and basis evaluation | `hermiteWickEquiv_monomial`: exact `∏√(aᵢ!)` normalization, including the vacuum and an empty coordinate set. |
+| T9c | T9b; both existing cutoff spans | `hermiteWickEquiv_mem_restrictTotalDegree_iff`: actual membership in the same total-degree cutoff in both directions. |
+| T9d | T9b; original actual creation ladder | `HermiteWickOperators`: `hermiteWickEquiv_X_mul` proves multiplication by a formal coordinate becomes the actual polynomial creation operator. |
+| T9e | T9d, the vacuum value and original actual CCR | `pderiv_hermiteWickEquiv`: differentiation commutes with the same equivalence. All five T9 signatures were frozen in `HermiteWickCoordinatesPlan.md` and registered in comment 7443636223; Coordinates has strict exit 0 for its three declarations. The two operator declarations failed their first strict attempt; a repair is pending. The full five-name T9 gate remains unverified. |
 | Review | all implemented modules | `Checks`: all public axiom closures, exact Gram error, a genuine oblique example and same-witness consumer. `AUDIT.md` records mathematical boundaries. |
 
 T5 and T6 are independent; T7a is algebraic; T7b joins them; T7c/d produce genuine
@@ -88,6 +93,12 @@ in manuscript lines 95–166 remain with original Reference. Integrating the for
 injection in lines 176–215 is a separate obligation; `a-n≥2` requires `3≤n` when
 `a=2*n-1`. This packet does not prove Theorem 1 or `Reference.Draft.horizontalStart`.
 The public root at startup imports only the prescribed-metric proposition's definition.
+
+## Original Correction ownership and the Wick support leaf
+
+A fresh check of the original Q01.04f blueprint and B08 comment 7440952697 corrected the initial read-only impression that the general complex-unitary representation was unclaimed. It belongs to original #8. T9 supplies only a fixed basis change with no unitary parameter, spectral choice, Gaussian norm, chirp, or right inverse. No competing implementation of Q01.04f is registered here. The all-page claim review and immutable source inventory are described in `HermiteWickCoordinatesPlan.md` and `HermiteWickAudit.md`.
+
+The five polynomial declarations reuse original Correction's checked mode span, independence, normalization, ladders and commutation relation. The source and target polynomial types agree, but the interpretation changes: ordinary symbolic multiplication becomes physical creation. Since `W(Xᵢ²)=Xᵢ²−1`, this map is only complex-linear and preserves cumulative degree cutoffs, not ordinary homogeneous subspaces or multiplication. The same `W` occurs in both operator formulas. The full unitary occupation representation and its analytic completion remain original #8's work.
 
 ## Verification and publication
 

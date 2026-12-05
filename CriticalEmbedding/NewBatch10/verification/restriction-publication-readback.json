@@ -1,0 +1,176 @@
+{
+  "commit": "7bc329d760d57ccbd41e2f7ea2b3a3688fbacb55",
+  "parent": "390285f369f4e53786cd272ccb2609dba6b7e463",
+  "tree": "fb1166157c166703f82d0135a2959a150cbf852b",
+  "expected_sha": "390285f369f4e53786cd272ccb2609dba6b7e463",
+  "force": false,
+  "ref_update_success": true,
+  "readback_at": "2026-12-05 18:36:27 UTC",
+  "changed_file_count": 22,
+  "readback_count": 22,
+  "full_readback": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean",
+      "git_blob_sha1": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "bytes": 8422,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verify_restriction.py",
+      "git_blob_sha1": "3ea1664555144bf36db5472ea651e23d6d327284",
+      "bytes": 5404,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/TangentCompatibilityPlan.md",
+      "git_blob_sha1": "0fb8b9e42569f9aa7f7beca42b0a07c27c984890",
+      "bytes": 6408,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/TANGENT_COMPATIBILITY_RELEASE.md",
+      "git_blob_sha1": "ebc72089106804e002960b70d612823fe20a67d7",
+      "bytes": 4973,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "git_blob_sha1": "c6a3cb3a1ae35681eae105fa9262857274cf12db",
+      "bytes": 9486,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "git_blob_sha1": "5ab1d7f3a26c4c903e5e2002c568e0cfb37c3262",
+      "bytes": 7241,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/StableInputAudit.md",
+      "git_blob_sha1": "4807195f9c99d2254feb204d36cfd5f1cf14c88f",
+      "bytes": 8536,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/StabilizedNormalColumnsPlan.md",
+      "git_blob_sha1": "322acad3cea1feb7e7da081a16c5704a840d471d",
+      "bytes": 9441,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/whole-publication-readback.json",
+      "git_blob_sha1": "f9ed1254cccd62828c8042c15958d8e9c531c7f1",
+      "bytes": 6571,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/whole-rebase-current.json",
+      "git_blob_sha1": "0126e3262ea815433ea1c75a06a21c2946416305",
+      "bytes": 5758,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-2a5.json",
+      "git_blob_sha1": "e71efa6e12b1f3afe29715e6d67716acf9860b19",
+      "bytes": 13985,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-551.json",
+      "git_blob_sha1": "0c252758d802db20ba768794c5564e6e3ac8da38",
+      "bytes": 8975,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/restriction-published-dependencies.json",
+      "git_blob_sha1": "113b16375c17c697cb792ec8d3d47ee7d423241a",
+      "bytes": 7420,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/restriction-audit.json",
+      "git_blob_sha1": "247f94bd9e84ce8e40f376f131d4d1d7ccf31e1d",
+      "bytes": 5039,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/restriction-2026-12-05/round-1/receipt.json",
+      "git_blob_sha1": "047a9a03c9161b61a6ec99a08a62c56b5d27a0f0",
+      "bytes": 8270,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/restriction-2026-12-05/round-1/restriction-strict.log",
+      "git_blob_sha1": "ee734420fb99779c639f9d3b7a986b3ef20c0067",
+      "bytes": 9291,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/restriction-2026-12-05/round-2/receipt.json",
+      "git_blob_sha1": "c5fba4888245b992d8f35d777ba6d1dbbee123d1",
+      "bytes": 8270,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/restriction-2026-12-05/round-2/restriction-strict.log",
+      "git_blob_sha1": "2bcea77e2970e53cd276d72e051c863d9db12c3f",
+      "bytes": 3208,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/restriction-2026-12-05/round-3/receipt.json",
+      "git_blob_sha1": "ed1231cc71c9406b2706ab00671076d0b21d423b",
+      "bytes": 9467,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/restriction-2026-12-05/round-3/restriction-strict.log",
+      "git_blob_sha1": "8d263d20c364524b74eaf6eafddf9cb9a72cfe59",
+      "bytes": 906,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/restriction-2026-12-05/round-3/lake-build.log",
+      "git_blob_sha1": "6fd0ef97b4ef4088bfa5cde833c611f79fcfdc54",
+      "bytes": 45975,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-390.json",
+      "git_blob_sha1": "26353e7c90fe36d14aad515fe85d448506a5ef93",
+      "bytes": 6549,
+      "full_utf8_content_equal": true,
+      "git_blob_equal": true
+    }
+  ],
+  "exact_tree_allowlist": true,
+  "deleted_paths": [],
+  "only_owned_prefix": true,
+  "candidate_lean_files_included": [
+    "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean"
+  ],
+  "new_verified_declarations": 5,
+  "previous_verified_core_and_extensions": 70,
+  "main_theorem_proved": false
+}

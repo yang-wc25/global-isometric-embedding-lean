@@ -1,0 +1,13 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/StabilizedNormalSections.olean', 'CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean']
+CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean:68:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'CriticalEmbedding.NewBatch10.continuous_stabilizedNormalColumns' does not depend on any axioms
+'CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalSection' does not depend on any axioms

@@ -15,6 +15,16 @@ five actual axiom closures exactly the standard three. The original core and
 extension receipts keep their original 46 and 24 scopes.
 These results do not change the 46-declaration scope of the original core receipt.
 
+## T8 verified; Wick successor pending
+
+The five T7g declarations were published in `7bc329d760d57ccbd41e2f7ea2b3a3688fbacb55`, with all 22 changed files read back in full and matched to their Git blobs. Before this T8 release, the published B10 total is 46 + 24 + 5 = 75 checked declarations/checks. The complete readback receipt is `verification/restriction-publication-readback.json`.
+
+T8's eight registered declarations have now passed the full gate in `verification/stabilized-normal-2026-12-05/round-5`: both sources and Checks elaborate strictly with exit 0, the eight native axiom closures are exactly `[propext, Classical.choice, Quot.sound]`, and `lake build CriticalEmbedding.NewBatch10.StabilizedNormalChecks CriticalEmbedding` completes with exit 0 and 3004 jobs. All 32 source/control inputs remain unchanged. The three printed complete signatures retain the same immersion, original normal atlas, given sections and ambient maps. This separate eight-name release brings the combined verified scope to 83; it proves no new section-existence theorem or unconditional embedding theorem.
+
+The first four attempts remain archived with exact source copies and real failures. The final repair names the actual inner section in each composition and treats the already-defined normal-space objects as locally irreducible during elaboration. It uses the default 200,000-heartbeat budget. No mathematical premise or public statement changed. See `STABILIZED_NORMAL_RELEASE.md`, `StabilizedNormalAudit.md`, and `verification/stabilized-normal-audit.json` for the command-by-command evidence and ownership boundary.
+
+T9 is the five-declaration, matrix-independent Wick support leaf registered in comment 7443636223. Its three coordinate declarations passed first-round strict elaboration with standard-only axiom closures. The two operator declarations failed that first attempt on an insufficient type annotation, elaboration timeouts and deprecated API names. The second attempt passed the coordinate file again but the operator file rejected a local reducibility attribute on an imported module definition. Removing only that attribute produced the third candidate, which subsequently passed all five gates separately: five standard-only native axiom queries and a 2,639-job Lake build. Those Wick artifacts await a separate release. No T9 Lean source or successful full T9 gate is included in this T8 release. Its planned query module also checks the empty-coordinate vacuum, the square correction and inverse cutoff membership. Original #8 retains the unitary occupation representation, Gaussian/Schwartz comparison and general two-row inverse.
+
 ## Verified core
 
 The first package comprises these eight proof modules, plus `All.lean` and

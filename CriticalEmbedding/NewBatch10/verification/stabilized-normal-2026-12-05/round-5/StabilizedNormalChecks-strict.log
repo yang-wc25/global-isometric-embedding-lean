@@ -1,0 +1,69 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/StabilizedNormalChecks.olean', 'CriticalEmbedding/NewBatch10/StabilizedNormalChecks.lean']
+'CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.mem_normalSpace_graphLeft_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalFiberMap_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.continuous_stabilizedNormalColumns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@contMDiff_stabilizedNormalFiberMap_eval : ∀ {n m : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M] (i : M → CriticalEmbedding.E m)
+  (hi :
+    ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ (CriticalEmbedding.E m)) (↑⊤) i)
+  (hinj : ∀ (x : M), Function.Injective ⇑(mfderiv% i x)),
+  have p := CriticalEmbedding.Phase1.immersionNormalPrebundle i hi hinj;
+  ContMDiff
+    ((modelWithCornersSelf ℝ (CriticalEmbedding.E n)).prod
+      (modelWithCornersSelf ℝ
+        (CriticalEmbedding.Phase1.KernelAtlasModel (CriticalEmbedding.E m) (StrongDual ℝ (CriticalEmbedding.E n)) × ℝ)))
+    (modelWithCornersSelf ℝ (CriticalEmbedding.E (m + 1))) ↑⊤ fun z => (stabilizedNormalFiberMap i z.proj) z.snd
+@continuous_stabilizedNormalColumns : ∀ {n m : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M] (i : M → CriticalEmbedding.E m)
+  (hi :
+    ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ (CriticalEmbedding.E m)) (↑⊤) i)
+  (hinj : ∀ (x : M), Function.Injective ⇑(mfderiv% i x))
+  (s₁ s₂ : (x : M) → ↥(GlobalEmbedding.Paper.normalSpace i x) × ℝ),
+  have p := CriticalEmbedding.Phase1.immersionNormalPrebundle i hi hinj;
+  (Continuous fun x => ⟨x, s₁ x⟩) →
+    (Continuous fun x => ⟨x, s₂ x⟩) →
+      (∀ (x : M), LinearIndependent ℝ ![s₁ x, s₂ x]) →
+        ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+            (modelWithCornersSelf ℝ (CriticalEmbedding.E (m + 1))) (↑⊤)
+            (⇑(CriticalEmbedding.Reference.graphLeft m 1) ∘ i) ∧
+          (∀ (x : M), Function.Injective ⇑(mfderiv% (⇑(CriticalEmbedding.Reference.graphLeft m 1) ∘ i) x)) ∧
+            (Continuous fun x => (stabilizedNormalFiberMap i x) (s₁ x)) ∧
+              (Continuous fun x => (stabilizedNormalFiberMap i x) (s₂ x)) ∧
+                (∀ (x : M),
+                    LinearIndependent ℝ
+                      ![(stabilizedNormalFiberMap i x) (s₁ x), (stabilizedNormalFiberMap i x) (s₂ x)]) ∧
+                  ∀ (x : M),
+                    (stabilizedNormalFiberMap i x) (s₁ x) ∈
+                        GlobalEmbedding.Paper.normalSpace (⇑(CriticalEmbedding.Reference.graphLeft m 1) ∘ i) x ∧
+                      (stabilizedNormalFiberMap i x) (s₂ x) ∈
+                        GlobalEmbedding.Paper.normalSpace (⇑(CriticalEmbedding.Reference.graphLeft m 1) ∘ i) x
+@contMDiff_stabilizedNormalSection : ∀ {n m : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (CriticalEmbedding.E n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (↑⊤) M] (i : M → CriticalEmbedding.E m)
+  (hi :
+    ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ (CriticalEmbedding.E m)) (↑⊤) i)
+  (hinj : ∀ (x : M), Function.Injective ⇑(mfderiv% i x)) (s : (x : M) → ↥(GlobalEmbedding.Paper.normalSpace i x) × ℝ),
+  have p := CriticalEmbedding.Phase1.immersionNormalPrebundle i hi hinj;
+  (ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n))
+      ((modelWithCornersSelf ℝ (CriticalEmbedding.E n)).prod
+        (modelWithCornersSelf ℝ
+          (CriticalEmbedding.Phase1.KernelAtlasModel (CriticalEmbedding.E m) (StrongDual ℝ (CriticalEmbedding.E n)) ×
+            ℝ)))
+      ↑⊤ fun x => ⟨x, s x⟩) →
+    ContMDiff (modelWithCornersSelf ℝ (CriticalEmbedding.E n)) (modelWithCornersSelf ℝ (CriticalEmbedding.E (m + 1))) ↑⊤
+      fun x => (stabilizedNormalFiberMap i x) (s x)

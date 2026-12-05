@@ -1,0 +1,217 @@
+{
+  "status": "verified_for_registered_eight",
+  "claim": 7443222651,
+  "scope": "Two production sources and eight public declarations. Given smooth immersion i and two independent continuous intrinsic sections of its literal stabilized normal bundle, produces the six ambient hypotheses for graphLeft m 1 ∘ i. The single smooth-section consumer uses the same fiber embedding.",
+  "finished_at": "2026-12-05T19:35:27.849540+00:00",
+  "receipt": "stabilized-normal-2026-12-05/round-5/receipt.json",
+  "source_snapshots": {
+    "StabilizedNormalColumns": {
+      "archive": "stabilized-normal-2026-12-05/round-5/StabilizedNormalColumns.lean.txt",
+      "git_blob_sha1": "0bff94717e0bf1612ea565fffd7ca52c27c8edd6",
+      "sha256": "fb66b386938951d2c413906c22b1eb831dabd76ce4f0093b35d85c808f673eed"
+    },
+    "StabilizedNormalSections": {
+      "archive": "stabilized-normal-2026-12-05/round-5/StabilizedNormalSections.lean.txt",
+      "git_blob_sha1": "bc3a5cb3615437f66cb04cfe91f94ec98710b2ba",
+      "sha256": "b3ea4f2dadad7a297bf1d3e1975530b7b82e494ef62584ff94552d0144982206"
+    },
+    "StabilizedNormalChecks": {
+      "archive": "stabilized-normal-2026-12-05/round-5/StabilizedNormalChecks.lean.txt",
+      "git_blob_sha1": "b23092ea01735bc183c9f69beb3540402fda9e82",
+      "sha256": "880da343cff060991dcc7dd83cea05c943080434884579772c3c5e43fc68efe1"
+    }
+  },
+  "registered_declarations": [
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap",
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_apply",
+    "CriticalEmbedding.NewBatch10.mem_normalSpace_graphLeft_iff",
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_injective",
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_range",
+    "CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalFiberMap_eval",
+    "CriticalEmbedding.NewBatch10.continuous_stabilizedNormalColumns",
+    "CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalSection"
+  ],
+  "aggregate_axioms": {
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.mem_normalSpace_graphLeft_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalFiberMap_eval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.continuous_stabilizedNormalColumns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalSection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "type_queries": [
+    "@contMDiff_stabilizedNormalFiberMap_eval",
+    "@continuous_stabilizedNormalColumns",
+    "@contMDiff_stabilizedNormalSection"
+  ],
+  "type_check_observations": [
+    "The same immersionNormalPrebundle i hi hinj supplies all three visible atlas binders. The sources install its totalSpaceTopology, toFiberBundle and toVectorBundle.",
+    "The continuous consumer takes actual s₁,s₂ in normalSpace i x × ℝ with continuous total sections and pointwise linear independence. It gives smoothness of graphLeft m 1 ∘ i, injectivity of its mfderiv, continuity of each original J(s), joint independence and individual membership in the normal of that same immersion.",
+    "The smooth consumer evaluates the very same input section. No nonempty, compactness, orientation or dimension threshold appears in the three queries."
+  ],
+  "exact_commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.Foundations.Phase1.KernelSubbundle",
+        "CriticalEmbedding.Reference.CriticalSeed"
+      ],
+      "exit_code": 0,
+      "log": "published-dependencies.log"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/StabilizedNormalColumns.olean",
+        "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean"
+      ],
+      "exit_code": 0,
+      "log": "StabilizedNormalColumns-strict.log"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/StabilizedNormalSections.olean",
+        "CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean"
+      ],
+      "exit_code": 0,
+      "log": "StabilizedNormalSections-strict.log"
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/StabilizedNormalChecks.olean",
+        "CriticalEmbedding/NewBatch10/StabilizedNormalChecks.lean"
+      ],
+      "exit_code": 0,
+      "log": "StabilizedNormalChecks-strict.log"
+    },
+    {
+      "argv": [
+        "lake",
+        "build",
+        "CriticalEmbedding.NewBatch10.StabilizedNormalChecks",
+        "CriticalEmbedding"
+      ],
+      "exit_code": 0,
+      "log": "lake-build.log"
+    }
+  ],
+  "final_lake_jobs": 3004,
+  "all_32_input_hashes_recomputed": true,
+  "closure_counts": {
+    "project_lean_sources": 29,
+    "build_controls": 3,
+    "candidate_sources_including_checks": 3,
+    "previously_published_inputs": 29
+  },
+  "published_dependencies": {
+    "record": "stabilized-normal-published-dependencies.json",
+    "snapshot": "b07dac267928fd39705a253f0706a4cfd34c16da",
+    "matched_readback_git_blobs": 29
+  },
+  "default_max_heartbeats": 200000,
+  "production_public_types_equal_to_all_four_prior_rounds": true,
+  "local_irreducibility": [
+    "Phase1.immersionNormalPrebundle",
+    "GlobalEmbedding.Paper.normalSpace",
+    "mfderiv",
+    "stabilizedNormalFiberMap"
+  ],
+  "historical_failures": [
+    {
+      "round": 1,
+      "exit_codes": [
+        0,
+        1
+      ],
+      "last_command": "StabilizedNormalColumns-strict.log",
+      "included_as_success": false
+    },
+    {
+      "round": 2,
+      "exit_codes": [
+        0,
+        0,
+        1
+      ],
+      "last_command": "StabilizedNormalSections-strict.log",
+      "included_as_success": false
+    },
+    {
+      "round": 3,
+      "exit_codes": [
+        0,
+        0,
+        1
+      ],
+      "last_command": "StabilizedNormalSections-strict.log",
+      "included_as_success": false
+    },
+    {
+      "round": 4,
+      "exit_codes": [
+        0,
+        0,
+        1
+      ],
+      "last_command": "StabilizedNormalSections-strict.log",
+      "included_as_success": false
+    }
+  ],
+  "published_by_this_audit": false,
+  "manuscript_theorem_1_proved": false
+}

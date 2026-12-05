@@ -1,0 +1,7 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/StabilizedNormalSections.olean', 'CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean']
+'CriticalEmbedding.NewBatch10.continuous_stabilizedNormalColumns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

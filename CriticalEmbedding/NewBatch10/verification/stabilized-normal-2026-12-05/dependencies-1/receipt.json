@@ -1,0 +1,59 @@
+{
+  "queued_at": "2026-12-05T18:33:44.595188+00:00",
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.Foundations.Phase1.NormalBundle",
+    "CriticalEmbedding.Reference.GraphSeed"
+  ],
+  "input_hashes": {
+    "CriticalEmbedding/Foundations/Phase1/BundleKernel.lean": {
+      "git_blob_sha1": "8121bd6efc93bd4792d780f1e83d896056bf4631",
+      "sha256": "57704443bc5ad1b834e629472e100c527329633f23388dfd9c4e12b9fcf95710"
+    },
+    "CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean": {
+      "git_blob_sha1": "0df709a7a4eafd556bd3be4495e5b9c7820b1122",
+      "sha256": "70957656673fb4bd38f4479161ad5177614f245be90c37d60b48f5c5392adce3"
+    },
+    "CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean": {
+      "git_blob_sha1": "3ffdf6ab22ee760bb98f2c0e4446fccd39aa2aa6",
+      "sha256": "f5e1224d1aa0e9a4e4d11bd87a1558e4d2f870c587511aadafd31031d45de6cd"
+    },
+    "CriticalEmbedding/Foundations/Phase1/KernelBundle.lean": {
+      "git_blob_sha1": "089fca0832145085e4617dcdebb9692f289c364a",
+      "sha256": "24c829a09a8061fc05a8b9b47c5ca20042e70171c6867e7b7365c5be02d30e3d"
+    },
+    "CriticalEmbedding/Foundations/Phase1/NormalBundle.lean": {
+      "git_blob_sha1": "3808fc3964eb0c7e934359a421fdba27e5101b73",
+      "sha256": "6037a0e72eb1747b2a78a7837ed672d2c519fd1f88c6890fc3bc199792dba4dd"
+    },
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding/Reference/GraphSeed.lean": {
+      "git_blob_sha1": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec",
+      "sha256": "2e29ef11863c778179992da7b8783f84b0c950df8819a825d90d53af15ca7f64"
+    },
+    "lake-manifest.json": {
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lakefile.lean": {
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "source_main": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+  "claim": 7443222651,
+  "scope": "Published prerequisites only; no T8 candidate proof is checked.",
+  "lock_acquired_at": "2026-12-05T18:43:39.934948+00:00",
+  "exit_code": 0,
+  "finished_at": "2026-12-05T18:44:43.852988+00:00",
+  "inputs_unchanged": true,
+  "result": "built"
+}
