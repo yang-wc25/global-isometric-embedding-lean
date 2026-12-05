@@ -1,0 +1,133 @@
+COMMAND: ['lake', 'build', 'CriticalEmbedding.NewBatch10.HermiteWickChecks', 'CriticalEmbedding']
+ℹ [2011/2023] Replayed CriticalEmbedding.Correction.Phase1.HermitePolynomialChecks
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:89:0: 'CriticalEmbedding.Correction.Phase1.hermiteMode_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:90:0: 'CriticalEmbedding.Correction.Phase1.hermiteCreation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:91:0: 'CriticalEmbedding.Correction.Phase1.hermiteCreation_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:92:0: 'CriticalEmbedding.Correction.Phase1.hermitePolynomial_commutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:93:0: 'CriticalEmbedding.Correction.Phase1.derivative_hermiteMode_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:94:0: 'CriticalEmbedding.Correction.Phase1.hermiteMode_span_degreeLE' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean:95:0: 'CriticalEmbedding.Correction.Phase1.hermiteMode_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2018/2023] Replayed CriticalEmbedding.Correction.Phase1.OccupationLadderChecks
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:178:0: 'CriticalEmbedding.Correction.Phase1.lowerOccupationCoeff_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:179:0: 'CriticalEmbedding.Correction.Phase1.raiseOccupationCoeff_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:180:0: 'CriticalEmbedding.Correction.Phase1.raiseOccupationCoeff_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:181:0: 'CriticalEmbedding.Correction.Phase1.occupationLadders_number_operators' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:182:0: 'CriticalEmbedding.Correction.Phase1.occupationLadders_commutator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:183:0: 'CriticalEmbedding.Correction.Phase1.occupationLadders_degree_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean:184:0: 'CriticalEmbedding.Correction.Phase1.occupationLadders_weighted_square_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2019/2023] Replayed CriticalEmbedding.Correction.Phase1.HermiteOccupationSynthesis
+info: CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean:143:0: 'CriticalEmbedding.Correction.Phase1.exists_finiteHermiteSynthesis_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean:144:0: 'CriticalEmbedding.Correction.Phase1.normalizedHermite_ladders' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean:145:0: 'CriticalEmbedding.Correction.Phase1.hermiteCreation_finiteSynthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean:146:0: 'CriticalEmbedding.Correction.Phase1.derivative_finiteHermiteSynthesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2048/2061] Replayed CriticalEmbedding.Correction.Phase1.HermiteTensorSpan
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:174:0: 'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_span_totalDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:175:0: 'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_linearIndependent_cutoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean:176:0: 'CriticalEmbedding.Correction.Phase1.tensorHermiteMode_linearIndependent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2052/2061] Built CriticalEmbedding.NewBatch10.HermiteWickCoordinates (1.5s)
+info: CriticalEmbedding/NewBatch10/HermiteWickCoordinates.lean:97:0: 'CriticalEmbedding.NewBatch10.hermiteWickEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch10/HermiteWickCoordinates.lean:98:0: 'CriticalEmbedding.NewBatch10.hermiteWickEquiv_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch10/HermiteWickCoordinates.lean:99:0: 'CriticalEmbedding.NewBatch10.hermiteWickEquiv_mem_restrictTotalDegree_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2173/2182] Replayed CriticalEmbedding.Correction.Phase1.PolynomialCurl
+info: CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:137:0: 'CriticalEmbedding.Correction.Phase1.pderiv_polynomialCreation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:138:0: 'CriticalEmbedding.Correction.Phase1.polynomialRowDerivative_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:139:0: 'CriticalEmbedding.Correction.Phase1.polynomialRowCurl_normal_ordered' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:140:0: 'CriticalEmbedding.Correction.Phase1.polynomialCurlMatrix_isHermitian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:141:0: 'CriticalEmbedding.Correction.Phase1.polynomialCurlMatrix_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean:142:0: 'CriticalEmbedding.Correction.Phase1.polynomialCurl_trace_formula' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2177/2182] Replayed CriticalEmbedding.Correction.Phase1.HermiteTensorOperators
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:136:0: 'CriticalEmbedding.Correction.Phase1.pderiv_tensorHermiteMode_vacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:137:0: 'CriticalEmbedding.Correction.Phase1.pderiv_tensorHermiteMode_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:138:0: 'CriticalEmbedding.Correction.Phase1.polynomialCreation_tensorHermiteMode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:139:0: 'CriticalEmbedding.Correction.Phase1.polynomialNumber_tensorHermiteMode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean:140:0: 'CriticalEmbedding.Correction.Phase1.polynomialCurl_diagonal_tensorHermiteMode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2180/2182] Built CriticalEmbedding.NewBatch10.HermiteWickOperators (1.8s)
+info: CriticalEmbedding/NewBatch10/HermiteWickOperators.lean:97:0: 'CriticalEmbedding.NewBatch10.hermiteWickEquiv_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch10/HermiteWickOperators.lean:98:0: 'CriticalEmbedding.NewBatch10.pderiv_hermiteWickEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2181/2223] Built CriticalEmbedding.NewBatch10.HermiteWickChecks (2.1s)
+info: CriticalEmbedding/NewBatch10/HermiteWickChecks.lean:7:0: 'CriticalEmbedding.NewBatch10.hermiteWickEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch10/HermiteWickChecks.lean:8:0: 'CriticalEmbedding.NewBatch10.hermiteWickEquiv_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch10/HermiteWickChecks.lean:9:0: 'CriticalEmbedding.NewBatch10.hermiteWickEquiv_mem_restrictTotalDegree_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch10/HermiteWickChecks.lean:10:0: 'CriticalEmbedding.NewBatch10.hermiteWickEquiv_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch10/HermiteWickChecks.lean:11:0: 'CriticalEmbedding.NewBatch10.pderiv_hermiteWickEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch10/HermiteWickChecks.lean:13:0: @hermiteWickEquiv : {ι : Type u_1} → [Fintype ι] → MvPolynomial ι ℂ ≃ₗ[ℂ] MvPolynomial ι ℂ
+info: CriticalEmbedding/NewBatch10/HermiteWickChecks.lean:14:0: @hermiteWickEquiv_monomial : ∀ {ι : Type u_1} [inst : Fintype ι] (a : ι →₀ ℕ),
+  hermiteWickEquiv ((monomial a) 1) = (∏ j, hermiteFactorialNormalizer (a j)) • tensorHermiteMode fun j => a j
+info: CriticalEmbedding/NewBatch10/HermiteWickChecks.lean:15:0: @hermiteWickEquiv_mem_restrictTotalDegree_iff : ∀ {ι : Type u_1} [inst : Fintype ι] (D : ℕ) (P : MvPolynomial ι ℂ),
+  hermiteWickEquiv P ∈ restrictTotalDegree ι ℂ D ↔ P ∈ restrictTotalDegree ι ℂ D
+info: CriticalEmbedding/NewBatch10/HermiteWickChecks.lean:16:0: @hermiteWickEquiv_X_mul : ∀ {ι : Type u_1} [inst : Fintype ι] (i : ι) (P : MvPolynomial ι ℂ),
+  hermiteWickEquiv (X i * P) = polynomialCreation i (hermiteWickEquiv P)
+info: CriticalEmbedding/NewBatch10/HermiteWickChecks.lean:17:0: @pderiv_hermiteWickEquiv : ∀ {ι : Type u_1} [inst : Fintype ι] (i : ι) (P : MvPolynomial ι ℂ),
+  (pderiv i) (hermiteWickEquiv P) = hermiteWickEquiv ((pderiv i) P)
+⚠ [2595/2603] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2637/2639] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2639 jobs).

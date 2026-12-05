@@ -1,0 +1,35 @@
+# Using Wick coordinates in the original Correction construction
+
+B10 T9 supplies a fixed algebraic change of basis on `MvPolynomial ι ℂ` for every finite index type `ι`. Round 3 finished at 19:44:06 UTC on 2026-12-05. All five commands exited 0, including strict compilation of the two sources and their checks and a final Lake build of 2,639 jobs. Each of the five named declarations depends on exactly `propext`, `Classical.choice` and `Quot.sound`. At the time of this handoff the verified Wick package is pending publication. The source blobs are `c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e` (Coordinates) and `7e9dcecbc7fdcb2865fce747b85a2fe045c0ac98` (Operators). [Round 3 receipt](verification/wick-2026-12-05/round-3/receipt.json) · [Final build](verification/wick-2026-12-05/round-3/lake-build.log) · [Independent audit](HermiteWickAudit.md)
+
+Original Correction #8 owns Q01.04f, the degree-wise unitary occupation representation and its grade norms. It also owns Q01.04g and the Q01.05g/p two-row consumers. The published second Correction checkpoint supplies the finite inverse in coordinates where the actual curl matrix is diagonal. Its audit records the general unitary intertwiner as outstanding. B08 independently records this ownership. [Original blueprint](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/90cdafb3ad620b7bfffa44d2221b8705de9a9507/CriticalEmbedding/Correction/Phase1/PROOF_BLUEPRINT.md#L51) · [Original checkpoint](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7424610664) · [B08 ownership record](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7440952697) · [B10's matrix-independent scope](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7443636223)
+
+## The five verified inputs
+
+Import `CriticalEmbedding.NewBatch10.HermiteWickOperators` for both modules. The declarations are in `CriticalEmbedding.NewBatch10`. Write \(W=\) `hermiteWickEquiv (ι := ι)`, \(C_i=\) `Correction.Phase1.polynomialCreation i`, \(A_i=\) `MvPolynomial.pderiv i` and \(T_D=\) `MvPolynomial.restrictTotalDegree ι ℂ D`.
+
+| Declaration | Use in Correction |
+| --- | --- |
+| `hermiteWickEquiv` | Provides the actual complex-linear equivalence \(W\) and its inverse on all polynomials. |
+| `hermiteWickEquiv_monomial` | Gives \(W(z^\alpha)=q_\alpha H_\alpha\), where \(H_\alpha\) is the published normalized `tensorHermiteMode` and \(q_\alpha=\prod_i\sqrt{\alpha_i!}\). Thus the source vector corresponding to \(H_\alpha\) is \(z^\alpha/q_\alpha\). This includes the constant vacuum in zero variables. |
+| `hermiteWickEquiv_X_mul` | \(W(z_iP)=C_i(WP)\) identifies formal multiplication with the actual physical creation operator. |
+| `pderiv_hermiteWickEquiv` | \(A_i(WP)=W(\partial_iP)\) identifies the corresponding annihilation operator. Both identities apply before degree truncation. |
+| `hermiteWickEquiv_mem_restrictTotalDegree_iff` | \(WP\in T_D\iff P\in T_D\). Applying it to \(W^{-1}Q\) gives the inverse statement for the same \(T_D\). |
+
+## Exact-degree and norm obligations for Q01.04f
+
+A formal homogeneous polynomial of degree \(k\) maps to the span of physical Hermite modes with total occupation \(k\). The monomial evaluation and the nonvanishing of \(q_\alpha\) give this identification on generators. In ordinary physical coordinates, for example, \(W(z_i^2)=X_i^2-1\). The homogeneous decomposition to use on the symbolic side is `MvPolynomial.homogeneousSubmodule`. A linear substitution preserves each degree by `MvPolynomial.IsHomogeneous.aeval`, applied with homogeneous substitution degree one, and `isHomogeneous_C_mul_X` and `IsHomogeneous.sum` for its linear forms. [Pinned homogeneous-polynomial API](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/RingTheory/MvPolynomial/Homogeneous.lean#L285)
+
+In symbolic monomial coefficients, the occupation inner product on this block is
+\[
+  \langle P,Q\rangle_k=\sum_{|\alpha|=k}\alpha!\,
+    \overline{[z^\alpha]P}\,[z^\alpha]Q,\qquad
+  \alpha!=\prod_i\alpha_i!.
+\]
+Q01.04f still needs an isometry for this pairing. One finite algebraic proof uses the factorial recurrence to show \(z_j\) and \(\partial_j\) are adjoints, then moves a creator across the pairing and uses the unitary column relations inductively from the vacuum. Once every block is unitary, the same block equality can be summed with the grade weight \((1+k)^{2l}\) on the stated sequence space. Gaussian polynomial density, identification with the physical Schwartz seminorms, and convergence in the associated spaces remain separate original Correction obligations.
+
+## Matrix direction and use by the two actual rows
+
+With the published row order use \(Z=U\Lambda U^*\), where the columns of \(U\) are eigenvectors. Define the symbolic substitution for the diagonal-to-original direction by \(\sigma_U(z_j)=\sum_k\overline{U_{kj}}z_k\). Its inverse corresponds to \(U^*\); `MvPolynomial.bind₁_comp_bind₁` reduces the composition to the generator identities. If original #8 uses this realization of its rotation, \(W\sigma_UW^{-1}\) sends diagonal Hermite modes to the original polynomial representation. The two Wick ladder equations reduce the physical intertwining proof to the two symbolic ladder identities. The creator coefficients are \(\overline{U_{kj}}\); the annihilator coefficients are \(U_{kj}\). The index order can be checked on one excitation: \(\sum_{i,j} Z_{ij}C_jA_i\) has matrix \(Z^t=\overline U\Lambda U^t\) there. All formal substitutions are on commuting creator variables. [Original curl and index order](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/90cdafb3ad620b7bfffa44d2221b8705de9a9507/CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean#L113) · [Pinned substitution API](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/MvPolynomial/Monad.lean#L191)
+
+For the original rows \(r,s\) use \(r'=U^*r,\ s'=U^*s\). Once original #8 has shown the same rotation intertwines both derivative and adjoint rows, `physicalCurl_finiteDiagonalCurlInverse` applies in the primed coordinates with the existing \(m>0\) and finite nonresonance assumptions. Conjugating the same \(K_{\rm diag}\) on \(T_D\) returns to the original rows. The smooth-family plan in Q01.05p constructs a right inverse in fixed coefficient bases using \(L^*(LL^*)^{-1}\) once pointwise surjectivity is known, so it requires no smooth selection of eigenvectors. These are downstream applications for the original owner. [Published finite inverse](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/90cdafb3ad620b7bfffa44d2221b8705de9a9507/CriticalEmbedding/Correction/Phase1/HermiteFiniteCurlInverse.lean#L62) · [Original parameter-family plan](https://github.com/yang-wc25/global-isometric-embedding-lean/blob/90cdafb3ad620b7bfffa44d2221b8705de9a9507/CriticalEmbedding/Correction/Phase1/PROOF_BLUEPRINT.md#L63)

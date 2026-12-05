@@ -1,0 +1,34 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/HermiteWickOperators.olean', 'CriticalEmbedding/NewBatch10/HermiteWickOperators.lean']
+CriticalEmbedding/NewBatch10/HermiteWickOperators.lean:47:23: error: Function expected at
+  Finsupp.single i 1 + d
+but this term has type
+  ?m.177
+
+Note: Expected a function because this term is being applied to the argument
+  j
+CriticalEmbedding/NewBatch10/HermiteWickOperators.lean:65:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch10/HermiteWickOperators.lean:37:60: error: (deterministic) timeout at `«tactic execution»`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch10/HermiteWickOperators.lean:89:10: error: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/NewBatch10/HermiteWickOperators.lean:90:10: error: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'CriticalEmbedding.NewBatch10.hermiteWickEquiv_X_mul' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.pderiv_hermiteWickEquiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

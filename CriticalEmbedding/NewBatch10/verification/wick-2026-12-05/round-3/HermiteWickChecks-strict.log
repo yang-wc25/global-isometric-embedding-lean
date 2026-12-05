@@ -1,0 +1,17 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/HermiteWickChecks.olean', 'CriticalEmbedding/NewBatch10/HermiteWickChecks.lean']
+'CriticalEmbedding.NewBatch10.hermiteWickEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.hermiteWickEquiv_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.hermiteWickEquiv_mem_restrictTotalDegree_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch10.hermiteWickEquiv_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch10.pderiv_hermiteWickEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@hermiteWickEquiv : {ι : Type u_1} → [Fintype ι] → MvPolynomial ι ℂ ≃ₗ[ℂ] MvPolynomial ι ℂ
+@hermiteWickEquiv_monomial : ∀ {ι : Type u_1} [inst : Fintype ι] (a : ι →₀ ℕ),
+  hermiteWickEquiv ((monomial a) 1) = (∏ j, hermiteFactorialNormalizer (a j)) • tensorHermiteMode fun j => a j
+@hermiteWickEquiv_mem_restrictTotalDegree_iff : ∀ {ι : Type u_1} [inst : Fintype ι] (D : ℕ) (P : MvPolynomial ι ℂ),
+  hermiteWickEquiv P ∈ restrictTotalDegree ι ℂ D ↔ P ∈ restrictTotalDegree ι ℂ D
+@hermiteWickEquiv_X_mul : ∀ {ι : Type u_1} [inst : Fintype ι] (i : ι) (P : MvPolynomial ι ℂ),
+  hermiteWickEquiv (X i * P) = polynomialCreation i (hermiteWickEquiv P)
+@pderiv_hermiteWickEquiv : ∀ {ι : Type u_1} [inst : Fintype ι] (i : ι) (P : MvPolynomial ι ℂ),
+  (pderiv i) (hermiteWickEquiv P) = hermiteWickEquiv ((pderiv i) P)
