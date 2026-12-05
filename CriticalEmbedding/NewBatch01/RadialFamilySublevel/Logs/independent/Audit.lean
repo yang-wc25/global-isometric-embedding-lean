@@ -1,0 +1,6 @@
+import CriticalEmbedding.NewBatch01.RadialFamilySublevel.Gram
+open CriticalEmbedding.NewBatch01
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+#check @mixedStress_gram_family_radial_model_and_image_sublevel_bound
+#print axioms mixedStress_gram_family_radial_model_and_image_sublevel_bound

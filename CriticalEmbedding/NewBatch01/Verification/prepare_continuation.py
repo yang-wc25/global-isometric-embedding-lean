@@ -30,7 +30,8 @@ def main() -> None:
                                            'GramFamily', 'FamilySublevel', 'ReferenceFamily',
                                            'ReferenceSublevel', 'RadialImmersion',
                                            'GramCoefficients', 'RadialMeasure', 'NativeGram',
-                                           'NativeSublevel', 'ReferenceImmersion', 'RadialSublevel'],
+                                           'NativeSublevel', 'ReferenceImmersion', 'RadialSublevel',
+                                           'RadialFamilySublevel'],
                         default='Continuation')
     args = parser.parse_args()
     assert args.gate_attempt == '01' or args.scope in {'GramCoefficients', 'NativeGram'}
@@ -50,7 +51,8 @@ def main() -> None:
                                      'NativeGram': (1, 1),
                                      'NativeSublevel': (1, 1),
                                      'ReferenceImmersion': (1, 1),
-                                     'RadialSublevel': (2, 2)}[args.scope]
+                                     'RadialSublevel': (2, 2),
+                                     'RadialFamilySublevel': (1, 1)}[args.scope]
     gate_label = {'Continuation': 'continuation', 'ActualHosts': 'actual-hosts',
                   'HostRefinements': 'host-refinements', 'PencilGeometry': 'pencil-geometry',
                   'UnitImmersion': 'unit-immersion', 'UnitMeasure': 'unit-measure',
@@ -63,7 +65,8 @@ def main() -> None:
                   'NativeGram': 'native-gram',
                   'NativeSublevel': 'native-sublevel',
                   'ReferenceImmersion': 'reference-immersion',
-                  'RadialSublevel': 'radial-sublevel'}[args.scope]
+                  'RadialSublevel': 'radial-sublevel',
+                  'RadialFamilySublevel': 'radial-family-sublevel'}[args.scope]
     assert len(production) == source_count
     names = ['CriticalEmbedding.NewBatch01.' + name
              for entry in production for name in entry['declarations']]
@@ -197,6 +200,11 @@ def main() -> None:
             'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
             'Verification/prepare_continuation.py', 'Logs/publication-8a4c0b1a.json',
         ]}
+    if args.scope == 'RadialFamilySublevel':
+        selected = {packet / name for name in [
+            'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
+            'Verification/prepare_continuation.py', 'Logs/publication-0332d60c.json',
+        ]}
     for path in (packet / args.scope).rglob('*'):
         if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log', '.py', '.txt'}:
             selected.add(path)
@@ -241,7 +249,8 @@ def main() -> None:
             assert '/NativeSublevel/' not in relative
         if args.scope != 'ReferenceImmersion':
             assert '/ReferenceImmersion/' not in relative
-        assert '/RadialFamilySublevel/' not in relative
+        if args.scope != 'RadialFamilySublevel':
+            assert '/RadialFamilySublevel/' not in relative
         assert '/NativeRadialSublevel/' not in relative
         assert '/MovingPencil/' not in relative
         assert '/RadialFamilyImmersion/' not in relative
@@ -289,7 +298,7 @@ def main() -> None:
               'radial_sublevel_excluded': args.scope != 'RadialSublevel',
               'native_sublevel_excluded': args.scope != 'NativeSublevel',
               'reference_immersion_excluded': args.scope != 'ReferenceImmersion',
-              'radial_family_sublevel_excluded': True,
+              'radial_family_sublevel_excluded': args.scope != 'RadialFamilySublevel',
               'native_radial_sublevel_excluded': True,
               'moving_pencil_excluded': True,
               'radial_family_immersion_excluded': True,

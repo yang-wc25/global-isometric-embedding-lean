@@ -1,0 +1,69 @@
+@mixedStress_gram_family_radial_model_and_image_sublevel_bound : ∀ {D : Type u_1} {Z : Type u_2} {V : Type u_3}
+  {S : Type u_4} {Y : Type u_5} {P : Type u_6} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D]
+  [inst_2 : NormedAddCommGroup Z] [inst_3 : NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [inst_5 : MeasurableSpace Z]
+  [BorelSpace Z] [inst_7 : NormedAddCommGroup V] [inst_8 : NormedSpace ℝ V] [inst_9 : FiniteDimensional ℝ V]
+  [inst_10 : NormedAddCommGroup S] [inst_11 : InnerProductSpace ℝ S] [inst_12 : FiniteDimensional ℝ S]
+  [inst_13 : NormedAddCommGroup Y] [inst_14 : InnerProductSpace ℝ Y] [inst_15 : NormedAddCommGroup P]
+  [inst_16 : NormedSpace ℝ P] [inst_17 : FiniteDimensional ℝ P] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V)
+  (C : S →L[ℝ] Y) (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (G : D → QuadraticForm ℝ (StrongDual ℝ V)) (σ : D × Z → P)
+  {T : Set D} {K : Set Z} {O : Set (D × Z)},
+  IsCompact T →
+    IsCompact K →
+      T ×ˢ K ⊆ interior O →
+        ContDiffOn ℝ (↑⊤) σ O →
+          ContDiffOn ℝ (↑⊤)
+              (fun w =>
+                quadraticCoefficientFunctional
+                  (QuadraticMap.comp (G w.1) ↑↑(e.symm.trans (homogeneousCoordinateEquiv P)).symm))
+              O →
+            (∀ w ∈ O, QuadraticMap.PosDef (G w.1)) →
+              have ξ := fun w => e (1, σ w);
+              have ν := fun w => (√((G w.1) (ξ w)))⁻¹ • ξ w;
+              have χ := fun p w => w.1 • ν (p, w.2);
+              (∀ p ∈ T,
+                  ∀ z ∈ K,
+                    (G p) (ν (p, z)) = 1 ∧
+                      (↑(CriticalEmbedding.Phase1.mixedStressPencil j C (ν (p, z)))).ker =
+                        (↑(CriticalEmbedding.Phase1.mixedStressPencil j C (ξ (p, z)))).ker) ∧
+                ∀ (I : Set ℝ),
+                  IsCompact I →
+                    I ⊆ Set.Ioi 0 →
+                      have J := I ×ˢ K;
+                      have M := fun p =>
+                        (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ (ℝ × Z))).restrict (χ p '' J);
+                      ∃ m,
+                        0 < m ∧
+                          (∀ r ∈ I, m ≤ r ^ 2) ∧
+                            ∀ (μ : MeasureTheory.Measure Z),
+                              μ.IsAddHaarMeasure →
+                                ∀ (B ε : ℝ) (A : ℕ),
+                                  0 < B →
+                                    0 < ε →
+                                      0 < A →
+                                        have β := (↑A)⁻¹;
+                                        (∀ p ∈ T,
+                                            ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                              homogeneousCoefficientNorm (QuadraticMap.comp Q ↑↑e) = 1 →
+                                                ∀ (t : ℝ),
+                                                  0 < t →
+                                                    t < ε →
+                                                      μ {z | z ∈ K ∧ |Q (ν (p, z))| ≤ t} ≤ ENNReal.ofReal (B * t ^ β)) →
+                                          0 < m * ε ∧
+                                            ∀ (η : MeasureTheory.Measure (ℝ × Z)),
+                                              η.IsAddHaarMeasure →
+                                                ∃ B₁ b,
+                                                  0 < B₁ ∧
+                                                    0 < b ∧
+                                                      ∀ p ∈ T,
+                                                        ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                                          homogeneousCoefficientNorm (QuadraticMap.comp Q ↑↑e) = 1 →
+                                                            ∀ (t : ℝ),
+                                                              0 < t →
+                                                                t < m * ε →
+                                                                  η {w | w ∈ J ∧ |Q (χ p w)| ≤ t} ≤
+                                                                      ENNReal.ofReal (B₁ * t ^ β) ∧
+                                                                    (M p) {ζ | |Q ζ| ≤ t} ≤
+                                                                      ENNReal.ofReal (↑b * B₁ * t ^ β)
+'CriticalEmbedding.NewBatch01.mixedStress_gram_family_radial_model_and_image_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

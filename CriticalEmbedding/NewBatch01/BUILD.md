@@ -142,3 +142,14 @@ strict two-name full-type query, all exit zero with86 unchanged inputs.
 The original fixed-material transfer and its actual elected-host consumer
 retain distinct source proofs and all their historical attempts. The later
 material-family and native radial sources are not counted in these two.
+
+RadialSublevel was published as `0332d60c9489f102475b156a8ea070e15a305786`
+with 55 complete readbacks and exact compare/full-tree preservation.
+The next one-source, one-name scope has separate author, independent
+and canonical evidence in
+[RadialFamilySublevel/BUILD.md](RadialFamilySublevel/BUILD.md).
+Its explicit 2955-job build, default 2608-job build and fresh one-name
+full-type query all exited zero with 73 unchanged inputs. The common
+radial constants are proved uniform on a compact material guard using
+the actual joint map. The native prescribed-metric consumer, moving
+pencil and joint inverse-germ producers remain separate later scopes.

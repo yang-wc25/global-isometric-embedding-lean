@@ -243,3 +243,18 @@ before its Family.lean existed. The original proof direct agent implements
 the centrally anchored full angular family; original physical geometric
 rows, high-angle normal surjections and signed openings remain upstream.
 No AH30 or later family source is included in this two-name release.
+
+RadialSublevel is published as0332d60c9489f102475b156a8ea070e15a305786,
+parent/expected8a4c0b1a1d7ecdc28aa4786ee68487f88543194b, force=false,
+with 55 full readbacks and exact tree preservation (Issue7446360452).
+The next RadialFamilySublevel scope is only AH28, one source and one name,
+with all actual author, independent and canonical gates complete.
+
+AH31 was independently graphed in RadialFamilyImmersion/DAG.md and
+registered in7446315803 after 444 Issue comments and before Gram.lean
+existed. Only the original reuse_bridge agent implements its true joint
+positive-radius chart and ambient inverse germs. It imports published
+AH16a and AH20; B07's unpublished HD5/HD6 candidates are not prerequisites.
+AH29, AH30, AH31 and the unclaimed NativeRadialMeasure proposal remain
+outside the current single-name publication. The original three agents
+continue under the existing roles and shared lock without descendants.

@@ -1,0 +1,151 @@
+CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean:62:26: error: Function expected at
+  M p
+but this term has type
+  ?m.326 p
+
+Note: Expected a function because this term is being applied to the argument
+  {ζ | |Q ζ| ≤ t}
+CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean:44:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace (StrongDual ℝ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean:83:83: error: Application type mismatch: The argument
+  hpz
+has type
+  ContDiffAt.{0, max u_1 u_2, max u_2 u_1} ℝ ∞ (fun w => (w.1, w.2.2)) (p, r, z)
+but is expected to have type
+  ContDiffAt.{0, u_2, max u_1 u_2} ℝ ∞ (Prod.mk (p, r, z).1) (p, r, z).2.2
+in the application
+  ContDiffAt.comp (p, r, z).2.2 (hsmooth hp hz) hpz
+CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean:98:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace (StrongDual ℝ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean:103:21: error(lean.unknownIdentifier): Unknown identifier `κH`
+CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean:139:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace (StrongDual ℝ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean:139:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace (StrongDual ℝ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean:141:47: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  MeasurableSpace (StrongDual ℝ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean:63:71: error: unsolved goals
+case right.none
+D : Type u_1
+Z : Type u_2
+V : Type u_3
+S : Type u_4
+Y : Type u_5
+P : Type u_6
+inst✝¹⁷ : NormedAddCommGroup D
+inst✝¹⁶ : NormedSpace ℝ D
+inst✝¹⁵ : NormedAddCommGroup Z
+inst✝¹⁴ : NormedSpace ℝ Z
+inst✝¹³ : FiniteDimensional ℝ Z
+inst✝¹² : MeasurableSpace Z
+inst✝¹¹ : BorelSpace Z
+inst✝¹⁰ : NormedAddCommGroup V
+inst✝⁹ : NormedSpace ℝ V
+inst✝⁸ : FiniteDimensional ℝ V
+inst✝⁷ : NormedAddCommGroup S
+inst✝⁶ : InnerProductSpace ℝ S
+inst✝⁵ : FiniteDimensional ℝ S
+inst✝⁴ : NormedAddCommGroup Y
+inst✝³ : InnerProductSpace ℝ Y
+inst✝² : NormedAddCommGroup P
+inst✝¹ : NormedSpace ℝ P
+inst✝ : FiniteDimensional ℝ P
+j : S ≃ₗ[ℝ] SymmetricSquare V
+C : S →L[ℝ] Y
+e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V
+G : D → QuadraticForm ℝ (StrongDual ℝ V)
+σ : D × Z → P
+T : Set D
+K : Set Z
+O : Set (D × Z)
+hT : IsCompact T
+hK : IsCompact K
+hguard : T ×ˢ K ⊆ interior O
+hσ : ContDiffOn ℝ ∞ σ O
+hcoeff :
+  ContDiffOn ℝ ∞
+    (fun w =>
+      quadraticCoefficientFunctional (QuadraticMap.comp (G w.1) ↑↑(e.symm.trans (homogeneousCoordinateEquiv P)).symm))
+    O
+hG : ∀ w ∈ O, QuadraticMap.PosDef (G w.1)
+ξ : D × Z → StrongDual ℝ V := fun w => e (1, σ w)
+ν : D × Z → StrongDual ℝ V := fun w => (√((G w.1) (ξ w)))⁻¹ • ξ w
+χ : D → ℝ × Z → StrongDual ℝ V := fun p w => w.1 • ν (p, w.2)
+hν : ContDiffOn ℝ ∞ (fun w => (√((G w.1) ((fun w => e (1, σ w)) w)))⁻¹ • (fun w => e (1, σ w)) w) O
+hphysical :
+  ∀ w ∈ O,
+    0 < (G w.1) ((fun w => e (1, σ w)) w) ∧
+      (G w.1) ((fun w => (√((G w.1) ((fun w => e (1, σ w)) w)))⁻¹ • (fun w => e (1, σ w)) w) w) = 1 ∧
+        (↑(mixedStressPencil j C
+                  ((fun w => (√((G w.1) ((fun w => e (1, σ w)) w)))⁻¹ • (fun w => e (1, σ w)) w) w))).ker =
+            (↑(mixedStressPencil j C ((fun w => e (1, σ w)) w))).ker ∧
+          ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+            Q ((fun w => (√((G w.1) ((fun w => e (1, σ w)) w)))⁻¹ • (fun w => e (1, σ w)) w) w) =
+              ((G w.1) ((fun w => e (1, σ w)) w))⁻¹ * Q ((fun w => e (1, σ w)) w)
+hsmooth : ∀ {p : D}, p ∈ T → ∀ {z : Z}, z ∈ K → ContDiffAt ℝ ∞ ν (p, z)
+I : Set ℝ
+hI : IsCompact I
+hpos : I ⊆ Ioi 0
+J : Set (ℝ × Z) := I ×ˢ K
+M : (p : D) → ?m.617 j C e G σ hT hK hguard hσ hcoeff hG I p := fun p => ?m.325
+m : ℝ
+hm : m > 0
+hmI : ∀ x ∈ I, m ≤ x ^ 2
+hscaled : ∀ (f : ℝ → ℝ) (t : ℝ), {x | x ∈ I ∧ |x ^ 2 * f x| ≤ t} ⊆ {x | x ∈ I ∧ |f x| ≤ t / m}
+χjoint : D × ℝ × Z → StrongDual ℝ V := fun w => χ w.1 w.2
+hlocal : LocallyLipschitzOn (T ×ˢ J) χjoint
+L : ℝ≥0
+hL : LipschitzOnWith L χjoint (T ×ˢ I ×ˢ K)
+hslice : ∀ p ∈ T, LipschitzOnWith L (χ p) J
+μ : Measure Z
+hμ : μ.IsAddHaarMeasure
+B ε : ℝ
+A : ℕ
+a✝¹ : 0 < B
+hε : 0 < ε
+a✝ : 0 < A
+β : ℝ := (↑A)⁻¹
+hang :
+  ∀ p ∈ T,
+    ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+      homogeneousCoefficientNorm (QuadraticMap.comp Q ↑↑e) = 1 →
+        ∀ (t : ℝ), 0 < t → t < ε → μ {z | z ∈ K ∧ |Q (ν (p, z))| ≤ t} ≤ ENNReal.ofReal (B * t ^ β)
+η : Measure (ℝ × Z)
+hη : η.IsAddHaarMeasure
+this✝ : μ.IsAddHaarMeasure := hμ
+this : η.IsAddHaarMeasure := hη
+κ : ℝ≥0
+left✝ : 0 < κ
+hκ : ∀ (S : Set (ℝ × Z)), η (⇑(ContinuousLinearEquiv.refl ℝ (ℝ × Z)) ⁻¹' S) = ↑κ * (volume.prod μ) S
+c : ℝ := ↑κ * (volume I).toReal * (B * m ^ (-β))
+B₁ : ℝ := max 1 c
+d : ℕ := finrank ℝ (ℝ × Z)
+b : ℝ≥0 := 1 + sorry * L ^ d
+p : D
+hp : p ∈ T
+Q : QuadraticForm ℝ (StrongDual ℝ V)
+hQ : homogeneousCoefficientNorm (QuadraticMap.comp Q ↑↑e) = 1
+t : ℝ
+ht : 0 < t
+htε : t < m * ε
+Aₜ : Set (StrongDual ℝ V) := {ζ | |Q ζ| ≤ t}
+Sₜ : Set (ℝ × Z) := {w | w ∈ J ∧ |Q (χ p w)| ≤ t}
+Kₜ : Set Z := {z | z ∈ K ∧ |Q (ν (p, z))| ≤ t / m}
+hrectangle : Sₜ ⊆ I ×ˢ Kₜ
+hangular : μ Kₜ ≤ ENNReal.ofReal (B * (t / m) ^ β)
+hpow : (t / m) ^ β = m ^ (-β) * t ^ β
+hmodel : η Sₜ ≤ ENNReal.ofReal (B₁ * t ^ β)
+hcon : Continuous fun ζ => Q ζ
+hAₜ : sorry
+hpre : χ p ⁻¹' Aₜ ∩ J = Sₜ
+⊢ none ≤ ENNReal.ofReal (↑b * B₁ * t ^ β)

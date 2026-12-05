@@ -1,0 +1,53 @@
+{
+  "start_utc": "2026-12-05T21:50:01.657583+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "RadialFamilySublevel/Gram": "f984a7ac60d47ac058fedcf109c9a348c983332dc3fe8afb51698cb52eb7e6a7"
+  },
+  "fresh_sources": [
+    "RadialFamilySublevel/Gram"
+  ],
+  "independent_graph_sha256": "1bbd532979ba192195d5c4ad6699bfe17a515dc906ba9c7eda6b12dfe61d7848",
+  "project_source_count": 84,
+  "prerequisite_object_count": 83,
+  "query_sha256": "420d395d98f526b18617a58864604e192eed425c516cd794e616907e57aeda30",
+  "entries": [
+    {
+      "source": "RadialFamilySublevel/Gram",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/radial-family-94f__m37/CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.olean",
+        "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean"
+      ],
+      "start_utc": "2026-12-05T21:50:01.692728+00:00",
+      "finish_utc": "2026-12-05T21:50:06.357308+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/radial-family-94f__m37/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T21:50:06.357566+00:00",
+      "finish_utc": "2026-12-05T21:50:08.428306+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "1d1978bdc93cfcb6c785a5568a7408c355df440815636bbe28dc0487db3c5124"
+    }
+  ],
+  "axioms": {
+    "mixedStress_gram_family_radial_model_and_image_sublevel_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T21:50:08.428928+00:00"
+}

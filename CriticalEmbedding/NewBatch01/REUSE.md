@@ -177,3 +177,13 @@ the same H, readout, compact guard, finite derivative menu and quadratic
 tests. The raw, unit and radial cutoffs remain epsilon, mAng*epsilon and
 mRad*(mAng*epsilon), respectively. These are fixed-material results;
 later joint-family uniform constants require the separate AH28 argument.
+
+AH28 first obtains the actual joint Gram-unit map from AH16a. Its joint
+positive-radius map is locally smooth on the compact material/radial/
+angular product, which yields one forward Lipschitz constant before any
+material point is fixed. The fixed-material slices retain that constant.
+B07's existing scalar radial floor, Haar coordinate factor and HD1a
+Hausdorff-image factor then give common model and image sublevel bounds.
+The same angular compact guard, normalized quadratic tests and exponent
+are retained. No inverse, weighted law or per-material-to-uniform
+quantifier exchange is assumed; B07 keeps its generic two-way comparison.

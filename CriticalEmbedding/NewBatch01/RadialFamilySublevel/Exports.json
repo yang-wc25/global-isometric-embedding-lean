@@ -1,0 +1,33 @@
+{
+  "scope": "RadialFamilySublevel",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean",
+      "bytes": 9063,
+      "sha256": "f984a7ac60d47ac058fedcf109c9a348c983332dc3fe8afb51698cb52eb7e6a7",
+      "git_blob": "3b1bfbab0464f2f1570d45e06e1bc29e91095019",
+      "declarations": [
+        "mixedStress_gram_family_radial_model_and_image_sublevel_bound"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/All.lean",
+      "bytes": 62,
+      "sha256": "d827e934b792de8f12ede9b3cf7c40cf4eb9060edb50672a150a005f671fbccf",
+      "git_blob": "9835f2a2d0bea8ffc3d690262aee38f5f077c358",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Checks.lean",
+      "bytes": 312,
+      "sha256": "fd81717d37cb969a3d8cda5b14fdfbd7d3a54afadcf6125e07d734b5a1fccaa4",
+      "git_blob": "667438c0f689796c0cf0856c62a127f082bbbe04",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}

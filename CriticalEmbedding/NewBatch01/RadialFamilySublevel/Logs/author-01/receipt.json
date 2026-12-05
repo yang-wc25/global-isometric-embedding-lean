@@ -1,0 +1,27 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean",
+      "source_sha256": "de12fb105f553acea68cc0b59c6b1ec3cb76616d659d7c8bb99da437e1f568a6",
+      "log": "Source.log",
+      "sha256": "acad67d54d42d08c17509e85e3aa4657863e6445d54f13e42f337f3c48968ffa",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/radial-family-current-olean/CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.olean",
+        "CriticalEmbedding/NewBatch01/RadialFamilySublevel/Gram.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T21:46:49.937983+00:00",
+      "finish_utc": "2026-12-05T21:46:55.801712+00:00",
+      "elapsed": 5.86373,
+      "exit": 1
+    }
+  ],
+  "dependency_intake_sha256": "88524f3deb498861a159876f4f6e31600796fe3c9189d2e371a8549f00173020",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/radial-family-current-olean"
+}
