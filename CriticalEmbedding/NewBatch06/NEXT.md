@@ -308,3 +308,69 @@ The original owners still produce the initial physical rank/readings,
 Schur-opened family, moving-center geometry and Diophantine estimates.
 This is a single consumer in the existing owned directory, after H5 succeeds;
 it is outside the fourth and fifth frozen publication groups.
+
+## Reuse correction: the opened real right pair is an original producer
+
+The original OpenedCompatibility and OpenedRightFrame sources already define
+openedRightCoordinates, rightCoordinateDet, rightCoordinateMatrix and
+realImagRightPair. They prove the actual determinant 1-normSq(z), the explicit
+real/imaginary coordinates, and preservation of independence and span.
+No second definition, determinant proof or frame theorem is claimed here.
+At observed public main 390285f369f4 these two sources are not yet published;
+their original owner's checkout was inspected read-only and is not imported.
+A later thin representation bridge, if needed after publication, can identify
+physicalRightColumns M (realImagRightPair b (openedRightCoordinates z)) with
+rightChartColumns (physicalRightColumns M b) z. The original frame theorem
+must supply any independence/span conclusion.
+
+## H7/H8: one continued physical root and its interpolating Hessian
+
+PhysicalRootHessian.lean has two planned public consumer theorems. H7 takes
+the same X,F : E -> W ->linear[real] Matrix iota (Fin 2) real, b : Fin 2 -> W,
+base x0, and a GIVEN root function g. Only the four evaluations X(-)(b v)
+and F(-)(b v) are assumed smooth on a neighborhood; W has no topology.
+Assume g(x0)=0, eventual real C-infinity of g, the actual physical compatibility
+curve vanishes at g(x), and the base physical phaseRowGram is positive definite.
+Define U(x),V(x) by the existing rightChartColumns at this SAME g(x).
+Entrywise real smoothness gives smooth U,V. For two columns, the vanishing
+(0,1) compatibility entry and ordinary-transpose skew symmetry give the full
+zero matrix. At x0, g=0 identifies the very same original positive Gram.
+Call the published H2 once to PRODUCE a smooth symmetric H with H(x)U(x)=V(x)
+and positive imaginary weight near x0. The root is never chosen again.
+
+H8 takes the existing R5 hypotheses: the four evaluated families are smooth,
+the base actual compatibility entry is zero, its Im T01 is nonzero, and the
+base actual Gram is positive definite. Call R5 once for g, then H7 once for H.
+Retain g(x0)=0, g's joint local graph uniqueness, actual smooth chart columns,
+their full compatibility, and the same smooth positive interpolating H.
+Continuity of g at its zero gives norm(g)<1 on a common neighborhood. This
+does not claim that the chart root is globally unique after perturbation.
+
+The original root and marked-Hessian producers remain the only existence
+proofs used. At public main390285f these are already available; the unpublished
+opened-right and Gaussian producers are not imported. The root coordinator
+owns this two-theorem consumer after checking Issue #1 through7443250143.
+The actual Schur family and its uniform physical speed floors remain with
+their original producers. The fourth/fifth/sixth frozen checks exclude H7/H8.
+
+## H9: persistence of the same actual position columns and positive Gram
+
+PhysicalGramPersistence.lean will provide one general finite-column theorem.
+Fix U,V : E -> Matrix iota kappa complex, H : E -> Matrix iota iota complex,
+a point x0 and the same functions throughout. The domain needs only a topology.
+Assume U is continuous at x0, its actual base phaseRowGram(U(x0),V(x0)) is
+positive definite, and eventually H is symmetric, H*U=V and its actual
+imaginary weight is positive definite. Then eventually U's actual columns
+are complex linearly independent and phaseRowGram(U,V) is positive definite.
+Neither V nor H needs an additional continuity premise.
+
+Reuse the original published exists_marked_position_pivot at x0 once,
+identifying markedPhaseGram with the actual matrix. Its B0*U0=1 implies
+injectivity of U0.mulVec and hence independence of its columns. Transport
+that property with Mathlib LinearIndependent.eventually along the continuous
+column family. At each point use phaseRowGram_eq_weighted and
+Matrix.PosDef.conjTranspose_mul_mul_same with the same H and U. No new
+determinant-open or compact-unit-sphere positivity proof is introduced.
+The reuse_bridge agent owns this leaf after the current main99ded0ab sync
+and Issue review through7443319215. It is separate from H7/H8 and can be
+applied to their already chosen g,H without selecting either again.

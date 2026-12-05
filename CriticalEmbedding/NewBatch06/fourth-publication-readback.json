@@ -1,0 +1,573 @@
+{
+  "commit": "390285f369f4e53786cd272ccb2609dba6b7e463",
+  "parent": "4c15bdc83fef604e1c24cfa37496c17e6ca54516",
+  "tree": "aac0239bfe95fc904c16533c804c7cde99b46652",
+  "expected_sha": "4c15bdc83fef604e1c24cfa37496c17e6ca54516",
+  "force": false,
+  "update_success": true,
+  "changed_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch06/CLAIM.md",
+      "git_blob": "ae26a97a5b3948ee6d6f6f45c74ee0414b953e59",
+      "sha256": "40f0006a4ef235891790e04006894cb8510d7c86798a4a22527dcbd123ead91a",
+      "size": 4921
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/DAG.md",
+      "git_blob": "18d8e0b9f34f802695237cc975d2b9b7e1d3c3c1",
+      "sha256": "6be6eaf7ce24b16a89d77e878735156dc1f540938ef207f738fe13b1a4aae7a5",
+      "size": 8779
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/NEXT.md",
+      "git_blob": "56d64c592a9ee6924dbf6c045155b02ac8558b0a",
+      "sha256": "ba688abaf74be9accdc74813d550d0b757a4c41be7f9a15dcc74fc253fad4a3d",
+      "size": 19291
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PHYSICAL_ELECTION_AUDIT.md",
+      "git_blob": "14816df08d157ff29050e3daf364848d26aa8376",
+      "sha256": "8cb4ea860dbed0ebb0f268aafaa5827255205d6dd9afae37a787b368d7418672",
+      "size": 5992
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PHYSICAL_ELECTION_VERIFICATION.md",
+      "git_blob": "e06e0770678e8317e8a1c866f9388e61e491a487",
+      "sha256": "1242d5a3ceb44c1a7c70caa84cb561ef3586b10576c59a575f6a81a5106a2659",
+      "size": 3491
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PUBLICATION.md",
+      "git_blob": "63d8d3a31cc9b3c01fe49023dd204b368ba4c017",
+      "sha256": "58c541a76a85331848e8a54d9b0f5cddcc5bf9c20f25a95292e3aaa77d9ed036",
+      "size": 4889
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalCompatibilityChart.lean",
+      "git_blob": "19fb17a5f292308cfc1b9e41b2c05d693bdc636b",
+      "sha256": "c22c03a9ac76fe2953a767ad7412f9a510a86d4254a8e55a2cac3e18a110737f",
+      "size": 6519
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.lean",
+      "git_blob": "907b3172c153c0f34bb63cf54f1776409c0d5ff4",
+      "sha256": "e2915595adb92708df84f5e16aad3deb73f74a6c543d580d9d3b75e00b7c683b",
+      "size": 6638
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalElectionChecks.lean",
+      "git_blob": "58d318b82f5c6160027881049ec739ed18626740",
+      "sha256": "54ca01fb80ff7e14fcc41aa3dd2cb26c980e3398f8f109bea87fa6fb37c98950",
+      "size": 2941
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean",
+      "git_blob": "b69aec951e8996ba69958e64cc9e2694ff6f6b42",
+      "sha256": "366e83975401405e15072f4390c8e129e1d82f1a8543681531b9e7a735fc3451",
+      "size": 1624
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalPlaneElection.lean",
+      "git_blob": "95ead50e3b1c4c6a6f16961dcf8e5cba27b7dc21",
+      "sha256": "24a200194cea904813d541a4df7d249e27d5d9e9ed4862d4aee6c3a32bd61c18",
+      "size": 3981
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/README.md",
+      "git_blob": "cb07d1c285b917527ed9de5d419c732532d9d5e8",
+      "sha256": "c82895928ea127a388e4a4b817b13a0eab9ad59c9f3c9befcd2b9dc2fb3909b2",
+      "size": 8338
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/SPECTRAL_CONSUMERS_VERIFICATION.md",
+      "git_blob": "f845403fb77e97b24bc48fa8899e08f9ced86d4d",
+      "sha256": "c58e71d4e194d44922f16b0aedbeb4ae420f9508075824cc4970873fab888a91",
+      "size": 2735
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T172143.159062Z-physical-compatibility-chart/physical-chart-lake.log",
+      "git_blob": "130160de0149c0e6813113e51f55494c79804b07",
+      "sha256": "9c036f77295aec2edcb8519f285f6bc3856df841d8f250314256cb8765788c76",
+      "size": 4973
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T172143.159062Z-physical-compatibility-chart/physical-chart-strict.log",
+      "git_blob": "c823b307bc54325c1980aa55b8c702cfbbe4331d",
+      "sha256": "7edfecabeaf9904c7f5deab489237f35f7aa3f809678ddb0358bfe3415f58dc8",
+      "size": 332
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T172143.159062Z-physical-compatibility-chart/result.json",
+      "git_blob": "acbd257a4197b562890557ac56f77894c25a908e",
+      "sha256": "4ca37247b5db3c10441f2ea58880c85bee0ac2bdb8059574370010e2f957ab1e",
+      "size": 1195
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/physical-left-restriction-strict.log",
+      "git_blob": "ae426765a354f8d0d28b7d47e073e6e2d5bfcbea",
+      "sha256": "517a45db957b115ae15a200563aa317b1992ffb22c20d84855d272c663e428bc",
+      "size": 1296
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T181130.460156Z-postpublication-6956dcb/lake-default.log",
+      "git_blob": "0b7ec041b9921ee5031c9baade049fd11b2cdd2a",
+      "sha256": "2316be3a0945eb7f83e4d915a999d95726853a2f9771bda3413a96720a265dbb",
+      "size": 2178
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T181130.460156Z-postpublication-6956dcb/lake-explicit.log",
+      "git_blob": "0895b98bd52bb819cb38d80117919a230f46700d",
+      "sha256": "9c0f3b320d4e8a830b823fb160e292d3ab2a087e56f8b0ed3ce66effbb1a86db",
+      "size": 13656
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T181130.460156Z-postpublication-6956dcb/result.json",
+      "git_blob": "9c4a56089822c82b8de558e138561b17b867d578",
+      "sha256": "102f806bc5015280e8111034250eed07c79f9a40d1f2c89ef37ccca1671310bd",
+      "size": 3743
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T181130.460156Z-postpublication-6956dcb/strict-axioms.log",
+      "git_blob": "2ef96d00f919b9dbbf91c31d4ace63f8e9a4feda",
+      "sha256": "fa6ee2ee67d43db968d84642390bacf6eb99710ac2e3020a464fb2eb6b5f46f9",
+      "size": 5845
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T181130.460156Z-postpublication-6956dcb/versions.log",
+      "git_blob": "dc6fb01860514666a61c0f2df694e11e9bc51b1b",
+      "sha256": "222b2e796d54028dc1fbcd1a70f6dcbc26420f62ea963223a5b99e448c4e7be7",
+      "size": 378
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/lake-default.log",
+      "git_blob": "5afc9211bbc4df022eae5adf53f46985c405966a",
+      "sha256": "e709cdac0a09819088ab86485f20c50cc93641410dd71343d5b7b77d25a7357c",
+      "size": 2098
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/lake-explicit.log",
+      "git_blob": "6615d818f05896d55734eac9d027ed4770b8e663",
+      "sha256": "b40beca6c3d2b8ca012e357255f5de878e45a227ba3a008a684dc01efd0bd8ce",
+      "size": 26685
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/result.json",
+      "git_blob": "3ba423c2223da432219e816c54532f6369cb3350",
+      "sha256": "1a5b2e1a07f140d3d16ca79d10020fca6d2ac11ba74adfd2cb187b630a7bb1e5",
+      "size": 6438
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/strict-axioms.log",
+      "git_blob": "72542afb43a35eee683a8ca9e14fd48259407ef9",
+      "sha256": "933c04c6e8a1eb636c3bbc220bcdf9325e975c55ba86e44c6442b2c42ee86b6a",
+      "size": 10651
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/versions.log",
+      "git_blob": "99358724fe46c57c784ca1f41748c91c59dd7eff",
+      "sha256": "f689724c7b1a5dd9eb86048fdf94257c9fc3e8550d0f16cc42cc564947afff2c",
+      "size": 349
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T172122.582277Z-PhysicalCompatibilityForms.log",
+      "git_blob": "fa0342eeb02bd1c3a4f615f1858c661b7feab5d8",
+      "sha256": "0229741e12790eedac0678e22d6ea727e217150ee671530268f8fdaa35565eb5",
+      "size": 2722
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T172956.129357Z-PhysicalCompatibilityForms.log",
+      "git_blob": "0a8f9b9666abdda2159c1cb22ce891fe944c3c69",
+      "sha256": "b2cf45f2a0d46c604a4abb426b0fdfe536e6511e3465b85c418fd11f22f6c515",
+      "size": 1495
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T173434.980047Z-PhysicalLeftRestriction.log",
+      "git_blob": "36c5907ba038203ef3edd5f925fb8ba6446f51f8",
+      "sha256": "847182890745bda29f4b35ef91c65853a9fface537882efa437db09ebca0943f",
+      "size": 2380
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T173649.277335Z-PhysicalPlaneElection.log",
+      "git_blob": "7348b23c62fb25ab4343983c74dba044a62782eb",
+      "sha256": "5006ae5a1863eb6cbb1df9d810e7c3cdcc9e71b52cbcf3cd0531618561bd5aa7",
+      "size": 1480
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T174405.550240Z-PhysicalLeftRestriction.log",
+      "git_blob": "41dbddb20bdfcb66858a091d93955fb774ffe258",
+      "sha256": "4c3623723a2437088780f93ae63f2fa129ab899f9473ba348a1ecbf56ffa7e9c",
+      "size": 2276
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T175547.677616Z-PhysicalLeftRestriction.log",
+      "git_blob": "0e2ee28bf0d7566cbb14b30c16840be064c3669a",
+      "sha256": "272fbaf8a2123b7d281174f7b0b1c6c5a2885185bc1267dd7427b86745289714",
+      "size": 2646
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T181525.504217Z-PhysicalLeftRestriction.log",
+      "git_blob": "f11a09449d55996a763f2674967e1cf6d81a5045",
+      "sha256": "26f71dcec1b28235d6e5603e5492f8d77df62193489fa473e1030b983863ef4e",
+      "size": 1485
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/dependency-pins-20261205.json",
+      "git_blob": "50ba48273990e253da20da5311549f9d21597f0a",
+      "sha256": "48ea7f0fd7e0b4f31ec1b11e64196fed1422968d618b659e9e4756d3d61336f5",
+      "size": 2841
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/third-publication-readback.json",
+      "git_blob": "3e5645a35eb9aee863eb2e71318ebc7df2ee7d17",
+      "sha256": "a7f3ecc36e0e216db3a4c77dbcfa9b6bb71ad4df4c8b42d35fd4fd1b539b7987",
+      "size": 11803
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/verify_physical_election.py",
+      "git_blob": "dde979956836cfc654334ffc377ccbb50910a829",
+      "sha256": "cac8c8e662e33802080dac5c74bedce1d76c706970fc1923cb0d24fb665455e7",
+      "size": 6764
+    }
+  ],
+  "full_readback_files": 37,
+  "full_readback_failures": [],
+  "compare": {
+    "status": "ahead",
+    "ahead_by": 1,
+    "total_commits": 1,
+    "files": [
+      {
+        "path": "CriticalEmbedding/NewBatch06/CLAIM.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/DAG.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/NEXT.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/PHYSICAL_ELECTION_AUDIT.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/PHYSICAL_ELECTION_VERIFICATION.md",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/PUBLICATION.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/PhysicalCompatibilityChart.lean",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.lean",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/PhysicalElectionChecks.lean",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/PhysicalPlaneElection.lean",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/README.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/SPECTRAL_CONSUMERS_VERIFICATION.md",
+        "status": "modified"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T172143.159062Z-physical-compatibility-chart/physical-chart-lake.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T172143.159062Z-physical-compatibility-chart/physical-chart-strict.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T172143.159062Z-physical-compatibility-chart/result.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/physical-left-restriction-strict.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T181130.460156Z-postpublication-6956dcb/lake-default.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T181130.460156Z-postpublication-6956dcb/lake-explicit.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T181130.460156Z-postpublication-6956dcb/result.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T181130.460156Z-postpublication-6956dcb/strict-axioms.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T181130.460156Z-postpublication-6956dcb/versions.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/lake-default.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/lake-explicit.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/result.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/strict-axioms.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/versions.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T172122.582277Z-PhysicalCompatibilityForms.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T172956.129357Z-PhysicalCompatibilityForms.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T173434.980047Z-PhysicalLeftRestriction.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T173649.277335Z-PhysicalPlaneElection.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T174405.550240Z-PhysicalLeftRestriction.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T175547.677616Z-PhysicalLeftRestriction.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T181525.504217Z-PhysicalLeftRestriction.log",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/logs/dependency-pins-20261205.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/third-publication-readback.json",
+        "status": "added"
+      },
+      {
+        "path": "CriticalEmbedding/NewBatch06/verify_physical_election.py",
+        "status": "added"
+      }
+    ]
+  },
+  "snapshot": "/workspace/scratch/331958c84fb6/intake/readback-390285f369f4/repo",
+  "baseline_source_files": 1086,
+  "cumulative_owned_files": 151,
+  "postpublication_verification": {
+    "status": "passed",
+    "report": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/result.json",
+    "report_sha256": "915827579596a88f803895ec4fd9a6104234d31f837b75d2dd8fbbb3e668ac7a",
+    "commands": [
+      {
+        "label": "versions",
+        "command": [
+          "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+          "--version"
+        ],
+        "exit_status": 0,
+        "elapsed_seconds": 0.064,
+        "log": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/versions.log"
+      },
+      {
+        "label": "lake-explicit",
+        "command": [
+          "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+          "build",
+          "CriticalEmbedding.NewBatch06.PhysicalElectionChecks"
+        ],
+        "exit_status": 0,
+        "elapsed_seconds": 57.715,
+        "log": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/lake-explicit.log"
+      },
+      {
+        "label": "lake-default",
+        "command": [
+          "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+          "build"
+        ],
+        "exit_status": 0,
+        "elapsed_seconds": 6.369,
+        "log": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/lake-default.log"
+      },
+      {
+        "label": "strict-axioms",
+        "command": [
+          "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+          "-j1",
+          "-DwarningAsError=true",
+          "CriticalEmbedding/NewBatch06/PhysicalElectionChecks.lean"
+        ],
+        "exit_status": 0,
+        "elapsed_seconds": 2.729,
+        "log": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/strict-axioms.log"
+      }
+    ],
+    "checked_source_sha256": {
+      "CriticalEmbedding/NewBatch06/PhysicalCompatibilityChart.lean": "c22c03a9ac76fe2953a767ad7412f9a510a86d4254a8e55a2cac3e18a110737f",
+      "CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.lean": "e2915595adb92708df84f5e16aad3deb73f74a6c543d580d9d3b75e00b7c683b",
+      "CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean": "366e83975401405e15072f4390c8e129e1d82f1a8543681531b9e7a735fc3451",
+      "CriticalEmbedding/NewBatch06/PhysicalPlaneElection.lean": "24a200194cea904813d541a4df7d249e27d5d9e9ed4862d4aee6c3a32bd61c18",
+      "CriticalEmbedding/NewBatch06/PhysicalElectionChecks.lean": "54ca01fb80ff7e14fcc41aa3dd2cb26c980e3398f8f109bea87fa6fb37c98950"
+    },
+    "final_source_sha256": {
+      "CriticalEmbedding/NewBatch06/PhysicalCompatibilityChart.lean": "c22c03a9ac76fe2953a767ad7412f9a510a86d4254a8e55a2cac3e18a110737f",
+      "CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.lean": "e2915595adb92708df84f5e16aad3deb73f74a6c543d580d9d3b75e00b7c683b",
+      "CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean": "366e83975401405e15072f4390c8e129e1d82f1a8543681531b9e7a735fc3451",
+      "CriticalEmbedding/NewBatch06/PhysicalPlaneElection.lean": "24a200194cea904813d541a4df7d249e27d5d9e9ed4862d4aee6c3a32bd61c18",
+      "CriticalEmbedding/NewBatch06/PhysicalElectionChecks.lean": "54ca01fb80ff7e14fcc41aa3dd2cb26c980e3398f8f109bea87fa6fb37c98950"
+    },
+    "axioms": {
+      "declaration_count": 20,
+      "signature_count": 20,
+      "declarations": {
+        "CriticalEmbedding.NewBatch06.PhysicalElectionChecks.imaginary_hessian_compatibility_chart": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.rightChartColumns": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.physicalCompatibilityCurve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.physicalRightColumns": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.rightPhysicalTable": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.compatibilityChart_eq_physicalCurve": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.hermitianOffDiagonal_eq_phaseRowGram": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.physicalCompatibility_simple_root": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.phaseCompatibilityMatrix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.physicalCompatibilityRealForm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.physicalCompatibilityImagForm": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.physicalReadingForms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.phaseCompatibilityMatrix_realPair_apply": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.physicalReadingForms_isAlt": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.phaseCompatibilityMatrix_realPair_eq_zero_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.physicalCompatibilityForms_conjugate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.physicalReadingForms_conjugate_independent_iff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.exists_physical_plane_election": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.restrictPhysicalLeftPair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "CriticalEmbedding.NewBatch06.physicalRightColumns_restrictPhysicalLeftPair": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "missing_axiom_names": [],
+      "unexpected_axiom_names": [],
+      "missing_signature_names": [],
+      "unexpected_signature_names": [],
+      "union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "forbidden": []
+    },
+    "exit_status": 0
+  }
+}

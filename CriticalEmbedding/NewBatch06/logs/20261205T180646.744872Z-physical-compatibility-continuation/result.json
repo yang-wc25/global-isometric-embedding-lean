@@ -1,0 +1,34 @@
+{
+  "queued_utc": "20261205T180646.744872Z",
+  "initial_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean": "b7a291f091064bb886c5d8de780882195491ac11422664599da0915c42fc55f3",
+    "CriticalEmbedding/NewBatch06/PhysicalCompatibilityContinuation.lean": "b014f5d67cd47d82f0ee02ec3b6fa3c258638f4d6081438a2e48123c06aa21b0",
+    "CriticalEmbedding/SignedPencils/P04/CompatibilityNeighborhood.lean": "5d8bb2097d3e60fc18c32df72ccc0fca3fe8e06a8d7db830ffa766582f99273b"
+  },
+  "commands": [
+    {
+      "label": "physical-left-restriction-strict",
+      "exit_status": 1,
+      "elapsed_seconds": 2.428,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/physical-left-restriction-strict.log"
+    },
+    {
+      "label": "physical-continuation-lake",
+      "exit_status": 0,
+      "elapsed_seconds": 12.059,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/physical-continuation-lake.log"
+    },
+    {
+      "label": "physical-continuation-strict",
+      "exit_status": 0,
+      "elapsed_seconds": 2.325,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/physical-continuation-strict.log"
+    }
+  ],
+  "start_utc": "2026-12-05T18:15:02.650383+00:00",
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean": "b7a291f091064bb886c5d8de780882195491ac11422664599da0915c42fc55f3",
+    "CriticalEmbedding/NewBatch06/PhysicalCompatibilityContinuation.lean": "b014f5d67cd47d82f0ee02ec3b6fa3c258638f4d6081438a2e48123c06aa21b0",
+    "CriticalEmbedding/SignedPencils/P04/CompatibilityNeighborhood.lean": "5d8bb2097d3e60fc18c32df72ccc0fca3fe8e06a8d7db830ffa766582f99273b"
+  }
+}

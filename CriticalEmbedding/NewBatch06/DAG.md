@@ -93,7 +93,16 @@ The exact contracts were frozen in NEXT.md before their implementation.
 | H3 | Same produced local Hessian realizes the selected plane's actual signed spectrum and ratio germ | H2, G1e | PhysicalSpectralRealization.lean |
 | H4 | Shrink a closed bracket into a neighborhood of the same center, producing new positive margins | Mathlib neighborhood and mean-value APIs | InnerSpectralBracket.lean |
 | H5 | One Hessian and actual spectral ratio on one inner closed interval, keeping the original center and quadratic value | H3, H4, G7b | PhysicalSpectralWindow.lean |
+| H6 | One actual right election and one produced Hessian on the same closed spectral window, retaining the right compatibility chart | R4, E2, H5 | ElectedPhysicalSpectralChart.lean |
+| H7 | Given the same actual continued root, produce one positive Hessian on its smooth chart columns | R5 definitions, H2, two-column skew symmetry | PhysicalRootHessian.lean |
+| H8 | Produce the physical root once, then its same-column Hessian, retaining joint local root uniqueness | R5, H7 | PhysicalRootHessian.lean |
+| H9 | Same continuous position columns retain independence and actual Gram positivity under the same interpolating H | Original position pivot, Mathlib LI.eventually, G1c | PhysicalGramPersistence.lean |
 
 R1/R2/R3/E1 are the fourth verified group. R4/E2/R5/H1-H2/H3 are a separate
 fifth verification group. H4/H5 are later consumers and their success is
 never inferred from a previous group's completed audit.
+
+H4/H5/H6 form the next three-theorem consumer group. H7/H8/H9 remain outside
+that frozen scope. The original opened-right coordinate, determinant and
+frame results are not duplicated; their later expression bridge is described
+in NEXT.md and is blocked on their actual publication.

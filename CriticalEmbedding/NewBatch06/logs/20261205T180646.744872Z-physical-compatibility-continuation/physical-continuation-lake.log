@@ -1,0 +1,60 @@
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake", "build", "CriticalEmbedding.NewBatch06.PhysicalCompatibilityContinuation"]
+LEAN_NUM_THREADS=1
+
+⚠ [2372/2373] Replayed CriticalEmbedding.NewBatch06.GramSpectrum
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/GramSpectrum.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2814/2825] Replayed CriticalEmbedding.NewBatch06.GramTransport
+warning: CriticalEmbedding/NewBatch06/GramTransport.lean: imports `Mathlib.Analysis.Matrix.Order` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2820/2825] Replayed CriticalEmbedding.SignedPencils.P04.BinaryCompatibility
+warning: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean:93:0: 'CriticalEmbedding.SignedPencils.P04.compatibilityChart_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean:94:0: 'CriticalEmbedding.SignedPencils.P04.compatibility_simple_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2823/2843] Replayed CriticalEmbedding.NewBatch06.Inertia
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.LinearAlgebra.QuadraticForm.Signature` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/Inertia.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2824/2843] Replayed CriticalEmbedding.NewBatch06.ConjugateInertia
+warning: CriticalEmbedding/NewBatch06/ConjugateInertia.lean: imports `Mathlib.LinearAlgebra.Matrix.BilinearForm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/ConjugateInertia.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2840/2843] Built CriticalEmbedding.SignedPencils.P04.SmoothImplicitPatch (2.3s)
+warning: CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean: imports `Mathlib.Analysis.Calculus.ImplicitContDiff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean:49:0: 'CriticalEmbedding.SignedPencils.P04.smoothAt_implicit_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean:50:0: 'CriticalEmbedding.SignedPencils.P04.smoothNear_implicit_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2841/2843] Built CriticalEmbedding.SignedPencils.P04.CompatibilityContinuation (2.6s)
+warning: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean: imports `Mathlib.Analysis.Calculus.ImplicitContDiff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:107:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_root_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:108:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_compatibility_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2842/2843] Built CriticalEmbedding.SignedPencils.P04.CompatibilityNeighborhood (2.4s)
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityNeighborhood.lean:109:0: 'CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_root_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityNeighborhood.lean:110:0: 'CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_compatibility_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2843/2843] Built CriticalEmbedding.NewBatch06.PhysicalCompatibilityContinuation (2.6s)
+warning: CriticalEmbedding/NewBatch06/PhysicalCompatibilityContinuation.lean: imports `Mathlib.Analysis.Matrix.Normed` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2843 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=12.059

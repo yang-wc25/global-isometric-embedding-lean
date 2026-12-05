@@ -132,3 +132,26 @@ continuation and Hessian interpolation have their own later source group.
 The production of the initial physical rank and independent readings,
 the Schur-opened family and the unrestricted global theorem remain separate
 obligations. The shared target proposition is still not a proof.
+
+## Fifth source group: one right election and local physical realization
+
+| Source | Result |
+|---|---|
+| PhysicalRightIndependence | Positive real physical Gram rank forces independence of the given real right pair |
+| PhysicalRightElection | One common right sign and left frame retain the original quadratic center and actual complex simple-root chart throughout the elected interval |
+| PhysicalCompatibilityContinuation | The four evaluated matrix families produce smooth physical contraction tables and one nearby compatibility-root graph |
+| PhysicalHessian | Reuse the original marked-phase producers to construct actual positive symmetric interpolating Hessians, also smoothly in parameters |
+| PhysicalSpectralRealization | Produce one local H at the same interior point and identify its actual signed spectrum, ratio germ and derivative with the same selected plane |
+| PhysicalRealizationChecks | Check every one of the seven public theorem signatures and transitive axiom lists |
+
+All seven statements were individually strictly compiled, then checked
+together by actual explicit Lake, default Lake and fresh strict commands,
+each with exit 0. The six source hashes stayed fixed and the seven exact
+axiom reports contain only the standard three axioms. See
+`PHYSICAL_REALIZATION_VERIFICATION.md`, `PHYSICAL_REALIZATION_AUDIT.md`
+and `verify_physical_realization.py`.
+
+The H in PhysicalSpectralRealization is valid on a neighborhood of the
+specified interior point. The subsequent inner-bracket and elected-chart
+consumers provide their own verification; their interval conclusions are
+not attributed to this fifth group.

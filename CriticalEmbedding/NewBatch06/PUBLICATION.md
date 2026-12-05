@@ -94,3 +94,31 @@ is in third-publication-readback.json and
 logs/20261205T181130.460156Z-postpublication-6956dcb/.
 This publication does not include the later compatibility/election or
 Hessian-realization adapters. Their verification continues separately.
+
+## Fourth group: published, fully read back and rebuilt
+
+The fourth commit is `390285f369f4e53786cd272ccb2609dba6b7e463`, parent and
+expected_sha `4c15bdc83fef604e1c24cfa37496c17e6ca54516`, tree
+`aac0239bfe95fc904c16533c804c7cde99b46652`. The force=false update succeeded.
+All 37 changed files were downloaded in full and match the exact submitted
+UTF-8 contents and Git blob hashes. The compare API reports precisely one
+commit and the 37-path owned allowlist, without any other-path changes.
+
+The actual downloaded snapshot contains 1086 verified public baseline files
+and 151 cumulative owned files. Its local build directory was initially
+absent. The downloaded verifier then performed the complete actual sequence:
+
+| Command | Exit | Elapsed |
+|---|---:|---:|
+| lean --version | 0 | 0.064 s |
+| lake build CriticalEmbedding.NewBatch06.PhysicalElectionChecks | 0 | 57.715 s |
+| lake build | 0 | 6.369 s |
+| strict Lean PhysicalElectionChecks | 0 | 2.729 s |
+
+All five source hashes stayed fixed. The fresh process printed exactly
+twenty expected signatures and twenty standard-three-axiom reports.
+The complete downloaded build evidence is archived in
+`logs/20261205T183341.710349Z-postpublication-390285f/` and
+`fourth-publication-readback.json`. This is the physical compatibility and
+plane-election checkpoint only; later realization and opened-root consumers
+continue with separate exact verification scopes.

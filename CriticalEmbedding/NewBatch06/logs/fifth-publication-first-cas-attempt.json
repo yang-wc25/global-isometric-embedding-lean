@@ -1,0 +1,20 @@
+{
+  "candidate_commit": "8998adbea09198889eba0503bf384adea7a4e644",
+  "parent": "83cdb6fdf70f87f272cbbf69e3e2d4e1eeca03a5",
+  "tree": "72ddeec83dbbbe6194822cd71f061d6d0aec37c8",
+  "expected_sha": "83cdb6fdf70f87f272cbbf69e3e2d4e1eeca03a5",
+  "force": false,
+  "tool_result": {
+    "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-05T18:45:21Z. Please include `0C0C:5920E:8EEDFE5:1A6A8DC3:6B145BC0` when reporting this issue.'}]",
+    "error_code": "UNKNOWN"
+  },
+  "observed_head": "0a9f473ff233d8252602e940b5ceeca2d47ff7d8",
+  "observed_head_parent": "83cdb6fdf70f87f272cbbf69e3e2d4e1eeca03a5",
+  "comparison": {
+    "status": "diverged",
+    "merge_base": "83cdb6fdf70f87f272cbbf69e3e2d4e1eeca03a5",
+    "ahead_by": 1,
+    "behind_by": 1
+  },
+  "conclusion": "Candidate was not published to main; another owner's commit advanced main from the expected parent. Rebuild on that observed parent with force=false."
+}

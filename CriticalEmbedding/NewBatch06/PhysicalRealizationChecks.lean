@@ -1,0 +1,34 @@
+import CriticalEmbedding.NewBatch06.PhysicalRightIndependence
+import CriticalEmbedding.NewBatch06.PhysicalRightElection
+import CriticalEmbedding.NewBatch06.PhysicalCompatibilityContinuation
+import CriticalEmbedding.NewBatch06.PhysicalSpectralRealization
+
+/-! The physical right election, smooth compatibility branch and Hessian realization. -/
+
+namespace CriticalEmbedding.NewBatch06
+
+#check physical_right_pair_linearIndependent_of_rank_pos
+
+#print axioms physical_right_pair_linearIndependent_of_rank_pos
+
+#check exists_physical_right_election
+
+#print axioms exists_physical_right_election
+
+#check eventually_contDiffAt_rightPhysicalTable
+#check exists_nearby_smooth_physical_compatibility_root
+
+#print axioms eventually_contDiffAt_rightPhysicalTable
+#print axioms exists_nearby_smooth_physical_compatibility_root
+
+#check exists_physical_hessian
+#check exists_smooth_physical_hessian
+
+#print axioms exists_physical_hessian
+#print axioms exists_smooth_physical_hessian
+
+#check exists_smooth_weighted_physical_pair_on_interval
+
+#print axioms exists_smooth_weighted_physical_pair_on_interval
+
+end CriticalEmbedding.NewBatch06

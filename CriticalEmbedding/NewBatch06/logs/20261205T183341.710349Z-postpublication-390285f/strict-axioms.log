@@ -1,0 +1,142 @@
+START_UTC: 2026-12-05T18:43:37.205867+00:00
+CWD: /workspace/scratch/331958c84fb6/intake/readback-390285f369f4/repo
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "CriticalEmbedding/NewBatch06/PhysicalElectionChecks.lean"]
+LEAN_NUM_THREADS=1
+
+CriticalEmbedding.NewBatch06.PhysicalElectionChecks.imaginary_hessian_compatibility_chart (z : ℂ) :
+  have H := !![I, 0; 0, I];
+  have X := !![1, I; 0, 1];
+  physicalCompatibilityCurve X (H * X) z = -4 * z
+'CriticalEmbedding.NewBatch06.PhysicalElectionChecks.imaginary_hessian_compatibility_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.rightChartColumns.{u_1} {ι : Type u_1} (M : Matrix ι (Fin 2) ℂ) (s : ℂ) :
+  Matrix ι (Fin 2) ℂ
+CriticalEmbedding.NewBatch06.physicalCompatibilityCurve.{u_1} {ι : Type u_1} [Fintype ι] (X F : Matrix ι (Fin 2) ℂ)
+  (s : ℂ) : ℂ
+CriticalEmbedding.NewBatch06.physicalRightColumns.{u_1, u_2} {ι : Type u_1} {W : Type u_2} [AddCommGroup W] [Module ℝ W]
+  (M : W →ₗ[ℝ] Matrix ι (Fin 2) ℝ) (b : Fin 2 → W) : Matrix ι (Fin 2) ℂ
+CriticalEmbedding.NewBatch06.rightPhysicalTable.{u_1, u_2} {ι : Type u_1} {W : Type u_2} [AddCommGroup W] [Module ℝ W]
+  [Fintype ι] (X F : W →ₗ[ℝ] Matrix ι (Fin 2) ℝ) (b : Fin 2 → W) (i j : Fin 2) : Fin 2 → Fin 2 → ℝ
+CriticalEmbedding.NewBatch06.compatibilityChart_eq_physicalCurve.{u_1, u_2} {ι : Type u_1} {W : Type u_2}
+  [AddCommGroup W] [Module ℝ W] [Fintype ι] (X F : W →ₗ[ℝ] Matrix ι (Fin 2) ℝ) (b : Fin 2 → W) (s : ℂ) :
+  SignedPencils.P04.compatibilityChart (rightPhysicalTable X F b 0 1) (rightPhysicalTable X F b 1 0) s =
+    physicalCompatibilityCurve (physicalRightColumns X b) (physicalRightColumns F b) s
+CriticalEmbedding.NewBatch06.hermitianOffDiagonal_eq_phaseRowGram.{u_1, u_2} {ι : Type u_1} {W : Type u_2}
+  [AddCommGroup W] [Module ℝ W] [Fintype ι] (X F : W →ₗ[ℝ] Matrix ι (Fin 2) ℝ) (b : Fin 2 → W) :
+  SignedPencils.P04.hermitianOffDiagonal (rightPhysicalTable X F b 0 1) (rightPhysicalTable X F b 1 0) =
+    phaseRowGram (physicalRightColumns X b) (physicalRightColumns F b) 0 1
+CriticalEmbedding.NewBatch06.physicalCompatibility_simple_root.{u_1, u_2} {ι : Type u_1} {W : Type u_2} [AddCommGroup W]
+  [Module ℝ W] [Fintype ι] (X F : W →ₗ[ℝ] Matrix ι (Fin 2) ℝ) (b : Fin 2 → W)
+  (hroot :
+    ((physicalRightColumns X b).transpose * physicalRightColumns F b -
+          (physicalRightColumns F b).transpose * physicalRightColumns X b)
+        0 1 =
+      0)
+  (him : (phaseRowGram (physicalRightColumns X b) (physicalRightColumns F b) 0 1).im ≠ 0) :
+  have U := physicalRightColumns X b;
+  have V := physicalRightColumns F b;
+  have d := ↑(-4 * (phaseRowGram U V 0 1).im);
+  HasDerivAt (physicalCompatibilityCurve U V) d 0 ∧ d ≠ 0 ∧ ∀ (s : ℂ), physicalCompatibilityCurve U V s = 0 ↔ s = 0
+'CriticalEmbedding.NewBatch06.rightChartColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalCompatibilityCurve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalRightColumns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.rightPhysicalTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.compatibilityChart_eq_physicalCurve' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.hermitianOffDiagonal_eq_phaseRowGram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalCompatibility_simple_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.phaseCompatibilityMatrix.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  (X F : Matrix ι κ ℂ) : Matrix κ κ ℂ
+CriticalEmbedding.NewBatch06.physicalCompatibilityRealForm.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) : LinearMap.BilinForm ℝ (κ → ℝ)
+CriticalEmbedding.NewBatch06.physicalCompatibilityImagForm.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) : LinearMap.BilinForm ℝ (κ → ℝ)
+CriticalEmbedding.NewBatch06.physicalReadingForms.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  [DecidableEq κ] (X F : Matrix ι κ ℂ) : Fin 3 → LinearMap.BilinForm ℝ (κ → ℝ)
+CriticalEmbedding.NewBatch06.phaseCompatibilityMatrix_realPair_apply.{u_1, u_2} {ι : Type u_1} {κ : Type u_2}
+  [Fintype ι] [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) (a c : κ → ℝ) (i j : Fin 2) :
+  phaseCompatibilityMatrix (X * realPairColumns a c) (F * realPairColumns a c) i j =
+    { re := ((physicalCompatibilityRealForm X F) (![a, c] i)) (![a, c] j),
+      im := ((physicalCompatibilityImagForm X F) (![a, c] i)) (![a, c] j) }
+CriticalEmbedding.NewBatch06.physicalReadingForms_isAlt.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι] [Fintype κ]
+  [DecidableEq κ] (X F : Matrix ι κ ℂ) (i : Fin 3) : (physicalReadingForms X F i).IsAlt
+CriticalEmbedding.NewBatch06.phaseCompatibilityMatrix_realPair_eq_zero_iff.{u_1, u_2} {ι : Type u_1} {κ : Type u_2}
+  [Fintype ι] [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) (a c : κ → ℝ) :
+  phaseCompatibilityMatrix (X * realPairColumns a c) (F * realPairColumns a c) = 0 ↔
+    ((physicalCompatibilityRealForm X F) a) c = 0 ∧ ((physicalCompatibilityImagForm X F) a) c = 0
+CriticalEmbedding.NewBatch06.physicalCompatibilityForms_conjugate.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) :
+  physicalCompatibilityRealForm (X.map ⇑(starRingEnd ℂ)) (F.map ⇑(starRingEnd ℂ)) = physicalCompatibilityRealForm X F ∧
+    physicalCompatibilityImagForm (X.map ⇑(starRingEnd ℂ)) (F.map ⇑(starRingEnd ℂ)) =
+        -physicalCompatibilityImagForm X F ∧
+      physicalImagForm (X.map ⇑(starRingEnd ℂ)) (F.map ⇑(starRingEnd ℂ)) = physicalImagForm X F
+CriticalEmbedding.NewBatch06.physicalReadingForms_conjugate_independent_iff.{u_1, u_2} {ι : Type u_1} {κ : Type u_2}
+  [Fintype ι] [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) (a : κ → ℝ) :
+  (LinearIndependent ℝ fun i => (physicalReadingForms (X.map ⇑(starRingEnd ℂ)) (F.map ⇑(starRingEnd ℂ)) i) a) ↔
+    LinearIndependent ℝ fun i => (physicalReadingForms X F i) a
+'CriticalEmbedding.NewBatch06.phaseCompatibilityMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalCompatibilityRealForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalCompatibilityImagForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalReadingForms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.phaseCompatibilityMatrix_realPair_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalReadingForms_isAlt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.phaseCompatibilityMatrix_realPair_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalCompatibilityForms_conjugate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalReadingForms_conjugate_independent_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding.NewBatch06.exists_physical_plane_election.{u_1, u_2} {ι : Type u_1} {κ : Type u_2} [Fintype ι]
+  [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) (hrank : 9 ≤ ((phaseRowGram X F).map Complex.re).rank)
+  (hgood : ∃ g, LinearIndependent ℝ fun i => (physicalReadingForms X F i) g) {δ : ℝ} (hδ : 0 < δ) :
+  ∃ X' F',
+    (X' = X ∧ F' = F ∨ X' = X.map ⇑(starRingEnd ℂ) ∧ F' = F.map ⇑(starRingEnd ℂ)) ∧
+      ∃ a c₀ c₁,
+        have S := physicalRealForm X' F';
+        have J := physicalImagForm X' F';
+        have R := planeSpectralRatio S J a c₀ c₁;
+        0 < planeDiscriminant S J a c₀ ∧
+          (LinearIndependent ℝ fun i => (physicalReadingForms X' F' i) a) ∧
+            ∃ l r q η t,
+              0 < l ∧
+                l < r ∧
+                  r < δ ∧
+                    0 < η ∧
+                      0 < quadraticSurd q ∧
+                        R l + η < quadraticSurd q ∧
+                          quadraticSurd q + η < R r ∧
+                            t ∈ Set.Ioo l r ∧
+                              R t = quadraticSurd q ∧
+                                (∀ s ∈ Set.Icc l r, R s = quadraticSurd q ↔ s = t) ∧
+                                  (∀ s ∈ Set.Icc l r,
+                                      |s - t| ≤ |R s - quadraticSurd q| / (1 / √(planeDiscriminant S J a c₀))) ∧
+                                    ∀ s ∈ Set.Icc l r,
+                                      have P := realPairColumns a (c₀ + s • c₁);
+                                      phaseCompatibilityMatrix (X' * P) (F' * P) = 0 ∧
+                                        (phaseRowGram (X' * P) (F' * P)).PosDef ∧
+                                          (phaseRowGram (X' * P) (F' * P) 0 1).im = s ∧
+                                            1 / √(planeDiscriminant S J a c₀) < deriv R s
+'CriticalEmbedding.NewBatch06.exists_physical_plane_election' depends on axioms: [propext, Classical.choice, Quot.sound]
+CriticalEmbedding.NewBatch06.restrictPhysicalLeftPair.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {W : Type u_3}
+  [Fintype κ] [AddCommGroup W] [Module ℝ W] (M : W →ₗ[ℝ] Matrix ι κ ℝ) (a c : κ → ℝ) : W →ₗ[ℝ] Matrix ι (Fin 2) ℝ
+CriticalEmbedding.NewBatch06.physicalRightColumns_restrictPhysicalLeftPair.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2}
+  {W : Type u_3} [Fintype κ] [AddCommGroup W] [Module ℝ W] (M : W →ₗ[ℝ] Matrix ι κ ℝ) (b : Fin 2 → W) (a c : κ → ℝ) :
+  physicalRightColumns (restrictPhysicalLeftPair M a c) b = columnsOfRealImag (M (b 0)) (M (b 1)) * realPairColumns a c
+'CriticalEmbedding.NewBatch06.restrictPhysicalLeftPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch06.physicalRightColumns_restrictPhysicalLeftPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.729

@@ -1,0 +1,116 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalRightIndependence.lean": "d0c2578344fa5830a5a3404d54172d1b7b6ea5877781924a3ad722b90d30413f",
+    "CriticalEmbedding/NewBatch06/PhysicalRightElection.lean": "8a32b569554fa45b46814c67fcc33e6a251a8800f93ff08028285b7cd28de14e",
+    "CriticalEmbedding/NewBatch06/PhysicalCompatibilityContinuation.lean": "b014f5d67cd47d82f0ee02ec3b6fa3c258638f4d6081438a2e48123c06aa21b0",
+    "CriticalEmbedding/NewBatch06/PhysicalHessian.lean": "50f821352a71917116330826a21f88f63646528e8b85273539b08fdbff95ac6d",
+    "CriticalEmbedding/NewBatch06/PhysicalSpectralRealization.lean": "30aa63195c8571865c63ac0692baf6e73719241d9d493d620b8e7a7bc1195754",
+    "CriticalEmbedding/NewBatch06/PhysicalRealizationChecks.lean": "6275b473bb50a74912084422416d760554534a8dfb96145be8f5525ad8d1e52f"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalRightIndependence.lean": "d0c2578344fa5830a5a3404d54172d1b7b6ea5877781924a3ad722b90d30413f",
+    "CriticalEmbedding/NewBatch06/PhysicalRightElection.lean": "8a32b569554fa45b46814c67fcc33e6a251a8800f93ff08028285b7cd28de14e",
+    "CriticalEmbedding/NewBatch06/PhysicalCompatibilityContinuation.lean": "b014f5d67cd47d82f0ee02ec3b6fa3c258638f4d6081438a2e48123c06aa21b0",
+    "CriticalEmbedding/NewBatch06/PhysicalHessian.lean": "50f821352a71917116330826a21f88f63646528e8b85273539b08fdbff95ac6d",
+    "CriticalEmbedding/NewBatch06/PhysicalSpectralRealization.lean": "30aa63195c8571865c63ac0692baf6e73719241d9d493d620b8e7a7bc1195754",
+    "CriticalEmbedding/NewBatch06/PhysicalRealizationChecks.lean": "6275b473bb50a74912084422416d760554534a8dfb96145be8f5525ad8d1e52f"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.065,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.PhysicalRealizationChecks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 12.484,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 1.772,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/PhysicalRealizationChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 1.971,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 7,
+    "signature_count": 7,
+    "declarations": {
+      "CriticalEmbedding.NewBatch06.physical_right_pair_linearIndependent_of_rank_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_physical_right_election": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.eventually_contDiffAt_rightPhysicalTable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_nearby_smooth_physical_compatibility_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_physical_hessian": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_smooth_physical_hessian": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_smooth_weighted_physical_pair_on_interval": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_axiom_names": [],
+    "unexpected_axiom_names": [],
+    "missing_signature_names": [],
+    "unexpected_signature_names": [],
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "exit_status": 0,
+  "scope": "Physical right election and root continuation, Hessian interpolation, and weighted spectra on the selected interval."
+}

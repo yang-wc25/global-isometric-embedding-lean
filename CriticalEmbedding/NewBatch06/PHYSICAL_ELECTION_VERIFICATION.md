@@ -65,3 +65,15 @@ of projective space and do not prove the global embedding theorem.
 package revisions against their actual Git HEADs, with clean tracked files.
 Publication, complete byte readback and compilation of the downloaded fourth
 group are recorded separately when those actions actually complete.
+
+## Completed publication and downloaded verification
+
+Commit `390285f369f4e53786cd272ccb2609dba6b7e463` changed exactly 37 owned
+files. Every file was read back in full with matching contents and Git blob.
+The independent downloaded snapshot, containing 1086 public baseline files
+and 151 cumulative owned readbacks, started without a local build directory.
+Its actual version, explicit Lake, default Lake and fresh strict commands
+all exited 0 in 0.064, 57.715, 6.369 and 2.729 seconds respectively. The
+five source hashes were unchanged; all twenty exact names and standard
+axiom sets matched again. See fourth-publication-readback.json and the full
+logs/20261205T183341.710349Z-postpublication-390285f/ command outputs.

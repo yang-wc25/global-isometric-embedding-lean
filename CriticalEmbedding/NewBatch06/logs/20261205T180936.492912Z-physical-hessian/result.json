@@ -1,0 +1,28 @@
+{
+  "queued_utc": "20261205T180936.492912Z",
+  "initial_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalHessian.lean": "50f821352a71917116330826a21f88f63646528e8b85273539b08fdbff95ac6d",
+    "CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean": "cac697c97957a3263ed866f9634cd7c47eb06c5c43ffde7183921a714196568b",
+    "CriticalEmbedding/SignedPencils/P04/MarkedPhaseNeighborhood.lean": "85722b963f02d0605363e3459a1b65b060c0f4956d1380d9ec427a838a2e7062"
+  },
+  "commands": [
+    {
+      "label": "physical-hessian-lake",
+      "exit_status": 0,
+      "elapsed_seconds": 28.971,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T180936.492912Z-physical-hessian/physical-hessian-lake.log"
+    },
+    {
+      "label": "physical-hessian-strict",
+      "exit_status": 0,
+      "elapsed_seconds": 2.172,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T180936.492912Z-physical-hessian/physical-hessian-strict.log"
+    }
+  ],
+  "start_utc": "2026-12-05T18:16:23.121040+00:00",
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalHessian.lean": "50f821352a71917116330826a21f88f63646528e8b85273539b08fdbff95ac6d",
+    "CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean": "cac697c97957a3263ed866f9634cd7c47eb06c5c43ffde7183921a714196568b",
+    "CriticalEmbedding/SignedPencils/P04/MarkedPhaseNeighborhood.lean": "85722b963f02d0605363e3459a1b65b060c0f4956d1380d9ec427a838a2e7062"
+  }
+}
