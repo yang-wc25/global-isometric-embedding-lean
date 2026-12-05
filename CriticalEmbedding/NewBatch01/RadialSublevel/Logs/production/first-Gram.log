@@ -1,0 +1,83 @@
+CriticalEmbedding/NewBatch01/RadialSublevel/Gram.lean:65:25: error: Application type mismatch: The argument
+  μ
+has type
+  Z → StrongDual ℝ V
+but is expected to have type
+  Measure ?m.541
+in the application
+  IsAddHaarMeasure μ
+CriticalEmbedding/NewBatch01/RadialSublevel/Gram.lean:57:83: error: unsolved goals
+V : Type u_1
+S : Type u_2
+W : Type u_3
+P : Type u_4
+Z : Type u_5
+inst✝¹⁵ : NormedAddCommGroup V
+inst✝¹⁴ : NormedSpace ℝ V
+inst✝¹³ : FiniteDimensional ℝ V
+inst✝¹² : NormedAddCommGroup S
+inst✝¹¹ : InnerProductSpace ℝ S
+inst✝¹⁰ : FiniteDimensional ℝ S
+inst✝⁹ : NormedAddCommGroup W
+inst✝⁸ : InnerProductSpace ℝ W
+inst✝⁷ : NormedAddCommGroup P
+inst✝⁶ : NormedSpace ℝ P
+inst✝⁵ : FiniteDimensional ℝ P
+inst✝⁴ : NormedAddCommGroup Z
+inst✝³ : NormedSpace ℝ Z
+inst✝² : FiniteDimensional ℝ Z
+inst✝¹ : MeasurableSpace Z
+inst✝ : BorelSpace Z
+j : S ≃ₗ[ℝ] SymmetricSquare V
+C : S →L[ℝ] W
+e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V
+G : QuadraticForm ℝ (StrongDual ℝ V)
+hG : QuadraticMap.PosDef G
+σ : Z → P
+Ψ : P → Z
+I : Set ℝ
+K : Set Z
+hI : IsCompact I
+hpos : I ⊆ Ioi 0
+hK : IsCompact K
+hσ : ∀ z ∈ K, ContDiffAt ℝ ∞ σ z
+hΨ : ∀ z ∈ K, ContDiffAt ℝ ∞ Ψ (σ z)
+hleft : ∀ z ∈ K, Ψ ∘ σ =ᶠ[𝓝 z] id
+ξ : Z → StrongDual ℝ V := fun z => e (1, σ z)
+ν : Z → StrongDual ℝ V := fun z => (√(G (ξ z)))⁻¹ • ξ z
+χ : ℝ × Z → StrongDual ℝ V := fun w => w.1 • ν w.2
+T : Set (ℝ × Z) := I ×ˢ K
+M : Measure (StrongDual ℝ V) := μH[↑(finrank ℝ (ℝ × Z))].restrict (χ '' T)
+μ : Z → StrongDual ℝ V := fun z => e (1, σ z)
+hμ : Z → StrongDual ℝ V := fun z => (√(G (μ z)))⁻¹ • μ z
+B : ℝ × Z → StrongDual ℝ V := fun w => w.1 • hμ w.2
+ε : Set (ℝ × Z) := I ×ˢ K
+A : Measure (StrongDual ℝ V) := μH[↑(finrank ℝ (ℝ × Z))].restrict (B '' ε)
+μ✝ : Measure Z
+hε : μ✝.IsAddHaarMeasure
+B✝ hbound : ℝ
+⊢ ∀ (A_1 : ℕ),
+    0 < B✝ →
+      0 < hbound →
+        0 < A_1 →
+          let β := (↑A_1)⁻¹;
+          (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+              homogeneousCoefficientNorm (QuadraticMap.comp Q ↑↑e) = 1 →
+                ∀ (t : ℝ), 0 < t → t < hbound → μ✝ {z | z ∈ K ∧ |Q (hμ z)| ≤ t} ≤ ENNReal.ofReal (B✝ * t ^ β)) →
+            ∃ m,
+              0 < m ∧
+                (∀ r ∈ I, m ≤ r ^ 2) ∧
+                  0 < m * hbound ∧
+                    ∀ (η : Measure (ℝ × Z)),
+                      η.IsAddHaarMeasure →
+                        ∃ C₀ b,
+                          0 < C₀ ∧
+                            0 < b ∧
+                              A ≤ ↑b • Measure.map B (η.restrict ε) ∧
+                                ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                  homogeneousCoefficientNorm (QuadraticMap.comp Q ↑↑e) = 1 →
+                                    ∀ (t : ℝ),
+                                      0 < t →
+                                        t < m * hbound →
+                                          η {w | w ∈ ε ∧ |Q (B w)| ≤ t} ≤ ENNReal.ofReal (C₀ * t ^ β) ∧
+                                            A {ζ | |Q ζ| ≤ t} ≤ ENNReal.ofReal (↑b * C₀ * t ^ β)

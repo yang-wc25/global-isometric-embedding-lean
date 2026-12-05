@@ -1,0 +1,21 @@
+[
+  {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialSublevel/Gram.lean",
+    "sha256": "bfe11753f061d66c8a3afe8627f23eed39b06fe34ac8591a20e2d0a223b4a960",
+    "git_blob": "ccb609679b369ebe8ba774e17a23e8373e2e09a3",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/radial-bound-oleans/CriticalEmbedding/NewBatch01/RadialSublevel/Gram.olean",
+      "CriticalEmbedding/NewBatch01/RadialSublevel/Gram.lean"
+    ],
+    "start_utc": "2026-12-05T21:16:23.552145+00:00",
+    "exit": 1,
+    "log_sha256": "8d122c54f40516f914d4ee654d20165d080404ffd0dcf040241c0c449fb5bb64",
+    "log": "first-Gram.log",
+    "source_unchanged": true,
+    "radial_measure_object_sha256": "000a94adfbb59cc6c5e7802437e17f1231f554e90b2f7bd4e0d4f2b48111b5ec"
+  }
+]

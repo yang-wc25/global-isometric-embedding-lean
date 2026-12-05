@@ -1,0 +1,26 @@
+[
+  {
+    "module": "CriticalEmbedding.NewBatch01.RadialMeasure.Gram",
+    "source_sha256": "03e01b1bd6ce06d23ddc427b56cb1f19f75f0e72a782ae0f44184cd6b836fb15",
+    "git_blob": "d737c8b67b6abd3c2cfb25661a57ae1068894ac9",
+    "object_sha256": "000a94adfbb59cc6c5e7802437e17f1231f554e90b2f7bd4e0d4f2b48111b5ec"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch01.HostJetFloor",
+    "source_sha256": "007e6881c1dc82ae0c38012ae7267217de0b1ced97559420e3863fc841c7037e",
+    "git_blob": "bf81a087a971e9306a68eb0477e6f6e926273f1d",
+    "object_sha256": "6e686ad40886fa02a408c944c4b9bf9e3c1c4647588da9d4828b10ed4cfb835d"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch07.Sublevel.Persistence",
+    "source_sha256": "008acc12f1df9e5971f6aaa8ca5f0a7337d20e8988d1c8e0f4257d1d320746a6",
+    "git_blob": "aa3b9e4659a147b3fbcbd15504cdffe5fb2e34ea",
+    "object_sha256": "7e917489846e77ecdeb0f240ded9bfedb2e47bff8bfa9573c648c5faa11aa16a"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch07.Sublevel.CoordinateMeasure",
+    "source_sha256": "1a3d008f52e5fd12c38a99ad04d8b55e24ee9521c09331b24569e123a78d4b72",
+    "git_blob": "d8c2cf223cfb2c148cdd77bf8f1f41d7c609dc91",
+    "object_sha256": "4f99a27cd25273e2cd7e1819371ad06cbd5835c83aa71c2f569d1b8dc199d6ea"
+  }
+]

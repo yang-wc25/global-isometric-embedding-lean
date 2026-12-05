@@ -1,0 +1,6 @@
+import CriticalEmbedding.NewBatch01.RadialSublevel.MixedStress
+open CriticalEmbedding.NewBatch01
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+#check @exists_mixedStress_radial_model_and_image_sublevel_host
+#print axioms exists_mixedStress_radial_model_and_image_sublevel_host

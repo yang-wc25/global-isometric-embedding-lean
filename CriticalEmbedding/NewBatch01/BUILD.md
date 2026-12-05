@@ -125,3 +125,20 @@ The canonical explicit2083-job, default2608-job and fresh one-name gates
 all exited zero with8 unchanged inputs. It is a same-family neighborhood
 restriction; it does not select a different implicit solution branch.
 The later radial sublevel and native radial sources remain separate.
+
+ReferenceImmersion was published as `8a4c0b1a1d7ecdc28aa4786ee68487f88543194b`
+with32 full readbacks and complete-tree preservation. Its first ref-update
+attempt returned an internal GitHub error. Independent branch/ref reads
+and a divergent commit comparison confirmed that the attempted commit
+was absent from main. After exact synchronization of76 intervening B09/B03
+blobs, the unchanged frozen packet was committed on the new parent and
+the second ref update succeeded. The complete original response and
+recovery observations are in `Logs/publication-8a4c0b1a.json`.
+
+The next scope combines the two separately authored radial sublevel
+producers in [RadialSublevel/BUILD.md](RadialSublevel/BUILD.md). Its single
+canonical entry completed2968 explicit jobs,2608 default jobs and a fresh
+strict two-name full-type query, all exit zero with86 unchanged inputs.
+The original fixed-material transfer and its actual elected-host consumer
+retain distinct source proofs and all their historical attempts. The later
+material-family and native radial sources are not counted in these two.

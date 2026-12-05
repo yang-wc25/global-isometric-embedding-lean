@@ -167,3 +167,13 @@ angular slice. Only completeness of the analytic target model is needed;
 there is no finite-dimensional or nontrivial-angular assumption in this
 restriction lemma. A later consumer must explicitly shrink its compact
 angular guard if the new readout neighborhood requires it.
+
+AH24 reuses B07's scalar radial floor and Haar coordinate factor, then
+AH22's same-image measure comparison. Its radius, model and Hausdorff
+sublevel estimates retain the original quadratic and the exponent1/A.
+AH27 consumes the original AH14b elected ordinary host and AH24 once
+each; it derives the required angular estimate from that host and keeps
+the same H, readout, compact guard, finite derivative menu and quadratic
+tests. The raw, unit and radial cutoffs remain epsilon, mAng*epsilon and
+mRad*(mAng*epsilon), respectively. These are fixed-material results;
+later joint-family uniform constants require the separate AH28 argument.

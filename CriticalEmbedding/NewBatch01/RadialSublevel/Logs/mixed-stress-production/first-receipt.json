@@ -1,0 +1,67 @@
+[
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialSublevel/MixedStress.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialSublevel/MixedStress.lean",
+      "size": 7351,
+      "sha256": "149a65184f21181898d518a7eadf1ddabbaf6cd1e936c75e8817beed6e1a9164",
+      "git_blob": "1decb8cc89371b7e1877c1df8341c001ff5be73b"
+    },
+    "source_snapshot_sha256": "149a65184f21181898d518a7eadf1ddabbaf6cd1e936c75e8817beed6e1a9164",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/radial-host-oleans/CriticalEmbedding/NewBatch01/RadialSublevel/MixedStress.olean",
+      "CriticalEmbedding/NewBatch01/RadialSublevel/MixedStress.lean"
+    ],
+    "start_utc": "2026-12-05T21:43:06.224778+00:00",
+    "end_utc": "2026-12-05T21:43:20.966788+00:00",
+    "exit": 0,
+    "log": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/radial-host-logs/first-MixedStress.log",
+      "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/radial-host-logs/first-MixedStress.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "unchanged": true,
+    "inputs_unchanged": true,
+    "object": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/radial-host-oleans/CriticalEmbedding/NewBatch01/RadialSublevel/MixedStress.olean",
+      "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/radial-host-oleans/CriticalEmbedding/NewBatch01/RadialSublevel/MixedStress.olean",
+      "size": 4054960,
+      "sha256": "aa5e7343d348e0092303be6ad4b80a5f82d4e40ae1d6f466b3d2e68f1898a04d",
+      "git_blob": "0494f1a936f0d306e813f6b7676d8c23f3c86b96"
+    }
+  },
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/AuditRadialHost.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/AuditRadialHost.lean",
+      "size": 255,
+      "sha256": "9294251cce5271ce585e3440a5950f16f7a8eb809f0bbe49681aef28c2bc42ed",
+      "git_blob": "82a36688cf0dc11f1e2dad20197c0d5005bb9bf2"
+    },
+    "source_snapshot_sha256": "9294251cce5271ce585e3440a5950f16f7a8eb809f0bbe49681aef28c2bc42ed",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "AuditRadialHost.lean"
+    ],
+    "start_utc": "2026-12-05T21:43:20.985149+00:00",
+    "end_utc": "2026-12-05T21:43:23.609123+00:00",
+    "exit": 0,
+    "log": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/radial-host-logs/first-AuditRadialHost.log",
+      "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/radial-host-logs/first-AuditRadialHost.log",
+      "size": 3177,
+      "sha256": "971e7674062e377faf2a3c7769169451f9c7279f54f2c233e1c80f53f931db99",
+      "git_blob": "661010d58381a497fbe11320d58fbb9be6d27c55"
+    },
+    "unchanged": true,
+    "inputs_unchanged": true
+  }
+]

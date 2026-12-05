@@ -30,7 +30,7 @@ def main() -> None:
                                            'GramFamily', 'FamilySublevel', 'ReferenceFamily',
                                            'ReferenceSublevel', 'RadialImmersion',
                                            'GramCoefficients', 'RadialMeasure', 'NativeGram',
-                                           'NativeSublevel', 'ReferenceImmersion'],
+                                           'NativeSublevel', 'ReferenceImmersion', 'RadialSublevel'],
                         default='Continuation')
     args = parser.parse_args()
     assert args.gate_attempt == '01' or args.scope in {'GramCoefficients', 'NativeGram'}
@@ -49,7 +49,8 @@ def main() -> None:
                                      'RadialMeasure': (1, 1),
                                      'NativeGram': (1, 1),
                                      'NativeSublevel': (1, 1),
-                                     'ReferenceImmersion': (1, 1)}[args.scope]
+                                     'ReferenceImmersion': (1, 1),
+                                     'RadialSublevel': (2, 2)}[args.scope]
     gate_label = {'Continuation': 'continuation', 'ActualHosts': 'actual-hosts',
                   'HostRefinements': 'host-refinements', 'PencilGeometry': 'pencil-geometry',
                   'UnitImmersion': 'unit-immersion', 'UnitMeasure': 'unit-measure',
@@ -61,7 +62,8 @@ def main() -> None:
                   'RadialMeasure': 'radial-measure',
                   'NativeGram': 'native-gram',
                   'NativeSublevel': 'native-sublevel',
-                  'ReferenceImmersion': 'reference-immersion'}[args.scope]
+                  'ReferenceImmersion': 'reference-immersion',
+                  'RadialSublevel': 'radial-sublevel'}[args.scope]
     assert len(production) == source_count
     names = ['CriticalEmbedding.NewBatch01.' + name
              for entry in production for name in entry['declarations']]
@@ -190,6 +192,11 @@ def main() -> None:
             'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
             'Verification/prepare_continuation.py', 'Logs/publication-5f3ad6f8.json',
         ]}
+    if args.scope == 'RadialSublevel':
+        selected = {packet / name for name in [
+            'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
+            'Verification/prepare_continuation.py', 'Logs/publication-8a4c0b1a.json',
+        ]}
     for path in (packet / args.scope).rglob('*'):
         if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log', '.py', '.txt'}:
             selected.add(path)
@@ -228,13 +235,17 @@ def main() -> None:
             assert '/RadialMeasure/' not in relative
         if args.scope != 'NativeGram':
             assert '/NativeGram/' not in relative
-        assert '/RadialSublevel/' not in relative
+        if args.scope != 'RadialSublevel':
+            assert '/RadialSublevel/' not in relative
         if args.scope != 'NativeSublevel':
             assert '/NativeSublevel/' not in relative
         if args.scope != 'ReferenceImmersion':
             assert '/ReferenceImmersion/' not in relative
         assert '/RadialFamilySublevel/' not in relative
         assert '/NativeRadialSublevel/' not in relative
+        assert '/MovingPencil/' not in relative
+        assert '/RadialFamilyImmersion/' not in relative
+        assert '/NativeRadialMeasure/' not in relative
         if args.scope != 'PencilGeometry':
             assert '/RadialHosts/' not in relative
             assert '/ImmersedPencils/' not in relative
@@ -275,11 +286,14 @@ def main() -> None:
               'gram_coefficients_excluded': args.scope != 'GramCoefficients',
               'radial_measure_excluded': args.scope != 'RadialMeasure',
               'native_gram_excluded': args.scope != 'NativeGram',
-              'radial_sublevel_excluded': True,
+              'radial_sublevel_excluded': args.scope != 'RadialSublevel',
               'native_sublevel_excluded': args.scope != 'NativeSublevel',
               'reference_immersion_excluded': args.scope != 'ReferenceImmersion',
               'radial_family_sublevel_excluded': True,
               'native_radial_sublevel_excluded': True,
+              'moving_pencil_excluded': True,
+              'radial_family_immersion_excluded': True,
+              'native_radial_measure_excluded': True,
               'main_theorem_proved': False}
     (result / 'preparation-review.json').write_text(json.dumps(review, indent=2) + '\n')
     print(json.dumps(review))

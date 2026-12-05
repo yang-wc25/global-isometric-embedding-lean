@@ -1,0 +1,259 @@
+@mixedStress_gram_radial_model_and_image_sublevel_bound : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} {P : Type u_4}
+  {Z : Type u_5} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W] [inst_8 : NormedAddCommGroup P]
+  [inst_9 : NormedSpace ℝ P] [inst_10 : FiniteDimensional ℝ P] [inst_11 : NormedAddCommGroup Z]
+  [inst_12 : NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [inst_14 : MeasurableSpace Z] [BorelSpace Z]
+  (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W) (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V)
+  (G : QuadraticForm ℝ (StrongDual ℝ V)),
+  QuadraticMap.PosDef G →
+    ∀ (σ : Z → P) (Ψ : P → Z) {I : Set ℝ} {K : Set Z},
+      IsCompact I →
+        I ⊆ Set.Ioi 0 →
+          IsCompact K →
+            (∀ z ∈ K, ContDiffAt ℝ (↑⊤) σ z) →
+              (∀ z ∈ K, ContDiffAt ℝ (↑⊤) Ψ (σ z)) →
+                (∀ z ∈ K, Ψ ∘ σ =ᶠ[nhds z] id) →
+                  have ξ := fun z => e (1, σ z);
+                  have ν := fun z => (√(G (ξ z)))⁻¹ • ξ z;
+                  have χ := fun w => w.1 • ν w.2;
+                  have T := I ×ˢ K;
+                  have M := (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ (ℝ × Z))).restrict (χ '' T);
+                  ∀ (μ : MeasureTheory.Measure Z),
+                    μ.IsAddHaarMeasure →
+                      ∀ (B ε : ℝ) (A : ℕ),
+                        0 < B →
+                          0 < ε →
+                            0 < A →
+                              have β := (↑A)⁻¹;
+                              (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                  homogeneousCoefficientNorm (QuadraticMap.comp Q ↑↑e) = 1 →
+                                    ∀ (t : ℝ),
+                                      0 < t → t < ε → μ {z | z ∈ K ∧ |Q (ν z)| ≤ t} ≤ ENNReal.ofReal (B * t ^ β)) →
+                                ∃ m,
+                                  0 < m ∧
+                                    (∀ r ∈ I, m ≤ r ^ 2) ∧
+                                      0 < m * ε ∧
+                                        ∀ (η : MeasureTheory.Measure (ℝ × Z)),
+                                          η.IsAddHaarMeasure →
+                                            ∃ C₀ b,
+                                              0 < C₀ ∧
+                                                0 < b ∧
+                                                  M ≤ ↑b • MeasureTheory.Measure.map χ (η.restrict T) ∧
+                                                    ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                                      homogeneousCoefficientNorm (QuadraticMap.comp Q ↑↑e) = 1 →
+                                                        ∀ (t : ℝ),
+                                                          0 < t →
+                                                            t < m * ε →
+                                                              η {w | w ∈ T ∧ |Q (χ w)| ≤ t} ≤
+                                                                  ENNReal.ofReal (C₀ * t ^ β) ∧
+                                                                M {ζ | |Q ζ| ≤ t} ≤ ENNReal.ofReal (↑b * C₀ * t ^ β)
+'CriticalEmbedding.NewBatch01.mixedStress_gram_radial_model_and_image_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_mixedStress_radial_model_and_image_sublevel_host : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} {P : Type u_4}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S]
+  [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W] [inst_8 : NormedAddCommGroup P]
+  [inst_9 : NormedSpace ℝ P] [inst_10 : FiniteDimensional ℝ P] {r : ℕ},
+  4 ≤ r →
+    ∀ (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W),
+      Function.Surjective ⇑C →
+        Module.finrank ℝ S = Module.finrank ℝ W + Module.finrank ℝ V →
+          ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (G : QuadraticForm ℝ (StrongDual ℝ V)),
+            QuadraticMap.PosDef G →
+              Module.finrank ℝ ↥(↑(Phase1.mixedStressPencil j C (e (1, 0)))).ker = r →
+                Function.Surjective
+                    ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock ((mixedStressRieszPencil j C) (e (1, 0))) ∘SL
+                        mixedStressRieszPencil j C) →
+                  ∃ d U,
+                    IsOpen U ∧
+                      0 ∈ U ∧
+                        Module.finrank ℝ (Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) + 5 =
+                            Module.finrank ℝ V ∧
+                          0 ∈ closure {p | Module.finrank ℝ ↥(↑(Phase1.mixedStressPencil j C (e (1, p)))).ker = 2} ∧
+                            ∀ x ∈ U,
+                              Module.finrank ℝ ↥(↑(Phase1.mixedStressPencil j C (e (1, x)))).ker = 2 →
+                                ∃ H Ψ z δ s N c,
+                                  0 < δ ∧
+                                    z ∈ H.source ∧
+                                      ↑(↑H z) = x ∧
+                                        IsCompact (Metric.closedBall z δ) ∧
+                                          Metric.closedBall z δ ⊆ H.source ∧
+                                            (∀ w ∈ Metric.closedBall z δ, ↑(↑H w) ∈ U) ∧
+                                              (∀ u ∈ H.source,
+                                                  AnalyticAt ℝ (fun w => ↑(↑H w)) u ∧
+                                                    AnalyticAt ℝ Ψ ↑(↑H u) ∧
+                                                      (Ψ ∘ fun w => ↑(↑H w)) =ᶠ[nhds u] id ∧
+                                                        fderiv ℝ Ψ ↑(↑H u) ∘SL fderiv ℝ (fun w => ↑(↑H w)) u =
+                                                            ContinuousLinearMap.id ℝ
+                                                              (Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                                                                (Fin d → ℝ)) ∧
+                                                          Function.Injective ⇑(fderiv ℝ (fun w => ↑(↑H w)) u)) ∧
+                                                0 < c ∧
+                                                  (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                                      homogeneousCoefficientNorm (QuadraticMap.comp Q ↑↑e) = 1 →
+                                                        ∀ w ∈ Metric.closedBall z δ,
+                                                          ∃ j_1 ∈ s,
+                                                            j_1.1 ≤ N ∧
+                                                              c <
+                                                                |(iteratedFDeriv ℝ j_1.1 (fun v => Q (e (1, ↑(↑H v))))
+                                                                      w)
+                                                                    fun x => j_1.2|) ∧
+                                                    have σ := fun w => ↑(↑H w);
+                                                    have ξ := fun w => e (1, σ w);
+                                                    have ν := fun w => (√(G (ξ w)))⁻¹ • ξ w;
+                                                    have π := fun ζ => (e.symm ζ).1⁻¹ • (e.symm ζ).2;
+                                                    have Ω := Ψ ∘ π;
+                                                    (∀
+                                                        (w :
+                                                          Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                                                            (Fin d → ℝ)),
+                                                        π (ν w) = σ w) ∧
+                                                      (∀ u ∈ H.source,
+                                                          AnalyticAt ℝ ν u ∧
+                                                            AnalyticAt ℝ Ω (ν u) ∧
+                                                              Ω ∘ ν =ᶠ[nhds u] id ∧
+                                                                fderiv ℝ Ω (ν u) ∘SL fderiv ℝ ν u =
+                                                                    ContinuousLinearMap.id ℝ
+                                                                      (Coefficients.Continuation.RectPivotData (r - 2) 2
+                                                                          2 ×
+                                                                        (Fin d → ℝ)) ∧
+                                                                  Function.Injective ⇑(fderiv ℝ ν u) ∧
+                                                                    0 < G (ξ u) ∧
+                                                                      G (ν u) = 1 ∧
+                                                                        (↑(Phase1.mixedStressPencil j C (ν u))).ker =
+                                                                            (↑(Phase1.mixedStressPencil j C
+                                                                                  (ξ u))).ker ∧
+                                                                          ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                                                            Q (ν u) = (G (ξ u))⁻¹ * Q (ξ u)) ∧
+                                                        ∀
+                                                          (μ :
+                                                            MeasureTheory.Measure
+                                                              (Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                                                                (Fin d → ℝ))),
+                                                          μ.IsAddHaarMeasure →
+                                                            ∃ C₀ ε A,
+                                                              0 < C₀ ∧
+                                                                0 < ε ∧
+                                                                  0 < A ∧
+                                                                    (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                                                        homogeneousCoefficientNorm
+                                                                              (QuadraticMap.comp Q ↑↑e) =
+                                                                            1 →
+                                                                          ∀ (t : ℝ),
+                                                                            0 < t →
+                                                                              t < ε →
+                                                                                μ
+                                                                                    {w |
+                                                                                      w ∈ Metric.closedBall z δ ∧
+                                                                                        |Q (e (1, ↑(↑H w)))| ≤ t} ≤
+                                                                                  ENNReal.ofReal (C₀ * t ^ (↑A)⁻¹)) ∧
+                                                                      have β := (↑A)⁻¹;
+                                                                      ∃ mAng,
+                                                                        0 < mAng ∧
+                                                                          (∀ w ∈ Metric.closedBall z δ,
+                                                                              mAng ≤ (G (ξ w))⁻¹) ∧
+                                                                            0 < C₀ * mAng ^ (-β) ∧
+                                                                              0 < mAng * ε ∧
+                                                                                (∀
+                                                                                    (Q :
+                                                                                      QuadraticForm ℝ (StrongDual ℝ V)),
+                                                                                    homogeneousCoefficientNorm
+                                                                                          (QuadraticMap.comp Q ↑↑e) =
+                                                                                        1 →
+                                                                                      ∀ (t : ℝ),
+                                                                                        0 < t →
+                                                                                          t < mAng * ε →
+                                                                                            μ
+                                                                                                {w |
+                                                                                                  w ∈
+                                                                                                      Metric.closedBall
+                                                                                                        z δ ∧
+                                                                                                    |Q (ν w)| ≤ t} ≤
+                                                                                              ENNReal.ofReal
+                                                                                                (C₀ * mAng ^ (-β) *
+                                                                                                  t ^ β)) ∧
+                                                                                  ∀ (I : Set ℝ),
+                                                                                    IsCompact I →
+                                                                                      I ⊆ Set.Ioi 0 →
+                                                                                        have χ := fun w => w.1 • ν w.2;
+                                                                                        have T :=
+                                                                                          I ×ˢ Metric.closedBall z δ;
+                                                                                        have M :=
+                                                                                          (MeasureTheory.Measure.hausdorffMeasure
+                                                                                                ↑(Module.finrank ℝ
+                                                                                                    (ℝ ×
+                                                                                                      Coefficients.Continuation.RectPivotData
+                                                                                                          (r - 2) 2 2 ×
+                                                                                                        (Fin d →
+                                                                                                          ℝ)))).restrict
+                                                                                            (χ '' T);
+                                                                                        ∃ mRad,
+                                                                                          0 < mRad ∧
+                                                                                            (∀ ρ ∈ I, mRad ≤ ρ ^ 2) ∧
+                                                                                              0 < mRad * (mAng * ε) ∧
+                                                                                                ∀
+                                                                                                  (η :
+                                                                                                    MeasureTheory.Measure
+                                                                                                      (ℝ ×
+                                                                                                        Coefficients.Continuation.RectPivotData
+                                                                                                            (r - 2) 2
+                                                                                                            2 ×
+                                                                                                          (Fin d → ℝ))),
+                                                                                                  η.IsAddHaarMeasure →
+                                                                                                    ∃ B b,
+                                                                                                      0 < B ∧
+                                                                                                        0 < b ∧
+                                                                                                          M ≤
+                                                                                                              ↑b •
+                                                                                                                MeasureTheory.Measure.map
+                                                                                                                  χ
+                                                                                                                  (η.restrict
+                                                                                                                    T) ∧
+                                                                                                            ∀
+                                                                                                              (Q :
+                                                                                                                QuadraticForm
+                                                                                                                  ℝ
+                                                                                                                  (StrongDual
+                                                                                                                    ℝ
+                                                                                                                    V)),
+                                                                                                              homogeneousCoefficientNorm
+                                                                                                                    (QuadraticMap.comp
+                                                                                                                      Q
+                                                                                                                      ↑↑e) =
+                                                                                                                  1 →
+                                                                                                                ∀
+                                                                                                                  (t :
+                                                                                                                    ℝ),
+                                                                                                                  0 <
+                                                                                                                      t →
+                                                                                                                    t <
+                                                                                                                        mRad *
+                                                                                                                          (mAng *
+                                                                                                                            ε) →
+                                                                                                                      η
+                                                                                                                            {w |
+                                                                                                                              w ∈
+                                                                                                                                  T ∧
+                                                                                                                                |Q
+                                                                                                                                      (χ
+                                                                                                                                        w)| ≤
+                                                                                                                                  t} ≤
+                                                                                                                          ENNReal.ofReal
+                                                                                                                            (B *
+                                                                                                                              t ^
+                                                                                                                                β) ∧
+                                                                                                                        M
+                                                                                                                            {ζ |
+                                                                                                                              |Q
+                                                                                                                                    ζ| ≤
+                                                                                                                                t} ≤
+                                                                                                                          ENNReal.ofReal
+                                                                                                                            (↑b *
+                                                                                                                                B *
+                                                                                                                              t ^
+                                                                                                                                β)
+'CriticalEmbedding.NewBatch01.exists_mixedStress_radial_model_and_image_sublevel_host' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

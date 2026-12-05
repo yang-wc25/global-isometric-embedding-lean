@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch01.RadialSublevel.Gram
+open CriticalEmbedding.NewBatch01
+#check @mixedStress_gram_radial_model_and_image_sublevel_bound
+#print axioms mixedStress_gram_radial_model_and_image_sublevel_bound

@@ -1,0 +1,12 @@
+import CriticalEmbedding.NewBatch01.RadialSublevel.All
+
+set_option pp.deepTerms true
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @mixedStress_gram_radial_model_and_image_sublevel_bound
+#print axioms mixedStress_gram_radial_model_and_image_sublevel_bound
+#check @exists_mixedStress_radial_model_and_image_sublevel_host
+#print axioms exists_mixedStress_radial_model_and_image_sublevel_host
+
+end CriticalEmbedding.NewBatch01

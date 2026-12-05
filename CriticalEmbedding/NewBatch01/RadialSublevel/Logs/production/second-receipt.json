@@ -1,0 +1,38 @@
+[
+  {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialSublevel/Gram.lean",
+    "sha256": "63d447100501eb149530988ae39af8edd3036144e4e6d7b8dbd67829870a8546",
+    "git_blob": "ea40caa394e24e05ba396b400c287c239cec352f",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/radial-bound-oleans/CriticalEmbedding/NewBatch01/RadialSublevel/Gram.olean",
+      "CriticalEmbedding/NewBatch01/RadialSublevel/Gram.lean"
+    ],
+    "start_utc": "2026-12-05T21:17:37.698426+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "second-Gram.log",
+    "source_unchanged": true,
+    "radial_measure_object_sha256": "000a94adfbb59cc6c5e7802437e17f1231f554e90b2f7bd4e0d4f2b48111b5ec"
+  },
+  {
+    "source": "/workspace/scratch/bba1b095a077/reuse_notes/AuditRadialBound.lean",
+    "sha256": "20ccdb3394007c5db940f480178a1e62c8bfd364d6bbdbbb833da72861bef678",
+    "git_blob": "edce59e77a6a42fb928016885cd436716494d84c",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "AuditRadialBound.lean"
+    ],
+    "start_utc": "2026-12-05T21:17:41.569169+00:00",
+    "exit": 0,
+    "log_sha256": "e6af03a6f17dd3ffe264ea68cc43e5dc4dd51a6ad396c1501c90220e5532166b",
+    "log": "second-AuditRadialBound.log",
+    "source_unchanged": true,
+    "radial_measure_object_sha256": "000a94adfbb59cc6c5e7802437e17f1231f554e90b2f7bd4e0d4f2b48111b5ec"
+  }
+]

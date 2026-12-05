@@ -1,0 +1,53 @@
+{
+  "start_utc": "2026-12-05T21:45:19.519771+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "RadialSublevel/MixedStress": "149a65184f21181898d518a7eadf1ddabbaf6cd1e936c75e8817beed6e1a9164"
+  },
+  "fresh_sources": [
+    "RadialSublevel/MixedStress"
+  ],
+  "independent_graph_sha256": "9178cb80eeba6090ac7918b663af20c3cdaa3e8508534b742499fb09f083d0a0",
+  "project_source_count": 97,
+  "prerequisite_object_count": 96,
+  "query_sha256": "4a5aaa3f588dbcf030c526d46d65b5a539a2a21b3881af9277ad5c34f53260d8",
+  "entries": [
+    {
+      "source": "RadialSublevel/MixedStress",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/radial-mixed-tlfbte9e/CriticalEmbedding/NewBatch01/RadialSublevel/MixedStress.olean",
+        "CriticalEmbedding/NewBatch01/RadialSublevel/MixedStress.lean"
+      ],
+      "start_utc": "2026-12-05T21:45:19.554698+00:00",
+      "finish_utc": "2026-12-05T21:45:26.346339+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/radial-mixed-tlfbte9e/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T21:45:26.346708+00:00",
+      "finish_utc": "2026-12-05T21:45:28.800617+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e6e1a1a5351f25b1f3273adad47b8a85121a7ceac20c446a51ba3821b12e8d58"
+    }
+  ],
+  "axioms": {
+    "exists_mixedStress_radial_model_and_image_sublevel_host": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T21:45:28.801322+00:00"
+}

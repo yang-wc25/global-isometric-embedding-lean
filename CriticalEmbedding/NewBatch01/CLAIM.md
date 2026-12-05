@@ -225,3 +225,21 @@ A preflight head change triggered a full delta review before the one
 successful CAS. The next ReferenceImmersion scope is the single AH26
 same-family restriction already registered in7445443473. Its three actual
 canonical gates are complete; all subsequent radial production is excluded.
+
+ReferenceImmersion is published as8a4c0b1a1d7ecdc28aa4786ee68487f88543194b,
+parent/expected925ca9762631c14ca6eb936233e78ce8e28c92b0, force=false,
+with32 full readbacks and exact tree preservation (Issue7446269960).
+One original ref-update call returned GitHub UNKNOWN; independent reads
+and commit comparison established that its old-parent commit was not on
+main. The42 B09 and34 CompactParametrix intervening blobs were fully
+synchronized with zero8-input/payload overlap before a fresh-parent
+commit and successful second update. This failure is retained, not
+reported as a single uninterrupted successful publication.
+
+The next RadialSublevel scope comprises AH24 and AH27 only, two sources
+and two names, with their combined86-input canonical gates complete.
+AH30 MovingPencil was independently graphed and registered as7446197027
+before its Family.lean existed. The original proof direct agent implements
+the centrally anchored full angular family; original physical geometric
+rows, high-angle normal surjections and signed openings remain upstream.
+No AH30 or later family source is included in this two-name release.

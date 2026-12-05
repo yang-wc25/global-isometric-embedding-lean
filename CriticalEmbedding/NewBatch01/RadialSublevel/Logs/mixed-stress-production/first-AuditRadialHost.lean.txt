@@ -1,0 +1,3 @@
+import CriticalEmbedding.NewBatch01.RadialSublevel.MixedStress
+#check @CriticalEmbedding.NewBatch01.exists_mixedStress_radial_model_and_image_sublevel_host
+#print axioms CriticalEmbedding.NewBatch01.exists_mixedStress_radial_model_and_image_sublevel_host
