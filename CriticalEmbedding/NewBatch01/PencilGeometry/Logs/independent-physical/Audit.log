@@ -1,0 +1,96 @@
+@exists_immersed_homogeneous_pencil_host_estimates : ∀ {X : Type u_1} {P : Type u_2} {V : Type u_3} {W : Type u_4}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup P] [inst_3 : NormedSpace ℝ P]
+  [inst_4 : FiniteDimensional ℝ P] [inst_5 : NormedAddCommGroup V] [inst_6 : NormedSpace ℝ V]
+  [inst_7 : FiniteDimensional ℝ V] [inst_8 : NormedAddCommGroup W] [inst_9 : InnerProductSpace ℝ W]
+  [FiniteDimensional ℝ W] {r : ℕ},
+  4 ≤ r →
+    ∀ (L : X →L[ℝ] V →L[ℝ] W) (e : (ℝ × P) ≃L[ℝ] X),
+      Module.finrank ℝ V = Module.finrank ℝ W →
+        Module.finrank ℝ ↥(↑(L (e (1, 0)))).ker = r →
+          Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock (L (e (1, 0))) ∘SL L) →
+            ∃ d U,
+              IsOpen U ∧
+                0 ∈ U ∧
+                  Module.finrank ℝ
+                          (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) +
+                        5 =
+                      Module.finrank ℝ X ∧
+                    0 ∈ closure {p | Module.finrank ℝ ↥(↑(L (e (1, p)))).ker = 2} ∧
+                      ∀ x ∈ U,
+                        Module.finrank ℝ ↥(↑(L (e (1, x)))).ker = 2 →
+                          ∃ H Ψ z δ s N c,
+                            0 < δ ∧
+                              z ∈ H.source ∧
+                                ↑(↑H z) = x ∧
+                                  IsCompact (Metric.closedBall z δ) ∧
+                                    Metric.closedBall z δ ⊆ H.source ∧
+                                      (∀ w ∈ Metric.closedBall z δ, ↑(↑H w) ∈ U) ∧
+                                        (∀ u ∈ H.source,
+                                            AnalyticAt ℝ (fun w => ↑⋯) u ∧ AnalyticAt ℝ Ψ ↑⋯ ∧ ⋯ =ᶠ[⋯] ⋯ ∧ ⋯ ∧ ⋯) ∧
+                                          0 < c ∧
+                                            (∀ (Q : QuadraticForm ℝ X),
+                                                homogeneousCoefficientNorm ⋯ = 1 →
+                                                  ∀
+                                                    (w :
+                                                      CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2)
+                                                          2 2 ×
+                                                        (Fin d → ℝ)),
+                                                    ⋯ → ⋯) ∧
+                                              ∀
+                                                (μ :
+                                                  MeasureTheory.Measure
+                                                    (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2
+                                                        2 ×
+                                                      (Fin d → ℝ))),
+                                                μ.IsAddHaarMeasure → ∃ C₀ ε, ⋯
+'CriticalEmbedding.NewBatch01.exists_immersed_homogeneous_pencil_host_estimates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_immersed_physical_mixed_stress_host_estimates : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} {P : Type u_4}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S]
+  [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W] [inst_8 : NormedAddCommGroup P]
+  [inst_9 : NormedSpace ℝ P] [inst_10 : FiniteDimensional ℝ P] {r : ℕ},
+  4 ≤ r →
+    ∀ (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W),
+      Function.Surjective ⇑C →
+        Module.finrank ℝ S = Module.finrank ℝ W + Module.finrank ℝ V →
+          ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V),
+            Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, 0)))).ker = r →
+              Function.Surjective
+                  ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock ((mixedStressRieszPencil j C) (e (1, 0))) ∘SL
+                      mixedStressRieszPencil j C) →
+                ∃ d U,
+                  IsOpen U ∧
+                    0 ∈ U ∧
+                      Module.finrank ℝ
+                              (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) +
+                            5 =
+                          Module.finrank ℝ V ∧
+                        0 ∈
+                            closure
+                              {p |
+                                Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, p)))).ker =
+                                  2} ∧
+                          ∀ x ∈ U,
+                            Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, x)))).ker = 2 →
+                              ∃ H Ψ z δ s N c,
+                                0 < δ ∧
+                                  z ∈ H.source ∧
+                                    ↑(↑H z) = x ∧
+                                      IsCompact (Metric.closedBall z δ) ∧
+                                        Metric.closedBall z δ ⊆ H.source ∧
+                                          (∀ w ∈ Metric.closedBall z δ, ↑(↑H w) ∈ U) ∧
+                                            (∀ u ∈ ⋯.source, AnalyticAt ℝ ⋯ u ∧ ⋯ ∧ ⋯) ∧
+                                              0 < c ∧
+                                                (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)), ⋯ → ⋯) ∧
+                                                  ∀
+                                                    (μ :
+                                                      MeasureTheory.Measure
+                                                        (CriticalEmbedding.Coefficients.Continuation.RectPivotData
+                                                            (r - 2) 2 2 ×
+                                                          (Fin d → ℝ))),
+                                                    ⋯ → ⋯
+'CriticalEmbedding.NewBatch01.exists_immersed_physical_mixed_stress_host_estimates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

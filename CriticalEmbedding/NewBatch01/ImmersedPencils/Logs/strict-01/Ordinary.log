@@ -1,0 +1,5 @@
+CriticalEmbedding/NewBatch01/ImmersedPencils/Ordinary.lean:100:12: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  Eventually.mono (heq w hw) fun t ht' => congrArg Ψ ht'
+has type
+  (𝓝 w).1 {x | (fun x => Ψ ↑(↑e x) = Ψ ↑(↑G x)) x}
+which does not have the necessary form.

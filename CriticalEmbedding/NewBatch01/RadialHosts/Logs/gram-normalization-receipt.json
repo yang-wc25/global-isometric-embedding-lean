@@ -1,0 +1,37 @@
+{
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.exists_physical_mixed_stress_gram_unit_host": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch01.mixedStress_gram_sublevel_on_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch01.mixedStress_gram_unit_readings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "files_sha256": {
+    "CriticalEmbedding/NewBatch01/RadialHosts/Logs/GramNormalizationQueries.lean": "f36e0bf615c07dc7e491607c9429cca55c23e478f36fcb857977a56519739d06",
+    "CriticalEmbedding/NewBatch01/RadialHosts/Logs/gram-normalization-3-axioms.log": "ead219e44cfbbe7866bfe925771f5839776e63c15f5dd8eeb4ab1818573f3f79",
+    "CriticalEmbedding/NewBatch01/RadialHosts/Logs/gram-normalization-strict.log": "89eb9d51bbf99c0d8d4d6c64f3270b762ea1429c5dec65eb6cb5506c912d48bc"
+  },
+  "output_objects": [
+    {
+      "file": "CriticalEmbedding/NewBatch01/RadialHosts/GramNormalization.olean",
+      "sha256": "4435e1bb3df42eaf0b65212fd63e975641967d92932cbbf6be04ff09db407a43"
+    }
+  ],
+  "queries_exit": 0,
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch01/HostRefinements/MixedStressSublevel.lean": "b2addfbd6d2a1aeb5fd10ab77ee03b99d411f087061ed35f7b38044a09f7b907",
+    "CriticalEmbedding/NewBatch01/RadialHosts/GramNormalization.lean": "aaf4e745bc2e0bac328b0e094aac1f3f0d77d39f9901fbf02f425d4d2dc39348"
+  },
+  "strict_exit": 0,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

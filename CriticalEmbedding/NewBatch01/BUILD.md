@@ -51,3 +51,11 @@ strict canonical queries all exited 0, with all 66 recorded inputs unchanged.
 The eight-declaration successor has separate evidence in
 [HostRefinements/BUILD.md](HostRefinements/BUILD.md). Later radial and immersed
 pencil work is excluded from that successor's aggregate imports and gates.
+
+The HostRefinements packet was published as
+`f4314ecd4a9bc2d461dcf3fb2d6040f71d27ec9a` with complete 48-file readback.
+Its explicit 2933-job build, default 2608-job build and fresh eight-name strict
+queries all exited 0 with 68 unchanged inputs. The next four-source,
+seven-name aggregate has its own evidence in
+[PencilGeometry/BUILD.md](PencilGeometry/BUILD.md). Later UnitImmersion and
+UnitMeasure work is not included in those seven names.

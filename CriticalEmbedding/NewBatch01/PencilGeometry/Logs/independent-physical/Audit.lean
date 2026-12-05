@@ -1,0 +1,7 @@
+import CriticalEmbedding.NewBatch01.ImmersedPencils.Projective
+import CriticalEmbedding.NewBatch01.ImmersedPencils.MixedStress
+open CriticalEmbedding.NewBatch01
+#check @exists_immersed_homogeneous_pencil_host_estimates
+#print axioms exists_immersed_homogeneous_pencil_host_estimates
+#check @exists_immersed_physical_mixed_stress_host_estimates
+#print axioms exists_immersed_physical_mixed_stress_host_estimates

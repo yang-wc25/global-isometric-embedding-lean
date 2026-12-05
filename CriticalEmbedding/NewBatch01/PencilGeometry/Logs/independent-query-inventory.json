@@ -1,0 +1,36 @@
+{
+  "source_count": 4,
+  "declaration_count": 7,
+  "production_source_exports": {
+    "CriticalEmbedding/NewBatch01/RadialHosts/GramNormalization.lean": {
+      "sha256": "aaf4e745bc2e0bac328b0e094aac1f3f0d77d39f9901fbf02f425d4d2dc39348",
+      "declarations": [
+        "mixedStress_gram_unit_readings",
+        "mixedStress_gram_sublevel_on_guard",
+        "exists_physical_mixed_stress_gram_unit_host"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/ImmersedPencils/Ordinary.lean": {
+      "sha256": "fa0d75cef0519146f9d45716906e71ed31d71bd9a6004a6ff2047dd5380fce9a",
+      "declarations": [
+        "exists_immersed_square_pencil_hosts",
+        "exists_immersed_square_pencil_host_estimates"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/ImmersedPencils/Projective.lean": {
+      "sha256": "73e1d7cefd1e563cd95ace9a13e32d65368d7db03e33dfc50463a4b33b889fc7",
+      "declarations": [
+        "exists_immersed_homogeneous_pencil_host_estimates"
+      ]
+    },
+    "CriticalEmbedding/NewBatch01/ImmersedPencils/MixedStress.lean": {
+      "sha256": "61539b32cdbed477c3994ec910851dace4bc2188e658bd042bab0c4dcf31ce82",
+      "declarations": [
+        "exists_immersed_physical_mixed_stress_host_estimates"
+      ]
+    }
+  },
+  "public_manifest_sha256": "b04b92c27bf8a061b8c89523f7516208feace31849ebf58076559abd3d3dc08b",
+  "all_sha256": "5ddd44ac3979bf863037af0ba07fcf73776dba0220aa2de62e36297a83d9f5cc",
+  "checks_sha256": "eea0fd9ca9e0d3a724571ae282c4d02008db8e96d7fc5dc06e8f2437716fbd80"
+}

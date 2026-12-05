@@ -1,0 +1,18 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding",
+  "revision": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "path": "papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex",
+  "remote_git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "exact_local_copy": "/workspace/scratch/bba1b095a077/intake/source_60a95780.tex",
+  "local_git_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+  "local_sha256": "5628475f86e370b2c97c7cdd2b24f5ce35daac42433121f783273d5c389f538b",
+  "bytes": 262476,
+  "old_working_copy_extra_final_newline_only": true,
+  "reviewed_passages": [
+    1586,
+    1592,
+    1594,
+    1596
+  ],
+  "is_lean_proof": false
+}

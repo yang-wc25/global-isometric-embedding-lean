@@ -1,0 +1,8 @@
+import CriticalEmbedding.NewBatch01.RadialHosts.GramNormalization
+
+#check @CriticalEmbedding.NewBatch01.mixedStress_gram_unit_readings
+#print axioms CriticalEmbedding.NewBatch01.mixedStress_gram_unit_readings
+#check @CriticalEmbedding.NewBatch01.mixedStress_gram_sublevel_on_guard
+#print axioms CriticalEmbedding.NewBatch01.mixedStress_gram_sublevel_on_guard
+#check @CriticalEmbedding.NewBatch01.exists_physical_mixed_stress_gram_unit_host
+#print axioms CriticalEmbedding.NewBatch01.exists_physical_mixed_stress_gram_unit_host

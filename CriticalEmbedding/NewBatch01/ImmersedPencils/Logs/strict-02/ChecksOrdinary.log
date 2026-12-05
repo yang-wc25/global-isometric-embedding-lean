@@ -1,0 +1,81 @@
+@exists_immersed_square_pencil_hosts : ∀ {V : Type u_1} {W : Type u_2} {X : Type u_3} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [inst_6 : NormedAddCommGroup X] [inst_7 : NormedSpace ℝ X]
+  [FiniteDimensional ℝ X] {r : ℕ},
+  4 ≤ r →
+    ∀ (B : V →L[ℝ] W),
+      Module.finrank ℝ V = Module.finrank ℝ W →
+        Module.finrank ℝ ↥(↑B).ker = r →
+          ∀ (D : X →L[ℝ] V →L[ℝ] W),
+            Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) →
+              ∃ d U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    Module.finrank ℝ (Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) + 4 =
+                        Module.finrank ℝ X ∧
+                      0 ∈ closure {y | Module.finrank ℝ ↥(↑(B + D y)).ker = 2} ∧
+                        ∀ x ∈ U,
+                          Module.finrank ℝ ↥(↑(B + D x)).ker = 2 →
+                            ∃ e Ψ,
+                              ∃ z ∈ e.source,
+                                ↑(↑e z) = x ∧
+                                  (∀ u ∈ e.source,
+                                      AnalyticAt ℝ (fun w => ↑(↑e w)) u ∧
+                                        AnalyticAt ℝ Ψ ↑(↑e u) ∧
+                                          (Ψ ∘ fun w => ↑(↑e w)) =ᶠ[nhds u] id ∧
+                                            fderiv ℝ Ψ ↑(↑e u) ∘SL fderiv ℝ (fun w => ↑(↑e w)) u =
+                                                ContinuousLinearMap.id ℝ
+                                                  (Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) ∧
+                                              Function.Injective ⇑(fderiv ℝ (fun w => ↑(↑e w)) u)) ∧
+                                    ∀ (Q : QuadraticForm ℝ (ℝ × X)),
+                                      Q ≠ 0 → ∀ u ∈ e.source, ↑(↑e u) ∈ U → ¬(fun w => Q (1, ↑(↑e w))) =ᶠ[nhds u] 0
+'CriticalEmbedding.NewBatch01.exists_immersed_square_pencil_hosts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_immersed_square_pencil_host_estimates : ∀ {V : Type u_1} {W : Type u_2} {X : Type u_3}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+  [inst_6 : NormedAddCommGroup X] [inst_7 : NormedSpace ℝ X] [inst_8 : FiniteDimensional ℝ X] {r : ℕ},
+  4 ≤ r →
+    ∀ (B : V →L[ℝ] W),
+      Module.finrank ℝ V = Module.finrank ℝ W →
+        Module.finrank ℝ ↥(↑B).ker = r →
+          ∀ (D : X →L[ℝ] V →L[ℝ] W),
+            Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) →
+              ∃ d U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    Module.finrank ℝ (Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) + 4 =
+                        Module.finrank ℝ X ∧
+                      0 ∈ closure {y | Module.finrank ℝ ↥(↑(B + D y)).ker = 2} ∧
+                        ∀ x ∈ U,
+                          Module.finrank ℝ ↥(↑(B + D x)).ker = 2 →
+                            ∃ e Ψ z δ s N c,
+                              0 < δ ∧
+                                z ∈ e.source ∧
+                                  ↑(↑e z) = x ∧
+                                    IsCompact (Metric.closedBall z δ) ∧
+                                      Metric.closedBall z δ ⊆ e.source ∧
+                                        (∀ w ∈ Metric.closedBall z δ, ↑(↑e w) ∈ U) ∧
+                                          (∀ u ∈ e.source,
+                                              AnalyticAt ℝ (fun w => ↑(↑e w)) u ∧
+                                                AnalyticAt ℝ Ψ ↑(↑e u) ∧
+                                                  (Ψ ∘ fun w => ↑⋯) =ᶠ[nhds u] id ∧
+                                                    fderiv ℝ Ψ ⋯ ∘SL fderiv ℝ ⋯ u =
+                                                        ContinuousLinearMap.id ℝ
+                                                          (Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                                                            (Fin d → ℝ)) ∧
+                                                      Function.Injective ⇑(fderiv ℝ ⋯ u)) ∧
+                                            0 < c ∧
+                                              (∀ (Q : QuadraticForm ℝ (ℝ × X)),
+                                                  homogeneousCoefficientNorm Q = 1 →
+                                                    ∀ w ∈ Metric.closedBall z δ, ∃ j ∈ s, ⋯ ∧ ⋯) ∧
+                                                ∀
+                                                  (μ :
+                                                    MeasureTheory.Measure
+                                                      (Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                                                        (Fin d → ℝ))),
+                                                  μ.IsAddHaarMeasure → ∃ C ε A, 0 < C ∧ 0 < ε ∧ ⋯
+'CriticalEmbedding.NewBatch01.exists_immersed_square_pencil_host_estimates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

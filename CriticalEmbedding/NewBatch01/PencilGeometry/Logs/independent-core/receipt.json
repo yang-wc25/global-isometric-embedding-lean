@@ -1,0 +1,87 @@
+{
+  "start_utc": "2026-12-05T19:10:50.064472+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "RadialHosts/GramNormalization": "aaf4e745bc2e0bac328b0e094aac1f3f0d77d39f9901fbf02f425d4d2dc39348",
+    "ImmersedPencils/Ordinary": "fa0d75cef0519146f9d45716906e71ed31d71bd9a6004a6ff2047dd5380fce9a"
+  },
+  "fresh_sources": [
+    "RadialHosts/GramNormalization",
+    "ImmersedPencils/Ordinary"
+  ],
+  "query_sha256": "ef422ade513acb5cd4f798c5f8157814765a76ce0ab0c8330da8d93783f4d6ac",
+  "entries": [
+    {
+      "source": "RadialHosts/GramNormalization",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/pencil-radial-fetg5m1o/CriticalEmbedding/NewBatch01/RadialHosts/GramNormalization.olean",
+        "CriticalEmbedding/NewBatch01/RadialHosts/GramNormalization.lean"
+      ],
+      "start_utc": "2026-12-05T19:10:50.098832+00:00",
+      "finish_utc": "2026-12-05T19:10:56.078225+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "ImmersedPencils/Ordinary",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/pencil-radial-fetg5m1o/CriticalEmbedding/NewBatch01/ImmersedPencils/Ordinary.olean",
+        "CriticalEmbedding/NewBatch01/ImmersedPencils/Ordinary.lean"
+      ],
+      "start_utc": "2026-12-05T19:10:56.078613+00:00",
+      "finish_utc": "2026-12-05T19:11:01.617453+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/pencil-radial-fetg5m1o/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T19:11:01.617710+00:00",
+      "finish_utc": "2026-12-05T19:11:03.742258+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "145244711c81768cf562c0fb891a36985dae892bfc61d4c6475cc0598a225bdc"
+    }
+  ],
+  "axioms": {
+    "mixedStress_gram_unit_readings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mixedStress_gram_sublevel_on_guard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_physical_mixed_stress_gram_unit_host": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_immersed_square_pencil_hosts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_immersed_square_pencil_host_estimates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T19:11:03.742879+00:00"
+}

@@ -65,3 +65,27 @@ The latest complementary-claim review covers all 279 comments through
 7443426286, and published main changes through
 `44cbd33f690da29e857d2129bd506921b178a64b` have been synchronized by exact Git
 blob identity without altering another owner's remote path or a shared control.
+
+The fourth packet was published as `f4314ecd4a9bc2d461dcf3fb2d6040f71d27ec9a`,
+parent/expected SHA `cbe58c89cdbd7a95fc9e9820a1951bf76a8c25e6`, with
+`force=false`. Its 48 changed files matched the complete immutable content
+and Git blobs, including the full compare/tree allowlist. The receipt is
+`Logs/publication-f4314ecd.json`; Issue comment 7443551323 records the result.
+
+The next verification aggregate, `PencilGeometry/`, comprises the already
+registered AH11/12/13 sources: four production files and seven names. Their
+mathematical source hashes are frozen after author strict compilation and
+their canonical aggregate is separate. Later `UnitImmersion/` AH14 (comment
+7443650483) and `UnitMeasure/` AH15 (comment 7443872983) are excluded. The last
+complementary-claim review covers all 309 comments through 7443833061 and
+main `bab014fc980a6f2af239e6cc263ece892078a5d0`; all 245 changed blobs since
+the fourth publication were synchronized exactly and do not intersect this
+aggregate's 75 frozen inputs. Original and B07 producer ownership is retained.
+
+The seven-name aggregate has now completed its actual 2940-job explicit
+build, 2608-job default build and fresh seven-name strict canonical query,
+all exit 0, with 75 unchanged inputs and only the standard Lean axioms.
+Independent fresh-source batches cover all seven names. The later review
+read all 316 comments through 7443935520 and synchronized the 29 new B06
+blobs at `b74fc0943d1597a7ea45ca996b894b68a3b8a6b0`; no frozen input,
+shared control, or owned source was changed by that synchronization.

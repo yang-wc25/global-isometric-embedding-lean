@@ -1,0 +1,64 @@
+{
+  "scope": "PencilGeometry",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialHosts/GramNormalization.lean",
+      "bytes": 11647,
+      "sha256": "aaf4e745bc2e0bac328b0e094aac1f3f0d77d39f9901fbf02f425d4d2dc39348",
+      "git_blob": "829e6633cca5f095cdaca33136151c27775e500c",
+      "declarations": [
+        "mixedStress_gram_unit_readings",
+        "mixedStress_gram_sublevel_on_guard",
+        "exists_physical_mixed_stress_gram_unit_host"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Ordinary.lean",
+      "bytes": 8982,
+      "sha256": "fa0d75cef0519146f9d45716906e71ed31d71bd9a6004a6ff2047dd5380fce9a",
+      "git_blob": "68580f9aba927fc6875097b24dcf284e39c21b07",
+      "declarations": [
+        "exists_immersed_square_pencil_hosts",
+        "exists_immersed_square_pencil_host_estimates"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Projective.lean",
+      "bytes": 5462,
+      "sha256": "73e1d7cefd1e563cd95ace9a13e32d65368d7db03e33dfc50463a4b33b889fc7",
+      "git_blob": "b782e28169628e14b91429be906d3b69a07d42e0",
+      "declarations": [
+        "exists_immersed_homogeneous_pencil_host_estimates"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/MixedStress.lean",
+      "bytes": 5459,
+      "sha256": "61539b32cdbed477c3994ec910851dace4bc2188e658bd042bab0c4dcf31ce82",
+      "git_blob": "2d91966d7da24f381206be4fab73c52b37342730",
+      "declarations": [
+        "exists_immersed_physical_mixed_stress_host_estimates"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/PencilGeometry/All.lean",
+      "bytes": 351,
+      "sha256": "5ddd44ac3979bf863037af0ba07fcf73776dba0220aa2de62e36297a83d9f5cc",
+      "git_blob": "3105ecf38409ca06965df7986c38663b979f3b22",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Checks.lean",
+      "bytes": 872,
+      "sha256": "eea0fd9ca9e0d3a724571ae282c4d02008db8e96d7fc5dc06e8f2437716fbd80",
+      "git_blob": "c96b0a5b2a0761711a442bfbc596336884a864be",
+      "declarations": []
+    }
+  ],
+  "source_count": 4,
+  "declaration_count": 7,
+  "unit_immersion_excluded": true,
+  "main_theorem_proved": false
+}

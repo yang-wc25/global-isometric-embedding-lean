@@ -72,3 +72,26 @@ not reprove a generic compact witness or persistence theorem, and does not
 assume nonzero germs at perturbed material parameters. All later positive
 Gram multiplier and intrinsic Hausdorff comparison consumers remain separate
 from this frozen four-source packet.
+
+## Gram readings and immersed original pencils
+
+AH11 directly applies B07's published PositiveMultiplierSublevel to the
+genuine coefficient sphere and the actual positive Gram multiplier. Its
+source/object intake, including original successful producer receipts, is
+recorded in RadialHosts/Logs/gram-b07-intake.json. It retains the same real
+exponent and explicitly changes only the coefficient and cutoff. The
+nonempty coefficient sphere needed for its uniform floor is produced from
+the supplied nonzero positive Gram form by AH8a normalization.
+
+AH12 does not repeat a Schur or rank-atlas proof. It uses the existing actual
+Schur data, rank/corank identity and localPredicateChart to transport AH9's
+same ambient inverse and estimates to the original pencil target. AH13 uses
+the published radial normal-direction and Riesz kernel identities to keep
+that same data through projective and original mixed-stress specialization.
+Its original-source readback and true producer object hashes are retained in
+ImmersedPencils/Logs/. The full sublevel proof remains B07's producer.
+
+The newly published B07 Hausdorff consumers are reserved as direct inputs to
+the separately registered UnitMeasure scope. They are not silently counted
+as results of this seven-name aggregate. The relevant Hausdorff dimension is
+the complete host-model dimension, not its free-coordinate count.

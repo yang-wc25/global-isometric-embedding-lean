@@ -1,0 +1,10 @@
+import CriticalEmbedding.NewBatch01.ImmersedPencils.Ordinary
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @exists_immersed_square_pencil_hosts
+#print axioms exists_immersed_square_pencil_hosts
+#check @exists_immersed_square_pencil_host_estimates
+#print axioms exists_immersed_square_pencil_host_estimates
+
+end CriticalEmbedding.NewBatch01

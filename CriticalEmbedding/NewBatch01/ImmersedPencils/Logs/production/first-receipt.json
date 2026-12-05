@@ -1,0 +1,57 @@
+[
+  {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Projective.lean",
+    "sha256": "73e1d7cefd1e563cd95ace9a13e32d65368d7db03e33dfc50463a4b33b889fc7",
+    "git_blob": "b782e28169628e14b91429be906d3b69a07d42e0",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/immersed-pencils-oleans/CriticalEmbedding/NewBatch01/ImmersedPencils/Projective.olean",
+      "CriticalEmbedding/NewBatch01/ImmersedPencils/Projective.lean"
+    ],
+    "start_utc": "2026-12-05T19:11:29.515756+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "first-Projective.log",
+    "source_unchanged": true,
+    "ordinary_object_sha256": "71fa857710dd89d58daa900992d4903769dd02df508f53ea13e5c41f52da33b6"
+  },
+  {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/MixedStress.lean",
+    "sha256": "61539b32cdbed477c3994ec910851dace4bc2188e658bd042bab0c4dcf31ce82",
+    "git_blob": "2d91966d7da24f381206be4fab73c52b37342730",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/immersed-pencils-oleans/CriticalEmbedding/NewBatch01/ImmersedPencils/MixedStress.olean",
+      "CriticalEmbedding/NewBatch01/ImmersedPencils/MixedStress.lean"
+    ],
+    "start_utc": "2026-12-05T19:11:36.558456+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "first-MixedStress.log",
+    "source_unchanged": true,
+    "ordinary_object_sha256": "71fa857710dd89d58daa900992d4903769dd02df508f53ea13e5c41f52da33b6"
+  },
+  {
+    "source": "/workspace/scratch/bba1b095a077/reuse_notes/AuditImmersedPencils.lean",
+    "sha256": "0d25b5720de6403c82280f7bf2ca8b6b1fb4d0c755f62a87ac5ff083f0e30e2c",
+    "git_blob": "e3c6540d06989c0511992894565a5bd86356d34d",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "AuditImmersedPencils.lean"
+    ],
+    "start_utc": "2026-12-05T19:11:43.339492+00:00",
+    "exit": 0,
+    "log_sha256": "f33b57f2957f813630c9fefcbea25aaa581ae587f01f26ecbcbac9b570059aa0",
+    "log": "first-AuditImmersedPencils.log",
+    "source_unchanged": true,
+    "ordinary_object_sha256": "71fa857710dd89d58daa900992d4903769dd02df508f53ea13e5c41f52da33b6"
+  }
+]

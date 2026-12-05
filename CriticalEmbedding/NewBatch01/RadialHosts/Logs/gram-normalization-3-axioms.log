@@ -1,0 +1,91 @@
+sha256 f36e0bf615c07dc7e491607c9429cca55c23e478f36fcb857977a56519739d06 command ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "VerifyGramNormalization.lean"] cwd /workspace/scratch/bba1b095a077/proof_notes
+start_utc 2026-12-05T19:02:30.904609+00:00
+@CriticalEmbedding.NewBatch01.mixedStress_gram_unit_readings : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3}
+  {P : Type u_4} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S]
+  [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W] [inst_8 : NormedAddCommGroup P]
+  [inst_9 : NormedSpace ℝ P] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W)
+  (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (G : QuadraticForm ℝ (StrongDual ℝ V)),
+  QuadraticMap.PosDef G →
+    ∀ (p : P),
+      have ξ := e (1, p);
+      have v := (√(G ξ))⁻¹ • ξ;
+      0 < G ξ ∧
+        G v = 1 ∧
+          (↑(CriticalEmbedding.Phase1.mixedStressPencil j C v)).ker =
+              (↑(CriticalEmbedding.Phase1.mixedStressPencil j C ξ)).ker ∧
+            ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)), Q v = (G ξ)⁻¹ * Q ξ
+'CriticalEmbedding.NewBatch01.mixedStress_gram_unit_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch01.mixedStress_gram_sublevel_on_guard : ∀ {V : Type u_1} {P : Type u_2}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup P]
+  [inst_4 : NormedSpace ℝ P] [inst_5 : FiniteDimensional ℝ P] {Z : Type u_3} [inst_6 : TopologicalSpace Z]
+  [inst_7 : MeasurableSpace Z] (μ : MeasureTheory.Measure Z) {K : Set Z},
+  IsCompact K →
+    ∀ (h : Z → P),
+      ContinuousOn h K →
+        ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (G : QuadraticForm ℝ (StrongDual ℝ V)),
+          QuadraticMap.PosDef G →
+            ∀ {C ε β : ℝ},
+              0 < C →
+                0 < ε →
+                  (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                      CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm (QuadraticMap.comp Q ↑↑e) = 1 →
+                        ∀ (t : ℝ), 0 < t → t < ε → μ {w | w ∈ K ∧ |Q (e (1, h w))| ≤ t} ≤ ENNReal.ofReal (C * t ^ β)) →
+                    have ξ := fun w => e (1, h w);
+                    ∃ m,
+                      0 < m ∧
+                        (∀ w ∈ K, m ≤ (G (ξ w))⁻¹) ∧
+                          0 < C * m ^ (-β) ∧
+                            0 < m * ε ∧
+                              ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm (QuadraticMap.comp Q ↑↑e) = 1 →
+                                  ∀ (t : ℝ),
+                                    0 < t →
+                                      t < m * ε →
+                                        μ {w | w ∈ K ∧ |Q ((√(G (ξ w)))⁻¹ • ξ w)| ≤ t} ≤
+                                          ENNReal.ofReal (C * m ^ (-β) * t ^ β)
+'CriticalEmbedding.NewBatch01.mixedStress_gram_sublevel_on_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch01.exists_physical_mixed_stress_gram_unit_host : ∀ {V : Type u_1} {S : Type u_2}
+  {W : Type u_3} {P : Type u_4} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S]
+  [inst_5 : FiniteDimensional ℝ S] [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W]
+  [inst_8 : NormedAddCommGroup P] [inst_9 : NormedSpace ℝ P] [inst_10 : FiniteDimensional ℝ P] {r : ℕ},
+  4 ≤ r →
+    ∀ (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W),
+      Function.Surjective ⇑C →
+        Module.finrank ℝ S = Module.finrank ℝ W + Module.finrank ℝ V →
+          ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (G : QuadraticForm ℝ (StrongDual ℝ V)),
+            QuadraticMap.PosDef G →
+              Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, 0)))).ker = r →
+                Function.Surjective
+                    ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock
+                          ((CriticalEmbedding.NewBatch01.mixedStressRieszPencil j C) (e (1, 0))) ∘SL
+                        CriticalEmbedding.NewBatch01.mixedStressRieszPencil j C) →
+                  ∃ d U,
+                    IsOpen U ∧
+                      0 ∈ U ∧
+                        Module.finrank ℝ
+                                (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) +
+                              5 =
+                            Module.finrank ℝ V ∧
+                          0 ∈
+                              closure
+                                {p |
+                                  Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, p)))).ker =
+                                    2} ∧
+                            ∀ x ∈ U,
+                              Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, x)))).ker = 2 →
+                                ∃ H z δ s N c,
+                                  0 < δ ∧
+                                    z ∈ H.source ∧
+                                      ↑(↑H z) = x ∧
+                                        IsCompact (Metric.closedBall z δ) ∧
+                                          Metric.closedBall z δ ⊆ H.source ∧
+                                            (∀ w ∈ Metric.closedBall z δ, ↑⋯ ∈ U) ∧
+                                              AnalyticOnNhd ℝ (fun w => ↑⋯) ⋯.source ∧ 0 < c ∧ (∀ (Q : ⋯), ⋯) ∧ ⋯ ∧ ⋯
+'CriticalEmbedding.NewBatch01.exists_physical_mixed_stress_gram_unit_host' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+end_utc 2026-12-05T19:02:33.485826+00:00 elapsed_seconds 2.582 exit 0

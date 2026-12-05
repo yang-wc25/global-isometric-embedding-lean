@@ -1,0 +1,13 @@
+import CriticalEmbedding.NewBatch01.RadialHosts.GramNormalization
+import CriticalEmbedding.NewBatch01.ImmersedPencils.Ordinary
+open CriticalEmbedding.NewBatch01
+#check @mixedStress_gram_unit_readings
+#print axioms mixedStress_gram_unit_readings
+#check @mixedStress_gram_sublevel_on_guard
+#print axioms mixedStress_gram_sublevel_on_guard
+#check @exists_physical_mixed_stress_gram_unit_host
+#print axioms exists_physical_mixed_stress_gram_unit_host
+#check @exists_immersed_square_pencil_hosts
+#print axioms exists_immersed_square_pencil_hosts
+#check @exists_immersed_square_pencil_host_estimates
+#print axioms exists_immersed_square_pencil_host_estimates

@@ -1,0 +1,176 @@
+@mixedStress_gram_unit_readings : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} {P : Type u_4}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S]
+  [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W] [inst_8 : NormedAddCommGroup P]
+  [inst_9 : NormedSpace ℝ P] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W)
+  (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (G : QuadraticForm ℝ (StrongDual ℝ V)),
+  QuadraticMap.PosDef G →
+    ∀ (p : P),
+      have ξ := e (1, p);
+      have v := (√(G ξ))⁻¹ • ξ;
+      0 < G ξ ∧
+        G v = 1 ∧
+          (↑(CriticalEmbedding.Phase1.mixedStressPencil j C v)).ker =
+              (↑(CriticalEmbedding.Phase1.mixedStressPencil j C ξ)).ker ∧
+            ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)), Q v = (G ξ)⁻¹ * Q ξ
+'CriticalEmbedding.NewBatch01.mixedStress_gram_unit_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mixedStress_gram_sublevel_on_guard : ∀ {V : Type u_1} {P : Type u_2} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup P] [inst_4 : NormedSpace ℝ P]
+  [inst_5 : FiniteDimensional ℝ P] {Z : Type u_3} [inst_6 : TopologicalSpace Z] [inst_7 : MeasurableSpace Z]
+  (μ : MeasureTheory.Measure Z) {K : Set Z},
+  IsCompact K →
+    ∀ (h : Z → P),
+      ContinuousOn h K →
+        ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (G : QuadraticForm ℝ (StrongDual ℝ V)),
+          QuadraticMap.PosDef G →
+            ∀ {C ε β : ℝ},
+              0 < C →
+                0 < ε →
+                  (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                      homogeneousCoefficientNorm (QuadraticMap.comp Q ↑↑e) = 1 →
+                        ∀ (t : ℝ), 0 < t → t < ε → μ {w | w ∈ K ∧ |Q (e (1, h w))| ≤ t} ≤ ENNReal.ofReal (C * t ^ β)) →
+                    have ξ := fun w => e (1, h w);
+                    ∃ m,
+                      0 < m ∧
+                        (∀ w ∈ K, m ≤ (G (ξ w))⁻¹) ∧
+                          0 < C * m ^ (-β) ∧
+                            0 < m * ε ∧
+                              ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                homogeneousCoefficientNorm (QuadraticMap.comp Q ↑↑e) = 1 →
+                                  ∀ (t : ℝ),
+                                    0 < t →
+                                      t < m * ε →
+                                        μ {w | w ∈ K ∧ |Q ((√(G (ξ w)))⁻¹ • ξ w)| ≤ t} ≤
+                                          ENNReal.ofReal (C * m ^ (-β) * t ^ β)
+'CriticalEmbedding.NewBatch01.mixedStress_gram_sublevel_on_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_physical_mixed_stress_gram_unit_host : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} {P : Type u_4}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S]
+  [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W] [inst_8 : NormedAddCommGroup P]
+  [inst_9 : NormedSpace ℝ P] [inst_10 : FiniteDimensional ℝ P] {r : ℕ},
+  4 ≤ r →
+    ∀ (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W),
+      Function.Surjective ⇑C →
+        Module.finrank ℝ S = Module.finrank ℝ W + Module.finrank ℝ V →
+          ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (G : QuadraticForm ℝ (StrongDual ℝ V)),
+            QuadraticMap.PosDef G →
+              Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, 0)))).ker = r →
+                Function.Surjective
+                    ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock ((mixedStressRieszPencil j C) (e (1, 0))) ∘SL
+                        mixedStressRieszPencil j C) →
+                  ∃ d U,
+                    IsOpen U ∧
+                      0 ∈ U ∧
+                        Module.finrank ℝ
+                                (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) +
+                              5 =
+                            Module.finrank ℝ V ∧
+                          0 ∈
+                              closure
+                                {p |
+                                  Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, p)))).ker =
+                                    2} ∧
+                            ∀ x ∈ U,
+                              Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, x)))).ker = 2 →
+                                ∃ H z δ s N c,
+                                  0 < δ ∧
+                                    z ∈ H.source ∧
+                                      ↑(↑H z) = x ∧
+                                        IsCompact (Metric.closedBall z δ) ∧
+                                          Metric.closedBall z δ ⊆ H.source ∧
+                                            (∀ w ∈ Metric.closedBall z δ, ↑⋯ ∈ U) ∧
+                                              AnalyticOnNhd ℝ (fun w => ↑⋯) ⋯.source ∧ 0 < c ∧ (∀ (Q : ⋯), ⋯) ∧ ⋯ ∧ ⋯
+'CriticalEmbedding.NewBatch01.exists_physical_mixed_stress_gram_unit_host' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_immersed_square_pencil_hosts : ∀ {V : Type u_1} {W : Type u_2} {X : Type u_3} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup W]
+  [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W] [inst_6 : NormedAddCommGroup X] [inst_7 : NormedSpace ℝ X]
+  [FiniteDimensional ℝ X] {r : ℕ},
+  4 ≤ r →
+    ∀ (B : V →L[ℝ] W),
+      Module.finrank ℝ V = Module.finrank ℝ W →
+        Module.finrank ℝ ↥(↑B).ker = r →
+          ∀ (D : X →L[ℝ] V →L[ℝ] W),
+            Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) →
+              ∃ d U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    Module.finrank ℝ
+                            (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) +
+                          4 =
+                        Module.finrank ℝ X ∧
+                      0 ∈ closure {y | Module.finrank ℝ ↥(↑(B + D y)).ker = 2} ∧
+                        ∀ x ∈ U,
+                          Module.finrank ℝ ↥(↑(B + D x)).ker = 2 →
+                            ∃ e Ψ,
+                              ∃ z ∈ e.source,
+                                ↑(↑e z) = x ∧
+                                  (∀ u ∈ e.source,
+                                      AnalyticAt ℝ (fun w => ↑(↑e w)) u ∧
+                                        AnalyticAt ℝ Ψ ↑(↑e u) ∧
+                                          (Ψ ∘ fun w => ↑(↑e w)) =ᶠ[nhds u] id ∧
+                                            fderiv ℝ Ψ ↑(↑e u) ∘SL fderiv ℝ (fun w => ↑(↑e w)) u =
+                                                ContinuousLinearMap.id ℝ
+                                                  (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2
+                                                      2 ×
+                                                    (Fin d → ℝ)) ∧
+                                              Function.Injective ⇑(fderiv ℝ (fun w => ↑(↑e w)) u)) ∧
+                                    ∀ (Q : QuadraticForm ℝ (ℝ × X)),
+                                      Q ≠ 0 → ∀ u ∈ e.source, ↑(↑e u) ∈ U → ¬(fun w => Q (1, ↑(↑e w))) =ᶠ[nhds u] 0
+'CriticalEmbedding.NewBatch01.exists_immersed_square_pencil_hosts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_immersed_square_pencil_host_estimates : ∀ {V : Type u_1} {W : Type u_2} {X : Type u_3}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+  [inst_6 : NormedAddCommGroup X] [inst_7 : NormedSpace ℝ X] [inst_8 : FiniteDimensional ℝ X] {r : ℕ},
+  4 ≤ r →
+    ∀ (B : V →L[ℝ] W),
+      Module.finrank ℝ V = Module.finrank ℝ W →
+        Module.finrank ℝ ↥(↑B).ker = r →
+          ∀ (D : X →L[ℝ] V →L[ℝ] W),
+            Function.Surjective ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock B ∘SL D) →
+              ∃ d U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    Module.finrank ℝ
+                            (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) +
+                          4 =
+                        Module.finrank ℝ X ∧
+                      0 ∈ closure {y | Module.finrank ℝ ↥(↑(B + D y)).ker = 2} ∧
+                        ∀ x ∈ U,
+                          Module.finrank ℝ ↥(↑(B + D x)).ker = 2 →
+                            ∃ e Ψ z δ s N c,
+                              0 < δ ∧
+                                z ∈ e.source ∧
+                                  ↑(↑e z) = x ∧
+                                    IsCompact (Metric.closedBall z δ) ∧
+                                      Metric.closedBall z δ ⊆ e.source ∧
+                                        (∀ w ∈ Metric.closedBall z δ, ↑(↑e w) ∈ U) ∧
+                                          (∀ u ∈ e.source,
+                                              AnalyticAt ℝ (fun w => ↑(↑e w)) u ∧
+                                                AnalyticAt ℝ Ψ ↑(↑e u) ∧
+                                                  (Ψ ∘ fun w => ↑⋯) =ᶠ[nhds u] id ∧
+                                                    fderiv ℝ Ψ ⋯ ∘SL fderiv ℝ ⋯ u =
+                                                        ContinuousLinearMap.id ℝ
+                                                          (CriticalEmbedding.Coefficients.Continuation.RectPivotData
+                                                              (r - 2) 2 2 ×
+                                                            (Fin d → ℝ)) ∧
+                                                      Function.Injective ⇑(fderiv ℝ ⋯ u)) ∧
+                                            0 < c ∧
+                                              (∀ (Q : QuadraticForm ℝ (ℝ × X)),
+                                                  homogeneousCoefficientNorm Q = 1 →
+                                                    ∀ w ∈ Metric.closedBall z δ, ∃ j ∈ s, ⋯ ∧ ⋯) ∧
+                                                ∀
+                                                  (μ :
+                                                    MeasureTheory.Measure
+                                                      (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2)
+                                                          2 2 ×
+                                                        (Fin d → ℝ))),
+                                                  μ.IsAddHaarMeasure → ∃ C ε A, 0 < C ∧ 0 < ε ∧ ⋯
+'CriticalEmbedding.NewBatch01.exists_immersed_square_pencil_host_estimates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
