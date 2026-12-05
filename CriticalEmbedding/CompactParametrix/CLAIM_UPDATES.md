@@ -398,3 +398,38 @@ PublishedChecks.lean不存在时，21:37:46.042499UTC先冻结PUBLISHED_IMPORT_P
 Issue registration: 7445852715; complete body readback matched.
 
 Before the reconstruction-evidence packet, main29da96685ab360ed5a10128910627abda3fbb113 was synchronized: its59 B09 changes were inspected and all11 selected source/document/control blobs matched. None changes our published sources, the47 I1 project inputs, the root or the pins. All426 Issue comments through7445909826 were read, including B04's CP23 consumer release7445840424. No I1 result is claimed in this packet.
+
+## I1 actual joint environment and fixed-ancillary handoff
+
+The exact observer ae0728e8ae28e1a3accb0aa1ec09d4bb6b6b963e8f86936fc0437e46e5a88e15
+was created only after Issue7445852715 and the frozen absent-path phase.
+Actual attempts33,34,35,36 returned124 under the original29-second shared
+lease while rebuilding dependencies, without executing the observer or
+its native command. Their47 input hashes stayed fixed. No source or runner
+change separates them from the final attempt37.
+
+At 2026-12-05T21:50:30.040918+00:00 the complete Lake command ran to exit0:
+3114 jobs, 4.846154754s, actual Built observer.
+The fresh direct command began 2026-12-05T21:50:34.889735+00:00 and returned0
+in 2.463481039s. Its71 names and each exact axiom set match
+the historical baseline41982124d9cefc955b1537298db49c08100ed4ada6ca446c2e005f2e099152d5.
+The Lake observer's own71 reports were separately extracted and matched.
+There were12 existing Lake warnings, no observer warnings, and zero direct
+warnings. The direct policy was the default; this is not labeled a
+warning-as-error invocation. All47 project and5 recorded control hashes
+were unchanged. New mathematical declarations remain0.
+
+The original three agents independently audited the source, actual reports,
+readbacks and baseline. The source packet also carries the independently
+reviewed ancillary-specialization handoff registered in Issue7446128860.
+Its final document7eeecd7f9cd7de22490d6c096e7b27a915c4264c1347907bccf9e047877da8f9
+only makes the fixed-register coefficient sentence more explicit than the
+first reviewed version. Actual template covariance, fixed-U costs and the
+common finite numerical open remain original4 obligations.
+
+Before source preparation, main eee0302663d4934380f7cd3889fb1510be69f28b
+was synchronized: the130 B01/B04 changes were inspected and all49 selected
+source/document/control blobs matched. None changes the47 joint inputs or
+the root/pins. Claims through7446104081 were read (434 total), and the
+subsequent own handoff was fully read back. All publication and downloaded
+reconstruction gates remain separate; Theorem1 remains open.

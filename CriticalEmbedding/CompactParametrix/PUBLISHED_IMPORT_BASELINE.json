@@ -1,0 +1,491 @@
+{
+  "description": "Historical axiom output for the 71 declarations observed together by PublishedChecks.lean. Each raw query is independently matched against its source packet verification.",
+  "scope": "CriticalEmbedding/CompactParametrix/PUBLISHED_IMPORT_SCOPE.json",
+  "scope_sha256": "88072774d3fe4c4594ed15716d10db4532513b26644d6cf43b627f4ed04acd75",
+  "name_list_sha256": "654c333bf39a32ff9f18327a1cb19ce21829f07df47115cfeb9ed33e73a4911e",
+  "raw_logs": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/public-build-prepublication01.log",
+      "bytes": 6163,
+      "sha256": "e6d32b4f2fc1c1bef697fcfad1697cfef6d217bc1f307afb33ec47a350560723",
+      "name_count": 18,
+      "verification_references": [
+        {
+          "path": "CriticalEmbedding/CompactParametrix/POST_PUBLICATION_VERIFICATION.json",
+          "bytes": 4661,
+          "sha256": "63b6e1e4cc18726dd0e78b8b2eb1a76e56218a41acb135296ed2080c191bfe5b",
+          "field": "axiom_queries",
+          "name_count": 18
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorChecks-lake-ext_post13.log",
+      "bytes": 3603,
+      "sha256": "b9d2874be6ae46c2746d22b5af39a4c0322c155f81588d60784328ceea2677d8",
+      "name_count": 4,
+      "verification_references": [
+        {
+          "path": "CriticalEmbedding/CompactParametrix/CHARACTER_POST_PUBLICATION_VERIFICATION.json",
+          "bytes": 2732,
+          "sha256": "5a4c595804d0e1c86036f5078520a2a94dc9be3d1e8f4b37eba738694bf0233f",
+          "field": "axiom_queries",
+          "name_count": 4
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/HilbertTensor-lake-hilbert_post15.log",
+      "bytes": 6823,
+      "sha256": "0369e2f6b76ef90ceb401f8ebf8f0d6aa39f2668351479050888af6be2560eaa",
+      "name_count": 15,
+      "verification_references": [
+        {
+          "path": "CriticalEmbedding/CompactParametrix/HILBERT_POST_PUBLICATION_VERIFICATION.json",
+          "bytes": 6418,
+          "sha256": "038d42038c887f78bc6e4309fb7d8bcde31f188b1539bd8d0cf80965a5412f2c",
+          "field": "exact_public_axioms",
+          "name_count": 15
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-degree_post20.log",
+      "bytes": 9137,
+      "sha256": "f04f89fc5b431e7f3caa77cfff90872855abb7e93cc46ffd0d3c10f7643faa13",
+      "name_count": 20,
+      "verification_references": [
+        {
+          "path": "CriticalEmbedding/CompactParametrix/DEGREE_POST_PUBLICATION_VERIFICATION.json",
+          "bytes": 6505,
+          "sha256": "9463e4486759c035f0645cbab4b8f9e50a729b3629018c4b2e91515a3759d116",
+          "field": "exact_printed_axioms",
+          "name_count": 20
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-parity_energy_post22.log",
+      "bytes": 8730,
+      "sha256": "92dbb6d7d94f8cdb30f2292d62b334605e761a1be2ce843c3529251eab41ecf9",
+      "name_count": 11,
+      "verification_references": [
+        {
+          "path": "CriticalEmbedding/CompactParametrix/PARITY_POST_PUBLICATION_VERIFICATION.json",
+          "bytes": 4834,
+          "sha256": "c337568b10b41a0e6078274770b1e567e0c98be3d22392793bf7702753cb7406",
+          "field": "exact_printed_axioms",
+          "name_count": 9
+        },
+        {
+          "path": "CriticalEmbedding/CompactParametrix/HARMONIC_POST_PUBLICATION_VERIFICATION.json",
+          "bytes": 3635,
+          "sha256": "08ec5c3e4b8a6a54e03f25da82bd412608ba9b4350461c4a185117bcbb3174ea",
+          "field": "exact_printed_axioms",
+          "name_count": 2
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_grading_post28.log",
+      "bytes": 4489,
+      "sha256": "712c2c1ffaf303dce232aa8daab02a5c39eb0364d254835f72339e19d2a73a30",
+      "name_count": 2,
+      "verification_references": [
+        {
+          "path": "CriticalEmbedding/CompactParametrix/LP_GRADING_POST_PUBLICATION_VERIFICATION.json",
+          "bytes": 3960,
+          "sha256": "18a63764892932b6b132efa1309b410a93c70bb6d1fa40b33fa403091971b10c",
+          "field": "exact_public_axioms",
+          "name_count": 2
+        }
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-lp_pullback_lake31.log",
+      "bytes": 3896,
+      "sha256": "4d30d009d716adee2de98971800ecc4f94b88ee9691d303cf10f17c8024390ad",
+      "name_count": 1,
+      "verification_references": [
+        {
+          "path": "CriticalEmbedding/CompactParametrix/LP_PULLBACK_VERIFICATION.json",
+          "bytes": 4550,
+          "sha256": "d3b2a700127e47d1602e0ea5b708727df393a0b5c1130f5780605fda958698f5",
+          "field": "exact_public_axiom_name + actual_axioms",
+          "name_count": 1
+        }
+      ]
+    }
+  ],
+  "raw_log_count": 7,
+  "verification_reference_count": 8,
+  "exact_name_count": 71,
+  "axiom_count_distribution": {
+    "0": 0,
+    "2": 2,
+    "3": 69
+  },
+  "empty_closure_handling": {
+    "native_form": "does not depend on any axioms",
+    "representation": [],
+    "parser_accepts_native_form": true,
+    "observed_count": 0
+  },
+  "canonical_mapping_encoding": "UTF-8 JSON object with lexicographically sorted full-name keys and lexicographically sorted axiom arrays, separators comma and colon, no spaces or terminal newline.",
+  "mapping_sha256": "41982124d9cefc955b1537298db49c08100ed4ada6ca446c2e005f2e099152d5",
+  "name_to_axioms": {
+    "CriticalEmbedding.CompactParametrix.ExteriorDegreeHilbert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.ExteriorHilbert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.ExteriorParityDegrees": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.ExteriorParityHilbert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.adjoint_holderL_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.alternating_trace_exteriorPower_neg_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.compMeasurePreserving_holder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.completeSpace_tensorEuclidean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exists_antilipschitz_kerOrthogonal_of_compact_leftError": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorBladeBasis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorContract_toMatrix_eq_wedge_conjTranspose": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorCreate_blade_of_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv_basis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_apply_equiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_basis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_comp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_adjoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply_equiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_comp_of_ne": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_idempotent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertEquiv_basis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_creation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_adjoint_of_toMatrix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_apply_equiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertOperator_toMatrix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityBladeIndexEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityEquiv_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityInclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityInclusion_action": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityInclusion_apply_equiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorPower_map_neg_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorPower_map_smul_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.finiteDimensional_adjoint_ker_of_compact_rightError": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.finiteDimensional_coker_of_compact_rightError": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.finiteDimensional_ker_of_compact_leftError": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.inner_exteriorDegreeInclusion_eq_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.isClosed_range_of_compact_leftError": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.isCompactOperator_mapL_euclidean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.isCompactOperator_rTensor_euclidean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.ker_add_adjoint_eq_inf_of_square_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.ker_mkQ_comp_rangeSubtype": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.kernelProjection": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.kernelProjection_apply": [
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.norm_add_adjoint_sq_of_square_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedCokernelEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedCokernelEquiv_apply_mk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedKernelEquiv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedKernelEquiv_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedKernelEquiv_symm_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.quotientProjection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.quotientProjection_mk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.rangeRestriction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.rangeRestriction_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.range_mkQ_comp_rangeSubtype": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection_parity_eq_starProjection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_rTensor_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_symm_single": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_tmul_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.CompactParametrix.trace_exteriorPower_neg_id": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

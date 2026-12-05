@@ -189,3 +189,15 @@ The two mathematical audits and concrete pullback handoff add no theorem,
 no node claimed from another owner and no compilation result of their own.
 The exact public target is still an unproved proposition. The source
 readback and downloaded-source reconstruction remain distinct gates.
+
+## Published joint-import observer (I1)
+
+PublishedChecks.lean is the sole additional Lean file. It imports the 35
+previously published files and queries the same 71 public names. It adds
+zero definitions, theorems, abbreviations, instances or aliases. There are
+still 52 theorems and nineteen definitions/abbreviations, with 36 published
+source/check/observer files. The seven withheld exploratory sources remain
+excluded. The complete exact historical axiom map was reproduced by the
+new joint Lake environment and an independent native Lean invocation.
+The original phase documents are referenced at c07e47bc, not counted as
+new changes in this packet. The root embedding proposition remains unproved.

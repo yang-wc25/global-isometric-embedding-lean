@@ -1,0 +1,108 @@
+"""One bounded shared lease for the published-source import and fresh queries."""
+from pathlib import Path
+from datetime import datetime, timezone
+import fcntl, hashlib, json, os, re, shlex, signal, subprocess, sys, time
+
+tag = sys.argv[1]
+assert tag.isidentifier()
+root = Path(__file__).resolve().parents[1]
+repo = root / 'repo'
+p = repo / 'CriticalEmbedding/CompactParametrix'
+logs = p / 'Logs'
+scope = json.loads((p / 'PUBLISHED_IMPORT_SCOPE.json').read_text())
+phase = json.loads((p / 'PUBLISHED_IMPORT_PHASE1.json').read_text())
+observer = repo / scope['planned_observer']
+expected_text = ''.join('import ' + r['path'][:-5].replace('/', '.') + '\n'
+                        for r in scope['source_files']) + '\n' + ''.join(
+    '#print axioms ' + r['name'] + '\n' for r in scope['declarations'])
+assert observer.read_text() == expected_text
+sha = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+assert sha(p / 'PUBLISHED_IMPORT_PLAN.md') == phase['plan_sha256']
+assert sha(p / 'PUBLISHED_IMPORT_SCOPE.json') == phase['scope_sha256']
+assert sha(observer) == 'ae0728e8ae28e1a3accb0aa1ec09d4bb6b6b963e8f86936fc0437e46e5a88e15'
+expected = dict(phase['actual_project_closure_before_observer'])
+expected[scope['planned_observer']] = sha(observer)
+assert len(expected) == 47
+controls = phase['control_sha256']
+bin_dir = Path('/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin')
+pin = '56a005855ea17e0b0958f73ec801ae140b0a1679'
+assert subprocess.check_output(['git', '-C', str(repo / '.lake/packages/mathlib'),
+    'rev-parse', 'HEAD'], text=True).strip() == pin
+env = dict(os.environ, LEAN_NUM_THREADS='1')
+env['PATH'] = str(bin_dir) + os.pathsep + env.get('PATH', '')
+env.pop('LEAN_PATH', None)
+manifest = json.loads((repo / 'lake-manifest.json').read_text())
+lean_paths = [repo / '.lake/build/lib/lean'] + [
+    (repo / '.lake/packages' / r['name'] / '.lake/build/lib/lean').resolve()
+    for r in manifest['packages']]
+direct_env = dict(env, LEAN_PATH=os.pathsep.join(map(str, lean_paths)))
+shared = Path('/workspace/shared/critical-lean-build.lock')
+snapshot = logs / 'Attempts' / tag
+assert not snapshot.exists()
+snapshot.mkdir(parents=True)
+(snapshot / 'PublishedChecks.lean.txt').write_text(expected_text)
+(snapshot / 'snapshot.json').write_text(json.dumps({
+    'frozen_at': datetime.now(timezone.utc).isoformat(), 'tag': tag,
+    'source_sha256': expected, 'control_sha256': controls,
+    'plan_sha256': sha(p / 'PUBLISHED_IMPORT_PLAN.md'),
+    'scope_sha256': sha(p / 'PUBLISHED_IMPORT_SCOPE.json'),
+    'runner_sha256': sha(Path(__file__)), 'new_declarations': 0}, indent=2) + '\n')
+
+def inputs():
+    result = {name: sha(repo / name) for name in expected}
+    assert result == expected
+    assert {name: sha(repo / name) for name in controls} == controls
+    return result
+
+with (logs / 'compile.lock').open('a') as local, shared.open('r') as cross:
+    fcntl.flock(local, fcntl.LOCK_EX)
+    fcntl.flock(cross, fcntl.LOCK_EX)
+    deadline = time.monotonic() + 29.0
+
+    def run(label, command, run_env):
+        before = inputs()
+        started = datetime.now(timezone.utc).isoformat()
+        begin = time.monotonic()
+        raw_path = logs / (label + '-' + tag + '.log')
+        with raw_path.open('w', buffering=1) as stream:
+            stream.write('COMMAND: ' + shlex.join(command) + '\nCWD: ' + str(repo) + '\n')
+            stream.write('LEAN_NUM_THREADS=1\nSHARED_LOCK=' + str(shared) + '\n')
+            stream.write('WARNING_POLICY=default; no linter disabled\n')
+            stream.write('PROJECT_SOURCE_HASHES=' + json.dumps(before, sort_keys=True) + '\n')
+            proc = subprocess.Popen(command, cwd=repo, env=run_env, stdout=stream,
+                stderr=subprocess.STDOUT, start_new_session=True)
+            try:
+                code = proc.wait(timeout=max(0.1, deadline - time.monotonic()))
+            except subprocess.TimeoutExpired:
+                os.killpg(proc.pid, signal.SIGKILL)
+                proc.wait()
+                code = 124
+            elapsed = time.monotonic() - begin
+            stream.write(f'\nEXIT_STATUS={code}\nELAPSED_SECONDS={elapsed:.9f}\n')
+        after = inputs()
+        receipt = dict(command=command, cwd=str(repo), host_started_at=started,
+            source_sha256_before=before, source_sha256_after=after,
+            control_sha256=controls, exit_code=code, seconds=elapsed,
+            log_sha256=sha(raw_path), mathlib_rev=pin,
+            toolchain='leanprover/lean4:v4.35.0', shared_lock=str(shared),
+            shared_lease_limit_seconds=30, warning_policy='default; no linter disabled',
+            runner_sha256=sha(Path(__file__)),
+            lean_path=list(map(str, lean_paths)) if label == 'joint-native' else None,
+            scope='Joint import and exact existing 71 declarations; no new theorem')
+        raw_path.with_suffix('.json').write_text(json.dumps(receipt, indent=2) + '\n')
+        print(json.dumps({'tag': tag, 'gate': label, 'exit': code, 'seconds': elapsed,
+            'source_hashes_stable': before == after, 'source_count': len(before)}), flush=True)
+        return code
+
+    lake = [str(bin_dir / 'lake'), 'build', '--fail-fast',
+        '+CriticalEmbedding.CompactParametrix.PublishedChecks:olean', 'CriticalEmbedding']
+    result = run('joint-lake', lake, env)
+    if result == 0 and deadline - time.monotonic() >= 3:
+        result = run('joint-native', [str(bin_dir / 'lean'), '-j1',
+            str(observer.relative_to(repo))], direct_env)
+    elif result == 0:
+        print('Fresh native query skipped: insufficient remaining bounded lease', flush=True)
+        result = 125
+    else:
+        print('Fresh native query skipped: preceding Lake gate failed', flush=True)
+raise SystemExit(result)

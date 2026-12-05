@@ -436,20 +436,42 @@ two sources. The separate readback, reset and actual compilation receipts
 are bound in LP_PULLBACK_POST_PUBLICATION_VERIFICATION.json. This adds no
 declaration to the 71 already published. The main theorem remains open.
 
-## Joint import observation in progress
+## Joint import of all published declarations
 
-Issue 7445852715 registers one observation entry for all 35 published
-source/check files and the same 71 public declarations. The complete
-source/provenance/name inventory and the absent-path phase are frozen in
-PUBLISHED_IMPORT_SCOPE.json and PUBLISHED_IMPORT_PHASE1.json. The actual
-joint gate is pending; PublishedChecks.lean is excluded from this evidence
-packet. This observation adds no mathematical declaration. B04 has
-separately unblocked and registered its antipodal covariance implementation after reading
-the two CP23 source files from commit6045657a (Issue7445840424).
+PublishedChecks.lean imports all 35 previously published source and check
+files into one Lean environment, then queries the exact same 71 public
+declarations. The source is only 35 imports and 71 fully qualified axiom
+queries, with no new definition, theorem, instance, alias or option.
+Its purpose is to detect integration failures such as the actual generated
+instance-name collision reported and repaired by B01. The original phase,
+35-file source inventory and 71-name plan were published in c07e47bc.
 
-GLOBAL_PHASE_ABSOLUTE_BOUND_AUDIT.md and
-QUADRATIC_STALL_QUANTIFIER_AUDIT.md are read-only mathematical handoffs to
-the original coefficient owner. They preserve the actual rank and
-quantifier conditions and the complex-plane elimination order, and add no
-Lean proof or fatal-flaw finding. Their checks and the CP23 reconstruction
-are independently recorded in LP_PULLBACK_POST_PUBLICATION_AUDIT.md.
+The final joint Lake command completed 3114 jobs with exit zero
+in 4.846155 seconds and actually built the observer. A new
+direct Lean process then executed all 71 native queries in
+2.463481 seconds with exit zero. Each exact name and axiom
+set agrees with the seven historical raw logs: kernelProjection and
+kernelProjection_apply use propext and Quot.sound; the other 69 declarations
+also use Classical.choice. There are no custom axioms or unproved admission
+tokens in the 35 published inputs. All 47 project source hashes and all
+control hashes remain unchanged. The observer and direct process have no
+warnings; Lake records 12 existing module-format warnings. The direct
+command used the default warning policy, without disabling a linter.
+
+Four preceding bounded attempts ended with actual exit124 while rebuilding
+dependencies. They did not execute the observer or its fresh native query.
+Every raw log, source snapshot and receipt remains archived. These failures
+are distinct from the final successful joint environment.
+PUBLISHED_IMPORT_VERIFICATION.json binds these records, and
+PUBLISHED_IMPORT_AUDIT.md independently checks the complete name-to-axiom
+mapping. Observer publication adds one file and zero mathematical declarations:
+the public scope remains 71 declarations, now in 36 source/check/observer
+files. Immutable observer readback and downloaded-source reconstruction
+are separate subsequent gates.
+
+ANCILLARY_SPECIALIZATION_AUDIT.md checks the passage from a numerical
+specialization to actual fixed ancillary fibers. Its explicit counterexamples
+reject invalid quantifier shortcuts; the named-template producers remain
+with original window4. The earlier global-phase and stalled-square audits
+have the same read-only scope. These documents do not supply the missing
+global embedding proof. The public root still defines its target proposition.
