@@ -88,7 +88,7 @@ private local instance cotangentNorm (x : M) :
 private local instance cotangentSpace (x : M) : NormedSpace ℝ (StrongDual ℝ (TangentSpace IM x)) :=
   inferInstanceAs (NormedSpace ℝ (StrongDual ℝ (E n)))
 
-private theorem contMDiff_normalTotalInclusion (i : M → E m)
+theorem contMDiff_normalTotalInclusion (i : M → E m)
     (hi : ContMDiff IM 𝓘(ℝ, E m) ∞ i)
     (hinj : ∀ x, Function.Injective (mfderiv IM 𝓘(ℝ, E m) i x)) :
     let p := Phase1.immersionNormalPrebundle (I := IM) i hi hinj

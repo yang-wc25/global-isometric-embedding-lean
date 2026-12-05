@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-05T23:27:54.096735+00:00",
+  "scope": "Validation-parser static review before the first T16 compiler invocation",
+  "old_runner": {
+    "bytes": 14751,
+    "git_blob_sha1": "6420cfb4578e79f2546f64fa4a657795eb5303cd",
+    "sha256": "faef78540c949e33b1780d13f97f2b3104b1d28020f58652b73240de8cb635eb"
+  },
+  "new_runner": {
+    "bytes": 14754,
+    "git_blob_sha1": "a198183c2200f0823c73e7b929791e897f4bd758",
+    "sha256": "9ed68865d89e97cd9b96350d7d4dda85b2e0dd3cb0e268969f798f5f7bc1f9c8"
+  },
+  "old_snapshot": "CriticalEmbedding/NewBatch10/verification/normal-inclusion-export-runner-before-review.py.txt",
+  "historical_log": "CriticalEmbedding/NewBatch10/verification/published-integration-2026-12-05/round-1/PublishedChecks-strict.log",
+  "historical_log_hash": {
+    "bytes": 80134,
+    "git_blob_sha1": "bc3417f9022ef862e2a6e10967592bd9a6e43ba6",
+    "sha256": "4caaec334b9f696d77a01eba5c35e83a689f7ddb63bde0ee1547b22bb641b27b"
+  },
+  "old_parser_count": 87,
+  "new_parser_count": 91,
+  "missed_before": [
+    "CriticalEmbedding.NewBatch10.Checks.oblique_gram_loss",
+    "CriticalEmbedding.NewBatch10.Checks.twoNormalProjection_gram",
+    "CriticalEmbedding.NewBatch10.Checks.oblique_stable_splitting_example",
+    "CriticalEmbedding.NewBatch10.Checks.critical_injection_gram_from_stable_trivialization"
+  ],
+  "repaired_sequence_exact": true,
+  "compiler_commands_run": 0,
+  "candidate_sources_changed": false,
+  "reason": "Allow additional namespace segments in the fully qualified names of four existing named Checks theorems."
+}

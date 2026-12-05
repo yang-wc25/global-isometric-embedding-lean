@@ -1,0 +1,17 @@
+{
+  "stage": "registered-before-source",
+  "id": 7447543429,
+  "created_at": "2026-12-05T23:23:59Z",
+  "html_url": "https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7447543429",
+  "head": "789b3743256e1ef3e0a6d149e00bbe61b5d912f5",
+  "tree": "76c16dfd79a331278d02c6d43cc486ee762bf968",
+  "prior_comments_reviewed": 486,
+  "last_prior_comment_reviewed": 7447507087,
+  "verified_external_sources": 2026,
+  "plan_prefix_bytes": 11621,
+  "plan_prefix_git_blob_sha1": "88fd6011a650c676ed1d3944b6446bcca4b797f7",
+  "plan_prefix_sha256": "bdc176f12e405ce338f836f2ab952820e2e9b5d11595d52dc02202cd3af41024",
+  "manifest_git_blob_sha1": "c0eab69fbaab5560aad5cf229e20e196c6ec0f64",
+  "full_issue_readback_equal": true,
+  "body": "【新增 B10 T16 先图登记｜公开既有原法丛包含与96名同环境核验】\n\nfresh main789b3743256e1ef3e0a6d149e00bbe61b5d912f5/tree76c16dfd79a331278d02c6d43cc486ee762bf968，Issue486条逐ID全文续读至7447507087，2026个已发表外部源/控制逐immutable Gitblob同步；16fb→114d→789b完整树141文件只属B03/B05/B01，无既有Lean/root/pin/own变化或删除。T16的72个既有源/控制和13份历史清单/收据，85/85同最新树。完整树无root AGENTS.md或claims/。B05新metric kernel extension须给already-smooth核Hom T，不能直接提供原浸入normal atlas包含；B03两组诊断也不是论文不可修补反例，原#6/#8生产仍其owner。\n\n只在本窗CriticalEmbedding/NewBatch10/实施：旧StabilizedNormalColumns.lean第91行byte3905处删除8 ASCII字节private-space，公开contMDiff_normalTotalInclusion；7674B/0bff94717e0bf1612ea565fffd7ca52c27c8edd6→7666B/0585d29849669be4cf58865c6a40fbc9e8deae05，除此所有字节不变（含原proof、imports、instances、六旧print）。这是T8在76c54a39已证明但private的定理，零新named数学证明，95→96只是新增可见名字。原历史T8八项与I1九十一项清单/runner/日志绝不改写。\n\n11621B NormalInclusionExportPlan.md/Git88fd6011a650c676ed1d3944b6446bcca4b797f7/SHA bdc176f12e405ce338f836f2ab952820e2e9b5d11595d52dc02202cd3af41024，以及136134B normal-inclusion-export-manifest.json/Gitc0eab69fbaab5560aad5cf229e20e196c6ec0f64/SHA d62f21c28e5fe6506831712c4a1c75e51ac6baea7db9bd3ebd54d599373f4a1a，已root+原三直属同版复核。phase1收据2e61bede…在原源仍private、新observer本地/远端均absent时冻结；零T16编译。\n\n完整原头只给n,m,M及Topology/ChartedSpace/IsManifold三caller实例、i/hi/hinj，let p:=immersionNormalPrebundle i hi hinj，保其同totalSpaceTopology/FiberBundle/VectorBundle，输出同原normal total inclusion至trivial M(E m)的ContMDiff∞。原证明内局部cotangent实例不是新caller前提。单个新NormalInclusionExportChecks.lean按顺序只ordinary import PublishedAll/BundleProductProjections/SectionZeroDerivative/SectionZeroNaturality；96个完整type和96个native axioms，I1原91顺序+T13两名+T14一名+T15一名+此visibility。79theorem含4旧named checks，17defs，observer零named声明。\n\n一个匿名consumer用同i、ν_y=normalSpace i y、原p图册、给定s及s x=0/total-section在x可微/包含x的e。从新公开包含在z₀=(x,0)的trivial target第二分量取得真实hJ，再调用T15，结论严格为D(s↪E m)_x=subtypeL_x∘e.symmL_x∘D(coords_e s)_x。不额外假hJ、全局frame、Ds非退化或定向/连通性；m无2n限制。不接管Reference L14整体分解、L15横截截面存在、L19统一小ε管邻域/全部交点或L21 parity。\n\n四门先Lake五旧observers（StabilizedNormal/Published/T13/T14/T15），再strict原Columns，再strict新observer，末Lakenewobserver+root；各门project closure68/16/64/65，总70project与73源/控制（71原样+1精确visibility+1新observer）。root唯一共享锁/-j1，逐门哈希、两源/runner快照，保全部真实失败、native完整类型与公理。新runner/新manifest独立于I1历史。main expected_sha/force=false统一上传及全文读回，原三直属持续，无新队/孙代理/分支/强推/定时或自动唤醒。Theorem1开放继续推进。"
+}

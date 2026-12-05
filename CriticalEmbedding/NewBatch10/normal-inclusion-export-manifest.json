@@ -1,0 +1,3010 @@
+{
+  "format_version": 1,
+  "status": "phase1_only_before_registration_and_source_edit",
+  "reference_commit": "746db21536118418e2227da96600942a32145377",
+  "reference_tree": "16485d306b69a88d4a29a50b9c6502452d01864c",
+  "historical_i1_manifest": {
+    "path": "CriticalEmbedding/NewBatch10/published-integration-manifest.json",
+    "bytes": 105767,
+    "git_blob": "37d9a3af655edab379e5776a7d19835ef2e9bdd9",
+    "sha256": "5e162d39d665b0861c45cf72c321c365fc98fc6e9a009b9a7db255ef98da9b24"
+  },
+  "historical_i1_receipt": {
+    "path": "CriticalEmbedding/NewBatch10/verification/published-integration-2026-12-05/round-1/receipt.json",
+    "bytes": 42945,
+    "git_blob": "6564d86641cb5dc5efd1ec6f0c714950d539b40a",
+    "sha256": "88f02af084473befe575d615219e48df3b55b4df014d3afce3e5a97e804e5de8"
+  },
+  "historical_scope_receipts": {
+    "core": {
+      "receipt": "CriticalEmbedding/NewBatch10/verification/core-2026-12-05/receipt.json",
+      "receipt_blob": "e94b420f055db38619ebc722dad0122f5b78dbb7",
+      "items": 46
+    },
+    "extensions": {
+      "receipt": "CriticalEmbedding/NewBatch10/verification/extensions-2026-12-05/round-5/receipt.json",
+      "receipt_blob": "662738f885dcbcec433f942db3a3ced508fce878",
+      "items": 24
+    },
+    "T7g": {
+      "receipt": "CriticalEmbedding/NewBatch10/verification/restriction-2026-12-05/round-3/receipt.json",
+      "receipt_blob": "ed1231cc71c9406b2706ab00671076d0b21d423b",
+      "items": 5
+    },
+    "T8": {
+      "receipt": "CriticalEmbedding/NewBatch10/verification/stabilized-normal-2026-12-05/round-5/receipt.json",
+      "receipt_blob": "2f9329f107c252a8c3c4fba8b04b7b9abd27d897",
+      "items": 8
+    },
+    "T9": {
+      "receipt": "CriticalEmbedding/NewBatch10/verification/wick-2026-12-05/round-3/receipt.json",
+      "receipt_blob": "7a9db9164977c20e40dfec2e79f60ac01719cd03",
+      "items": 5
+    },
+    "T10": {
+      "receipt": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-2026-12-05/round-2/receipt.json",
+      "receipt_blob": "921386693d98803fd6394dfbcb8e3f162663f0d8",
+      "items": 1
+    },
+    "T11": {
+      "receipt": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/receipt.json",
+      "receipt_blob": "4da49793a3a97757bcd67cc9fbff0c2796831592",
+      "items": 1
+    },
+    "T12": {
+      "receipt": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/receipt.json",
+      "receipt_blob": "43a820d57d754ddce6a09ccd11380a2335e5d4b5",
+      "items": 1
+    },
+    "T13": {
+      "receipt": "CriticalEmbedding/NewBatch10/verification/bundle-product-projections-2026-12-05/round-1/receipt.json",
+      "receipt_blob": "940d7f9c338014789988478db569ea89e6f5efe6",
+      "items": 2
+    },
+    "T14": {
+      "receipt": "CriticalEmbedding/NewBatch10/verification/section-zero-derivative-2026-12-05/round-2/receipt.json",
+      "receipt_blob": "0800f5c367fce3ed6b270a9cb942ef73faf25a85",
+      "items": 1
+    },
+    "T15": {
+      "receipt": "CriticalEmbedding/NewBatch10/verification/section-zero-naturality-2026-12-05/round-2/receipt.json",
+      "receipt_blob": "4bb986b6d557940f9cd2d67a9bd102f982a93131",
+      "items": 1
+    }
+  },
+  "dependency_pins": {
+    "Lean": "leanprover/lean4:v4.35.0",
+    "Mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "GlobalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "proposed_observer": {
+    "path": "CriticalEmbedding/NewBatch10/NormalInclusionExportChecks.lean",
+    "direct_ordinary_imports": [
+      "CriticalEmbedding.NewBatch10.PublishedAll",
+      "CriticalEmbedding.NewBatch10.BundleProductProjections",
+      "CriticalEmbedding.NewBatch10.SectionZeroDerivative",
+      "CriticalEmbedding.NewBatch10.SectionZeroNaturality"
+    ],
+    "pp.deepTerms": true,
+    "exact_full_type_queries": 96,
+    "exact_native_axiom_queries": 96,
+    "anonymous_same_immersion_normal_section_consumer": 1,
+    "new_named_observer_declarations": 0,
+    "freeze_candidate_bytes_before_running": true
+  },
+  "promotion": {
+    "name": "CriticalEmbedding.NewBatch10.contMDiff_normalTotalInclusion",
+    "path": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+    "line": 91,
+    "byte_offset_zero_based": 3905,
+    "deleted_utf8": "private ",
+    "deleted_hex": "7072697661746520",
+    "published": {
+      "path": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+      "bytes": 7674,
+      "git_blob": "0bff94717e0bf1612ea565fffd7ca52c27c8edd6",
+      "sha256": "fb66b386938951d2c413906c22b1eb831dabd76ce4f0093b35d85c808f673eed"
+    },
+    "expected": {
+      "bytes": 7666,
+      "git_blob": "0585d29849669be4cf58865c6a40fbc9e8deae05",
+      "sha256": "f303f456da824cd2da63dc2099c7d4c0bd49f216ba1deffe6b43fb81c4dc66c8"
+    },
+    "public_before": 95,
+    "public_after_if_published": 96,
+    "prior_private_proof_release": "76c54a399448c57ae01f35382b5da9eb8a97722d",
+    "new_named_producer_proofs": 0,
+    "body_and_existing_print_commands_byte_identical": true
+  },
+  "counts": {
+    "declarations": 96,
+    "previously_public": 95,
+    "i1_names_in_original_order": 91,
+    "previous_later_public": 4,
+    "visibility_promotions": 1,
+    "theorems": 79,
+    "historical_named_checks_among_theorems": 4,
+    "definitions": 17,
+    "all_root_project_modules_including_virtual_observer": 70,
+    "existing_project_modules": 69,
+    "published_source_paths_kept_byte_exact": 68,
+    "root_controls": 5,
+    "source_paths_also_root_controls": 2,
+    "additional_non_source_controls": 3,
+    "existing_union_paths": 72,
+    "candidate_union_paths": 73,
+    "unchanged_published_union_paths": 71,
+    "direct_external_entries": 84
+  },
+  "declarations": [
+    {
+      "name": "CriticalEmbedding.NewBatch10.Checks.oblique_gram_loss",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.Checks",
+      "source": "CriticalEmbedding/NewBatch10/Checks.lean",
+      "line": 37,
+      "blob": "efb652cc401664115342356185087a026b085223",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 1,
+      "expected_source_git_blob": "efb652cc401664115342356185087a026b085223",
+      "observation_class": "I1 historical public",
+      "historical_named_check": true
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.Checks.twoNormalProjection_gram",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.Checks",
+      "source": "CriticalEmbedding/NewBatch10/Checks.lean",
+      "line": 23,
+      "blob": "efb652cc401664115342356185087a026b085223",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 2,
+      "expected_source_git_blob": "efb652cc401664115342356185087a026b085223",
+      "observation_class": "I1 historical public",
+      "historical_named_check": true
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.Checks.oblique_stable_splitting_example",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.Checks",
+      "source": "CriticalEmbedding/NewBatch10/Checks.lean",
+      "line": 56,
+      "blob": "efb652cc401664115342356185087a026b085223",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 3,
+      "expected_source_git_blob": "efb652cc401664115342356185087a026b085223",
+      "observation_class": "I1 historical public",
+      "historical_named_check": true
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.unitNormalProjection",
+      "group": "core",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 26,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 4,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.unitNormalProjection_eq_starProjection",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 29,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 5,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.unitNormalProjection_range",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 36,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 6,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.unitNormalProjection_mem",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 40,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 7,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.unitNormalProjection_idempotent",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 45,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 8,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.unitNormalProjection_eq_self",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 50,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 9,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.unitNormalProjection_ker",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 55,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 10,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.unitNormalProjection_comp_injective",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 63,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 11,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.unitNormalProjection_range_comp",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 77,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 12,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.unitNormalProjection_left_injective",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 97,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 13,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.unitNormalProjection_left_range",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 113,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 14,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.projectedStableEquiv",
+      "group": "core",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 132,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 15,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.projectedStableEquiv_apply",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 146,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 16,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.contMDiff_unitNormalProjection",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "source": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "line": 153,
+      "blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 17,
+      "expected_source_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.twoNormalProjection",
+      "group": "core",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+      "source": "CriticalEmbedding/NewBatch10/TwoNormalProjection.lean",
+      "line": 25,
+      "blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 18,
+      "expected_source_git_blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.twoNormalProjection_apply",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+      "source": "CriticalEmbedding/NewBatch10/TwoNormalProjection.lean",
+      "line": 28,
+      "blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 19,
+      "expected_source_git_blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.twoNormalProjection_range",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+      "source": "CriticalEmbedding/NewBatch10/TwoNormalProjection.lean",
+      "line": 34,
+      "blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 20,
+      "expected_source_git_blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.twoNormalProjection_ker",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+      "source": "CriticalEmbedding/NewBatch10/TwoNormalProjection.lean",
+      "line": 50,
+      "blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 21,
+      "expected_source_git_blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.twoNormalProjection_comp_injective",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+      "source": "CriticalEmbedding/NewBatch10/TwoNormalProjection.lean",
+      "line": 78,
+      "blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 22,
+      "expected_source_git_blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.contMDiff_twoNormalProjection",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+      "source": "CriticalEmbedding/NewBatch10/TwoNormalProjection.lean",
+      "line": 95,
+      "blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 23,
+      "expected_source_git_blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.exists_smooth_orthonormal_twoFrame",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.SmoothTwoFrame",
+      "source": "CriticalEmbedding/NewBatch10/SmoothTwoFrame.lean",
+      "line": 42,
+      "blob": "5cdd6c1b8ae10bb6b5024b56960d34f7f7ced536",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 24,
+      "expected_source_git_blob": "5cdd6c1b8ae10bb6b5024b56960d34f7f7ced536",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.jointStableMap",
+      "group": "core",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+      "source": "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean",
+      "line": 24,
+      "blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 25,
+      "expected_source_git_blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.jointStableMap_left_injective",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+      "source": "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean",
+      "line": 27,
+      "blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 26,
+      "expected_source_git_blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.jointStableMap_columns_independent",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+      "source": "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean",
+      "line": 34,
+      "blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 27,
+      "expected_source_git_blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.jointStableMap_transverse",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+      "source": "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean",
+      "line": 52,
+      "blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 28,
+      "expected_source_git_blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stableTangentPart",
+      "group": "core",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+      "source": "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean",
+      "line": 65,
+      "blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 29,
+      "expected_source_git_blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stableFirstColumn",
+      "group": "core",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+      "source": "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean",
+      "line": 69,
+      "blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 30,
+      "expected_source_git_blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stableSecondColumn",
+      "group": "core",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+      "source": "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean",
+      "line": 73,
+      "blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 31,
+      "expected_source_git_blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stable_jointStableMap_apply",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+      "source": "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean",
+      "line": 76,
+      "blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 32,
+      "expected_source_git_blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stable_jointStableMap_injective",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+      "source": "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean",
+      "line": 88,
+      "blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 33,
+      "expected_source_git_blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.exists_smooth_transverse_tangent_data",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.ObliqueTangentProjection",
+      "source": "CriticalEmbedding/NewBatch10/ObliqueTangentProjection.lean",
+      "line": 26,
+      "blob": "2ea25ee2ab3462fe19e5cdacd8fd5717af4bd015",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 34,
+      "expected_source_git_blob": "2ea25ee2ab3462fe19e5cdacd8fd5717af4bd015",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stableTangentRestriction",
+      "group": "core",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.StableTrivializationInput",
+      "source": "CriticalEmbedding/NewBatch10/StableTrivializationInput.lean",
+      "line": 30,
+      "blob": "16074c0edd8e6283f11072b55e42108957b77187",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 35,
+      "expected_source_git_blob": "16074c0edd8e6283f11072b55e42108957b77187",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.smooth_stable_columns_and_tangent",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableTrivializationInput",
+      "source": "CriticalEmbedding/NewBatch10/StableTrivializationInput.lean",
+      "line": 38,
+      "blob": "16074c0edd8e6283f11072b55e42108957b77187",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 36,
+      "expected_source_git_blob": "16074c0edd8e6283f11072b55e42108957b77187",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.exists_orthogonal_tangent_data_of_stable_trivialization",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableTrivializationInput",
+      "source": "CriticalEmbedding/NewBatch10/StableTrivializationInput.lean",
+      "line": 57,
+      "blob": "16074c0edd8e6283f11072b55e42108957b77187",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 37,
+      "expected_source_git_blob": "16074c0edd8e6283f11072b55e42108957b77187",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stableSummandInclusion",
+      "group": "core",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+      "source": "CriticalEmbedding/NewBatch10/StableBundleRestriction.lean",
+      "line": 36,
+      "blob": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 38,
+      "expected_source_git_blob": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.contMDiff_stableSummandInclusion",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+      "source": "CriticalEmbedding/NewBatch10/StableBundleRestriction.lean",
+      "line": 42,
+      "blob": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 39,
+      "expected_source_git_blob": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.contMDiff_stableTangentRestriction_of_full",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+      "source": "CriticalEmbedding/NewBatch10/StableBundleRestriction.lean",
+      "line": 63,
+      "blob": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 40,
+      "expected_source_git_blob": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stableFst_projection",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+      "source": "CriticalEmbedding/NewBatch10/ProjectedStableInverse.lean",
+      "line": 26,
+      "blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 41,
+      "expected_source_git_blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.projectedStableEquiv_symm_apply",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+      "source": "CriticalEmbedding/NewBatch10/ProjectedStableInverse.lean",
+      "line": 37,
+      "blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 42,
+      "expected_source_git_blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv",
+      "group": "core",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+      "source": "CriticalEmbedding/NewBatch10/ProjectedStableInverse.lean",
+      "line": 48,
+      "blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 43,
+      "expected_source_git_blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv_apply",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+      "source": "CriticalEmbedding/NewBatch10/ProjectedStableInverse.lean",
+      "line": 61,
+      "blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 44,
+      "expected_source_git_blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.projectedStableContinuousEquiv_symm_apply",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+      "source": "CriticalEmbedding/NewBatch10/ProjectedStableInverse.lean",
+      "line": 65,
+      "blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 45,
+      "expected_source_git_blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.contMDiff_projectedStableInverse_eval",
+      "group": "core",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+      "source": "CriticalEmbedding/NewBatch10/ProjectedStableInverse.lean",
+      "line": 75,
+      "blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "first_published_commit": "fd305bfd033c7263af928a9a93cc68c01304e10d",
+      "query_index": 46,
+      "expected_source_git_blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stableFst_twoNormalProjection",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "source": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+      "line": 37,
+      "blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "first_published_commit": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+      "query_index": 47,
+      "expected_source_git_blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv",
+      "group": "extensions",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "source": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+      "line": 50,
+      "blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "first_published_commit": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+      "query_index": 48,
+      "expected_source_git_blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_apply",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "source": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+      "line": 91,
+      "blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "first_published_commit": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+      "query_index": 49,
+      "expected_source_git_blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.twoProjectedStableLinearEquiv_symm_apply",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "source": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+      "line": 96,
+      "blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "first_published_commit": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+      "query_index": 50,
+      "expected_source_git_blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv",
+      "group": "extensions",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "source": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+      "line": 108,
+      "blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "first_published_commit": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+      "query_index": 51,
+      "expected_source_git_blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_apply",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "source": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+      "line": 118,
+      "blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "first_published_commit": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+      "query_index": 52,
+      "expected_source_git_blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.twoProjectedStableEquiv_symm_apply",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "source": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+      "line": 123,
+      "blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "first_published_commit": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+      "query_index": 53,
+      "expected_source_git_blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.contMDiff_twoProjectedStableInverse_eval",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "source": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+      "line": 134,
+      "blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "first_published_commit": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+      "query_index": 54,
+      "expected_source_git_blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.smoothBundleTrivialization",
+      "group": "extensions",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.SmoothBundleTrivialization",
+      "source": "CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean",
+      "line": 33,
+      "blob": "086cda2ea35ea328a0d330cf3adc8254eb95e12c",
+      "first_published_commit": "a2126358e256146e65a78694361cb055e4707511",
+      "query_index": 55,
+      "expected_source_git_blob": "086cda2ea35ea328a0d330cf3adc8254eb95e12c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.smoothBundleTrivialization_apply",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.SmoothBundleTrivialization",
+      "source": "CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean",
+      "line": 83,
+      "blob": "086cda2ea35ea328a0d330cf3adc8254eb95e12c",
+      "first_published_commit": "a2126358e256146e65a78694361cb055e4707511",
+      "query_index": 56,
+      "expected_source_git_blob": "086cda2ea35ea328a0d330cf3adc8254eb95e12c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.smoothBundleTrivialization_symm_apply",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.SmoothBundleTrivialization",
+      "source": "CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean",
+      "line": 86,
+      "blob": "086cda2ea35ea328a0d330cf3adc8254eb95e12c",
+      "first_published_commit": "a2126358e256146e65a78694361cb055e4707511",
+      "query_index": 57,
+      "expected_source_git_blob": "086cda2ea35ea328a0d330cf3adc8254eb95e12c",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.complementCoordinateEquiv",
+      "group": "extensions",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+      "source": "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean",
+      "line": 29,
+      "blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "first_published_commit": "a2126358e256146e65a78694361cb055e4707511",
+      "query_index": 58,
+      "expected_source_git_blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.complementCoordinateEquiv_apply",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+      "source": "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean",
+      "line": 45,
+      "blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "first_published_commit": "a2126358e256146e65a78694361cb055e4707511",
+      "query_index": 59,
+      "expected_source_git_blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.complementCoordinateEquiv_symm_apply",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+      "source": "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean",
+      "line": 50,
+      "blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "first_published_commit": "a2126358e256146e65a78694361cb055e4707511",
+      "query_index": 60,
+      "expected_source_git_blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv",
+      "group": "extensions",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+      "source": "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean",
+      "line": 56,
+      "blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "first_published_commit": "a2126358e256146e65a78694361cb055e4707511",
+      "query_index": 61,
+      "expected_source_git_blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv_apply",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+      "source": "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean",
+      "line": 65,
+      "blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "first_published_commit": "a2126358e256146e65a78694361cb055e4707511",
+      "query_index": 62,
+      "expected_source_git_blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.cancelledStableLinearEquiv_symm_apply",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+      "source": "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean",
+      "line": 74,
+      "blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "first_published_commit": "a2126358e256146e65a78694361cb055e4707511",
+      "query_index": 63,
+      "expected_source_git_blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.contMDiff_stableLeftInclusion",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+      "source": "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean",
+      "line": 93,
+      "blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "first_published_commit": "a2126358e256146e65a78694361cb055e4707511",
+      "query_index": 64,
+      "expected_source_git_blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.contMDiff_cancelledStableLinearEquiv",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+      "source": "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean",
+      "line": 106,
+      "blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "first_published_commit": "a2126358e256146e65a78694361cb055e4707511",
+      "query_index": 65,
+      "expected_source_git_blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.exists_critical_stable_bundle_trivialization",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+      "source": "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean",
+      "line": 128,
+      "blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "first_published_commit": "a2126358e256146e65a78694361cb055e4707511",
+      "query_index": 66,
+      "expected_source_git_blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.exists_critical_oblique_tangent_cancellation",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+      "source": "CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.lean",
+      "line": 31,
+      "blob": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+      "first_published_commit": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+      "query_index": 67,
+      "expected_source_git_blob": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_stable_trivialization",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+      "source": "CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.lean",
+      "line": 68,
+      "blob": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+      "first_published_commit": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+      "query_index": 68,
+      "expected_source_git_blob": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.exists_critical_tangent_injection_of_full_stable_bundle",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+      "source": "CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.lean",
+      "line": 85,
+      "blob": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+      "first_published_commit": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+      "query_index": 69,
+      "expected_source_git_blob": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.Checks.critical_injection_gram_from_stable_trivialization",
+      "group": "extensions",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.CancellationChecks",
+      "source": "CriticalEmbedding/NewBatch10/CancellationChecks.lean",
+      "line": 27,
+      "blob": "a59b8b2ba2ce41f0dcf9e5a7922b78c5f996e742",
+      "first_published_commit": "7181940ad1f671f73dd4bacb3622b8fb40455a5b",
+      "query_index": 70,
+      "expected_source_git_blob": "a59b8b2ba2ce41f0dcf9e5a7922b78c5f996e742",
+      "observation_class": "I1 historical public",
+      "historical_named_check": true
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.tangentAnalysis_eq_cancelledStable_comp_inl",
+      "group": "T7g",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+      "source": "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean",
+      "line": 32,
+      "blob": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "first_published_commit": "7bc329d760d57ccbd41e2f7ea2b3a3688fbacb55",
+      "query_index": 71,
+      "expected_source_git_blob": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.cancelledStable_symm_tangentAnalysis",
+      "group": "T7g",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+      "source": "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean",
+      "line": 44,
+      "blob": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "first_published_commit": "7bc329d760d57ccbd41e2f7ea2b3a3688fbacb55",
+      "query_index": 72,
+      "expected_source_git_blob": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.mem_tangentAnalysis_range_iff_aux_eq_zero",
+      "group": "T7g",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+      "source": "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean",
+      "line": 57,
+      "blob": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "first_published_commit": "7bc329d760d57ccbd41e2f7ea2b3a3688fbacb55",
+      "query_index": 73,
+      "expected_source_git_blob": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stableTrivialization_tangent_apply",
+      "group": "T7g",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+      "source": "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean",
+      "line": 84,
+      "blob": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "first_published_commit": "7bc329d760d57ccbd41e2f7ea2b3a3688fbacb55",
+      "query_index": 74,
+      "expected_source_git_blob": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.exists_critical_stable_trivialization_with_tangent_restriction",
+      "group": "T7g",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+      "source": "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean",
+      "line": 99,
+      "blob": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "first_published_commit": "7bc329d760d57ccbd41e2f7ea2b3a3688fbacb55",
+      "query_index": 75,
+      "expected_source_git_blob": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap",
+      "group": "T8",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+      "source": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+      "line": 25,
+      "blob": "0bff94717e0bf1612ea565fffd7ca52c27c8edd6",
+      "first_published_commit": "76c54a399448c57ae01f35382b5da9eb8a97722d",
+      "query_index": 76,
+      "expected_source_git_blob": "0585d29849669be4cf58865c6a40fbc9e8deae05",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_apply",
+      "group": "T8",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+      "source": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+      "line": 30,
+      "blob": "0bff94717e0bf1612ea565fffd7ca52c27c8edd6",
+      "first_published_commit": "76c54a399448c57ae01f35382b5da9eb8a97722d",
+      "query_index": 77,
+      "expected_source_git_blob": "0585d29849669be4cf58865c6a40fbc9e8deae05",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.mem_normalSpace_graphLeft_iff",
+      "group": "T8",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+      "source": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+      "line": 37,
+      "blob": "0bff94717e0bf1612ea565fffd7ca52c27c8edd6",
+      "first_published_commit": "76c54a399448c57ae01f35382b5da9eb8a97722d",
+      "query_index": 78,
+      "expected_source_git_blob": "0585d29849669be4cf58865c6a40fbc9e8deae05",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_injective",
+      "group": "T8",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+      "source": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+      "line": 59,
+      "blob": "0bff94717e0bf1612ea565fffd7ca52c27c8edd6",
+      "first_published_commit": "76c54a399448c57ae01f35382b5da9eb8a97722d",
+      "query_index": 79,
+      "expected_source_git_blob": "0585d29849669be4cf58865c6a40fbc9e8deae05",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.stabilizedNormalFiberMap_range",
+      "group": "T8",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+      "source": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+      "line": 66,
+      "blob": "0bff94717e0bf1612ea565fffd7ca52c27c8edd6",
+      "first_published_commit": "76c54a399448c57ae01f35382b5da9eb8a97722d",
+      "query_index": 80,
+      "expected_source_git_blob": "0585d29849669be4cf58865c6a40fbc9e8deae05",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalFiberMap_eval",
+      "group": "T8",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+      "source": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+      "line": 116,
+      "blob": "0bff94717e0bf1612ea565fffd7ca52c27c8edd6",
+      "first_published_commit": "76c54a399448c57ae01f35382b5da9eb8a97722d",
+      "query_index": 81,
+      "expected_source_git_blob": "0585d29849669be4cf58865c6a40fbc9e8deae05",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.continuous_stabilizedNormalColumns",
+      "group": "T8",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StabilizedNormalSections",
+      "source": "CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean",
+      "line": 34,
+      "blob": "bc3a5cb3615437f66cb04cfe91f94ec98710b2ba",
+      "first_published_commit": "76c54a399448c57ae01f35382b5da9eb8a97722d",
+      "query_index": 82,
+      "expected_source_git_blob": "bc3a5cb3615437f66cb04cfe91f94ec98710b2ba",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.contMDiff_stabilizedNormalSection",
+      "group": "T8",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StabilizedNormalSections",
+      "source": "CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean",
+      "line": 81,
+      "blob": "bc3a5cb3615437f66cb04cfe91f94ec98710b2ba",
+      "first_published_commit": "76c54a399448c57ae01f35382b5da9eb8a97722d",
+      "query_index": 83,
+      "expected_source_git_blob": "bc3a5cb3615437f66cb04cfe91f94ec98710b2ba",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.hermiteWickEquiv",
+      "group": "T9",
+      "kind": "def",
+      "module": "CriticalEmbedding.NewBatch10.HermiteWickCoordinates",
+      "source": "CriticalEmbedding/NewBatch10/HermiteWickCoordinates.lean",
+      "line": 46,
+      "blob": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "first_published_commit": "3e63b49e978619294777fbfe4bb9a4aef6423f16",
+      "query_index": 84,
+      "expected_source_git_blob": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.hermiteWickEquiv_monomial",
+      "group": "T9",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.HermiteWickCoordinates",
+      "source": "CriticalEmbedding/NewBatch10/HermiteWickCoordinates.lean",
+      "line": 50,
+      "blob": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "first_published_commit": "3e63b49e978619294777fbfe4bb9a4aef6423f16",
+      "query_index": 85,
+      "expected_source_git_blob": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.hermiteWickEquiv_mem_restrictTotalDegree_iff",
+      "group": "T9",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.HermiteWickCoordinates",
+      "source": "CriticalEmbedding/NewBatch10/HermiteWickCoordinates.lean",
+      "line": 60,
+      "blob": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "first_published_commit": "3e63b49e978619294777fbfe4bb9a4aef6423f16",
+      "query_index": 86,
+      "expected_source_git_blob": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.hermiteWickEquiv_X_mul",
+      "group": "T9",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.HermiteWickOperators",
+      "source": "CriticalEmbedding/NewBatch10/HermiteWickOperators.lean",
+      "line": 36,
+      "blob": "7e9dcecbc7fdcb2865fce747b85a2fe045c0ac98",
+      "first_published_commit": "3e63b49e978619294777fbfe4bb9a4aef6423f16",
+      "query_index": 87,
+      "expected_source_git_blob": "7e9dcecbc7fdcb2865fce747b85a2fe045c0ac98",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.pderiv_hermiteWickEquiv",
+      "group": "T9",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.HermiteWickOperators",
+      "source": "CriticalEmbedding/NewBatch10/HermiteWickOperators.lean",
+      "line": 76,
+      "blob": "7e9dcecbc7fdcb2865fce747b85a2fe045c0ac98",
+      "first_published_commit": "3e63b49e978619294777fbfe4bb9a4aef6423f16",
+      "query_index": 88,
+      "expected_source_git_blob": "7e9dcecbc7fdcb2865fce747b85a2fe045c0ac98",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.pderiv_bind₁",
+      "group": "T10",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivative",
+      "source": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivative.lean",
+      "line": 17,
+      "blob": "23ed53006b6862bef48bf9543b2ab370098530ec",
+      "first_published_commit": "72b57b61356d763029a4da446841def3339f924e",
+      "query_index": 89,
+      "expected_source_git_blob": "23ed53006b6862bef48bf9543b2ab370098530ec",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.factorialCoeffPairing_X_mul",
+      "group": "T11",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.PolynomialFactorialPairing",
+      "source": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean",
+      "line": 39,
+      "blob": "2015a47ce8bc24f65635d95af153665794821bd4",
+      "first_published_commit": "5806c1e8f4349fe4f8ccd2213a8f277131dedc2d",
+      "query_index": 90,
+      "expected_source_git_blob": "2015a47ce8bc24f65635d95af153665794821bd4",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.totalDegree_bind₁_le",
+      "group": "T12",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegree",
+      "source": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegree.lean",
+      "line": 16,
+      "blob": "38456fc8ef2ad28c810041d2d6bfda429ce9b6be",
+      "first_published_commit": "68fdb24509ff610194b2356d2b1e81c59b97f8b8",
+      "query_index": 91,
+      "expected_source_git_blob": "38456fc8ef2ad28c810041d2d6bfda429ce9b6be",
+      "observation_class": "I1 historical public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_fst",
+      "group": "T13",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.BundleProductProjections",
+      "source": "CriticalEmbedding/NewBatch10/BundleProductProjections.lean",
+      "line": 28,
+      "blob": "3a0fbcd6bc24f0e2cba8140bea9f84a060468d94",
+      "first_published_commit": "def0e8df156ec084e9769f91520b49880c71b391",
+      "query_index": 92,
+      "expected_source_git_blob": "3a0fbcd6bc24f0e2cba8140bea9f84a060468d94",
+      "observation_class": "later published public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.contMDiff_fiberwiseProd_snd",
+      "group": "T13",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.BundleProductProjections",
+      "source": "CriticalEmbedding/NewBatch10/BundleProductProjections.lean",
+      "line": 41,
+      "blob": "3a0fbcd6bc24f0e2cba8140bea9f84a060468d94",
+      "first_published_commit": "def0e8df156ec084e9769f91520b49880c71b391",
+      "query_index": 93,
+      "expected_source_git_blob": "3a0fbcd6bc24f0e2cba8140bea9f84a060468d94",
+      "observation_class": "later published public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.sectionVerticalDerivativeAtZero_eq",
+      "group": "T14",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.SectionZeroDerivative",
+      "source": "CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean",
+      "line": 28,
+      "blob": "7fb2a520115f6e639464caeda1707d614b0155ca",
+      "first_published_commit": "b6e73956045684e95eb39f74583c9d17338d6565",
+      "query_index": 94,
+      "expected_source_git_blob": "7fb2a520115f6e639464caeda1707d614b0155ca",
+      "observation_class": "later published public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.mvfderiv_bundleMap_apply_at_section_zero",
+      "group": "T15",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.SectionZeroNaturality",
+      "source": "CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean",
+      "line": 27,
+      "blob": "dc00dfb06226074bd800fb5e0809fce5a28ac2fe",
+      "first_published_commit": "746db21536118418e2227da96600942a32145377",
+      "query_index": 95,
+      "expected_source_git_blob": "dc00dfb06226074bd800fb5e0809fce5a28ac2fe",
+      "observation_class": "later published public",
+      "historical_named_check": false
+    },
+    {
+      "name": "CriticalEmbedding.NewBatch10.contMDiff_normalTotalInclusion",
+      "group": "T16",
+      "kind": "theorem",
+      "module": "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+      "source": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+      "line": 91,
+      "blob": "0bff94717e0bf1612ea565fffd7ca52c27c8edd6",
+      "first_published_commit": null,
+      "query_index": 96,
+      "expected_source_git_blob": "0585d29849669be4cf58865c6a40fbc9e8deae05",
+      "observation_class": "formerly private, visibility edit pending",
+      "historical_named_check": false
+    }
+  ],
+  "gates": [
+    {
+      "gate": 1,
+      "label": "old_leaf_and_joint_observers",
+      "roots": [
+        "CriticalEmbedding.NewBatch10.StabilizedNormalChecks",
+        "CriticalEmbedding.NewBatch10.PublishedChecks",
+        "CriticalEmbedding.NewBatch10.BundleProductProjectionsChecks",
+        "CriticalEmbedding.NewBatch10.SectionZeroDerivativeChecks",
+        "CriticalEmbedding.NewBatch10.SectionZeroNaturalityChecks"
+      ],
+      "project_module_count": 68,
+      "project_modules": [
+        "CriticalEmbedding.Correction.Phase1.HermiteOccupationSynthesis",
+        "CriticalEmbedding.Correction.Phase1.HermitePolynomialChecks",
+        "CriticalEmbedding.Correction.Phase1.HermiteTensorOperators",
+        "CriticalEmbedding.Correction.Phase1.HermiteTensorSpan",
+        "CriticalEmbedding.Correction.Phase1.OccupationLadderChecks",
+        "CriticalEmbedding.Correction.Phase1.PolynomialCurl",
+        "CriticalEmbedding.Foundations.Phase1.BundleHomOperations",
+        "CriticalEmbedding.Foundations.Phase1.BundleKernel",
+        "CriticalEmbedding.Foundations.Phase1.BundleSmooth",
+        "CriticalEmbedding.Foundations.Phase1.KernelAtlas",
+        "CriticalEmbedding.Foundations.Phase1.KernelBundle",
+        "CriticalEmbedding.Foundations.Phase1.KernelSubbundle",
+        "CriticalEmbedding.Foundations.Phase1.NormalBundle",
+        "CriticalEmbedding.Foundations.Phase1.StressBundleCore",
+        "CriticalEmbedding.Foundations.Phase1.StressMetric",
+        "CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+        "CriticalEmbedding.Foundations.Target",
+        "CriticalEmbedding.Installation.PulsePrimitive",
+        "CriticalEmbedding.Installation.PulseRotation",
+        "CriticalEmbedding.Installation.PulseWindowAcceleration",
+        "CriticalEmbedding.Installation.PulseWindowReserve",
+        "CriticalEmbedding.Installation.PulseWindows",
+        "CriticalEmbedding.NewBatch02.HyperplaneFrame",
+        "CriticalEmbedding.NewBatch02.OmittedDirections",
+        "CriticalEmbedding.NewBatch02.SmoothHyperplane",
+        "CriticalEmbedding.NewBatch02.TangentCancellation",
+        "CriticalEmbedding.NewBatch02.TwoColumnCancellation",
+        "CriticalEmbedding.NewBatch10.BundleProductProjections",
+        "CriticalEmbedding.NewBatch10.BundleProductProjectionsChecks",
+        "CriticalEmbedding.NewBatch10.CancellationChecks",
+        "CriticalEmbedding.NewBatch10.Checks",
+        "CriticalEmbedding.NewBatch10.HermiteWickCoordinates",
+        "CriticalEmbedding.NewBatch10.HermiteWickOperators",
+        "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+        "CriticalEmbedding.NewBatch10.ObliqueTangentProjection",
+        "CriticalEmbedding.NewBatch10.PolynomialFactorialPairing",
+        "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegree",
+        "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivative",
+        "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+        "CriticalEmbedding.NewBatch10.PublishedAll",
+        "CriticalEmbedding.NewBatch10.PublishedChecks",
+        "CriticalEmbedding.NewBatch10.SectionZeroDerivative",
+        "CriticalEmbedding.NewBatch10.SectionZeroDerivativeChecks",
+        "CriticalEmbedding.NewBatch10.SectionZeroNaturality",
+        "CriticalEmbedding.NewBatch10.SectionZeroNaturalityChecks",
+        "CriticalEmbedding.NewBatch10.SmoothBundleTrivialization",
+        "CriticalEmbedding.NewBatch10.SmoothTwoFrame",
+        "CriticalEmbedding.NewBatch10.StabilizedNormalChecks",
+        "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+        "CriticalEmbedding.NewBatch10.StabilizedNormalSections",
+        "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+        "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+        "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+        "CriticalEmbedding.NewBatch10.StableTrivializationInput",
+        "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+        "CriticalEmbedding.NewBatch10.TransverseComplement",
+        "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+        "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+        "CriticalEmbedding.Reference.Checks.Inventory",
+        "CriticalEmbedding.Reference.CriticalSeed",
+        "CriticalEmbedding.Reference.GraphEstimates",
+        "CriticalEmbedding.Reference.GraphSeed",
+        "CriticalEmbedding.Reference.HeightCharts",
+        "CriticalEmbedding.Reference.HeightExistence",
+        "CriticalEmbedding.Reference.HeightStability",
+        "CriticalEmbedding.Reference.InterfaceDraft",
+        "CriticalEmbedding.Reference.MetricReserve",
+        "CriticalEmbedding.Reference.ReferenceSeed"
+      ]
+    },
+    {
+      "gate": 2,
+      "label": "strict_visibility_source",
+      "roots": [
+        "CriticalEmbedding.NewBatch10.StabilizedNormalColumns"
+      ],
+      "project_module_count": 16,
+      "project_modules": [
+        "CriticalEmbedding.Foundations.Phase1.BundleKernel",
+        "CriticalEmbedding.Foundations.Phase1.BundleSmooth",
+        "CriticalEmbedding.Foundations.Phase1.KernelAtlas",
+        "CriticalEmbedding.Foundations.Phase1.KernelBundle",
+        "CriticalEmbedding.Foundations.Phase1.KernelSubbundle",
+        "CriticalEmbedding.Foundations.Phase1.NormalBundle",
+        "CriticalEmbedding.Foundations.Target",
+        "CriticalEmbedding.NewBatch10.ObliqueTangentProjection",
+        "CriticalEmbedding.NewBatch10.SmoothTwoFrame",
+        "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+        "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+        "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+        "CriticalEmbedding.NewBatch10.StableTrivializationInput",
+        "CriticalEmbedding.NewBatch10.TransverseComplement",
+        "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+        "CriticalEmbedding.Reference.GraphSeed"
+      ]
+    },
+    {
+      "gate": 3,
+      "label": "strict_new_joint_observer",
+      "roots": [
+        "CriticalEmbedding.NewBatch10.NormalInclusionExportChecks"
+      ],
+      "project_module_count": 64,
+      "project_modules": [
+        "CriticalEmbedding.Correction.Phase1.HermiteOccupationSynthesis",
+        "CriticalEmbedding.Correction.Phase1.HermitePolynomialChecks",
+        "CriticalEmbedding.Correction.Phase1.HermiteTensorOperators",
+        "CriticalEmbedding.Correction.Phase1.HermiteTensorSpan",
+        "CriticalEmbedding.Correction.Phase1.OccupationLadderChecks",
+        "CriticalEmbedding.Correction.Phase1.PolynomialCurl",
+        "CriticalEmbedding.Foundations.Phase1.BundleHomOperations",
+        "CriticalEmbedding.Foundations.Phase1.BundleKernel",
+        "CriticalEmbedding.Foundations.Phase1.BundleSmooth",
+        "CriticalEmbedding.Foundations.Phase1.KernelAtlas",
+        "CriticalEmbedding.Foundations.Phase1.KernelBundle",
+        "CriticalEmbedding.Foundations.Phase1.KernelSubbundle",
+        "CriticalEmbedding.Foundations.Phase1.NormalBundle",
+        "CriticalEmbedding.Foundations.Phase1.StressBundleCore",
+        "CriticalEmbedding.Foundations.Phase1.StressMetric",
+        "CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+        "CriticalEmbedding.Foundations.Target",
+        "CriticalEmbedding.Installation.PulsePrimitive",
+        "CriticalEmbedding.Installation.PulseRotation",
+        "CriticalEmbedding.Installation.PulseWindowAcceleration",
+        "CriticalEmbedding.Installation.PulseWindowReserve",
+        "CriticalEmbedding.Installation.PulseWindows",
+        "CriticalEmbedding.NewBatch02.HyperplaneFrame",
+        "CriticalEmbedding.NewBatch02.OmittedDirections",
+        "CriticalEmbedding.NewBatch02.SmoothHyperplane",
+        "CriticalEmbedding.NewBatch02.TangentCancellation",
+        "CriticalEmbedding.NewBatch02.TwoColumnCancellation",
+        "CriticalEmbedding.NewBatch10.BundleProductProjections",
+        "CriticalEmbedding.NewBatch10.CancellationChecks",
+        "CriticalEmbedding.NewBatch10.Checks",
+        "CriticalEmbedding.NewBatch10.HermiteWickCoordinates",
+        "CriticalEmbedding.NewBatch10.HermiteWickOperators",
+        "CriticalEmbedding.NewBatch10.NormalInclusionExportChecks",
+        "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+        "CriticalEmbedding.NewBatch10.ObliqueTangentProjection",
+        "CriticalEmbedding.NewBatch10.PolynomialFactorialPairing",
+        "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegree",
+        "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivative",
+        "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+        "CriticalEmbedding.NewBatch10.PublishedAll",
+        "CriticalEmbedding.NewBatch10.SectionZeroDerivative",
+        "CriticalEmbedding.NewBatch10.SectionZeroNaturality",
+        "CriticalEmbedding.NewBatch10.SmoothBundleTrivialization",
+        "CriticalEmbedding.NewBatch10.SmoothTwoFrame",
+        "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+        "CriticalEmbedding.NewBatch10.StabilizedNormalSections",
+        "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+        "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+        "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+        "CriticalEmbedding.NewBatch10.StableTrivializationInput",
+        "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+        "CriticalEmbedding.NewBatch10.TransverseComplement",
+        "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+        "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+        "CriticalEmbedding.Reference.Checks.Inventory",
+        "CriticalEmbedding.Reference.CriticalSeed",
+        "CriticalEmbedding.Reference.GraphEstimates",
+        "CriticalEmbedding.Reference.GraphSeed",
+        "CriticalEmbedding.Reference.HeightCharts",
+        "CriticalEmbedding.Reference.HeightExistence",
+        "CriticalEmbedding.Reference.HeightStability",
+        "CriticalEmbedding.Reference.InterfaceDraft",
+        "CriticalEmbedding.Reference.MetricReserve",
+        "CriticalEmbedding.Reference.ReferenceSeed"
+      ]
+    },
+    {
+      "gate": 4,
+      "label": "new_observer_and_unchanged_root",
+      "roots": [
+        "CriticalEmbedding.NewBatch10.NormalInclusionExportChecks",
+        "CriticalEmbedding"
+      ],
+      "project_module_count": 65,
+      "project_modules": [
+        "CriticalEmbedding",
+        "CriticalEmbedding.Correction.Phase1.HermiteOccupationSynthesis",
+        "CriticalEmbedding.Correction.Phase1.HermitePolynomialChecks",
+        "CriticalEmbedding.Correction.Phase1.HermiteTensorOperators",
+        "CriticalEmbedding.Correction.Phase1.HermiteTensorSpan",
+        "CriticalEmbedding.Correction.Phase1.OccupationLadderChecks",
+        "CriticalEmbedding.Correction.Phase1.PolynomialCurl",
+        "CriticalEmbedding.Foundations.Phase1.BundleHomOperations",
+        "CriticalEmbedding.Foundations.Phase1.BundleKernel",
+        "CriticalEmbedding.Foundations.Phase1.BundleSmooth",
+        "CriticalEmbedding.Foundations.Phase1.KernelAtlas",
+        "CriticalEmbedding.Foundations.Phase1.KernelBundle",
+        "CriticalEmbedding.Foundations.Phase1.KernelSubbundle",
+        "CriticalEmbedding.Foundations.Phase1.NormalBundle",
+        "CriticalEmbedding.Foundations.Phase1.StressBundleCore",
+        "CriticalEmbedding.Foundations.Phase1.StressMetric",
+        "CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+        "CriticalEmbedding.Foundations.Target",
+        "CriticalEmbedding.Installation.PulsePrimitive",
+        "CriticalEmbedding.Installation.PulseRotation",
+        "CriticalEmbedding.Installation.PulseWindowAcceleration",
+        "CriticalEmbedding.Installation.PulseWindowReserve",
+        "CriticalEmbedding.Installation.PulseWindows",
+        "CriticalEmbedding.NewBatch02.HyperplaneFrame",
+        "CriticalEmbedding.NewBatch02.OmittedDirections",
+        "CriticalEmbedding.NewBatch02.SmoothHyperplane",
+        "CriticalEmbedding.NewBatch02.TangentCancellation",
+        "CriticalEmbedding.NewBatch02.TwoColumnCancellation",
+        "CriticalEmbedding.NewBatch10.BundleProductProjections",
+        "CriticalEmbedding.NewBatch10.CancellationChecks",
+        "CriticalEmbedding.NewBatch10.Checks",
+        "CriticalEmbedding.NewBatch10.HermiteWickCoordinates",
+        "CriticalEmbedding.NewBatch10.HermiteWickOperators",
+        "CriticalEmbedding.NewBatch10.NormalInclusionExportChecks",
+        "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+        "CriticalEmbedding.NewBatch10.ObliqueTangentProjection",
+        "CriticalEmbedding.NewBatch10.PolynomialFactorialPairing",
+        "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegree",
+        "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivative",
+        "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+        "CriticalEmbedding.NewBatch10.PublishedAll",
+        "CriticalEmbedding.NewBatch10.SectionZeroDerivative",
+        "CriticalEmbedding.NewBatch10.SectionZeroNaturality",
+        "CriticalEmbedding.NewBatch10.SmoothBundleTrivialization",
+        "CriticalEmbedding.NewBatch10.SmoothTwoFrame",
+        "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+        "CriticalEmbedding.NewBatch10.StabilizedNormalSections",
+        "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+        "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+        "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+        "CriticalEmbedding.NewBatch10.StableTrivializationInput",
+        "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+        "CriticalEmbedding.NewBatch10.TransverseComplement",
+        "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+        "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+        "CriticalEmbedding.Reference.Checks.Inventory",
+        "CriticalEmbedding.Reference.CriticalSeed",
+        "CriticalEmbedding.Reference.GraphEstimates",
+        "CriticalEmbedding.Reference.GraphSeed",
+        "CriticalEmbedding.Reference.HeightCharts",
+        "CriticalEmbedding.Reference.HeightExistence",
+        "CriticalEmbedding.Reference.HeightStability",
+        "CriticalEmbedding.Reference.InterfaceDraft",
+        "CriticalEmbedding.Reference.MetricReserve",
+        "CriticalEmbedding.Reference.ReferenceSeed"
+      ]
+    }
+  ],
+  "project_import_closure": [
+    {
+      "module": "CriticalEmbedding",
+      "path": "CriticalEmbedding.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "published_bytes": 44,
+      "expected_git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "expected_sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "expected_bytes": 44,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Target"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.Correction.Phase1.HermiteOccupationSynthesis",
+      "path": "CriticalEmbedding/Correction/Phase1/HermiteOccupationSynthesis.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "3086dedc99d6922791072b3aff84003d2a5c5465",
+      "published_bytes": 6803,
+      "expected_git_blob": "3086dedc99d6922791072b3aff84003d2a5c5465",
+      "expected_sha256": "5e8f59f1b39e004a9ca68be89e4bd3ed3aafc256b7fab59e6cda3686eb8fc565",
+      "expected_bytes": 6803,
+      "project_imports": [
+        "CriticalEmbedding.Correction.Phase1.HermitePolynomialChecks",
+        "CriticalEmbedding.Correction.Phase1.OccupationLadderChecks"
+      ],
+      "external_imports": [
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Correction.Phase1.HermitePolynomialChecks",
+      "path": "CriticalEmbedding/Correction/Phase1/HermitePolynomialChecks.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "074047922108a147125a79cf2f0bdce4db4c2e5f",
+      "published_bytes": 3933,
+      "expected_git_blob": "074047922108a147125a79cf2f0bdce4db4c2e5f",
+      "expected_sha256": "ccd4a87506e876fb22543d7474f7e60ef79a706fb5566c66a2225670ae02713c",
+      "expected_bytes": 3933,
+      "project_imports": [],
+      "external_imports": [
+        "Mathlib.Algebra.Polynomial.Sequence",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.RingTheory.Polynomial.Hermite.Basic",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Correction.Phase1.HermiteTensorOperators",
+      "path": "CriticalEmbedding/Correction/Phase1/HermiteTensorOperators.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "972c396545b51ce58463900d81ced40fb84d9fe6",
+      "published_bytes": 6814,
+      "expected_git_blob": "972c396545b51ce58463900d81ced40fb84d9fe6",
+      "expected_sha256": "860a083a150bab39f57871cce543af53402f841527016b3c6d98e8ab40a0993b",
+      "expected_bytes": 6814,
+      "project_imports": [
+        "CriticalEmbedding.Correction.Phase1.HermiteTensorSpan",
+        "CriticalEmbedding.Correction.Phase1.PolynomialCurl"
+      ],
+      "external_imports": [
+        "Mathlib.Algebra.Polynomial.Derivation",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Correction.Phase1.HermiteTensorSpan",
+      "path": "CriticalEmbedding/Correction/Phase1/HermiteTensorSpan.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "f11cf3ae388e1ef00ea08d93e01d54b50f7c9bbc",
+      "published_bytes": 8922,
+      "expected_git_blob": "f11cf3ae388e1ef00ea08d93e01d54b50f7c9bbc",
+      "expected_sha256": "d36e91ecd6585332a9154d41163e654caed45437b90ecff8e6aa4a454bd3970d",
+      "expected_bytes": 8922,
+      "project_imports": [
+        "CriticalEmbedding.Correction.Phase1.HermiteOccupationSynthesis"
+      ],
+      "external_imports": [
+        "Mathlib.RingTheory.MvPolynomial.Basic",
+        "Mathlib.Algebra.Group.Pointwise.Set.BigOperators",
+        "Mathlib.Algebra.Algebra.Operations",
+        "Mathlib.LinearAlgebra.Dimension.OrzechProperty"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Correction.Phase1.OccupationLadderChecks",
+      "path": "CriticalEmbedding/Correction/Phase1/OccupationLadderChecks.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "f6f471afd396beed241c067ab0dd91bf5a9ef6a8",
+      "published_bytes": 9186,
+      "expected_git_blob": "f6f471afd396beed241c067ab0dd91bf5a9ef6a8",
+      "expected_sha256": "10b628fc3fb9b9d134854ea963d64257cdc4fd28bd518b8eeeb83d32723d4c9d",
+      "expected_bytes": 9186,
+      "project_imports": [],
+      "external_imports": [
+        "Mathlib.Analysis.Complex.Norm",
+        "Mathlib.Topology.Algebra.InfiniteSum.Real",
+        "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Correction.Phase1.PolynomialCurl",
+      "path": "CriticalEmbedding/Correction/Phase1/PolynomialCurl.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "5f582d963631ec4eb871c051872c4a2c1d0f430e",
+      "published_bytes": 6035,
+      "expected_git_blob": "5f582d963631ec4eb871c051872c4a2c1d0f430e",
+      "expected_sha256": "267ad13c7aba94f8c1bc875d9ea2b7f034b2233c3e5fb7224bbc0a6866ab61b6",
+      "expected_bytes": 6035,
+      "project_imports": [],
+      "external_imports": [
+        "Mathlib.Algebra.MvPolynomial.PDeriv",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.LinearAlgebra.Matrix.Hermitian",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Phase1.BundleHomOperations",
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleHomOperations.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "06da10951982e7ff2da758e7a4a885805b2dc170",
+      "published_bytes": 5639,
+      "expected_git_blob": "06da10951982e7ff2da758e7a4a885805b2dc170",
+      "expected_sha256": "329a20e1f1adb57a6345eedbc67d3ad950a87bbfc585ec8525d625033b9fab8c",
+      "expected_bytes": 5639,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Phase1.BundleSmooth"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Phase1.BundleKernel",
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleKernel.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "8121bd6efc93bd4792d780f1e83d896056bf4631",
+      "published_bytes": 14440,
+      "expected_git_blob": "8121bd6efc93bd4792d780f1e83d896056bf4631",
+      "expected_sha256": "57704443bc5ad1b834e629472e100c527329633f23388dfd9c4e12b9fcf95710",
+      "expected_bytes": 14440,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Phase1.KernelAtlas"
+      ],
+      "external_imports": [
+        "Mathlib.Geometry.Manifold.VectorBundle.Hom",
+        "Mathlib.Topology.Algebra.Module.Equiv.Submodule"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Phase1.BundleSmooth",
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleSmooth.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "0df709a7a4eafd556bd3be4495e5b9c7820b1122",
+      "published_bytes": 2619,
+      "expected_git_blob": "0df709a7a4eafd556bd3be4495e5b9c7820b1122",
+      "expected_sha256": "70957656673fb4bd38f4479161ad5177614f245be90c37d60b48f5c5392adce3",
+      "expected_bytes": 2619,
+      "project_imports": [],
+      "external_imports": [
+        "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+        "GlobalEmbedding.Paper.ManifoldFiniteOperatorSmoothness"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Phase1.KernelAtlas",
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelAtlas.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "3ffdf6ab22ee760bb98f2c0e4446fccd39aa2aa6",
+      "published_bytes": 7776,
+      "expected_git_blob": "3ffdf6ab22ee760bb98f2c0e4446fccd39aa2aa6",
+      "expected_sha256": "f5e1224d1aa0e9a4e4d11bd87a1558e4d2f870c587511aadafd31031d45de6cd",
+      "expected_bytes": 7776,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Phase1.KernelBundle"
+      ],
+      "external_imports": [
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+        "Mathlib.Geometry.Manifold.VectorBundle.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Phase1.KernelBundle",
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelBundle.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "089fca0832145085e4617dcdebb9692f289c364a",
+      "published_bytes": 8078,
+      "expected_git_blob": "089fca0832145085e4617dcdebb9692f289c364a",
+      "expected_sha256": "24c829a09a8061fc05a8b9b47c5ca20042e70171c6867e7b7365c5be02d30e3d",
+      "expected_bytes": 8078,
+      "project_imports": [],
+      "external_imports": [
+        "GlobalEmbedding.Paper.SupportedKernelParametrization"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Phase1.KernelSubbundle",
+      "path": "CriticalEmbedding/Foundations/Phase1/KernelSubbundle.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "6bd183c9ef89af9faf3229bb241bce28f9e7902e",
+      "published_bytes": 5052,
+      "expected_git_blob": "6bd183c9ef89af9faf3229bb241bce28f9e7902e",
+      "expected_sha256": "bb0903442376116681da63193b13e3970b56067402b2ed3abdc5cb5143fbdd7b",
+      "expected_bytes": 5052,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Phase1.BundleKernel"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Phase1.NormalBundle",
+      "path": "CriticalEmbedding/Foundations/Phase1/NormalBundle.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "3808fc3964eb0c7e934359a421fdba27e5101b73",
+      "published_bytes": 10040,
+      "expected_git_blob": "3808fc3964eb0c7e934359a421fdba27e5101b73",
+      "expected_sha256": "6037a0e72eb1747b2a78a7837ed672d2c519fd1f88c6890fc3bc199792dba4dd",
+      "expected_bytes": 10040,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Phase1.BundleKernel",
+        "CriticalEmbedding.Foundations.Phase1.BundleSmooth"
+      ],
+      "external_imports": [
+        "GlobalEmbedding.Paper.NormalSpace",
+        "Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.LinearAlgebra.Dual.Lemmas"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Phase1.StressBundleCore",
+      "path": "CriticalEmbedding/Foundations/Phase1/StressBundleCore.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "99d1246f33a880fc60ba132815137b67f0d37ba5",
+      "published_bytes": 5159,
+      "expected_git_blob": "99d1246f33a880fc60ba132815137b67f0d37ba5",
+      "expected_sha256": "750b1f5f1d4af2a265fefd2cfff4d2f99646767bf0c902c22faa6b8d9135fd0d",
+      "expected_bytes": 5159,
+      "project_imports": [],
+      "external_imports": [
+        "GlobalEmbedding.Paper.SmoothSymmetricSquareTransport",
+        "GlobalEmbedding.Paper.SymmetricSquareMapComposition",
+        "GlobalEmbedding.Paper.SymmetricSquareMapIdentity",
+        "GlobalEmbedding.Paper.SymmetricSquareMapProduct",
+        "Mathlib.Geometry.Manifold.VectorBundle.Tangent"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Phase1.StressMetric",
+      "path": "CriticalEmbedding/Foundations/Phase1/StressMetric.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "d8fdd18890d0381fc4a3fd78653589f21ecd34f5",
+      "published_bytes": 16852,
+      "expected_git_blob": "d8fdd18890d0381fc4a3fd78653589f21ecd34f5",
+      "expected_sha256": "f7a44c1aac2036a6cab46eed7fd2aee5d81b05cfc1867a89f932e7c78e6c40ff",
+      "expected_bytes": 16852,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Phase1.StressBundleCore"
+      ],
+      "external_imports": [
+        "Mathlib.Geometry.Manifold.Algebra.Structures",
+        "GlobalEmbedding.Paper.SymmetricSquareHilbertPairing",
+        "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+        "Mathlib.LinearAlgebra.BilinearForm.Properties",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+      "path": "CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "5ec5f4138b381435e822964de9e32b009596fbf7",
+      "published_bytes": 4170,
+      "expected_git_blob": "5ec5f4138b381435e822964de9e32b009596fbf7",
+      "expected_sha256": "68786048b03e59a6a3224d0b985b685f5bbdc8dad00afc031a35cff79c809b85",
+      "expected_bytes": 4170,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Target"
+      ],
+      "external_imports": [
+        "GlobalEmbedding.Paper.SymmetricBilinearDescendUnique",
+        "GlobalEmbedding.Paper.SymmetricSquareLinearMap"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Target",
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "published_bytes": 1675,
+      "expected_git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "expected_sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "expected_bytes": 1675,
+      "project_imports": [],
+      "external_imports": [
+        "GlobalEmbedding.Paper.InducedMetric",
+        "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+        "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Installation.PulsePrimitive",
+      "path": "CriticalEmbedding/Installation/PulsePrimitive.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6",
+      "published_bytes": 7995,
+      "expected_git_blob": "a918a4cc99f3757dd76e0ac6f01a4a2d265c9ca6",
+      "expected_sha256": "6844bd9bdfca8bec018779bacc974485d6e2e46ec4ac6fd0ed2bb6bd0ec4c694",
+      "expected_bytes": 7995,
+      "project_imports": [],
+      "external_imports": [
+        "GlobalEmbedding.Paper.PlanarOrbitPrimitive"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Installation.PulseRotation",
+      "path": "CriticalEmbedding/Installation/PulseRotation.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "06960f75d3ec5a9b066a0bdc1aea4062e27f96d9",
+      "published_bytes": 6857,
+      "expected_git_blob": "06960f75d3ec5a9b066a0bdc1aea4062e27f96d9",
+      "expected_sha256": "ba0635417e6856d8a4eab51f954519436e0d53acd0449359583d5a78fc6016fa",
+      "expected_bytes": 6857,
+      "project_imports": [
+        "CriticalEmbedding.Installation.PulseWindowReserve"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Projection.Reflection",
+        "Mathlib.Analysis.InnerProductSpace.LinearMap",
+        "Mathlib.Analysis.InnerProductSpace.Calculus"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Installation.PulseWindowAcceleration",
+      "path": "CriticalEmbedding/Installation/PulseWindowAcceleration.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "17351a4b468225ef10b1841b366aa1c580bb6aa4",
+      "published_bytes": 6833,
+      "expected_git_blob": "17351a4b468225ef10b1841b366aa1c580bb6aa4",
+      "expected_sha256": "a3fda9cc4050fd13709b691e4d4fcaedc2daac16f79bc7b96f1822528dfe6e77",
+      "expected_bytes": 6833,
+      "project_imports": [
+        "CriticalEmbedding.Installation.PulseWindows"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Installation.PulseWindowReserve",
+      "path": "CriticalEmbedding/Installation/PulseWindowReserve.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "69567f8baed516e6e2fb717ab35be70148c4f66d",
+      "published_bytes": 7754,
+      "expected_git_blob": "69567f8baed516e6e2fb717ab35be70148c4f66d",
+      "expected_sha256": "49a6e50065cba09be8462ddfbf6a506b968458dc4d9b66383692109ac9a828e4",
+      "expected_bytes": 7754,
+      "project_imports": [
+        "CriticalEmbedding.Installation.PulseWindowAcceleration"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.Installation.PulseWindows",
+      "path": "CriticalEmbedding/Installation/PulseWindows.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "f367f417869a19e34a6f4e27afdb49b935a1e060",
+      "published_bytes": 6373,
+      "expected_git_blob": "f367f417869a19e34a6f4e27afdb49b935a1e060",
+      "expected_sha256": "577c28d2f5c85c0d99b3b9cc4090c7e08c919716c767d0ea67b32b71c4201f9f",
+      "expected_bytes": 6373,
+      "project_imports": [
+        "CriticalEmbedding.Installation.PulsePrimitive"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch02.HyperplaneFrame",
+      "path": "CriticalEmbedding/NewBatch02/HyperplaneFrame.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "b5b5debac6911ae7e2e16b32584a3cddca3ec8c9",
+      "published_bytes": 7740,
+      "expected_git_blob": "b5b5debac6911ae7e2e16b32584a3cddca3ec8c9",
+      "expected_sha256": "9378e6bd42774eadf51e5ffd7a1722d958e9c7f8080cf4a067155553d3b99136",
+      "expected_bytes": 7740,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch02.OmittedDirections",
+        "CriticalEmbedding.NewBatch02.SmoothHyperplane"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch02.OmittedDirections",
+      "path": "CriticalEmbedding/NewBatch02/OmittedDirections.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "30f60df1fd2c268ba6db1efcfb7e791e74057343",
+      "published_bytes": 3231,
+      "expected_git_blob": "30f60df1fd2c268ba6db1efcfb7e791e74057343",
+      "expected_sha256": "0b0f5aef54d9d21bde21d6f6cdf36a1ce610388961365cb7bfe88bb46a2599f2",
+      "expected_bytes": 3231,
+      "project_imports": [
+        "CriticalEmbedding.Reference.HeightExistence",
+        "CriticalEmbedding.Installation.PulseRotation"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.Normed.Module.Normalize",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch02.SmoothHyperplane",
+      "path": "CriticalEmbedding/NewBatch02/SmoothHyperplane.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "c2268275d1b85d1b8ee6b0c6b8e92ddef89d9749",
+      "published_bytes": 3861,
+      "expected_git_blob": "c2268275d1b85d1b8ee6b0c6b8e92ddef89d9749",
+      "expected_sha256": "d2c95546bc640bb0499c682ff1dc254b796d6f3df7ea2c8ddb5006bfabe6d589",
+      "expected_bytes": 3861,
+      "project_imports": [
+        "CriticalEmbedding.Installation.PulseRotation"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch02.TangentCancellation",
+      "path": "CriticalEmbedding/NewBatch02/TangentCancellation.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "3b6a86b4380f11dbfe5eac865f5ad56f0fbffed1",
+      "published_bytes": 4596,
+      "expected_git_blob": "3b6a86b4380f11dbfe5eac865f5ad56f0fbffed1",
+      "expected_sha256": "397d5297074b76c4e8848eda4e6d2e5241aa40105db85caa5d59e14be70f0712",
+      "expected_bytes": 4596,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch02.TwoColumnCancellation"
+      ],
+      "external_imports": [
+        "Mathlib.Geometry.Manifold.VectorBundle.Tangent"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch02.TwoColumnCancellation",
+      "path": "CriticalEmbedding/NewBatch02/TwoColumnCancellation.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "9d4cfc35ff3ae3bbd887ed5301e9021db56f1361",
+      "published_bytes": 6961,
+      "expected_git_blob": "9d4cfc35ff3ae3bbd887ed5301e9021db56f1361",
+      "expected_sha256": "260afb16e20eb5cd96ba1d78091e9281a6afb0d295d5faac000c697862096caf",
+      "expected_bytes": 6961,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch02.HyperplaneFrame"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.BundleProductProjections",
+      "path": "CriticalEmbedding/NewBatch10/BundleProductProjections.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "3a0fbcd6bc24f0e2cba8140bea9f84a060468d94",
+      "published_bytes": 2321,
+      "expected_git_blob": "3a0fbcd6bc24f0e2cba8140bea9f84a060468d94",
+      "expected_sha256": "42092b0aee482e49c12106413ee582f49c41a377766702dc30ce9a4b455f0a9a",
+      "expected_bytes": 2321,
+      "project_imports": [],
+      "external_imports": [
+        "Mathlib.Geometry.Manifold.VectorBundle.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.BundleProductProjectionsChecks",
+      "path": "CriticalEmbedding/NewBatch10/BundleProductProjectionsChecks.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "b5c5ba912afc8d8bbe3ab5daf61bea5b288864ae",
+      "published_bytes": 1634,
+      "expected_git_blob": "b5c5ba912afc8d8bbe3ab5daf61bea5b288864ae",
+      "expected_sha256": "009f94ea0abf2980b3e731805d3b6292b4d7e04b706c167c875ea4bd2e007bc4",
+      "expected_bytes": 1634,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.BundleProductProjections"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.CancellationChecks",
+      "path": "CriticalEmbedding/NewBatch10/CancellationChecks.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "a59b8b2ba2ce41f0dcf9e5a7922b78c5f996e742",
+      "published_bytes": 2886,
+      "expected_git_blob": "a59b8b2ba2ce41f0dcf9e5a7922b78c5f996e742",
+      "expected_sha256": "6ef2cab0edcb58eaa165242c88692183316f1eed2092468c06dc775754b5af22",
+      "expected_bytes": 2886,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.Checks",
+        "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.Checks",
+      "path": "CriticalEmbedding/NewBatch10/Checks.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "efb652cc401664115342356185087a026b085223",
+      "published_bytes": 7131,
+      "expected_git_blob": "efb652cc401664115342356185087a026b085223",
+      "expected_sha256": "615af2a02d34432241ace23706b325d0df2b1a241f8d4e184882c0d51e9e0a35",
+      "expected_bytes": 7131,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+        "CriticalEmbedding.NewBatch10.ProjectedStableInverse"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.HermiteWickCoordinates",
+      "path": "CriticalEmbedding/NewBatch10/HermiteWickCoordinates.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "published_bytes": 4626,
+      "expected_git_blob": "c6638d57393b1ad0ee68c3eb9aea1e061c5a7b2e",
+      "expected_sha256": "3ac3ccebd11c88ba262a9a38bed85368cdcea3440af8436b92bde6607828479a",
+      "expected_bytes": 4626,
+      "project_imports": [
+        "CriticalEmbedding.Correction.Phase1.HermiteTensorSpan"
+      ],
+      "external_imports": [
+        "Mathlib.LinearAlgebra.Basis.SMul"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.HermiteWickOperators",
+      "path": "CriticalEmbedding/NewBatch10/HermiteWickOperators.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "7e9dcecbc7fdcb2865fce747b85a2fe045c0ac98",
+      "published_bytes": 4821,
+      "expected_git_blob": "7e9dcecbc7fdcb2865fce747b85a2fe045c0ac98",
+      "expected_sha256": "3bcc973efe465e0f593cbe61d728188ec6f7f77fad5b3b2edc43dc61872a980f",
+      "expected_bytes": 4821,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.HermiteWickCoordinates",
+        "CriticalEmbedding.Correction.Phase1.HermiteTensorOperators"
+      ],
+      "external_imports": [
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.NormalInclusionExportChecks",
+      "path": "CriticalEmbedding/NewBatch10/NormalInclusionExportChecks.lean",
+      "state": "proposed_observer_absent",
+      "published_git_blob": null,
+      "expected_git_blob": null,
+      "expected_sha256": null,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.PublishedAll",
+        "CriticalEmbedding.NewBatch10.BundleProductProjections",
+        "CriticalEmbedding.NewBatch10.SectionZeroDerivative",
+        "CriticalEmbedding.NewBatch10.SectionZeroNaturality"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.ObliqueTangentCancellation",
+      "path": "CriticalEmbedding/NewBatch10/ObliqueTangentCancellation.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+      "published_bytes": 5651,
+      "expected_git_blob": "54a30aebec66d98bfe6c92b54cea3ffa6d2c7d13",
+      "expected_sha256": "e7c3e489fb9783bc9cd44fa03c63b0f8904a55950d12254364cd64eb2b82eece",
+      "expected_bytes": 5651,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+        "CriticalEmbedding.NewBatch02.TangentCancellation"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.ObliqueTangentProjection",
+      "path": "CriticalEmbedding/NewBatch10/ObliqueTangentProjection.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "2ea25ee2ab3462fe19e5cdacd8fd5717af4bd015",
+      "published_bytes": 3737,
+      "expected_git_blob": "2ea25ee2ab3462fe19e5cdacd8fd5717af4bd015",
+      "expected_sha256": "a4ef9de10fb432e9aae5b1dfe821c3de281cc853b9055b37c0b1f9fdcb075450",
+      "expected_bytes": 3737,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Target",
+        "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+        "CriticalEmbedding.NewBatch10.SmoothTwoFrame",
+        "CriticalEmbedding.NewBatch10.TwoNormalProjection"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.PolynomialFactorialPairing",
+      "path": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "2015a47ce8bc24f65635d95af153665794821bd4",
+      "published_bytes": 2592,
+      "expected_git_blob": "2015a47ce8bc24f65635d95af153665794821bd4",
+      "expected_sha256": "ce5669f7ed125271285e1b770460f904be2f1e244875615e4a901423debe0862",
+      "expected_bytes": 2592,
+      "project_imports": [],
+      "external_imports": [
+        "Mathlib.Algebra.MvPolynomial.PDeriv",
+        "Mathlib.Data.Nat.Factorial.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegree",
+      "path": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegree.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "38456fc8ef2ad28c810041d2d6bfda429ce9b6be",
+      "published_bytes": 1351,
+      "expected_git_blob": "38456fc8ef2ad28c810041d2d6bfda429ce9b6be",
+      "expected_sha256": "df14db4335d1b9135783d522cfa62e387a08b9fe194b4c58df52a65b484119bc",
+      "expected_bytes": 1351,
+      "project_imports": [],
+      "external_imports": [
+        "Mathlib.Algebra.MvPolynomial.Monad"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivative",
+      "path": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDerivative.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "23ed53006b6862bef48bf9543b2ab370098530ec",
+      "published_bytes": 1371,
+      "expected_git_blob": "23ed53006b6862bef48bf9543b2ab370098530ec",
+      "expected_sha256": "a35e2a54416dca1200a702b635383a342360079a149a3a0d5acc36a8d18ef78f",
+      "expected_bytes": 1371,
+      "project_imports": [],
+      "external_imports": [
+        "Mathlib.Algebra.MvPolynomial.Monad",
+        "Mathlib.Algebra.MvPolynomial.PDeriv"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.ProjectedStableInverse",
+      "path": "CriticalEmbedding/NewBatch10/ProjectedStableInverse.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "published_bytes": 4503,
+      "expected_git_blob": "418c54ba3671679c549b77a1c8fb553ae873792c",
+      "expected_sha256": "7083fa016f47c5ca63c285b2c003f2dbdd04e85a2685b76a0eec4853feb9e848",
+      "expected_bytes": 4503,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.TransverseComplement"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.PublishedAll",
+      "path": "CriticalEmbedding/NewBatch10/PublishedAll.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "fc2a2e7690aef6e88e1fde15674109cb9373ac83",
+      "published_bytes": 623,
+      "expected_git_blob": "fc2a2e7690aef6e88e1fde15674109cb9373ac83",
+      "expected_sha256": "62f5f21704830e7db49ceedd24c38281872b4dd4efa4bbc3fae51772094e5b40",
+      "expected_bytes": 623,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.CancellationChecks",
+        "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+        "CriticalEmbedding.NewBatch10.StabilizedNormalSections",
+        "CriticalEmbedding.NewBatch10.HermiteWickOperators",
+        "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDerivative",
+        "CriticalEmbedding.NewBatch10.PolynomialFactorialPairing",
+        "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegree"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.PublishedChecks",
+      "path": "CriticalEmbedding/NewBatch10/PublishedChecks.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "95e9e7dbf10c67a6dd754dc772fdd648d859ba1d",
+      "published_bytes": 13408,
+      "expected_git_blob": "95e9e7dbf10c67a6dd754dc772fdd648d859ba1d",
+      "expected_sha256": "65fe23afdae0dcd8e1491757bee737a193b5e1c9fd97491c1cfefa78891a065a",
+      "expected_bytes": 13408,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.PublishedAll"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.SectionZeroDerivative",
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivative.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "7fb2a520115f6e639464caeda1707d614b0155ca",
+      "published_bytes": 4231,
+      "expected_git_blob": "7fb2a520115f6e639464caeda1707d614b0155ca",
+      "expected_sha256": "c1463328581026732f544b4bee7cd1ea7df8cd727477a6965df6a425b718d3ee",
+      "expected_bytes": 4231,
+      "project_imports": [],
+      "external_imports": [
+        "Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.SectionZeroDerivativeChecks",
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroDerivativeChecks.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "2f60717ed122fc122f8ee0038968694e21e47a9c",
+      "published_bytes": 2393,
+      "expected_git_blob": "2f60717ed122fc122f8ee0038968694e21e47a9c",
+      "expected_sha256": "443baf903c2f7c43d9b20740202c6bc722abdc9b1bd52563c42393ec44a79018",
+      "expected_bytes": 2393,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.SectionZeroDerivative"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.SectionZeroNaturality",
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroNaturality.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "dc00dfb06226074bd800fb5e0809fce5a28ac2fe",
+      "published_bytes": 4980,
+      "expected_git_blob": "dc00dfb06226074bd800fb5e0809fce5a28ac2fe",
+      "expected_sha256": "98bdf881cca05cf1f7a22738cac1d048080c2768b2906495769d5fe925d1e490",
+      "expected_bytes": 4980,
+      "project_imports": [],
+      "external_imports": [
+        "Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.SectionZeroNaturalityChecks",
+      "path": "CriticalEmbedding/NewBatch10/SectionZeroNaturalityChecks.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "f548ec2323c7e8432007b9e9b33db14c58f969ef",
+      "published_bytes": 2010,
+      "expected_git_blob": "f548ec2323c7e8432007b9e9b33db14c58f969ef",
+      "expected_sha256": "58a268eaad79c0a64236270c4b7eaaf9a39482c7904e9fa256e74860c7e52a12",
+      "expected_bytes": 2010,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.SectionZeroNaturality"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.SmoothBundleTrivialization",
+      "path": "CriticalEmbedding/NewBatch10/SmoothBundleTrivialization.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "086cda2ea35ea328a0d330cf3adc8254eb95e12c",
+      "published_bytes": 4457,
+      "expected_git_blob": "086cda2ea35ea328a0d330cf3adc8254eb95e12c",
+      "expected_sha256": "b2f6113db9835e4f778e9c17d2da049131e2fa46d0aa7a0e5d4beaeec9929159",
+      "expected_bytes": 4457,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Phase1.BundleHomOperations",
+        "CriticalEmbedding.Foundations.Phase1.StressMetric"
+      ],
+      "external_imports": [
+        "Mathlib.Geometry.Manifold.Diffeomorph",
+        "Mathlib.Topology.Algebra.Module.TransferInstance",
+        "Mathlib.Topology.VectorBundle.FiniteDimensional"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.SmoothTwoFrame",
+      "path": "CriticalEmbedding/NewBatch10/SmoothTwoFrame.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "5cdd6c1b8ae10bb6b5024b56960d34f7f7ced536",
+      "published_bytes": 4521,
+      "expected_git_blob": "5cdd6c1b8ae10bb6b5024b56960d34f7f7ced536",
+      "expected_sha256": "19fe5ef177faddc4018199bdb0f90bbe9896b56c4dadc5a6479ba1cbdc39a70b",
+      "expected_bytes": 4521,
+      "project_imports": [],
+      "external_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Geometry.Manifold.Algebra.SMul",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+        "Mathlib.LinearAlgebra.LinearIndependent.Lemmas"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.StabilizedNormalChecks",
+      "path": "CriticalEmbedding/NewBatch10/StabilizedNormalChecks.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "b23092ea01735bc183c9f69beb3540402fda9e82",
+      "published_bytes": 680,
+      "expected_git_blob": "b23092ea01735bc183c9f69beb3540402fda9e82",
+      "expected_sha256": "880da343cff060991dcc7dd83cea05c943080434884579772c3c5e43fc68efe1",
+      "expected_bytes": 680,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.StabilizedNormalSections"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+      "path": "CriticalEmbedding/NewBatch10/StabilizedNormalColumns.lean",
+      "state": "pending_visibility_edit",
+      "published_git_blob": "0bff94717e0bf1612ea565fffd7ca52c27c8edd6",
+      "published_bytes": 7674,
+      "expected_git_blob": "0585d29849669be4cf58865c6a40fbc9e8deae05",
+      "expected_sha256": "f303f456da824cd2da63dc2099c7d4c0bd49f216ba1deffe6b43fb81c4dc66c8",
+      "expected_bytes": 7666,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Phase1.NormalBundle",
+        "CriticalEmbedding.Foundations.Phase1.KernelSubbundle",
+        "CriticalEmbedding.Reference.GraphSeed",
+        "CriticalEmbedding.NewBatch10.StableBundleRestriction"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.StabilizedNormalSections",
+      "path": "CriticalEmbedding/NewBatch10/StabilizedNormalSections.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "bc3a5cb3615437f66cb04cfe91f94ec98710b2ba",
+      "published_bytes": 5512,
+      "expected_git_blob": "bc3a5cb3615437f66cb04cfe91f94ec98710b2ba",
+      "expected_sha256": "b3ea4f2dadad7a297bf1d3e1975530b7b82e494ef62584ff94552d0144982206",
+      "expected_bytes": 5512,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.StabilizedNormalColumns",
+        "CriticalEmbedding.Reference.CriticalSeed"
+      ],
+      "external_imports": [
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+      "path": "CriticalEmbedding/NewBatch10/StableBundleCancellation.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "published_bytes": 9218,
+      "expected_git_blob": "ec3c8019f3ade19241d793fdfec1d9d84ebd3677",
+      "expected_sha256": "d88691a29d74ec6dca994826611aaad2f6ee8f0ef872c8c24337967f5abd73c5",
+      "expected_bytes": 9218,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+        "CriticalEmbedding.NewBatch02.TwoColumnCancellation",
+        "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+        "CriticalEmbedding.NewBatch10.SmoothBundleTrivialization"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.StableBundleRestriction",
+      "path": "CriticalEmbedding/NewBatch10/StableBundleRestriction.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+      "published_bytes": 3349,
+      "expected_git_blob": "bde52c7147ceca9fb44f0606bb523ac6f90900a9",
+      "expected_sha256": "1522088be11c2f92ab9020fc9d188ea85b3887bf03288c9cadb49cdf8c4a0cb7",
+      "expected_bytes": 3349,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.StableTrivializationInput"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.StableSplitAlgebra",
+      "path": "CriticalEmbedding/NewBatch10/StableSplitAlgebra.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "published_bytes": 4182,
+      "expected_git_blob": "e0272b19914ac3c3d823ec4ea8015f32320f350c",
+      "expected_sha256": "d854c7346fe9a3b9b3e772209d74fc2ed9d4d6a70fe053b6933fd559ecc13cf1",
+      "expected_bytes": 4182,
+      "project_imports": [],
+      "external_imports": [
+        "Mathlib.LinearAlgebra.LinearIndependent.Lemmas",
+        "Mathlib.LinearAlgebra.Prod",
+        "Mathlib.Basic.Real.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.StableTrivializationInput",
+      "path": "CriticalEmbedding/NewBatch10/StableTrivializationInput.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "16074c0edd8e6283f11072b55e42108957b77187",
+      "published_bytes": 4061,
+      "expected_git_blob": "16074c0edd8e6283f11072b55e42108957b77187",
+      "expected_sha256": "680b8d8d7e48e953a40197ffc052d171a0c7f45da50d63a8be816cc9514c4fcd",
+      "expected_bytes": 4061,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.ObliqueTangentProjection"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.TangentStableCompatibility",
+      "path": "CriticalEmbedding/NewBatch10/TangentStableCompatibility.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "published_bytes": 8422,
+      "expected_git_blob": "bc88967bd870a6dae05c57a54e0a2eaf85d99c9f",
+      "expected_sha256": "d346dbb1440a5ce88f2c722e9cec3b7367815b6f00b151d03c7b6795edb2f478",
+      "expected_bytes": 8422,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.StableBundleCancellation",
+        "CriticalEmbedding.NewBatch02.TangentCancellation"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.TransverseComplement",
+      "path": "CriticalEmbedding/NewBatch10/TransverseComplement.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "published_bytes": 7456,
+      "expected_git_blob": "ab9d3b231c7fa8225af88bbf906b298cf1b5705f",
+      "expected_sha256": "670bbdffea81bb9b6d827d663d1ed88e6c40c10e4e14906f94f4fbad7fd91bff",
+      "expected_bytes": 7456,
+      "project_imports": [],
+      "external_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Projection.Submodule",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.TwoNormalProjection",
+      "path": "CriticalEmbedding/NewBatch10/TwoNormalProjection.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "published_bytes": 4614,
+      "expected_git_blob": "d914a65f217c249cff1b9e9c4f480db86b9acc0c",
+      "expected_sha256": "3a07a5108287e52d911499277b7078f0c064a49f67b085a4fcef53fddb4a6582",
+      "expected_bytes": 4614,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.TransverseComplement"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch10.TwoProjectedStableEquiv",
+      "path": "CriticalEmbedding/NewBatch10/TwoProjectedStableEquiv.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "published_bytes": 8006,
+      "expected_git_blob": "1b359b8f3a49f9e164136b4e66f5700896e2122e",
+      "expected_sha256": "3f107d4366414e95cc8f447825d9e6422676701a85c6d7c2e05de1ba90d646a3",
+      "expected_bytes": 8006,
+      "project_imports": [
+        "CriticalEmbedding.NewBatch10.TwoNormalProjection"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Reference.Checks.Inventory",
+      "path": "CriticalEmbedding/Reference/Checks/Inventory.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "6f67cba625ebb7ce3bbd0c3989e18013047b3006",
+      "published_bytes": 923,
+      "expected_git_blob": "6f67cba625ebb7ce3bbd0c3989e18013047b3006",
+      "expected_sha256": "73a0b291e00fb57b44992878d3b9aa4a173bd1a1a55e9db25bf8380b64dfc212",
+      "expected_bytes": 923,
+      "project_imports": [],
+      "external_imports": [
+        "Lean"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Reference.CriticalSeed",
+      "path": "CriticalEmbedding/Reference/CriticalSeed.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "084f8617de1b8f2c59991488bc188a5de1175c8a",
+      "published_bytes": 6910,
+      "expected_git_blob": "084f8617de1b8f2c59991488bc188a5de1175c8a",
+      "expected_sha256": "1726be1c974f559adafd5722ed2fb9347adea345e4150097471a7250044eed07",
+      "expected_bytes": 6910,
+      "project_imports": [
+        "CriticalEmbedding.Reference.ReferenceSeed",
+        "CriticalEmbedding.Reference.HeightExistence"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.Reference.GraphEstimates",
+      "path": "CriticalEmbedding/Reference/GraphEstimates.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "492dc761275dc5b849ed1a353917d4e5d4e5e331",
+      "published_bytes": 6250,
+      "expected_git_blob": "492dc761275dc5b849ed1a353917d4e5d4e5e331",
+      "expected_sha256": "96b18d37a8427f15dafab80e39a777abbb1bbeefcaf39277334b490b3888cf52",
+      "expected_bytes": 6250,
+      "project_imports": [
+        "CriticalEmbedding.Reference.GraphSeed"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.Normed.Group.Bounded"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Reference.GraphSeed",
+      "path": "CriticalEmbedding/Reference/GraphSeed.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec",
+      "published_bytes": 11365,
+      "expected_git_blob": "e06ac7d4b4628c94cef2ccdf16d669721e6390ec",
+      "expected_sha256": "2e29ef11863c778179992da7b8783f84b0c950df8819a825d90d53af15ca7f64",
+      "expected_bytes": 11365,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Target"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.InnerProductSpace.ProdL2",
+        "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Reference.HeightCharts",
+      "path": "CriticalEmbedding/Reference/HeightCharts.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "74383e6cbc319d8ccb5ccc81274b66acbae66451",
+      "published_bytes": 22737,
+      "expected_git_blob": "74383e6cbc319d8ccb5ccc81274b66acbae66451",
+      "expected_sha256": "0fe7fd05b470f354f1d2a9226050f1283799f58bd3e8df64238fc740feb24e1a",
+      "expected_bytes": 22737,
+      "project_imports": [
+        "CriticalEmbedding.Reference.InterfaceDraft",
+        "CriticalEmbedding.Reference.Checks.Inventory"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+        "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Topology.MetricSpace.Antilipschitz",
+        "Mathlib.Geometry.Manifold.Riemannian.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Reference.HeightExistence",
+      "path": "CriticalEmbedding/Reference/HeightExistence.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "ef5f794c157b91e98190574eacbd6f6c70e4060a",
+      "published_bytes": 8552,
+      "expected_git_blob": "ef5f794c157b91e98190574eacbd6f6c70e4060a",
+      "expected_sha256": "c44f86609ab7f09d2fe4e51fe534a2a2e65bf00af9493f6378274465d3ea5bc3",
+      "expected_bytes": 8552,
+      "project_imports": [
+        "CriticalEmbedding.Reference.InterfaceDraft"
+      ],
+      "external_imports": [
+        "GlobalEmbedding.Targets.FiniteParameterAvoidance",
+        "Mathlib.Geometry.Manifold.WhitneyEmbedding",
+        "Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+        "Mathlib.Analysis.LocallyConvex.SeparatingDual"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Reference.HeightStability",
+      "path": "CriticalEmbedding/Reference/HeightStability.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "7f5720a8cd48776cc827ca07e6c99bbc865689a2",
+      "published_bytes": 10501,
+      "expected_git_blob": "7f5720a8cd48776cc827ca07e6c99bbc865689a2",
+      "expected_sha256": "e8fc1e8d57b6f557aa36ef022cec3d61e5df749fe871c7e5862c26f6c925347c",
+      "expected_bytes": 10501,
+      "project_imports": [
+        "CriticalEmbedding.Reference.InterfaceDraft"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+        "Mathlib.Analysis.Normed.Group.InfiniteSum",
+        "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+        "Mathlib.Topology.Separation.Hausdorff",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Reference.InterfaceDraft",
+      "path": "CriticalEmbedding/Reference/InterfaceDraft.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "f87322759b8bb5121523bdc574a8dde7fd214a33",
+      "published_bytes": 3407,
+      "expected_git_blob": "f87322759b8bb5121523bdc574a8dde7fd214a33",
+      "expected_sha256": "212d7bd7f30b34831e6776de5ab9b443c455394d3c143e6955c3af8f51a9f5d7",
+      "expected_bytes": 3407,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Target"
+      ],
+      "external_imports": []
+    },
+    {
+      "module": "CriticalEmbedding.Reference.MetricReserve",
+      "path": "CriticalEmbedding/Reference/MetricReserve.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9",
+      "published_bytes": 21755,
+      "expected_git_blob": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9",
+      "expected_sha256": "dfacc031547c322b0ac64d83b50447e166071638d565e278b0083a7382ec90fd",
+      "expected_bytes": 21755,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+        "CriticalEmbedding.Reference.InterfaceDraft"
+      ],
+      "external_imports": [
+        "Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection",
+        "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+        "Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+        "Mathlib.Analysis.LocallyConvex.Bounded",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.Reference.ReferenceSeed",
+      "path": "CriticalEmbedding/Reference/ReferenceSeed.lean",
+      "state": "published_unchanged",
+      "published_git_blob": "2c7857d2d1851586ba991c1327d3721da64389a1",
+      "published_bytes": 9936,
+      "expected_git_blob": "2c7857d2d1851586ba991c1327d3721da64389a1",
+      "expected_sha256": "97a9cbbdb2d6265823689b0fec5807c487559b9c7a7048cf529237f1666891b8",
+      "expected_bytes": 9936,
+      "project_imports": [
+        "CriticalEmbedding.Reference.GraphSeed",
+        "CriticalEmbedding.Reference.GraphEstimates",
+        "CriticalEmbedding.Reference.HeightCharts",
+        "CriticalEmbedding.Reference.HeightStability",
+        "CriticalEmbedding.Reference.MetricReserve"
+      ],
+      "external_imports": []
+    }
+  ],
+  "root_control_files": {
+    "lakefile.lean": {
+      "path": "lakefile.lean",
+      "bytes": 360,
+      "git_blob": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lake-manifest.json": {
+      "path": "lake-manifest.json",
+      "bytes": 3531,
+      "git_blob": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lean-toolchain": {
+      "path": "lean-toolchain",
+      "bytes": 25,
+      "git_blob": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    },
+    "CriticalEmbedding.lean": {
+      "path": "CriticalEmbedding.lean",
+      "bytes": 44,
+      "git_blob": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "bytes": 1675,
+      "git_blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    }
+  },
+  "external_module_roots": [
+    "GlobalEmbedding.Paper.InducedMetric",
+    "GlobalEmbedding.Paper.ManifoldFiniteOperatorSmoothness",
+    "GlobalEmbedding.Paper.NormalSpace",
+    "GlobalEmbedding.Paper.PlanarOrbitPrimitive",
+    "GlobalEmbedding.Paper.SmoothSymmetricSquareTransport",
+    "GlobalEmbedding.Paper.SupportedKernelParametrization",
+    "GlobalEmbedding.Paper.SymmetricBilinearDescendUnique",
+    "GlobalEmbedding.Paper.SymmetricSquareHilbertPairing",
+    "GlobalEmbedding.Paper.SymmetricSquareLinearMap",
+    "GlobalEmbedding.Paper.SymmetricSquareMapComposition",
+    "GlobalEmbedding.Paper.SymmetricSquareMapIdentity",
+    "GlobalEmbedding.Paper.SymmetricSquareMapProduct",
+    "GlobalEmbedding.Targets.FiniteParameterAvoidance",
+    "Lean",
+    "Mathlib.Algebra.Algebra.Operations",
+    "Mathlib.Algebra.Group.Pointwise.Set.BigOperators",
+    "Mathlib.Algebra.MvPolynomial.Monad",
+    "Mathlib.Algebra.MvPolynomial.PDeriv",
+    "Mathlib.Algebra.Polynomial.Derivation",
+    "Mathlib.Algebra.Polynomial.Sequence",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+    "Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.Complex.Norm",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Analysis.InnerProductSpace.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.InnerProductSpace.Dual",
+    "Mathlib.Analysis.InnerProductSpace.LinearMap",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.InnerProductSpace.ProdL2",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Reflection",
+    "Mathlib.Analysis.InnerProductSpace.Projection.Submodule",
+    "Mathlib.Analysis.LocallyConvex.Bounded",
+    "Mathlib.Analysis.LocallyConvex.SeparatingDual",
+    "Mathlib.Analysis.Normed.Group.Bounded",
+    "Mathlib.Analysis.Normed.Group.InfiniteSum",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension",
+    "Mathlib.Analysis.Normed.Module.Normalize",
+    "Mathlib.Analysis.SpecialFunctions.SmoothTransition",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Nat.Factorial.Basic",
+    "Mathlib.Geometry.Manifold.Algebra.SMul",
+    "Mathlib.Geometry.Manifold.Algebra.Structures",
+    "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+    "Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+    "Mathlib.Geometry.Manifold.Diffeomorph",
+    "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary",
+    "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+    "Mathlib.Geometry.Manifold.Riemannian.Basic",
+    "Mathlib.Geometry.Manifold.VectorBundle.Basic",
+    "Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection",
+    "Mathlib.Geometry.Manifold.VectorBundle.Hom",
+    "Mathlib.Geometry.Manifold.VectorBundle.MDifferentiable",
+    "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+    "Mathlib.Geometry.Manifold.VectorBundle.Tangent",
+    "Mathlib.Geometry.Manifold.WhitneyEmbedding",
+    "Mathlib.LinearAlgebra.Basis.SMul",
+    "Mathlib.LinearAlgebra.BilinearForm.Properties",
+    "Mathlib.LinearAlgebra.Dimension.OrzechProperty",
+    "Mathlib.LinearAlgebra.Dual.Lemmas",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+    "Mathlib.LinearAlgebra.LinearIndependent.Lemmas",
+    "Mathlib.LinearAlgebra.Matrix.Hermitian",
+    "Mathlib.LinearAlgebra.Prod",
+    "Mathlib.RingTheory.MvPolynomial.Basic",
+    "Mathlib.RingTheory.Polynomial.Hermite.Basic",
+    "Mathlib.Tactic.Abel",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Algebra.InfiniteSum.Real",
+    "Mathlib.Topology.Algebra.InfiniteSum.Ring",
+    "Mathlib.Topology.Algebra.Module.Equiv.Submodule",
+    "Mathlib.Topology.Algebra.Module.TransferInstance",
+    "Mathlib.Topology.MetricSpace.Antilipschitz",
+    "Mathlib.Topology.Separation.Hausdorff",
+    "Mathlib.Topology.VectorBundle.FiniteDimensional"
+  ],
+  "historical_inputs_unchanged": [
+    "published-integration-manifest.json",
+    "verify_published_integration.py",
+    "I1 and T8 receipts and source snapshots"
+  ],
+  "scope_status": "No T16 Lean source or verification result. The unrestricted prescribed-metric theorem remains open."
+}
