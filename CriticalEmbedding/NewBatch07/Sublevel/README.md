@@ -11,8 +11,65 @@ The first packet has **16 Lean modules, 60 public theorems and 2 public
 definitions**. `Checks.lean` asks for the complete types and transitive kernel
 axiom closures of all 62 declarations. `Verification/declarations.json` is the
 machine-readable list; `Verification/modules.json` fixes this packet's boundary.
-Later work in this directory is not counted in these figures until separately
-verified and registered.
+The second packet adds **12 modules and 26 public theorems**. The combined
+inventory is **28 modules, 86 theorems and 2 definitions**. `ChecksSecond.lean`
+queries its 26 declarations and `AllChecks.lean` queries all 88. Their strict
+standalone checks passed. The second packet's 28-command explicit Lake and
+strict verification gate also passed with every checked source unchanged.
+Publication and complete remote readback have separate receipts. The
+coefficient-interpolation work described in `COEFFICIENT_BLUEPRINT.md` belongs
+to a subsequent packet and is not included in these counts.
+
+## Uniform normalized-family endpoint
+
+`exists_normalized_family_sublevel_bound` now assembles the actual compact
+family estimate. Let `P₀` be a compact subset of any topological parameter
+space, `K` a compact subset of a nontrivial finite-dimensional real normed
+angular space, and `μ` an additive Haar measure. On an open host containing
+`P₀ × K`, suppose the given real signal `f(p,x)` has smooth angular slices,
+every fixed-order, fixed-direction angular ray derivative is jointly
+continuous in `(p,x)`, and the guarded angular germs are analytic and nonzero.
+For a positive continuous signal multiplier `ρ` and a nonnegative continuous
+sampling density `w` on the compact product, it proves
+
+\[
+ \exists C>0,\ \varepsilon>0,\ A\in\mathbb N_{>0},\quad
+ \forall p\in P_0,\ \forall 0<t<\varepsilon,\qquad
+ (\mu\mathbin{\mathrm{withDensity}}w_p)
+ \{x\in K:|\rho(p,x)f(p,x)|\le t\}\le C t^{1/A}.
+\]
+
+All constants precede the choice of parameter. The parameter space need not
+be a vector space or carry a measure. Only the actual angular readings are
+differentiated. The open-host variant does not require any regularity or
+measurability of the original signal outside that host: a measurable
+extension agrees with every angular germ on the host and with the tested
+signal on the guard. No derivative estimate is transferred from agreement
+at a single point.
+
+The proof constructs fixed local product boxes, produces a finite cover of
+the whole compact parameter–angle product, and treats zero-order windows
+with strict value cutoffs. A compact minimum `m>0` for `ρ` changes the cutoff
+from `ε` to `mε` and the coefficient from `C` to `C*m^(-1/A)`. A compact upper
+bound `D` for `w` then gives the final positive coefficient
+`1+D*C*m^(-1/A)`. The same exponent and the same actual signal, guards and
+measure are retained. The product `ρ*f` is not required to be analytic, and
+`w` is allowed to vanish.
+
+`exists_uniform_analytic_sublevel_bound_of_open_host` supplies the angular
+continuity assumptions from joint smoothness when the parameter itself lies
+in a real normed space. This is a sufficient-condition wrapper. It is not an
+extra hypothesis imposed on the weaker topological-parameter endpoint.
+`UniformAudit` checks the actual family `x²-p`, including its double root at
+`p=0`, and separately proves the explicit exponent-one-half estimate from
+its constant second derivative.
+
+`map_restrict_withDensity_affine_le` is a separate actual measure comparison:
+an almost-everywhere upper density bound `D` on `μ.restrict K`, pushed forward
+by `x ↦ b+r*x` with `r≠0`, gives domination by
+`D*|r|^(-finrank ℝ E) • μ`. The source restriction is retained. This does not
+produce the paper's sampling distribution or a constant uniform as its scale
+tends to zero; those remain inputs to the geometric consumers.
 
 ## Main estimates in this packet
 
@@ -112,6 +169,12 @@ is not claimed to survive multiplication.
 | `CompactWitnessCover`, `ParametricWitness` | Finite menus and joint continuity of actual angular readings |
 | `Persistence` | Existing compact reserve reused for angular readings; positive multiplier rules |
 | `Audit` | Four concrete kernel-checked consumers and endpoint checks |
+| `LocalizedFamily`, `AdaptedBoxes`, `ParametricBoxes` | Actual chart-localized signal and fixed compact product boxes |
+| `ParametricCover`, `AnalyticSublevel` | Compact finite assembly and the fixed-signal analytic bound |
+| `ContinuousParameterSublevel`, `UniformAnalyticSublevel` | Uniform bounds under topological or jointly smooth parameters |
+| `WeightedSublevel`, `AffineDensity` | Actual density domination and affine Haar pushforward |
+| `PositiveMultiplierSublevel`, `NormalizedFamilySublevel` | Correct signal rescaling and the combined weighted endpoint |
+| `UniformAudit` | Same-function coalescing-root consumers |
 
 The fixed paper source is
 [`critical-dimension-prescribed-metric.tex`](https://github.com/yang-wc25/global-isometric-embedding/blob/60a95780c6dbbfca98a43b67b6837965cf17ff1d/papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex),
@@ -138,6 +201,16 @@ From the repository root with the pinned Lean toolchain available:
 python3 CriticalEmbedding/NewBatch07/Sublevel/Verification/verify.py
 ```
 
+For the separately bounded second packet:
+
+```sh
+python3 CriticalEmbedding/NewBatch07/Sublevel/Verification/verify.py \
+  --modules-manifest CriticalEmbedding/NewBatch07/Sublevel/Verification/second/modules.json \
+  --declarations-manifest CriticalEmbedding/NewBatch07/Sublevel/Verification/second/declarations.json \
+  --check-module ChecksSecond \
+  --out CriticalEmbedding/NewBatch07/Sublevel/Verification/run-second
+```
+
 The verifier builds each module's explicit Lake target and the current root
 target, then runs `lake env lean -j1 -DwarningAsError=true` on every packet
 source and `Checks.lean`. It records commands, real exits, complete output,
@@ -154,6 +227,22 @@ its `strict-Checks.log` contains the actual queried signatures and closures.
 `Verification/attempt-per-module-queue/` records the preceding interrupted
 partial run with exit 130. It is not counted as a successful gate.
 
+`Verification/run-second-2026-12-05/summary.json` records all 28 successful
+commands for the second packet: toolchain version, thirteen explicit Lake
+targets, the default root build, and thirteen strict standalone checks.
+`strict-second-initial-success/AllChecks-strict.log` contains all 88 actual
+queries from the combined check. Every closure in both packets contains only
+`propext`, `Classical.choice` and `Quot.sound`.
+
+`Verification/DependencyReport.lean` inspects the actual Lean environment and
+the constants used in each declaration's type and proof. Its checked JSON
+report has 88 public roots, 98 reachable local declarations, 127 distinct
+local edges and 1403 external leaves with their defining modules. Every local
+body was available and inspected, including all private and generated helpers.
+The external leaves stop at their original declarations; the separate
+`#print axioms` queries traverse the complete kernel dependency closure.
+The report does not turn the unfinished global graph into a proved theorem.
+
 The public root currently imports the target proposition. Thus **a root
 `lake build` is not a proof of Theorem 1**. The end-to-end theorem, its exact
 universe and metric assumptions, and the same-map embedding/metric conclusion
@@ -161,11 +250,14 @@ still require the original owners' complete proof and a separate release gate.
 
 ## Remaining work
 
-The next auxiliary nodes inscribe compact coordinate boxes in witness
-neighborhoods and combine them into actual compact and compact-parameter
-analytic sublevel estimates. Their quantitative constants must be selected
-before quantifying over all parameters. The original geometric owners must
-still produce the actual ordinary analytic host, actual nonvanishing quadratic
-family, physical continuation, nonlinear chart/sampling density comparisons,
-and the mixed-determinant and correction inputs. None is hidden in a new
-axiom, proved by a proposition definition, or treated as a stopping condition.
+The next auxiliary graph addresses arbitrary polynomial coefficients and
+quantitative large fibers for two successive interpolation steps. It reuses
+the already proved separated-node construction. Its local graph, scope and
+edge cases are fixed in `COEFFICIENT_BLUEPRINT.md`; draft source is not part
+of the 88 checked declarations.
+
+The original geometric owners must still produce the actual ordinary
+analytic host, actual nonvanishing quadratic family, physical continuation,
+nonlinear chart/sampling density comparisons, and the mixed-determinant and
+correction inputs. None is hidden in a new axiom, proved by a proposition
+definition, or treated as a stopping condition.

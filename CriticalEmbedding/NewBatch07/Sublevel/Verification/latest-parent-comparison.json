@@ -1,0 +1,48 @@
+{
+  "verified_source_base": "a249026dce380858371e56fe2700fc467569c6f2",
+  "latest_parent": "541e91e33af26eacbdcdc49251db6d27b56ef945",
+  "changed_blobs": 62,
+  "change_groups": [
+    "CriticalEmbedding/CompactParametrix",
+    "CriticalEmbedding/NewBatch06"
+  ],
+  "public_entry_and_pins": [
+    {
+      "path": "CriticalEmbedding.lean",
+      "old_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "old_sha": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "unchanged": true
+    },
+    {
+      "path": "CriticalEmbedding/Installation/UniformMargins.lean",
+      "old_sha": "7d8ee88370eb268351262a23f4637fdd74438130",
+      "sha": "7d8ee88370eb268351262a23f4637fdd74438130",
+      "unchanged": true
+    },
+    {
+      "path": "lakefile.lean",
+      "old_sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "unchanged": true
+    },
+    {
+      "path": "lake-manifest.json",
+      "old_sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "unchanged": true
+    },
+    {
+      "path": "lean-toolchain",
+      "old_sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "unchanged": true
+    }
+  ],
+  "note": "The 62 additional remote changes are outside this packet's actual project import closure. The full second-packet gate ran after the a249026 synchronization. No rerun at 541e91e is claimed by this comparison."
+}

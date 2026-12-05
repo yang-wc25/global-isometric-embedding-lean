@@ -68,12 +68,16 @@ def main():
     parser.add_argument("--out", default=str(HERE / "run"))
     parser.add_argument("--lock", default="/workspace/shared/critical-lean-build.lock")
     parser.add_argument("--timeout", type=float, default=300)
+    parser.add_argument("--modules-manifest", default=str(HERE / "modules.json"))
+    parser.add_argument("--declarations-manifest", default=str(HERE / "declarations.json"))
+    parser.add_argument("--check-module", default="Checks")
     args = parser.parse_args()
     out = Path(args.out).resolve()
     out.mkdir(parents=True, exist_ok=True)
-    modules = json.loads((HERE / "modules.json").read_text())
-    declarations = json.loads((HERE / "declarations.json").read_text())
-    sources = [PACKET / (name + ".lean") for name in modules + ["Checks"]]
+    modules = json.loads(Path(args.modules_manifest).read_text())
+    declarations = json.loads(Path(args.declarations_manifest).read_text())
+    check_module = args.check_module
+    sources = [PACKET / (name + ".lean") for name in modules + [check_module]]
     hashes = {str(p.relative_to(ROOT)): digest(p) for p in sources}
     env = os.environ.copy()
     env["LEAN_NUM_THREADS"] = "1"
@@ -136,7 +140,7 @@ def main():
                 actual.append({"module": name, "kind": kind, "name": ns + "." + decl})
         if actual != declarations:
             raise RuntimeError("Public declaration manifest differs from source")
-        requested = re.findall(r"^#print axioms (\S+)", (PACKET / "Checks.lean").read_text(), re.M)
+        requested = re.findall(r"^#print axioms (\S+)", (PACKET / (check_module + ".lean")).read_text(), re.M)
         expected = [d["name"] for d in declarations]
         if requested != expected or len(set(requested)) != len(expected):
             raise RuntimeError("Checks does not query each public declaration exactly once")
@@ -157,17 +161,17 @@ def main():
             "lean_toolchain": (ROOT / "lean-toolchain").read_text().strip(),
             "dependencies": dependencies}, indent=2) + "\n")
         # Separate targets are intentional: this also limits simultaneous local rebuilds.
-        for name in modules + ["Checks"]:
+        for name in modules + [check_module]:
             run("lake-" + name, [args.lake, "build", "+" + MODULE_PREFIX + name])
         run("lake-root", [args.lake, "build"])
         check_output = ""
-        for name in modules + ["Checks"]:
+        for name in modules + [check_module]:
             source = PACKET / (name + ".lean")
             target = ROOT / ".lake/build/lib/lean" / source.relative_to(ROOT).with_suffix(".olean")
             target.parent.mkdir(parents=True, exist_ok=True)
             output = run("strict-" + name, [args.lake, "env", "lean", "-j1",
                 "-DwarningAsError=true", "-o", str(target), str(source.relative_to(ROOT))])
-            if name == "Checks":
+            if name == check_module:
                 check_output = output
         closures = {}
         for name, body in re.findall(r"'([^']+)' depends on axioms: \[(.*?)\]", check_output, re.S):

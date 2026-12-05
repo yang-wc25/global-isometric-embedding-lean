@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/ContinuousParameterSublevel.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/ContinuousParameterSublevel.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 3.1996945630016853,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 4.3654996261466295e-05,
+  "sha256": "68bc587fd7379664bd54a980d98bd3094fccfac9dbcedb4f4ed0c55f714d5939",
+  "unchanged": true,
+  "output": "CriticalEmbedding/NewBatch07/Sublevel/ContinuousParameterSublevel.lean:118:47: error: Application type mismatch: The argument\n  hx.left\nhas type\n  x \u2208 K\nbut is expected to have type\n  ?m.529.2 \u2208 K\nin the application\n  \u27e8?m.532, hx.left\u27e9\nCriticalEmbedding/NewBatch07/Sublevel/ContinuousParameterSublevel.lean:118:18: error: Type mismatch: After simplification, term\n  hx.right\n has type\n  |f (p, x)| \u2264 t\nbut is expected to have type\n  |g (p, x)| \u2264 t\n"
+}

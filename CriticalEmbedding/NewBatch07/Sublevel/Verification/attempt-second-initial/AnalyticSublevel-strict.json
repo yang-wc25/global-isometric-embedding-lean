@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/AnalyticSublevel.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/AnalyticSublevel.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 2.692927090000012,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 2.566799958003685e-05,
+  "sha256": "7f6da8d83702b9a2593ab142ffb4792fda04063eefae4ba609e4a550a9ac26c1",
+  "unchanged": true,
+  "output": "CriticalEmbedding/NewBatch07/Sublevel/AnalyticSublevel.lean:35:46: error: Type mismatch: After simplification, term\n  hfloor\n has type\n  \u2200\u1da0 (y : E) in \ud835\udcdd p, c \u2264 |f y|\nbut is expected to have type\n  {q | c \u2264 |f q|} \u2208 \ud835\udcdd p\nCriticalEmbedding/NewBatch07/Sublevel/AnalyticSublevel.lean:40:6: error: `simp` already closes the goal\n\nHint: Use `simp` instead of `simpa`:\n  [apply] simp at hd\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nCriticalEmbedding/NewBatch07/Sublevel/AnalyticSublevel.lean:99:27: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression\n  IsOpen.mem_nhds hU hx\nhas type `(\ud835\udcdd x).1 U` which does not have the necessary form.\n"
+}

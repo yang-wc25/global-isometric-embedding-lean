@@ -33,3 +33,36 @@ source instead of depending on those exploratory attempts.
 No failure, interrupted command, draft source, source-text scan, default-target
 proposition build, or unexecuted command is used as evidence that a theorem is
 proved.
+
+## Second packet
+
+The three `attempt-second-*` directories preserve the first failing strict
+checks and the successful independent predecessors from each finite batch.
+They are not counted as completed verification gates.
+
+- `attempt-second-initial`: LocalizedFamily, AdaptedBoxes, ParametricBoxes and
+  ParametricCover passed. AnalyticSublevel failed at filter/set neighborhood
+  elaboration and an unnecessary `simpa`. Explicit eventual predicates and
+  `filter_upwards` repaired the filter reasoning.
+- `attempt-second-retry1`: AnalyticSublevel passed. ContinuousParameterSublevel
+  failed at the final same-signal transfer. Naming the actual pair `(p,x)` in
+  the host and its value equality fixed inference. WeightedSublevel and
+  AffineDensity passed independently in the same finite serial batch.
+- `attempt-second-retry2`: ContinuousParameterSublevel passed.
+  PositiveMultiplierSublevel first requested an uncached deprecated umbrella
+  module; it now imports the actual cached measure-basic module.
+  UniformAnalyticSublevel exposed unused section instances in its private
+  smoothness helper; those instances were moved to the statements that use
+  them. No warning or linter was disabled.
+
+`strict-second-initial-success` preserves the successful strict command and
+complete raw output for each of the twelve second-packet modules and both
+aggregate checks. All fourteen commands exited zero with unchanged source.
+ChecksSecond produced exactly 26 standard-axiom closures; AllChecks produced
+exactly 88. These are actual standalone results, separate from the final
+explicit Lake gate and subsequent publication/readback.
+
+Runtime timestamps in machine receipts are retained exactly as emitted.
+The client-facing UTC clock can differ from the execution host's clock;
+timestamps from distinct clocks are not silently aligned or used to infer
+compiler start times from queue start times.

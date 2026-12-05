@@ -1,0 +1,132 @@
+[
+  {
+    "module": "LocalizedFamily",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_localized_measurable_family"
+  },
+  {
+    "module": "AdaptedBoxes",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_box_in_nhds"
+  },
+  {
+    "module": "AdaptedBoxes",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_local_sublevel_estimate_of_directional_floor"
+  },
+  {
+    "module": "ParametricBoxes",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_compact_box_in_nhds"
+  },
+  {
+    "module": "ParametricBoxes",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_directional_box_constant"
+  },
+  {
+    "module": "ParametricBoxes",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_local_sublevel_estimate_on"
+  },
+  {
+    "module": "ParametricBoxes",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_local_sublevel_estimate"
+  },
+  {
+    "module": "ParametricCover",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_finite_menu_bound"
+  },
+  {
+    "module": "ParametricCover",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_local_witnesses"
+  },
+  {
+    "module": "AnalyticSublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound"
+  },
+  {
+    "module": "AnalyticSublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound_on_preconnected"
+  },
+  {
+    "module": "AnalyticSublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound_of_open_host"
+  },
+  {
+    "module": "ContinuousParameterSublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_continuous_angular_jets"
+  },
+  {
+    "module": "ContinuousParameterSublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_continuous_angular_jets_on_open_host"
+  },
+  {
+    "module": "UniformAnalyticSublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_analytic_sublevel_bound"
+  },
+  {
+    "module": "UniformAnalyticSublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_analytic_sublevel_bound_of_open_host"
+  },
+  {
+    "module": "UniformAudit",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.shifted_square_curvature"
+  },
+  {
+    "module": "UniformAudit",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.uniform_sublevel_for_coalescing_roots"
+  },
+  {
+    "module": "UniformAudit",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.shifted_square_half_power_sublevel"
+  },
+  {
+    "module": "WeightedSublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.withDensity_sublevel_le_of_ae_bound"
+  },
+  {
+    "module": "WeightedSublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_compact_density_sublevel_factor"
+  },
+  {
+    "module": "AffineDensity",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.map_restrict_withDensity_affine_le"
+  },
+  {
+    "module": "AffineDensity",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.map_withDensity_affine_le"
+  },
+  {
+    "module": "PositiveMultiplierSublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.positive_multiplier_sublevel_bound"
+  },
+  {
+    "module": "PositiveMultiplierSublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_positive_multiplier"
+  },
+  {
+    "module": "NormalizedFamilySublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.exists_normalized_family_sublevel_bound"
+  }
+]

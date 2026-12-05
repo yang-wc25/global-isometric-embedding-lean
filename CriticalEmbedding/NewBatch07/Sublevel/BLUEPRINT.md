@@ -86,8 +86,18 @@ assembling the next slice; they do not alter the public unfrozen DAG.
 | NB07-AUX-PB1 | Fix one coordinate box and its constant before quantifying over functions/parameters | H1, S1, explicit constant | Proof |
 | NB07-AUX-PC1 | A finite parameter-window/space-window cover yields constants independent of the parameter | FiniteCover, M1, compact product cover | Independent audit |
 | NB07-AUX-G2 | A jointly smooth family with nonzero analytic angular germs on a compact product has one uniform actual sublevel bound | A3, PB1, PC1 | Definitions / reuse |
+| NB07-AUX-R2 | A continuous positive multiplier $ρ$ on $P₀×K$ has a common $m>0$. If the actual $f(p,·)$ sublevels have bound $Ct^β$ for $0<t<ε$, the actual $ρ(p,·)f(p,·)$ sublevels on the same $K$ and measure have bound $(C m^{-β})t^β$ for $0<t<mε$, uniformly for every $p∈P₀$. | Persistence.compact_radial_sublevel_subset, product compactness, monotonicity of measure and real powers | Independent audit |
+| NB07-AUX-W2 | Push an actually bounded density forward by `x ↦ b + r • x` and bound the resulting measure by the density bound times the inverse volume scaling | Mathlib `withDensity_mono`, `map_mono`, `map_addHaar_smul`, translation invariance | Proof |
+| NB07-AUX-N1 | For one angular signal family on an open host, derive a uniform small-sublevel power estimate for the product of the signal with a positive multiplier under a continuously weighted Haar measure. The parameter space carries only its topology. | ContinuousParameterSublevel (local germs and actual jointly continuous angular jets), PositiveMultiplierSublevel (signal lower bound), WeightedSublevel (upper bound for sampling density) | Definitions / reuse |
 
 In G2, neither `∀ parameter, ∃ constant` nor parameterwise pointwise positivity
 may be silently turned into `∃ constant, ∀ parameter`. Both compactness and the
 actual joint reading continuity are required and consumed. Parameterwise
 analyticity is only angular; no material analyticity is added.
+
+W2 accepts a nonzero real scale. A density bound on a source guard is
+applied to the restricted source measure. The coefficient is uniform over
+target sets and includes `abs ((r ^ finrank ℝ E)⁻¹)`. Original window 8
+retains the cubature, sampling and mixed-event constructions in Q02.
+
+The multiplier acts on the tested signal and has a positive minimum on the compact product guard. The sampling density acts on the measure and may vanish. The signal estimate gives an order bound before either rescaling. Its exponent applies to all guarded parameters after both operations. Analyticity is needed for the original angular germs. Constructing the actual quadratic signal, host and sampling law remains with their geometric producers.

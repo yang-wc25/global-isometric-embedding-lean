@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/ContinuousParameterSublevel.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/ContinuousParameterSublevel.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 3.5482801310063223,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 0.000211132995900698,
+  "sha256": "455873edd9bcaea4d82a9298e6bf958b06fc1fac8d5915e047d2f42c74053b98",
+  "unchanged": true,
+  "output": ""
+}

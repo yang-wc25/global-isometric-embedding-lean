@@ -1,0 +1,14 @@
+CriticalEmbedding/NewBatch07/Sublevel/ContinuousParameterSublevel.lean:118:47: error: Application type mismatch: The argument
+  hx.left
+has type
+  x ∈ K
+but is expected to have type
+  ?m.529.2 ∈ K
+in the application
+  ⟨?m.532, hx.left⟩
+CriticalEmbedding/NewBatch07/Sublevel/ContinuousParameterSublevel.lean:118:18: error: Type mismatch: After simplification, term
+  hx.right
+ has type
+  |f (p, x)| ≤ t
+but is expected to have type
+  |g (p, x)| ≤ t

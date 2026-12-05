@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "synced_main": "dffecdd926d33e462a15c9bd52764ca35ce8d2ea",
+  "scope": "Actual root target and strict public entry; no theorem proof claimed",
+  "records": [
+    {
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "label": "root-build",
+      "seconds": 1.792738821997773,
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding.lean"
+      ],
+      "label": "public-entry-strict",
+      "seconds": 2.7605605220014695,
+      "exit_code": 0
+    }
+  ]
+}

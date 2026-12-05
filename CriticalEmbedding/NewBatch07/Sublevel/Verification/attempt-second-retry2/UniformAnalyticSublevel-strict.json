@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/UniformAnalyticSublevel.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/UniformAnalyticSublevel.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 2.4685804449982243,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 4.616800288204104e-05,
+  "sha256": "0521a83050e83799db9b70447e664914e66770c1902458425bb9d2955787b26e",
+  "unchanged": true,
+  "output": "CriticalEmbedding/NewBatch07/Sublevel/UniformAnalyticSublevel.lean:23:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.NewBatch07.Sublevel.UniformAnalyticSublevel.0.CriticalEmbedding.NewBatch07.Sublevel.angular_slice_contDiffAt_of_joint`:\n  [FiniteDimensional \u211d E]\n  [Nontrivial E]\n  [MeasurableSpace E]\n  [BorelSpace E]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [FiniteDimensional \u211d E] [Nontrivial E] [MeasurableSpace E] [BorelSpace E] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n"
+}

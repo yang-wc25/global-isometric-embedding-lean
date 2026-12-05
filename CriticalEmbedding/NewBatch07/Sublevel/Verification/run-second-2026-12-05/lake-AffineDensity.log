@@ -1,0 +1,4 @@
+⚠ [2601/2601] Built CriticalEmbedding.NewBatch07.Sublevel.AffineDensity (2.0s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/AffineDensity.lean: imports `Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/AffineDensity.lean: imports `Mathlib.MeasureTheory.Measure.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2601 jobs).

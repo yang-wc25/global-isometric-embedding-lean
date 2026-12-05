@@ -1,0 +1,15 @@
+CriticalEmbedding/NewBatch07/Sublevel/AnalyticSublevel.lean:35:46: error: Type mismatch: After simplification, term
+  hfloor
+ has type
+  ∀ᶠ (y : E) in 𝓝 p, c ≤ |f y|
+but is expected to have type
+  {q | c ≤ |f q|} ∈ 𝓝 p
+CriticalEmbedding/NewBatch07/Sublevel/AnalyticSublevel.lean:40:6: error: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hd
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+CriticalEmbedding/NewBatch07/Sublevel/AnalyticSublevel.lean:99:27: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds hU hx
+has type `(𝓝 x).1 U` which does not have the necessary form.

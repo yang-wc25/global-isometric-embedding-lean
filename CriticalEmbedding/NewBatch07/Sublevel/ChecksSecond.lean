@@ -1,0 +1,92 @@
+import CriticalEmbedding.NewBatch07.Sublevel.LocalizedFamily
+import CriticalEmbedding.NewBatch07.Sublevel.AdaptedBoxes
+import CriticalEmbedding.NewBatch07.Sublevel.ParametricBoxes
+import CriticalEmbedding.NewBatch07.Sublevel.ParametricCover
+import CriticalEmbedding.NewBatch07.Sublevel.AnalyticSublevel
+import CriticalEmbedding.NewBatch07.Sublevel.ContinuousParameterSublevel
+import CriticalEmbedding.NewBatch07.Sublevel.UniformAnalyticSublevel
+import CriticalEmbedding.NewBatch07.Sublevel.UniformAudit
+import CriticalEmbedding.NewBatch07.Sublevel.WeightedSublevel
+import CriticalEmbedding.NewBatch07.Sublevel.AffineDensity
+import CriticalEmbedding.NewBatch07.Sublevel.PositiveMultiplierSublevel
+import CriticalEmbedding.NewBatch07.Sublevel.NormalizedFamilySublevel
+
+/-! Complete public signatures and kernel axiom closures. -/
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_localized_measurable_family
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_localized_measurable_family
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_compact_box_in_nhds
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_compact_box_in_nhds
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_local_sublevel_estimate_of_directional_floor
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_local_sublevel_estimate_of_directional_floor
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_compact_box_in_nhds
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_compact_box_in_nhds
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_directional_box_constant
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_directional_box_constant
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_local_sublevel_estimate_on
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_local_sublevel_estimate_on
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_local_sublevel_estimate
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_local_sublevel_estimate
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_finite_menu_bound
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_parametric_finite_menu_bound
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_local_witnesses
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_local_witnesses
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound_on_preconnected
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound_on_preconnected
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound_of_open_host
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_compact_analytic_sublevel_bound_of_open_host
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_continuous_angular_jets
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_continuous_angular_jets
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_continuous_angular_jets_on_open_host
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_continuous_angular_jets_on_open_host
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_analytic_sublevel_bound
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_analytic_sublevel_bound
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_analytic_sublevel_bound_of_open_host
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_analytic_sublevel_bound_of_open_host
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.shifted_square_curvature
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.shifted_square_curvature
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.uniform_sublevel_for_coalescing_roots
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.uniform_sublevel_for_coalescing_roots
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.shifted_square_half_power_sublevel
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.shifted_square_half_power_sublevel
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.withDensity_sublevel_le_of_ae_bound
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.withDensity_sublevel_le_of_ae_bound
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_compact_density_sublevel_factor
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_compact_density_sublevel_factor
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.map_restrict_withDensity_affine_le
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.map_restrict_withDensity_affine_le
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.map_withDensity_affine_le
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.map_withDensity_affine_le
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.positive_multiplier_sublevel_bound
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.positive_multiplier_sublevel_bound
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_positive_multiplier
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_uniform_sublevel_of_positive_multiplier
+
+#check @CriticalEmbedding.NewBatch07.Sublevel.exists_normalized_family_sublevel_bound
+#print axioms CriticalEmbedding.NewBatch07.Sublevel.exists_normalized_family_sublevel_bound
