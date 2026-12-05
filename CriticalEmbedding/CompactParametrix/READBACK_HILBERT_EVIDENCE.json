@@ -1,0 +1,90 @@
+{
+  "commit": "cbe58c89cdbd7a95fc9e9820a1951bf76a8c25e6",
+  "parent_expected_sha": "44cbd33f690da29e857d2129bd506921b178a64b",
+  "branch": "main",
+  "force": false,
+  "exact_files": 13,
+  "full_readback": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HILBERT_POST_PUBLICATION_VERIFICATION.json",
+      "git_blob": "676afa6f8b9854807786bf12f19bf0051fb59caa",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HILBERT_POST_PUBLICATION_AUDIT.md",
+      "git_blob": "20804d1ec4ebca5e0209cae514e6da854db83364",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_HILBERT.json",
+      "git_blob": "9677355bb00948a906e3c4261471803ec25bdde4",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/HilbertTensor-lake-hilbert_post15.log",
+      "git_blob": "5085a8ea9b9a73bcc126de5b1e0d62d7a3eecf1a",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/HilbertTensor-lake-hilbert_post15.json",
+      "git_blob": "2dfeb7ff3bf4115186b9e2e2876fb9bed36c518b",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/hilbert-postpublication-cache-reset.json",
+      "git_blob": "5bbc0d046d99b8bb663e029852a74544688afb52",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HILBERT_VERIFICATION.json",
+      "git_blob": "cbce3f606b94e9bc629c8f98e265fc02c1963897",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "git_blob": "37d549a5ea566d2ac062739f0aa8a16bc8182814",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "git_blob": "4a31222f19d115a0a678c3f09005a8efd32338d2",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/EXTERIOR_INTEGRATION.md",
+      "git_blob": "344184c84935224c7ca805536e9a4fdc085248d9",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PARITY_PLAN.md",
+      "git_blob": "74b03c8bbc5a9ae700ead9ceecb4dd6ad7645f21",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PARITY_PROJECTION_PLAN.md",
+      "git_blob": "ce89f08b04cf288ff889afd6293cedc10d701f90",
+      "text_equal": true,
+      "blob_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "git_blob": "951c6bb50be1e9bddcf3c7bbfd63db479380058f",
+      "text_equal": true,
+      "blob_equal": true
+    }
+  ],
+  "changed_allowlist_exact": true,
+  "lean_source_changes": 0,
+  "scope": "Actual postpublication evidence and frozen continuation plans; no additional mathematical declarations"
+}

@@ -1,0 +1,314 @@
+{
+  "packet": "CP14e genuine exterior degrees, CP16 compact tensors, CP17 orthogonal projections",
+  "publication_parent": "34763f93c4340e6be3fc2671ea75a0f039c7e28b",
+  "status": "strict_and_explicit_lake_verified_before_source_publication",
+  "source_files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean",
+      "source_sha256": "d6f0c2caeb87cb9c9d7816effd983984b08c50e1b336a55471923f5082c36ccd",
+      "source_git_blob": "06042ad14a97db47f1f176f7895c84b46881668d",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorGrades-continuation06.json",
+      "strict_log_sha256": "1d8b264ffbb3b8af0a353491836509faef129e8f4d0ae141b45e8d0a5971b068",
+      "strict_exit": 0,
+      "strict_seconds": 2.8876305970043177
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean",
+      "source_sha256": "d90e8733ac277928dbe3672e106e2ea005814eeb818ba314e91d0ec6d730fa22",
+      "source_git_blob": "38dcdcf579dba6a6c0134c740fa6fcf72a5d6241",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorGradeChecks-hilbert_post15.json",
+      "strict_log_sha256": "bbdf62f0328192abf4adabd52f3d8985c9633fe2886cab1424f8a043cf8cd2f1",
+      "strict_exit": 0,
+      "strict_seconds": 1.7198923019968788
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorCompact.lean",
+      "source_sha256": "5af72a49bcb0471eb09287f4a64342a199c65682f25aa22d1ff163a0d0ab8e70",
+      "source_git_blob": "5e4f8ba97ba1a73b2a246783726a80b1dd09dafa",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/TensorCompact-continuation06.json",
+      "strict_log_sha256": "adcc664f8af51127a0b94677425d99aace19dc361111d19a2b3dd0a6f2b2645e",
+      "strict_exit": 0,
+      "strict_seconds": 4.094268328000908
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean",
+      "source_sha256": "613ee30e4adb9f15c055403a6551e24d0bde7591c91edf295c4a7be6f1c04c1d",
+      "source_git_blob": "746b368d80c0f9e76c705798bd0731ffe7102065",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/TensorCompactChecks-continuation06.json",
+      "strict_log_sha256": "a659437a01024da2327562fb819c47dae29070bb2b42c7952fce0fa900f0c28e",
+      "strict_exit": 0,
+      "strict_seconds": 2.911388291999174
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean",
+      "source_sha256": "bac4d4d9358452e85c2639b3aaecd4fbe4f389a6832594ae5fd6fde2cac89af1",
+      "source_git_blob": "57a30499f6dd8f8333b7963dc84eb8622861eb26",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertProjection-exterior07.json",
+      "strict_log_sha256": "481052d94fc3f1fe267cdffe255dea78738d470183209b8e3040a31f7d3f6d9c",
+      "strict_exit": 0,
+      "strict_seconds": 2.9743795649992535
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean",
+      "source_sha256": "dff546507fa6fe598603b33755a03ba0580a12d0fe769b0e871319967ac17a4f",
+      "source_git_blob": "a4c506534279bd4980b6f63d9ab9137090b7c59e",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertProjectionChecks-exterior07.json",
+      "strict_log_sha256": "89202f463ab340d775fbf71ad81802ac95bf86a6fa313aeddf2f4381947b8906",
+      "strict_exit": 0,
+      "strict_seconds": 1.5683877280025627
+    }
+  ],
+  "declaration_names": [
+    "CriticalEmbedding.CompactParametrix.ExteriorDegreeHilbert",
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv",
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv_basis",
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion",
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_basis",
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_single",
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_comp",
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_apply_equiv",
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_range",
+    "CriticalEmbedding.CompactParametrix.inner_exteriorDegreeInclusion_eq_zero",
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_rTensor_apply",
+    "CriticalEmbedding.CompactParametrix.isCompactOperator_rTensor_euclidean",
+    "CriticalEmbedding.CompactParametrix.isCompactOperator_mapL_euclidean",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_range",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_adjoint",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_idempotent",
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_comp_of_ne",
+    "CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection"
+  ],
+  "declaration_count": 20,
+  "theorem_count": 16,
+  "definition_or_abbreviation_count": 4,
+  "independent_consumers": {
+    "CP14e": 4,
+    "CP16": 4,
+    "CP17": 5
+  },
+  "strict_axioms": {
+    "CriticalEmbedding.CompactParametrix.ExteriorDegreeHilbert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_apply_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.inner_exteriorDegreeInclusion_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_rTensor_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.isCompactOperator_rTensor_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.isCompactOperator_mapL_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_adjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_idempotent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_comp_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lake_axioms": {
+    "CriticalEmbedding.CompactParametrix.ExteriorDegreeHilbert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_basis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_apply_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.inner_exteriorDegreeInclusion_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_rTensor_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.isCompactOperator_rTensor_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.isCompactOperator_mapL_euclidean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_adjoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_idempotent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_comp_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lake_receipt": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-sectors_lake09.json",
+  "lake_log_sha256": "9fe079facd05dd30ee754c5f6df34e604055af4777e6dbd877de29e6bf45e08d",
+  "lake_exit": 0,
+  "lake_jobs": 2920,
+  "lake_seconds": 2.3900782849959796,
+  "lake_actual_start": "2026-12-05T19:03:30.803643+00:00",
+  "lake_project_source_count": 17,
+  "source_revision": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "dependency_cache": "DEPENDENCY_CACHE_CP16.json; published 1042c1f seven-source closure, not local compilation",
+  "postpublication_readback": "pending against the actual immutable source commit",
+  "postpublication_recompile": "pending; no prepublication output is relabeled",
+  "excluded_source_nodes": [
+    "CP18 parity transport",
+    "CP19 parity projection equality",
+    "withheld overlapping original-window-6 sources"
+  ],
+  "theorem1": "open; the root entry is the unchanged target proposition, not a proof"
+}

@@ -122,16 +122,57 @@ standard-axiom closures and unchanged hashes of all eight project sources.
 gates. The containing short runner exited one because later checks on separate
 unpublished drafts failed; its published-source Lake subcommand passed.
 
-CP14e's real degree inclusions and their four independent consumers now have
-strict exit-zero results and ten standard-axiom closures. CP16's compact tensor
-maps and four consumers also passed strict checks and all three axiom queries.
-Both retain their separate pending explicit Lake gates. CP17's repaired
-producer and five independent consumers now passed strict Lean with all seven
-standard-axiom closures; its explicit Lake gate remains pending. CP18's two
-producers passed strict Lean after this packet's bridge files were aligned
-with the unchanged original legacy-module interface. Its eight-query independent
-consumer remains pending. CP19 freezes one actual parity-projection identity.
-`EXTERIOR_PLAN.md`, `TENSOR_PLAN.md`, `PARITY_PLAN.md` and
-`PARITY_PROJECTION_PLAN.md` preserve these interfaces and ownership boundaries.
-The Hardy realization, full harmonic kernel, equivariant index and Theorem 1
-remain open upstream obligations.
+## Actual exterior degrees, compact tensors and projections (CP14e, CP16 and CP17)
+
+The next source packet adds six files: `ExteriorGrades.lean`,
+`ExteriorGradeChecks.lean`, `TensorCompact.lean`, `TensorCompactChecks.lean`,
+`ExteriorHilbertProjection.lean` and `ExteriorHilbertProjectionChecks.lean`.
+They contain sixteen theorems, three definitions and one abbreviation, with
+thirteen independent examples. The cumulative source allowlist is then 43
+theorems and fourteen definitions or abbreviations: 57 declarations in 22
+Lean source/check files.
+
+The degree inclusion is a genuine linear isometry from Euclidean coordinates
+of the actual degree-q exterior power into the full blade model. Its commuting
+square and range theorem identify the original algebraic submodule. The degree
+projection is Mathlib's actual orthogonal projection onto that same range;
+its coordinate mask gives self-adjointness, idempotence, vanishing between
+distinct degrees and the finite reconstruction of every full exterior vector.
+The vacuum and degrees above the dimension are included.
+
+The compact tensor theorem transfers B04's already published compact block
+operator result through CP15. It sends a compact endomorphism of an arbitrary
+real or complex inner-product space and any bounded map out of a finite
+Euclidean factor to the actual compact tensor operator. Neither left space
+nor right codomain is required to be complete or finite dimensional. A
+consumer uses B04's actual Hardy commutator, retaining the same operators.
+
+All six sources passed strict direct Lean. The first combined Lake command
+actually built all six modules and all seven B04 project dependencies, but
+hit its 29-second shared lease limit and returned 124. A later actual command
+completed all 2920 jobs in 2.390 seconds from those genuine artifacts. All
+seventeen project-source hashes remained unchanged and all twenty exact
+standard-axiom query outputs were present. The seven warnings belong to the
+unchanged external metric and target modules. `DEGREE_PACKET_AUDIT.md`,
+`DEGREE_VERIFICATION.json` and `TENSOR_COMPACT_AUDIT.md` distinguish the two
+runs and preserve all immediately preceding failures. Downloaded-source
+readback and a fresh postpublication rebuild remain separate release steps.
+
+CP18's two parity producers and CP19's projection-identity producer have
+strict exit-zero receipts. The first independent consumers printed all nine
+standard-axiom queries, but each returned one due to a dimension-zero consumer
+elaboration failure. Those consumers were repaired without changing any
+production statement; their new strict checks and explicit Lake gates remain
+pending. `PARITY_PLAN.md` and `PARITY_PROJECTION_PLAN.md` preserve the exact
+original representation and action. These source files remain outside the
+degree packet and its count.
+
+B04 explicitly requested the two generic square-zero Hilbert energy and
+kernel implications in Issue comment 7443624618. CP20 was then frozen in
+`HARMONIC_PLAN.md` and registered at 7443667955 before implementation.
+It adds no normality, finite-dimensionality, closed-range or precomputed
+orthogonality assumption. These new drafts are excluded from this packet.
+`HARMONIC_REUSE.md` records the existing Mathlib inputs and the independent
+hand calculation of B04's proposed Dirac square, without counting that
+calculation as a Lean result. The actual Hardy harmonic kernel, equivariant
+index and Theorem 1 remain open upstream obligations.

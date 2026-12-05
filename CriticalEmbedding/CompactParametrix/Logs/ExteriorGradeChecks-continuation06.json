@@ -1,0 +1,35 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.olean",
+    "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean"
+  ],
+  "cwd": "/workspace/scratch/279a81981324/repo",
+  "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean",
+  "source_sha256_before": "ac5c2d858c7e44379b1d2e75643c4089567e23f5cb39f00e597c7e035744f713",
+  "source_sha256_after": "ac5c2d858c7e44379b1d2e75643c4089567e23f5cb39f00e597c7e035744f713",
+  "exit_code": 1,
+  "seconds": 1.4685392129977117,
+  "host_started_at": "2026-12-05T18:28:53.652557+00:00",
+  "log_sha256": "397747e68febdb31bfb39712e4fb7ca582e34c984ba172bb15306c5ec829790f",
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_path": [
+    "/workspace/scratch/279a81981324/repo/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean"
+  ],
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "shared_lease_limit_seconds": 30
+}

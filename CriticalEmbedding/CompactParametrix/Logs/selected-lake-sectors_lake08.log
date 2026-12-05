@@ -1,0 +1,84 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +CriticalEmbedding.CompactParametrix.ExteriorGradeChecks:olean +CriticalEmbedding.CompactParametrix.TensorCompactChecks:olean +CriticalEmbedding.CompactParametrix.ExteriorHilbertProjectionChecks:olean CriticalEmbedding
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+PROJECT_SOURCE_HASHES={"CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56", "CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean": "d90e8733ac277928dbe3672e106e2ea005814eeb818ba314e91d0ec6d730fa22", "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean": "d6f0c2caeb87cb9c9d7816effd983984b08c50e1b336a55471923f5082c36ccd", "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c", "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean": "bac4d4d9358452e85c2639b3aaecd4fbe4f389a6832594ae5fd6fde2cac89af1", "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean": "dff546507fa6fe598603b33755a03ba0580a12d0fe769b0e871319967ac17a4f", "CriticalEmbedding/CompactParametrix/TensorCompact.lean": "5af72a49bcb0471eb09287f4a64342a199c65682f25aa22d1ff163a0d0ab8e70", "CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean": "613ee30e4adb9f15c055403a6551e24d0bde7591c91edf295c4a7be6f1c04c1d", "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3", "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8", "CriticalEmbedding/NewBatch04/Commutator.lean": "a9417d72e5df0de96a1ef2ad0c16b49f506f20d115da319569930712932c6a8a", "CriticalEmbedding/NewBatch04/CompactDegree.lean": "3c4b4fc7d565a0a167b292a8d0be0fe898a8547c15b1af0da75bfaca9b5ea460", "CriticalEmbedding/NewBatch04/CompactDiagonal.lean": "b80c2fa3981962d95502e44180d3f8b820cf03461c0a176ba56ca267c73f54e3", "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd", "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38", "CriticalEmbedding/NewBatch04/MatrixBlocks.lean": "c4cbe4f122322a33801bb876f345171ad86028a8f37bf631767fdf99dee574e0", "CriticalEmbedding/NewBatch04/WeightBounds.lean": "300af070c687d020302a15d12b0b63b8566f091c8e3ffd01f1af9e1746d5f87f"}
+✔ [2520/2525] Built CriticalEmbedding.CompactParametrix.ExteriorGrades (1.9s)
+ℹ [2522/2565] Built CriticalEmbedding.CompactParametrix.ExteriorGradeChecks (1.5s)
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:41:0: 'CriticalEmbedding.CompactParametrix.ExteriorDegreeHilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:42:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:43:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeEquiv_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:44:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:45:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:46:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:47:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:48:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:49:0: 'CriticalEmbedding.CompactParametrix.exteriorDegreeInclusion_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorGradeChecks.lean:50:0: 'CriticalEmbedding.CompactParametrix.inner_exteriorDegreeInclusion_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2845/2847] Built CriticalEmbedding.NewBatch04.MatrixBlocks (1.9s)
+✔ [2846/2861] Built CriticalEmbedding.CompactParametrix.TensorCompact (2.9s)
+✔ [2857/2861] Built CriticalEmbedding.NewBatch04.WeightBounds (1.4s)
+✔ [2859/2867] Built CriticalEmbedding.NewBatch04.L2Operators (1.8s)
+✔ [2860/2867] Built CriticalEmbedding.NewBatch04.CompactDiagonal (2.7s)
+✔ [2861/2867] Built CriticalEmbedding.NewBatch04.HardyModel (2.6s)
+✔ [2862/2868] Built CriticalEmbedding.CompactParametrix.ExteriorHilbertProjection (1.9s)
+✔ [2863/2868] Built CriticalEmbedding.NewBatch04.CompactDegree (1.5s)
+ℹ [2864/2868] Built CriticalEmbedding.CompactParametrix.ExteriorHilbertProjectionChecks (1.3s)
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:51:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:52:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:53:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:54:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:55:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_idempotent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:56:0: 'CriticalEmbedding.CompactParametrix.exteriorHilbertDegreeProjection_comp_of_ne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorHilbertProjectionChecks.lean:57:0: 'CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2866/2868] Built CriticalEmbedding.NewBatch04.Commutator (3.3s)
+ℹ [2868/2920] Built CriticalEmbedding.CompactParametrix.TensorCompactChecks (1.0s)
+info: CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean:41:0: 'CriticalEmbedding.CompactParametrix.tensorEuclideanEquivPiLp_rTensor_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean:42:0: 'CriticalEmbedding.CompactParametrix.isCompactOperator_rTensor_euclidean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/TensorCompactChecks.lean:43:0: 'CriticalEmbedding.CompactParametrix.isCompactOperator_mapL_euclidean' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2885/2920] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2918/2920] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+
+EXIT_STATUS=124
+ELAPSED_SECONDS=29.035

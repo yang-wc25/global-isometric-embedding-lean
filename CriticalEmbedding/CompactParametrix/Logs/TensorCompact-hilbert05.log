@@ -1,0 +1,22 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/TensorCompact.olean CriticalEmbedding/CompactParametrix/TensorCompact.lean
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SOURCE_SHA256=0ec49a70d55673248429586a7d7c87b6a734c71e385f62e858eac2781d066a14
+LEAN_PATH=/workspace/scratch/279a81981324/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+CriticalEmbedding/CompactParametrix/TensorCompact.lean:64:67: error: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+CriticalEmbedding/CompactParametrix/TensorCompact.lean:79:4: error: Type mismatch
+  IsCompactOperator.clm_comp (isCompactOperator_rTensor_euclidean 𝕜 H J hT) ?m.134
+has type
+  IsCompactOperator (⇑?m.134 ∘ ⇑(ContinuousLinearMap.rTensor (EuclideanSpace 𝕜 J) T))
+but is expected to have type
+  IsCompactOperator
+    ⇑(TensorProduct.mapL (ContinuousLinearMap.id 𝕜 H) g ∘SL ContinuousLinearMap.rTensor (EuclideanSpace 𝕜 J) T)
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=6.958

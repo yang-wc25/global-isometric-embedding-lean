@@ -71,8 +71,28 @@ The older CP13 character results and original-window-6 results are counted
 only once. The source publication's complete readback and actual reconstruction
 must be documented separately; prepublication output is never relabeled.
 
-`ExteriorGrades`, `ExteriorGradeChecks`, `TensorCompact`, `TensorCompactChecks`,
-`ExteriorHilbertProjection`, its checks, and all CP18 parity source/check files
-remain excluded. Their current drafts, diagnosed failures and queued checks
-do not contribute to the count. Their frozen plans and ownership records may
-be published as coordination documents without asserting a Lean result.
+The degree, compact-tensor and parity continuation sources remain excluded
+from the CP14 basic/CP15 source packet. Each continuation has its own gates
+and explicit source allowlist below.
+
+## Degree and compact tensor packet (CP14e, CP16 and CP17)
+
+Exactly six Lean files enter this packet: `ExteriorGrades.lean`,
+`ExteriorGradeChecks.lean`, `TensorCompact.lean`, `TensorCompactChecks.lean`,
+`ExteriorHilbertProjection.lean` and `ExteriorHilbertProjectionChecks.lean`.
+Their strict receipts, source hashes and twenty public declaration queries
+match. The complete explicit Lake command for all three consumers plus the
+unchanged root passed 2920 jobs in 2.390 seconds after the earlier bounded
+attempt built the modules but returned 124. Both records are retained. No
+claim of a fresh rebuild is attached to the second run's genuine cache replay.
+
+The source additions are sixteen theorems, three definitions and one
+abbreviation, with thirteen independent examples. This raises the cumulative
+source allowlist to 43 theorems and fourteen definitions or abbreviations:
+57 declarations in 22 Lean source/check files. Five earlier failed command
+records, including the bounded Lake attempt, remain in the explicit payload.
+Only these six Lean files and the selected evidence/coordination documents
+are uploaded. CP18/19 and CP20 source/check files are excluded; their plans
+may be included without counting their drafts as a result. Actual full remote
+readback and reconstruction of the published sources are separately recorded
+after the source commit exists.

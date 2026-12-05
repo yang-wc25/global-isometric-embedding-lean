@@ -1,0 +1,423 @@
+{
+  "upstream_commit": "1042c1f19e1c587b5d97c02a60f9ed671a4fe02f",
+  "provider": "B04 postpublication readback snapshot",
+  "provider_directory": "/workspace/scratch/8c259e0f2d13/readback_core_1042c1f",
+  "compiler": "Lean 4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "Only previously published dependency build artifacts reused; no local dependency recompilation is claimed. CP16 consumer strict and axiom verification remain pending.",
+  "modules": [
+    {
+      "module": "CriticalEmbedding.NewBatch04.Commutator",
+      "source_git_blob": "45de11669fada04d8287b31b6a20ddf68de2a8b5",
+      "source_sha256": "a9417d72e5df0de96a1ef2ad0c16b49f506f20d115da319569930712932c6a8a",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/Commutator.ilean",
+          "sha256": "38cfc8fd8c0fd809af6a68189b4173471e92548f7ec60b975aeb3790603ddd81"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/Commutator.ilean.hash",
+          "sha256": "f7cb45158d98c7248b8e5122b6ea728ac6f7e624498afa356a8013dac8c26ec7"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/Commutator.ir",
+          "sha256": "e6c204a9f8aa23f9f545bf5af1654812485cb3b7b7c14b1814785a14c2d12c7b"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/Commutator.ir.hash",
+          "sha256": "2f6dc24ec00f4299b786941fa4bb9ffcecb4966901fdc45acceefc002a4b3c66"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/Commutator.ir.sig",
+          "sha256": "8585e0ec85048171457166765d41166ae8c61726292c7d97c94a83917f73457a"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/Commutator.ir.sig.hash",
+          "sha256": "befb54c0427df4b5ad31957a79794466d21492b941e7c4632fee4b7444cd10ae"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/Commutator.olean",
+          "sha256": "d26ab74e70aa224f5ab1d8ad915c5d8b06bc90e1948f20a75ca40069822f242f"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/Commutator.olean.hash",
+          "sha256": "498c4677a1f130ac4a1a2012a5f618161d5afb14c1e065cc1ac12f8c4e35aa36"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/Commutator.olean.private",
+          "sha256": "9b5f42a37178a3b3669ab7d5dbb993cb3d4af32e887e2991ea9a3857a697822b"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/Commutator.olean.private.hash",
+          "sha256": "7e418192ca818d97992bf772b6b1715774885676374a9b72b303e92075fdde54"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/Commutator.olean.server",
+          "sha256": "29a3e725e554bac2353ae4e3e587616189a374895589aff7fc307b0b16c3f924"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/Commutator.olean.server.hash",
+          "sha256": "ced0d9310a114cc7b4e4edb3ed5fe4f5b6d90ac195237eb9a352dd6a09b36d4c"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/Commutator.trace",
+          "sha256": "1934919782686fc7d103594f596a018be9da136e2dd9e125565af8008462ebfe"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch04.CompactDegree",
+      "source_git_blob": "5deb1219fcfdf00398981ffc4515965da51a58bc",
+      "source_sha256": "3c4b4fc7d565a0a167b292a8d0be0fe898a8547c15b1af0da75bfaca9b5ea460",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDegree.ilean",
+          "sha256": "ed494ebac8fb479a06e7ac65e39aa6cd44326e8aae4a4d382af2218da62e517e"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDegree.ilean.hash",
+          "sha256": "7a812999e1d24fe99cfcfa7c7dc0f81be06f5ed29ec9561b2a9918521ebd8f71"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDegree.ir",
+          "sha256": "4669855a0fe85e0ca2714911a68dd1f547753a2e3b0ebe3827ab144d2898b55a"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDegree.ir.hash",
+          "sha256": "d95bbe8da633419545ab9933e67cab00aa6976d32f9c7ffcc75becd772b99750"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDegree.ir.sig",
+          "sha256": "dfe7b151cc913fbd44ac26655f684baba37ad06495e9ccf0b4318ed53803935f"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDegree.ir.sig.hash",
+          "sha256": "562b35493bd1c7288c100ee71b1d6816bbb2c8768e243c1d37e1f1102b62ed6d"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDegree.olean",
+          "sha256": "50662a86631ecbc4be5e9ab726df059b81d2a7eb3ed23d1a7186d02a9df65094"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDegree.olean.hash",
+          "sha256": "32939c058ffc6bcac3e2d8bc5f20644fe5f9280671c53b2b6ab656197b62e03a"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDegree.olean.private",
+          "sha256": "8896724767842cf8f4eb7a873e151094b3a9f41fdc324849c08e9f3d708a2f71"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDegree.olean.private.hash",
+          "sha256": "f8397eda11ef6a399ca7b60418fad9afbc3ea858b110980a41da1138c5b73e79"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDegree.olean.server",
+          "sha256": "6f85bd52624f6e91b7cd17a05d37a8c80d8cbe71353b4d049abe5c8d2257cdcc"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDegree.olean.server.hash",
+          "sha256": "5e260b2724a9e7f87d8b5a016236ec69010eff8aa8e3ec4d618f4ee008ec39ef"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDegree.trace",
+          "sha256": "fa2426606e23e0ce8cd489adb07051337c474e8791aadd3576926137085b4769"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch04.CompactDiagonal",
+      "source_git_blob": "b85abab019aaaec37a64239b954070315b0710ec",
+      "source_sha256": "b80c2fa3981962d95502e44180d3f8b820cf03461c0a176ba56ca267c73f54e3",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDiagonal.ilean",
+          "sha256": "1a778e3fd1b7031b16d17949f276e3fd019049ee5e4efab8338367ccbd35c035"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDiagonal.ilean.hash",
+          "sha256": "a93b80096fda0042bd95b1e0903a1c6710bde0645996cb3fcb1d3a0d4994062e"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDiagonal.ir",
+          "sha256": "bd41b03ba26518cfa00fecdd01d33169224e375334f01172d1e0be08b3c6a1dc"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDiagonal.ir.hash",
+          "sha256": "f037ea16aa53ecbd033379a695e43faf54ed7aaf9fe7cf058a33f6aa85fabbae"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDiagonal.ir.sig",
+          "sha256": "d522d178136205884a64fca304dbffd7a2622ccc7ea2556b8f6131d0c67bc3fa"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDiagonal.ir.sig.hash",
+          "sha256": "87670d2d43f6092d4de32dabb028cad942fa01727171cab05006a101eca6826b"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDiagonal.olean",
+          "sha256": "a6479691c41997917060ff97cd70ddb6ae4b6ec87d5654bb9ca7ae750c22df8d"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDiagonal.olean.hash",
+          "sha256": "1bfd99d2590d40357c87044c0b3e8a559c16c3ffd7c4e99ccbcc941def7c3a13"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDiagonal.olean.private",
+          "sha256": "c241e76a4ff57a61453b664c41a6a0b066164423d9e040e5b575adf77c7ffb99"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDiagonal.olean.private.hash",
+          "sha256": "a7349518ffe885e6064ac400cc4dc6abc2408f8a001204ce3896eeb8bf0b344b"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDiagonal.olean.server",
+          "sha256": "3573ea50168f6fb675a2ec5d268cfaff79303e4db95756388a18b6b0c4137c47"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDiagonal.olean.server.hash",
+          "sha256": "0cf2d93ee2f61c50aaeb4facb9f3b88fe84de6f6b7674f721443f1d7742695c9"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/CompactDiagonal.trace",
+          "sha256": "d08a48b67cfbbd5ac04359c61c7f3fff0677149b02bf2d60d92df9162d8f4845"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch04.HardyModel",
+      "source_git_blob": "b8a8336bdc4e8591f825a17e10493b489b6ef64e",
+      "source_sha256": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.ilean",
+          "sha256": "2c69219dcee1c0f49792450cd2cbc63294caf6541d07dfba2b8be4f95322df85"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.ilean.hash",
+          "sha256": "72af5db13507ddc038ec28f5fa9020f22a300b9a3f1e2c077878100a212944a9"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.ir",
+          "sha256": "393141442081855e7466d19f896b0f8afbcf66eccf66abe79766eeb3446513fb"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.ir.hash",
+          "sha256": "cf46162792336eb4a432df3a80443fc481d326eac9239ac9529903a7c235294f"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.ir.sig",
+          "sha256": "9ba27a17ef79da2566df5aa8581f4ae683b067a285d65800cafc594f3ce3cd99"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.ir.sig.hash",
+          "sha256": "a090a51487ff36872c33e869e5a8320abd9859fd84ee3bbb914dcfc5a25f19d3"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.olean",
+          "sha256": "d5dfb4123ad47e100321b78a67f796d07dba284d039d558c28ff0ba1a03fa629"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.olean.hash",
+          "sha256": "8886710bbafb3a0a59771fa11a5f859a04423f9cad73151fac49b566a0e5d80f"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.olean.private",
+          "sha256": "3eec79ad6b8bc271d432600cb8499c0fcb3f9d5f6dff9e1155fb9abfce68a7fe"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.olean.private.hash",
+          "sha256": "0ebe1c95faafe76d6a20c0779625f7bb51aad936031f0a9befd499d00e1a5941"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.olean.server",
+          "sha256": "2e8ca35577645327b982b89088a7881a3ac0752c0b0946730ac9af6e02c71ac7"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.olean.server.hash",
+          "sha256": "df4556eed7b1010dc718f4820c0c1e2882489be6268dda7871307fa78cdd597e"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyModel.trace",
+          "sha256": "acf78c3773e1ab9e2c905ffb81cd4224064dde9e6f4e6ce0d31f912176b3ba0f"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch04.L2Operators",
+      "source_git_blob": "36ad59be29768e8b7e3d117acf6e4879a499c726",
+      "source_sha256": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/L2Operators.ilean",
+          "sha256": "4ce98b023c2641288744eef0c5747ca6e16cd06fb379fe39d101867d092d6813"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/L2Operators.ilean.hash",
+          "sha256": "23f02aa3a6d31abcc683cf6e98d34e9939a6a3ec73c188130b56e539d912d63e"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/L2Operators.ir",
+          "sha256": "05f8b1fb9c5df207f7b1a04099043c6cb4f4ee09e1ad78a65be285c95b6d18c5"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/L2Operators.ir.hash",
+          "sha256": "9fc33ad20178d3cf3c1b8ab25faaf029ea0dabd70d758b11a3b7f6f54463a52f"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/L2Operators.ir.sig",
+          "sha256": "4404153182f08d68dcfbeb3c6bb65a8eec097b0e1c368f37f9fcb8033648fe4c"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/L2Operators.ir.sig.hash",
+          "sha256": "6b3dfcdecd1348cbe8bd3827aa33e6274ee82e65b0314d9bfdf706447684dba5"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/L2Operators.olean",
+          "sha256": "6b9b133e591b6ae1cef73fde431a4310f70b385cc8601a2816861b6c7257a966"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/L2Operators.olean.hash",
+          "sha256": "3c824f2c386b0acffecec1ddae224b688bc803022bea6882972d5006eb5c47d5"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/L2Operators.olean.private",
+          "sha256": "cf06641e84ed6a1ce0741e6bbc7cf358bf28c56ba9a5cfa9e1e5d70a349c6032"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/L2Operators.olean.private.hash",
+          "sha256": "2f9a83b9cf25beef3b1158f99d38d16678bd00e0be09d049acd049e6fcb13627"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/L2Operators.olean.server",
+          "sha256": "e358222f7b612add8575255a3a9d3bb11e311ad6a61c7f665cf848d88997248d"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/L2Operators.olean.server.hash",
+          "sha256": "15358647f2f0c8ebb2110059f42429a5e162e38093d22de4080069f7c5b9fdab"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/L2Operators.trace",
+          "sha256": "4a6e977f3f2e4169de476a522aa08960b6aa3a36c0ea1519ddc56f994352b7cd"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch04.MatrixBlocks",
+      "source_git_blob": "7a8d44e820ddf2c8b4cb52fe486e35b9890ae26b",
+      "source_sha256": "c4cbe4f122322a33801bb876f345171ad86028a8f37bf631767fdf99dee574e0",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.ilean",
+          "sha256": "b963e893411d6c2e18c120e67dd3824ec74c5709092edc9a2140ad771debd034"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.ilean.hash",
+          "sha256": "eb1932df0848bff54a8633930b75c396a3253392a7431ecca8a2394dace4bbca"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.ir",
+          "sha256": "e2224de54c06beb7921aa996efff6eac70e426c7b8e479dff4322757d4c740c8"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.ir.hash",
+          "sha256": "4f28907c97ee7de91c750d1c063a69e2723ae7891d9a3f56dbb019f750269f25"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.ir.sig",
+          "sha256": "28c83dc32a11efa0b37312160826d28cdae66671cfbd585e94f4c4e81d47ff79"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.ir.sig.hash",
+          "sha256": "ceae5a131ccb43dfd3356a54a6d5bd236f120a7bb25b56b2678152caadaff2f7"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.olean",
+          "sha256": "ebce5f28451b8ebd1caf59f8ebc80bb210c4844345a692592fc350208a2b11f6"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.olean.hash",
+          "sha256": "a5e99a854474f280ae9ed4c013d50d7dd5f5607cd6f607b203d43ce8cd07d848"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.olean.private",
+          "sha256": "f2c3cba2d84c8e6586cf451d23d13d9867acc0f450876ffa9dc486134b916437"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.olean.private.hash",
+          "sha256": "6ed39804b2ebedf42ef854103ec93f02b0f50598cb5ffb657694660a7154e11a"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.olean.server",
+          "sha256": "a27563b43549aa08df4dd77807d9b8109680cc15744ab985a11e503046b58d25"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.olean.server.hash",
+          "sha256": "e12ab6e8365390983b145695d8e4affc92720ed2e098c453f370e1d685269643"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/MatrixBlocks.trace",
+          "sha256": "c1f6f3678668e3d4bc1b5167f0c324711ac0fc7cee89106161f73edb8ee8cfec"
+        }
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch04.WeightBounds",
+      "source_git_blob": "8b1a081b972665d1858759634725225f0fd287ad",
+      "source_sha256": "300af070c687d020302a15d12b0b63b8566f091c8e3ffd01f1af9e1746d5f87f",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/WeightBounds.ilean",
+          "sha256": "9d95649a558329e3f98b4cc1033207ad95e0a389e7aeea5e30e9b7d56bb534a2"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/WeightBounds.ilean.hash",
+          "sha256": "d1bef9d469833e378f71997beabe37618e1a046ac2acd4587d2b397548827578"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/WeightBounds.ir",
+          "sha256": "2f1f1a46774aeb65948272d784dd451660e4880324f70fff62b355a7eaf1b1c5"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/WeightBounds.ir.hash",
+          "sha256": "c20a1cda0746ea88fc43dac91ae6eb2606993b1accdea46047fdbfe9cdc32fdc"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/WeightBounds.ir.sig",
+          "sha256": "e6b46369fcfcd447bd1dfcc4996bddfe22d162b42aa3721d22e55ed9297d8224"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/WeightBounds.ir.sig.hash",
+          "sha256": "a7f3c846ab102858ee2ef4b5a9df2ed31894652fc72de0daf82afcd392aa47f6"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/WeightBounds.olean",
+          "sha256": "75e594220ded578284798fb25adf810f4a5c3ba3648e08fc0882c3025638e9cb"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/WeightBounds.olean.hash",
+          "sha256": "eccca26a5fde69e5169be7e48a84d0251a899638cb2fdb6f3a9fde57eb75c4d7"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/WeightBounds.olean.private",
+          "sha256": "440507910f1242f4273e1777c089616938f7514e302e62731e8e4e7b407db2c4"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/WeightBounds.olean.private.hash",
+          "sha256": "30521ea1629364001b05857608e24e9d8ec7d920973c1ac6330356633eeddb40"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/WeightBounds.olean.server",
+          "sha256": "7e3ff8769d6df0ee7798fe61d01c6cb85a6015a81d9b307ed4606271c548017e"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/WeightBounds.olean.server.hash",
+          "sha256": "bde42eb734d8e2c52e9c8ac5a668f25deb654bee0004e6731d7634a52013bd18"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/WeightBounds.trace",
+          "sha256": "4a61bd0482d1338b854accfa3f2923c4c95c3ecd464472fadeba320f8684136a"
+        }
+      ]
+    }
+  ]
+}
