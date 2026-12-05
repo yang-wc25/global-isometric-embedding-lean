@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-05 22:59:55 UTC",
+  "parent": "4a3b3b8ad43b76ff82176b7915f7fec29e2fd263",
+  "original_entries": 41,
+  "frozen_original_payload_sha256": "e4e92052dec214c5b43be0f243fa049622501c6644a75cf8000bdef70dfcf047",
+  "original_contents_unchanged": true,
+  "actual_physical_lift_project_inputs_unchanged": 30,
+  "controls_unchanged": 3,
+  "post_audit_sync_records": [
+    "CriticalEmbedding/NewBatch09/Logs/main-sync-0b0.json",
+    "CriticalEmbedding/NewBatch09/Logs/publication-fourteenth-last-sync.json"
+  ],
+  "claim_count": 474,
+  "tl_sources_and_runtime_excluded": true,
+  "publication_policy": {
+    "branch": "main",
+    "expected_sha": "4a3b3b8ad43b76ff82176b7915f7fec29e2fd263",
+    "force": false
+  }
+}

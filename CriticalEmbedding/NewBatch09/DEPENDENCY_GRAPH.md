@@ -376,7 +376,7 @@ Independent and root validators checked all ten actual processes and all
 25 pre-command source snapshots. The four failed attempts remain archived.
 
 
-## PL1–5: preimplementation physical lift with source-side support control
+## PL1–5: verified physical lift with source-side support control
 
 `PHYSICAL_LIFT_PLAN.md` (7446886625) freezes four complete heads while all five production
 paths are absent. PL1 gives the literal source indicator's exact support
@@ -389,4 +389,30 @@ the real signatures and closures. The buffer is a sufficient fixed-window
 condition, not a necessary condition for every field. PL2 allows noncompact
 Q and does not inherit PL4's extra target or global-manifold assumptions.
 Global covariant forcing and off-support residual invariance are subsequent
-edges. Fresh registration precedes production.
+edges. Fresh registration preceded production. The first Lake built all
+four producers but failed at one anonymous interval-membership proof.
+The only retry change replaced le_rfl with Set.self_mem_Ici in that
+consumer. Second Lake3230/12.58s and five fresh strict processes passed.
+Both Lake logs retain six module-format notices; all strict processes
+passed without warnings. Two five-source snapshots and seven process
+logs are archived, with 30 real project inputs and three controls frozen
+at each boundary. Four full types, eight standard-only native queries
+and two independent anonymous consumers passed.
+
+## TL1–5: registered physical tensors and original-residual locality
+
+`PHYSICAL_TENSOR_PLAN.md` (7447131962) freezes five complete theorem heads
+while all five production paths are absent. TL1 gives the actual
+dependent covariant section's exact nonzero carrier and both complete
+coordinate readouts. TL2 consumes TL1 and the true source-side closure
+to produce global smoothness of the Hom-bundle section, comparing the
+source-complement germ to the genuine zero section. TL3 gives two
+original-residual locality producers on the same tangent fibers and in
+any actual observing chart target. TL4 applies them to the actual update
+F+μN outside tsupport N and retains every derivative order including zero.
+TL5 independently checks all five heads and off-diagonal/support boundary
+examples. These are two independent subgraphs TL1→TL2 and TL3→TL4.
+No new support definition, new physical map choice, diagonal-only tensor
+carrier or point-value replacement for a zero germ is introduced.
+The original metric, tangent slots and normalized residual are preserved.
+Only the graph and registration are included at this publication boundary.

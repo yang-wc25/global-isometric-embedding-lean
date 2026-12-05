@@ -1,0 +1,213 @@
+{
+  "base_main": "2524ded888a6c3a3631f4db4de50524edc14aa85",
+  "synced_main": "6c92a8c6bca8fa898948870f2af19b1ed4dad5ed",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+      "status": "modified",
+      "sha": "b6089307af59ce3cbf34e5d36d1518ce2169252a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+      "status": "modified",
+      "sha": "6defd9ceba67a025e38f63e92c1d565ec8850c67"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/download-cache-reclamation.json",
+      "status": "added",
+      "sha": "26f1fdfb1fbe1e1455dada26cd7f73bf02ffff9c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-radial-family-immersion-01/canonical-axioms.log",
+      "status": "added",
+      "sha": "2cd1bfe2d0a3c84c7a862d24e549f9ce09f38727"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-radial-family-immersion-01/default.log",
+      "status": "added",
+      "sha": "edf47cd0eb65184b406252158a766c3a3bf512be"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-radial-family-immersion-01/radial-family-immersion.log",
+      "status": "added",
+      "sha": "c6952366f7bf98c8e890b96756c85911d5b246ee"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/lake-radial-family-immersion-01/receipt.json",
+      "status": "added",
+      "sha": "f8d608105f852f438c0a039d8bfdd4d027106897"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/proof-cache-reclamation-summary.json",
+      "status": "added",
+      "sha": "53647e5adca4f48f4e8b1a4a1d99d765864a2b87"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Logs/publication-071b5eeb.json",
+      "status": "added",
+      "sha": "90afb5dafd06a56a11259ce5c3cfad87ce6922a7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+      "status": "modified",
+      "sha": "23d456d5da9795f3f0e43063b7e0944d4188047a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/All.lean",
+      "status": "added",
+      "sha": "0fe6c603646a50b6b83bb5fa3cc88a146c440770"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Audit.md",
+      "status": "added",
+      "sha": "cc48cffab6246cf409a6a4e0fcb33dceb3861f40"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/BUILD.md",
+      "status": "added",
+      "sha": "02d0e5d2f3ad333e473c6f18dc4c2e70b3378903"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/CLAIM.md",
+      "status": "added",
+      "sha": "85232ffe3a6ab8441304ef0e520332df51210965"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Checks.lean",
+      "status": "added",
+      "sha": "a689b121ed5e88ad68093dff288f2cdc783dad58"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/DAG.md",
+      "status": "added",
+      "sha": "c8d43e327ba232625a830ae6c525ea4ebfa325b5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Exports.json",
+      "status": "added",
+      "sha": "e1ae0695a27b81898111ef68f9452cf7049040eb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.lean",
+      "status": "added",
+      "sha": "cff43201450ed6cc5c4026e1bd40a9029e2f681a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/independent/Audit.lean",
+      "status": "added",
+      "sha": "026f21d3c28ffa2bbb8ebb324f6c06db291e9a92"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/independent/Audit.log",
+      "status": "added",
+      "sha": "2cd1bfe2d0a3c84c7a862d24e549f9ce09f38727"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/independent/Gram.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/independent/graph.json",
+      "status": "added",
+      "sha": "9763016644caf6a0b42d648daaccfef69e13fea4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/independent/receipt.json",
+      "status": "added",
+      "sha": "ecb1a1bbdc83b775205f9f2e4cc3b64062cb41b5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/Queries.lean",
+      "status": "added",
+      "sha": "540a87116a0de9d6e8fb9785bb74971762432b53"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/first-Gram.lean.txt",
+      "status": "added",
+      "sha": "19d843e05d355a494dae457c2954c89a5ba9ee02"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/first-Gram.log",
+      "status": "added",
+      "sha": "10b0da87efd355a55c3d5aa86566aba5c2a69d7e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/first-input-intake.json",
+      "status": "added",
+      "sha": "1afd5662f61debccdb13157c7ce6ea3cf59a90a3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/first-receipt.json",
+      "status": "added",
+      "sha": "a5fd812f3fc46ef61807338f4f5a29b9fc6fb75d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/first-runner.log",
+      "status": "added",
+      "sha": "a45c25dfa75da2e3a7cc0ecde859c44050a1980b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-AuditFamilyImmersion.lean.txt",
+      "status": "added",
+      "sha": "540a87116a0de9d6e8fb9785bb74971762432b53"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-AuditFamilyImmersion.log",
+      "status": "added",
+      "sha": "29b4c7c44b42c5ed92fec5722d929c8776fc65b4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-Gram.lean.txt",
+      "status": "added",
+      "sha": "cff43201450ed6cc5c4026e1bd40a9029e2f681a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-Gram.log",
+      "status": "added",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-input-intake.json",
+      "status": "added",
+      "sha": "1afd5662f61debccdb13157c7ce6ea3cf59a90a3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-receipt.json",
+      "status": "added",
+      "sha": "14cbef6f40049906d6130b066d025f840b245831"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Logs/production/second-runner.log",
+      "status": "added",
+      "sha": "a8d356c91ac2ace64b06455beacf415c78c2548f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/REUSE.md",
+      "status": "added",
+      "sha": "3f06c0122713d5608ac6e32e13d1fde05b1c3bee"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/build_continuation.py",
+      "status": "modified",
+      "sha": "56da86877b1c41491a5a14df6c6b407e8a8bcb3a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+      "status": "modified",
+      "sha": "bcde8ccae81ad57408c05e92fd1a8524790ecba3"
+    }
+  ],
+  "claim_count": 470,
+  "new_claim_ids": [
+    7447077686,
+    7447087529,
+    7447119164
+  ],
+  "checked_at": "2026-12-05T22:52:24.679084+00:00",
+  "complete": true,
+  "existing_lean_modified": [],
+  "physical_lift_project_inputs_unchanged": 30,
+  "controls_unchanged": 3,
+  "published_own_non_document_inputs_unchanged": 874
+}

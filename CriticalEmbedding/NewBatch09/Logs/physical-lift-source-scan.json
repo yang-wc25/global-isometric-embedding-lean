@@ -1,0 +1,174 @@
+{
+  "scope": "PL1\u20135",
+  "base_main": "495cbbc731b7f50b1f2a934a537663915607a289",
+  "success": {
+    "receipt_sha256": "710f62abb159b9008902e5463892cea01d2e9e3e2c34df451859666a4100ca25",
+    "runner_sha256": "ed2ab75175644106b81139279632d71ee9faf40902bb8aef76b317facfa83ccd",
+    "snapshot_manifest_sha256": "9906b89fad12187c3f9c80c99345b01993774c9057f411420ce5b51e176d89d7",
+    "processes": {
+      "lake": {
+        "sha256": "349c780b15512475b65d0307cf59e8b19dec2eda9070e1cef979e49f332d0411",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 12.58
+      },
+      "strict-PhysicalChartSupport": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.64
+      },
+      "strict-PhysicalChartExtension": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.21
+      },
+      "strict-CompactChartBuffer": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 1.53
+      },
+      "strict-LiftedPhysicalMetricBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 6.51
+      },
+      "strict-PhysicalChartExtensionChecks": {
+        "sha256": "e983df27d1af8104a57ee062f85a00a6186ca065d0415bc93a4081d8ba05d473",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 2.5
+      }
+    }
+  },
+  "passed": true,
+  "anonymous_regressions": 2,
+  "sources": {
+    "PhysicalChartSupport": {
+      "sha256": "e7256eb7c1fa1896c9f1c78f65ac0dc854ce8f231bdc2f418cdce0a37299114d",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartSourceIndicator_support_and_germs"
+      ],
+      "forbidden": []
+    },
+    "PhysicalChartExtension": {
+      "sha256": "b974d357b3594751912fa53706ea277057d8e338ece8eb464c31a17831a36199",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer"
+      ],
+      "forbidden": []
+    },
+    "CompactChartBuffer": {
+      "sha256": "19ddfd89345e16de187cdce893413979e1fffeb94e04e282ed2b43e2c2bce50b",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartSourceBuffer_of_compact"
+      ],
+      "forbidden": []
+    },
+    "LiftedPhysicalMetricBudget": {
+      "sha256": "e0da3c06ffd1350ecc277e74a5f08321f50f53444365f7a9de95781d10179475",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartSourceIndicator_originalMetricChange_weightedJetBound"
+      ],
+      "forbidden": []
+    },
+    "PhysicalChartExtensionChecks": {
+      "sha256": "f391a337747a8868c6afe2bb25ebe42639fecf24127a1e0ae24a6d2fe4057b66",
+      "public": [],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.chartSourceIndicator_support_and_germs",
+    "CriticalEmbedding.NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer",
+    "CriticalEmbedding.NewBatch09.chartSourceBuffer_of_compact",
+    "CriticalEmbedding.NewBatch09.chartSourceIndicator_originalMetricChange_weightedJetBound"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 54,
+      "name": "contMDiff_of_tsupport",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 55,
+      "name": "contMDiffAt_of_mem_maximalAtlas",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 56,
+      "name": "IsCompact.image_of_continuousOn",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 57,
+      "name": "CriticalEmbedding.NewBatch09.chartHistoryChange_weightedJetBound_of_cutoffMetric",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 58,
+      "name": "CriticalEmbedding.NewBatch09.chartSourceIndicator_support_and_germs",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 59,
+      "name": "CriticalEmbedding.NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 60,
+      "name": "CriticalEmbedding.NewBatch09.chartSourceBuffer_of_compact",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 61,
+      "name": "CriticalEmbedding.NewBatch09.chartSourceIndicator_originalMetricChange_weightedJetBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 4,
+  "query_count": 8,
+  "reused": [
+    "CriticalEmbedding.NewBatch09.chartHistoryChange_weightedJetBound_of_cutoffMetric",
+    "IsCompact.image_of_continuousOn",
+    "contMDiffAt_of_mem_maximalAtlas",
+    "contMDiff_of_tsupport"
+  ],
+  "lake_jobs": 3230,
+  "every_query_reports_all_three": true
+}

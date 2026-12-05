@@ -1,0 +1,162 @@
+{
+  "base_main": "0b06e058328e53aabc22b5af213faf7aba4c6810",
+  "synced_main": "4a3b3b8ad43b76ff82176b7915f7fec29e2fd263",
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "status": "modified",
+      "sha": "68cf1c7fa47a622f022e81558044ffbb270dfb82"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CORRECTION_HANDOFF_MANIFEST.json",
+      "status": "added",
+      "sha": "669dfd4108501ab52b6bcb5a57f06a0baf393e33"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CORRECTION_HANDOFF_VERIFICATION.json",
+      "status": "added",
+      "sha": "fb0f50406368bffd60ef1a1040f62e92ff34080a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CUBATURE_NATIVE_REUSE_VERIFICATION.json",
+      "status": "added",
+      "sha": "65333f574b85247dd1621a2d705b15c1f6707fa5"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "status": "modified",
+      "sha": "6e03027bb61c0a027ed64c183c494ad2922723ad"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/INTEGER_CARRIER_PHASE_AVERAGE_AUDIT.md",
+      "status": "added",
+      "sha": "992c534500bd2c6bd1f9061c3692299e76dc2798"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/INTEGER_CARRIER_PHASE_HANDOFF_REVIEW.md",
+      "status": "added",
+      "sha": "27e611a779e77c3c08b9370200de5f232506adcf"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt01/controller-tool-output.txt",
+      "status": "added",
+      "sha": "4f722921893da1d08477dffdda7751e25dce3b37"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt01/preflight-failure.json",
+      "status": "added",
+      "sha": "cfe5e1506a4647c14cee2d32f8b85f95aa49dc0e"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt01/probe.lean.txt",
+      "status": "added",
+      "sha": "631ba67d2635be4a3101ac647f0ec57b23e0890d"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt01/runner.py.txt",
+      "status": "added",
+      "sha": "32b36f6eb0a247ca1c18272e86bc02c88384ab64"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt02/build.log",
+      "status": "added",
+      "sha": "6c6646555aeb0c8a9b0cab52fc0648dad1c15297"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt02/probe.lean.txt",
+      "status": "added",
+      "sha": "631ba67d2635be4a3101ac647f0ec57b23e0890d"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt02/receipt.json",
+      "status": "added",
+      "sha": "f66124a75b517213626900472a1775336468cb81"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt02/runner.py.txt",
+      "status": "added",
+      "sha": "c6ba78dc86448937f62e26e539f0abdfd9f5cf68"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt03/probe.lean.txt",
+      "status": "added",
+      "sha": "631ba67d2635be4a3101ac647f0ec57b23e0890d"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt03/query.log",
+      "status": "added",
+      "sha": "cd62742b677ad92a2a715671c49f43b48616e204"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt03/receipt.json",
+      "status": "added",
+      "sha": "79ade2b614bc5ed408409ec2630c337e923aac9e"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt03/runner.py.txt",
+      "status": "added",
+      "sha": "c6ba78dc86448937f62e26e539f0abdfd9f5cf68"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt04/probe.lean.txt",
+      "status": "added",
+      "sha": "c876b3a0de52589fda6aee8adecf76fb9878d3ae"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt04/query.log",
+      "status": "added",
+      "sha": "af25b283fab572b17245ebf2e498536990c92d83"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt04/receipt.json",
+      "status": "added",
+      "sha": "000a76e4cd0e31d1c7af89704684b97e38ebba30"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/Reuse/Cubature/attempt04/runner.py.txt",
+      "status": "added",
+      "sha": "c6ba78dc86448937f62e26e539f0abdfd9f5cf68"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/fixed-energy-handoff-coordination.json",
+      "status": "added",
+      "sha": "65414b1b3223b97f416939c2f35339f82efc649a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/NORMALIZED_CUBATURE_CONDITIONING_AUDIT.md",
+      "status": "added",
+      "sha": "973e7454c2dbddb2c1d99099d012d7143dc4502a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/NORMALIZED_CUBATURE_HANDOFF_AUDIT.md",
+      "status": "added",
+      "sha": "00644fd25523c0f6329ee4ea7e998df8a94067bb"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/NORMALIZED_CUBATURE_REUSE_HANDOFF.md",
+      "status": "added",
+      "sha": "d2c6d2ecdc150efac1371b0ba0be4104979baba2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_FIXED_ENERGY_HANDOFF.json",
+      "status": "added",
+      "sha": "d2c85d9ccf0c5df6b90a0492c661964c77334fd4"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "status": "modified",
+      "sha": "b8d9b3808106f5500698822f465ee7ef786f9b17"
+    }
+  ],
+  "claim_count": 474,
+  "new_claim_ids": [
+    7447208183
+  ],
+  "audit_timing": "Root checked this final disjoint main advance after independent audit of the original 41-entry package. No Git mutation preceded this main advance.",
+  "checked_at": "2026-12-05T22:59:55.441799+00:00",
+  "complete": true,
+  "existing_lean_modified": [],
+  "physical_lift_project_inputs_unchanged": 30,
+  "controls_unchanged": 3,
+  "published_own_non_document_inputs_unchanged": 874
+}

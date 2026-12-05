@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalChartSupport.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/PhysicalChartSupport.lean.txt",
+      "sha256": "e7256eb7c1fa1896c9f1c78f65ac0dc854ce8f231bdc2f418cdce0a37299114d"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtension.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/PhysicalChartExtension.lean.txt",
+      "sha256": "b974d357b3594751912fa53706ea277057d8e338ece8eb464c31a17831a36199"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/CompactChartBuffer.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/CompactChartBuffer.lean.txt",
+      "sha256": "19ddfd89345e16de187cdce893413979e1fffeb94e04e282ed2b43e2c2bce50b"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/LiftedPhysicalMetricBudget.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/LiftedPhysicalMetricBudget.lean.txt",
+      "sha256": "e0da3c06ffd1350ecc277e74a5f08321f50f53444365f7a9de95781d10179475"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtensionChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/PhysicalChartExtensionChecks.lean.txt",
+      "sha256": "612d519e782b8d209484fc2ad11dbd103f94c1ae9399b74a2e0f0a82b19f2724"
+    }
+  ],
+  "runner_sha256": "ed2ab75175644106b81139279632d71ee9faf40902bb8aef76b317facfa83ccd",
+  "project_input_count": 30,
+  "snapshotted_before_first_command": true
+}

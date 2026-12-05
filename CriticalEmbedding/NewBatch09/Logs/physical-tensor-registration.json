@@ -1,0 +1,16 @@
+{
+  "registered_at": "2026-12-05 22:53:00 UTC",
+  "base_main": "6c92a8c6bca8fa898948870f2af19b1ed4dad5ed",
+  "issue": 1,
+  "comment_id": 7447131962,
+  "plan_sha256": "04f31540b753f517cbe13cc92d255d7d3c51ef153ed76b4b9827bb9df6e342b7",
+  "claim_count_before": 470,
+  "new_comments_read": [
+    7447077686,
+    7447087529,
+    7447119164
+  ],
+  "source_paths_absent_at_phase1": true,
+  "production_authorized_after_comment": true,
+  "shared_team_unchanged": true
+}

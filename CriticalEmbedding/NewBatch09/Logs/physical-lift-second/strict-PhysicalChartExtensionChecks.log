@@ -1,0 +1,78 @@
+@chartSourceIndicator_support_and_germs : ∀ {X : Type u_1} {M : Type u_2} {V : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace M] [inst_2 : Zero V] (a : OpenPartialHomeomorph M X) (N : X → V),
+  have Nphys := a.source.indicator (N ∘ ↑a);
+  support Nphys = ↑a.symm '' (a.target ∩ support N) ∧
+    EqOn Nphys (fun x => 0) a.sourceᶜ ∧ EqOn (Nphys ∘ ↑a.symm) N a.target ∧ ∀ z ∈ a.target, N =ᶠ[nhds z] Nphys ∘ ↑a.symm
+@chartSourceIndicator_contMDiff_of_support_buffer : ∀ {n : ℕ} {M : Type u_1} {V : Type u_2} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V],
+  ∀ a ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+    ∀ (N : E n → V),
+      ContDiffOn ℝ (↑⊤) N a.target →
+        ∀ {Q : Set (E n)},
+          tsupport N ⊆ Q →
+            closure (↑a.symm '' Q) ⊆ a.source →
+              have Nphys := a.source.indicator (N ∘ ↑a);
+              ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ V) (↑⊤) Nphys ∧
+                tsupport Nphys ⊆ closure (↑a.symm '' Q) ∧
+                  tsupport Nphys ⊆ a.source ∧ ∀ z ∈ a.target, N =ᶠ[nhds z] Nphys ∘ ↑a.symm
+@chartSourceBuffer_of_compact : ∀ {X : Type u_1} {M : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace M] [T2Space M] (a : OpenPartialHomeomorph M X) {Q : Set X},
+  IsCompact Q → Q ⊆ a.target → IsCompact (↑a.symm '' Q) ∧ closure (↑a.symm '' Q) ⊆ a.source
+@chartSourceIndicator_originalMetricChange_weightedJetBound : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M],
+  ∀ a ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+    ∀ (ψ : E n → ℝ)
+      (g :
+        Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+          (TangentSpace (modelWithCornersSelf ℝ (E n))))
+      (gMat :
+        Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+          (TangentSpace (modelWithCornersSelf ℝ (E n)))),
+      (∀ (z : E n),
+          Convergence.Smoothing.maximalTensorCoordinates (OpenPartialHomeomorph.refl (E n)) gMat.inner z =
+            ψ z • Convergence.Smoothing.maximalTensorCoordinates a g.inner z +
+              (1 - ψ z) • Convergence.Smoothing.nativeRealInner (E n)) →
+        ∀ (μ : ℝ) (Fphys : M → E (criticalDim n)) (F N : E n → E (criticalDim n)) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ),
+          ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E (criticalDim n))) (↑⊤) Fphys →
+            ContDiff ℝ (↑⊤) F →
+              ContDiff ℝ (↑⊤) N →
+                ∀ {Q : Set (E n)},
+                  Q ⊆ a.target →
+                    tsupport N ⊆ Q →
+                      closure (↑a.symm '' Q) ⊆ a.source →
+                        (∀ z ∈ Q, ψ =ᶠ[nhds z] fun x => 1) →
+                          (∀ z ∈ Q, F =ᶠ[nhds z] Fphys ∘ ↑a.symm) →
+                            ∀ (J : ℕ) (δ : { r // 0 < r }) {L : ℝ},
+                              Installation.WeightedJetBound J δ Q
+                                  (fun z =>
+                                    Convergence.chartHistoryTensor gMat μ (F + μ • N) (OpenPartialHomeomorph.refl (E n))
+                                          z -
+                                        Convergence.chartHistoryTensor gMat μ F (OpenPartialHomeomorph.refl (E n)) z -
+                                      W z)
+                                  L →
+                                have Nphys := a.source.indicator (N ∘ ↑a);
+                                ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E (criticalDim n)))
+                                    (↑⊤) Nphys ∧
+                                  tsupport Nphys ⊆ closure (↑a.symm '' Q) ∧
+                                    Installation.WeightedJetBound J δ Q
+                                      (fun z =>
+                                        Convergence.chartHistoryTensor g μ (Fphys + μ • Nphys) a z -
+                                            Convergence.chartHistoryTensor g μ Fphys a z -
+                                          W z)
+                                      L
+'contMDiff_of_tsupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'contMDiffAt_of_mem_maximalAtlas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IsCompact.image_of_continuousOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartHistoryChange_weightedJetBound_of_cutoffMetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartSourceIndicator_support_and_germs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartSourceIndicator_contMDiff_of_support_buffer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartSourceBuffer_of_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartSourceIndicator_originalMetricChange_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,330 @@
+{
+  "scope": "original41",
+  "base_main": "6c92a8c6bca8fa898948870f2af19b1ed4dad5ed",
+  "manifest_sha256": "ac29d070cce17b181ef17012bc75b62a69d22d549f13bbf79f7bcfff00b17ca7",
+  "serialized_payload_sha256": "e4e92052dec214c5b43be0f243fa049622501c6644a75cf8000bdef70dfcf047",
+  "serialized_payload_utf8_bytes": 383913,
+  "serialized_payload_codepoints": 380345,
+  "net_file_utf8_bytes": 370672,
+  "net_file_codepoints": 367104,
+  "file_count": 41,
+  "changes": {
+    "modified": 2,
+    "added": 39
+  },
+  "modified_files": [
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+    "CriticalEmbedding/NewBatch09/README.md"
+  ],
+  "lean_source_sha256": {
+    "CompactChartBuffer": "19ddfd89345e16de187cdce893413979e1fffeb94e04e282ed2b43e2c2bce50b",
+    "LiftedPhysicalMetricBudget": "e0da3c06ffd1350ecc277e74a5f08321f50f53444365f7a9de95781d10179475",
+    "PhysicalChartExtension": "b974d357b3594751912fa53706ea277057d8e338ece8eb464c31a17831a36199",
+    "PhysicalChartExtensionChecks": "f391a337747a8868c6afe2bb25ebe42639fecf24127a1e0ae24a6d2fe4057b66",
+    "PhysicalChartSupport": "e7256eb7c1fa1896c9f1c78f65ac0dc854ce8f231bdc2f418cdce0a37299114d"
+  },
+  "verified_file_digests": {
+    "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md": {
+      "sha256": "d971fba4badabe321c7570be65bf37a961a144c030149584b8da6c23cac89c8f",
+      "git_blob": "bf61e4cbf3e5c69f6fd111d9f6fe8cedb6afefc0",
+      "status": "modified"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/main-sync-6c9.json": {
+      "sha256": "7795b29389016a988edb49f6ed16f5ef6e50586807df0634d3548fd93ae2fa9d",
+      "git_blob": "078d757b17ef31195d754b96d572e2bbc4b77804",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-audit.json": {
+      "sha256": "5a66e7f32d069913ae1abb42ced2eca408961be1628d7aa4b25092bbc4da5417",
+      "git_blob": "47afafceb69945ada8981f46fa7ef4bdc2e5e21e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/lake.log": {
+      "sha256": "1ffaabf6e33c932513d73438d63249cf1163115e230147cbceeb58f44cf4aa11",
+      "git_blob": "00c8d1159702ee177c4510d571cedd0e61fe0060",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/receipts.json": {
+      "sha256": "36c85df7ff1ed9f747aafc727be620189a2f3a6b7ef8126573ef8b3e97995f0a",
+      "git_blob": "daf2349c76258a209f368c7e04da6176f7bb445c",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/runner.py": {
+      "sha256": "ed2ab75175644106b81139279632d71ee9faf40902bb8aef76b317facfa83ccd",
+      "git_blob": "77e1316a5dbf3aaf9cf925a6469982e950c43002",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/source-snapshots.json": {
+      "sha256": "651cf52f5a0d5a56ddf17ba2e5333486265e1bcc10b683dd1ce9a7707f6dc549",
+      "git_blob": "4818d56501a832772da4b99ddfebac8041bf223a",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/CompactChartBuffer.lean.txt": {
+      "sha256": "19ddfd89345e16de187cdce893413979e1fffeb94e04e282ed2b43e2c2bce50b",
+      "git_blob": "344eea765b90351f1d6e530955af9a8d0ed05dc0",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/LiftedPhysicalMetricBudget.lean.txt": {
+      "sha256": "e0da3c06ffd1350ecc277e74a5f08321f50f53444365f7a9de95781d10179475",
+      "git_blob": "f50a403f8a12ae791219b19654a7dc1d9ada02df",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/PhysicalChartExtension.lean.txt": {
+      "sha256": "b974d357b3594751912fa53706ea277057d8e338ece8eb464c31a17831a36199",
+      "git_blob": "34e249d872a47ac25243514b5ed7e613bb2d37e8",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/PhysicalChartExtensionChecks.lean.txt": {
+      "sha256": "612d519e782b8d209484fc2ad11dbd103f94c1ae9399b74a2e0f0a82b19f2724",
+      "git_blob": "ee1331b77a903b8dd40e778ca406c2014048be44",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-first/sources/PhysicalChartSupport.lean.txt": {
+      "sha256": "e7256eb7c1fa1896c9f1c78f65ac0dc854ce8f231bdc2f418cdce0a37299114d",
+      "git_blob": "2b5b7a5fc51de28cd8ad1281745b97f8cc84ccb6",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/lake.log": {
+      "sha256": "349c780b15512475b65d0307cf59e8b19dec2eda9070e1cef979e49f332d0411",
+      "git_blob": "b07746ac48c55bfafb52da1e3bd77065557d926e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/receipts.json": {
+      "sha256": "710f62abb159b9008902e5463892cea01d2e9e3e2c34df451859666a4100ca25",
+      "git_blob": "c9fd6ad2d8eec8b06fa1c7f8d5b613dcc905c31e",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/runner.py": {
+      "sha256": "ed2ab75175644106b81139279632d71ee9faf40902bb8aef76b317facfa83ccd",
+      "git_blob": "77e1316a5dbf3aaf9cf925a6469982e950c43002",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/source-snapshots.json": {
+      "sha256": "9906b89fad12187c3f9c80c99345b01993774c9057f411420ce5b51e176d89d7",
+      "git_blob": "926ffa733db45ccee76f7d3fc1c0942e3c1aaaba",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/sources/CompactChartBuffer.lean.txt": {
+      "sha256": "19ddfd89345e16de187cdce893413979e1fffeb94e04e282ed2b43e2c2bce50b",
+      "git_blob": "344eea765b90351f1d6e530955af9a8d0ed05dc0",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/sources/LiftedPhysicalMetricBudget.lean.txt": {
+      "sha256": "e0da3c06ffd1350ecc277e74a5f08321f50f53444365f7a9de95781d10179475",
+      "git_blob": "f50a403f8a12ae791219b19654a7dc1d9ada02df",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/sources/PhysicalChartExtension.lean.txt": {
+      "sha256": "b974d357b3594751912fa53706ea277057d8e338ece8eb464c31a17831a36199",
+      "git_blob": "34e249d872a47ac25243514b5ed7e613bb2d37e8",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/sources/PhysicalChartExtensionChecks.lean.txt": {
+      "sha256": "f391a337747a8868c6afe2bb25ebe42639fecf24127a1e0ae24a6d2fe4057b66",
+      "git_blob": "3b508b7f16d7662309df29e0aead0ecc30535b99",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/sources/PhysicalChartSupport.lean.txt": {
+      "sha256": "e7256eb7c1fa1896c9f1c78f65ac0dc854ce8f231bdc2f418cdce0a37299114d",
+      "git_blob": "2b5b7a5fc51de28cd8ad1281745b97f8cc84ccb6",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/strict-CompactChartBuffer.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/strict-LiftedPhysicalMetricBudget.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/strict-PhysicalChartExtension.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/strict-PhysicalChartExtensionChecks.log": {
+      "sha256": "e983df27d1af8104a57ee062f85a00a6186ca065d0415bc93a4081d8ba05d473",
+      "git_blob": "e3083087c5560a6a04d4fa806210097cec1fbd3d",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-second/strict-PhysicalChartSupport.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-lift-source-scan.json": {
+      "sha256": "aa35e8a1af777aaf93ef064b0c4f69dc906c116c6c40ab2b9e586c0c01ef94f5",
+      "git_blob": "cce5c781944ed607c1455fce39e38a56795a1114",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-tensor-phase1.json": {
+      "sha256": "224d0cdd6e577660706fdf3b40773ed94de509e05b87b71fa029bd31ec8d9e98",
+      "git_blob": "2bf62e5783418c1859237030544c08200e300708",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/physical-tensor-registration.json": {
+      "sha256": "65c2d6bc830c67286ad84735e175145e9d4262f630136b067f466d5123d98aad",
+      "git_blob": "6123d2d44a1f27af548d522b367f6e9706fb08e9",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Logs/publication-readback-thirteenth.json": {
+      "sha256": "017a207570af79273dbc5dcf61f2870ebf7c4ef9167fc961fccb57c29d072220",
+      "git_blob": "4866bb25338528a91faff2592bbd4b1592e68e52",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/CompactChartBuffer.lean": {
+      "sha256": "19ddfd89345e16de187cdce893413979e1fffeb94e04e282ed2b43e2c2bce50b",
+      "git_blob": "344eea765b90351f1d6e530955af9a8d0ed05dc0",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/LiftedPhysicalMetricBudget.lean": {
+      "sha256": "e0da3c06ffd1350ecc277e74a5f08321f50f53444365f7a9de95781d10179475",
+      "git_blob": "f50a403f8a12ae791219b19654a7dc1d9ada02df",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtension.lean": {
+      "sha256": "b974d357b3594751912fa53706ea277057d8e338ece8eb464c31a17831a36199",
+      "git_blob": "34e249d872a47ac25243514b5ed7e613bb2d37e8",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtensionChecks.lean": {
+      "sha256": "f391a337747a8868c6afe2bb25ebe42639fecf24127a1e0ae24a6d2fe4057b66",
+      "git_blob": "3b508b7f16d7662309df29e0aead0ecc30535b99",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalChartSupport.lean": {
+      "sha256": "e7256eb7c1fa1896c9f1c78f65ac0dc854ce8f231bdc2f418cdce0a37299114d",
+      "git_blob": "2b5b7a5fc51de28cd8ad1281745b97f8cc84ccb6",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/PHYSICAL_LIFT_AUDIT.md": {
+      "sha256": "4b3e66c2522fdb03008dcb46414f53b23918c61b34960ddab77ea3388a4bd843",
+      "git_blob": "674f8de652eca9907e01b2dfbff45797bacd0e8f",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/PHYSICAL_TENSOR_PLAN.md": {
+      "sha256": "04f31540b753f517cbe13cc92d255d7d3c51ef153ed76b4b9827bb9df6e342b7",
+      "git_blob": "33b0c908d3ce897425c808f485650a8dd1a6e413",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/README.md": {
+      "sha256": "e4add1d3686948077b13968dfeb878cc8a6c99e12c758d082e40e6ef618484aa",
+      "git_blob": "28a818bfb7e5f1953338b32e9c595ceb0d4c7f8a",
+      "status": "modified"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/PHYSICAL_LIFT_BUILD_REPORT.md": {
+      "sha256": "3c117f8e73f783751b9602f6a7743433395788c61d1d1047e9debe38272760bb",
+      "git_blob": "eb7d95aeb5a4fcf75c6af98401d5eaa325048fb4",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/validate_physical_lift.py": {
+      "sha256": "4cbf081fb9ee6fecd81d5a30b8c09c654f6a64c957270531835a284d90f11bca",
+      "git_blob": "d573a59dd62cf0d2bddf941997ecc5f2b2432a4c",
+      "status": "added"
+    },
+    "CriticalEmbedding/NewBatch09/Verification/verify_physical_lift.py": {
+      "sha256": "ed2ab75175644106b81139279632d71ee9faf40902bb8aef76b317facfa83ccd",
+      "git_blob": "77e1316a5dbf3aaf9cf925a6469982e950c43002",
+      "status": "added"
+    }
+  },
+  "successful_build_base": "495cbbc731b7f50b1f2a934a537663915607a289",
+  "successful_scope": {
+    "receipt_sha256": "710f62abb159b9008902e5463892cea01d2e9e3e2c34df451859666a4100ca25",
+    "runner_sha256": "ed2ab75175644106b81139279632d71ee9faf40902bb8aef76b317facfa83ccd",
+    "snapshot_manifest_sha256": "9906b89fad12187c3f9c80c99345b01993774c9057f411420ce5b51e176d89d7",
+    "processes": {
+      "lake": {
+        "sha256": "349c780b15512475b65d0307cf59e8b19dec2eda9070e1cef979e49f332d0411",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 12.58
+      },
+      "strict-PhysicalChartSupport": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 4.64
+      },
+      "strict-PhysicalChartExtension": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.21
+      },
+      "strict-CompactChartBuffer": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 1.53
+      },
+      "strict-LiftedPhysicalMetricBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 6.51
+      },
+      "strict-PhysicalChartExtensionChecks": {
+        "sha256": "e983df27d1af8104a57ee062f85a00a6186ca065d0415bc93a4081d8ba05d473",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 2.5
+      }
+    }
+  },
+  "failed_attempt": {
+    "receipt_sha256": "36c85df7ff1ed9f747aafc727be620189a2f3a6b7ef8126573ef8b3e97995f0a",
+    "runner_sha256": "ed2ab75175644106b81139279632d71ee9faf40902bb8aef76b317facfa83ccd",
+    "snapshot_manifest_sha256": "651cf52f5a0d5a56ddf17ba2e5333486265e1bcc10b683dd1ce9a7707f6dc549",
+    "processes": {
+      "lake": {
+        "sha256": "1ffaabf6e33c932513d73438d63249cf1163115e230147cbceeb58f44cf4aa11",
+        "exit_code": 1,
+        "source_unchanged": true,
+        "seconds": 20.74
+      }
+    }
+  },
+  "exact_registered_headers": {
+    "chartSourceIndicator_support_and_germs": "3da546934213cccd7b6ffbdc4d76be21da30ee7d12f65cf081addbbfd4b875f4",
+    "chartSourceIndicator_contMDiff_of_support_buffer": "b03635c1420cd219439868d2f3ffbd86e856df7c4a8dcf550e011adde38d6e3a",
+    "chartSourceBuffer_of_compact": "c9675f9d6013e5f6683025c3e0330e671fb4b619f77cab89d3e17a7225a7db41",
+    "chartSourceIndicator_originalMetricChange_weightedJetBound": "e2d0eef0f1a1998a3c236fbbefd2a19a712d8177b4e98874e3ea3d2db3ff7312"
+  },
+  "module_format_warning_counts": [
+    6,
+    6
+  ],
+  "successful_processes": 6,
+  "total_archived_processes": 7,
+  "pre_command_source_copies": 10,
+  "new_public_declarations": 4,
+  "new_axiom_queries": 8,
+  "reused_queries": [
+    "CriticalEmbedding.NewBatch09.chartHistoryChange_weightedJetBound_of_cutoffMetric",
+    "IsCompact.image_of_continuousOn",
+    "contMDiffAt_of_mem_maximalAtlas",
+    "contMDiff_of_tsupport"
+  ],
+  "anonymous_regressions": 2,
+  "only_standard_three": true,
+  "cumulative": {
+    "lean_sources": 93,
+    "distinct_public": 217,
+    "axiom_queries": 276,
+    "reused_queries": 59
+  },
+  "baseline_own_files": 876,
+  "local_project_inputs_per_attempt": 30,
+  "build_controls": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "synchronized_foreign_blobs": 39,
+  "sync_project_intersection": [],
+  "physical_tensor_scope_included": "preimplementation graph, path-absence and Issue registration only",
+  "passed": true
+}

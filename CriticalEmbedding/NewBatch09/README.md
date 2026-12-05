@@ -572,7 +572,7 @@ definitions/theorems and 268 successful consumer axiom-query occurrences,
 including 55 queries of reused declarations. These are package verification
 counts, not a claim that the main theorem has been proved.
 
-## Registered source-buffered physical lift
+## Verified source-buffered physical lift
 
 `PHYSICAL_LIFT_PLAN.md` (7446886625) fixes four complete heads and five
 paths before implementation. The literal chart-source indicator supplies
@@ -582,10 +582,52 @@ smoothness. A compact coordinate window in the target and a Hausdorff
 physical space suffice to construct that buffer. The final consumer
 removes the separately supplied physical increment and its germ from MC4,
 using this same indicator, original metric, forcing and numerical budget.
-Only this graph and registration evidence enter the thirteenth verified
-package. PL production and runtime evidence are excluded.
+The thirteenth package carried the graph and registration evidence. The
+fourteenth package carries the five successful sources and the complete
+two-attempt runtime record. The closure condition is a sufficient condition
+on the chosen window Q; Q can be noncompact, and a smaller supported field
+can extend even if that larger window fails the condition. PL2 uses only
+smoothness of N on the true chart target, with no global IsManifold or
+Hausdorff assumption on M. PL4 retains the actual incoming physical map,
+its material germ and the material full-tensor numerical budget.
+
+The first Lake process exited 1 after 20.74 seconds, after all four
+producers built. Only an anonymous interval-membership proof failed;
+replacing le_rfl with Set.self_mem_Ici fixed that same obligation. Both
+attempts archived all five exact sources and the runner before starting.
+The second Lake built 3,230 jobs in 12.58 seconds. Five fresh strict Lean
+processes passed in 4.64, 3.21, 1.53, 6.51 and 2.50 seconds. Both Lake
+logs retain six module-format notices; the separate strict processes
+emitted no warnings. All seven actual process records preserve the
+30 recursive project inputs and three controls.
+
+Four full public types, two anonymous boundary/empty-set consumers and
+eight native axiom queries passed. Every reported closure contains only
+propext, Classical.choice and Quot.sound. The independent and root
+validators checked the real logs, pre-command snapshots and unchanged
+registered types. See `PHYSICAL_LIFT_AUDIT.md` and
+`Verification/PHYSICAL_LIFT_BUILD_REPORT.md`.
+
+Across fourteen verified packages there are 93 Lean sources, 217 distinct
+public definitions/theorems and 276 successful consumer axiom-query
+occurrences, including 59 queries of reused declarations. These counts
+do not assert completion of the main theorem.
+
+## Registered physical tensor and residual locality
+
+`PHYSICAL_TENSOR_PLAN.md` (7447131962) fixes five full theorem heads and
+five absent production paths. The first two construct the genuine
+covariant forcing section, its exact nonzero fiber carrier, whole
+two-slot chart reading and global bundle smoothness from a physical
+closure buffer. The remaining three preserve the actual original
+residual under a physical-map germ, transport it through any genuine
+observing chart target, and prove all-order full-tensor jet equality
+outside the actual physical increment's topological support. The
+dependent section uses its fiberwise nonzero set, not ordinary tsupport
+of the total-space map. Only this plan, phase-one record and registration
+enter the fourteenth package; TL sources and runtime are excluded.
 
 Actual geometric image membership, common positive reserves and frame/shape
-tables remain upstream inputs. Global localization and means, Q04 joint
+tables remain upstream inputs. Simultaneous global localization and means, Q04 joint
 estimates, same-map residual-to-zero, retained embedding separation and
 Theorem 1 remain open. Publication is not a stopping condition.

@@ -1,0 +1,24 @@
+{
+  "frozen_at": "2026-12-05T22:51:42.590279+00:00",
+  "base_main": "2524ded888a6c3a3631f4db4de50524edc14aa85",
+  "plan_path": "CriticalEmbedding/NewBatch09/PHYSICAL_TENSOR_PLAN.md",
+  "plan_sha256": "04f31540b753f517cbe13cc92d255d7d3c51ef153ed76b4b9827bb9df6e342b7",
+  "tensor_heads_sha256": "f9ca26b6d1b23ebca7df93fbdba3e01454d8a2aa9347c0069e8e3b3396d845c2",
+  "residual_heads_sha256": "e72a54b142aafc0c3201d5b77549d4c50032c504e98535a2b9eb96bdfdb78eae",
+  "production_paths_absent": {
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalTensorSupport.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalTensorExtension.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalResidualGerms.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/SupportedPhysicalResidual.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalTensorChecks.lean": true
+  },
+  "reviewed_by": [
+    "root",
+    "reuse_bridge",
+    "proof",
+    "audit"
+  ],
+  "new_public_theorems": 5,
+  "new_public_definitions": 0,
+  "compilation_attempts": 0
+}
