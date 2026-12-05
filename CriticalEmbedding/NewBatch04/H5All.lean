@@ -1,0 +1,3 @@
+import CriticalEmbedding.NewBatch04.CompactCongruence
+import CriticalEmbedding.NewBatch04.MonomialToeplitz
+import CriticalEmbedding.NewBatch04.MatrixPolynomial

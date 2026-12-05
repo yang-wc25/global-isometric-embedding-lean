@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "lake",
+    "exe",
+    "cache",
+    "get",
+    "Mathlib.LinearAlgebra.CliffordAlgebra.Contraction",
+    "Mathlib.LinearAlgebra.ExteriorAlgebra.Grading"
+  ],
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "start_utc": "2026-12-05T16:30:31.877491+00:00",
+  "lock_acquired_utc": "2026-12-05T16:31:36.455705+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-05T16:31:44.816525+00:00",
+  "log_sha256": "befa168bb10563e0ad4047953fbdd642a9c2904e7d4a72ed08beeb9fcc32d456"
+}

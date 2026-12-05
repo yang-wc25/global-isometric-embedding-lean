@@ -1,0 +1,11 @@
+{
+  "path": "CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean",
+  "source_path": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean",
+  "status": "Published upstream source, fully byte-checked at fixed commit; never included in B04 source payload.",
+  "sha256": "0b81aba27feac6fe30310634676b655f85e07451009d3f9869b32a43ea98cfa6",
+  "git_blob": "bbdaf2cf120212bf3e0d43ac19f96f61741ce115",
+  "historical_status": "Initially an unpublished byte-exact owner snapshot; subsequently fetched from immutable published main commit and compared in full.",
+  "published_commit": "6625cb0f0b998ada37c46741b9f28c1e6d3fa75f",
+  "published_git_blob": "bbdaf2cf120212bf3e0d43ac19f96f61741ce115",
+  "full_content_equal_to_published": true
+}

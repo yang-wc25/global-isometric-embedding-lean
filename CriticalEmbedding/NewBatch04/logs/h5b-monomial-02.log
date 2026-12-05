@@ -1,0 +1,46 @@
+CriticalEmbedding/NewBatch04/MonomialToeplitz.lean:66:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsScalarTower ℂ (↥(HardySpace m) →L[ℂ] ↥(HardySpace m)) (↥(HardySpace m) →L[ℂ] ↥(HardySpace m))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch04/MonomialToeplitz.lean:66:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SMulCommClass ℂ (↥(HardySpace m) →L[ℂ] ↥(HardySpace m)) (↥(HardySpace m) →L[ℂ] ↥(HardySpace m))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch04/MonomialToeplitz.lean:52:84: error: unsolved goals
+m : ℕ
+ι : Type u_1
+κ : Type u_2
+s : Finset ι
+t : Finset κ
+c : ι → ℂ
+d : κ → ℂ
+β α : ι → List (Fin m)
+δ γ : κ → List (Fin m)
+F : ι → ↥(HardySpace m) →L[ℂ] ↥(HardySpace m) := fun i => normalMonomial (β i) (α i)
+G : κ → ↥(HardySpace m) →L[ℂ] ↥(HardySpace m) := fun j => normalMonomial (δ j) (γ j)
+P : ι → κ → ↥(HardySpace m) →L[ℂ] ↥(HardySpace m) := fun i j => normalMonomial (β i ++ δ j) (α i ++ γ j)
+i : ι
+a✝¹ : i ∈ s
+j : κ
+a✝ : j ∈ t
+h : compactCongruent ((c i * d j) • (F i * G j)) ((c i * d j) • P i j)
+⊢ SMulCommClass ℂ (↥(HardySpace m) →L[ℂ] ↥(HardySpace m)) (↥(HardySpace m) →L[ℂ] ↥(HardySpace m))
+
+m : ℕ
+ι : Type u_1
+κ : Type u_2
+s : Finset ι
+t : Finset κ
+c : ι → ℂ
+d : κ → ℂ
+β α : ι → List (Fin m)
+δ γ : κ → List (Fin m)
+F : ι → ↥(HardySpace m) →L[ℂ] ↥(HardySpace m) := fun i => normalMonomial (β i) (α i)
+G : κ → ↥(HardySpace m) →L[ℂ] ↥(HardySpace m) := fun j => normalMonomial (δ j) (γ j)
+P : ι → κ → ↥(HardySpace m) →L[ℂ] ↥(HardySpace m) := fun i j => normalMonomial (β i ++ δ j) (α i ++ γ j)
+i : ι
+a✝¹ : i ∈ s
+j : κ
+a✝ : j ∈ t
+h : compactCongruent ((c i * d j) • (F i * G j)) ((c i * d j) • P i j)
+⊢ IsScalarTower ℂ (↥(HardySpace m) →L[ℂ] ↥(HardySpace m)) (↥(HardySpace m) →L[ℂ] ↥(HardySpace m))

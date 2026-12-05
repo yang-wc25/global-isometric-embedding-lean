@@ -1,0 +1,38 @@
+polynomialKoszulDelta_square : ∀ (m : ℕ), polynomialKoszulDelta m ∘ₗ polynomialKoszulDelta m = 0
+@polynomialKoszul_anticommutator_tmul : ∀ {m : ℕ} (p : KoszulPolynomial m) (ω : ExteriorFiber m),
+  (polynomialKoszulDelta m ∘ₗ polynomialKoszulHomotopy m + polynomialKoszulHomotopy m ∘ₗ polynomialKoszulDelta m)
+      (p ⊗ₜ[ℂ] ω) =
+    (∑ i, MvPolynomial.X i * (MvPolynomial.pderiv i) p) ⊗ₜ[ℂ] ω + p ⊗ₜ[ℂ] (exteriorNumber m) ω
+@polynomialKoszul_homotopy_coordinateBlade : ∀ {m : ℕ} (α : Fin m →₀ ℕ) (c : ℂ) (I : List (Fin m)),
+  (polynomialKoszulDelta m ∘ₗ polynomialKoszulHomotopy m + polynomialKoszulHomotopy m ∘ₗ polynomialKoszulDelta m)
+      ((MvPolynomial.monomial α) c ⊗ₜ[ℂ] coordinateBlade m I) =
+    (↑(α.sum fun x a => a) + ↑I.length) • (MvPolynomial.monomial α) c ⊗ₜ[ℂ] coordinateBlade m I
+'CriticalEmbedding.NewBatch04.ExteriorFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.exteriorCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.exteriorCreate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.exteriorContract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.exteriorContract_anticommute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.exteriorContract_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.exteriorContract_create' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.exteriorNumber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.exteriorNumber_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.exteriorNumber_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.exteriorNumber_wedge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.exteriorNumber_blade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.exteriorNumber_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.coordinateBlade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.exteriorNumber_coordinateBlade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.KoszulPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.PolynomialKoszulSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszulDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszulHomotopy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszulDelta_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszulHomotopy_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszulDelta_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszul_anticommutator_tmul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomial_euler_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszul_homotopy_coordinateBlade' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

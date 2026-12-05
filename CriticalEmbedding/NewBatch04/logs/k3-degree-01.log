@@ -1,0 +1,22 @@
+CriticalEmbedding/NewBatch04/DegreeProjections.lean:89:2: error: unsolved goals
+case pos
+m k : ℕ
+x : ↥(HardySpace m)
+α : HardyIndex m
+⊢ ¬degree α = k → degree α = k → 0 = ↑x α
+CriticalEmbedding/NewBatch04/DegreeProjections.lean:93:53: error: This simp argument is unused:
+  hl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ContinuousLinearMap.comp_apply, hkl, hk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch04/DegreeProjections.lean:115:57: error: unsolved goals
+case pos
+m : ℕ
+j : Fin m
+k : ℕ
+α : HardyIndex m
+z : ℂ
+h : degree α = k
+⊢ lp.single 2 (raise j α) (↑(shiftWeight j α) * z) = (hardyShift j) (lp.single 2 α z)

@@ -1,0 +1,24 @@
+module
+
+import CriticalEmbedding.NewBatch04.DegreeProjections
+
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeIndices
+#print axioms CriticalEmbedding.NewBatch04.mem_hardyDegreeIndices
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeProjection
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeProjection_apply
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeProjection_single
+#print axioms CriticalEmbedding.NewBatch04.finiteDimensional_range_hardyDegreeProjection
+#print axioms CriticalEmbedding.NewBatch04.isCompactOperator_hardyDegreeProjection
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeProjection_norm_le
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeProjection_adjoint
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeProjection_comp
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeProjection_comp_self
+#print axioms CriticalEmbedding.NewBatch04.forall_hardyDegreeProjection_eq_zero_iff
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeProjection_shift
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeProjection_adjoint_shift
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeProjection_zero_shift
+#print axioms CriticalEmbedding.NewBatch04.hardyShift_adjoint_degreeZero
+
+#check @CriticalEmbedding.NewBatch04.forall_hardyDegreeProjection_eq_zero_iff
+#check @CriticalEmbedding.NewBatch04.hardyDegreeProjection_shift
+#check @CriticalEmbedding.NewBatch04.hardyDegreeProjection_adjoint_shift

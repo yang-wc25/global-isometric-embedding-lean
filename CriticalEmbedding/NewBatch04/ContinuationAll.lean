@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch04.H5All
+import CriticalEmbedding.NewBatch04.ExteriorNumber
+import CriticalEmbedding.NewBatch04.PolynomialKoszul
+import CriticalEmbedding.NewBatch04.DegreeProjections

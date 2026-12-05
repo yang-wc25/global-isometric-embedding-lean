@@ -1,0 +1,72 @@
+{
+  "core_commit": "1042c1f19e1c587b5d97c02a60f9ed671a4fe02f",
+  "sources": [
+    {
+      "path": "CriticalEmbedding/NewBatch04/CompactCongruence.lean",
+      "sha256": "980bbeba3b787fb972aa6da250d38fd58fe344488f221d4ce8078adba6a9c33c",
+      "strict_receipt": "logs/congruence-adapter02.json",
+      "public_declarations": 20
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/MonomialToeplitz.lean",
+      "sha256": "b8702b92c17e1393aba3147d6ec69178cf68bd5d6650bb57a8b71cb138439c6a",
+      "strict_receipt": "logs/h5b-monomial-03.json",
+      "public_declarations": 3
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/MatrixPolynomial.lean",
+      "sha256": "5a0550a5484ea42f0ba67d92bc690827f1041b95e548a1662cea91df16345523",
+      "strict_receipt": "logs/matrixpoly-strict01.json",
+      "public_declarations": 2
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/ExteriorNumber.lean",
+      "sha256": "36a931acccfd78dac6d38d15190ecb8c61f6345fa7b7f38ee67bd9efc4b4bad7",
+      "strict_receipt": "logs/k1-number-03.json",
+      "public_declarations": 15
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/PolynomialKoszul.lean",
+      "sha256": "d3c366f0b46c04db8a15b09bc2af17a4642d6a8783ba4c39a9058bf77acde221",
+      "strict_receipt": "logs/k2-polynomial-01.json",
+      "public_declarations": 10
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/DegreeProjections.lean",
+      "sha256": "abcee2ca52b7d0f91740976bf8d4d7e288627346ac0105aae027815ededd1d5e",
+      "strict_receipt": "logs/k3-degree-02.json",
+      "public_declarations": 16
+    }
+  ],
+  "axiom_checks": [
+    {
+      "source": "H5Axioms.lean",
+      "targets": "H5_AXIOM_TARGETS.json",
+      "count": 25,
+      "receipt": "logs/h5-axioms01.json",
+      "exact_targets": true,
+      "only_standard_axioms": true
+    },
+    {
+      "source": "KoszulAlgebraChecks.lean",
+      "targets": "KoszulAlgebraAxiomTargets.json",
+      "count": 25,
+      "receipt": "logs/k12-checks-01.json",
+      "exact_targets": true,
+      "only_standard_axioms": true
+    },
+    {
+      "source": "DegreeProjectionChecks.lean",
+      "targets": "DEGREE_AXIOM_TARGETS.json",
+      "count": 16,
+      "receipt": "logs/k3-axioms01.json",
+      "exact_targets": true,
+      "only_standard_axioms": true
+    }
+  ],
+  "public_declarations": 66,
+  "production_modules": 6,
+  "main_theorem_proved": false,
+  "combined_lake_receipt": "logs/continuation-build01.json",
+  "combined_lake_jobs": 2566
+}

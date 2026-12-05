@@ -42,6 +42,8 @@ def main():
     parser.add_argument('label')
     parser.add_argument('modules', nargs='+')
     parser.add_argument('--lean-bin', required=True)
+    parser.add_argument('--prepared-parent-file',
+                        help='Read a fully synchronized parent checkpoint after acquiring the slot')
     args = parser.parse_args()
     own = Path(__file__).resolve().parent
     root = own.parents[1]
@@ -56,11 +58,16 @@ def main():
     with open('/workspace/shared/critical-lean-build.lock', 'a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         receipt['lock_acquired_utc'] = now()
-        print('LOCK_READY', flush=True)
-        if not select.select([sys.stdin], [], [], 60)[0]:
-            print('HANDSHAKE_TIMEOUT', flush=True)
-            return 124
-        instruction = json.loads(sys.stdin.readline())
+        if args.prepared_parent_file:
+            instruction = json.loads(Path(args.prepared_parent_file).read_text())
+            receipt['prepared_parent_file'] = args.prepared_parent_file
+            print('BUILD_START ' + instruction.get('parent_sha', ''), flush=True)
+        else:
+            print('LOCK_READY', flush=True)
+            if not select.select([sys.stdin], [], [], 60)[0]:
+                print('HANDSHAKE_TIMEOUT', flush=True)
+                return 124
+            instruction = json.loads(sys.stdin.readline())
         parent = instruction.get('parent_sha', '')
         if instruction.get('action') != 'build' or not re.fullmatch('[0-9a-f]{40}', parent):
             print('ABORTED_BEFORE_BUILD', flush=True)

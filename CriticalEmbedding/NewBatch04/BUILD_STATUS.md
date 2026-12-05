@@ -57,3 +57,18 @@ The H5 adapter/finite-polynomial consumers and K1/K2 sources are separate
 continuing work, outside this core's claimed 88-target verification scope.
 Their graph and published-dependency boundary are explicit in
 `DEPENDENCIES.md` and `KOSZUL_PLAN.md`.
+
+## Separate continuation and post-publication evidence
+
+The original eleven-source core was fully read back at immutable commit
+1042c1f19e1c587b5d97c02a60f9ed671a4fe02f, then actually rebuilt in an isolated
+snapshot with its root entry. That combined build and a fresh strict
+88-target axiom process exited 0. The 797 snapshot files still match their
+original Git blobs; see READBACK_CORE.json and the two post-core receipts.
+
+Six additional sources now have actual strict hash-matched receipts, a
+successful combined Lake target (2566 jobs), and 66 exact public-declaration
+axiom results. CONTINUATION_MANIFEST.json enumerates the sources and checks.
+This does not change the first core's 88-target scope or the open status
+of the global main theorem. Plans and unmerged proofs for later leaves
+remain separate.

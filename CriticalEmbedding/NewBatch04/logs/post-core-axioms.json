@@ -1,0 +1,17 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/readback_core_1042c1f",
+  "commit": "1042c1f19e1c587b5d97c02a60f9ed671a4fe02f",
+  "argv": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/NewBatch04/Axioms.lean"
+  ],
+  "start_utc": "2026-12-05T17:30:06.130317+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-05T17:30:08.508312+00:00",
+  "log_sha256": "84c47daa428017b390f54dab9c7ec01e2c0dac1966860a7504a7e0c73d622a4d"
+}

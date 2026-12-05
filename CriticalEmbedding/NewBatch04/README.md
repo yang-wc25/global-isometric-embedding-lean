@@ -86,3 +86,22 @@ separate. See `KOSZUL_PLAN.md` and the independent `Audit.md`.
 Fredholm index theory, the bundle obstruction, the real-pencil theorem, and
 the global geometric assembly retain their explicit open dependencies.
 Theorem 1 has not been proved by this contribution.
+
+## Verified H5/K1–K3 continuation
+
+The six-source continuation has now passed its combined explicit Lake target
+and all 66 public-declaration axiom checks. It supplies actual finite scalar
+and rectangular matrix polynomial compact errors, polynomial/exterior Koszul
+algebra, and actual finite-rank Hardy degree projections. See
+`CONTINUATION_STATUS.md`, `CONTINUATION_MANIFEST.json`, and the independent
+`H5_INDEPENDENT_AUDIT.md` and `KoszulAudit.md`. Its entry is
+`CriticalEmbedding.NewBatch04.ContinuationAll`; it remains separate from
+the original eleven-source core. The original core has also passed its
+post-publication isolated readback build and 88-target native axiom audit
+(`READBACK_CORE.json`).
+
+The withdrawn duplicate K4 sources are absent; `OWNERSHIP_CORRECTIONS.md`
+records consumption of B03's unique CP14/CP15/CP16 producers. K2b, K3b,
+N1–N3, and the sphere-moment leaf M1 are continuing work with explicit
+preimplementation plans and separate verification, outside this packet's
+66-declaration count.

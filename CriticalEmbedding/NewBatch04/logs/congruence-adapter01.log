@@ -1,0 +1,1 @@
+CriticalEmbedding/NewBatch04/CompactCongruence.lean:1:0: error: cannot import non-`module` CriticalEmbedding.SignedPencils.P02.CompactCommutators from `module`

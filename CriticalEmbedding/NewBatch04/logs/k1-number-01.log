@@ -1,0 +1,21 @@
+CriticalEmbedding/NewBatch04/ExteriorNumber.lean:40:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch04/ExteriorNumber.lean:54:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch04/ExteriorNumber.lean:90:8: error: (kernel) unknown constant 'CriticalEmbedding.NewBatch04.exteriorNumber_one'
+CriticalEmbedding/NewBatch04/ExteriorNumber.lean:100:14: error: Function expected at
+  exteriorPower
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  ℂ
+
+Hint: The identifier `exteriorPower` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+CriticalEmbedding/NewBatch04/ExteriorNumber.lean:115:8: error: (kernel) unknown constant 'CriticalEmbedding.NewBatch04.exteriorNumber_one'

@@ -1,0 +1,39 @@
+CriticalEmbedding/NewBatch04/MonomialToeplitz.lean:41:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  compactCongruent
+    (ContinuousLinearMap.adjoint (holomorphicWord β) *
+      (holomorphicWord α * (ContinuousLinearMap.adjoint (holomorphicWord δ) * holomorphicWord γ)))
+    (ContinuousLinearMap.adjoint (holomorphicWord β) *
+      (ContinuousLinearMap.adjoint (holomorphicWord δ) * (holomorphicWord α * holomorphicWord γ)))
+but is expected to have type
+  compactCongruent
+    (ContinuousLinearMap.adjoint (holomorphicWord β) *
+      (holomorphicWord α * (ContinuousLinearMap.adjoint (holomorphicWord δ) * holomorphicWord γ)))
+    (ContinuousLinearMap.adjoint (holomorphicWord β * holomorphicWord δ) * (holomorphicWord α * holomorphicWord γ))
+CriticalEmbedding/NewBatch04/MonomialToeplitz.lean:53:2: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch04/MonomialToeplitz.lean:52:45: error: This simp argument is unused:
+  smul_mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_mul, Finset.mul_sum, mul_smul_comm, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch04/MonomialToeplitz.lean:52:61: error: This simp argument is unused:
+  mul_smul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch04/MonomialToeplitz.lean:52:76: error: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_mul, Finset.mul_sum, smul_mul_assoc, mul_smul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

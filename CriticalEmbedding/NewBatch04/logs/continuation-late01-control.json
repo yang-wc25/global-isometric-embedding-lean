@@ -1,0 +1,10 @@
+{
+  "label": "continuation-late01",
+  "status": "No Lean build evidence; do not count as a successful or failed Lean compilation.",
+  "observed_error": "write_stdin failed: Unknown process id 41688",
+  "phase": "After LOCK_READY and source synchronization, before an accepted build instruction/result was observed.",
+  "selected_parent_sha": "78b81fa5167c954496b28462b5d38e06a164c099",
+  "actual_lean_exit_code": null,
+  "log_and_receipt_absent_on_inspection": true,
+  "recovery": "Prepared-parent mode starts building immediately after acquiring the compile slot; the root updates its verified source checkpoint while queued and still requires exact CAS parent."
+}

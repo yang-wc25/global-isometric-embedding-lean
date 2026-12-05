@@ -1,0 +1,21 @@
+[
+  {
+    "label": "continuation-late01",
+    "status": "controller lost before an accepted build result; no Lean result claimed",
+    "receipt": "logs/continuation-late01-control.json"
+  },
+  {
+    "label": "continuation-late02",
+    "actual_build_exit": 0,
+    "parent": "3c062c7457e72334ad54216eae6aaa8e7902a554",
+    "observed_new_head": "3093c29a5e1566ae0765e7ebe3d6a9e4a50fbee2",
+    "ref_write_attempted": false
+  },
+  {
+    "label": "continuation-late03",
+    "actual_build_exit": 0,
+    "parent": "a2126358e256146e65a78694361cb055e4707511",
+    "ref_write_attempted": true
+  }
+]
+

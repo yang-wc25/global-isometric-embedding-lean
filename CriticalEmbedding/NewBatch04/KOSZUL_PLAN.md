@@ -97,3 +97,19 @@ audit is a mathematical check, not a second parallel implementation.
 Every new source must be strictly compiled and have its exported declarations
 checked with `#print axioms`. Publish only from this owned prefix, after the
 needed imports are published at a fixed revision and the readback is verified.
+
+## K2b: actual positive total-degree primitives
+
+Refinement registered at Issue 1 comment `7442152057`, after the K2 proof and
+before implementation. Root owns `HomogeneousKoszul.lean`. Define the actual
+submodule spanned by `monomial α c ⊗ coordinateBlade I` with
+`α.sum (fun _ a => a) + I.length = d`. K2's already proved homotopy identity
+extends to this entire submodule by linearity. Prove the actual homotopy
+preserves that submodule using the actual polynomial derivative formula, then
+for `d > 0` and `delta x = 0` give the explicit primitive `(d : ℂ)⁻¹ • s x`,
+inside the same submodule. No homotopy law, exactness, or boundedness is an
+input. This is an algebraic result; finite-dimensional Hilbert decomposition,
+projection completeness, and the completed harmonic-kernel claim remain open.
+
+Dependency edges: `PolynomialKoszul -> HomogeneousKoszul`; normalization
+`N1 -> N2 -> N3` is a separate route for the subsequent actual transport.

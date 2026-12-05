@@ -1,0 +1,14 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/readback_core_1042c1f",
+  "commit": "1042c1f19e1c587b5d97c02a60f9ed671a4fe02f",
+  "argv": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch04.All",
+    "CriticalEmbedding"
+  ],
+  "start_utc": "2026-12-05T17:29:31.273372+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-05T17:30:06.129601+00:00",
+  "log_sha256": "30f082f536ad131667e45316f463854e5d019f8c42927911677736365016293f"
+}

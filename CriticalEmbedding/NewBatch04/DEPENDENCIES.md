@@ -80,3 +80,20 @@ the existing target definition does not prove the new modules or Theorem 1.
 Only the root publishes, against freshly inspected main with expected SHA and
 `force=false`, and reads every changed file back. No branches, descendant agents,
 scheduled reports or automated wakes are created.
+
+## Continuing ownership and precise leaves
+
+K3's genuine degree projections are registered at 7441470401 and planned
+in DEGREE_PLAN.md. K2b's actual same-degree primitive refinement is
+7442152057 (KOSZUL_PLAN.md); K3b's strong finite-degree exhaustion is
+7442290051 (DEGREE_PLAN.md). N1–N3's actual normalization/injective polynomial
+map/algebraic tensor intertwining are 7442082660, with N2 dense range
+7442196394 (NORMALIZATION_PLAN.md). The scalar and finite-product Gaussian
+moments for sphere normalization are M1, 7442290051 (SPHERE_MOMENT_PLAN.md).
+Each plan precedes its corresponding implementation.
+
+B03 alone produces CP14/14e, CP15, and CP16 (finite exterior Hilbert factor,
+finite-factor Hilbert tensor isometry/completeness, and tensor compactness).
+B04's later duplicate K4 was withdrawn and removed from publication scope;
+OWNERSHIP_CORRECTIONS.md gives exact claim times, code status, and reuse
+direction. No unpublished B03 source is imported by this continuation.

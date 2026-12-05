@@ -1,0 +1,18 @@
+[
+  "CriticalEmbedding.NewBatch04.hardyDegreeIndices",
+  "CriticalEmbedding.NewBatch04.mem_hardyDegreeIndices",
+  "CriticalEmbedding.NewBatch04.hardyDegreeProjection",
+  "CriticalEmbedding.NewBatch04.hardyDegreeProjection_apply",
+  "CriticalEmbedding.NewBatch04.hardyDegreeProjection_single",
+  "CriticalEmbedding.NewBatch04.finiteDimensional_range_hardyDegreeProjection",
+  "CriticalEmbedding.NewBatch04.isCompactOperator_hardyDegreeProjection",
+  "CriticalEmbedding.NewBatch04.hardyDegreeProjection_norm_le",
+  "CriticalEmbedding.NewBatch04.hardyDegreeProjection_adjoint",
+  "CriticalEmbedding.NewBatch04.hardyDegreeProjection_comp",
+  "CriticalEmbedding.NewBatch04.hardyDegreeProjection_comp_self",
+  "CriticalEmbedding.NewBatch04.forall_hardyDegreeProjection_eq_zero_iff",
+  "CriticalEmbedding.NewBatch04.hardyDegreeProjection_shift",
+  "CriticalEmbedding.NewBatch04.hardyDegreeProjection_adjoint_shift",
+  "CriticalEmbedding.NewBatch04.hardyDegreeProjection_zero_shift",
+  "CriticalEmbedding.NewBatch04.hardyShift_adjoint_degreeZero"
+]

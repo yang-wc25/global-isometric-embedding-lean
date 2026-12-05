@@ -1,0 +1,31 @@
+import CriticalEmbedding.NewBatch04.H5All
+
+#print axioms CriticalEmbedding.NewBatch04.compactCongruent
+#print axioms CriticalEmbedding.NewBatch04.compactCongruent_refl
+#print axioms CriticalEmbedding.NewBatch04.compactCongruent_of_eq
+#print axioms CriticalEmbedding.NewBatch04.compactCongruent_symm
+#print axioms CriticalEmbedding.NewBatch04.compactCongruent_trans
+#print axioms CriticalEmbedding.NewBatch04.compactCongruent_add
+#print axioms CriticalEmbedding.NewBatch04.compactCongruent_smul
+#print axioms CriticalEmbedding.NewBatch04.compactCongruent_mul
+#print axioms CriticalEmbedding.NewBatch04.compactCongruent_mul_left
+#print axioms CriticalEmbedding.NewBatch04.compactCongruent_mul_right
+#print axioms CriticalEmbedding.NewBatch04.compactCongruent_sum
+#print axioms CriticalEmbedding.NewBatch04.compactCommute
+#print axioms CriticalEmbedding.NewBatch04.compactCommute_symm
+#print axioms CriticalEmbedding.NewBatch04.compactCommute_of_commute
+#print axioms CriticalEmbedding.NewBatch04.compactCommute_mul_right
+#print axioms CriticalEmbedding.NewBatch04.compactCommute_list_prod_right
+#print axioms CriticalEmbedding.NewBatch04.compactCommute_list_prod_left
+#print axioms CriticalEmbedding.NewBatch04.compactCommute_list_prod
+#print axioms CriticalEmbedding.NewBatch04.compactCongruent_of_tendsto
+#print axioms CriticalEmbedding.NewBatch04.compactCongruent_mul_of_tendsto
+#print axioms CriticalEmbedding.NewBatch04.holomorphicWord_compactCommute_adjoint
+#print axioms CriticalEmbedding.NewBatch04.normalMonomial_mul_compact
+#print axioms CriticalEmbedding.NewBatch04.finiteNormalPolynomial_mul_compact
+#print axioms CriticalEmbedding.NewBatch04.normalPolynomialMatrix
+#print axioms CriticalEmbedding.NewBatch04.matrixNormalPolynomial_compact
+
+#check @CriticalEmbedding.NewBatch04.normalMonomial_mul_compact
+#check @CriticalEmbedding.NewBatch04.finiteNormalPolynomial_mul_compact
+#check @CriticalEmbedding.NewBatch04.matrixNormalPolynomial_compact

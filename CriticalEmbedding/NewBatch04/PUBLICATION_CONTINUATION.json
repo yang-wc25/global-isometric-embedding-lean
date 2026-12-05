@@ -1,0 +1,26 @@
+{
+  "first_core_commit": "1042c1f19e1c587b5d97c02a60f9ed671a4fe02f",
+  "parent_sha": "a2126358e256146e65a78694361cb055e4707511",
+  "expected_sha": "a2126358e256146e65a78694361cb055e4707511",
+  "force": false,
+  "changed_files": 77,
+  "scope": "Only CriticalEmbedding/NewBatch04; H5/K1/K2/K3, core readback and actual verification/control history.",
+  "production_modules": 6,
+  "public_declarations": 66,
+  "actual_final_build_receipt": "logs/continuation-late03.json",
+  "validation_manifest": "CONTINUATION_MANIFEST.json",
+  "duplicate_K4_producer_included": false,
+  "main_theorem_proved": false,
+  "excluded_production": [
+    "HomogeneousKoszul",
+    "DegreeCompletion",
+    "HardyNormalization",
+    "PolynomialHardy",
+    "PolynomialHardyTensor",
+    "SphereGaussianMoments",
+    "ComplexAmbientHaar",
+    "RadialGaussianMoments",
+    "SphereMonomialMoments"
+  ]
+}
+

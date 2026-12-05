@@ -1,0 +1,49 @@
+'CriticalEmbedding.NewBatch04.compactCongruent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCongruent_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCongruent_of_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCongruent_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCongruent_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCongruent_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCongruent_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCongruent_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCongruent_mul_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCongruent_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCongruent_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCommute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCommute_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCommute_of_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCommute_mul_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCommute_list_prod_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCommute_list_prod_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCommute_list_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCongruent_of_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.compactCongruent_mul_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.holomorphicWord_compactCommute_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.normalMonomial_mul_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.finiteNormalPolynomial_mul_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.normalPolynomialMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.matrixNormalPolynomial_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch04.normalMonomial_mul_compact : ∀ {m : ℕ} (β α δ γ : List (Fin m)),
+  CriticalEmbedding.NewBatch04.compactCongruent
+    (CriticalEmbedding.NewBatch04.normalMonomial β α * CriticalEmbedding.NewBatch04.normalMonomial δ γ)
+    (CriticalEmbedding.NewBatch04.normalMonomial (β ++ δ) (α ++ γ))
+@CriticalEmbedding.NewBatch04.finiteNormalPolynomial_mul_compact : ∀ {m : ℕ} {ι : Type u_1} {κ : Type u_2}
+  (s : Finset ι) (t : Finset κ) (c : ι → ℂ) (d : κ → ℂ) (β α : ι → List (Fin m)) (δ γ : κ → List (Fin m)),
+  IsCompactOperator
+    ⇑((∑ i ∈ s, c i • CriticalEmbedding.NewBatch04.normalMonomial (β i) (α i)) *
+          ∑ j ∈ t, d j • CriticalEmbedding.NewBatch04.normalMonomial (δ j) (γ j) -
+        ∑ i ∈ s, ∑ j ∈ t, (c i * d j) • CriticalEmbedding.NewBatch04.normalMonomial (β i ++ δ j) (α i ++ γ j))
+@CriticalEmbedding.NewBatch04.matrixNormalPolynomial_compact : ∀ {m : ℕ} {I : Type u_1} {J : Type u_2} {K : Type u_3}
+  {ι : Type u_4} {κ : Type u_5} [Fintype I] [inst : Fintype J] [inst_1 : Fintype K] (s : Finset ι) (t : Finset κ)
+  (A : ι → Matrix I J ℂ) (B : κ → Matrix J K ℂ) (β α : ι → List (Fin m)) (δ γ : κ → List (Fin m)),
+  IsCompactOperator
+    ⇑(CriticalEmbedding.NewBatch04.blockOperator (CriticalEmbedding.NewBatch04.normalPolynomialMatrix s A β α) ∘SL
+          CriticalEmbedding.NewBatch04.blockOperator (CriticalEmbedding.NewBatch04.normalPolynomialMatrix t B δ γ) -
+        CriticalEmbedding.NewBatch04.blockOperator fun i k =>
+          ∑ a ∈ s, ∑ b ∈ t, (A a * B b) i k • CriticalEmbedding.NewBatch04.normalMonomial (β a ++ δ b) (α a ++ γ b))
