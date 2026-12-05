@@ -1,0 +1,11 @@
+sha256 ddbf2adc104fcf6616d94c857a2b17c5f1fdb67babc6367360cba873ce205376 command ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-o", "/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/UnitImmersion/Gram.olean", "CriticalEmbedding/NewBatch01/UnitImmersion/Gram.lean"] cwd /workspace/scratch/bba1b095a077/repo
+start_utc 2026-12-05T19:08:10.503896+00:00
+CriticalEmbedding/NewBatch01/UnitImmersion/Gram.lean:68:65: error: Application type mismatch: The argument
+  hq
+has type
+  AnalyticAt.{0, u_5, 0} ℝ (fun w => G (ξ w)) u
+but is expected to have type
+  AnalyticAt.{0, u_1, 0} ℝ (⇑G) (ξ u)
+in the application
+  AnalyticAt.comp (ContDiffAt.analyticAt (Real.contDiffAt_sqrt (LT.lt.ne' (hpos u)))) hq
+end_utc 2026-12-05T19:08:14.284987+00:00 elapsed_seconds 3.781 exit 1

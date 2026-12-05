@@ -89,3 +89,26 @@ Independent fresh-source batches cover all seven names. The later review
 read all 316 comments through 7443935520 and synchronized the 29 new B06
 blobs at `b74fc0943d1597a7ea45ca996b894b68a3b8a6b0`; no frozen input,
 shared control, or owned source was changed by that synchronization.
+
+The fifth packet was published at
+`b07dac267928fd39705a253f0706a4cfd34c16da`, parent and expected SHA
+`fe3b1384bb3308e73c09a433e51007c3d9841a4a`, with force=false and complete
+55-file immutable UTF-8/Git-blob readback. The compare and full tree match
+the exact owned allowlist; Issue comment 7443991312 and
+Logs/publication-b07dac26.json record the result.
+
+The two UnitImmersion source declarations now each have real strict source
+and exact-query success with only the standard three axioms. Their next
+aggregate excludes UnitMeasure and the newly registered GramFamily AH16
+(comment 7444046090). The AH16 graph and exact boundaries were fixed before
+its source files; the 318-comment review through 7444020744 and the exact
+67-blob main synchronization at 078f1199 found no overlap. No actual material
+Schur producer or generic B07 theorem is reassigned.
+
+UnitImmersion's independent two-source batch and its canonical explicit
+2943-job build, default 2608-job build and fresh two-name query have now
+all exited 0, with 77 frozen inputs unchanged. The AH17 FamilySublevel
+consumer (comment 7444251877) was graphed after the complete 328-comment
+review and main c84f8c41's exact 188-blob synchronization. This later scope
+does not add analyticity at perturbed material parameters and is excluded
+from UnitImmersion, UnitMeasure and the two-name GramFamily aggregate.

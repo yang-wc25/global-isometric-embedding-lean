@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch01.UnitImmersion.MixedStress
+
+#check @CriticalEmbedding.NewBatch01.exists_gram_unit_immersed_mixed_stress_host
+#print axioms CriticalEmbedding.NewBatch01.exists_gram_unit_immersed_mixed_stress_host

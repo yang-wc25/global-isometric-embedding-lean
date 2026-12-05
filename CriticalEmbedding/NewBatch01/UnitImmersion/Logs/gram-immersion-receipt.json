@@ -1,0 +1,18 @@
+{
+  "source_sha256": "3ee8f6bcf1bfcf098943354af71e8a81db52c10f3932ffc111a045c31e9c8f1b",
+  "query_sha256": "9394828169ad0c4f157eaca57617ee137519d50b674d3f6f178cdb5c5f77ba6e",
+  "object": "/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/UnitImmersion/Gram.olean",
+  "object_sha256": "0eebb9842ee781bd89f6160d32192a93c75c8009bf5dbbe2e9209912ab488664",
+  "strict_exit": 0,
+  "query_exit": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "logs": {
+    "unit-gram-core-01.log": "6761744e083dd3ed19f0711a6b3e40b56240f041bf814590a615a46d435219df",
+    "unit-gram-core-02.log": "8c8e85a6e8755b35c5dd8b95c0bb4c4a893a20336616c3232f13300b75886007",
+    "unit-gram-core-axioms-02.log": "c16ad337b2237b4cba8941ce8c8d01e94f5c636679e6a7bc14a007a025bcbf1e"
+  }
+}

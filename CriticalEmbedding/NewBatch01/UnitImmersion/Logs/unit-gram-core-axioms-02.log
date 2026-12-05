@@ -1,0 +1,29 @@
+sha256 9394828169ad0c4f157eaca57617ee137519d50b674d3f6f178cdb5c5f77ba6e command ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "CriticalEmbedding/NewBatch01/UnitImmersion/ChecksGram.lean"] cwd /workspace/scratch/bba1b095a077/repo
+start_utc 2026-12-05T19:11:27.080010+00:00
+@mixedStress_gram_immersion_at : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} {P : Type u_4} {Z : Type u_5}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S]
+  [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W] [inst_8 : NormedAddCommGroup P]
+  [inst_9 : NormedSpace ℝ P] [inst_10 : NormedAddCommGroup Z] [inst_11 : NormedSpace ℝ Z]
+  (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W) (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V)
+  (G : QuadraticForm ℝ (StrongDual ℝ V)),
+  QuadraticMap.PosDef G →
+    ∀ (σ : Z → P) (Ψ : P → Z) (u : Z),
+      AnalyticAt ℝ σ u →
+        AnalyticAt ℝ Ψ (σ u) →
+          Ψ ∘ σ =ᶠ[nhds u] id →
+            have ξ := fun w => e (1, σ w);
+            have ν := fun w => (√(G (ξ w)))⁻¹ • ξ w;
+            have π := fun ζ => (e.symm ζ).1⁻¹ • (e.symm ζ).2;
+            have Ω := Ψ ∘ π;
+            (∀ (w : Z), π (ν w) = σ w) ∧
+              AnalyticAt ℝ ν u ∧
+                AnalyticAt ℝ Ω (ν u) ∧
+                  Ω ∘ ν =ᶠ[nhds u] id ∧
+                    fderiv ℝ Ω (ν u) ∘SL fderiv ℝ ν u = ContinuousLinearMap.id ℝ Z ∧
+                      Function.Injective ⇑(fderiv ℝ ν u) ∧
+                        G (ν u) = 1 ∧
+                          (↑(Phase1.mixedStressPencil j C (ν u))).ker = (↑(Phase1.mixedStressPencil j C (ξ u))).ker ∧
+                            ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)), Q (ν u) = (G (ξ u))⁻¹ * Q (ξ u)
+'CriticalEmbedding.NewBatch01.mixedStress_gram_immersion_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+end_utc 2026-12-05T19:11:29.457123+00:00 elapsed_seconds 2.378 exit 0

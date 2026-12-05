@@ -59,3 +59,11 @@ queries all exited 0 with 68 unchanged inputs. The next four-source,
 seven-name aggregate has its own evidence in
 [PencilGeometry/BUILD.md](PencilGeometry/BUILD.md). Later UnitImmersion and
 UnitMeasure work is not included in those seven names.
+
+PencilGeometry was published as
+`b07dac267928fd39705a253f0706a4cfd34c16da` with complete 55-file readback.
+Its explicit 2940-job build, default 2608-job build and fresh seven-name
+strict canonical queries all exited 0 with 75 unchanged inputs. The next
+two-source, two-name scope is documented separately in
+[UnitImmersion/BUILD.md](UnitImmersion/BUILD.md); later UnitMeasure and
+GramFamily declarations remain outside those two names.

@@ -95,3 +95,16 @@ The newly published B07 Hausdorff consumers are reserved as direct inputs to
 the separately registered UnitMeasure scope. They are not silently counted
 as results of this seven-name aggregate. The relevant Hausdorff dimension is
 the complete host-model dimension, not its free-coordinate count.
+
+AH14 uses the published AH13 mixed-stress host exactly once and applies
+AH11's actual pointwise normalization and compact-guard estimates to that
+same host. Its ambient inverse is the existing inverse composed with the
+projective readout, whose first coordinate is nonzero at the real normalized
+image. The resulting derivative is split. It does not assume an inverse
+or an immersion for a separately selected normalized chart.
+
+AH15's Hausdorff consumer and AH16's varying-Gram smooth-family consumer
+remain separate later scopes. The latter's scalar regularity input is the
+actual continuous-linear coefficient functional of G, evaluated on the
+actual quadratic feature; no norm on the bare algebraic QuadraticForm
+type or regularity of a matrix square root is assumed.

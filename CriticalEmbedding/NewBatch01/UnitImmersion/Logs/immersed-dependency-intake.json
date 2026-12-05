@@ -1,0 +1,64 @@
+[
+  {
+    "source": "CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.lean",
+    "sha256": "108b918e5cc75f59698847f90ef8777f38613e8b4746965e4948014357bd9f72",
+    "producer": "/workspace/scratch/bba1b095a077/reuse_notes/immersion-oleans/CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.olean",
+    "object_sha256": "b1b28ce18aad2e3cc573cf782d8dd96813e9424e8f3de55b7329e0a52d65aa7f",
+    "receipt": "/workspace/scratch/bba1b095a077/reuse_notes/immersion-logs/second-receipt.json",
+    "receipt_sha256": "ec0f4a0480e6603718bef5e1d76f1538e9f1ac02e826993c21c81a62e3aa7e9d",
+    "companions": [
+      {
+        "name": "OrdinaryImmersion.ir",
+        "sha256": "0e13bd9c0b2f1808f2e442eaacdd829eb2f140aaa208a7caddbccb0c64ca885f"
+      },
+      {
+        "name": "OrdinaryImmersion.ir.sig",
+        "sha256": "645daa81eccb18cc37e2e8622e9c36badb1c4ee7f8f3ec4fc75492121e7ee7fe"
+      },
+      {
+        "name": "OrdinaryImmersion.olean.private",
+        "sha256": "250ad98c539d45c3bc13ae03cfb4d6bd5fdf216fdb33460e36b4b65832227b51"
+      },
+      {
+        "name": "OrdinaryImmersion.olean.server",
+        "sha256": "9e7b0955f8b3321b88436d82e861564cffdb93bff9cd4d612ae3031236b5e8dc"
+      }
+    ]
+  },
+  {
+    "source": "CriticalEmbedding/NewBatch01/HostRefinements/ImmersedOrdinaryHosts.lean",
+    "sha256": "8e73af4a18fa7ef7949ad557458498ab0c715c1b3829127e5ee6db075154faa3",
+    "producer": "/workspace/scratch/bba1b095a077/audit_notes/host-refinements-00hiff3n/CriticalEmbedding/NewBatch01/HostRefinements/ImmersedOrdinaryHosts.olean",
+    "object_sha256": "2dc55b9d4a78b37a3a5b80a5e8a5e170279ed2fbd2cfc7068bd0661ec88572c4",
+    "receipt": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/HostRefinements/Logs/independent-immersed/receipt.json",
+    "receipt_sha256": "2d746bc7b6c70a54d9c41f72880bc2c41493fa21af9d4191925bab1ade6abff9",
+    "companions": []
+  },
+  {
+    "source": "CriticalEmbedding/NewBatch01/ImmersedPencils/Ordinary.lean",
+    "sha256": "fa0d75cef0519146f9d45716906e71ed31d71bd9a6004a6ff2047dd5380fce9a",
+    "producer": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/ImmersedPencils/Ordinary.olean",
+    "object_sha256": "71fa857710dd89d58daa900992d4903769dd02df508f53ea13e5c41f52da33b6",
+    "receipt": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/strict-02/receipt.json",
+    "receipt_sha256": "f9396e7e7285e02d453793f186d71f0237b1581ed08f7a8d7794cb0e2dd1649f",
+    "companions": []
+  },
+  {
+    "source": "CriticalEmbedding/NewBatch01/ImmersedPencils/Projective.lean",
+    "sha256": "73e1d7cefd1e563cd95ace9a13e32d65368d7db03e33dfc50463a4b33b889fc7",
+    "producer": "/workspace/scratch/bba1b095a077/reuse_notes/immersed-pencils-oleans/CriticalEmbedding/NewBatch01/ImmersedPencils/Projective.olean",
+    "object_sha256": "50cf9a79e4734e28943b6bc32b32df8e943822e56fc2ec71a20081b0a01e7e08",
+    "receipt": "/workspace/scratch/bba1b095a077/reuse_notes/immersed-pencils-logs/first-receipt.json",
+    "receipt_sha256": "b4d0f685b7a866e811b73974ccfd754ddc5cd1379b1cb5cfca7b6fde8be7c54b",
+    "companions": []
+  },
+  {
+    "source": "CriticalEmbedding/NewBatch01/ImmersedPencils/MixedStress.lean",
+    "sha256": "61539b32cdbed477c3994ec910851dace4bc2188e658bd042bab0c4dcf31ce82",
+    "producer": "/workspace/scratch/bba1b095a077/reuse_notes/immersed-pencils-oleans/CriticalEmbedding/NewBatch01/ImmersedPencils/MixedStress.olean",
+    "object_sha256": "06424e531795e971f1196ca72f05700aa13ab4fe3487279f15d295ec605183c9",
+    "receipt": "/workspace/scratch/bba1b095a077/reuse_notes/immersed-pencils-logs/first-receipt.json",
+    "receipt_sha256": "b4d0f685b7a866e811b73974ccfd754ddc5cd1379b1cb5cfca7b6fde8be7c54b",
+    "companions": []
+  }
+]

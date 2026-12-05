@@ -1,0 +1,4 @@
+sha256 3e33fd42ee7114323fa9ae5c975c94be9029b456300c34e55cf1af6749e17edf command ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-o", "/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/UnitImmersion/MixedStress.olean", "CriticalEmbedding/NewBatch01/UnitImmersion/MixedStress.lean"] cwd /workspace/scratch/bba1b095a077/repo
+start_utc 2026-12-05T19:21:40.983770+00:00
+CriticalEmbedding/NewBatch01/UnitImmersion/MixedStress.lean:1:0: error: failed to open file '/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/ActualHosts/OrdinaryImmersion.olean.server': No such file or directory
+end_utc 2026-12-05T19:21:42.078750+00:00 elapsed_seconds 1.095 exit 1

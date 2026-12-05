@@ -1,0 +1,44 @@
+{
+  "scope": "UnitImmersion",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/UnitImmersion/Gram.lean",
+      "bytes": 4818,
+      "sha256": "3ee8f6bcf1bfcf098943354af71e8a81db52c10f3932ffc111a045c31e9c8f1b",
+      "git_blob": "7256abac2cfdc35c07c7fc6e37642a2e7c76adce",
+      "declarations": [
+        "mixedStress_gram_immersion_at"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/UnitImmersion/MixedStress.lean",
+      "bytes": 6089,
+      "sha256": "3e33fd42ee7114323fa9ae5c975c94be9029b456300c34e55cf1af6749e17edf",
+      "git_blob": "f40d097b8bc42abb86760152a56ccbe8f680f0e3",
+      "declarations": [
+        "exists_gram_unit_immersed_mixed_stress_host"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/UnitImmersion/All.lean",
+      "bytes": 117,
+      "sha256": "87a5cbf74838d517eded2fa50b2ad5618e8ed3bac1d40713e66ada95d9b4e3bd",
+      "git_blob": "f1db86a855d0c907c7b504f90a80d6d439ada9d8",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/UnitImmersion/Checks.lean",
+      "bytes": 322,
+      "sha256": "635e62adbeab7051873257a20c6abd7c07159d5f621ca878165978461ecb80f5",
+      "git_blob": "efc60a3b4c42301f43c620e0d7b10221529831c0",
+      "declarations": []
+    }
+  ],
+  "source_count": 2,
+  "declaration_count": 2,
+  "unit_measure_excluded": true,
+  "gram_family_excluded": true,
+  "main_theorem_proved": false
+}

@@ -32,7 +32,8 @@ def main() -> int:
                         choices=['CriticalEmbedding.NewBatch01.Continuation',
                                  'CriticalEmbedding.NewBatch01.ActualHosts',
                                  'CriticalEmbedding.NewBatch01.HostRefinements',
-                                 'CriticalEmbedding.NewBatch01.PencilGeometry'])
+                                 'CriticalEmbedding.NewBatch01.PencilGeometry',
+                                 'CriticalEmbedding.NewBatch01.UnitImmersion'])
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
     packet = root / 'CriticalEmbedding/NewBatch01'
@@ -70,7 +71,8 @@ def main() -> int:
     }
     gate_label = {'Continuation': 'continuation', 'ActualHosts': 'actual-hosts',
                   'HostRefinements': 'host-refinements',
-                  'PencilGeometry': 'pencil-geometry'}[args.namespace.rsplit('.', 1)[1]]
+                  'PencilGeometry': 'pencil-geometry',
+                  'UnitImmersion': 'unit-immersion'}[args.namespace.rsplit('.', 1)[1]]
     jobs = [
         (gate_label,
          [args.lake, 'build', args.namespace + '.All', args.namespace + '.Checks']),

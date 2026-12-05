@@ -1,0 +1,32 @@
+{
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.exists_gram_unit_immersed_mixed_stress_host": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "files_sha256": {
+    "CriticalEmbedding/NewBatch01/UnitImmersion/Logs/UnitImmersedMixedStressQueries.lean": "d2e444c4fcad2af84ba6e1e00b3fc247ddffad582b9cc4a5c5b163dc5778677a",
+    "CriticalEmbedding/NewBatch01/UnitImmersion/Logs/unit-immersed-mixed-stress-axioms.log": "930e169286ad1324b176c1e450f4a249c3df569c7ff70aa970ef03e1437fdc4e",
+    "CriticalEmbedding/NewBatch01/UnitImmersion/Logs/unit-immersed-mixed-stress-strict.log": "d4b160c2d800a2063a0959167e00efa570e6e7852c5da2db9dbdecd95b5bc806"
+  },
+  "output_objects": [
+    {
+      "file": "CriticalEmbedding/NewBatch01/UnitImmersion/MixedStress.olean",
+      "sha256": "b326b072844164b76299edba76b08d6c28113212e02e6fd5ffe7ffdb4e597382"
+    },
+    {
+      "file": "CriticalEmbedding/NewBatch01/UnitImmersion/Gram.olean",
+      "sha256": "0eebb9842ee781bd89f6160d32192a93c75c8009bf5dbbe2e9209912ab488664"
+    }
+  ],
+  "queries_exit": 0,
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch01/ImmersedPencils/MixedStress.lean": "61539b32cdbed477c3994ec910851dace4bc2188e658bd042bab0c4dcf31ce82",
+    "CriticalEmbedding/NewBatch01/UnitImmersion/Gram.lean": "3ee8f6bcf1bfcf098943354af71e8a81db52c10f3932ffc111a045c31e9c8f1b",
+    "CriticalEmbedding/NewBatch01/UnitImmersion/MixedStress.lean": "3e33fd42ee7114323fa9ae5c975c94be9029b456300c34e55cf1af6749e17edf"
+  },
+  "strict_exit": 0,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}
