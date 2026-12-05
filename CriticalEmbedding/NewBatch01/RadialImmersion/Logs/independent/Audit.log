@@ -1,0 +1,31 @@
+@mixedStress_gram_radial_immersion_at : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} {P : Type u_4} {Z : Type u_5}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S]
+  [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W] [inst_8 : NormedAddCommGroup P]
+  [inst_9 : NormedSpace ℝ P] [inst_10 : NormedAddCommGroup Z] [inst_11 : NormedSpace ℝ Z]
+  (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W) (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V)
+  (G : QuadraticForm ℝ (StrongDual ℝ V)),
+  QuadraticMap.PosDef G →
+    ∀ (σ : Z → P) (Ψ : P → Z) (u : Z) (r : ℝ),
+      0 < r →
+        ContDiffAt ℝ (↑⊤) σ u →
+          ContDiffAt ℝ (↑⊤) Ψ (σ u) →
+            Ψ ∘ σ =ᶠ[nhds u] id →
+              have ξ := fun w => e (1, σ w);
+              have ν := fun w => (√(G (ξ w)))⁻¹ • ξ w;
+              have χ := fun w => w.1 • ν w.2;
+              have π := fun ζ => (e.symm ζ).1⁻¹ • (e.symm ζ).2;
+              have Λ := fun ζ => (√(G ζ), Ψ (π ζ));
+              (∀ (t : ℝ), 0 < t → ∀ (z : Z), Λ (χ (t, z)) = (t, Ψ (σ z))) ∧
+                ContDiffAt ℝ (↑⊤) χ (r, u) ∧
+                  ContDiffAt ℝ (↑⊤) Λ (χ (r, u)) ∧
+                    Λ ∘ χ =ᶠ[nhds (r, u)] id ∧
+                      fderiv ℝ Λ (χ (r, u)) ∘SL fderiv ℝ χ (r, u) = ContinuousLinearMap.id ℝ (ℝ × Z) ∧
+                        Function.Injective ⇑(fderiv ℝ χ (r, u)) ∧
+                          G (χ (r, u)) = r ^ 2 ∧
+                            (↑(CriticalEmbedding.Phase1.mixedStressPencil j C (χ (r, u)))).ker =
+                                (↑(CriticalEmbedding.Phase1.mixedStressPencil j C (ξ u))).ker ∧
+                              ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)), Q (χ (r, u)) = r ^ 2 * (G (ξ u))⁻¹ * Q (ξ u)
+'CriticalEmbedding.NewBatch01.mixedStress_gram_radial_immersion_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

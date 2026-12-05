@@ -1,0 +1,35 @@
+{
+  "scope": "RadialImmersion",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/Gram.lean",
+      "bytes": 7111,
+      "sha256": "d69dee8710491385e580f6397d562b91fbc81f39d4c6a7db123abb45cd608b27",
+      "git_blob": "8440c51ffb32cdc15263947c8d48db5dac0f2902",
+      "declarations": [
+        "mixedStress_gram_radial_immersion_at"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/All.lean",
+      "bytes": 57,
+      "sha256": "72e20e5c3cdcc1ae720bc6dba9090c13cb508989088431620fd06097bad68ab1",
+      "git_blob": "d82c948b8f626bdb862afbe950c6f1e2b873b23b",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialImmersion/Checks.lean",
+      "bytes": 227,
+      "sha256": "c24a09226191ea47f08f6b83b7f92b32af3fc116d565810f8e28626c5b7a3b82",
+      "git_blob": "3e417e49f989ec998c4e81cbfa18fa215fc85826",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "gram_coefficients_excluded": true,
+  "radial_measure_excluded": true,
+  "main_theorem_proved": false
+}
