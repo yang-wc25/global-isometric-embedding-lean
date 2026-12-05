@@ -1,0 +1,25 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean",
+      "source_sha256": "dd0994b9ff866b53ccb9ee69190b090a42bde2bc1214f5083c52d84187a2259f",
+      "log": "Source.log",
+      "sha256": "f5efac20909bce2ff873020072dcd90ff86c08f3d21b2bd60741197952dbbad3",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/native-gram-current-olean/CriticalEmbedding/NewBatch01/NativeGram/Tangent.olean",
+        "CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T21:02:42.254120+00:00",
+      "finish_utc": "2026-12-05T21:02:53.781527+00:00",
+      "elapsed": 11.52741,
+      "exit": 1
+    }
+  ]
+}

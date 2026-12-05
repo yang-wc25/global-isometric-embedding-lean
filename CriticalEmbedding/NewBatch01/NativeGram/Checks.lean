@@ -1,0 +1,9 @@
+import CriticalEmbedding.NewBatch01.NativeGram.All
+import CriticalEmbedding.NewBatch01.ReferenceSublevel.Gram
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @tangentChart_cometric_posDef_and_contDiffOn_coefficients
+#print axioms tangentChart_cometric_posDef_and_contDiffOn_coefficients
+
+end CriticalEmbedding.NewBatch01

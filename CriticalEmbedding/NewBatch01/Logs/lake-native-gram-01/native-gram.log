@@ -1,0 +1,74 @@
+⚠ [2120/2156] Replayed CriticalEmbedding.NewBatch07.Sublevel.AngularWitness
+warning: CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean: imports `Mathlib.Analysis.Calculus.IteratedDeriv.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean: imports `Mathlib.Analysis.Normed.Module.RCLike.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2432/2607] Replayed CriticalEmbedding.NewBatch01.FiniteJet
+warning: CriticalEmbedding/NewBatch01/FiniteJet.lean: imports `Mathlib.Analysis.Analytic.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch01/FiniteJet.lean: imports `Mathlib.Analysis.Calculus.FDeriv.Analytic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch01/FiniteJet.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch01/FiniteJet.lean: imports `Mathlib.LinearAlgebra.QuadraticForm.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2433/2607] Replayed CriticalEmbedding.NewBatch01.GramCoefficients.FiniteReadings
+warning: CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2435/2607] Replayed GlobalEmbedding.Paper.SymmetricSquare
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.LinearAlgebra.Quotient.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2824/2864] Replayed GlobalEmbedding.Paper.SymmetricSquareMapRelations
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapRelations.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2825/2864] Replayed GlobalEmbedding.Paper.SymmetricSquareNorms
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.InnerProductSpace.TensorProduct` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean: imports `Mathlib.Analysis.Normed.Group.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2826/2864] Replayed GlobalEmbedding.Paper.SymmetricSquareMapL
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapL.lean: imports `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2830/2864] Replayed GlobalEmbedding.Paper.SmoothSymmetricSquareTransport
+warning: src/Foundations/GlobalEmbedding/Paper/SmoothSymmetricSquareTransport.lean: imports `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2862/2889] Built CriticalEmbedding.Foundations.Phase1.StressBundleCore (4.1s)
+warning: CriticalEmbedding/Foundations/Phase1/StressBundleCore.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Tangent` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2872/2889] Replayed GlobalEmbedding.Paper.BilinearContraction
+warning: src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean: imports `Mathlib.LinearAlgebra.BilinearMap` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2873/2889] Replayed GlobalEmbedding.Paper.TensorContraction
+warning: src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean: imports `Mathlib.LinearAlgebra.TensorProduct.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2876/2889] Replayed GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean: imports `Mathlib.Analysis.CStarAlgebra.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.Adjoint` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2878/2889] Replayed GlobalEmbedding.Paper.SymmetricSquareHilbertPairing
+warning: src/Foundations/GlobalEmbedding/Paper/SymmetricSquareHilbertPairing.lean: imports `Mathlib.Analysis.InnerProductSpace.ProdL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2892/2896] Built CriticalEmbedding.Foundations.Phase1.StressMetric (7.6s)
+warning: CriticalEmbedding/Foundations/Phase1/StressMetric.lean: imports `Mathlib.Geometry.Manifold.Algebra.Structures` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/StressMetric.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/StressMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/StressMetric.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2893/2896] Built CriticalEmbedding.Foundations.Phase1.BundleMetricFlat (4.1s)
+warning: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean:35:0: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.bundleMetric_inner_injective`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2894/2896] Built CriticalEmbedding.NewBatch01.NativeGram.Tangent (11s)
+warning: CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.NormedSpace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2895/2896] Built CriticalEmbedding.NewBatch01.NativeGram.All (2.2s)
+ℹ [2896/2896] Built CriticalEmbedding.NewBatch01.NativeGram.Checks (2.4s)
+info: CriticalEmbedding/NewBatch01/NativeGram/Checks.lean:5:0: @tangentChart_cometric_posDef_and_contDiffOn_coefficients : ∀ {P : Type u_1} {V : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] [inst_5 : TopologicalSpace M] [inst_6 : ChartedSpace V M]
+  [inst_7 : IsManifold (modelWithCornersSelf ℝ V) (↑⊤) M]
+  (g : Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ V) (↑⊤) V (TangentSpace (modelWithCornersSelf ℝ V)))
+  (i : M) (x : P → M) {O : Set P},
+  ContMDiffOn (modelWithCornersSelf ℝ P) (modelWithCornersSelf ℝ V) (↑⊤) x O →
+    Set.MapsTo x O (trivializationAt V (TangentSpace (modelWithCornersSelf ℝ V)) i).baseSet →
+      ∀ {m : ℕ} (T : (Fin m → ℝ) →ₗ[ℝ] StrongDual ℝ V),
+        let F := TangentSpace (modelWithCornersSelf ℝ V);
+        have A := fun p =>
+          ContinuousLinearMap.inCoordinates V F (StrongDual ℝ V) (fun y => StrongDual ℝ (F y)) i (x p) i (x p)
+            (g.inner (x p));
+        have G := fun p =>
+          LinearMap.BilinMap.toQuadraticMap (ContinuousLinearMap.toLinearMap₁₂ (Phase1.dualMetricInCoordinates (A p)));
+        (∀ p ∈ O, (G p).PosDef ∧ ∀ (ξ : StrongDual ℝ V), (G p) ξ = ξ ((A p).inverse ξ)) ∧
+          ContDiffOn ℝ (↑⊤) (fun p => quadraticCoefficientFunctional ((G p).comp T)) O
+info: CriticalEmbedding/NewBatch01/NativeGram/Checks.lean:6:0: 'CriticalEmbedding.NewBatch01.tangentChart_cometric_posDef_and_contDiffOn_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2896 jobs).

@@ -29,10 +29,10 @@ def main() -> None:
                                            'PencilGeometry', 'UnitImmersion', 'UnitMeasure',
                                            'GramFamily', 'FamilySublevel', 'ReferenceFamily',
                                            'ReferenceSublevel', 'RadialImmersion',
-                                           'GramCoefficients', 'RadialMeasure'],
+                                           'GramCoefficients', 'RadialMeasure', 'NativeGram'],
                         default='Continuation')
     args = parser.parse_args()
-    assert args.gate_attempt == '01' or args.scope == 'GramCoefficients'
+    assert args.gate_attempt == '01' or args.scope in {'GramCoefficients', 'NativeGram'}
     root = Path(__file__).resolve().parents[3]
     packet = root / 'CriticalEmbedding/NewBatch01'
     exports = json.loads((packet / args.scope / 'Exports.json').read_text())
@@ -45,7 +45,8 @@ def main() -> None:
                                      'ReferenceSublevel': (1, 1),
                                      'RadialImmersion': (1, 1),
                                      'GramCoefficients': (1, 1),
-                                     'RadialMeasure': (1, 1)}[args.scope]
+                                     'RadialMeasure': (1, 1),
+                                     'NativeGram': (1, 1)}[args.scope]
     gate_label = {'Continuation': 'continuation', 'ActualHosts': 'actual-hosts',
                   'HostRefinements': 'host-refinements', 'PencilGeometry': 'pencil-geometry',
                   'UnitImmersion': 'unit-immersion', 'UnitMeasure': 'unit-measure',
@@ -54,7 +55,8 @@ def main() -> None:
                   'ReferenceSublevel': 'reference-sublevel',
                   'RadialImmersion': 'radial-immersion',
                   'GramCoefficients': 'gram-coefficients',
-                  'RadialMeasure': 'radial-measure'}[args.scope]
+                  'RadialMeasure': 'radial-measure',
+                  'NativeGram': 'native-gram'}[args.scope]
     assert len(production) == source_count
     names = ['CriticalEmbedding.NewBatch01.' + name
              for entry in production for name in entry['declarations']]
@@ -167,17 +169,24 @@ def main() -> None:
             'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
             'Verification/prepare_continuation.py', 'Logs/publication-8baf34cc.json',
         ]}
+    if args.scope == 'NativeGram':
+        assert args.gate_attempt == '02', 'NativeGram release requires the repaired joint entry'
+        selected = {packet / name for name in [
+            'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
+            'Verification/prepare_continuation.py', 'Logs/publication-37f3fca6.json',
+        ]}
     for path in (packet / args.scope).rglob('*'):
         if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log', '.py', '.txt'}:
             selected.add(path)
     for child in (packet / 'Logs').iterdir():
         if ((args.scope == 'Continuation' and child.name.startswith('continuation-')) or
-                child.name == 'lake-' + gate_label + '-' + args.gate_attempt):
+                child.name == 'lake-' + gate_label + '-' + args.gate_attempt or
+                (args.scope == 'NativeGram' and child.name == 'lake-native-gram-01')):
             if child.is_file():
                 selected.add(child)
             else:
                 selected.update(path for path in child.rglob('*') if path.is_file()
-                                and path.suffix in {'.lean', '.json', '.log'})
+                                and path.suffix in {'.lean', '.json', '.log', '.txt'})
     baseline = {x['path']: x['sha'] for x in json.loads(Path(args.baseline_tree).read_text())
                 if x.get('type', 'blob') == 'blob'}
     files = []
@@ -202,7 +211,8 @@ def main() -> None:
             assert '/GramCoefficients/' not in relative
         if args.scope != 'RadialMeasure':
             assert '/RadialMeasure/' not in relative
-        assert '/NativeGram/' not in relative
+        if args.scope != 'NativeGram':
+            assert '/NativeGram/' not in relative
         assert '/RadialSublevel/' not in relative
         assert '/NativeSublevel/' not in relative
         assert '/ReferenceImmersion/' not in relative
@@ -245,7 +255,7 @@ def main() -> None:
               'radial_immersion_excluded': args.scope != 'RadialImmersion',
               'gram_coefficients_excluded': args.scope != 'GramCoefficients',
               'radial_measure_excluded': args.scope != 'RadialMeasure',
-              'native_gram_excluded': True,
+              'native_gram_excluded': args.scope != 'NativeGram',
               'radial_sublevel_excluded': True,
               'native_sublevel_excluded': True,
               'reference_immersion_excluded': True,

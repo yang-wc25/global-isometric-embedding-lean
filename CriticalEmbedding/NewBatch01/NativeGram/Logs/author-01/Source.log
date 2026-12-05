@@ -1,0 +1,313 @@
+CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean:32:77: error(lean.invalidField): Invalid field `toQuadraticMap`: The environment does not contain `LinearMap.toQuadraticMap`, so it is not possible to project the field `toQuadraticMap` from an expression
+  ContinuousLinearMap.toLinearMap₁₂ (Phase1.dualMetricInCoordinates (A p))
+of type
+  StrongDual ℝ V →ₗ[ℝ] StrongDual ℝ V →ₗ[ℝ] ℝ
+CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean:33:51: error: Function expected at
+  G p
+but this term has type
+  ?m.225 p
+
+Note: Expected a function because this term is being applied to the argument
+  ξ
+CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean:33:14: error(lean.invalidField): Invalid field notation: Type of
+  G p
+is not known; cannot resolve field `PosDef`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `Matrix.PosDef`
+  • `QuadraticMap.PosDef`
+CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean:34:63: error(lean.invalidField): Invalid field notation: Type of
+  G p
+is not known; cannot resolve field `comp`
+
+Hint: Consider replacing the field projection with a call to one of the following:
+  • `AbsoluteValue.comp`
+  • `AddActionHom.comp`
+  • `AddGroupSeminorm.comp`
+  • `AddHom.comp`
+  • `AddMonoidHom.comp`
+  • `AffineIsometry.comp`
+  • `AffineMap.comp`
+  • `AlgHom.comp`
+  • `AnalyticAt.comp`
+  • `AnalyticOn.comp`
+  • `AnalyticOnNhd.comp`
+  • `AnalyticWithinAt.comp`
+  • `AntilipschitzWith.comp`
+  • `Antitone.comp`
+  • `AntitoneOn.comp`
+  • `ApplicativeTransformation.comp`
+  • `BotHom.comp`
+  • `BoundedContinuousFunction.comp`
+  • `BoundedLatticeHom.comp`
+  • `BoundedOrderHom.comp`
+  • `CPolynomialAt.comp`
+  • `CPolynomialOn.comp`
+  • `ChartedSpace.comp`
+  • `CompTriple.comp`
+  • `CompleteLatticeHom.comp`
+  • `ConcaveOn.comp`
+  • `ContDiff.comp`
+  • `ContDiffAt.comp`
+  • `ContDiffOn.comp`
+  • `ContDiffWithinAt.comp`
+  • `ContMDiff.comp`
+  • `ContMDiffAt.comp`
+  • `ContMDiffMap.comp`
+  • `ContMDiffOn.comp`
+  • `ContMDiffWithinAt.comp`
+  • `Continuous.comp`
+  • `ContinuousAddMonoidHom.comp`
+  • `ContinuousAffineMap.comp`
+  • `ContinuousAlgHom.comp`
+  • `ContinuousAt.comp`
+  • `ContinuousLinearMap.comp`
+  • `ContinuousMap.comp`
+  • `ContinuousMapZero.comp`
+  • `ContinuousMonoidHom.comp`
+  • `ContinuousOn.comp`
+  • `ContinuousWithinAt.comp`
+  • `ConvexOn.comp`
+  • `DenseRange.comp`
+  • `Differentiable.comp`
+  • `DifferentiableAt.comp`
+  • `DifferentiableOn.comp`
+  • `DifferentiableWithinAt.comp`
+  • `Dilation.comp`
+  • `DistribMulActionHom.comp`
+  • `Equicontinuous.comp`
+  • `EquicontinuousAt.comp`
+  • `EquicontinuousOn.comp`
+  • `EquicontinuousWithinAt.comp`
+  • `FormalMultilinearSeries.comp`
+  • `FrameHom.comp`
+  • `Function.comp`
+  • `GeneralizingMap.comp`
+  • `GroupSeminorm.comp`
+  • `HasDerivAt.comp`
+  • `HasDerivAtFilter.comp`
+  • `HasDerivWithinAt.comp`
+  • `HasFDerivAt.comp`
+  • `HasFDerivAtFilter.comp`
+  • `HasFDerivWithinAt.comp`
+  • `HasFPowerSeriesAt.comp`
+  • `HasFPowerSeriesWithinAt.comp`
+  • `HasFTaylorSeriesUpToOn.comp`
+  • `HasFiniteFPowerSeriesAt.comp`
+  • `HasMFDerivAt.comp`
+  • `HasMFDerivWithinAt.comp`
+  • `HasOpenCGraph.comp`
+  • `HasOpenLowerSections.comp`
+  • `HasOpenLowerSectionsOn.comp`
+  • `HasStrictDerivAt.comp`
+  • `HasStrictFDerivAt.comp`
+  • `InfHom.comp`
+  • `InfTopHom.comp`
+  • `IsBaseChange.comp`
+  • `IsBoundedLinearMap.comp`
+  • `IsClosedMap.comp`
+  • `IsHomeomorph.comp`
+  • `IsLocalHomeomorph.comp`
+  • `IsLocalHomeomorphOn.comp`
+  • `IsOpenMap.comp`
+  • `IsOpenQuotientMap.comp`
+  • `IsProperMap.comp`
+  • `IsUniformEmbedding.comp`
+  • `IsUniformInducing.comp`
+  • `Isometry.comp`
+  • `LatticeHom.comp`
+  • `LeftOrdContinuous.comp`
+  • `LinearIndependent.comp`
+  • `LinearIsometry.comp`
+  • `LinearMap.comp`
+  • `LinearPMap.comp`
+  • `LipschitzOnWith.comp`
+  • `LipschitzWith.comp`
+  • `LocallyBoundedMap.comp`
+  • `LocallyLipschitz.comp`
+  • `LowerHemicontinuous.comp`
+  • `LowerHemicontinuousAt.comp`
+  • `LowerHemicontinuousOn.comp`
+  • `LowerHemicontinuousWithinAt.comp`
+  • `LowerSemicontinuous.comp`
+  • `LowerSemicontinuousAt.comp`
+  • `LowerSemicontinuousOn.comp`
+  • `LowerSemicontinuousWithinAt.comp`
+  • `MDifferentiable.comp`
+  • `MDifferentiableAt.comp`
+  • `MDifferentiableOn.comp`
+  • `MDifferentiableWithinAt.comp`
+  • `Matrix.comp`
+  • `MonoidHom.comp`
+  • `MonoidWithZeroHom.comp`
+  • `Monotone.comp`
+  • `MonotoneOn.comp`
+  • `MulActionHom.comp`
+  • `MulDistribMulActionHom.comp`
+  • `MulHom.comp`
+  • `MulSemiringActionHom.comp`
+  • `NonUnitalAlgHom.comp`
+  • `NonUnitalRingHom.comp`
+  • `NonUnitalStarAlgHom.comp`
+  • `NonUnitalStarRingHom.comp`
+  • `NormedAddGroupHom.comp`
+  • `OneHom.comp`
+  • `OrderAddMonoidHom.comp`
+  • `OrderEmbedding.comp`
+  • `OrderHom.comp`
+  • `OrderMonoidHom.comp`
+  • `OrderMonoidWithZeroHom.comp`
+  • `OrderRingHom.comp`
+  • `OrthogonalFamily.comp`
+  • `Orthonormal.comp`
+  • `Polynomial.comp`
+  • `PositiveLinearMap.comp`
+  • `Pregroupoid.comp`
+  • `QuadraticMap.comp`
+  • `QuasispectrumRestricts.comp`
+  • `RelHom.comp`
+  • `RightOrdContinuous.comp`
+  • `RingHom.comp`
+  • `RingHomSurjective.comp`
+  • `SMul.comp`
+  • `ScottContinuous.comp`
+  • `ScottContinuousOn.comp`
+  • `Semicontinuous.comp`
+  • `SemicontinuousAt.comp`
+  • `SemicontinuousOn.comp`
+  • `SemicontinuousWithinAt.comp`
+  • `Seminorm.comp`
+  • `SeminormFamily.comp`
+  • `SetRel.comp`
+  • `SpecializingMap.comp`
+  • `StarAlgHom.comp`
+  • `StarMonoidHom.comp`
+  • `StrictAnti.comp`
+  • `StrictAntiOn.comp`
+  • `StrictConcaveOn.comp`
+  • `StrictConvexOn.comp`
+  • `StrictMono.comp`
+  • `StrictMonoOn.comp`
+  • `SupBotHom.comp`
+  • `SupHom.comp`
+  • `TendstoLocallyUniformly.comp`
+  • `TendstoLocallyUniformlyOn.comp`
+  • `TendstoUniformly.comp`
+  • `TendstoUniformlyOn.comp`
+  • `TendstoUniformlyOnFilter.comp`
+  • `TopHom.comp`
+  • `UniformCauchySeqOn.comp`
+  • `UniformCauchySeqOnFilter.comp`
+  • `UniformContinuous.comp`
+  • `UniformContinuousOn.comp`
+  • `UniformContinuous₂.comp`
+  • `UniformEquicontinuous.comp`
+  • `UniformEquicontinuousOn.comp`
+  • `UniformSpace.comp`
+  • `UpperHemicontinuous.comp`
+  • `UpperHemicontinuousAt.comp`
+  • `UpperHemicontinuousOn.comp`
+  • `UpperHemicontinuousWithinAt.comp`
+  • `UpperSemicontinuous.comp`
+  • `UpperSemicontinuousAt.comp`
+  • `UpperSemicontinuousOn.comp`
+  • `UpperSemicontinuousWithinAt.comp`
+  • `VAdd.comp`
+  • `ZeroHom.comp`
+  • `iSupIndep.comp`
+  • `sInfHom.comp`
+  • `sSupHom.comp`
+  • `Aesop.GoalDiff.comp`
+  • `AlgHom.Finite.comp`
+  • `AlgHom.FinitePresentation.comp`
+  • `AlgHom.FiniteType.comp`
+  • `Algebra.EssFiniteType.comp`
+  • `ContinuousLinearMap.IsInvertible.comp`
+  • `Convexity.IsAffineMap.comp`
+  • `Filter.EventuallyConst.comp`
+  • `Filter.IsBoundedUnder.comp`
+  • `Filter.Tendsto.comp`
+  • `Filter.TendstoCofinite.comp`
+  • `FreeAddGroup.map.comp`
+  • `FreeGroup.map.comp`
+  • `Function.Bijective.comp`
+  • `Function.HasFiniteMulSupport.comp`
+  • `Function.HasFiniteSupport.comp`
+  • `Function.Injective.comp`
+  • `Function.IsFixedPt.comp`
+  • `Function.IsPartialInv.comp`
+  • `Function.IsPeriodicPt.comp`
+  • `Function.LeftInverse.comp`
+  • `Function.Periodic.comp`
+  • `Function.RightInverse.comp`
+  • `Function.Semiconj₂.comp`
+  • `Function.Surjective.comp`
+  • `LinearMap.BilinForm.comp`
+  • `LinearMap.IsAdjointPair.comp`
+  • `Matrix.BlockTriangular.comp`
+  • `MonoidHom.CompTriple.comp`
+  • `NormedAddGroupHom.NormNoninc.comp`
+  • `OmegaCompletePartialOrder.ContinuousHom.comp`
+  • `OmegaCompletePartialOrder.ωScottContinuous.comp`
+  • `Order.IsNormal.comp`
+  • `Ordinal.IsFundamentalSeq.comp`
+  • `Plausible.TotalFunction.comp`
+  • `Polynomial.Monic.comp`
+  • `RingHom.Finite.comp`
+  • `RingHom.FinitePresentation.comp`
+  • `RingHom.FiniteType.comp`
+  • `BijOn.comp`
+  • `InjOn.comp`
+  • `InvOn.comp`
+  • `LeftInvOn.comp`
+  • `MapsTo.comp`
+  • `RightInvOn.comp`
+  • `SurjOn.comp`
+  • `SetRel.IsRefl.comp`
+  • `StructureGroupoid.HasGroupoid.comp`
+  • `Topology.IsClosedEmbedding.comp`
+  • `Topology.IsCoinducing.comp`
+  • `Topology.IsEmbedding.comp`
+  • `Topology.IsInducing.comp`
+  • `Topology.IsOpenEmbedding.comp`
+  • `Topology.IsQuotientMap.comp`
+  • `UniformSpace.Core.comp`
+  • `Convexity.ConvexSpace.AffineMap.comp`
+  • `Module.End.invtSubmodule.comp`
+  • `Mathlib.Meta.FunProp.DecompositionResult.comp`
+  • `Mathlib.Meta.FunProp.LambdaTheoremArgs.comp`
+  • `Mathlib.Meta.FunProp.LambdaTheoremType.comp`
+  • `Mathlib.Meta.FunProp.TheoremForm.comp`
+CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean:40:75: error(lean.invalidField): Invalid field `toQuadraticMap`: The environment does not contain `LinearMap.toQuadraticMap`, so it is not possible to project the field `toQuadraticMap` from an expression
+  ContinuousLinearMap.toLinearMap₁₂ (Phase1.dualMetricInCoordinates (A p))
+of type
+  StrongDual ℝ V →ₗ[ℝ] StrongDual ℝ V →ₗ[ℝ] ℝ
+CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean:49:34: error: Type mismatch
+  ContMDiffOn.contDiffOn ((Trivialization.contMDiffOn_iff ?m.705).mp hs).right
+has type
+  ContDiffOn ℝ ∞ (fun x => (↑?m.701 (s x)).2) O
+but is expected to have type
+  ContDiffOn ℝ ∞ A O
+CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean:49:36: error: failed to synthesize
+  ∀ (x : M), ContinuousAdd (F x →L[ℝ] ℝ)
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean:58:13: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  fun x => instNormedAddCommGroupOfRiemannianBundleOfIsTopologicalAddGroupOfContinuousConstSMulReal x
+inferred
+  fun b => inst✝⁵
+CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean:60:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (StrongDual ℝ (TangentSpace 𝓘(ℝ, V) (x p)))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean:66:75: error: Type mismatch
+  rfl
+has type
+  ?m.1166 = ?m.1166
+but is expected to have type
+  (G p) ξ = ξ ((A p).inverse ξ)

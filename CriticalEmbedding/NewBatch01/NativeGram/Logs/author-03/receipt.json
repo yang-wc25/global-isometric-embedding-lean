@@ -1,0 +1,58 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/gram-compatibility-current-olean",
+  "compatibility_intake_sha256": "b8ef1b1d84582f7848fc2f52a34e86263b2f5c6e80b6df6327ca435402380116",
+  "prior_repaired_objects": {
+    "GramCoefficients/FiniteReadings": "f9970d010cfb75428c00cddc05530b5903445992f25ac368c05f3c063cca989f"
+  },
+  "other_parent_H19": null,
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean",
+      "source_sha256": "48298b973c777d2573e7a93a2310bd19318b87fc3734d42e9babef7d1d79af97",
+      "log": "Source.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/gram-compatibility-current-olean/CriticalEmbedding/NewBatch01/NativeGram/Tangent.olean",
+        "CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T21:25:28.818877+00:00",
+      "finish_utc": "2026-12-05T21:25:40.200339+00:00",
+      "elapsed": 11.3818,
+      "exit": 0
+    },
+    {
+      "step": "Query",
+      "input": "CriticalEmbedding/NewBatch01/NativeGram/Logs/TangentQueries.lean",
+      "source_sha256": "efe1b0b5c99838678e265b2d4800e72657c674e14d4029d3664741a615ab0352",
+      "log": "Query.log",
+      "sha256": "14d9ad99236d6779625a2eb91758b06ef0b88bc719cf53a2cfe91042ee96875a",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/NativeGram/Logs/TangentQueries.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T21:25:40.201922+00:00",
+      "finish_utc": "2026-12-05T21:25:42.635470+00:00",
+      "elapsed": 2.43356,
+      "exit": 0
+    }
+  ],
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.tangentChart_cometric_posDef_and_contDiffOn_coefficients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "object": "/workspace/scratch/bba1b095a077/proof_notes/gram-compatibility-current-olean/CriticalEmbedding/NewBatch01/NativeGram/Tangent.olean",
+  "object_sha256": "d4c43eec45eb600d66de1e1afbed83f3ff51761578b2ca92dce08d5fab516293"
+}

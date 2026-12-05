@@ -95,3 +95,13 @@ GramCoefficients was published as `799d5b714f471e911dccd84754a02b352d8ce600` wit
 The first actual AH25 combined import exposed an anonymous local-instance name collision between two individually verified leaves. The original failure is retained, and [GramCoefficients/Compatibility.md](GramCoefficients/Compatibility.md) records the minimal statement-preserving fix. Formal author 07, an independent fresh three-source combined consumer, and canonical repaired All/Checks, default and exact-query gates all exited 0. The permanent query now includes QuadraticUnitSphere. The repaired explicit build completed 2482 jobs with 12 unchanged inputs; the default completed 2608 jobs. No theorem is newly introduced by this repair. The previously prepared RadialMeasure publication is deferred until this repair has been published and the metadata is rebased; its mathematical source and all 78 inputs remain unchanged.
 
 The statement-preserving AH21 compatibility repair was published as `8baf34cc64f130b669be3ecf58c183cb5f5efed0` with 40/40 complete content/blob readbacks and exact compare/full-tree preservation. The revised RadialMeasure packet uses that published baseline and the corresponding readback receipt. Its source and all 78 gate inputs are unchanged by the repair; AH21 is outside its dependency closure, so no optional repeat build is counted.
+
+RadialMeasure was published as `37f3fca6e65cc383cfe8a8cfee5fc54d9669509a`
+with 30/30 full content/blob readbacks, exact compare and complete-tree
+preservation. The next one-source, one-name scope has separate evidence in
+[NativeGram/BUILD.md](NativeGram/BUILD.md). Its current permanent joint entry
+also imports ReferenceSublevel.Gram: canonical pass 02 completed 3192
+explicit jobs, 2608 default jobs and a fresh strict one-name query, all
+exit zero with 83 unchanged inputs. Pass-01 isolated-entry evidence stays
+archived under its original scope. Later NativeSublevel, ReferenceImmersion
+and RadialSublevel production sources are excluded from this publication.

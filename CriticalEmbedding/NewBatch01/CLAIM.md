@@ -180,3 +180,22 @@ The thirteenth packet was published as 799d5b714f471e911dccd84754a02b352d8ce600,
 Compatibility Issue7445566567 records the real AH25 import failure after packet13. The minimal AH21 fix is confined to the already owned source and its queries/evidence; no additional producer is claimed. The full public header is unchanged. The current repair version is5f2c0c1e0b2978cd7447adc49f4c73578e72c467019cafac7ae6371f06d3eeb8, with formal author07 and independent actual mixed-entry success plus three canonical repaired gates. The original source/error and strict-style failure06 remain archived. Main733bfa5bdec9e204b0dea2564f4fed6877e9a47b added317 B04/B05/B09/B10 blobs, synchronized exactly with no existing Lean modification or owned-path overlap. The previous unissued RadialMeasure payload is retained as a preparation snapshot and will be refreshed after this repair. No completed earlier verification is relabelled.
 
 The compatibility repair8baf34cc64f130b669be3ecf58c183cb5f5efed0 is now on main (parent/expected6045657af4aab039070d9a3a529b09b1295f27f3, force=false). Its40 full readbacks and complete tree preserve all foreign blobs; Issue7445819887 records the result. The original unissued RadialMeasure preparation has been superseded by a fresh packet against this baseline. AH27 was independently graphed and registered in7445820091 before MixedStress.lean existed, preserving the original AH14b host and all three cutoffs; this later producer is excluded from RadialMeasure.
+
+RadialMeasure is published as37f3fca6e65cc383cfe8a8cfee5fc54d9669509a,
+parent/expected29da96685ab360ed5a10128910627abda3fbb113, force=false,
+with30 complete readbacks and exact compare/full-tree preservation
+(Issue7445973186). The59 intervening B09 blobs were synchronized exactly,
+without existing Lean modifications or intersection with its78 inputs.
+The next NativeGram scope contains one production source and one public
+declaration. Its repaired joint-entry canonical02 has all three actual
+gates zero; the earlier isolated-entry canonical01 remains archived with
+its original All/Checks snapshots and input hashes.
+
+AH28 was independently graphed in RadialFamilySublevel/DAG.md and
+registered as7445947197 after426 complete Issue comments and before
+Gram.lean existed. Only the original proof direct agent implements the
+actual Gram-family forward consumer; B07 retains HD5/HD6 and the original
+owners retain physical probability laws and geometric openings. Its
+source and all NativeSublevel, ReferenceImmersion and RadialSublevel
+production remain outside NativeGram's publication. The original three
+direct agents continue without descendants or new teams.

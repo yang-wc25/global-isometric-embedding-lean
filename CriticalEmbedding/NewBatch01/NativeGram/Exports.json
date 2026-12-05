@@ -1,0 +1,33 @@
+{
+  "scope": "NativeGram",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean",
+      "bytes": 4979,
+      "sha256": "48298b973c777d2573e7a93a2310bd19318b87fc3734d42e9babef7d1d79af97",
+      "git_blob": "39274e859c1edf45e00ec107ca2e670d8d8e547d",
+      "declarations": [
+        "tangentChart_cometric_posDef_and_contDiffOn_coefficients"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeGram/All.lean",
+      "bytes": 55,
+      "sha256": "1b7f851854afead198b31a6b39a0466e8e36e59d790d5c3f3483c0f3b5363213",
+      "git_blob": "25cb5ee74a51ec188683edf2e4a53e96f36e6d96",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/NativeGram/Checks.lean",
+      "bytes": 321,
+      "sha256": "14a2b718355f55f70f96be53a8287f85395d2377e7d2c83610218977fa479600",
+      "git_blob": "d101057768fdf71f8b5c47fe6cd4abeabb428fb1",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}

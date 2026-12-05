@@ -136,3 +136,13 @@ AH22 applies AH20 at every point of the same compact positive-radius product gua
 The actual AH25 integration found that AH21 and QuadraticUnitSphere independently generated the same anonymous local-instance global name. The fix is proof-local, with the entire AH21 public header byte-identical to its published predecessor. A permanent canonical double import and an independently rebuilt actual AH21→AH23→AH25 chain now cover the previously untested combination. This is a Lean module integration repair, not a change to the mathematical hypotheses or evidence of a flaw in the paper.
 
 The published compatibility repair was verified on the actual native-cometric/reference-family joint entry. RadialMeasure itself does not import that repaired leaf; its original same-chart comparison and all frozen inputs remain valid. The registered AH27 later consumes the already produced AH14b host and AH24 exactly once each, keeping the raw, unit and radial cutoffs distinct and adding no requested bound as an input.
+
+AH23 directly uses the original tangent-bundle metric and coordinate
+trivializations. The positive diagonal of that prescribed metric proves
+invertibility of its actual coordinate map; finite-dimensional dual-rank
+equality supplies surjectivity. Inverse calculus and AH21 then produce the
+actual cotangent cometric's positive definiteness and smooth quadratic
+coefficients after an arbitrary fixed finite linear pullback. No auxiliary
+fiber norm, assumed coefficient regularity, or stress-dual identification
+is introduced. The current canonical entry imports this source together
+with the existing reference-family consumer after the AH21 repair.

@@ -1,0 +1,681 @@
+{
+  "scope": "NativeGram",
+  "root": "CriticalEmbedding.NewBatch01.NativeGram.Tangent",
+  "pins": {
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "source_count": 27,
+  "project_objects": 26,
+  "sources": {
+    "CriticalEmbedding.Foundations.Phase1.BundleMetricFlat": {
+      "path": "CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.lean",
+      "git_blob": "d8ce448818aafbd482d3cd24fa8814b3633850b2",
+      "sha256": "65b9bdcefae6bba3c5c41c6943c9206a120e0d0294763b0f9fd4632bb9b0981a",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.olean",
+      "object_sha256": "fd29659678b6f2a1045d2a80b9cefe0f65465638007717eacdffd636b910ed53",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.trace",
+        "sha256": "64973e86211ffabe2bbbcd092e46c4d064f4755bc4043fb65a8ead43423600d1"
+      },
+      "matching_build_log_rows": [
+        [
+          "packet3-lake-01",
+          "\u26a0 [3219/3240] Built CriticalEmbedding.Foundations.Phase1.BundleMetricFlat (4.3s)"
+        ]
+      ],
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Phase1.StressMetric"
+      ]
+    },
+    "CriticalEmbedding.Foundations.Phase1.StressBundleCore": {
+      "path": "CriticalEmbedding/Foundations/Phase1/StressBundleCore.lean",
+      "git_blob": "99d1246f33a880fc60ba132815137b67f0d37ba5",
+      "sha256": "750b1f5f1d4af2a265fefd2cfff4d2f99646767bf0c902c22faa6b8d9135fd0d",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/StressBundleCore.olean",
+      "object_sha256": "f02fd32ba537a86505f937c09a93277a6991a86b030a5ffcb6d3312a76b91e1e",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/StressBundleCore.trace",
+        "sha256": "8f431ba5b8c1ac0a30af99f2083abe9afdab16dc492ecdf50c3e4c5308c73205"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2851/2860] Built CriticalEmbedding.Foundations.Phase1.StressBundleCore (3.8s)"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3208/3221] Replayed CriticalEmbedding.Foundations.Phase1.StressBundleCore"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SmoothSymmetricSquareTransport",
+        "GlobalEmbedding.Paper.SymmetricSquareMapComposition",
+        "GlobalEmbedding.Paper.SymmetricSquareMapIdentity",
+        "GlobalEmbedding.Paper.SymmetricSquareMapProduct"
+      ]
+    },
+    "CriticalEmbedding.Foundations.Phase1.StressMetric": {
+      "path": "CriticalEmbedding/Foundations/Phase1/StressMetric.lean",
+      "git_blob": "d8fdd18890d0381fc4a3fd78653589f21ecd34f5",
+      "sha256": "f7a44c1aac2036a6cab46eed7fd2aee5d81b05cfc1867a89f932e7c78e6c40ff",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/StressMetric.olean",
+      "object_sha256": "474c4797a9e6b9d3ce066a0e8693e16ea257ec5024570d74ea5454ad49297189",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/StressMetric.trace",
+        "sha256": "d35375d15520ddc81893f5afe4d10e1c3fdee908810dcfecb53ecbd209e569b0"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2880/2880] Built CriticalEmbedding.Foundations.Phase1.StressMetric (7.6s)"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3218/3221] Replayed CriticalEmbedding.Foundations.Phase1.StressMetric"
+        ]
+      ],
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Phase1.StressBundleCore",
+        "GlobalEmbedding.Paper.SymmetricSquareHilbertPairing"
+      ]
+    },
+    "CriticalEmbedding.NewBatch01.FiniteJet": {
+      "path": "CriticalEmbedding/NewBatch01/FiniteJet.lean",
+      "sha256": "378cae8a7a6991b1c734349e01742ff25a0559a404adceb6f2fae86c2ad7dfc9",
+      "git_blob": "c0fc8b66b7e789075d6a8acc5af436f39712857d",
+      "receipt_scope": "unit-measure",
+      "project_imports": [
+        "CriticalEmbedding.NewBatch07.Sublevel.AngularWitness",
+        "CriticalEmbedding.NewBatch07.Sublevel.CompactWitnessCover"
+      ],
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/FiniteJet.olean",
+      "object_sha256": "9b4145588f7f9fe4e1714085d9a1a314f8d8c37dc6e0df2bb71a610b01012037"
+    },
+    "CriticalEmbedding.NewBatch01.GramCoefficients.FiniteReadings": {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean",
+      "git_blob": "705a1adc379cca31a177342b267ef8c7b6add60c",
+      "sha256": "7a20afdb885c99bfc0e6bd51f43caf68d8eee141b1b0b30bcbf68aa6aa7c0fd6",
+      "receipt_scope": "independent-AH21-canonical",
+      "project_imports": [
+        "CriticalEmbedding.NewBatch01.FiniteJet"
+      ],
+      "object": "/workspace/scratch/bba1b095a077/audit_notes/gram-coefficients-yxigaqf4/CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.olean",
+      "object_sha256": "6584ab3885b188ada42df88a6d5cb4e85836110fcd8b05c5bfe27ce23066832a"
+    },
+    "CriticalEmbedding.NewBatch01.NativeGram.Tangent": {
+      "path": "CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean",
+      "git_blob": "39274e859c1edf45e00ec107ca2e670d8d8e547d",
+      "sha256": "48298b973c777d2573e7a93a2310bd19318b87fc3734d42e9babef7d1d79af97",
+      "receipt_scope": "new-frozen-source",
+      "project_imports": [
+        "CriticalEmbedding.NewBatch01.GramCoefficients.FiniteReadings",
+        "CriticalEmbedding.Foundations.Phase1.BundleMetricFlat"
+      ]
+    },
+    "CriticalEmbedding.NewBatch07.Sublevel.AngularWitness": {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.lean",
+      "sha256": "109a22f449b4ef288a921a9b3366e931182651f82e9076018eeed27a50adfa65",
+      "git_blob": "6e2068b8693af34f9d935a97a5e7a6b2842ed5f2",
+      "receipt_scope": "unit-measure",
+      "project_imports": [],
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/AngularWitness.olean",
+      "object_sha256": "da754f88219def96ab4495904b517fc5dc87b4927d09dcfb36af862189f6ab9f"
+    },
+    "CriticalEmbedding.NewBatch07.Sublevel.CompactWitnessCover": {
+      "path": "CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.lean",
+      "sha256": "4ae88d7afd4bc3703a3b3e1fd2cb2b80ed6bf048eb8876f08809b32c207470e6",
+      "git_blob": "cb4d338386e54b3d09e6ef31c8a1b23e1fbc196d",
+      "receipt_scope": "unit-measure",
+      "project_imports": [],
+      "object": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/CompactWitnessCover.olean",
+      "object_sha256": "7cc8fbd985b19384eeb6b194699e69b23f952cd893efda1ff69305d837f7eeb6"
+    },
+    "GlobalEmbedding.Paper.BilinearContraction": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/BilinearContraction.lean",
+      "git_blob": "63c1a3b8d8248f76dfa12b063419cf3553ecf944",
+      "sha256": "931aad426bedc5fc30831f20ac8dca8ddee25ca0d0f08291bb573492b6609080",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/BilinearContraction.olean",
+      "object_sha256": "0ad1780077cbab25f81cd30b6f227b3d9e485d1cbee9627336615424ae23f76e",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/BilinearContraction.trace",
+        "sha256": "2b008e8e7c4a5d03adce2db29d008be3dc844fd26792c70438a9d0f40995edf4"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2860/2867] Built GlobalEmbedding.Paper.BilinearContraction (1.9s)"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3212/3221] Replayed GlobalEmbedding.Paper.BilinearContraction"
+        ]
+      ],
+      "project_imports": []
+    },
+    "GlobalEmbedding.Paper.QuotientContraction": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/QuotientContraction.lean",
+      "git_blob": "8c69f49912ae9e200d2a1781f6cd18cb74327ed5",
+      "sha256": "bde61e0e869bbe13a1a6257fc556931b13be26f6bb0be2b9b336fafdca501b48",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/QuotientContraction.olean",
+      "object_sha256": "93dab52230bffd9a0294e49ad9df8bf8b6f1fe99c4f0726e2439548b39adced3",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/QuotientContraction.trace",
+        "sha256": "d36486169eb9305e5a41a3ae79ac0f3b62286b43997726d25caae16b50f4fa7f"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2864/2867] Built GlobalEmbedding.Paper.QuotientContraction (1.5s)"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.TensorContractionRelations",
+        "GlobalEmbedding.Paper.SymmetricSquare"
+      ]
+    },
+    "GlobalEmbedding.Paper.SmoothSymmetricSquareTransport": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SmoothSymmetricSquareTransport.lean",
+      "git_blob": "7d8b1372e048a706c776404fb01b47008e01ec89",
+      "sha256": "cea1705aeb8d28ea64197a8332ff7a69142e02fe9860002f9ab405132a92ee99",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothSymmetricSquareTransport.olean",
+      "object_sha256": "cce844251942ba97e994654ed46cb13ffe21223a5f6f30926f497089c008ffac",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SmoothSymmetricSquareTransport.trace",
+        "sha256": "a368e0ff40ac152ff0c958fb99a76a14230ae497f74e32d0fb555c86b22686eb"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2821/2855] Built GlobalEmbedding.Paper.SmoothSymmetricSquareTransport (3.2s)"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3204/3221] Replayed GlobalEmbedding.Paper.SmoothSymmetricSquareTransport"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMapLEval"
+      ]
+    },
+    "GlobalEmbedding.Paper.SymmetricBilinearDescend": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescend.lean",
+      "git_blob": "5751d7eba2065f3de595f2baf411cf2e377cb6c0",
+      "sha256": "cb256270ee9200aa28c521fb776a587a4111f78bae30e024b04ba15d05d63c13",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescend.olean",
+      "object_sha256": "df1e8a14ecf4708e821cd7906decc25365db9e0bd545f2a4ddfcc0232ce1b752",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescend.trace",
+        "sha256": "4979dbd3f789fd0d6c0e685ecbf3ea79fad3493cf3b816c78c1cabb94b0bc889"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2858/2860] Built GlobalEmbedding.Paper.SymmetricBilinearDescend (1.3s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2859/2867] Built GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation (1.4s)"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricBilinearRelations"
+      ]
+    },
+    "GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.lean",
+      "git_blob": "5ff52d223fee57bc25fa39e8e4c988c37b535468",
+      "sha256": "b1f6de34ff4f3653aab9555bbb362ef32ce1e0ee8b148d3076b5709434277f9e",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.olean",
+      "object_sha256": "c7613a4eb457d59616c3b93cd08392c4250e53e21d5c03add0746149f6ec779b",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendEvaluation.trace",
+        "sha256": "fbc5082484b1ea635ce23353fdaf093a3ff5d75f30e44e974c2ba33190356caa"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2859/2867] Built GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation (1.4s)"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricBilinearDescend"
+      ]
+    },
+    "GlobalEmbedding.Paper.SymmetricBilinearRelations": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearRelations.lean",
+      "git_blob": "251d13af5a75789efcd1b60760e27f7af77a43ba",
+      "sha256": "72653572caf5be33e0b6abd8c815433ff91e0da0347437a588e468950666e0ae",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearRelations.olean",
+      "object_sha256": "d56396b143f73b34c54b54bac1f2052007dfe2f4ed2cbb7980b74f77b2d33ee2",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearRelations.trace",
+        "sha256": "c177dbcf8e368baa5f640fb7e6cbd551ab790c5b083dfecb7af08e33f0ad6507"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2857/2860] Built GlobalEmbedding.Paper.SymmetricBilinearRelations (1.5s)"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquare"
+      ]
+    },
+    "GlobalEmbedding.Paper.SymmetricSquare": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquare.lean",
+      "git_blob": "2c27411d4e86a027f067633ade6d77fca3141117",
+      "sha256": "2c0235a313040c1d2b4991264552b5fd42613922dd53d87f6ac42b361348bbef",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquare.olean",
+      "object_sha256": "b819af069fdc0206cddebc712c3d8e80795e187c9fda542e39ef239e84ec2a9e",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquare.trace",
+        "sha256": "aeae72ca1a94cc398f116bb0d61da031f4ee43f74d45390ca1f15ad593d2775c"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [1234/1400] Built GlobalEmbedding.Paper.SymmetricSquare (1.6s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2813/2822] Built GlobalEmbedding.Paper.SymmetricSquareNorms (2.6s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2814/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapRelations (2.4s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2815/2822] Built GlobalEmbedding.Paper.SymmetricSquareMap (2.5s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2816/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapL (2.9s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2817/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapIdentity (2.4s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2818/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapComposition (2.3s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2819/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapLEval (2.1s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2820/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapProduct (2.1s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2865/2867] Built GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint (8.2s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2867/2880] Built GlobalEmbedding.Paper.SymmetricSquareHilbertPairing (3.4s)"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [2987/2989] Replayed GlobalEmbedding.Paper.SymmetricSquare"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3199/3221] Replayed GlobalEmbedding.Paper.SymmetricSquareMapRelations"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3200/3221] Replayed GlobalEmbedding.Paper.SymmetricSquareNorms"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3201/3221] Replayed GlobalEmbedding.Paper.SymmetricSquareMapL"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3216/3221] Replayed GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3217/3221] Replayed GlobalEmbedding.Paper.SymmetricSquareHilbertPairing"
+        ]
+      ],
+      "project_imports": []
+    },
+    "GlobalEmbedding.Paper.SymmetricSquareHilbertPairing": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareHilbertPairing.lean",
+      "git_blob": "4bf3848b8bdc33fe04a79559dccfa15baf714d80",
+      "sha256": "ce6193b9953ef48c8af35d0e9028e5115a7589a6a6a5e04db37eb738e241c9ef",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareHilbertPairing.olean",
+      "object_sha256": "bc403f7c7d2c45d795d14aae80919cc89d3eae495bbc028ac4a5fa954d433832",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareHilbertPairing.trace",
+        "sha256": "1b8fc15679ee8e869319dfa3b3760424bcb6cff249252984025f5813347116c4"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2867/2880] Built GlobalEmbedding.Paper.SymmetricSquareHilbertPairing (3.4s)"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3217/3221] Replayed GlobalEmbedding.Paper.SymmetricSquareHilbertPairing"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint",
+        "GlobalEmbedding.Paper.SymmetricSquareNorms"
+      ]
+    },
+    "GlobalEmbedding.Paper.SymmetricSquareMap": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMap.lean",
+      "git_blob": "51143cfccd3b8af147f22031356161d3c24c9b6d",
+      "sha256": "8c24282c9cc0c98bd279c16b7e59e546eaefb1594931a043e6339415044e43cf",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMap.olean",
+      "object_sha256": "66d3e5442cb7dce29604630f39d78b105e94c2e749c7687b9d606b01c06b04b3",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMap.trace",
+        "sha256": "5f54f37953596a8acbfcba19af980afed23a28db4f8d1789ceb0ca15c20ccf40"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2814/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapRelations (2.4s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2815/2822] Built GlobalEmbedding.Paper.SymmetricSquareMap (2.5s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2816/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapL (2.9s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2817/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapIdentity (2.4s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2818/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapComposition (2.3s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2819/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapLEval (2.1s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2820/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapProduct (2.1s)"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3199/3221] Replayed GlobalEmbedding.Paper.SymmetricSquareMapRelations"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3201/3221] Replayed GlobalEmbedding.Paper.SymmetricSquareMapL"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMapRelations"
+      ]
+    },
+    "GlobalEmbedding.Paper.SymmetricSquareMapComposition": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapComposition.lean",
+      "git_blob": "44c83480c0cf0fbd64b904f9753137f2a40c4983",
+      "sha256": "f6f059865a4b7c8322023696540cefee8b634edfddcfb6c5deb9130fd5f67801",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapComposition.olean",
+      "object_sha256": "41ee9e676c91fa50c4e2489b4bcad945698cbbf86df38c9ee5c184164b2d327e",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapComposition.trace",
+        "sha256": "071d726aefc5216b45293c97ff1d27eeb8a1e532dbba3f2b834eb4fa5b362ceb"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2818/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapComposition (2.3s)"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMap"
+      ]
+    },
+    "GlobalEmbedding.Paper.SymmetricSquareMapIdentity": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapIdentity.lean",
+      "git_blob": "836264bd8c493309f5731fcee9dacc415e257795",
+      "sha256": "39b9f77700d696508e96450542e875de2c1a2f9946f57e4cb4623058dbe86f54",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapIdentity.olean",
+      "object_sha256": "c4f1fa339d9a16667e622ed2a91ac580319825b8329bdaee61ce050cc45c73e9",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapIdentity.trace",
+        "sha256": "2921e42c7563e541e2c4a68216e1ed4fc996cbccc7cf3e666c9edb0cd15f6cb3"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2817/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapIdentity (2.4s)"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMap"
+      ]
+    },
+    "GlobalEmbedding.Paper.SymmetricSquareMapL": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapL.lean",
+      "git_blob": "b9a98378d5abf3422d227201c983f1f3a20fd698",
+      "sha256": "8830e569b1de25056ec7ab30a4b528c7f305261e03711f5f230607e63bd90888",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapL.olean",
+      "object_sha256": "6bdb22feb08f2c3d408cbd0c219dc19d89fa39b6685ab5a3320877b840238c18",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapL.trace",
+        "sha256": "c0c073b8530f4217762ac43eeb5f45fadfa2afc65283184e50f2d5878e6d7010"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2816/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapL (2.9s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2819/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapLEval (2.1s)"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3201/3221] Replayed GlobalEmbedding.Paper.SymmetricSquareMapL"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMapRelations",
+        "GlobalEmbedding.Paper.SymmetricSquareNorms"
+      ]
+    },
+    "GlobalEmbedding.Paper.SymmetricSquareMapLEval": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapLEval.lean",
+      "git_blob": "60bd1d6e1c5601da889f052b1a237f336c1b19b7",
+      "sha256": "b336791f5d6498d7203f0c6b086b98947689c707b20162c25f9aec90d94ee17b",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapLEval.olean",
+      "object_sha256": "f98908f8ee668ebb23cf426399ab3926c38edd40843656990edcc1244bd3c769",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapLEval.trace",
+        "sha256": "cdc6a76cf3121ea1403a5642bb68fad4927333ae46df38418166984c75a28c59"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2819/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapLEval (2.1s)"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMapL",
+        "GlobalEmbedding.Paper.SymmetricSquareMap",
+        "GlobalEmbedding.Paper.SymmetricSquareNorms"
+      ]
+    },
+    "GlobalEmbedding.Paper.SymmetricSquareMapProduct": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapProduct.lean",
+      "git_blob": "3631e755e2146797f77770f3de5947ffb18ae32e",
+      "sha256": "afff566c7f00e6750ed343fa15db2f358b97904c431d94910b7bc45a2b77537f",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapProduct.olean",
+      "object_sha256": "26a05b71baab73c5586fd0a52f03f1fba93979a9fcfefc74f76da452e4bafeaa",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapProduct.trace",
+        "sha256": "ff08333eb19cdcbe901d06ad06fada57dab6f44aa76ed826b4194bae67854186"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2820/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapProduct (2.1s)"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquareMapLEval"
+      ]
+    },
+    "GlobalEmbedding.Paper.SymmetricSquareMapRelations": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareMapRelations.lean",
+      "git_blob": "3d7f0cfe1a8c74fab0d539b54f1ea9b1bddcc7cd",
+      "sha256": "4b7597a353b2024e977c519f7a66a52fe2611171f72f471b7368850e6f068688",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapRelations.olean",
+      "object_sha256": "7d53642a9567f05a19b7c05b9481fb4927082ccc079f1bd81a7694b14c2cff22",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareMapRelations.trace",
+        "sha256": "66221ad0a13811daba27db3c2f28772325b13aef2464ca7178e2608d379ae7d7"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2814/2822] Built GlobalEmbedding.Paper.SymmetricSquareMapRelations (2.4s)"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3199/3221] Replayed GlobalEmbedding.Paper.SymmetricSquareMapRelations"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquare"
+      ]
+    },
+    "GlobalEmbedding.Paper.SymmetricSquareNorms": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareNorms.lean",
+      "git_blob": "c203ceac1df0bb4d57468bd8f916d686c0bcdb83",
+      "sha256": "3e9ab8cc33ed559ef4415590d4cb34f56af88ccb4dcce8dc54559b62281d0f5b",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareNorms.olean",
+      "object_sha256": "440e3f3b7552269177c857d15049c245fc642a87e1629b979d6b37abaa7ce904",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareNorms.trace",
+        "sha256": "760f1f0b6bb4a49cd704d6bf4454b86e0ca7a6ae04c346f656e74a6f58441e90"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2813/2822] Built GlobalEmbedding.Paper.SymmetricSquareNorms (2.6s)"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3200/3221] Replayed GlobalEmbedding.Paper.SymmetricSquareNorms"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricSquare"
+      ]
+    },
+    "GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.lean",
+      "git_blob": "574a8bb17026cdc41d86845db9ffc70eaf223bbe",
+      "sha256": "2d0179ad9f9c973f64bff6315a16bd89e49e3543dd042d4e949973708a96bb4c",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.olean",
+      "object_sha256": "996f3e7b08e91a26751d7caa5508abba587cb8e58180ed2013b1cb92664cdf86",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricSquareSelfAdjoint.trace",
+        "sha256": "392a44643313f1a2844eef0cb082b57026f8675bb621f1685ef9b8b2c41baa95"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2865/2867] Built GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint (8.2s)"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3216/3221] Replayed GlobalEmbedding.Paper.SymmetricSquareSelfAdjoint"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation",
+        "GlobalEmbedding.Paper.QuotientContraction",
+        "GlobalEmbedding.Paper.SymmetricSquareNorms"
+      ]
+    },
+    "GlobalEmbedding.Paper.TensorContraction": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TensorContraction.lean",
+      "git_blob": "3a844ea2926edda7c469b5ee85c5a92ccd7648d8",
+      "sha256": "5c7839ec607092176800ce9228610aa8b7cdabbc97adbee921f49794a6a76a32",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContraction.olean",
+      "object_sha256": "37f3ab070234332b6f13a70cf483f0a0b8b2c006ea1b317646310eca3e3b488e",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContraction.trace",
+        "sha256": "f09ce56e2a435b8ef80523cea3d86a15892d8111bf7e88180c5ab58e5ac0aede"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u26a0 [2862/2867] Built GlobalEmbedding.Paper.TensorContraction (1.6s)"
+        ],
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2863/2867] Built GlobalEmbedding.Paper.TensorContractionRelations (1.3s)"
+        ],
+        [
+          "packet3-lake-01",
+          "\u26a0 [3213/3221] Replayed GlobalEmbedding.Paper.TensorContraction"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.BilinearContraction"
+      ]
+    },
+    "GlobalEmbedding.Paper.TensorContractionRelations": {
+      "path": ".lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/TensorContractionRelations.lean",
+      "git_blob": "2694488b83478a2f5a1e45a2d72722ba215cb191",
+      "sha256": "7cca6e276202cf735ec0e51c5f202d94ef581a6e4c78e17764c7b84bf3bb9ca0",
+      "object": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContractionRelations.olean",
+      "object_sha256": "d4ec47fd0af5b861b69dcb0cbeaa9f65931ad1674351dce4f400a116b2916440",
+      "receipt_scope": "B05-published-foundations",
+      "build_trace": {
+        "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/TensorContractionRelations.trace",
+        "sha256": "45bb0a91088ea2a76a89a42eeb17d7e1ec0446a62796a27057c099f90bfdf183"
+      },
+      "matching_build_log_rows": [
+        [
+          "smoothing-upstream-01",
+          "\u2714 [2863/2867] Built GlobalEmbedding.Paper.TensorContractionRelations (1.3s)"
+        ]
+      ],
+      "project_imports": [
+        "GlobalEmbedding.Paper.TensorContraction",
+        "GlobalEmbedding.Paper.SymmetricSquare"
+      ]
+    }
+  }
+}

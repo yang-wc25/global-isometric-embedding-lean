@@ -1,0 +1,20 @@
+@tangentChart_cometric_posDef_and_contDiffOn_coefficients : ∀ {P : Type u_1} {V : Type u_2} {M : Type u_3}
+  [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup V] [inst_3 : NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] [inst_5 : TopologicalSpace M] [inst_6 : ChartedSpace V M]
+  [inst_7 : IsManifold (modelWithCornersSelf ℝ V) (↑⊤) M]
+  (g : Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ V) (↑⊤) V (TangentSpace (modelWithCornersSelf ℝ V)))
+  (i : M) (x : P → M) {O : Set P},
+  ContMDiffOn (modelWithCornersSelf ℝ P) (modelWithCornersSelf ℝ V) (↑⊤) x O →
+    Set.MapsTo x O (trivializationAt V (TangentSpace (modelWithCornersSelf ℝ V)) i).baseSet →
+      ∀ {m : ℕ} (T : (Fin m → ℝ) →ₗ[ℝ] StrongDual ℝ V),
+        let F := TangentSpace (modelWithCornersSelf ℝ V);
+        have A := fun p =>
+          ContinuousLinearMap.inCoordinates V F (StrongDual ℝ V) (fun y => StrongDual ℝ (F y)) i (x p) i (x p)
+            (g.inner (x p));
+        have G := fun p =>
+          LinearMap.BilinMap.toQuadraticMap (ContinuousLinearMap.toLinearMap₁₂ (Phase1.dualMetricInCoordinates (A p)));
+        (∀ p ∈ O, (G p).PosDef ∧ ∀ (ξ : StrongDual ℝ V), (G p) ξ = ξ ((A p).inverse ξ)) ∧
+          ContDiffOn ℝ (↑⊤) (fun p => quadraticCoefficientFunctional ((G p).comp T)) O
+'CriticalEmbedding.NewBatch01.tangentChart_cometric_posDef_and_contDiffOn_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

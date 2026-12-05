@@ -1,0 +1,53 @@
+{
+  "start_utc": "2026-12-05T21:12:44.283283+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "NativeGram/Tangent": "48298b973c777d2573e7a93a2310bd19318b87fc3734d42e9babef7d1d79af97"
+  },
+  "fresh_sources": [
+    "NativeGram/Tangent"
+  ],
+  "independent_graph_sha256": "025aaa47ffbb5484d2d17d11256ad8af6868e99d2e65cd4e8cef2de5c434f2e2",
+  "project_source_count": 27,
+  "prerequisite_object_count": 26,
+  "query_sha256": "3188e31c318f09d9b57dc434ce28c584157beb4ef04b63cab31ded9215512a6c",
+  "entries": [
+    {
+      "source": "NativeGram/Tangent",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/native-gram-h0etce__/CriticalEmbedding/NewBatch01/NativeGram/Tangent.olean",
+        "CriticalEmbedding/NewBatch01/NativeGram/Tangent.lean"
+      ],
+      "start_utc": "2026-12-05T21:12:44.319546+00:00",
+      "finish_utc": "2026-12-05T21:12:54.908968+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/native-gram-h0etce__/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T21:12:54.909183+00:00",
+      "finish_utc": "2026-12-05T21:12:57.261362+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "fd49a9934840743aae765a4b4e8b8e8ac2c9e2e41a57fe72f2f2df15717384fd"
+    }
+  ],
+  "axioms": {
+    "tangentChart_cometric_posDef_and_contDiffOn_coefficients": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T21:12:57.262416+00:00"
+}
