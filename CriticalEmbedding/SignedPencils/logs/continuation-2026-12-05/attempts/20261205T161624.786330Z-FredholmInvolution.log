@@ -1,0 +1,14 @@
+UTC: 20261205T161624.786330Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean
+SHA256: e52a721a93b97c34017bfd6e507b6413c1adbb7a1737f8ec64c89c46dca7edad
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FredholmInvolution.olean CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean
+
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_isInt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_fredholmIndexTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=6.185

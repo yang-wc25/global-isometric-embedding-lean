@@ -65,3 +65,8 @@ The manuscript's real-logarithm and ceiling comparison has not been included in 
 `Checks/EndpointNumericReuse.lean`, SHA-256 `4634ebc64e2e0379eaf3dba38a3f6abf0e1a6ae0200cf11ad6874c4b2ac15152`, independently imports and checks the newly available pure numerical module from Endpoint. Its module build and importing probe both exited 0. Nine declarations were checked, and seven theorem axiom outputs were standard. The module imports only its independent integer module and Mathlib, not E01's existence conclusion or P02. The real-logarithm and ceiling bound `pencilTestDimension n + 2 ≤ n / 9` is thereby actually available for `2^40 ≤ n`; the sharper `2^32` real-ceiling bridge in this window is still only a mathematical derivation. See `logs/endpoint-numeric-reuse.log` and the final section of `REUSE_AUDIT.md`.
 
 These two additions bring the standalone source count to seven. They remain individual Phase 1 checks. The high-corank existence claim, the final theorem and its global axiom closure have not been proved.
+
+
+## 2026-12-05 first continuation batch
+
+On main source snapshot `a862fc21c96dc7041e485a5c4f620df6d0a19391`, `verify_continuation.py --stage batch1-prepublication` actually returned zero for all 26 commands: the unchanged root `lake build` (2608 jobs), the 24-module Lake target build, and direct Lean checks of all 24 recorded sources. The aggregate prints all 86 public theorems; only `propext`, `Classical.choice`, `Quot.sound` occur. Exact results and raw outputs are in `logs/continuation-2026-12-05/batch1-prepublication/`. Earlier failed and interrupted attempts are preserved separately. This is not a proof of the global target proposition. Upload/readback and postpublication verification are recorded separately when performed.

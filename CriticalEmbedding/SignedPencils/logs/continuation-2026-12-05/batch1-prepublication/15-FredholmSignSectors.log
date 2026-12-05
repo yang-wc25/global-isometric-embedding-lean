@@ -1,0 +1,11 @@
+UTC: 2026-12-05T16:23:40.708029+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean
+
+'CriticalEmbedding.SignedPencils.P02.signRestriction_fredholm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.signIndex_add_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.signIndex_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=5.407

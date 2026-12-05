@@ -1,0 +1,30 @@
+UTC: 20261205T161613.046750Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean
+SHA256: a84b0260c780fc08127c89192f10f9587e91f8e14c4a839aede3f8b9c450aeaa
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.olean CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean
+
+CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:37:12: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rootEquation, p₀]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:90:53: error: Application type mismatch: The argument
+  (x₀, 0)
+has type
+  E × ℂ
+but is expected to have type
+  E
+in the application
+  @ContinuousAt.comp E (ℂ × ℝ) ?m.1445 ?m.1446 ?m.1447 ?m.1448 p (x₀, 0)
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_root_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_compatibility_root' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=5.531

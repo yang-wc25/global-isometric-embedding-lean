@@ -1,0 +1,65 @@
+UTC: 20261205T161518.451377Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean
+SHA256: 77a75c4e15be9f09ec8d8e6d4e2ccf68e468d407e55ed68be894837ab65b272f
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FredholmInvolution.olean CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean
+
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:11:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedField ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:16:32: error(lean.unknownIdentifier): Unknown identifier `T.ker`
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:16:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Semiring ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:17:2: error(lean.unknownIdentifier): Unknown identifier `a.restrict`
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:22:39: error(lean.unknownIdentifier): Unknown identifier `T.range`
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:22:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Semiring ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:23:2: error(lean.unknownIdentifier): Unknown identifier `T.range.mapQ`
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:28:2: error: No applicable extensionality theorem found for type
+  ℕ
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:32:2: error: No applicable extensionality theorem found for type
+  ℕ
+
+Note: Extensionality theorems can be registered by marking them with the `[ext]` attribute
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:39:20: error(lean.unknownIdentifier): Unknown identifier `T.ker`
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:39:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommSemiring ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:40:21: error(lean.unknownIdentifier): Unknown identifier `F`
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:40:25: error(lean.unknownIdentifier): Unknown identifier `T.range`
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:40:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CommSemiring ℂ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:42:39: error(lean.unknownIdentifier): Unknown identifier `T.IsFredholm`
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:43:13: error: Function expected at
+  fredholmIndexTrace
+but this term has type
+  ?m.25
+
+Note: Expected a function because this term is being applied to the argument
+  T
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:43:44: error: Type mismatch
+  z
+has type
+  ℤ
+but is expected to have type
+  ℂ
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:43:55: error: unsolved goals
+a b : ℕ
+ℂ : Sort u_1
+hT : sorry
+ha : a ^ 2 = 1
+hb : b ^ 2 = 1
+⊢ ∃ z, sorry = sorry
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:53:14: error(lean.unknownIdentifier): Unknown constant `CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_isInt`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.567

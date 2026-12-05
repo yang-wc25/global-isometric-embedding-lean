@@ -1,0 +1,38 @@
+UTC: 20261205T160511.699882Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean
+SHA256: 378578e63772d9105e2d77d38e73b634f6863fce1834646cbe6cb4b06113a36c
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.olean CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean
+
+CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean:23:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.isIdempotent_involutionPositiveProjector`:
+  [FiniteDimensional K V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional K V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean:39:61: error(lean.invalidField): Invalid field `isProj_range`: The environment does not contain `Eq.isProj_range`, so it is not possible to project the field `isProj_range` from an expression
+  isIdempotent_involutionPositiveProjector T hT
+of type
+  involutionPositiveProjector T * involutionPositiveProjector T = involutionPositiveProjector T
+CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean:38:46: error: unsolved goals
+K : Type u_1
+V : Type u_2
+inst✝⁴ : Field K
+inst✝³ : CharZero K
+inst✝² : AddCommGroup V
+inst✝¹ : Module K V
+inst✝ : FiniteDimensional K V
+T : Module.End K V
+hT : T ^ 2 = 1
+⊢ (LinearMap.trace K V) T =
+    ↑(2 * ↑(Module.finrank K ↥(LinearMap.range (involutionPositiveProjector T))) - ↑(Module.finrank K V))
+'CriticalEmbedding.SignedPencils.P02.trace_involution' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.virtual_trace_involution_isInt' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.611

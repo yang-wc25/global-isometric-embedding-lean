@@ -1,0 +1,113 @@
+import CriticalEmbedding.SignedPencils.P02.AdjugateAnnihilator
+import CriticalEmbedding.SignedPencils.P02.Algebra
+import CriticalEmbedding.SignedPencils.P02.AlgebraInvolutionTrace
+import CriticalEmbedding.SignedPencils.P02.AnnihilatorBound
+import CriticalEmbedding.SignedPencils.P02.AnnihilatorDeterminant
+import CriticalEmbedding.SignedPencils.P02.ClosedGapCover
+import CriticalEmbedding.SignedPencils.P02.CompactCommutators
+import CriticalEmbedding.SignedPencils.P02.DeterminantAudit
+import CriticalEmbedding.SignedPencils.P02.DeterminantBounds
+import CriticalEmbedding.SignedPencils.P02.DeterminantMinorSteps
+import CriticalEmbedding.SignedPencils.P02.DeterminantPositiveRows
+import CriticalEmbedding.SignedPencils.P02.DeterminantPositivity
+import CriticalEmbedding.SignedPencils.P02.FredholmInvolution
+import CriticalEmbedding.SignedPencils.P02.FredholmParametrix
+import CriticalEmbedding.SignedPencils.P02.FredholmSignSectors
+import CriticalEmbedding.SignedPencils.P02.GapCoefficient
+import CriticalEmbedding.SignedPencils.P03.KernelStratumTangent
+import CriticalEmbedding.SignedPencils.P04.BinaryCompatibility
+import CriticalEmbedding.SignedPencils.P04.CompatibilityContinuation
+import CriticalEmbedding.SignedPencils.P04.HermitianCrossing
+import CriticalEmbedding.SignedPencils.P04.MaximalRankExtraction
+import CriticalEmbedding.SignedPencils.P04.PolarizationDirections
+import CriticalEmbedding.SignedPencils.P04.PositiveConeElection
+
+/-! Axioms of all public theorems in the recorded local batch.
+The root target remains a proposition, not an established Theorem 1. -/
+
+#print axioms CriticalEmbedding.SignedPencils.P02.CompactCommutes.add_right
+#print axioms CriticalEmbedding.SignedPencils.P02.CompactCommutes.mul_right
+#print axioms CriticalEmbedding.SignedPencils.P02.CompactCommutes.pow_right
+#print axioms CriticalEmbedding.SignedPencils.P02.CompactCommutes.smul_right
+#print axioms CriticalEmbedding.SignedPencils.P02.CompactCommutes.symm
+#print axioms CriticalEmbedding.SignedPencils.P02.abs_gapDeterminant_le
+#print axioms CriticalEmbedding.SignedPencils.P02.coeff_gap_quotient
+#print axioms CriticalEmbedding.SignedPencils.P02.coeff_lineRatio_pow
+#print axioms CriticalEmbedding.SignedPencils.P02.coeff_negative_lineRatio_pow
+#print axioms CriticalEmbedding.SignedPencils.P02.coeff_zero_lineRatio_pow
+#print axioms CriticalEmbedding.SignedPencils.P02.cokernelAction_sq
+#print axioms CriticalEmbedding.SignedPencils.P02.compactClosedCover
+#print axioms CriticalEmbedding.SignedPencils.P02.compactCommutes_finset_sum_right
+#print axioms CriticalEmbedding.SignedPencils.P02.compactCommutes_list_prod_right
+#print axioms CriticalEmbedding.SignedPencils.P02.compactCommutes_of_tendsto
+#print axioms CriticalEmbedding.SignedPencils.P02.compactCommutes_one
+#print axioms CriticalEmbedding.SignedPencils.P02.compactCommutes_zero
+#print axioms CriticalEmbedding.SignedPencils.P02.compact_multiplicative_defect_of_tendsto
+#print axioms CriticalEmbedding.SignedPencils.P02.compact_of_finiteRank
+#print axioms CriticalEmbedding.SignedPencils.P02.compact_restrict
+#print axioms CriticalEmbedding.SignedPencils.P02.consecutiveRows_strictMono
+#print axioms CriticalEmbedding.SignedPencils.P02.cumulativeRows_preserves_nonneg
+#print axioms CriticalEmbedding.SignedPencils.P02.det_annihilates_of_row_relations
+#print axioms CriticalEmbedding.SignedPencils.P02.det_mul_eq_zero_of_mulVec_eq_zero
+#print axioms CriticalEmbedding.SignedPencils.P02.exists_finiteRank_approximation
+#print axioms CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_isInt
+#print axioms CriticalEmbedding.SignedPencils.P02.fredholm_add_compact
+#print axioms CriticalEmbedding.SignedPencils.P02.fredholm_iff_exists_compact_parametrix
+#print axioms CriticalEmbedding.SignedPencils.P02.fredholm_of_compact_parametrix
+#print axioms CriticalEmbedding.SignedPencils.P02.fredholm_restrict_of_compact_parametrix
+#print axioms CriticalEmbedding.SignedPencils.P02.gapAnnihilator_le
+#print axioms CriticalEmbedding.SignedPencils.P02.gapAnnihilator_lt_torsionPower
+#print axioms CriticalEmbedding.SignedPencils.P02.gapAnnihilator_pos
+#print axioms CriticalEmbedding.SignedPencils.P02.gapCoefficient_le_pow
+#print axioms CriticalEmbedding.SignedPencils.P02.gapCoefficient_one
+#print axioms CriticalEmbedding.SignedPencils.P02.gapCoefficient_zero
+#print axioms CriticalEmbedding.SignedPencils.P02.gapDeterminant_annihilates
+#print axioms CriticalEmbedding.SignedPencils.P02.gapDeterminant_bounds
+#print axioms CriticalEmbedding.SignedPencils.P02.gapDeterminant_pos
+#print axioms CriticalEmbedding.SignedPencils.P02.gapDeterminant_zero
+#print axioms CriticalEmbedding.SignedPencils.P02.gap_row_relation
+#print axioms CriticalEmbedding.SignedPencils.P02.index_add_compact
+#print axioms CriticalEmbedding.SignedPencils.P02.isIdempotent_involutionPositiveProjector
+#print axioms CriticalEmbedding.SignedPencils.P02.iteratedRows_consecutive_minor_pos
+#print axioms CriticalEmbedding.SignedPencils.P02.iteratedRows_minor_nonneg
+#print axioms CriticalEmbedding.SignedPencils.P02.kernelAction_sq
+#print axioms CriticalEmbedding.SignedPencils.P02.lineRatio_eq_mul_invOfUnit
+#print axioms CriticalEmbedding.SignedPencils.P02.lineRatio_mul_denominator
+#print axioms CriticalEmbedding.SignedPencils.P02.lineRatio_pow_mul_denominator
+#print axioms CriticalEmbedding.SignedPencils.P02.mem_signSector
+#print axioms CriticalEmbedding.SignedPencils.P02.positive_line_annihilator
+#print axioms CriticalEmbedding.SignedPencils.P02.reducedLine_pow_succ
+#print axioms CriticalEmbedding.SignedPencils.P02.rowMinor_le_adjacentRows
+#print axioms CriticalEmbedding.SignedPencils.P02.rowMinor_le_cumulativeRows
+#print axioms CriticalEmbedding.SignedPencils.P02.rowMinor_le_det_rowSums
+#print axioms CriticalEmbedding.SignedPencils.P02.rowMinor_nonneg_of_monotone
+#print axioms CriticalEmbedding.SignedPencils.P02.signIndex_add_compact
+#print axioms CriticalEmbedding.SignedPencils.P02.signIndex_comp
+#print axioms CriticalEmbedding.SignedPencils.P02.signRestriction_fredholm
+#print axioms CriticalEmbedding.SignedPencils.P02.signSector_closed
+#print axioms CriticalEmbedding.SignedPencils.P02.sum_gapIndex_perm
+#print axioms CriticalEmbedding.SignedPencils.P02.torsionPower_not_dvd_gapAnnihilator
+#print axioms CriticalEmbedding.SignedPencils.P02.trace_involution
+#print axioms CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_fredholmIndexTrace
+#print axioms CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_virtual_trace
+#print axioms CriticalEmbedding.SignedPencils.P02.virtual_trace_involution_isInt
+#print axioms CriticalEmbedding.SignedPencils.P03.bilinear_kernel_chart_tangent
+#print axioms CriticalEmbedding.SignedPencils.P03.bilinear_kernel_tangent
+#print axioms CriticalEmbedding.SignedPencils.P03.finrank_projective_tangent_le
+#print axioms CriticalEmbedding.SignedPencils.P03.finrank_tangent_le
+#print axioms CriticalEmbedding.SignedPencils.P04.combinationEvaluation_apply
+#print axioms CriticalEmbedding.SignedPencils.P04.compatibilityChart_expansion
+#print axioms CriticalEmbedding.SignedPencils.P04.compatibility_simple_root
+#print axioms CriticalEmbedding.SignedPencils.P04.crossingDeterminant_transverse
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_common_null_direction
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_independent_evaluation_in_open
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_independent_positive_evaluation
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_lowRank_alternating_combination
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_lowRank_combination
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_normalized_crossing_direction
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_positive_crossing_frame
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_rank_le_two_combination
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_separating_direction
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_smooth_compatibility_root
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_smooth_root_coefficients
+#print axioms CriticalEmbedding.SignedPencils.P04.image_of_kernel_at_maxRank

@@ -1,0 +1,37 @@
+UTC: 20261205T161707.274498Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean
+SHA256: 9e2d7e915695f7870d9dea8a7dbd412a03803697400b1ee147a1a1ebf0a46117
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/CompactCommutators.olean CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean
+
+CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:32:2: error: Type mismatch: After simplification, term
+  isCompactOperator_zero
+ has type
+  @IsCompactOperator E E SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.toZero
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace 0
+but is expected to have type
+  @IsCompactOperator E E SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.toZero
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⇑0
+CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:36:2: error: Type mismatch: After simplification, term
+  isCompactOperator_zero
+ has type
+  @IsCompactOperator E E SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.toZero
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace 0
+but is expected to have type
+  @IsCompactOperator E E SubtractionMonoid.toSubNegZeroMonoid.toNegZeroClass.toZero
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⇑0
+'CriticalEmbedding.SignedPencils.P02.CompactCommutes.mul_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.compactCommutes_list_prod_right' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.compactCommutes_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.compact_multiplicative_defect_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.462

@@ -1,0 +1,14 @@
+UTC: 20261205T161708.817658Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean
+SHA256: 35d0fb358074d202579ed7885f80f1650031d5b84917f11e23d3009b078546bb
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/PositiveConeElection.olean CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean
+
+'CriticalEmbedding.SignedPencils.P04.exists_independent_positive_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_independent_evaluation_in_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.439

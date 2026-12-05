@@ -1,0 +1,19 @@
+UTC: 20261205T161628.140322Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean
+SHA256: 892dbbf8af354e88cf7412a7ebc5534993d822ad50ddffd16c6885524ce55cf7
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/PositiveConeElection.olean CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean
+
+CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean:69:53: error: `fun_prop` was unable to prove `Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, _] fun x => (S x) x`
+
+Issues:
+  No theorems found for `S` in order to prove `Continuous[instTopologicalSpaceProd, _] fun x0x1 => (S x0x1.1) x0x1.2`
+'CriticalEmbedding.SignedPencils.P04.exists_independent_positive_evaluation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_independent_evaluation_in_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.481

@@ -1,0 +1,14 @@
+UTC: 20261205T161638.959236Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean
+SHA256: dd7d8e1e29f2dea6667db3f561a400c22e2c3417dd02a523facb050b5f64787a
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.olean CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean
+
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_root_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_compatibility_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.927

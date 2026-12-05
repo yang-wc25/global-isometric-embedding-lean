@@ -1,0 +1,10 @@
+COMMAND: lake exe cache get Mathlib.Analysis.InnerProductSpace.TensorProduct Mathlib.Analysis.Normed.Group.BallSphere Mathlib.LinearAlgebra.Projectivization.Basic
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 3 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/3 = 33%, 2 KB/s][KDownloaded: 3 file(s) [attempted 3/3 = 100%, 2 KB/s][K
+Still decompressing downloaded files...
+Decompressed 3 file(s)
+Already decompressed 2797 file(s)
+
+EXIT_STATUS=0

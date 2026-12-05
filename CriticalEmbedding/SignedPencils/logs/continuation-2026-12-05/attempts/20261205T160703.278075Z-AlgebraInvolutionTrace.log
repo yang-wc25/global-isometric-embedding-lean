@@ -1,0 +1,15 @@
+UTC: 20261205T160703.278075Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean
+SHA256: 51d9ddd93eb69287dfca87fe44445a5a3dd44b810709141576a8c905055a7156
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.olean CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean
+
+'CriticalEmbedding.SignedPencils.P02.trace_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.virtual_trace_involution_isInt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_virtual_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=13.244

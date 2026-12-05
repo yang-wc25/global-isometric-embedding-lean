@@ -1,0 +1,245 @@
+{
+  "base_main": "a862fc21c96dc7041e485a5c4f620df6d0a19391",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": [
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.AdjugateAnnihilator",
+      "sha256": "c379bd20f99972d87ad8e89ff0377c75d218351939854c265ca40dd7092ffc3c",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.Adjugate"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.Algebra",
+      "sha256": "97bdf8aa98245372ded23465c2d76fe1593aa8e9cd451330d70bc1225d322c04",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.GapCoefficient",
+        "Mathlib.RingTheory.PowerSeries.WellKnown",
+        "Mathlib.RingTheory.PowerSeries.Inverse",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.AlgebraInvolutionTrace",
+      "sha256": "51d9ddd93eb69287dfca87fe44445a5a3dd44b810709141576a8c905055a7156",
+      "imports": [
+        "Mathlib.LinearAlgebra.Trace",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.LinearCombination"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.AnnihilatorBound",
+      "sha256": "ac10256d23a96747e1cfca5122f61a4e7d1dec4154d7350749a0743ffca2c599",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.Checks.PencilSignature",
+        "CriticalEmbedding.SignedPencils.P02.DeterminantPositivity",
+        "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.AnnihilatorDeterminant",
+      "sha256": "24f8454d5570fb371de38a30bbb0ba1070f18b93da90f66800eacb4dc3f81659",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.AdjugateAnnihilator",
+        "CriticalEmbedding.SignedPencils.P02.Algebra",
+        "CriticalEmbedding.SignedPencils.P02.DeterminantBounds"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.ClosedGapCover",
+      "sha256": "9fbc949dc8cbb67a4ac34c9b020f918edd589020b4c15b28c0b27ea5407afc55",
+      "imports": [
+        "Mathlib.Topology.ShrinkingLemma"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.CompactCommutators",
+      "sha256": "0b81aba27feac6fe30310634676b655f85e07451009d3f9869b32a43ea98cfa6",
+      "imports": [
+        "Mathlib.Analysis.Normed.Operator.Compact.Basic",
+        "Mathlib.Analysis.Normed.Operator.Basic",
+        "Mathlib.Tactic.NoncommRing"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.DeterminantAudit",
+      "sha256": "f54cc8715f8727806e7ed288719c6e8ac93acc8be5c94db71c47aa6578c591f8",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.DeterminantPositivity"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.DeterminantBounds",
+      "sha256": "3f542180c7c5f841956d1f93b7db25336db25735bbab077b66613077ac0307d6",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.GapCoefficient",
+        "Mathlib.Data.Nat.Choose.Bounds",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.DeterminantMinorSteps",
+      "sha256": "d1d4235225da2ae2114f1bf324cdc5ba575f846f9b31d8260fa5f374897d71d5",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Order.Fin.Basic",
+        "Mathlib.Data.Int.Interval",
+        "Mathlib.Order.Interval.Finset.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.DeterminantPositiveRows",
+      "sha256": "b0f53f00830c8669297399c362d32570ca02fa2f2c079b62d2b0425b87e9519b",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.DeterminantMinorSteps",
+        "Mathlib.Order.Preorder.Finite"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.DeterminantPositivity",
+      "sha256": "81476e9e40f1d1338e620ef652f103c4991a92f8e0afe35d96388a19562380ee",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.Algebra",
+        "CriticalEmbedding.SignedPencils.P02.DeterminantBounds",
+        "CriticalEmbedding.SignedPencils.P02.DeterminantPositiveRows",
+        "Mathlib.Algebra.BigOperators.NatAntidiagonal"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.FredholmInvolution",
+      "sha256": "e52a721a93b97c34017bfd6e507b6413c1adbb7a1737f8ec64c89c46dca7edad",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.AlgebraInvolutionTrace",
+        "Mathlib.Analysis.Normed.Operator.Fredholm.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.FredholmParametrix",
+      "sha256": "0483e344c7961896edeb7afff856fd4daa87ec8d0dc92459cdd6a602d5490d6b",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+        "Mathlib.Analysis.Normed.Operator.Compact.Basic",
+        "Mathlib.Analysis.Normed.Operator.Fredholm.Open",
+        "Mathlib.Topology.LocallyConstant.Basic",
+        "Mathlib.Tactic.Abel"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.FredholmSignSectors",
+      "sha256": "71cb6271a5a5a883dba567187c8208bdc5be1df952cd59ef342b299381de71d6",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.FredholmParametrix",
+        "Mathlib.Tactic.Module"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.GapCoefficient",
+      "sha256": "5a3155807e45afdbed977d7a4ee34f9b0412d4de414aaf6f48d7515998446167",
+      "imports": [
+        "Mathlib.Data.Nat.Choose.Sum"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P03.KernelStratumTangent",
+      "sha256": "4106f0e4f5288585156badd9f2358faaf3adaad219ffec17734d1c33c1c9f4af",
+      "imports": [
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.LinearAlgebra.Dual.Lemmas"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.BinaryCompatibility",
+      "sha256": "1d5851e1b8dfa870f1b25fa67de83ab88e6bd91c83ae981df3c7097e4ab155ba",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.CompatibilityContinuation",
+      "sha256": "dd7d8e1e29f2dea6667db3f561a400c22e2c3417dd02a523facb050b5f64787a",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P04.BinaryCompatibility",
+        "Mathlib.Analysis.Calculus.ImplicitContDiff"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.HermitianCrossing",
+      "sha256": "053397f05442204b75ee2f9273c783cf372ddc815559d0a373b0f4a51c811d9b",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P04.PositiveConeElection",
+        "Mathlib.Analysis.SpecialFunctions.Sqrt",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.Calculus.Deriv.Mul"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.MaximalRankExtraction",
+      "sha256": "5461f690e201879864ed61c8d313f8b7f390f71bab2f4cd7f3c3c626169e57b0",
+      "imports": [
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.LinearAlgebra.Dimension.OrzechProperty"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.PolarizationDirections",
+      "sha256": "14d12e5093c7223f04f6f17898c62398d1117742f05fdbf761bd4bf1940e1363",
+      "imports": [
+        "Mathlib.LinearAlgebra.Dual.Lemmas",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas",
+        "Mathlib.Algebra.Order.Field.Basic",
+        "Mathlib.Basic.Real.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.PositiveConeElection",
+      "sha256": "35d0fb358074d202579ed7885f80f1650031d5b84917f11e23d3009b078546bb",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P04.PolarizationDirections",
+        "Mathlib.Algebra.Polynomial.Roots",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic",
+        "Mathlib.Analysis.Normed.Operator.BoundedLinearMaps"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.ContinuationBatch1Audit",
+      "sha256": "865792275de4469df41f1b352a7d7c89c4c3c665b7f128b11fe5997fe70a3557",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.AdjugateAnnihilator",
+        "CriticalEmbedding.SignedPencils.P02.Algebra",
+        "CriticalEmbedding.SignedPencils.P02.AlgebraInvolutionTrace",
+        "CriticalEmbedding.SignedPencils.P02.AnnihilatorBound",
+        "CriticalEmbedding.SignedPencils.P02.AnnihilatorDeterminant",
+        "CriticalEmbedding.SignedPencils.P02.ClosedGapCover",
+        "CriticalEmbedding.SignedPencils.P02.CompactCommutators",
+        "CriticalEmbedding.SignedPencils.P02.DeterminantAudit",
+        "CriticalEmbedding.SignedPencils.P02.DeterminantBounds",
+        "CriticalEmbedding.SignedPencils.P02.DeterminantMinorSteps",
+        "CriticalEmbedding.SignedPencils.P02.DeterminantPositiveRows",
+        "CriticalEmbedding.SignedPencils.P02.DeterminantPositivity",
+        "CriticalEmbedding.SignedPencils.P02.FredholmInvolution",
+        "CriticalEmbedding.SignedPencils.P02.FredholmParametrix",
+        "CriticalEmbedding.SignedPencils.P02.FredholmSignSectors",
+        "CriticalEmbedding.SignedPencils.P02.GapCoefficient",
+        "CriticalEmbedding.SignedPencils.P03.KernelStratumTangent",
+        "CriticalEmbedding.SignedPencils.P04.BinaryCompatibility",
+        "CriticalEmbedding.SignedPencils.P04.CompatibilityContinuation",
+        "CriticalEmbedding.SignedPencils.P04.HermitianCrossing",
+        "CriticalEmbedding.SignedPencils.P04.MaximalRankExtraction",
+        "CriticalEmbedding.SignedPencils.P04.PolarizationDirections",
+        "CriticalEmbedding.SignedPencils.P04.PositiveConeElection"
+      ]
+    }
+  ]
+}

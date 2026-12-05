@@ -1,6 +1,15 @@
 # Window 6: signed pencils
 
-This directory contains the Phase 1 review for the fixed manuscript's signed-pencil section. It does not contain a proof of the global embedding theorem. The project coordinator must approve the common interfaces, dependency graph and toolchain before Phase 2 integration. The working graph remains unfrozen.
+This directory contains the Phase 1 review and continuing independent Lean proofs for the fixed manuscript's signed-pencil section. It does not contain a proof of the global embedding theorem. The project coordinator must approve the common interfaces, dependency graph and toolchain before shared Phase 2 integration. The working graph remains unfrozen; independent proofs in this owned path continue.
+
+The 2026-12-05 continuation is recorded in [CONTINUATION.md](CONTINUATION.md),
+[CONTINUATION_AUDIT.md](CONTINUATION_AUDIT.md) and [REUSE_CONTINUATION.md](REUSE_CONTINUATION.md).
+Its first fixed batch contains 24 checked Lean files and 86 public theorem
+declarations, with exact source hashes and complete build/axiom logs. The main
+new results are the actual gap-determinant bounds and precise logarithmic
+contradiction, compact-parametrix/Fredholm and sign-sector bridges, and the
+real three-form extraction and compatibility-root construction. Geometric
+K theory, genuine pencil realization and the global theorem remain open.
 
 ## Source and ownership
 
@@ -40,7 +49,7 @@ The ambient quadratic test (1959–1965) uses the ordinary nodes opened in 1952�
 4. Ambient quadratic nonvanishing, finite derivative witnesses and sublevel bounds.
 5. Installation's comparison with one physically realized map, then Correction's use of those same windows.
 
-The first missing formal interface is the single family at 1567–1579: the held kernel, actual residual compression, prescribed coefficient energies, masks and original terminal characters must produce all first-order kernel variations at every mark. Existing source declarations prove relevant finite-dimensional bridges, but do not construct this family or the simultaneous election. The full bundle K-theory/Toeplitz–Koszul argument, projected incidence dimension bounds and physical Gaussian output are also outstanding. The review found no demonstrated counterexample to this section; source-level checking is not a Lean proof of it or its upstream inputs.
+At 1567–1579 the single actual coefficient family must still be connected to every marked exceptional locus. Current Stress declarations now prove the fixed-energy kernel-graph derivative, finite supported spanning sections and fixed/joint marked angular jets; see the precise continuation reuse record. The full bundle K-theory/Toeplitz–Koszul argument, projected incidence dimension bounds and physical Gaussian output are also outstanding. The review found no demonstrated counterexample to this section. Checked local implications do not supply their still-missing geometric producers or a proof of Theorem 1.
 
 ## Quantifier and acceptance boundaries
 

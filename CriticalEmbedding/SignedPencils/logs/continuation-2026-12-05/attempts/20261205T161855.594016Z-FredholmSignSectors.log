@@ -1,0 +1,13 @@
+UTC: 20261205T161855.594016Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean
+SHA256: 71cb6271a5a5a883dba567187c8208bdc5be1df952cd59ef342b299381de71d6
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.olean CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean
+
+'CriticalEmbedding.SignedPencils.P02.signRestriction_fredholm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.signIndex_add_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.signIndex_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=6.601

@@ -1,0 +1,15 @@
+UTC: 20261205T161536.287868Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.lean
+SHA256: ac10256d23a96747e1cfca5122f61a4e7d1dec4154d7350749a0743ffca2c599
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.olean CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.lean
+
+'CriticalEmbedding.SignedPencils.P02.gapAnnihilator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gapAnnihilator_lt_torsionPower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.torsionPower_not_dvd_gapAnnihilator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=8.063

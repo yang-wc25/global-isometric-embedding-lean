@@ -1,0 +1,50 @@
+UTC: 20261205T160453.078016Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/DeterminantBounds.lean
+SHA256: 9de4e785f72f21326ae866265127d7e4c049bb45b9abf6ddc3e42ed861c3223c
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/DeterminantBounds.olean CriticalEmbedding/SignedPencils/P02/DeterminantBounds.lean
+
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CriticalEmbedding/SignedPencils/P02/DeterminantBounds.lean:31:27: error: unsolved goals
+n : ℕ
+hn : 1 ≤ n
+t u : ℕ
+hu : u ∈ Finset.range (t + 1)
+⊢ n * n ^ u * t.choose u * 2 ^ u = n * n ^ u * ↑(t.choose u) * 2 ^ u
+CriticalEmbedding/SignedPencils/P02/DeterminantBounds.lean:53:24: warning: This simp argument is unused:
+  Matrix.det_fin_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gapDeterminant, gapMatrix, gapIndex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P02/DeterminantBounds.lean:93:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |↑↑?a|
+in the target expression
+  |↑(Equiv.Perm.sign σ)| * |∏ i, gapMatrix n j (σ i) i| ≤ B
+
+n j : ℕ
+hn : 1 ≤ n
+B : ℤ := (3 * ↑n) ^ (j + 1) ^ 2
+σ : Equiv.Perm (Fin (j + 1))
+hσ : σ ∈ Finset.univ
+⊢ |↑(Equiv.Perm.sign σ)| * |∏ i, gapMatrix n j (σ i) i| ≤ B
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    gapMatrix n j (σ i)
+CriticalEmbedding/SignedPencils/P02/DeterminantBounds.lean:99:44: warning: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [B, Fintype.card_perm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.026

@@ -1,0 +1,23 @@
+UTC: 20261205T161545.969485Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean
+SHA256: f4fbb7925752821a14e84846f1facd72c468017fa8d844578f4d894e1dae471e
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FredholmInvolution.olean CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean
+
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:28:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.kernelAction_sq`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:32:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.cokernelAction_sq`:
+  [CharZero K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CharZero K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_isInt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=6.784

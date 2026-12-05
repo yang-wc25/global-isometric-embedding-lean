@@ -1,0 +1,13 @@
+UTC: 2026-12-05T16:22:52.388047+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean
+
+'CriticalEmbedding.SignedPencils.P02.trace_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.virtual_trace_involution_isInt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_virtual_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.165

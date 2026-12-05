@@ -1,0 +1,20 @@
+UTC: 20261205T160554.720826Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean
+SHA256: 5461f690e201879864ed61c8d313f8b7f390f71bab2f4cd7f3c3c626169e57b0
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.olean CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean
+
+'CriticalEmbedding.SignedPencils.P04.exists_lowRank_alternating_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_rank_le_two_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.image_of_kernel_at_maxRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_lowRank_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=9.943

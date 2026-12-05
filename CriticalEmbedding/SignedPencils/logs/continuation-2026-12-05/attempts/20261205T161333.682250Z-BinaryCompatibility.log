@@ -1,0 +1,14 @@
+UTC: 20261205T161333.682250Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean
+SHA256: 1d5851e1b8dfa870f1b25fa67de83ab88e6bd91c83ae981df3c7097e4ab155ba
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.olean CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean
+
+'CriticalEmbedding.SignedPencils.P04.compatibilityChart_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.compatibility_simple_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=5.899

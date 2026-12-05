@@ -1,0 +1,32 @@
+UTC: 20261205T160504.339107Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean
+SHA256: ccb562347f463a86044013a33d21e47a8b981e440066de7ba24117bef6c9fc32
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/PolarizationDirections.olean CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean
+
+CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean:4:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean:23:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean:42:38: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+'CriticalEmbedding.SignedPencils.P04.exists_common_null_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_separating_direction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_normalized_crossing_direction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.006

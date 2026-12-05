@@ -1,0 +1,23 @@
+UTC: 20261205T161752.152200Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean
+SHA256: a188d9be433b0d3d7dd850404733d12fc26d472bf44a60593e3b30d255b569ef
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.olean CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean
+
+CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean:99:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean:117:8: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'CriticalEmbedding.SignedPencils.P02.signRestriction_fredholm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.signIndex_add_compact' does not depend on any axioms
+'CriticalEmbedding.SignedPencils.P02.signIndex_comp' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=37.105

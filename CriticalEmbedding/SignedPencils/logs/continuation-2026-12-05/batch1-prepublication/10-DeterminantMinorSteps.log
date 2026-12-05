@@ -1,0 +1,6 @@
+UTC: 2026-12-05T16:23:21.001554+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/DeterminantMinorSteps.lean
+
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.826

@@ -1,0 +1,54 @@
+UTC: 20261205T161833.438785Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean
+SHA256: 39611f0ca9c21195282c4f5bb9d2665fe6ed18d1566762345cffb25ea9d9fb3b
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/HermitianCrossing.olean CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean
+
+CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:27:62: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 5
+where
+ a := ↑(Module.finrank ℝ ↥P)
+CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:35:32: error: Type mismatch: After simplification, term
+  hzero (Fin.last 3)
+ has type
+  @Eq ℝ ((Fin.lastCases (↑(S a)) (fun i => (A i) a) 3) c₀) 0
+but is expected to have type
+  @Eq ℝ ((S a) c₀) 0
+CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:26:33: error: unsolved goals
+case refine_1
+X : Type u_1
+inst✝² : NormedAddCommGroup X
+inst✝¹ : NormedSpace ℝ X
+A : Fin 3 → X →ₗ[ℝ] X →ₗ[ℝ] ℝ
+S : X →L[ℝ] X →L[ℝ] ℝ
+P : Submodule ℝ X
+inst✝ : FiniteDimensional ℝ ↥P
+hd : 5 ≤ Module.finrank ℝ ↥P
+hP : ∀ x ∈ P, x ≠ 0 → 0 < (S x) x
+hgood : ∃ g, LinearIndependent ℝ fun i => (A i) g
+⊢ Nontrivial sorry
+CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:49:59: error: unsolved goals
+case e'_9
+u v w y b : ℝ
+hu : 0 < u
+hv : 0 < v
+D : ℝ → ℝ := crossingDeterminant u v w y b
+hD : Differentiable ℝ D
+h0 : D 0 = u * v
+h0pos : 0 < D 0
+hnear : ∀ᶠ (t : ℝ) in 𝓝 0, 0 < D t
+hs : HasDerivAt (fun y => √(D y)) (deriv D 0 / (2 * √(D 0))) 0
+hnum : HasDerivAt (fun t => 2 * t) 2 0
+hd : HasDerivAt ((fun t => 2 * t) / fun y => √(D y)) ((2 * √(D 0) - 2 * 0 * (deriv D 0 / (2 * √(D 0)))) / √(D 0) ^ 2) 0
+⊢ 2 * √(u * v) ^ 2 = 2 * √(u * v) ^ 2 - 0 * deriv D 0
+'CriticalEmbedding.SignedPencils.P04.exists_positive_crossing_frame' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.crossingDeterminant_transverse' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.749

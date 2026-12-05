@@ -6,7 +6,7 @@
   "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
   "tex_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
   "owned_path": "CriticalEmbedding/SignedPencils/",
-  "blueprint_sha256": "0a7299623c97fcfa6c554d678a50edac3ff55a436d4cdc360e5caaa1029c8b83",
+  "blueprint_sha256": "41adc5314ea26bd11dbc7abc021a2221f4bf574169c7f70f4de18c44755edb44",
   "notes": [
     "P05 is only a proposed split of the original coarse P03; the public DAG is unchanged.",
     "Parent nodes summarize all children. Only leaf edges express proof order; do not infer an order from the parent numbering.",
@@ -503,8 +503,16 @@
       ],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.CompactCommutes.mul_right",
+        "CriticalEmbedding.SignedPencils.P02.compactCommutes_list_prod_right",
+        "CriticalEmbedding.SignedPencils.P02.compactCommutes_of_tendsto",
+        "CriticalEmbedding.SignedPencils.P02.compact_multiplicative_defect_of_tendsto"
+      ],
+      "continuation_note": "Actual continuous-linear-operator compact-error propagation is proved. Hardy shifts, Toeplitz compression and continuous symbols remain to be constructed.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P02.03",
@@ -535,8 +543,17 @@
         "ContinuousLinearMap.IsFredholm.index_comp",
         "ContinuousLinearMap.IsFredholm.eventually_nhds_index_eq"
       ],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.fredholm_iff_exists_compact_parametrix",
+        "CriticalEmbedding.SignedPencils.P02.index_add_compact",
+        "CriticalEmbedding.SignedPencils.P02.signRestriction_fredholm",
+        "CriticalEmbedding.SignedPencils.P02.signIndex_add_compact",
+        "CriticalEmbedding.SignedPencils.P02.signIndex_comp"
+      ],
+      "continuation_note": "Hilbert-space compact parametrix criterion and actual invariant-sector Fredholm/index operations are proved. Tensor/virtual representation identification is still being continued.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P02.03.b",
@@ -581,8 +598,15 @@
       ],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.trace_involution",
+        "CriticalEmbedding.SignedPencils.P02.virtual_trace_involution_isInt",
+        "CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_fredholmIndexTrace"
+      ],
+      "continuation_note": "The actual kernel/cokernel involution trace is integral, and the stated trace identity implies divisibility. The RP stable-bundle-to-symbol and Koszul index identities are not supplied.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P02.04",
@@ -624,8 +648,14 @@
       ],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.coeff_gap_quotient",
+        "CriticalEmbedding.SignedPencils.P02.gap_row_relation"
+      ],
+      "continuation_note": "The coefficient identity in every commutative ring, including 2-torsion, is proved. Actual small-bundle exterior-power series and their factorization are still required.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P02.04.c",
@@ -638,8 +668,13 @@
       ],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.gapDeterminant_annihilates"
+      ],
+      "continuation_note": "The complete algebraic implication from actual quotient, truncations and zeroth coefficient to the explicit D_j annihilator is proved, including j=0. It is not a producer of the geometric series.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P02.05",
@@ -653,8 +688,13 @@
       ],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "locally_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.gapDeterminant_bounds"
+      ],
+      "continuation_note": "Exact determinant bounds for the actual a_s matrix for j<n, which follows from j<c≤n.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P02.05.a",
@@ -665,8 +705,14 @@
       "dependencies": [],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "locally_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.gapDeterminant_pos",
+        "CriticalEmbedding.SignedPencils.P02.iteratedRows_consecutive_minor_pos"
+      ],
+      "continuation_note": "Strict positivity uses explicit ordered minors under adjacent/cumulative row additions, with no pencil nondegeneracy premise.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P02.05.b",
@@ -677,8 +723,15 @@
       "dependencies": [],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "locally_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.gapCoefficient_le_pow",
+        "CriticalEmbedding.SignedPencils.P02.sum_gapIndex_perm",
+        "CriticalEmbedding.SignedPencils.P02.abs_gapDeterminant_le"
+      ],
+      "continuation_note": "Direct binomial comparison replaces the optional coefficient recurrence route; it proves the same stated uniform bound for the exact coefficients.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P02.06",
@@ -707,8 +760,11 @@
       ],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [],
+      "continuation_note": "Closed finite refinements of actual finite open covers are proved in ClosedGapCover. The real spectral-gap cover itself is a separate input. The closed-set replacement for a triangulation-based refinement is a candidate local refinement, sufficient for the later extension/tensor argument but not a proof of spectral bundles.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P02.06.b",
@@ -723,8 +779,13 @@
       ],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.positive_line_annihilator"
+      ],
+      "continuation_note": "The ring conversion from N z^c=0 to 2^(c-1) N z=0 is proved. Construction, extension and exactness of the actual tensor bundle complex remain open.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P02.06.c",
@@ -738,8 +799,15 @@
       ],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "locally_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.gapAnnihilator_pos",
+        "CriticalEmbedding.SignedPencils.P02.gapAnnihilator_lt_torsionPower",
+        "CriticalEmbedding.SignedPencils.P02.torsionPower_not_dvd_gapAnnihilator"
+      ],
+      "continuation_note": "Actual product of determinants and exact paper real-log/ceil/floor formula; all 1≤c≤n including n=c=1.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P02.07",
@@ -881,8 +949,15 @@
         "C04"
       ],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P03.bilinear_kernel_chart_tangent",
+        "CriticalEmbedding.SignedPencils.P03.finrank_tangent_le",
+        "CriticalEmbedding.SignedPencils.P03.finrank_projective_tangent_le"
+      ],
+      "continuation_note": "Actual differentiable kernel sections imply tangent annihilation; rank-nullity gives the affine bound and the true radial quotient gives t+J. Smooth algebraic strata, pivot sections and the radical-incidence dimension theorem still need assembly.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P03.02.c",
@@ -1024,8 +1099,13 @@
       "dependencies": [],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "locally_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P04.exists_lowRank_alternating_combination"
+      ],
+      "continuation_note": "From no independent three-row evaluation, a nonzero coefficient vector gives an alternating combination of finite-dimensional range and rank at most two. The resulting form is allowed to vanish, as required by the pencil incidence.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P04.02.b",
@@ -1089,8 +1169,14 @@
       ],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P04.compatibilityChart_expansion",
+        "CriticalEmbedding.SignedPencils.P04.compatibility_simple_root"
+      ],
+      "continuation_note": "Actual three-row open-set election, positive-plane directions, Hermitian crossing and simple compatibility-root calculations are checked. Their realization on the final elected marked pencil remains an upstream obligation.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P04.03.b",
@@ -1105,8 +1191,11 @@
       ],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [],
+      "continuation_note": "CompatibilityContinuation proves smooth local continuation and uniqueness for the actual two contraction tables. Producing those tables on a genuine Schur opening, with all physical floors, remains required.",
+      "evidence_manifest": "continuation-batch-1.json"
     },
     {
       "id": "P04.03.c",
@@ -1635,5 +1724,13 @@
     "E01": [
       "P02.07"
     ]
+  },
+  "continuation": {
+    "date": "2026-12-05",
+    "base_main": "a862fc21c96dc7041e485a5c4f620df6d0a19391",
+    "batch_manifest": "continuation-batch-1.json",
+    "public_theorem_count": 86,
+    "integration_status": "independent owned-path proofs; public DAG and interfaces remain unfrozen",
+    "main_theorem_proved": false
   }
 }

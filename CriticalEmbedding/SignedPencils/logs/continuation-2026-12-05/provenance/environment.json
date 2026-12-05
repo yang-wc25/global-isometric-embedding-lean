@@ -1,0 +1,17 @@
+{
+  "lean_version": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "official_archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+  "pins": {
+    "mathlib": {
+      "sha": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "license_sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "globalEmbedding": {
+      "sha": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "license_sha256": null
+    }
+  },
+  "future_build_lock": "/workspace/shared/critical-lean-build.lock",
+  "coordination_issue_comment": 7441151464
+}

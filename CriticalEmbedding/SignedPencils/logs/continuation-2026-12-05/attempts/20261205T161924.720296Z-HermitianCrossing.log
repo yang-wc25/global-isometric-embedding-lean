@@ -1,0 +1,20 @@
+UTC: 20261205T161924.720296Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean
+SHA256: 053397f05442204b75ee2f9273c783cf372ddc815559d0a373b0f4a51c811d9b
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/HermitianCrossing.olean CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean
+
+CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:68:55: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:68:55: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'CriticalEmbedding.SignedPencils.P04.exists_positive_crossing_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.crossingDeterminant_transverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.145

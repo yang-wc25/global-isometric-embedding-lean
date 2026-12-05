@@ -1,0 +1,10 @@
+COMMAND: lake exe cache get Mathlib.Analysis.Normed.Operator.Fredholm.Basic Mathlib.Analysis.Normed.Operator.Fredholm.Open Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative Mathlib.Analysis.Calculus.ImplicitContDiff
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 5 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/5 = 20%, 3 KB/s][KDownloaded: 4 file(s) [attempted 4/5 = 80%, 7 KB/s][KDownloaded: 5 file(s) [attempted 5/5 = 100%, 7 KB/s][K
+Still decompressing downloaded files...
+Decompressed 5 file(s)
+Already decompressed 2476 file(s)
+
+EXIT_STATUS=0

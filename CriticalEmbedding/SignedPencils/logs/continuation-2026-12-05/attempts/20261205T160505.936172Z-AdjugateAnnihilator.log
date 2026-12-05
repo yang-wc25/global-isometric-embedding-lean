@@ -1,0 +1,14 @@
+UTC: 20261205T160505.936172Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/AdjugateAnnihilator.lean
+SHA256: c379bd20f99972d87ad8e89ff0377c75d218351939854c265ca40dd7092ffc3c
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/AdjugateAnnihilator.olean CriticalEmbedding/SignedPencils/P02/AdjugateAnnihilator.lean
+
+'CriticalEmbedding.SignedPencils.P02.det_mul_eq_zero_of_mulVec_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.det_annihilates_of_row_relations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.854

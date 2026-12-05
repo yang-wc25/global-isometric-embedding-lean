@@ -1,0 +1,5 @@
+Downloading official Lean 4.35.0 release archive; exact expected SHA256 7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d
+Downloaded bytes=594481375 SHA256=7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d
+Extracting verified release archive.
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+EXIT_STATUS=0; verified archive removed after extraction.

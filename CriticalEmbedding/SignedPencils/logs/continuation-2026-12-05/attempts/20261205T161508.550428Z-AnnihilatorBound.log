@@ -1,0 +1,21 @@
+UTC: 20261205T161508.550428Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.lean
+SHA256: 511144a4e7ca80e820ed8d0cf44f151004ba8671f1a5fe1e33198d654a403e1a
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.olean CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.lean
+
+CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.lean:32:37: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'CriticalEmbedding.SignedPencils.P02.gapAnnihilator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gapAnnihilator_lt_torsionPower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.torsionPower_not_dvd_gapAnnihilator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=6.086

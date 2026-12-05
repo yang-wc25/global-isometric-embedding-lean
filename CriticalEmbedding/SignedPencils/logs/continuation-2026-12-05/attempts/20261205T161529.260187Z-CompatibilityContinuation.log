@@ -1,0 +1,77 @@
+UTC: 20261205T161529.260187Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean
+SHA256: e39963e7e460cc485c8bc11e4f513684c21b2f463a14787bc5563f37cf410eca
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.olean CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean
+
+CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:35:4: error: Type mismatch: After simplification, term
+  ContinuousLinearMap.hasFDerivAt (d • ContinuousLinearMap.id ℝ ℂ)
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.addCommGroup NormedSpace.complexToReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ Complex.addCommGroup NormedSpace.complexToReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (d • id) (d • ContinuousLinearMap.id ℝ ℂ) 0
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    NormedSpace.complexToReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ
+    Complex.instNormedAddCommGroup.toAddCommGroup NormedSpace.complexToReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => ↑d * x) (d • ContinuousLinearMap.id ℝ ℂ) 0
+CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:45:4: error: Type mismatch: After simplification, term
+  hw
+ has type
+  Iff (rootEquation w = 0) (hC.implicitFunction ⋯ hInv w.1 = w.2)
+but is expected to have type
+  Iff (w.1.1 + w.1.2 • w.2 + Complex.conjCLE w.1.1 * w.2 ^ 2 = 0) (g w.1 = w.2)
+CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:60:4: error: `fun_prop` was unable to prove `ContDiffAt ℝ ∞
+  (fun x =>
+    (↑(P x 0 0) * (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).1 *
+                (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).1 +
+              ↑(P x 0 1) * (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).1 *
+                (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).2 +
+            ↑(P x 1 0) * (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).2 *
+              (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).1 +
+          ↑(P x 1 1) * (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).2 *
+            (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).2 -
+        (↑(Q x 0 0) * (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).1 *
+                (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).1 +
+              ↑(Q x 0 1) * (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).1 *
+                (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).2 +
+            ↑(Q x 1 0) * (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).2 *
+              (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).1 +
+          ↑(Q x 1 1) * (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).2 *
+            (CriticalEmbedding.SignedPencils.P04.rootChart✝ 0).2),
+      -4 *
+        ((↑(P x 0 0) * CriticalEmbedding.SignedPencils.P04.b✝.1 * CriticalEmbedding.SignedPencils.P04.bbar✝.1 +
+                    ↑(P x 0 1) * CriticalEmbedding.SignedPencils.P04.b✝.1 *
+                      CriticalEmbedding.SignedPencils.P04.bbar✝.2 +
+                  ↑(P x 1 0) * CriticalEmbedding.SignedPencils.P04.b✝.2 * CriticalEmbedding.SignedPencils.P04.bbar✝.1 +
+                ↑(P x 1 1) * CriticalEmbedding.SignedPencils.P04.b✝.2 * CriticalEmbedding.SignedPencils.P04.bbar✝.2 -
+              (starRingEnd ℂ)
+                (↑(Q x 0 0) * CriticalEmbedding.SignedPencils.P04.b✝.1 * CriticalEmbedding.SignedPencils.P04.bbar✝.1 +
+                      ↑(Q x 0 1) * CriticalEmbedding.SignedPencils.P04.b✝.1 *
+                        CriticalEmbedding.SignedPencils.P04.bbar✝.2 +
+                    ↑(Q x 1 0) * CriticalEmbedding.SignedPencils.P04.b✝.2 *
+                      CriticalEmbedding.SignedPencils.P04.bbar✝.1 +
+                  ↑(Q x 1 1) * CriticalEmbedding.SignedPencils.P04.b✝.2 *
+                    CriticalEmbedding.SignedPencils.P04.bbar✝.2)) /
+            (2 * Complex.I)).im))
+  x₀`
+
+Issues:
+  No theorems found for `Complex.ofReal` in order to prove `ContDiffAt ℝ ∞ (fun x0 => ↑x0) (P x₀ 0 0)`
+  No theorems found for `Complex.ofReal` in order to prove `ContDiffAt ℝ ∞ (fun x => ↑(P x 0 0)) x₀`
+CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:69:4: error: Type mismatch
+  ContinuousAt.prodMk (ContinuousAt.comp ?m.3477 continuousAt_fst) continuousAt_snd
+has type
+  ContinuousAt (fun x => ((?m.3476 ∘ Prod.fst) x, x.2)) ?m.3496
+but is expected to have type
+  ContinuousAt (fun w => (p w.1, w.2)) (x₀, 0)
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_root_coefficients' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_compatibility_root' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=7.063

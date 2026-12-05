@@ -1,0 +1,35 @@
+UTC: 20261205T160722.081699Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean
+SHA256: 8d19df50a88590b0cff753a12dc1c0a33cac50f06bdeff1bb1201c1d3f997c58
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.olean CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean
+
+CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean:30:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'instDivInvMonoid', which is 'noncomputable'
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean:49:2: error: unsolved goals
+case a
+u v : ℂ
+⊢ u.re * 2 - v.re * 2 = (↑u.re * (1 / 2) + ↑v.re * (-1 / 2)).re * 4
+CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean:77:4: error: mod_cast has type
+  ¬↑(Int.negSucc 3) * (hermitianOffDiagonal P Q).im = 0
+but is expected to have type
+  ¬d = 0
+CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean:84:44: error(lean.invalidField): Invalid field `mul_const`: The environment does not contain `HasFDerivAtFilter.mul_const`, so it is not possible to project the field `mul_const` from an expression
+  hasDerivAt_id 0
+of type
+  HasFDerivAtFilter id (ContinuousLinearMap.toSpanSingleton ℂ 1) (nhds 0 ×ˢ pure 0)
+'CriticalEmbedding.SignedPencils.P04.compatibilityChart_expansion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.compatibility_simple_root' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=5.178

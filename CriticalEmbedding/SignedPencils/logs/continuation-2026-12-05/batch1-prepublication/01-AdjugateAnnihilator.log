@@ -1,0 +1,12 @@
+UTC: 2026-12-05T16:22:42.922211+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/AdjugateAnnihilator.lean
+
+'CriticalEmbedding.SignedPencils.P02.det_mul_eq_zero_of_mulVec_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.det_annihilates_of_row_relations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.99

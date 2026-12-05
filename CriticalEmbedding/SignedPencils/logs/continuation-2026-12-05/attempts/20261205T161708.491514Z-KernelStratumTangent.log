@@ -1,0 +1,23 @@
+UTC: 20261205T161708.491514Z
+SOURCE: CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean
+SHA256: abdb498d4c959ee0fc75805ab4e0458950cbf4790daf191361d065d0c1e4fb7e
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.olean CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean
+
+CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean:43:5: error: typeclass instance problem is stuck
+  Module ?m.138 𝕜
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Module` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+'CriticalEmbedding.SignedPencils.P03.bilinear_kernel_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.bilinear_kernel_chart_tangent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.finrank_tangent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.finrank_projective_tangent_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.797

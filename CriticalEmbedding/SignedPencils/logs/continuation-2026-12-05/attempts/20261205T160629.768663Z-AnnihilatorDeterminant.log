@@ -1,0 +1,31 @@
+UTC: 20261205T160629.768663Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/AnnihilatorDeterminant.lean
+SHA256: ec05241cc5185ae472a7818ae3c507062f388a2fa366127854e6d3327e8cccb5
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/AnnihilatorDeterminant.olean CriticalEmbedding/SignedPencils/P02/AnnihilatorDeterminant.lean
+
+CriticalEmbedding/SignedPencils/P02/AnnihilatorDeterminant.lean:37:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ i, ?f ↑i
+in the target expression
+  ∑ x, ↑(gapCoefficient n (j + 1 + ↑i - ↑x)) * (ell - 1) * (coeff ↑x) smallKernel = 0
+
+R : Type u_1
+inst✝ : CommRing R
+ell : R
+h : ell ^ 2 = 1
+n j : ℕ
+smallKernel smallCokernel : R⟦X⟧
+hfactor : smallCokernel = smallKernel * lineRatio ell ^ n
+hker : ∀ (q : ℕ), j < q → (coeff q) smallKernel = 0
+hcoker : ∀ (q : ℕ), j < q → (coeff q) smallCokernel = 0
+hzero : (coeff 0) smallKernel = 1
+A : Matrix (Fin (j + 1)) (Fin (j + 1)) R := (gapMatrix n j).map fun z => ↑z
+v : Fin (j + 1) → R := fun q => (coeff ↑q) smallKernel
+i : Fin (j + 1)
+⊢ ∑ x, ↑(gapCoefficient n (j + 1 + ↑i - ↑x)) * (ell - 1) * (coeff ↑x) smallKernel = 0
+'CriticalEmbedding.SignedPencils.P02.gapDeterminant_annihilates' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.828

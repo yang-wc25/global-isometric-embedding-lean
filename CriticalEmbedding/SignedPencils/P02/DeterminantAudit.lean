@@ -1,0 +1,8 @@
+import CriticalEmbedding.SignedPencils.P02.DeterminantPositivity
+
+#print axioms CriticalEmbedding.SignedPencils.P02.gapCoefficient_le_pow
+#print axioms CriticalEmbedding.SignedPencils.P02.sum_gapIndex_perm
+#print axioms CriticalEmbedding.SignedPencils.P02.abs_gapDeterminant_le
+#print axioms CriticalEmbedding.SignedPencils.P02.iteratedRows_consecutive_minor_pos
+#print axioms CriticalEmbedding.SignedPencils.P02.gapDeterminant_pos
+#print axioms CriticalEmbedding.SignedPencils.P02.gapDeterminant_bounds

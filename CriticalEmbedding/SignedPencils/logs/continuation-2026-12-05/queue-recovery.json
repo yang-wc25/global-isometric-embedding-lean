@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-05T16:13:08.679061+00:00",
+  "old_lock": "bootstrap/lean.lock",
+  "observation": "flock remained held after all registered waiting and active tool sessions acknowledged exit status 130; commands have isolated process namespaces and the old owner could not be inspected",
+  "terminated_sessions": [
+    45499,
+    99904,
+    49371,
+    37010,
+    61741,
+    29041
+  ],
+  "accepted_result_from_interrupted_binary_compatibility": false,
+  "new_runner": "bootstrap/run_lean.py",
+  "new_lock": "bootstrap/lean-v2.lock",
+  "timeout_seconds": 60,
+  "timeout_action": "terminate the full spawned process group, record nonzero exit, and release lock",
+  "followup": "All accepted sources will be recompiled and inspected; interrupted attempts are not counted as proofs."
+}

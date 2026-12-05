@@ -1,0 +1,101 @@
+UTC: 20261205T160447.365698Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean
+SHA256: af3bc421b81a453305088168ff34d219ff200155fd96cd529d9a8d10947a3f9f
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.olean CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean
+
+CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:33:76: error(lean.invalidField): Invalid field `and`: The environment does not contain `Exists.and`, so it is not possible to project the field `and` from an expression
+  self_mem_nhdsWithin
+of type
+  ∃ a ∈ 𝓝 0, ∃ b ∈ 𝓟 (Set.Ioi 0), Set.Ioi 0 = a ∩ b
+CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:33:9: error: Tactic `rcases` failed: `x✝ : ?m.290` is not an inductive datatype
+CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:53:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (A + t • H) b
+in the target expression
+  ↑(A + t • H) x + (s / t) • ↑(A + t • H) b = ↑(F + t • G) (x, s)
+
+D : Type u_1
+Y : Type u_2
+inst✝⁴ : NormedAddCommGroup D
+inst✝³ : NormedSpace ℝ D
+inst✝² : FiniteDimensional ℝ D
+inst✝¹ : NormedAddCommGroup Y
+inst✝ : NormedSpace ℝ Y
+A H : D →L[ℝ] Y
+hr : ∀ (t : ℝ), 0 < t → Module.finrank ℝ ↥(↑(A + t • H)).range ≤ Module.finrank ℝ ↥(↑A).range
+b : D
+hb : A b = 0
+col : ℝ →L[ℝ] Y := (ContinuousLinearMap.id ℝ ℝ).smulRight (H b)
+F : D × ℝ →L[ℝ] Y := A.coprod col
+G : D × ℝ →L[ℝ] Y := H.coprod 0
+t : ℝ
+ht : 0 < t
+x : D
+s : ℝ
+hbt : (A + t • H) b = t • H b
+⊢ ↑(A + t • H) x + (s / t) • ↑(A + t • H) b = ↑(F + t • G) (x, s)
+CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:93:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:99:2: error: Type mismatch: After simplification, term
+  hmax (x₀ + t • x)
+ has type
+  Module.finrank ℝ ↥(↑(B (x₀ + t • x))).range ≤ Module.finrank ℝ ↥(↑(B x₀)).range
+but is expected to have type
+  Module.finrank ℝ ↥(↑(B x₀ + t • B x)).range ≤ Module.finrank ℝ ↥(↑(B x₀)).range
+CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:109:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:114:8: warning: declaration uses `sorry`
+CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:125:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:130:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (B x) c
+in the target expression
+  ↑(B x) c ∈ Submodule.span ℝ (Set.range fun i => (A i) x)
+
+Y : Type u_2
+inst✝³ : NormedAddCommGroup Y
+inst✝² : NormedSpace ℝ Y
+X : Type u_3
+inst✝¹ : AddCommGroup X
+inst✝ : Module ℝ X
+A : Fin 3 → X →ₗ[ℝ] Y
+h : ∀ (x : X), Module.finrank ℝ ↥(Submodule.span ℝ (Set.range fun i => (A i) x)) ≤ 2
+B : X →ₗ[ℝ] (Fin 3 → ℝ) →L[ℝ] Y := combinationEvaluation A
+x : X
+this : FiniteDimensional ℝ ↥(Submodule.span ℝ (Set.range fun i => (A i) x))
+c : Fin 3 → ℝ
+⊢ ↑(B x) c ∈ Submodule.span ℝ (Set.range fun i => (A i) x)
+CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:153:15: error(lean.unknownIdentifier): Unknown identifier `linearIndependent_iff_card_le_finrank_span.mpr`
+CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:154:4: error: No goals to be solved
+'CriticalEmbedding.SignedPencils.P04.exists_lowRank_alternating_combination' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_rank_le_two_combination' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.image_of_kernel_at_maxRank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_lowRank_combination' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=5.95

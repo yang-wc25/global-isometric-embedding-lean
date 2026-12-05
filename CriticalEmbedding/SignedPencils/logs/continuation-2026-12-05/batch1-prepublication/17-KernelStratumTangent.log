@@ -1,0 +1,14 @@
+UTC: 2026-12-05T16:23:48.603805+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean
+
+'CriticalEmbedding.SignedPencils.P03.bilinear_kernel_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.bilinear_kernel_chart_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.finrank_tangent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P03.finrank_projective_tangent_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.893

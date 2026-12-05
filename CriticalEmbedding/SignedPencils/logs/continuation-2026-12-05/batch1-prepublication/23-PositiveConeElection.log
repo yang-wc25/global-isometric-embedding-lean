@@ -1,0 +1,12 @@
+UTC: 2026-12-05T16:24:13.547145+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean
+
+'CriticalEmbedding.SignedPencils.P04.exists_independent_positive_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_independent_evaluation_in_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.986

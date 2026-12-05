@@ -1,0 +1,62 @@
+UTC: 20261205T161529.685962Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean
+SHA256: 205a4169c476123665f125e7bdd37a939e45d31dbe2cf096be7ecde1ea45a5bd
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/PositiveConeElection.olean CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean
+
+CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean:36:58: error: unsolved goals
+X : Type u_1
+inst✝¹ : NormedAddCommGroup X
+inst✝ : NormedSpace ℝ X
+A : Fin 3 → X →ₗ[ℝ] X →ₗ[ℝ] ℝ
+U : Set X
+hopen : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U
+g : X
+hg : LinearIndependent ℝ fun i => (A i) g
+x₀ : X
+hx₀ : x₀ ∈ U
+v : Fin 3 → X
+hv : ∀ (j : Fin 3), ((A j) g) (v j) = 1
+hsep : ∀ (j i : Fin 3), i ≠ j → ((A i) g) (v j) = 0
+line : ℝ → X := fun t => x₀ + t • (g - x₀)
+M : X → Matrix (Fin 3) (Fin 3) ℝ := fun x i j => ((A i) x) (v j)
+hMg : M g = 1
+T : Matrix (Fin 3) (Fin 3) ℝ[X] := fun i j => C (M x₀ i j) + Polynomial.X * C (M (g - x₀) i j)
+t : ℝ
+i j : Fin 3
+⊢ (evalRingHom t).mapMatrix
+      (fun i j => C (((A i) x₀) (v j)) + Polynomial.X * (C (((A i) g) (v j)) - C (((A i) x₀) (v j)))) i j =
+    ((A i) x₀) (v j) + t * (((A i) g) (v j) - ((A i) x₀) (v j))
+CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean:47:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [Polynomial.eval_zero, zero_ne_one] at hone
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean:41:19: warning: This simp argument is unused:
+  Matrix.map_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [T, M, line]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean:65:41: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (X →L[ℝ] ℝ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean:67:61: error: unsolved goals
+X : Type u_1
+inst✝¹ : NormedAddCommGroup X
+inst✝ : NormedSpace ℝ X
+A : Fin 3 → X →ₗ[ℝ] X →ₗ[ℝ] ℝ
+S : sorry
+hgood : ∃ g, LinearIndependent ℝ fun i => (A i) g
+hpos : ∃ x, 0 < sorry
+⊢ ∃ x, 0 < sorry ∧ LinearIndependent ℝ fun i => (A i) x
+CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean:71:14: error(lean.unknownIdentifier): Unknown constant `exists_independent_positive_evaluation`
+'CriticalEmbedding.SignedPencils.P04.exists_independent_evaluation_in_open' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=8.868

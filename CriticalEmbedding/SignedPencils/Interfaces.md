@@ -95,3 +95,8 @@ On compactly smaller patches, for *all* unit real quadratics there must be a fin
 The exact pointwise proof for TeX 1923 compiled with Lean 4.35.0, `-j1`, and the pinned Mathlib, exit 0. It uses the actual right kernel and the surjectivity of `C`; `Module.addCommMonoidToAddCommGroup 𝕜` derives the additive-group structure of the held module. The proof introduces no additional mathematical assumption. The axiom audit gives only `propext`, `Classical.choice`, and `Quot.sound`. See [exact sources](CHECKED_LEAVES.md) and [actual successful output](logs/weak-reading-success.log). This does not prove the subsequent dimension estimate or signed group induction.
 
 The subsequent standalone extension proves the linear and finite-dimensional annihilator interfaces stated above. Its four additional audited declarations again use only the standard three axioms. Neither the field, ambient `X` nor ambient `E` is assumed finite dimensional. Only the earlier-reading subspace is finite dimensional, obtained in the intended application by finite span. See [first successful build](logs/weak-reading-linear.log) and [independent successful build](logs/weak-reading-linear-independent.log).
+
+
+## Continuing checked interfaces (2026-12-05)
+
+Exact implemented declarations and signatures live in `P02/`, `P03/`, and `P04/` and are enumerated by `continuation-batch-1.json`. The scope and still-required geometric producers are stated in `CONTINUATION.md`; exact import edges are in `continuation-import-edges.json`. These are owned-path independent proof interfaces, not new hypotheses on the public theorem. Main entry, root Lake and root DAG remain unchanged.

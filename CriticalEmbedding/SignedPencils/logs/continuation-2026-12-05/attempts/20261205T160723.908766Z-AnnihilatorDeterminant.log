@@ -1,0 +1,11 @@
+UTC: 20261205T160723.908766Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/AnnihilatorDeterminant.lean
+SHA256: 24f8454d5570fb371de38a30bbb0ba1070f18b93da90f66800eacb4dc3f81659
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/AnnihilatorDeterminant.olean CriticalEmbedding/SignedPencils/P02/AnnihilatorDeterminant.lean
+
+'CriticalEmbedding.SignedPencils.P02.gapDeterminant_annihilates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.141

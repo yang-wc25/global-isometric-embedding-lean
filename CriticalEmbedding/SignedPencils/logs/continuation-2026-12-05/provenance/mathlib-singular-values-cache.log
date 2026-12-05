@@ -1,0 +1,10 @@
+COMMAND: lake exe cache get Mathlib.Analysis.InnerProductSpace.SingularValues Mathlib.Topology.Algebra.Module.FiniteDimension
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 3 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/3 = 33%, 6 KB/s][KDownloaded: 2 file(s) [attempted 2/3 = 66%, 8 KB/s][KDownloaded: 3 file(s) [attempted 3/3 = 100%, 8 KB/s][K
+Still decompressing downloaded files...
+Decompressed 3 file(s)
+Already decompressed 2737 file(s)
+
+EXIT_STATUS=0

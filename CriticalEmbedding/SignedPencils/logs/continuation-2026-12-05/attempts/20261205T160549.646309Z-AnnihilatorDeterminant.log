@@ -1,0 +1,18 @@
+UTC: 20261205T160549.646309Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/AnnihilatorDeterminant.lean
+SHA256: 00979801f91e35039e33e86ce18673f15825565d809598384849b8b74e3c16a2
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/AnnihilatorDeterminant.olean CriticalEmbedding/SignedPencils/P02/AnnihilatorDeterminant.lean
+
+CriticalEmbedding/SignedPencils/P02/AnnihilatorDeterminant.lean:36:4: error: Type mismatch: After simplification, term
+  gap_row_relation ell h n j (↑i) smallKernel smallCokernel hfactor hker hcoker
+ has type
+  ∑ q ∈ Finset.range (j + 1), ↑(gapCoefficient n (j + 1 + ↑i - q)) * (ell - 1) * (coeff q) smallKernel = 0
+but is expected to have type
+  ∑ x, ↑(gapCoefficient n (j + 1 + ↑i - ↑x)) * (ell - 1) * (coeff ↑x) smallKernel = 0
+'CriticalEmbedding.SignedPencils.P02.gapDeterminant_annihilates' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.239

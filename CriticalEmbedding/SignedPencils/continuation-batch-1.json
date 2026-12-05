@@ -1,0 +1,215 @@
+{
+  "base_main": "a862fc21c96dc7041e485a5c4f620df6d0a19391",
+  "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "public_dag_frozen": false,
+  "files": [
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/AdjugateAnnihilator.lean",
+      "sha256": "c379bd20f99972d87ad8e89ff0377c75d218351939854c265ca40dd7092ffc3c",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T160505.936172Z-AdjugateAnnihilator.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/Algebra.lean",
+      "sha256": "97bdf8aa98245372ded23465c2d76fe1593aa8e9cd451330d70bc1225d322c04",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T160459.975616Z-Algebra.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean",
+      "sha256": "51d9ddd93eb69287dfca87fe44445a5a3dd44b810709141576a8c905055a7156",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T160703.278075Z-AlgebraInvolutionTrace.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.lean",
+      "sha256": "ac10256d23a96747e1cfca5122f61a4e7d1dec4154d7350749a0743ffca2c599",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T161536.287868Z-AnnihilatorBound.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/AnnihilatorDeterminant.lean",
+      "sha256": "24f8454d5570fb371de38a30bbb0ba1070f18b93da90f66800eacb4dc3f81659",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T160723.908766Z-AnnihilatorDeterminant.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ClosedGapCover.lean",
+      "sha256": "9fbc949dc8cbb67a4ac34c9b020f918edd589020b4c15b28c0b27ea5407afc55",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T161808.362856Z-ClosedGapCover.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean",
+      "sha256": "0b81aba27feac6fe30310634676b655f85e07451009d3f9869b32a43ea98cfa6",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T161811.505155Z-CompactCommutators.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/DeterminantAudit.lean",
+      "sha256": "f54cc8715f8727806e7ed288719c6e8ac93acc8be5c94db71c47aa6578c591f8",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T160707.548512Z-DeterminantAudit.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/DeterminantBounds.lean",
+      "sha256": "3f542180c7c5f841956d1f93b7db25336db25735bbab077b66613077ac0307d6",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T160506.370683Z-DeterminantBounds.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/DeterminantMinorSteps.lean",
+      "sha256": "d1d4235225da2ae2114f1bf324cdc5ba575f846f9b31d8260fa5f374897d71d5",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T160524.578132Z-DeterminantMinorSteps.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/DeterminantPositiveRows.lean",
+      "sha256": "b0f53f00830c8669297399c362d32570ca02fa2f2c079b62d2b0425b87e9519b",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T160550.209115Z-DeterminantPositiveRows.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/DeterminantPositivity.lean",
+      "sha256": "81476e9e40f1d1338e620ef652f103c4991a92f8e0afe35d96388a19562380ee",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T160628.727915Z-DeterminantPositivity.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean",
+      "sha256": "e52a721a93b97c34017bfd6e507b6413c1adbb7a1737f8ec64c89c46dca7edad",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T161624.786330Z-FredholmInvolution.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean",
+      "sha256": "0483e344c7961896edeb7afff856fd4daa87ec8d0dc92459cdd6a602d5490d6b",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T161537.845668Z-FredholmParametrix.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean",
+      "sha256": "71cb6271a5a5a883dba567187c8208bdc5be1df952cd59ef342b299381de71d6",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T161855.594016Z-FredholmSignSectors.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/GapCoefficient.lean",
+      "sha256": "5a3155807e45afdbed977d7a4ee34f9b0412d4de414aaf6f48d7515998446167",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T160430.077986Z-GapCoefficient.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean",
+      "sha256": "4106f0e4f5288585156badd9f2358faaf3adaad219ffec17734d1c33c1c9f4af",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T161812.702185Z-KernelStratumTangent.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean",
+      "sha256": "1d5851e1b8dfa870f1b25fa67de83ab88e6bd91c83ae981df3c7097e4ab155ba",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T161333.682250Z-BinaryCompatibility.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean",
+      "sha256": "dd7d8e1e29f2dea6667db3f561a400c22e2c3417dd02a523facb050b5f64787a",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T161638.959236Z-CompatibilityContinuation.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean",
+      "sha256": "053397f05442204b75ee2f9273c783cf372ddc815559d0a373b0f4a51c811d9b",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T161924.720296Z-HermitianCrossing.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean",
+      "sha256": "5461f690e201879864ed61c8d313f8b7f390f71bab2f4cd7f3c3c626169e57b0",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T160554.720826Z-MaximalRankExtraction.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean",
+      "sha256": "14d12e5093c7223f04f6f17898c62398d1117742f05fdbf761bd4bf1940e1363",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T160539.444840Z-PolarizationDirections.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean",
+      "sha256": "35d0fb358074d202579ed7885f80f1650031d5b84917f11e23d3009b078546bb",
+      "prior_log": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T161708.817658Z-PositiveConeElection.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean",
+      "sha256": "865792275de4469df41f1b352a7d7c89c4c3c665b7f128b11fe5997fe70a3557",
+      "prior_log": null
+    }
+  ],
+  "public_theorems": [
+    "CriticalEmbedding.SignedPencils.P02.CompactCommutes.add_right",
+    "CriticalEmbedding.SignedPencils.P02.CompactCommutes.mul_right",
+    "CriticalEmbedding.SignedPencils.P02.CompactCommutes.pow_right",
+    "CriticalEmbedding.SignedPencils.P02.CompactCommutes.smul_right",
+    "CriticalEmbedding.SignedPencils.P02.CompactCommutes.symm",
+    "CriticalEmbedding.SignedPencils.P02.abs_gapDeterminant_le",
+    "CriticalEmbedding.SignedPencils.P02.coeff_gap_quotient",
+    "CriticalEmbedding.SignedPencils.P02.coeff_lineRatio_pow",
+    "CriticalEmbedding.SignedPencils.P02.coeff_negative_lineRatio_pow",
+    "CriticalEmbedding.SignedPencils.P02.coeff_zero_lineRatio_pow",
+    "CriticalEmbedding.SignedPencils.P02.cokernelAction_sq",
+    "CriticalEmbedding.SignedPencils.P02.compactClosedCover",
+    "CriticalEmbedding.SignedPencils.P02.compactCommutes_finset_sum_right",
+    "CriticalEmbedding.SignedPencils.P02.compactCommutes_list_prod_right",
+    "CriticalEmbedding.SignedPencils.P02.compactCommutes_of_tendsto",
+    "CriticalEmbedding.SignedPencils.P02.compactCommutes_one",
+    "CriticalEmbedding.SignedPencils.P02.compactCommutes_zero",
+    "CriticalEmbedding.SignedPencils.P02.compact_multiplicative_defect_of_tendsto",
+    "CriticalEmbedding.SignedPencils.P02.compact_of_finiteRank",
+    "CriticalEmbedding.SignedPencils.P02.compact_restrict",
+    "CriticalEmbedding.SignedPencils.P02.consecutiveRows_strictMono",
+    "CriticalEmbedding.SignedPencils.P02.cumulativeRows_preserves_nonneg",
+    "CriticalEmbedding.SignedPencils.P02.det_annihilates_of_row_relations",
+    "CriticalEmbedding.SignedPencils.P02.det_mul_eq_zero_of_mulVec_eq_zero",
+    "CriticalEmbedding.SignedPencils.P02.exists_finiteRank_approximation",
+    "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_isInt",
+    "CriticalEmbedding.SignedPencils.P02.fredholm_add_compact",
+    "CriticalEmbedding.SignedPencils.P02.fredholm_iff_exists_compact_parametrix",
+    "CriticalEmbedding.SignedPencils.P02.fredholm_of_compact_parametrix",
+    "CriticalEmbedding.SignedPencils.P02.fredholm_restrict_of_compact_parametrix",
+    "CriticalEmbedding.SignedPencils.P02.gapAnnihilator_le",
+    "CriticalEmbedding.SignedPencils.P02.gapAnnihilator_lt_torsionPower",
+    "CriticalEmbedding.SignedPencils.P02.gapAnnihilator_pos",
+    "CriticalEmbedding.SignedPencils.P02.gapCoefficient_le_pow",
+    "CriticalEmbedding.SignedPencils.P02.gapCoefficient_one",
+    "CriticalEmbedding.SignedPencils.P02.gapCoefficient_zero",
+    "CriticalEmbedding.SignedPencils.P02.gapDeterminant_annihilates",
+    "CriticalEmbedding.SignedPencils.P02.gapDeterminant_bounds",
+    "CriticalEmbedding.SignedPencils.P02.gapDeterminant_pos",
+    "CriticalEmbedding.SignedPencils.P02.gapDeterminant_zero",
+    "CriticalEmbedding.SignedPencils.P02.gap_row_relation",
+    "CriticalEmbedding.SignedPencils.P02.index_add_compact",
+    "CriticalEmbedding.SignedPencils.P02.isIdempotent_involutionPositiveProjector",
+    "CriticalEmbedding.SignedPencils.P02.iteratedRows_consecutive_minor_pos",
+    "CriticalEmbedding.SignedPencils.P02.iteratedRows_minor_nonneg",
+    "CriticalEmbedding.SignedPencils.P02.kernelAction_sq",
+    "CriticalEmbedding.SignedPencils.P02.lineRatio_eq_mul_invOfUnit",
+    "CriticalEmbedding.SignedPencils.P02.lineRatio_mul_denominator",
+    "CriticalEmbedding.SignedPencils.P02.lineRatio_pow_mul_denominator",
+    "CriticalEmbedding.SignedPencils.P02.mem_signSector",
+    "CriticalEmbedding.SignedPencils.P02.positive_line_annihilator",
+    "CriticalEmbedding.SignedPencils.P02.reducedLine_pow_succ",
+    "CriticalEmbedding.SignedPencils.P02.rowMinor_le_adjacentRows",
+    "CriticalEmbedding.SignedPencils.P02.rowMinor_le_cumulativeRows",
+    "CriticalEmbedding.SignedPencils.P02.rowMinor_le_det_rowSums",
+    "CriticalEmbedding.SignedPencils.P02.rowMinor_nonneg_of_monotone",
+    "CriticalEmbedding.SignedPencils.P02.signIndex_add_compact",
+    "CriticalEmbedding.SignedPencils.P02.signIndex_comp",
+    "CriticalEmbedding.SignedPencils.P02.signRestriction_fredholm",
+    "CriticalEmbedding.SignedPencils.P02.signSector_closed",
+    "CriticalEmbedding.SignedPencils.P02.sum_gapIndex_perm",
+    "CriticalEmbedding.SignedPencils.P02.torsionPower_not_dvd_gapAnnihilator",
+    "CriticalEmbedding.SignedPencils.P02.trace_involution",
+    "CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_fredholmIndexTrace",
+    "CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_virtual_trace",
+    "CriticalEmbedding.SignedPencils.P02.virtual_trace_involution_isInt",
+    "CriticalEmbedding.SignedPencils.P03.bilinear_kernel_chart_tangent",
+    "CriticalEmbedding.SignedPencils.P03.bilinear_kernel_tangent",
+    "CriticalEmbedding.SignedPencils.P03.finrank_projective_tangent_le",
+    "CriticalEmbedding.SignedPencils.P03.finrank_tangent_le",
+    "CriticalEmbedding.SignedPencils.P04.combinationEvaluation_apply",
+    "CriticalEmbedding.SignedPencils.P04.compatibilityChart_expansion",
+    "CriticalEmbedding.SignedPencils.P04.compatibility_simple_root",
+    "CriticalEmbedding.SignedPencils.P04.crossingDeterminant_transverse",
+    "CriticalEmbedding.SignedPencils.P04.exists_common_null_direction",
+    "CriticalEmbedding.SignedPencils.P04.exists_independent_evaluation_in_open",
+    "CriticalEmbedding.SignedPencils.P04.exists_independent_positive_evaluation",
+    "CriticalEmbedding.SignedPencils.P04.exists_lowRank_alternating_combination",
+    "CriticalEmbedding.SignedPencils.P04.exists_lowRank_combination",
+    "CriticalEmbedding.SignedPencils.P04.exists_normalized_crossing_direction",
+    "CriticalEmbedding.SignedPencils.P04.exists_positive_crossing_frame",
+    "CriticalEmbedding.SignedPencils.P04.exists_rank_le_two_combination",
+    "CriticalEmbedding.SignedPencils.P04.exists_separating_direction",
+    "CriticalEmbedding.SignedPencils.P04.exists_smooth_compatibility_root",
+    "CriticalEmbedding.SignedPencils.P04.exists_smooth_root_coefficients",
+    "CriticalEmbedding.SignedPencils.P04.image_of_kernel_at_maxRank"
+  ]
+}

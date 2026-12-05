@@ -1,0 +1,8 @@
+UTC: 20261205T160753.837045Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean
+SHA256: 1741230dac69634b82ffb255796bc9b6871c30c3dc2eb5f314d9432211e8ba77
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.olean CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean
+
+
+WRAPPER_EXIT_STATUS=130
+Manually interrupted to release the shared single-thread queue. No Lean result or object was accepted.

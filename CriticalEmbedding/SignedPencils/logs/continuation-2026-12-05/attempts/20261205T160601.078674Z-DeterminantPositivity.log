@@ -1,0 +1,73 @@
+UTC: 20261205T160601.078674Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/DeterminantPositivity.lean
+SHA256: 71df2cebe37dc1ec9c18fbd033736b8969e3a994309d63a7dc0cd91077f9a5fa
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/DeterminantPositivity.olean CriticalEmbedding/SignedPencils/P02/DeterminantPositivity.lean
+
+CriticalEmbedding/SignedPencils/P02/DeterminantPositivity.lean:28:12: error: unsolved goals
+case ofNat
+k : ℕ
+F : Fin k → ℤ⟦X⟧
+q : Fin k
+m : ℕ
+hto : (↑m + 1).toNat = m + 1
+⊢ (if ↑m < 0 then 0 else ∑ x ∈ Finset.range (m + 1), (coeff x) (F q)) =
+    ∑ x ∈ Finset.range (m + 1), if ↑x < 0 then 0 else (coeff x) (F q)
+CriticalEmbedding/SignedPencils/P02/DeterminantPositivity.lean:47:8: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+CriticalEmbedding/SignedPencils/P02/DeterminantPositivity.lean:45:13: error: unsolved goals
+case ofNat.succ
+k : ℕ
+F : Fin k → ℤ⟦X⟧
+q : Fin k
+m : ℕ
+shift : (coeff (m + 1)) (F q * X) = (coeff m) (F q)
+⊢ (if ↑m + 1 < 0 then 0 else (coeff (m + 1)) (F q) + (coeff m) (F q)) =
+    (if ↑m + 1 < 0 then 0 else (coeff (m + 1)) (F q)) + if ↑m < 0 then 0 else (coeff m) (F q)
+CriticalEmbedding/SignedPencils/P02/DeterminantPositivity.lean:40:36: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [seriesRows, adjacentRows]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P02/DeterminantPositivity.lean:80:69: error: unsolved goals
+n j : ℕ
+hj : j < n
+i q : Fin (j + 1)
+hq : ↑q ≤ j + 1 + ↑i
+hpos : 0 < j + 1 + ↑i - ↑q
+s : ℕ
+hs : j + 1 + ↑i - ↑q = s + 1
+⊢ (if ↑j + 1 + ↑↑i < 0 then 0
+    else if ↑q ≤ (↑j + 1 + ↑↑i).toNat then (coeff ((↑j + 1 + ↑↑i).toNat - ↑q)) (lineRatio (-1) ^ n) else 0) =
+    2 * ↑(gapCoefficient n (s + 1))
+CriticalEmbedding/SignedPencils/P02/DeterminantPositivity.lean:86:78: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [seriesRows, consecutiveRows, gapMatrix, gapIndex, coeff_mul_X_pow', hs, coeff_negative_lineRatio_pow,
+    zsmul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P02/DeterminantPositivity.lean:87:6: warning: This simp argument is unused:
+  coeff_negative_lineRatio_pow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [seriesRows, consecutiveRows, gapMatrix, gapIndex, coeff_mul_X_pow', hq, hs, zsmul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P02/DeterminantPositivity.lean:87:36: warning: This simp argument is unused:
+  zsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [seriesRows, consecutiveRows, gapMatrix, gapIndex, coeff_mul_X_pow', hq, hs,
+    coeff_negative_lineRatio_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.782

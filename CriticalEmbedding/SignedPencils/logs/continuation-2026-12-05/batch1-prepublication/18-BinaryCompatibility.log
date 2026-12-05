@@ -1,0 +1,12 @@
+UTC: 2026-12-05T16:23:52.498219+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean
+
+'CriticalEmbedding.SignedPencils.P04.compatibilityChart_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.compatibility_simple_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.711

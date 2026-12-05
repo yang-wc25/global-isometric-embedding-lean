@@ -1,0 +1,47 @@
+UTC: 20261205T161541.032587Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean
+SHA256: 3a180ab7e19d0db86c76649320bbf422ce3431695f9e0a706dac221d4e3ffcd4
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/CompactCommutators.olean CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean
+
+CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:30:70: error: unsolved goals
+𝕜 : Type u_1
+E : Type u_2
+inst✝² : NontriviallyNormedField 𝕜
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace 𝕜 E
+A : E →L[𝕜] E
+⊢ IsCompactOperator 0
+CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:33:69: error: unsolved goals
+𝕜 : Type u_1
+E : Type u_2
+inst✝² : NontriviallyNormedField 𝕜
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace 𝕜 E
+A : E →L[𝕜] E
+⊢ IsCompactOperator 0
+CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:93:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContinuousMul (E →L[𝕜] E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:103:33: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ContinuousMul (E →L[𝕜] E)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'CriticalEmbedding.SignedPencils.P02.CompactCommutes.mul_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.compactCommutes_list_prod_right' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.compactCommutes_of_tendsto' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.compact_multiplicative_defect_of_tendsto' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=5.172

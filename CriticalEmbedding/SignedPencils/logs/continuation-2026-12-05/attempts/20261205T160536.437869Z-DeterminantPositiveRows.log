@@ -1,0 +1,91 @@
+UTC: 20261205T160536.437869Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/DeterminantPositiveRows.lean
+SHA256: 6cc79ce4cccaf9eb833a2986887126efb808865b2359fd37ce3e48cb993afe2e
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/DeterminantPositiveRows.olean CriticalEmbedding/SignedPencils/P02/DeterminantPositiveRows.lean
+
+CriticalEmbedding/SignedPencils/P02/DeterminantPositiveRows.lean:36:91: error: unsolved goals
+k : ℕ
+i q : Fin k
+⊢ ↑i = ↑q
+CriticalEmbedding/SignedPencils/P02/DeterminantPositiveRows.lean:38:38: warning: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [initialRows, consecutiveRows, Fin.ext_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P02/DeterminantPositiveRows.lean:38:56: warning: This simp argument is unused:
+  Fin.ext_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [initialRows, consecutiveRows, Matrix.one_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P02/DeterminantPositiveRows.lean:53:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Matrix.det 1
+in the target expression
+  0 ≤ Matrix.det 1
+
+case pos
+k : ℕ
+r : Fin k → ℤ
+hr : StrictMono r
+f : Fin k → Fin k
+hf : ∀ (i : Fin k), r i = ↑↑(f i)
+hmono : StrictMono f
+heq : r = consecutiveRows k 0
+⊢ 0 ≤ Matrix.det 1
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    1
+  has type
+    Fin k → Fin k → ℤ
+  but is expected to have type
+    Matrix (Fin k) (Fin k) ℤ
+  in the application
+    Matrix.det 1
+CriticalEmbedding/SignedPencils/P02/DeterminantPositiveRows.lean:55:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+CriticalEmbedding/SignedPencils/P02/DeterminantPositiveRows.lean:83:59: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Matrix.det 1
+in the target expression
+  0 < Matrix.det 1
+
+case zero
+k s : ℕ
+hs : s ≤ 0
+hs0 : s = 0
+⊢ 0 < Matrix.det 1
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    1
+  has type
+    Fin (k + 1) → Fin (k + 1) → ℤ
+  but is expected to have type
+    Matrix (Fin (k + 1)) (Fin (k + 1)) ℤ
+  in the application
+    Matrix.det 1
+CriticalEmbedding/SignedPencils/P02/DeterminantPositiveRows.lean:97:4: error: unsolved goals
+case neg
+k n : ℕ
+ih : ∀ s ≤ n, 0 < rowMinor (iteratedRows (k + 1) n) (consecutiveRows (k + 1) s)
+T : ℤ → Fin (k + 1) → ℤ := iteratedRows (k + 1) n
+ht : ∀ (r : Fin (k + 1) → ℤ), StrictMono r → 0 ≤ rowMinor (iteratedRows (k + 1) n) r
+hc : ∀ (r : Fin (k + 1) → ℤ), StrictMono r → 0 ≤ rowMinor (cumulativeRows T 0) r
+keep : ∀ d ≤ n, 0 < rowMinor (cumulativeRows T 0) (consecutiveRows (k + 1) d)
+hs : n + 1 ≤ n + 1
+h : ¬n + 1 ≤ n
+i : Fin (k + 1)
+⊢ ↑n + ↑↑i = ↑n + 1 + ↑↑i - 1
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.976

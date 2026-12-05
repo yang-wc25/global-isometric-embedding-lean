@@ -1,0 +1,33 @@
+UTC: 20261205T160524.879180Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean
+SHA256: 0f39c94b4e0d3f49906d3844e17da0e822d3a25ab8d04adc93f4c006da2411c0
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.olean CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean
+
+CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:114:36: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:165:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  2 < Module.finrank ℝ ↥(Submodule.span ℝ (Set.range fun i => (A i) x))
+but is expected to have type
+  3 ≤ Set.finrank ℝ (Set.range fun i => (A i) x)
+'CriticalEmbedding.SignedPencils.P04.exists_lowRank_alternating_combination' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_rank_le_two_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.image_of_kernel_at_maxRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_lowRank_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=6.931
