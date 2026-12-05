@@ -1,0 +1,33 @@
+{
+  "scope": "MovingPencil",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Family.lean",
+      "bytes": 4729,
+      "sha256": "c6fa73a711fdbe87490980fe07f9895a1d7cbe9f557a84d2454ef039e669dedc",
+      "git_blob": "c2d91bb78703993d043bb0a6fa49e3595757a9ca",
+      "declarations": [
+        "exists_smooth_central_kernel_mixedStress_family"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/All.lean",
+      "bytes": 56,
+      "sha256": "6bc0d3b7127750e43be003b5f3bc7bd736faea700f4edb0b51a6e1a861186ad6",
+      "git_blob": "2813faf606e6a0ea0c2f9ffaa9dc3067ac419769",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/MovingPencil/Checks.lean",
+      "bytes": 276,
+      "sha256": "b1e42c7c04d8ee3d1be4ec3a8fbaa996d1ef49ab118de7c1cd7637c13add76c1",
+      "git_blob": "c4e8093985582920d7a4ec078a2c46cdfc72945b",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}

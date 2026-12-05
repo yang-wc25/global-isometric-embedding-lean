@@ -1,0 +1,6 @@
+import CriticalEmbedding.NewBatch01.MovingPencil.Family
+open CriticalEmbedding.NewBatch01
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+#check @exists_smooth_central_kernel_mixedStress_family
+#print axioms exists_smooth_central_kernel_mixedStress_family

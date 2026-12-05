@@ -1,0 +1,10 @@
+import CriticalEmbedding.NewBatch01.MovingPencil.All
+
+set_option pp.deepTerms true
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @exists_smooth_central_kernel_mixedStress_family
+#print axioms exists_smooth_central_kernel_mixedStress_family
+
+end CriticalEmbedding.NewBatch01

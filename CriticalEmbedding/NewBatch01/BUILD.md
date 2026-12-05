@@ -166,3 +166,18 @@ check also succeeded. This scope preserves the previously selected family,
 actual prescribed metric, angular guard and material-uniform constants.
 The target Theorem1 remains open; moving-pencil, joint-inverse and joint
 Schur producers are separate scopes and are not counted in this result.
+
+NativeRadialSublevel was published as `495cbbc731b7f50b1f2a934a537663915607a289`
+with31 complete immutable readbacks and exact compare/full-tree preservation.
+The next one-source, one-name scope is
+[MovingPencil/BUILD.md](MovingPencil/BUILD.md). Its final author source and
+query, independent fresh source/query, and all three canonical gates
+actually exited zero. The canonical explicit2680-job build took
+44.267625473 seconds, the default2608-job build5.188543893 seconds, and
+the fresh strict query3.322242647 seconds, with34 unchanged inputs.
+Earlier author typeclass failures, the time-budget exit and an original
+dependency's existing warning-as-error failure remain in their records;
+that dependency was subsequently built under its original default policy.
+No source belonging to its owner was modified. The current theorem uses
+the canonical norms and no new instance. AH31, AH32 and AH33 remain
+separate production scopes outside this publication.

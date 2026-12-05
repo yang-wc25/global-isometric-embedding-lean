@@ -1,0 +1,24 @@
+CriticalEmbedding/Foundations/Phase1/KernelReadings.lean:27:8: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.reading_apply`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/KernelReadings.lean:32:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.reading_restrict`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/KernelReadings.lean:37:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.reading_norm_le`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/Foundations/Phase1/KernelReadings.lean:85:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Phase1.KernelAtlasChart.contDiffOn_ambient_reading`:
+  [FiniteDimensional ℝ S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

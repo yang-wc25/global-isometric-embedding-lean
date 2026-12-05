@@ -31,7 +31,8 @@ def main() -> None:
                                            'ReferenceSublevel', 'RadialImmersion',
                                            'GramCoefficients', 'RadialMeasure', 'NativeGram',
                                            'NativeSublevel', 'ReferenceImmersion', 'RadialSublevel',
-                                           'RadialFamilySublevel', 'NativeRadialSublevel'],
+                                           'RadialFamilySublevel', 'NativeRadialSublevel',
+                                           'MovingPencil'],
                         default='Continuation')
     args = parser.parse_args()
     assert args.gate_attempt == '01' or args.scope in {'GramCoefficients', 'NativeGram'}
@@ -53,7 +54,8 @@ def main() -> None:
                                      'ReferenceImmersion': (1, 1),
                                      'RadialSublevel': (2, 2),
                                      'RadialFamilySublevel': (1, 1),
-                                     'NativeRadialSublevel': (1, 1)}[args.scope]
+                                     'NativeRadialSublevel': (1, 1),
+                                     'MovingPencil': (1, 1)}[args.scope]
     gate_label = {'Continuation': 'continuation', 'ActualHosts': 'actual-hosts',
                   'HostRefinements': 'host-refinements', 'PencilGeometry': 'pencil-geometry',
                   'UnitImmersion': 'unit-immersion', 'UnitMeasure': 'unit-measure',
@@ -68,7 +70,8 @@ def main() -> None:
                   'ReferenceImmersion': 'reference-immersion',
                   'RadialSublevel': 'radial-sublevel',
                   'RadialFamilySublevel': 'radial-family-sublevel',
-                  'NativeRadialSublevel': 'native-radial-sublevel'}[args.scope]
+                  'NativeRadialSublevel': 'native-radial-sublevel',
+                  'MovingPencil': 'moving-pencil'}[args.scope]
     assert len(production) == source_count
     names = ['CriticalEmbedding.NewBatch01.' + name
              for entry in production for name in entry['declarations']]
@@ -212,6 +215,11 @@ def main() -> None:
             'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
             'Verification/prepare_continuation.py', 'Logs/publication-7feced08.json',
         ]}
+    if args.scope == 'MovingPencil':
+        selected = {packet / name for name in [
+            'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
+            'Verification/prepare_continuation.py', 'Logs/publication-495cbbc7.json',
+        ]}
     for path in (packet / args.scope).rglob('*'):
         if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log', '.py', '.txt'}:
             selected.add(path)
@@ -260,9 +268,11 @@ def main() -> None:
             assert '/RadialFamilySublevel/' not in relative
         if args.scope != 'NativeRadialSublevel':
             assert '/NativeRadialSublevel/' not in relative
-        assert '/MovingPencil/' not in relative
+        if args.scope != 'MovingPencil':
+            assert '/MovingPencil/' not in relative
         assert '/RadialFamilyImmersion/' not in relative
         assert '/MovingSchur/' not in relative
+        assert '/MovingGram/' not in relative
         assert '/NativeRadialMeasure/' not in relative
         if args.scope != 'PencilGeometry':
             assert '/RadialHosts/' not in relative
@@ -309,9 +319,10 @@ def main() -> None:
               'reference_immersion_excluded': args.scope != 'ReferenceImmersion',
               'radial_family_sublevel_excluded': args.scope != 'RadialFamilySublevel',
               'native_radial_sublevel_excluded': args.scope != 'NativeRadialSublevel',
-              'moving_pencil_excluded': True,
+              'moving_pencil_excluded': args.scope != 'MovingPencil',
               'radial_family_immersion_excluded': True,
               'moving_schur_excluded': True,
+              'moving_gram_excluded': True,
               'native_radial_measure_excluded': True,
               'main_theorem_proved': False}
     (result / 'preparation-review.json').write_text(json.dumps(review, indent=2) + '\n')

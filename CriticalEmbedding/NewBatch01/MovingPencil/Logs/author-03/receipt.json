@@ -1,0 +1,54 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "Source",
+      "input": "CriticalEmbedding/NewBatch01/MovingPencil/Family.lean",
+      "source_sha256": "c6fa73a711fdbe87490980fe07f9895a1d7cbe9f557a84d2454ef039e669dedc",
+      "log": "Source.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/moving-pencil-olean/CriticalEmbedding/NewBatch01/MovingPencil/Family.olean",
+        "CriticalEmbedding/NewBatch01/MovingPencil/Family.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T22:13:14.567268+00:00",
+      "finish_utc": "2026-12-05T22:13:21.351325+00:00",
+      "elapsed": 6.78406,
+      "exit": 0
+    },
+    {
+      "step": "Query",
+      "input": "CriticalEmbedding/NewBatch01/MovingPencil/Logs/FamilyQueries.lean",
+      "source_sha256": "973dcb3014ea46ec710e06644b79e7d4f98df4ab7e7ec75e69c447ec054462ea",
+      "log": "Query.log",
+      "sha256": "1d349b90428442e70a153611d3bb09a08a52c66423a15d3b88fe59ddb59eef9c",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch01/MovingPencil/Logs/FamilyQueries.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T22:13:21.351663+00:00",
+      "finish_utc": "2026-12-05T22:13:23.835199+00:00",
+      "elapsed": 2.48354,
+      "exit": 0
+    }
+  ],
+  "dependency_intake_sha256": "060e1f0429b10c4bcbed385835f2deb58232deea6187827c4ae1da934bf12224",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/moving-pencil-olean",
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.exists_smooth_central_kernel_mixedStress_family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "object": "/workspace/scratch/bba1b095a077/proof_notes/moving-pencil-olean/CriticalEmbedding/NewBatch01/MovingPencil/Family.olean",
+  "object_sha256": "a4504545395234981cae00df62b35aa9542d59839759d418777ebc8ea1e7a6b4"
+}

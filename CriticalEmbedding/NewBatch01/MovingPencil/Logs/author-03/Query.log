@@ -1,0 +1,25 @@
+@CriticalEmbedding.NewBatch01.exists_smooth_central_kernel_mixedStress_family : ∀ {D : Type u_1} {S : Type u_2}
+  {V : Type u_3} {W : Type u_4} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] [inst_2 : NormedAddCommGroup S]
+  [inst_3 : InnerProductSpace ℝ S] [inst_4 : FiniteDimensional ℝ S] [inst_5 : NormedAddCommGroup V]
+  [inst_6 : NormedSpace ℝ V] [inst_7 : FiniteDimensional ℝ V] [inst_8 : NormedAddCommGroup W]
+  [inst_9 : InnerProductSpace ℝ W] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (B : D → S →L[ℝ] W) (p₀ : D)
+  {O : Set D},
+  IsOpen O →
+    p₀ ∈ O →
+      ContDiffOn ℝ (↑⊤) B O →
+        Function.Surjective ⇑(B p₀) →
+          ∃ c L,
+            c.domain ⊆ O ∧
+              c.inclusion p₀ = (↑(B p₀)).ker.subtypeL ∧
+                c.coordinates = (↑(B p₀)).ker.orthogonalProjectionOnto ∧
+                  ContDiffOn ℝ (↑⊤) L c.domain ∧
+                    L p₀ = CriticalEmbedding.NewBatch01.mixedStressRieszPencil j (B p₀) ∧
+                      ∀ p ∈ c.domain,
+                        ∀ (ξ : StrongDual ℝ V),
+                          (L p) ξ =
+                              ↑↑(InnerProductSpace.toDual ℝ ↥(↑(B p₀)).ker).symm ∘SL
+                                (CriticalEmbedding.Phase1.coordinatePencilOperator j ξ) (c.inclusion p) ∧
+                            (↑((L p) ξ)).ker = (↑(CriticalEmbedding.Phase1.mixedStressPencil j (B p) ξ)).ker
+'CriticalEmbedding.NewBatch01.exists_smooth_central_kernel_mixedStress_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

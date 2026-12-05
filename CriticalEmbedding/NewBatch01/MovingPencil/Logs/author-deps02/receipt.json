@@ -1,0 +1,49 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "KernelReadings",
+      "input": "CriticalEmbedding/Foundations/Phase1/KernelReadings.lean",
+      "source_sha256": "a3c5223790081d45a5ade4d289b98d7cb25b5a2a0a275002f009a1ad2dd95fd0",
+      "log": "KernelReadings.log",
+      "sha256": "f0b030397503b69a4845c36d20b89c0a21e9cf1624184f5d61a842221358a575",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/moving-pencil-olean/CriticalEmbedding/Foundations/Phase1/KernelReadings.olean",
+        "CriticalEmbedding/Foundations/Phase1/KernelReadings.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T22:02:40.090923+00:00",
+      "finish_utc": "2026-12-05T22:02:43.738169+00:00",
+      "elapsed": 3.64725,
+      "exit": 0
+    },
+    {
+      "step": "CoordinatePencil",
+      "input": "CriticalEmbedding/Foundations/Phase1/CoordinatePencil.lean",
+      "source_sha256": "37f9c197ea4deb1164fd026d229dfbbe76939924d0bccef7b5d29903af212f4d",
+      "log": "CoordinatePencil.log",
+      "sha256": "f02d5b1b851ad3e49bb864f80b6d372790c5593e5d680a156ae3946a2df3f9c0",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/moving-pencil-olean/CriticalEmbedding/Foundations/Phase1/CoordinatePencil.olean",
+        "CriticalEmbedding/Foundations/Phase1/CoordinatePencil.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T22:02:43.739515+00:00",
+      "finish_utc": "2026-12-05T22:02:50.903883+00:00",
+      "elapsed": 7.16438,
+      "exit": 0
+    }
+  ],
+  "dependency_intake_sha256": "b279cf9c827afc5e4284fe50f896a1d08f2a8185765116b036d682198fa8d4b7",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/moving-pencil-olean",
+  "produced": {
+    "CriticalEmbedding/Foundations/Phase1/KernelReadings.lean": "132e59f19f588fe62b79278998fe0c6567f6df7c7c54d9340f2e256164b60545",
+    "CriticalEmbedding/Foundations/Phase1/CoordinatePencil.lean": "27a54970a540b5a01c3d2ef338414929378600a8aa6118ef9f57af8a3bcf04ea"
+  }
+}

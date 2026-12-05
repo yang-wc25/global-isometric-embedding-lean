@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch01.MovingPencil.Family
+
+#check @CriticalEmbedding.NewBatch01.exists_smooth_central_kernel_mixedStress_family
+#print axioms CriticalEmbedding.NewBatch01.exists_smooth_central_kernel_mixedStress_family

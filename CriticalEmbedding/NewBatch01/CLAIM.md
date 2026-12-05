@@ -280,3 +280,24 @@ ordinary roots, geometric frame election and signed persistence remain
 with original #6. AH30, AH31, AH32 and NativeRadialMeasure production are
 excluded from the next AH29 publication. The same three direct agents
 continue; no new team, descendants, branches or scheduled work is created.
+
+NativeRadialSublevel is published as495cbbc731b7f50b1f2a934a537663915607a289,
+parent/expected228db5b7bac1a11cc653fa677eb3756f5f41fd6e, force=false,
+with31 full readbacks and exact full-tree preservation (Issue7446819393).
+AH30 MovingPencil is the next one-source, one-name release; its original
+author attempts, independent verification and all canonical gates are
+recorded separately. AH31, AH32 and later consumers remain excluded.
+
+AH33's complete MovingGram/DAG.md was frozen with SHA256
+55cf40b151bacdcdaaa67e79c4e1fd6b76079e6e4b9d484cd4a15e2a85b0c253
+before Family.lean existed. Root, the original proof agent and the original
+independent reviewer checked the full contract against actual producers.
+Fresh main495cbbc731b7f50b1f2a934a537663915607a289 and461 Issue comments
+show no competing ownership. After Issue registration7446839361 the original
+reuse_bridge agent alone implements the selected-witness consumer:
+retain AH30/AH32's same c,L and AH29's same metric/family, specialize
+physical normalization to B(p) at each material, and prove joint raw/unit
+operator regularity and all four actual right-kernel identities. No
+physical rank, ordinary-root, sign, probability or generic HD5/6 result
+is claimed. Only the material domain is explicitly restricted; the
+angular guard and all prior witnesses remain unchanged.

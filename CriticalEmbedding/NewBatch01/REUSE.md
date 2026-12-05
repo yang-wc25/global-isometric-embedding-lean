@@ -199,3 +199,17 @@ and gives common radial model and image bounds for each compact positive
 radius set. Its fixed-C kernel clause remains fixed-C; moving physical
 operators require a separate explicit pointwise application of the
 physical normalization theorem and cannot be silently substituted here.
+
+AH30 calls the original local-kernel-chart producer once for the actual
+smooth B and central surjectivity. It keeps the central physical kernel
+as the fixed model and uses the original coordinate-pencil operator with
+the inverse Riesz map of that model. Finite-dimensional CLM evaluation
+assembles smoothness of the whole angular pencil, then the original
+coordinate-kernel identity identifies each right kernel with that of B(p).
+At the center the inclusion is the original kernel subtype and the pencil
+is the original mixed-stress Riesz pencil. The chart's inverse coordinates
+are central orthogonal projection; its forward inclusion at another
+material is generally a graph map and is not claimed to be projection.
+No geometric frame, high-angle normal surjection, ordinary mark or signed
+opening is selected by this result. Zero central kernel and arbitrary
+normed material models remain allowed by the precise hypotheses.

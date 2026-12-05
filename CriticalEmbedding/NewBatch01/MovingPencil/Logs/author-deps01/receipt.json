@@ -1,0 +1,28 @@
+{
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "calls": [
+    {
+      "step": "KernelReadings",
+      "input": "CriticalEmbedding/Foundations/Phase1/KernelReadings.lean",
+      "source_sha256": "a3c5223790081d45a5ade4d289b98d7cb25b5a2a0a275002f009a1ad2dd95fd0",
+      "log": "KernelReadings.log",
+      "sha256": "845ed268e6870c1771e5f13344fa688a5023521d9c1d745bd38b88fd0d3fb590",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/proof_notes/moving-pencil-olean/CriticalEmbedding/Foundations/Phase1/KernelReadings.olean",
+        "CriticalEmbedding/Foundations/Phase1/KernelReadings.lean"
+      ],
+      "cwd": "/workspace/scratch/bba1b095a077/repo",
+      "start_utc": "2026-12-05T22:01:31.795301+00:00",
+      "finish_utc": "2026-12-05T22:01:35.451571+00:00",
+      "elapsed": 3.65627,
+      "exit": 1
+    }
+  ],
+  "dependency_intake_sha256": "b279cf9c827afc5e4284fe50f896a1d08f2a8185765116b036d682198fa8d4b7",
+  "prefix": "/workspace/scratch/bba1b095a077/proof_notes/moving-pencil-olean",
+  "produced": {}
+}
