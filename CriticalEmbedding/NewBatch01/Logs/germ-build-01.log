@@ -1,0 +1,45 @@
+⚠ [1900/1902] Built CriticalEmbedding.NewBatch01.QuadraticDetection (1.8s)
+warning: CriticalEmbedding/NewBatch01/QuadraticDetection.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch01/QuadraticDetection.lean: imports `Mathlib.LinearAlgebra.QuadraticForm.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [1901/1947] Built CriticalEmbedding.NewBatch01.CoordinateDetection (1.6s)
+✖ [2469/2469] Building CriticalEmbedding.NewBatch01.CoordinateGerm (4.2s)
+warning: CriticalEmbedding/NewBatch01/CoordinateGerm.lean: imports `Mathlib.Analysis.Calculus.Deriv.Slope` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch01/CoordinateGerm.lean: imports `Mathlib.Analysis.Calculus.Deriv.Comp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch01/CoordinateGerm.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch01/CoordinateGerm.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch01/CoordinateGerm.lean: imports `Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch01/CoordinateGerm.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+trace: .> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/CoordinateGerm.lean -o /workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateGerm.olean -i /workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/CoordinateGerm.ilean -c /workspace/scratch/bba1b095a077/repo/.lake/build/ir/CriticalEmbedding/NewBatch01/CoordinateGerm.c --setup /workspace/scratch/bba1b095a077/repo/.lake/build/ir/CriticalEmbedding/NewBatch01/CoordinateGerm.setup.json --json
+error: CriticalEmbedding/NewBatch01/CoordinateGerm.lean:32:2: Type mismatch: After simplification, term
+  h
+ has type
+  Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, _] fun w =>
+    Function.uncurry (fun x y => ((QuadraticMap.associated Q) x) y) (id w, id w)
+but is expected to have type
+  Continuous[PseudoMetricSpace.toUniformSpace.toTopologicalSpace, _] ⇑Q
+error: CriticalEmbedding/NewBatch01/CoordinateGerm.lean:43:52: Application type mismatch: The argument
+  hφ
+has type
+  HasFDerivAt φ A 0
+but is expected to have type
+  HasFDerivAt φ A (0 • v)
+in the application
+  HasFDerivAt.comp_hasDerivAt 0 hφ
+error: CriticalEmbedding/NewBatch01/CoordinateGerm.lean:67:6: Type mismatch: After simplification, term
+  Tendsto.add (Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt (ContinuousLinearMap.continuous L))) hg)
+    (Tendsto.mul ht (Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt hQ)) hg))
+ has type
+  @Tendsto ℝ ℝ (fun x => (⇑L ∘ g) x + x * (⇑Q ∘ g) x) (𝓝[≠] 0) (𝓝 (L (A v)))
+but is expected to have type
+  @Tendsto ℝ ℝ (fun t => L (g t) + t * Q (g t)) (𝓝[≠] 0) (𝓝 (L (A v)))
+error: CriticalEmbedding/NewBatch01/CoordinateGerm.lean:85:65: Invalid field `symm`: The environment does not contain `Exists.symm`, so it is not possible to project the field `symm` from an expression
+  he
+of type
+  ∃ a ∈ 𝓝 0, ∃ b ∈ 𝓟 {0}ᶜ, {x | (fun t => L (g t) + t * Q (g t) = 0) x} = a ∩ b
+error: CriticalEmbedding/NewBatch01/CoordinateGerm.lean:101:65: Invalid field `symm`: The environment does not contain `Exists.symm`, so it is not possible to project the field `symm` from an expression
+  he
+of type
+  ∃ a ∈ 𝓝 0, ∃ b ∈ 𝓟 {0}ᶜ, {x | (fun t => Q (t⁻¹ • φ (t • v)) = 0) x} = a ∩ b
+Some required targets logged failures:
+- CriticalEmbedding.NewBatch01.CoordinateGerm
+error: build failed

@@ -1,0 +1,266 @@
+{
+  "requested": 50,
+  "printed": 50,
+  "handwritten_declarations": 50,
+  "distinct_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "all_declarations_checked": true,
+  "physical_scope": "One centered analytic submersion and its ordinary-stratum charts",
+  "checks_sha256": "471791e7c0aa0ef05a595fd8aa39082df866f4cc6f441d8c21131c22cdab31bb",
+  "raw_log_sha256": "4701e1225fc61bb6d33db397370a3e16b3544f2877cefcb685e3c56e5779b042",
+  "declarations": {
+    "affine_parts_eq_zero_of_vanish_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "affine_parts_eq_zero_on_schurCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_nonzero_affine_on_schurCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SchurPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SchurFactors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "schurBall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "schurFactorMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "isOpen_schurBall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "analyticAt_schurFactorMap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "starConvex_schurFactorMap_preimage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "analytic_zero_on_schurCone_of_ordinary_patch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_linear_coordinate_completion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_analytic_submersion_chart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "quadratic_eq_zero_of_equiv_basis_tests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "continuous_quadratic_of_finiteDimensional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "tendsto_coordinate_ray": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "affine_parts_eq_zero_of_coordinate_rays": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "schurCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "schurBasis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "zero_mem_schurCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "smul_mem_schurCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rank_add_single_le_two": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "single_pair_mem_schurCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "schurBasis_pair_mem_schurCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "zero_mem_closure_ordinary_of_analytic_submersion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ordinary_host_germ_of_open_patch_detection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_ordinary_host_germ_neighborhood_of_analytic_submersion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "analyticAt_quadratic_of_finiteDimensional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homogeneous_quadratic_eq_zero_of_ordinary_patch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_nonzero_quadratic_on_ordinary_patch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "polynomial_eq_zero_of_sparse_evaluations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "polynomial_eq_zero_on_schurCone": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "projectiveLinearPart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "projectiveQuadraticPart": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "projectiveQuadratic_expand": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "quadratic_eq_zero_of_projective_parts": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "homogeneous_quadratic_eq_zero_on_schur_coordinate_germ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "quadratic_eq_zero_of_basis_tests": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_nonzero_basis_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_continuous_rank_path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "mem_closure_rankStratum_fixed_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "schurCone_mem_closure_ordinary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_rank_factorization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "isOpen_matrix_rank_ge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rank_mul_eq_middle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "isOpen_factor_product_rank_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "affine_parts_eq_zero_on_schur_coordinate_germ": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "schurBall_same_eq_metricBall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_ordinary_test_neighborhood_of_analytic_submersion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "rankOneCone_misses_quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

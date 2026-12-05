@@ -1,0 +1,31 @@
+{
+  "scope": "B01 named sources only; not an end-to-end Theorem 1 proof",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "manifest_sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+  "entries": [
+    {
+      "source": "CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean",
+        "CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean"
+      ],
+      "started_utc": "2026-12-05T16:15:45.518371+00:00",
+      "seconds": 4.06738533799944,
+      "exit_code": 1,
+      "source_before": {
+        "sha256": "e847878f2781ee45ca2640afbb74a34528dea0fa2cd6e9d33eaf0f5220a95a2e",
+        "git_blob": "10e64f31f840350d6ea87e5b4d9c830667c4b0a9"
+      },
+      "source_after": {
+        "sha256": "e847878f2781ee45ca2640afbb74a34528dea0fa2cd6e9d33eaf0f5220a95a2e",
+        "git_blob": "10e64f31f840350d6ea87e5b4d9c830667c4b0a9"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/lead-strict02/SchurCoordinateGerm.log",
+      "log_sha256": "d765b3b1b2a893ae38a968e4b3d581ccaa6376f18b18fcc48d8fa9f9a1b7586d"
+    }
+  ]
+}

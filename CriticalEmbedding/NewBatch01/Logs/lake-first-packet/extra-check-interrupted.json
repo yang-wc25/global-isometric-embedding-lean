@@ -1,0 +1,17 @@
+{
+  "command": [
+    "flock",
+    "-x",
+    "/workspace/shared/critical-lean-build.lock",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/Foundations/Target.lean"
+  ],
+  "status": "interrupted by this window's lead while queued",
+  "exit_code": 130,
+  "recorded_utc": "2026-12-05 16:39:58 UTC",
+  "reason": "Redundant additional target-definition check after successful packet Lake build, default Lake build, and independent strict public-entry compilation. Not counted as a successful command. No other window's task was interrupted."
+}

@@ -1,0 +1,18 @@
+toolchain Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+sha256 5fc46f803f2436ab62065c558161b5ff283871e2dd92682f0dd3d5af101fbb09
+command /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean
+CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean:28:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.NewBatch01.exists_linear_coordinate_completion`:
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean:61:19: error: Application type mismatch: The argument
+  Eq.symm (hA x)
+has type
+  T x = (A x).1
+but is expected to have type
+  ?m.401.1 = ?m.401.1
+in the application
+  Prod.ext (Eq.symm (hA x))
+exit 1

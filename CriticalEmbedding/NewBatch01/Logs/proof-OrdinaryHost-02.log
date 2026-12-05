@@ -1,0 +1,5 @@
+toolchain Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+sha256 4ffd8217407ff02fe2212b7832813e3e3ed07ee5608f15e8f64eec507f3d0e2c
+command /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch01/OrdinaryHost.olean CriticalEmbedding/NewBatch01/OrdinaryHost.lean
+
+exit 0

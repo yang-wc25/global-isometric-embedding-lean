@@ -1,0 +1,55 @@
+{
+  "scope": "B01 named sources only; not an end-to-end Theorem 1 proof",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "manifest_sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+  "entries": [
+    {
+      "source": "CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/SchurCoordinateGerm.olean",
+        "CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean"
+      ],
+      "started_utc": "2026-12-05T16:16:31.563589+00:00",
+      "seconds": 2.3955483210011153,
+      "exit_code": 0,
+      "source_before": {
+        "sha256": "e91080f137ba9a399149565591005aacf85dd7243e0513d51d7c37d555c2d542",
+        "git_blob": "090277fe9218ae2bd085558895521b3a80df3233"
+      },
+      "source_after": {
+        "sha256": "e91080f137ba9a399149565591005aacf85dd7243e0513d51d7c37d555c2d542",
+        "git_blob": "090277fe9218ae2bd085558895521b3a80df3233"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/lead-strict03/SchurCoordinateGerm.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/ProjectiveQuadratic.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean",
+        "CriticalEmbedding/NewBatch01/ProjectiveQuadratic.lean"
+      ],
+      "started_utc": "2026-12-05T16:16:33.959872+00:00",
+      "seconds": 2.1764503759986837,
+      "exit_code": 1,
+      "source_before": {
+        "sha256": "a4bee32b58728527228269e6c79f462dc3c29866018ff938bbeaff3a009a8554",
+        "git_blob": "adbf5caf2d85ac8fbe360e2b7879767bda80c5d2"
+      },
+      "source_after": {
+        "sha256": "a4bee32b58728527228269e6c79f462dc3c29866018ff938bbeaff3a009a8554",
+        "git_blob": "adbf5caf2d85ac8fbe360e2b7879767bda80c5d2"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/lead-strict03/ProjectiveQuadratic.log",
+      "log_sha256": "6b27c9e7cffbf7a930d907dc055be65d045601ce40ae0f4d7312e14ed78877b4"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+toolchain Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+sha256 f16f1349c292a99a53a700f42831335ec936742893a4010f8db0414e9d5280ac
+command /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean
+CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean:45:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.NewBatch01.exists_analytic_submersion_chart`:
+  [FiniteDimensional ℝ F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+exit 1

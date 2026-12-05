@@ -1,0 +1,5 @@
+toolchain Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+sha256 4dc81d32f9f33dfcb35b825734920aba9a84af6dbd16f2441ecc6749cfff1c1a
+command /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch01/QuadraticDetection.olean CriticalEmbedding/NewBatch01/QuadraticDetection.lean
+
+exit 0

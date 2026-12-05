@@ -1,0 +1,5 @@
+toolchain Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+sha256 de30340b5e54b38c9c3e642338200f99bfc60aeb61c2ac16fbf640804e69f2db
+command /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticSubmersion.olean CriticalEmbedding/NewBatch01/AnalyticSubmersion.lean
+
+exit 0

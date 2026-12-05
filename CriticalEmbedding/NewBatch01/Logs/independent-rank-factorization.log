@@ -1,0 +1,9 @@
+SOURCE CriticalEmbedding/NewBatch01/RankFactorization.lean
+SHA256 5e5cc5c8d3b59ab46989533549eb735eca77c229e991218c664c7846e90c0034
+UTC 2026-12-05T16:11:52.701766+00:00
+COMMAND lake env lean -j1 -DwarningAsError=true CriticalEmbedding/NewBatch01/RankFactorization.lean
+
+
+EXIT_STATUS=0
+FINAL_SHA256=5e5cc5c8d3b59ab46989533549eb735eca77c229e991218c664c7846e90c0034
+ELAPSED_SECONDS=134.56

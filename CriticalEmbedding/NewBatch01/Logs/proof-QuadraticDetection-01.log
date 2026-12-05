@@ -1,0 +1,8 @@
+toolchain Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+sha256 6e9950d94920092d741d0833a09610e966601908567872c692dee7fda954b346
+command /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch01/QuadraticDetection.olean CriticalEmbedding/NewBatch01/QuadraticDetection.lean
+CriticalEmbedding/NewBatch01/QuadraticDetection.lean:1:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+exit 0

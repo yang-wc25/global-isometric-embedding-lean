@@ -1,0 +1,11 @@
+toolchain Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+sha256 0b5db8f19f53bacac5548e683fd1be62cc4394908a48aac0d66817865f56a8a5
+command /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch01/PolynomialDetection.olean CriticalEmbedding/NewBatch01/PolynomialDetection.lean
+CriticalEmbedding/NewBatch01/PolynomialDetection.lean:34:13: error: invalid binder name `m.support`, it must be atomic
+CriticalEmbedding/NewBatch01/PolynomialDetection.lean:35:38: error: Type mismatch
+  Subtype.val_injective
+has type
+  Function.Injective Subtype.val
+but is expected to have type
+  Function.Injective ?m.134
+exit 1

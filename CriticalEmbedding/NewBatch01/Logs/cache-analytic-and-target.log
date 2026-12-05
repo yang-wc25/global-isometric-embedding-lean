@@ -1,0 +1,7 @@
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 184 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/184 = 0%, 34 KB/s][KDownloaded: 4 file(s) [attempted 4/184 = 2%, 17 KB/s][KDownloaded: 52 file(s) [attempted 52/184 = 28%, 134 KB/s][KDownloaded: 70 file(s) [attempted 70/184 = 38%, 725 KB/s][KDownloaded: 108 file(s) [attempted 108/184 = 58%, 237 KB/s][KDownloaded: 142 file(s) [attempted 142/184 = 77%, 90 KB/s][KDownloaded: 178 file(s) [attempted 178/184 = 96%, 51 KB/s][KDownloaded: 183 file(s) [attempted 183/184 = 99%, 432 KB/s][KDownloaded: 184 file(s) [attempted 184/184 = 100%, 432 KB/s][K
+Still decompressing downloaded files...
+Decompressed 184 file(s)
+Already decompressed 2589 file(s)

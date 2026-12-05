@@ -1,0 +1,33 @@
+CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean:42:49: error: Application type mismatch: The argument
+  i
+has type
+  Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ)
+but is expected to have type
+  Fin r × Fin r ⊕ Fin ?m.125
+in the application
+  schurBasis_pair_mem_schurCone hr i
+CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean:43:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+r d : ℕ
+F : Type u_1
+inst✝² : NormedAddCommGroup F
+inst✝¹ : NormedSpace ℝ F
+inst✝ : FiniteDimensional ℝ F
+hr : 4 ≤ r
+φ : Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ) → F
+A : (Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ)) ≃L[ℝ] F
+hφ : HasFDerivAt φ (↑A) 0
+h0 : φ 0 = 0
+U : Set (Matrix (Fin r) (Fin r) ℝ × (Fin d → ℝ))
+hU : IsOpen U
+hU0 : 0 ∈ U
+c : ℝ
+L : F →L[ℝ] ℝ
+Q : QuadraticForm ℝ F
+hz : ∀ v ∈ U, v ∈ schurCone r d → c + L (φ v) + Q (φ v) = 0
+i : Fin r × Fin r ⊕ Fin d
+⊢ (schurBasis r d) i ∈ schurCone r d
+CriticalEmbedding/NewBatch01/SchurCoordinateGerm.lean:46:36: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSMul ℝ (Fin r × Fin r ⊕ Fin d) ?m.149
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

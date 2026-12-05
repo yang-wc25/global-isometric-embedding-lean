@@ -1,0 +1,5 @@
+toolchain Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+sha256 ca72917b8612433207d7bf4add606256d3e185d46cf6ab33c38b852d0d541a2a
+command /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch01/AnalyticRankCone.olean CriticalEmbedding/NewBatch01/AnalyticRankCone.lean
+
+exit 0

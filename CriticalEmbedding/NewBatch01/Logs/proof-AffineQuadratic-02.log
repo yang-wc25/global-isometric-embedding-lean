@@ -1,0 +1,10 @@
+toolchain Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+sha256 2fa276946c8a58978b11191e3fdb2b8d7a9bbdf834ae9212fed9d26f11644fff
+command /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch01/AffineQuadratic.olean CriticalEmbedding/NewBatch01/AffineQuadratic.lean
+CriticalEmbedding/NewBatch01/AffineQuadratic.lean:39:4: error: Type mismatch: After simplification, term
+  hplanes i j (-1) (-1)
+ has type
+  -b i + -b j ∈ S
+but is expected to have type
+  -b j + -b i ∈ S
+exit 1

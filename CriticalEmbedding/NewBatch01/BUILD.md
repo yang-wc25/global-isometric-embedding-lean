@@ -1,0 +1,29 @@
+# First B01 packet: executed verification
+
+This packet proves the isolated original-quadratic test on actual ordinary Schur patches. It does not prove Theorem 1. The unchanged public entry is a definition of the requested proposition and has not acquired an embedding witness.
+
+## Successful commands
+
+All commands used the existing Lean 4.35.0 compiler, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, and the unchanged pinned `lake-manifest.json`. The exact absolute executable, environment, source SHA256/Git blob hashes, UTC start, elapsed time, exit code and raw output are retained in the named receipts. Shared-lock waiting time is included in elapsed times.
+
+| Verification | Actual result | Evidence |
+|---|---|---|
+| Independent strict source build from a new object directory, without reading preexisting B01 objects | All 16 proof sources and Checks, 17/17 exit 0; source bytes unchanged | `Logs/audit-final/receipt.json`, per-source raw logs |
+| Every exported declaration, plus the concrete rank-one boundary example | 50/50 actual `#check @...` and `#print axioms`; each closure contains only `propext`, `Classical.choice`, `Quot.sound` | `Checks.lean`, `Logs/audit-final/Checks.log` |
+| `lake build CriticalEmbedding.NewBatch01.All CriticalEmbedding.NewBatch01.Checks` | Exit 0, 2588 jobs | `Logs/lake-first-packet/packet.log` |
+| `lake build` | Exit 0, 2608 jobs | `Logs/lake-first-packet/default.log` |
+| `lake env lean -j1 -DwarningAsError=true CriticalEmbedding.lean` | Exit 0, independent public-entry compilation | `Logs/lake-first-packet/public-entry.log` |
+
+The first explicit packet build and independent audit query all implemented declarations, rather than relying on the default root's target definition. The default build records preexisting module-system import advisories in `Foundations/Target.lean`; that owner’s file was not changed. The independent strict public-entry command itself exited 0 without output.
+
+## Exact scope and preserved attempts
+
+Only the 16 proof imports in `All.lean`, `All.lean` itself, and `Checks.lean` are in the first packet's Lean source list. The current source contains no placeholder proof or custom axiom. `FiniteJet`, `QuadraticUnitSphere`, `HostJetFloor` and `Continuation/` are subsequent work and are excluded from this packet. The former generic analytic-jet draft is not published; its required general producers are reused from B07.
+
+Earlier unsuccessful elaborations and source-hash-specific checks are retained as history, not relabelled as successes. In particular the first `OrdinaryQuadratic` associated-form simplification hit the deterministic heartbeat bound; the final polarization proof passed with the default bound. A redundant early Schur-germ Lake command was interrupted during shared-resource contention. The additional standalone `Foundations/Target.lean` check queued after all three successful Lake/public-entry gates was also interrupted by this lead with exit 130 after a long shared-lock wait. Its interruption is recorded in `extra-check-interrupted.json`; it is not a fourth successful gate. No other window's process was interrupted.
+
+## Synchronization and publication
+
+Initial source baseline was `a862fc21c96dc7041e485a5c4f620df6d0a19391`. Before publication, additions under NewBatch08, SignedPencils, NewBatch02, NewBatch05 and NewBatch10 were synchronized from main through `fd305bfd033c7263af928a9a93cc68c01304e10d`, verifying each changed blob against the GitHub compare result. These updates did not alter B01's imported project sources, its pinned package sources, the public target, the lakefile or the manifest. All tested packet hashes remained unchanged. The final write uses a freshly checked current parent, an expected SHA and `force=false`; the resulting commit and full-file readback evidence are recorded in Issue 1 and the next work checkpoint.
+
+The remaining actual pencil/onto derivative, signed opening, analytic host production, finite jets/material-parameter persistence, sublevel estimates, P02 and global construction remain explicit dependencies. See `DAG.md` and `Audit.md` for the exact distinction between the proved local statements and the requested endpoint.

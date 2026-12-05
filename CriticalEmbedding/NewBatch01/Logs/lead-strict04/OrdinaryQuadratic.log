@@ -1,0 +1,18 @@
+CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean:29:6: error: Application type mismatch: The argument
+  AnalyticAt.prod analyticAt_id analyticAt_id
+has type
+  AnalyticAt ℝ (fun x => (id x, id x)) x
+but is expected to have type
+  AnalyticAt ℝ (Prod.mk x) x
+in the application
+  AnalyticAt.comp
+    (ContinuousLinearMap.analyticAt_bilinear (LinearMap.toContinuousBilinearMap (QuadraticMap.associated Q)) (x, x))
+    (AnalyticAt.prod analyticAt_id analyticAt_id)
+CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean:48:29: error: Application type mismatch: The argument
+  hφan x hx
+has type
+  AnalyticAt.{0, 0, u_1} ℝ φ x
+but is expected to have type
+  AnalyticAt.{0, u_1, u_1} ℝ (fun x => x) (φ x)
+in the application
+  AnalyticAt.prod analyticAt_const (hφan x hx)

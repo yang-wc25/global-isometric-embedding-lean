@@ -1,0 +1,2 @@
+CriticalEmbedding/NewBatch01/ProjectiveQuadratic.lean:36:10: error: Invalid rewrite argument: The pattern to be substituted is a metavariable (`?f (?x + ?y)`) in this equality
+  ?f (?x + ?y) = ?f ?x + ?f ?y + QuadraticMap.polar ?f ?x ?y

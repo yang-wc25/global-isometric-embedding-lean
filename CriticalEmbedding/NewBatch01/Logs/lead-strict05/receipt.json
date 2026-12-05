@@ -1,0 +1,31 @@
+{
+  "scope": "B01 named sources only; not an end-to-end Theorem 1 proof",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "manifest_sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+  "entries": [
+    {
+      "source": "CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean",
+        "CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean"
+      ],
+      "started_utc": "2026-12-05T16:18:05.584262+00:00",
+      "seconds": 13.107258073003322,
+      "exit_code": 1,
+      "source_before": {
+        "sha256": "ffe21c77abea31b96f7ad431cb99352cf3146dee181a65f7d5832e43964dc3db",
+        "git_blob": "0076bc0111df819d4afed1a8cc7863e58f5af2ce"
+      },
+      "source_after": {
+        "sha256": "ffe21c77abea31b96f7ad431cb99352cf3146dee181a65f7d5832e43964dc3db",
+        "git_blob": "0076bc0111df819d4afed1a8cc7863e58f5af2ce"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/lead-strict05/OrdinaryQuadratic.log",
+      "log_sha256": "7254fa62881d55a25129ed041be42d3fb9c00241dbf1b87c20a47cb99be62be0"
+    }
+  ]
+}

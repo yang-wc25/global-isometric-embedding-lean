@@ -1,0 +1,54 @@
+{
+  "lean": "4.35.0",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "baseline": "a862fc21c96dc7041e485a5c4f620df6d0a19391",
+  "compilation": "lake env lean -j 1 -DwarningAsError=true -o <private checked olean path> <source path>",
+  "compile_exit": 0,
+  "axiom_probes": [
+    {
+      "log": "axioms-strict.log",
+      "exit": 0,
+      "decls": 13
+    }
+  ],
+  "sources": [
+    {
+      "file": "CriticalEmbedding/NewBatch01/LowRankCone.lean",
+      "bytes": 3854,
+      "git_blob": "e5df52ce214e6db1c37a875b48e5daef185f2b9e",
+      "sha256": "9c612cbb85e9326226fb10b9f809bfce1915ae446fe50715a390dbf811f9225d",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch01.schurCone",
+        "CriticalEmbedding.NewBatch01.schurBasis",
+        "CriticalEmbedding.NewBatch01.zero_mem_schurCone",
+        "CriticalEmbedding.NewBatch01.smul_mem_schurCone",
+        "CriticalEmbedding.NewBatch01.rank_add_single_le_two",
+        "CriticalEmbedding.NewBatch01.single_pair_mem_schurCone",
+        "CriticalEmbedding.NewBatch01.schurBasis_pair_mem_schurCone"
+      ]
+    },
+    {
+      "file": "CriticalEmbedding/NewBatch01/RankClosure.lean",
+      "bytes": 4601,
+      "git_blob": "a743caecb1d2ac4016a1f7d5bddaf3c14a25beea",
+      "sha256": "0161764ef731d1c54ebbafa718fd0a8de5e7f0f36ccb7871402ad0652339e6a7",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch01.exists_continuous_rank_path",
+        "CriticalEmbedding.NewBatch01.mem_closure_rankStratum_fixed_free",
+        "CriticalEmbedding.NewBatch01.schurCone_mem_closure_ordinary"
+      ]
+    },
+    {
+      "file": "CriticalEmbedding/NewBatch01/RankOpen.lean",
+      "bytes": 2514,
+      "git_blob": "867ccb124a3f63cbb2627f5ee26dfddf58b7d407",
+      "sha256": "ee2868d40bc8a3169ffafaea8053913d79f6c982016bf0789cc98cdd1adbfbcc",
+      "public_declarations": [
+        "CriticalEmbedding.NewBatch01.isOpen_matrix_rank_ge",
+        "CriticalEmbedding.NewBatch01.rank_mul_eq_middle",
+        "CriticalEmbedding.NewBatch01.isOpen_factor_product_rank_eq"
+      ]
+    }
+  ]
+}

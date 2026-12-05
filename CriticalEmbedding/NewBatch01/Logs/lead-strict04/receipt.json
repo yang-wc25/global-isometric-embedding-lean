@@ -1,0 +1,127 @@
+{
+  "scope": "B01 named sources only; not an end-to-end Theorem 1 proof",
+  "toolchain": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "manifest_sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+  "entries": [
+    {
+      "source": "CriticalEmbedding/NewBatch01/ProjectiveQuadratic.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/ProjectiveQuadratic.olean",
+        "CriticalEmbedding/NewBatch01/ProjectiveQuadratic.lean"
+      ],
+      "started_utc": "2026-12-05T16:17:29.100335+00:00",
+      "seconds": 2.2195532449986786,
+      "exit_code": 0,
+      "source_before": {
+        "sha256": "d138e1a3631a0b3cd6271f6c2e872ab2c1b86aa6b8a896011d29cef60d441c78",
+        "git_blob": "85792952fffe8e111c926ad37e6bdc9ecb6c9c49"
+      },
+      "source_after": {
+        "sha256": "d138e1a3631a0b3cd6271f6c2e872ab2c1b86aa6b8a896011d29cef60d441c78",
+        "git_blob": "85792952fffe8e111c926ad37e6bdc9ecb6c9c49"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/lead-strict04/ProjectiveQuadratic.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/RankClosure.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/RankClosure.olean",
+        "CriticalEmbedding/NewBatch01/RankClosure.lean"
+      ],
+      "started_utc": "2026-12-05T16:17:31.320531+00:00",
+      "seconds": 1.7460906970009091,
+      "exit_code": 0,
+      "source_before": {
+        "sha256": "0161764ef731d1c54ebbafa718fd0a8de5e7f0f36ccb7871402ad0652339e6a7",
+        "git_blob": "a743caecb1d2ac4016a1f7d5bddaf3c14a25beea"
+      },
+      "source_after": {
+        "sha256": "0161764ef731d1c54ebbafa718fd0a8de5e7f0f36ccb7871402ad0652339e6a7",
+        "git_blob": "a743caecb1d2ac4016a1f7d5bddaf3c14a25beea"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/lead-strict04/RankClosure.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/RankFactorization.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/RankFactorization.olean",
+        "CriticalEmbedding/NewBatch01/RankFactorization.lean"
+      ],
+      "started_utc": "2026-12-05T16:17:33.067114+00:00",
+      "seconds": 1.9088716699989163,
+      "exit_code": 0,
+      "source_before": {
+        "sha256": "5e5cc5c8d3b59ab46989533549eb735eca77c229e991218c664c7846e90c0034",
+        "git_blob": "630509a2be50a6090836c2ec68d4b919f46ba83d"
+      },
+      "source_after": {
+        "sha256": "5e5cc5c8d3b59ab46989533549eb735eca77c229e991218c664c7846e90c0034",
+        "git_blob": "630509a2be50a6090836c2ec68d4b919f46ba83d"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/lead-strict04/RankFactorization.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/AnalyticRankCone.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/AnalyticRankCone.olean",
+        "CriticalEmbedding/NewBatch01/AnalyticRankCone.lean"
+      ],
+      "started_utc": "2026-12-05T16:17:34.976983+00:00",
+      "seconds": 2.9537421349959914,
+      "exit_code": 0,
+      "source_before": {
+        "sha256": "ca72917b8612433207d7bf4add606256d3e185d46cf6ab33c38b852d0d541a2a",
+        "git_blob": "100855a4daddee863ef2b70cffafe8c690565682"
+      },
+      "source_after": {
+        "sha256": "ca72917b8612433207d7bf4add606256d3e185d46cf6ab33c38b852d0d541a2a",
+        "git_blob": "100855a4daddee863ef2b70cffafe8c690565682"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/lead-strict04/AnalyticRankCone.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/repo/.b01-verified-olean/CriticalEmbedding/NewBatch01/OrdinaryQuadratic.olean",
+        "CriticalEmbedding/NewBatch01/OrdinaryQuadratic.lean"
+      ],
+      "started_utc": "2026-12-05T16:17:37.931719+00:00",
+      "seconds": 2.0617346509970957,
+      "exit_code": 1,
+      "source_before": {
+        "sha256": "3e08d1b38d216556e54e91593024a4e3152bced070744d567e014e0cf8a97bec",
+        "git_blob": "b98d1e9078a467bd834d2ed15950d734312c6772"
+      },
+      "source_after": {
+        "sha256": "3e08d1b38d216556e54e91593024a4e3152bced070744d567e014e0cf8a97bec",
+        "git_blob": "b98d1e9078a467bd834d2ed15950d734312c6772"
+      },
+      "log": "CriticalEmbedding/NewBatch01/Logs/lead-strict04/OrdinaryQuadratic.log",
+      "log_sha256": "fb31a9680cc077f6f78a15f9d1c11e408ba3ddba8ae0e30fa69a83c62a93c9aa"
+    }
+  ]
+}
