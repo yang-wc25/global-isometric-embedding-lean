@@ -1,0 +1,97 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalRootHessian.lean": "161c3c18078517824064ddf4e10093d17d701e4010f606ef1b829d4b13e060b5",
+    "CriticalEmbedding/NewBatch06/PhysicalGramPersistence.lean": "d34501e5ad0e1817f23184dc7e6a68c978572d4cace8919d6552efa08cfb2ed8",
+    "CriticalEmbedding/NewBatch06/PhysicalRootSpectrum.lean": "8c3b52e7ca9904ac4ed6ea511ab2cf43ba747548c9bc37ea1537f50c1e879ce4",
+    "CriticalEmbedding/NewBatch06/PhysicalRootSpectrumChecks.lean": "43632f317e1ea8dc26afac914dcd4663037fa7cd025ef0cd267d30738956d39c"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalRootHessian.lean": "161c3c18078517824064ddf4e10093d17d701e4010f606ef1b829d4b13e060b5",
+    "CriticalEmbedding/NewBatch06/PhysicalGramPersistence.lean": "d34501e5ad0e1817f23184dc7e6a68c978572d4cace8919d6552efa08cfb2ed8",
+    "CriticalEmbedding/NewBatch06/PhysicalRootSpectrum.lean": "8c3b52e7ca9904ac4ed6ea511ab2cf43ba747548c9bc37ea1537f50c1e879ce4",
+    "CriticalEmbedding/NewBatch06/PhysicalRootSpectrumChecks.lean": "43632f317e1ea8dc26afac914dcd4663037fa7cd025ef0cd267d30738956d39c"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.066,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.PhysicalRootSpectrumChecks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 13.556,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.138,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/PhysicalRootSpectrumChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.121,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 4,
+    "signature_count": 4,
+    "declarations": {
+      "CriticalEmbedding.NewBatch06.exists_smooth_hessian_along_physical_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_nearby_smooth_physical_root_and_hessian": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.eventually_independent_columns_and_positive_phaseRowGram": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_nearby_physical_root_spectrum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_axiom_names": [],
+    "unexpected_axiom_names": [],
+    "missing_signature_names": [],
+    "unexpected_signature_names": [],
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "exit_status": 0,
+  "scope": "Common physical root, its positive Hessian, Gram persistence, and its weighted spectrum."
+}

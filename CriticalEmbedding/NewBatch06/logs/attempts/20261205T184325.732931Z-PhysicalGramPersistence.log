@@ -1,0 +1,14 @@
+QUEUED_UTC: 20261205T184325.732931Z
+START_UTC: 2026-12-05T18:47:09.012711+00:00
+SOURCE: CriticalEmbedding/NewBatch06/PhysicalGramPersistence.lean
+SHA256: 904432974e97677464e8057472c8994ff87769a13fdcce5ad851b136f7b62ed9
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/PhysicalGramPersistence.olean CriticalEmbedding/NewBatch06/PhysicalGramPersistence.lean
+
+CriticalEmbedding/NewBatch06/PhysicalGramPersistence.lean:30:4: error: Unused tactic linter: `change B₀ *ᵥ ((U x₀) *ᵥ v) = v` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.177
+FINAL_SOURCE_SHA256: 904432974e97677464e8057472c8994ff87769a13fdcce5ad851b136f7b62ed9

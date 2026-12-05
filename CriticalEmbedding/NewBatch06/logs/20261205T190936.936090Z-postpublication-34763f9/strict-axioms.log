@@ -1,0 +1,107 @@
+START_UTC: 2026-12-05T19:15:40.369379+00:00
+CWD: /workspace/scratch/331958c84fb6/intake/readback-34763f93c434/repo
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "CriticalEmbedding/NewBatch06/ElectedSpectralChartChecks.lean"]
+LEAN_NUM_THREADS=1
+
+CriticalEmbedding.NewBatch06.exists_inner_closed_bracket_at_same_center {f : ℝ → ℝ} {P : ℝ → Prop} {l t r μ : ℝ}
+  (hlt : l < t) (htr : t < r) (hμ : 0 < μ) (hf : ∀ s ∈ Set.Icc l r, μ ≤ deriv f s) (hp : ∀ᶠ (s : ℝ) in nhds t, P s) :
+  ∃ L R η, l < L ∧ L < t ∧ t < R ∧ R < r ∧ 0 < η ∧ f L + η < f t ∧ f t + η < f R ∧ ∀ s ∈ Set.Icc L R, P s
+CriticalEmbedding.NewBatch06.exists_physical_spectral_window_at_center.{u_1, u_2} {ι : Type u_1} {κ : Type u_2}
+  [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (X F : Matrix ι κ ℂ) (a c₀ c₁ : κ → ℝ) (q : ℚ) {l r t μ : ℝ}
+  (ht : t ∈ Set.Ioo l r) (hμ : 0 < μ)
+  (hcenter : planeSpectralRatio (physicalRealForm X F) (physicalImagForm X F) a c₀ c₁ t = quadraticSurd q)
+  (hwindow :
+    ∀ s ∈ Set.Icc l r,
+      have P := realPairColumns a (c₀ + s • c₁);
+      phaseCompatibilityMatrix (X * P) (F * P) = 0 ∧ (phaseRowGram (X * P) (F * P)).PosDef)
+  (hfloor : ∀ s ∈ Set.Icc l r, μ ≤ deriv (planeSpectralRatio (physicalRealForm X F) (physicalImagForm X F) a c₀ c₁) s) :
+  ∃ H,
+    have U := fun s => weightedPhysicalPair (H s) X a (c₀ + s • c₁);
+    have p := fun s => spectralPlus (gramCross (U s)) (gramDet (U s));
+    have m := fun s => spectralMinus (gramCross (U s)) (gramDet (U s));
+    have actual := fun s => p s / |m s|;
+    ∃ L R η,
+      l < L ∧
+        L < t ∧
+          t < R ∧
+            R < r ∧
+              0 < η ∧
+                actual L + η < quadraticSurd q ∧
+                  quadraticSurd q + η < actual R ∧
+                    actual t = quadraticSurd q ∧
+                      (∀ s ∈ Set.Icc L R, actual s = quadraticSurd q ↔ s = t) ∧
+                        (∀ s ∈ Set.Icc L R, |s - t| ≤ |actual s - quadraticSurd q| / μ) ∧
+                          ∀ s ∈ Set.Icc L R,
+                            have P := realPairColumns a (c₀ + s • c₁);
+                            μ ≤ deriv actual s ∧
+                              actual s = planeSpectralRatio (physicalRealForm X F) (physicalImagForm X F) a c₀ c₁ s ∧
+                                ContDiffAt ℝ (↑⊤) H s ∧
+                                  (H s).transpose = H s ∧
+                                    H s * (X * P) = F * P ∧
+                                      (phaseImaginaryWeight (H s)).PosDef ∧
+                                        0 < p s ∧
+                                          m s < 0 ∧
+                                            ↑(p s) ∈ spectrum ℂ (twoColumnOperator (U s)) ∧
+                                              ↑(m s) ∈ spectrum ℂ (twoColumnOperator (U s))
+CriticalEmbedding.NewBatch06.exists_elected_physical_spectral_chart.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2}
+  {W : Type u_3} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] [AddCommGroup W] [Module ℝ W]
+  (X F : W →ₗ[ℝ] Matrix ι κ ℝ) (b₁ b₂ : W)
+  (hrank : 9 ≤ ((phaseRowGram (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂))).map Complex.re).rank)
+  (hgood :
+    ∃ g,
+      LinearIndependent ℝ fun i =>
+        (physicalReadingForms (columnsOfRealImag (X b₁) (X b₂)) (columnsOfRealImag (F b₁) (F b₂)) i) g)
+  {δ : ℝ} (hδ : 0 < δ) :
+  LinearIndependent ℝ ![b₁, b₂] ∧
+    ∃ d,
+      (d = b₂ ∨ d = -b₂) ∧
+        LinearIndependent ℝ ![b₁, d] ∧
+          ∃ a c₀ c₁,
+            have X' := columnsOfRealImag (X b₁) (X d);
+            have F' := columnsOfRealImag (F b₁) (F d);
+            have S := physicalRealForm X' F';
+            have J := physicalImagForm X' F';
+            have D := planeDiscriminant S J a c₀;
+            have μ := 1 / √D;
+            have plane := planeSpectralRatio S J a c₀ c₁;
+            0 < D ∧
+              (LinearIndependent ℝ fun i => (physicalReadingForms X' F' i) a) ∧
+                ∃ l r q t H L R η,
+                  have weighted := fun s => weightedPhysicalPair (H s) X' a (c₀ + s • c₁);
+                  have p := fun s => spectralPlus (gramCross (weighted s)) (gramDet (weighted s));
+                  have m := fun s => spectralMinus (gramCross (weighted s)) (gramDet (weighted s));
+                  have actual := fun s => p s / |m s|;
+                  0 < l ∧
+                    l < L ∧
+                      L < t ∧
+                        t < R ∧
+                          R < r ∧
+                            r < δ ∧
+                              0 < η ∧
+                                0 < quadraticSurd q ∧
+                                  Irrational (quadraticSurd q) ∧
+                                    actual L + η < quadraticSurd q ∧
+                                      quadraticSurd q + η < actual R ∧
+                                        actual t = quadraticSurd q ∧
+                                          (∀ s ∈ Set.Icc L R, actual s = quadraticSurd q ↔ s = t) ∧
+                                            (∀ s ∈ Set.Icc L R, |s - t| ≤ |actual s - quadraticSurd q| / μ) ∧
+                                              ∀ τ ∈ Set.Icc L R,
+                                                have c := c₀ + τ • c₁;
+                                                have U :=
+                                                  physicalRightColumns (restrictPhysicalLeftPair X a c) ![b₁, d];
+                                                have V :=
+                                                  physicalRightColumns (restrictPhysicalLeftPair F a c) ![b₁, d];
+                                                have slope := ↑(-4 * τ);
+                                                phaseCompatibilityMatrix U V = 0 ∧ (phaseRowGram U V).PosDef ∧ ⋯ ∧ ⋯
+'CriticalEmbedding.NewBatch06.exists_inner_closed_bracket_at_same_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_physical_spectral_window_at_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch06.exists_elected_physical_spectral_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.224

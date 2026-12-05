@@ -155,3 +155,33 @@ All six source hashes stayed fixed. The seven exact signatures and axiom
 lists matched again, with only the three standard axioms. Full evidence is
 in fifth-publication-readback.json and
 logs/20261205T184822.467048Z-postpublication-44cbd33/.
+
+## Sixth group: published, fully read back and rebuilt
+
+Commit `34763f93c4340e6be3fc2671ea75a0f039c7e28b` has parent and
+expected_sha `2e634036ced75121993cd076e259f9daaaa3280b` and tree
+`4b1cbf72f8549692e2e7e50f0a51c046c47b9a73`. The force=false update
+succeeded. All28 changed files were fetched in full, with exact UTF-8 and
+Git blob equality. The one-commit comparison equals the owned allowlist.
+The first unsuccessful candidate was not on main: another owner's commit
+advanced the expected parent. Its exact error, observed head and diverged
+comparison are retained in logs/sixth-publication-first-cas-attempt.json.
+The publication was rebuilt on the observed main without force or branch.
+
+The actual downloaded snapshot contains1186 verified external baseline
+files and204 cumulative owned files, with an initially absent build
+directory. The downloaded verifier actually completed all four commands:
+
+| Command | Exit | Elapsed |
+|---|---:|---:|
+| versions | 0 | 0.064 s |
+| lake-explicit | 0 | 107.011 s |
+| lake-default | 0 | 7.213 s |
+| strict-axioms | 0 | 2.224 s |
+
+All four source hashes stayed fixed. The exact three signatures and three
+axiom reports match, with only propext, Classical.choice and Quot.sound.
+The complete immutable output is in
+logs/20261205T190936.936090Z-postpublication-34763f9/ and
+sixth-publication-readback.json. This is H4/H5/H6 only; later continued-root,
+regularity and common-parameter-window consumers retain separate checks.

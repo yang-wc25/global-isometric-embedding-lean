@@ -451,3 +451,81 @@ unchanged. These two consumers do not construct a physical Schur family or
 its central derivative data. The reuse_bridge agent owns them after main
 f4314ecd synchronization and Issue review through7443569602; all previous
 frozen groups exclude H12/H13.
+
+## H14: the same continued physical ratio on the central slice
+
+PhysicalRootSlice.lean will contain exactly one public theorem,
+continuedPhysicalRatio_baseSlice_germ. Its functions A,B : real -> complex
+two-column matrices, g : real -> complex and H : real -> square complex
+matrices are the ALREADY chosen central restrictions of a joint family.
+No new root or Hessian is selected, and no continuity premise is imposed.
+Fix X0,F0 : Matrix iota kappa complex and a,c0,c1 : kappa -> real. Near the
+interior center t, assume A(s)=X0*C(s) and B(s)=F0*C(s), where
+C(s)=realPairColumns a (c0+s*c1). Also assume near t the existing physical
+compatibility curve of X0*C(s),F0*C(s) has no complex zero other than zero.
+This is the already proved E2 conclusion restricted to a two-sided interior
+neighborhood; an endpoint or a single-point equality does not suffice.
+Finally assume near t that the SAME H is symmetric, interpolates the SAME
+chart columns U=rightChartColumns A g, V=rightChartColumns B g, and has
+positive semidefinite imaginary weight.
+
+Actual graph isotropy makes g(s) a zero of the existing curve; E2's zero-only
+conclusion therefore identifies g(s)=0 on the central germ. This is only an
+internal substitution, not a second central-root or IFT producer. Rewrite
+U,V with the actual two-column matches and directly use G1e
+weightedPhysicalPair_ratio_germ. Return both the germ equality of the SAME
+weighted actual ratio with planeSpectralRatio(X0,F0,a,c0,c1), and equality of
+their ordinary derivatives at t. No Gram identity, ratio identity, smooth
+square root, regular H, global root uniqueness after perturbation, or
+preselected new root is an extra input.
+
+The original reuse_bridge agent owns this one consumer. Before this freeze
+main221eb7596850b2416b6cf672b6581335b1846b23 was synchronized: all1196
+external source/document/config blobs verified. Issue review is through
+7443772892 (304 comments). The original OpenedCompatibility and
+OpenedRightFrame remain unpublished in that full tree and uniquely owned
+by the original team; neither is copied or imported. H14 is outside the
+seventh four-name and eighth three-name verification groups.
+
+## H15: one actual continued ratio, common parameter window and the same target
+
+PhysicalRootWindow.lean will have one public theorem,
+exists_uniform_continued_physical_ratio_bracket. Let P be any real normed
+parameter space, W a real module without a topology, and iota,kappa finite.
+Inputs are the SAME X,F : P x real -> W ->linear[real] Matrix iota (Fin 2) real,
+right pair b, base (p0,t), and eventual real C-infinity of their four b
+evaluations. Fix X0,F0 : Matrix iota kappa complex, a,c0,c1, q : rational,
+l<t<r, and mu>0. On a two-sided central germ, the actual raw right columns
+A(p0,s),B(p0,s) must equal X0*C(s),F0*C(s). On that germ the existing curve
+has zero set exactly {0}. The same central restricted physical Gram at t
+is positive definite and has nonzero imaginary 01 entry. The old plane
+ratio has mu<=its ordinary derivative on Icc l r and at t equals
+quadraticSurd(q). These are the existing E2 data and the true joint physical
+family inputs; neither a continued actual ratio nor its floor is assumed.
+
+Derive the base root from the central zero-set equivalence, then call H10
+once for g,H. Pull its event back to the central slice and call H14 for
+the same actual ratio germ and derivative. H11 on the existing Gram germ
+gives joint C-infinity of that actual ratio; H12 produces a signed partial
+derivative bound strictly above mu/2 in a common product neighborhood.
+Use Mathlib product-neighborhood APIs, then H4 on the ORIGINAL plane and
+old Icc to select l<L<t<R<r and eta>0 inside the SAME good time neighborhood.
+Central germ equality identifies its two actual endpoint values. Their
+joint continuity preserves the same strict endpoint margins for one p0
+neighborhood. There is no second generic compact-reserve producer.
+
+Return the SAME g,H, g(p0,t)=0, their original joint local root uniqueness,
+the central actual-ratio germ/target, L,R,eta and eventually in p: both
+actual endpoint margins about the SAME quadraticSurd(q), and for EVERY
+s in Icc L R, the true signed partial derivative is >mu/2, the actual ratio
+is jointly C-infinity, and the H10 actual phase, Gram and signed-spectrum
+conditions hold. Directly reuse SpectralCenter for each such p to obtain
+one unique interior solution and residual-distance bound with denominator
+mu/2. This only gives the mathematical slice center; no new geometric
+Schur family or Installation moving-center producer is claimed.
+
+The original proof direct agent owns this consumer after mainbab014fc
+(full sha in the claim) synchronization:1215 external files all match their
+Git blobs. All307 Issue comments through7443787126 were read. This new
+source is excluded from the seventh four-name and eighth three-name checks.
+No full preassigned time guard is inferred from the local H10 branch.

@@ -109,3 +109,7 @@ H4/H5/H6 form the next three-theorem consumer group. H7/H8/H9 remain outside
 that frozen scope. The original opened-right coordinate, determinant and
 frame results are not duplicated; their later expression bridge is described
 in NEXT.md and is blocked on their actual publication.
+
+| H14 | Identify the same continued actual weighted ratio and its ordinary derivative with the elected central-plane ratio on a two-sided germ | E2 zero-only curve, actual graph isotropy, G1e | PhysicalRootSlice.lean |
+
+| H15 | Produce one parameter neighborhood and a new inner closed interval with the same actual root/H, fixed quadratic target, signed floor, strict endpoint margins and slice inverse bound | H10, H14, H11, H12, H4, SpectralCenter | PhysicalRootWindow.lean |

@@ -175,3 +175,20 @@ and `verify_elected_spectral_chart.py`.
 Physical-root continuation, Gram persistence and the spectrum after that
 continuation are a later verification group. Their validity is not inferred
 from this same-center election checkpoint.
+
+## Seventh source group: spectrum on the same continued physical root
+
+PhysicalRootHessian has two proved consumers: one positive interpolating H
+for a given physical root, and joint production of g then that same H.
+PhysicalGramPersistence preserves the actual position-column independence
+and actual positive Gram using only the position continuity at the mark.
+PhysicalRootSpectrum combines them once, retaining joint local root
+uniqueness, the actual weighted Gram, signed spectral values and ratio.
+
+The three production files and PhysicalRootSpectrumChecks have completed
+actual explicit Lake, default Lake and fresh strict verification, all exit0.
+All four exact public signatures and all four transitive axiom reports match,
+with only the standard three axioms and unchanged source hashes. See
+PHYSICAL_ROOT_SPECTRUM_VERIFICATION.md, PHYSICAL_ROOT_SPECTRUM_AUDIT.md and
+verify_physical_root_spectrum.py. Later regularity, derivative-floor and
+central-slice consumers are separate scopes and are not counted here.

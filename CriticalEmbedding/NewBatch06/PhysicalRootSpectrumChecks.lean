@@ -1,0 +1,17 @@
+import CriticalEmbedding.NewBatch06.PhysicalRootSpectrum
+
+/-! Signatures and transitive axioms on the continued physical compatibility root. -/
+
+namespace CriticalEmbedding.NewBatch06
+
+#check exists_smooth_hessian_along_physical_root
+#check exists_nearby_smooth_physical_root_and_hessian
+#check eventually_independent_columns_and_positive_phaseRowGram
+#check exists_nearby_physical_root_spectrum
+
+#print axioms exists_smooth_hessian_along_physical_root
+#print axioms exists_nearby_smooth_physical_root_and_hessian
+#print axioms eventually_independent_columns_and_positive_phaseRowGram
+#print axioms exists_nearby_physical_root_spectrum
+
+end CriticalEmbedding.NewBatch06

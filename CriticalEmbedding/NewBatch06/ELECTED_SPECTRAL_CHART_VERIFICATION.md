@@ -67,3 +67,14 @@ inputs. The theorem does not produce the actual Schur-opened family, a
 material perturbation's uniform speed estimates, or the global embedding.
 The later physical-root/Hessian/Gram consumers have separate source counts
 and verification records.
+
+## Actual downloaded postpublication build
+
+The fixed commit34763f93c4340e6be3fc2671ea75a0f039c7e28b was fully
+read back before constructing the independent1186+204-file snapshot.
+Its build directory was initially absent. The downloaded verifier then
+returned0 for version, explicit Lake, default Lake and fresh strict, taking
+0.064,107.011,7.213 and2.224 seconds respectively. All four source hashes
+were unchanged, and exactly three signatures/standard-three axiom lists
+were reproduced. Full raw output and publication scope are recorded in
+sixth-publication-readback.json and the postpublication-34763f9 log directory.

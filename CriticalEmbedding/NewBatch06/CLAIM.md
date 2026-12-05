@@ -96,3 +96,31 @@ Issue #1记录：7440977130原登记；7441001905、7441020276退回L；
 不改共享配置。保留每次真实失败与成功编译记录，独立#print axioms只允许标准公理。
 根按届时最新main、expected_sha、force=false只发布本路径，逐文件全文读回再实编。
 主入口仍仅Target定义，辅助模块通过不能代表Theorem1完成；发布不是停止条件。
+
+### H14 frozen before implementation, 2026-12-05 19:12 UTC
+
+Only PhysicalRootSlice.lean, one public continuedPhysicalRatio_baseSlice_germ,
+owned by the original reuse_bridge direct agent. The precise interface and
+original-owner boundary are frozen in NEXT.md. Main221eb759 and Issue304
+comments through7443772892 checked; no new team, branch, scheduler or
+original opened-root/frame claim. No compilation or proof is claimed yet.
+
+### Seventh group actual complete gate
+
+H7/H8/H9/H10 now have actual version/explicit Lake/default Lake/fresh strict
+exit0 at logs/20261205T190736.522164Z-physical-root-spectrum-prepublication.
+Four-source hashes stayed fixed, all four signatures and axiom reports
+match exactly, and the axiom union is the standard three. Independent audit
+SHA c9ecb61cf0eda9247faaa12e985ce7ade5582ebec10649d7c2d5056d414e2096.
+H11's second strict attempt and H12/H13's first strict attempt also passed,
+but their separate three-name full gate and future consumers are excluded.
+
+### H15 frozen before implementation, 2026-12-05 19:15 UTC
+
+Only PhysicalRootWindow.lean, one public
+exists_uniform_continued_physical_ratio_bracket, original proof direct agent.
+Mainbab014fc980a6f2af239e6cc263ece892078a5d0 and all307 Issue comments
+through7443787126 checked;1215 external files verified. Exact inputs, same
+witness quantifiers, new inner interval, retained target and proof reuse
+are fixed in NEXT.md. Production of the actual joint physical/Schur family
+remains upstream. This leaf has not yet been implemented or compiled.

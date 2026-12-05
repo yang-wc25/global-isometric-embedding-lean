@@ -1,0 +1,29 @@
+QUEUED_UTC: 20261205T183926.783535Z
+START_UTC: 2026-12-05T18:46:21.711313+00:00
+SOURCE: CriticalEmbedding/NewBatch06/PhysicalRootHessian.lean
+SHA256: 16db4cf5d541cebfee07d8b97d4313e7fd9c4617ab7a1ca410325ebc887c7f15
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/PhysicalRootHessian.olean CriticalEmbedding/NewBatch06/PhysicalRootHessian.lean
+
+CriticalEmbedding/NewBatch06/PhysicalRootHessian.lean:16:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.NewBatch06.PhysicalRootHessian.0.CriticalEmbedding.NewBatch06.contDiffAt_physicalColumns`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/NewBatch06/PhysicalRootHessian.lean:33:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.NewBatch06.PhysicalRootHessian.0.CriticalEmbedding.NewBatch06.contDiffAt_chartColumns`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/NewBatch06/PhysicalRootHessian.lean:45:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.NewBatch06.PhysicalRootHessian.0.CriticalEmbedding.NewBatch06.phaseCompatibilityMatrix_zero_of_entry`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.737
+FINAL_SOURCE_SHA256: 16db4cf5d541cebfee07d8b97d4313e7fd9c4617ab7a1ca410325ebc887c7f15
