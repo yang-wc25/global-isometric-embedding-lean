@@ -1,0 +1,32 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorParityChecks.olean CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+SOURCE_SHA256=e975de987a01a6c6e5274898f3d142d67d3d36b33fc96185b5f90271cca8e61a
+LEAN_PATH=/workspace/scratch/279a81981324/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:42:32: error: don't know how to synthesize placeholder for argument `a`
+context:
+⊢ Fin 0 → Fin 0 → ℂ
+CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:39:34: error: unsolved goals
+⊢ (exteriorHilbertEquiv 0)
+      ((ExteriorAlgebra.map (-LinearMap.id)).toLinearMap ↑((exteriorPower.ιMulti ℂ 0) fun i => i.elim0)) =
+    (exteriorHilbertEquiv 0) 1
+'CriticalEmbedding.CompactParametrix.ExteriorParityDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.ExteriorParityHilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorParityBladeIndexEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorParityEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorParityEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorParityInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorParityInclusion_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorParityInclusion_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.537

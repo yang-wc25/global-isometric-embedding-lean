@@ -1,0 +1,25 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorParityChecks.olean CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+SOURCE_SHA256=4b98cf5441f8eaa03e4222ea9d680224292677e6267e6af57b8c39fc8e896dc3
+LEAN_PATH=/workspace/scratch/279a81981324/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+'CriticalEmbedding.CompactParametrix.ExteriorParityDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.ExteriorParityHilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorParityBladeIndexEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorParityEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorParityEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorParityInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorParityInclusion_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.CompactParametrix.exteriorParityInclusion_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.182

@@ -72,3 +72,12 @@ not identify the concrete Hardy kernel. The existing
 `fredholm_restrict_of_compact_parametrix` can later consume B04's actual
 `D`, its same compact square error, closed even/odd sectors and genuine
 bidirectional interchange directly. No second restriction theorem is needed.
+
+
+CP20 source commit `fe3b1384bb3308e73c09a433e51007c3d9841a4a` has complete
+nineteen-file readback and two downloaded sources; postpublication rebuilding
+remains pending. CP18/19's separate five-source allowlist identifies the
+original algebraic parity representation with the finite Hilbert factor and
+its actual orthogonal parity projection. It does not choose the completed
+Hardy tensor's even/odd carriers or prove the concrete total-degree kernel;
+those actual instances remain B04's next consumers.

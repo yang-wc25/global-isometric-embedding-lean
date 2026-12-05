@@ -391,7 +391,7 @@
         "Mathlib finrank_fin_fun and card_le_univ"
       ],
       "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": false
+      "publish": true
     },
     {
       "id": "NB03.CP18b",
@@ -402,7 +402,7 @@
         "Mathlib Pi linear equivalences"
       ],
       "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": false
+      "publish": true
     },
     {
       "id": "NB03.CP18c",
@@ -413,7 +413,7 @@
         "Mathlib LinearIsometry.piLpExtendByZero"
       ],
       "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": false
+      "publish": true
     },
     {
       "id": "NB03.CP18d",
@@ -424,7 +424,7 @@
         "Mathlib exteriorPower.coe_map"
       ],
       "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": false
+      "publish": true
     },
     {
       "id": "NB03.CP19",
@@ -436,7 +436,7 @@
         "Mathlib starProjection characterization"
       ],
       "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": false
+      "publish": true
     },
     {
       "id": "NB03.CP20a",
@@ -446,8 +446,9 @@
         "Mathlib Pythagorean norm identity",
         "actual bounded differential comp-self equals zero"
       ],
-      "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": true
+      "status": "published_full_readback_actual_postpublication_rebuild_pending",
+      "publish": true,
+      "published_commit": "fe3b1384bb3308e73c09a433e51007c3d9841a4a"
     },
     {
       "id": "NB03.CP20b",
@@ -456,8 +457,9 @@
         "Mathlib ContinuousLinearMap.ker_self_comp_adjoint",
         "actual square-zero equation and actual kernel"
       ],
-      "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": true
+      "status": "published_full_readback_actual_postpublication_rebuild_pending",
+      "publish": true,
+      "published_commit": "fe3b1384bb3308e73c09a433e51007c3d9841a4a"
     }
   ],
   "outgoing": [
@@ -498,5 +500,7 @@
   "cp20_claim": 7443667955,
   "degree_packet_prepublication": "Logs/selected-lake-sectors_lake09.json; exit0, 2920 jobs, 20 standard-axiom closures; previous bounded attempt exit124 preserved",
   "degree_source_commit": "221eb7596850b2416b6cf672b6581335b1846b23",
-  "degree_postpublication": "DEGREE_POST_PUBLICATION_VERIFICATION.json; actual six-module rebuild exit0, 2920jobs,20standard axiom closures"
+  "degree_postpublication": "DEGREE_POST_PUBLICATION_VERIFICATION.json; actual six-module rebuild exit0, 2920jobs,20standard axiom closures",
+  "energy_source_commit": "fe3b1384bb3308e73c09a433e51007c3d9841a4a",
+  "energy_source_readback": "READBACK_ENERGY.json; exact19 full files,17 actual changes,downloaded2sources; actual postrebuild pending"
 }

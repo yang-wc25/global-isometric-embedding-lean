@@ -1,0 +1,51 @@
+{
+  "fixed_remote_commit": "2a5ffede6cbd84f8ec5c9e2e9f3b40401895845a",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "recorded_at": "2026-12-05T18:27:20.438759+00:00",
+  "files": [
+    {
+      "source": "CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean",
+      "git_blob": "f9a92798c0fc0507ec4eb6d0c7c77fa75416a6d5",
+      "sha256": "68cdaf17cbdf0fb61ee7d673b72ef15b5c50f1882487932f1d0217a7f3484762",
+      "complete_remote_text_equal": true,
+      "origin_source_equal": true,
+      "origin_trace_sha256": "b3d3cbc80cbae355e297c3788eaa053cec4936c71ceb44c6bdf597e711ca1da1",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.olean",
+          "sha256": "c89ae3a04f24d7fc9004a8aca94004fca19ecfceba1d67e5beb1cda8d36f9b96",
+          "origin": "/workspace/scratch/f5a7ae6d542e/repo/.lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.olean"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.ilean",
+          "sha256": "927c59e5d7baf8f9f1fe1de026fbc3b8e3284c17118799612e72c304c0d00184",
+          "origin": "/workspace/scratch/f5a7ae6d542e/repo/.lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.ilean"
+        }
+      ],
+      "local_lake_trace_exists": false
+    },
+    {
+      "source": "CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean",
+      "git_blob": "56da13b717cab04e52548f6bb1711d743e342a43",
+      "sha256": "284abb58520db0f913bf55b62a73c743269c411e2556ff617cb79e0394a7ceec",
+      "complete_remote_text_equal": true,
+      "origin_source_equal": true,
+      "origin_trace_sha256": "6b85ea64272bc6075a3441c98fac1244e77f38117e3db55f69d9b83e09d07419",
+      "artifacts": [
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.olean",
+          "sha256": "43a4ae2e3b33700f44aea33896c0330005ff1a51eebd7b5ee7d0722477e05715",
+          "origin": "/workspace/scratch/f5a7ae6d542e/repo/.lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.olean"
+        },
+        {
+          "path": ".lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.ilean",
+          "sha256": "6dd1dbc057628cd12851948fb2be48b0844e26f2a9b02141c3fac6b0238ac6e2",
+          "origin": "/workspace/scratch/f5a7ae6d542e/repo/.lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.ilean"
+        }
+      ],
+      "local_lake_trace_exists": false
+    }
+  ],
+  "scope": "Reuse of four matching original-owner dependency artifacts for initial direct checks. No local dependency compilation is claimed. No Lake trace was copied; the later explicit Lake gate must resolve the actual published source imports."
+}

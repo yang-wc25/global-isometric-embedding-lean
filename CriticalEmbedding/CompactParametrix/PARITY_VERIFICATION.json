@@ -1,0 +1,183 @@
+{
+  "packet": "parity",
+  "publication_parent": "b07dac267928fd39705a253f0706a4cfd34c16da",
+  "status": "strict_and_explicit_joint_lake_verified_before_source_publication",
+  "source_files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorParity.lean",
+      "source_sha256": "96eba78eb5bf4341b88a46effd2902cf36e49fc2fc8613d3d661247fdb46d483",
+      "source_git_blob": "434beb0f917b529a953f5039a078718e5821c74a",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorParity-exterior07.json",
+      "strict_log_sha256": "e63073df996ca1953c76832ebaa6676195024efa9974ddbb39b57338e2b00dc8",
+      "strict_exit": 0,
+      "strict_seconds": 2.2249647159987944
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorParityTransport.lean",
+      "source_sha256": "b8b388c0b96d381e15b4b08c30bf361901f21d46c310b1f70067ea41f548b7b6",
+      "source_git_blob": "4203ddbdf9197cb989076dcf46517d0f0cc5a429",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorParityTransport-exterior07.json",
+      "strict_log_sha256": "0bd29abc59685770f00a2e457ca493015d1e6039ea049cbd657156832993d462",
+      "strict_exit": 0,
+      "strict_seconds": 2.573408844997175
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean",
+      "source_sha256": "4b98cf5441f8eaa03e4222ea9d680224292677e6267e6af57b8c39fc8e896dc3",
+      "source_git_blob": "4f24a0e5f2d5a461505478bf12c522d7c7d0d0f3",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorParityChecks-degree_post20.json",
+      "strict_log_sha256": "ae980cd5494738ff7a85d2f8b5eb3950ee88374bca91f2c865db5eb4f085cafa",
+      "strict_exit": 0,
+      "strict_seconds": 4.1820510090037715
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorParityProjection.lean",
+      "source_sha256": "7477853900692ff9f535b9f23a2b42f55916d95815c17868f906ddd2424657ce",
+      "source_git_blob": "538f8504fec8b3b316c4a4cd036624760ace8940",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorParityProjection-sectors_lake09.json",
+      "strict_log_sha256": "a3b4250f191393b0b9a7771b8358a1ed33f56263a4949439bacf81c002022a03",
+      "strict_exit": 0,
+      "strict_seconds": 3.284705348996795
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorParityProjectionChecks.lean",
+      "source_sha256": "d70c6bf095d07244c6fcc41949455019223c51daf6a29c3cd9626f04f5f455a0",
+      "source_git_blob": "e8e222f085d66af70ef7bcaee683d6bf0b7af0ed",
+      "strict_receipt": "CriticalEmbedding/CompactParametrix/Logs/ExteriorParityProjectionChecks-degree_post20.json",
+      "strict_log_sha256": "a4a475ee2f275872fe9c29921c81fb84041e10076bb6f7691c888487754d3cd7",
+      "strict_exit": 0,
+      "strict_seconds": 2.726132279000012
+    }
+  ],
+  "declaration_names": [
+    "CriticalEmbedding.CompactParametrix.ExteriorParityDegrees",
+    "CriticalEmbedding.CompactParametrix.ExteriorParityHilbert",
+    "CriticalEmbedding.CompactParametrix.exteriorParityBladeIndexEquiv",
+    "CriticalEmbedding.CompactParametrix.exteriorParityEquiv",
+    "CriticalEmbedding.CompactParametrix.exteriorParityEquiv_apply",
+    "CriticalEmbedding.CompactParametrix.exteriorParityInclusion",
+    "CriticalEmbedding.CompactParametrix.exteriorParityInclusion_apply_equiv",
+    "CriticalEmbedding.CompactParametrix.exteriorParityInclusion_action",
+    "CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection_parity_eq_starProjection"
+  ],
+  "declaration_count": 9,
+  "theorem_count": 4,
+  "definition_or_abbreviation_count": 5,
+  "independent_examples": 8,
+  "strict_axioms": {
+    "CriticalEmbedding.CompactParametrix.ExteriorParityDegrees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.ExteriorParityHilbert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityBladeIndexEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityInclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityInclusion_apply_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityInclusion_action": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection_parity_eq_starProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lake_axioms": {
+    "CriticalEmbedding.CompactParametrix.ExteriorParityDegrees": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.ExteriorParityHilbert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityBladeIndexEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityInclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityInclusion_apply_equiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exteriorParityInclusion_action": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection_parity_eq_starProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "lake_receipt": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-parity_energy_lake21.json",
+  "lake_log_sha256": "5d4144cd14fa785058bf715bc93ba5124deb4e8f29492ee1b0ee71c4801d110f",
+  "lake_exit": 0,
+  "lake_jobs": 2684,
+  "lake_seconds": 27.94770589900145,
+  "actual_start": "2026-12-05T19:20:22.007005+00:00",
+  "joint_gate_total_queries": 11,
+  "queries_counted_in_this_packet": 9,
+  "joint_lake_warning_count": 12,
+  "joint_lake_warning_origins": [
+    "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean",
+    "CriticalEmbedding/Foundations/Target.lean",
+    "CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean",
+    "CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean",
+    "src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean"
+  ],
+  "source_revision": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "postpublication_readback": "pending against the actual immutable source commit",
+  "postpublication_recompile": "pending; prepublication output is not relabeled",
+  "theorem1": "open; no concrete Hardy harmonic-kernel or index claim is added"
+}

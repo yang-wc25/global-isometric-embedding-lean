@@ -176,7 +176,7 @@ standard-axiom queries, but each returned one due to a dimension-zero consumer
 elaboration failure. Those consumers were repaired without changing any
 production statement. Both repaired consumers subsequently passed strict
 Lean with all nine exact standard-axiom queries. Their separate explicit Lake gate completed 2684 jobs successfully; the
-parity sources await their separate source publication. `PARITY_PLAN.md` and `PARITY_PROJECTION_PLAN.md` preserve the exact
+parity sources enter the separate five-file packet described below. `PARITY_PLAN.md` and `PARITY_PROJECTION_PLAN.md` preserve the exact
 original representation and action. These source files remain outside the
 degree packet and its count.
 
@@ -226,3 +226,44 @@ readback and actual postpublication rebuilding remain separate pending steps.
 `HARMONIC_CONSUMER_HANDOFF.md` maps the remaining actual total-degree,
 closed-sector and fixed-vacuum requirements to B04 and original window 6,
 using the existing Mathlib and published Fredholm restriction APIs.
+
+
+CP20 was then published as `fe3b1384bb3308e73c09a433e51007c3d9841a4a`,
+using `b74fc0943d1597a7ea45ca996b894b68a3b8a6b0` as the actual expected
+parent. All nineteen files matched full text and Git-blob readback; seventeen
+were changes and the two frozen plans/reuse notes were unchanged. Its two
+downloaded Lean sources were materialized at 2026-12-05 19:24:01.914002 UTC.
+`READBACK_ENERGY.json` records this separate gate. Actual postpublication
+rebuilding is pending and will check the same downloaded sources.
+
+## Original parity representation and projection (CP18 and CP19)
+
+The separate five-file source allowlist adds `ExteriorParity.lean`,
+`ExteriorParityTransport.lean`, `ExteriorParityChecks.lean`,
+`ExteriorParityProjection.lean` and `ExteriorParityProjectionChecks.lean`.
+It contains four theorems, three definitions and two abbreviations, with
+eight independent examples. Added after CP20, these bring the cumulative
+source scope to 49 theorems and nineteen definitions or abbreviations:
+68 declarations in 29 Lean source/check files.
+
+The coordinate equivalence uses original window 6's actual parity-filtered
+finite product of exterior powers and its actual induced negative-identity
+action. Its isometric inclusion between Euclidean coordinate spaces maps
+each original family to the same sum of its genuine homogeneous components.
+The full action is induced from negative identity on the generators and
+therefore fixes the degree-zero vacuum. The parity sum of the existing degree
+projections is precisely the orthogonal projection onto the actual inclusion
+range. No independent norm is asserted on the original algebraic finite
+product, and no sign-trace or Fredholm-index producer is duplicated.
+
+All five sources have strict exit-zero receipts. Their exact nine declarations
+and eight actual-object examples are independently checked, including both
+zero-dimensional parity spaces. The explicit joint consumer Lake command
+completed 2684 jobs with all five sources, both original P02 dependencies,
+and the separate two CP20 files actually built. Fourteen source hashes stayed
+fixed; its nine parity closures and two separately counted CP20 closures
+use only the standard three axioms. The twelve module-format warnings and
+three earlier failing command records are retained. `PARITY_PACKET_AUDIT.md`
+and `PARITY_VERIFICATION.json` give the exact source/log hashes and scope.
+Immutable complete readback and an actual downloaded-source rebuild follow
+this five-source publication and are not implied by the prepublication build.

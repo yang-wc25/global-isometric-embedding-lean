@@ -102,3 +102,7 @@ Source221eb759 was completely read back (44 files,42 actual allowlisted changes)
 ## 2026-12-05 — parity and square-zero explicit gate complete
 
 The actual parity_energy_lake21 command started19:20:22.007005 UTC and completed2684jobs with exit0 in27.947706s, within the bounded shared lease. Seven new packet sources and both original P02 dependencies were actually Built. Fourteen project-source hashes remained unchanged; eleven exact new declaration closures (CP18/19 nine, CP20 two) used only standard axioms. Twelve module-format warnings were recorded: one in the own legacy parity consumer, four in original P02 sources and seven in the existing root/metric modules. These are not silently relabeled as zero warnings. Strict checks of all seven sources had independently passed. CP20 and CP18/19 retain separate publication allowlists and counts.
+
+## 2026-12-05 — CP20 source readback and separate parity allowlist
+
+CP20 sourcefe3b1384bb3308e73c09a433e51007c3d9841a4a was published with expected parentb74fc094 and forcefalse. All19 files matched fulltext/blob; compare17 differs only by the two unchanged frozen plan/reuse files. The two downloaded Lean sources were materialized at19:24:01.914002 UTC. Actual postpublication rebuilding remains pending. The already strictly and explicitly Lake-verified CP18/19 five-source9-declaration packet is frozen separately; it does not count CP20 again.

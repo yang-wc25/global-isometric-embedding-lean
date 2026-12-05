@@ -114,3 +114,23 @@ definitions or abbreviations. CP18/19 source files still await their own
 publication. Immutable full readback and actual reconstruction of CP20 are
 subsequent gates, not relabeled prepublication checks. The concrete Hardy
 harmonic kernel, sector index and Theorem 1 remain with their original owners.
+
+## Actual parity packet (CP18 and CP19)
+
+Exactly five Lean files enter the next allowlist: `ExteriorParity.lean`,
+`ExteriorParityTransport.lean`, `ExteriorParityChecks.lean`,
+`ExteriorParityProjection.lean` and `ExteriorParityProjectionChecks.lean`.
+There are four theorems, three definitions, two abbreviations and eight
+independent examples. All five strict receipts match the frozen sources.
+The explicit joint Lake gate completed 2684 jobs, actually built the same
+five modules, and printed all nine parity closures with only standard axioms.
+Two further CP20 queries in that joint log belong to the preceding source
+packet and are not counted again.
+
+This addition raises the cumulative public source scope from 59 to 68
+declarations, in 29 Lean files: 49 theorems and nineteen definitions or
+abbreviations. The raw legacy-format import failure and both failed first
+consumers remain in the explicit payload. The final consumers preserve their
+original zero-dimensional and actual-representation statements. No original
+owner source, public root or dependency pin is changed. Full immutable file
+readback and actual postpublication reconstruction remain separate gates.

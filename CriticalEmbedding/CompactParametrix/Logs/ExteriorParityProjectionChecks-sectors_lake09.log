@@ -1,0 +1,19 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/279a81981324/repo/.lake/build/lib/lean/CriticalEmbedding/CompactParametrix/ExteriorParityProjectionChecks.olean CriticalEmbedding/CompactParametrix/ExteriorParityProjectionChecks.lean
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+SOURCE_SHA256=32855d09cbf1b16b4265403d56d45266e6624ef938e1596426895ab0a47f1625
+LEAN_PATH=/workspace/scratch/279a81981324/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+CriticalEmbedding/CompactParametrix/ExteriorParityProjectionChecks.lean:37:2: error: Type mismatch: After simplification, term
+  Eq.symm (sum_exteriorHilbertDegreeProjection_parity_eq_starProjection 0 false)
+ has type
+  @Eq (ExteriorHilbert 0 →L[ℂ] ExteriorHilbert 0) (exteriorParityInclusion 0 false).range.starProjection
+    (∑ x ∈ {0} with Odd x, exteriorHilbertDegreeProjection 0 x)
+but is expected to have type
+  @Eq (ExteriorHilbert 0 →L[ℂ] ExteriorHilbert 0) (exteriorParityInclusion 0 false).range.starProjection 0
+'CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection_parity_eq_starProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.621
