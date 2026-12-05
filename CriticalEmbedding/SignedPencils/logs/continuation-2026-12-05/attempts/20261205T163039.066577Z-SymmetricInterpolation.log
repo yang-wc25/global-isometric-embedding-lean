@@ -1,0 +1,9 @@
+UTC: 20261205T163039.066577Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean
+SHA256: 503ef4e05fc5afb6b7f9a289cc64feb1b1e4fb7643b8dfb4e03b90885fd6bc3e
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.olean CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean
+
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:1:0: error: object file '/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Complex/Basic.olean' of module Mathlib.Data.Complex.Basic does not exist
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=1.37

@@ -1,0 +1,7 @@
+UTC: 2026-12-05T16:45:01.874684+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/ClosedGapCover.lean
+
+'CriticalEmbedding.SignedPencils.P02.compactClosedCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.112

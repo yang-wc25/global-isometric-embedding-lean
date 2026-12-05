@@ -1,0 +1,9 @@
+UTC: 2026-12-05T17:13:00.605968+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.lean
+
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_one_of_harmonic_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.579

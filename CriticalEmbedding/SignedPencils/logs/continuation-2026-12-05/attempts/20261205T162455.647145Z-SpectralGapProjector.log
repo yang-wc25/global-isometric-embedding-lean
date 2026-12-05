@@ -1,0 +1,35 @@
+UTC: 20261205T162455.647145Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean
+SHA256: fbee5338b67629c4aeeecdbf4e2df558016a8b2805bf1b5073ad61f0b51abcbd
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.olean CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean
+
+CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean:33:38: warning: `ContinuousLinearMap.one_apply` has been deprecated: Use `one_apply_eq_self` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.one_apply` to `one_apply_eq_self x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵o̵n̵e̵_̵a̵p̵p̵l̵y̵o̲n̲e̲_̲a̲p̲p̲l̲y̲_̲e̲q̲_̲s̲e̲l̲f̲
+CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean:24:8: warning: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.SignedPencils.P02.SpectralGapProjector.0.CriticalEmbedding.SignedPencils.P02.rootBlock_apply`:
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean:132:18: error: Application type mismatch: The argument
+  Continuous.continuousAt (Continuous.add hhi hlo)
+has type
+  ContinuousAt.{u_3, u_1} ((fun x => rootBlock (H x) (μ x) hi) + fun x => rootBlock (H x) (μ x) lo) ?m.156
+but is expected to have type
+  ContinuousAt.{u_1, u_1} (HAdd.hAdd (rootBlock (H x) (μ x) hi)) (rootBlock (H x) (μ x) lo)
+in the application
+  ContinuousAt.comp hu' (Continuous.continuousAt (Continuous.add hhi hlo))
+'CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_clusterProjector' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.84

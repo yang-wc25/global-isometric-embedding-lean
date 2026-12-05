@@ -6,7 +6,7 @@
   "paper_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
   "tex_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
   "owned_path": "CriticalEmbedding/SignedPencils/",
-  "blueprint_sha256": "41adc5314ea26bd11dbc7abc021a2221f4bf574169c7f70f4de18c44755edb44",
+  "blueprint_sha256": "9083241f2d76f3e78096eaad03c54d51ef9f0d4535e7d1508def0c3386b1cd4a",
   "notes": [
     "P05 is only a proposed split of the original coarse P03; the public DAG is unchanged.",
     "Parent nodes summarize all children. Only leaf edges express proof order; do not infer an order from the parent numbering.",
@@ -550,10 +550,17 @@
         "CriticalEmbedding.SignedPencils.P02.index_add_compact",
         "CriticalEmbedding.SignedPencils.P02.signRestriction_fredholm",
         "CriticalEmbedding.SignedPencils.P02.signIndex_add_compact",
-        "CriticalEmbedding.SignedPencils.P02.signIndex_comp"
+        "CriticalEmbedding.SignedPencils.P02.signIndex_comp",
+        "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor",
+        "CriticalEmbedding.SignedPencils.P02.fredholm_lTensor_index",
+        "CriticalEmbedding.SignedPencils.P02.tensorKernelEquiv",
+        "CriticalEmbedding.SignedPencils.P02.tensorCokernelEquiv"
       ],
-      "continuation_note": "Hilbert-space compact parametrix criterion and actual invariant-sector Fredholm/index operations are proved. Tensor/virtual representation identification is still being continued.",
-      "evidence_manifest": "continuation-batch-1.json"
+      "continuation_note": "The Hilbert-space compact-parametrix criterion, actual invariant-sector Fredholm/index operations, and actual finite Hilbert tensor amplification are proved. Canonical kernel and cokernel tensor equivalences do not assume amplified Fredholmness. Concrete Hardy/Koszul operators and the stable-bundle symbol remain upstream producers.",
+      "evidence_manifests": [
+        "continuation-batch-1.json",
+        "continuation-batch-2.json"
+      ]
     },
     {
       "id": "P02.03.b",
@@ -603,10 +610,17 @@
       "checked_declarations": [
         "CriticalEmbedding.SignedPencils.P02.trace_involution",
         "CriticalEmbedding.SignedPencils.P02.virtual_trace_involution_isInt",
-        "CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_fredholmIndexTrace"
+        "CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_fredholmIndexTrace",
+        "CriticalEmbedding.SignedPencils.P02.linearIndexTrace_lTensor",
+        "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_lTensor",
+        "CriticalEmbedding.SignedPencils.P02.trace_finite_direct_sum",
+        "CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_one_of_harmonic_line"
       ],
-      "continuation_note": "The actual kernel/cokernel involution trace is integral, and the stated trace identity implies divisibility. The RP stable-bundle-to-symbol and Koszul index identities are not supplied.",
-      "evidence_manifest": "continuation-batch-1.json"
+      "continuation_note": "The actual kernel/cokernel involution trace is integral; tensor and finite-sum trace formulas are proved, and the genuine constant-line/zero-adjoint-kernel hypotheses give trace one. The actual Koszul harmonic-space identification and RP stable-bundle-to-symbol producer remain open; no conditional trace lemma supplies them.",
+      "evidence_manifests": [
+        "continuation-batch-1.json",
+        "continuation-batch-2.json"
+      ]
     },
     {
       "id": "P02.04",
@@ -633,8 +647,21 @@
       "dependencies": [],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P02.lipschitz_singularValue",
+        "CriticalEmbedding.SignedPencils.P02.singularValues_adjoint_of_finrank_eq",
+        "CriticalEmbedding.SignedPencils.P02.testPlaneGapCover",
+        "CriticalEmbedding.SignedPencils.P02.continuousOn_projectiveSmallProjector",
+        "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_rank",
+        "CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_local_chart",
+        "CriticalEmbedding.SignedPencils.P02.exists_local_projectiveUnitSection"
+      ],
+      "continuation_note": "Actual arbitrary-ambient pencils on the selected finite test plane give the projective gap cover. The coordinate small-eigenvalue projector is continuous, idempotent, of exact rank and locally charted, including the separate full-rank gap. The source still needs its genuine tautological tensor and the same-pencil continuous complementary inverse, complexification and bundle identification; those subsequent files are excluded from batch 2.",
+      "evidence_manifests": [
+        "continuation-batch-2.json"
+      ]
     },
     {
       "id": "P02.04.b",
@@ -1193,9 +1220,15 @@
       "candidate_reuse": [],
       "status": "partial_kernel_checked",
       "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
-      "checked_declarations": [],
-      "continuation_note": "CompatibilityContinuation proves smooth local continuation and uniqueness for the actual two contraction tables. Producing those tables on a genuine Schur opening, with all physical floors, remains required.",
-      "evidence_manifest": "continuation-batch-1.json"
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P04.smoothNear_implicit_branch",
+        "CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_compatibility_root"
+      ],
+      "continuation_note": "Batch 1 gives ContDiffAt infinity at the mark. Batch 2 supplies one common neighborhood with a genuinely smooth and locally unique root of the actual compatibility contraction tables. The same-frame prescribed Schur opening, sign and full physical floors still require their producers.",
+      "evidence_manifests": [
+        "continuation-batch-1.json",
+        "continuation-batch-2.json"
+      ]
     },
     {
       "id": "P04.03.c",
@@ -1208,8 +1241,22 @@
       ],
       "external_obligations": [],
       "candidate_reuse": [],
-      "status": "not_proved_in_target_repository",
-      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status"
+      "status": "partial_kernel_checked",
+      "signature_status": "candidate_shape_in_blueprint; see Interfaces.md for pointwise code and probe status",
+      "checked_declarations": [
+        "CriticalEmbedding.SignedPencils.P04.markedPhaseSpan_positive_isotropic",
+        "CriticalEmbedding.SignedPencils.P04.doubled_phase_separating",
+        "CriticalEmbedding.SignedPencils.P04.exists_positive_in_phase_complement",
+        "CriticalEmbedding.SignedPencils.P04.exists_unique_positive_graph",
+        "CriticalEmbedding.SignedPencils.P04.symmetricCorrection_transpose",
+        "CriticalEmbedding.SignedPencils.P04.corrected_graph_interpolates",
+        "CriticalEmbedding.SignedPencils.P04.leftInverse_on_pivot",
+        "CriticalEmbedding.SignedPencils.P04.isOpen_positive_imaginary_graph"
+      ],
+      "continuation_note": "The actual positive marked Gram and compatibility equations yield a positive isotropic span; its conjugate double is symplectically nondegenerate. A given half-dimensional extension has a unique positive symmetric graph. The explicit correction solves the same interpolation equations and imaginary positivity is open. The true half-dimensional extension and one common smooth graph are subsequent files and are not included in batch 2.",
+      "evidence_manifests": [
+        "continuation-batch-2.json"
+      ]
     },
     {
       "id": "P04.03.d",

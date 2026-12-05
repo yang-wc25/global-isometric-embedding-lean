@@ -1,0 +1,169 @@
+UTC: 20261205T163212.225658Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean
+SHA256: cb1c5413931478a7a68828f934f79d4efc4a31e262cb5f66d7ea740481c9caae
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.olean CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean
+
+Try this:
+  [apply] abel_nf
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:20:73: error: unsolved goals
+ι : Type u_1
+κ : Type u_2
+inst✝² : Fintype ι
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq κ
+X D : Matrix ι κ ℂ
+V : Matrix κ ι ℂ
+h : Dᵀ * X = Xᵀ * D
+⊢ Vᵀ * Dᵀ + (D * V + -1 • (Vᵀ * (Xᵀ * D * V))) = Vᵀ * Dᵀ + (D * V + -1 • (Vᵀ * (Xᵀ * D) * V))
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:22:28: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [symmetricCorrection, transpose_sub, transpose_add, transpose_mul, transpose_transpose, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] abel_nf
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:27:41: error: unsolved goals
+ι : Type u_1
+κ : Type u_2
+inst✝² : Fintype ι
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq κ
+X D : Matrix ι κ ℂ
+V : Matrix κ ι ℂ
+h : Dᵀ * X = Xᵀ * D
+hV : V * X = 1
+⊢ (D * V + (Vᵀ * Dᵀ + -1 • (Vᵀ * (Xᵀ * D) * V))) * X = D
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:28:34: warning: This simp argument is unused:
+  sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [symmetricCorrection, add_mul, transpose_mul, mul_assoc, hV, mul_one, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:28:43: warning: This simp argument is unused:
+  add_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [symmetricCorrection, sub_mul, transpose_mul, mul_assoc, hV, mul_one, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:28:67: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [symmetricCorrection, sub_mul, add_mul, transpose_mul, hV, mul_one, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:28:78: warning: This simp argument is unused:
+  hV
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [symmetricCorrection, sub_mul, add_mul, transpose_mul, mul_assoc, mul_one, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:28:82: warning: This simp argument is unused:
+  mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [symmetricCorrection, sub_mul, add_mul, transpose_mul, mul_assoc, hV, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:28:91: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [symmetricCorrection, sub_mul, add_mul, transpose_mul, mul_assoc, hV, mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:32:8: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.symmetricCorrection_zero`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:39:57: error: unsolved goals
+ι : Type u_1
+κ : Type u_2
+inst✝² : Fintype ι
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq κ
+H : Matrix ι ι ℂ
+X F : Matrix ι κ ℂ
+hH : Hᵀ = H
+hF : Fᵀ * X = Xᵀ * F
+⊢ (Fᵀ - Xᵀ * H) * X = Xᵀ * (F - H * X)
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:40:43: warning: This simp argument is unused:
+  sub_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [transpose_sub, transpose_mul, mul_sub, hH, hF, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:40:52: warning: This simp argument is unused:
+  mul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [transpose_sub, transpose_mul, sub_mul, hH, hF, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:40:65: warning: This simp argument is unused:
+  hF
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [transpose_sub, transpose_mul, sub_mul, mul_sub, hH, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:40:69: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [transpose_sub, transpose_mul, sub_mul, mul_sub, hH, hF]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:53:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?a + ?b) * ?c
+in the target expression
+  (H + symmetricCorrection X (F - H * X) V) * X = F
+
+case refine_2
+ι : Type u_1
+κ : Type u_2
+inst✝² : Fintype ι
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq κ
+H : Matrix ι ι ℂ
+X F : Matrix ι κ ℂ
+V : Matrix κ ι ℂ
+hH : Hᵀ = H
+hF : Fᵀ * X = Xᵀ * F
+hV : V * X = 1
+D : Matrix ι κ ℂ := F - H * X
+h : (F - H * X)ᵀ * X = Xᵀ * (F - H * X)
+⊢ (H + symmetricCorrection X (F - H * X) V) * X = F
+CriticalEmbedding/SignedPencils/P04/SymmetricInterpolation.lean:63:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a * ?b * ?c
+in the target expression
+  (V₀ * X)⁻¹ * V₀ * X = 1
+
+ι : Type u_1
+κ : Type u_2
+inst✝² : Fintype ι
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq κ
+X : Matrix ι κ ℂ
+V₀ : Matrix κ ι ℂ
+h : IsUnit (V₀ * X).det
+⊢ (V₀ * X)⁻¹ * V₀ * X = 1
+'CriticalEmbedding.SignedPencils.P04.corrected_graph_interpolates' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.leftInverse_on_pivot' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.24

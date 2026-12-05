@@ -1,0 +1,21 @@
+UTC: 20261205T162926.263643Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/ProjectorCharts.lean
+SHA256: 6c9137c664f1d9419ee3d4db6fc2786f314524ee91c1bf24eec3649a5ef531c2
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ProjectorCharts.olean CriticalEmbedding/SignedPencils/P02/ProjectorCharts.lean
+
+CriticalEmbedding/SignedPencils/P02/ProjectorCharts.lean:16:8: warning: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.SignedPencils.P02.ProjectorCharts.0.CriticalEmbedding.SignedPencils.P02.compareProjectors_self`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/SignedPencils/P02/ProjectorCharts.lean:20:8: warning: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.SignedPencils.P02.ProjectorCharts.0.CriticalEmbedding.SignedPencils.P02.compareProjectors_intertwines`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.SignedPencils.P02.projector_local_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.328

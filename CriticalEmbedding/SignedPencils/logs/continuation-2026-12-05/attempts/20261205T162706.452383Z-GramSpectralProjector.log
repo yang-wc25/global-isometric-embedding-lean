@@ -1,0 +1,64 @@
+UTC: 20261205T162706.452383Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean
+SHA256: ec95f2bd1a1251aea3e02fdf1d6e9aabfe4ddc03321eac425100f22ef2ea6a7e
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.olean CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean
+
+CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean:15:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean:16:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean:57:6: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean:102:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean:103:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  finrank ℝ ↥(Submodule.span ℝ (range (⇑b ∘ Subtype.val)))
+in the target expression
+  finrank ℝ ↥S = n - ↑k
+
+case right
+E : Type u_1
+F : Type u_2
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : InnerProductSpace ℝ F
+inst✝ : FiniteDimensional ℝ F
+n : ℕ
+hn : finrank ℝ E = n
+k : Fin n
+T : E →L[ℝ] F
+hg : (↑T).singularValues ↑k < (↑T).singularValues (↑k - 1)
+P : E →L[ℝ] E := gramSmallProjector k T
+b : Basis (Fin n) ℝ E := gramBasis T hn
+hb : ∀ (i : Fin n), P (b i) = if i < k then 0 else b i
+S : Submodule ℝ E := Submodule.span ℝ (range fun i => b ↑i)
+hS : (↑P).range = S
+⊢ finrank ℝ ↥S = n - ↑k
+'CriticalEmbedding.SignedPencils.P02.continuousOn_gramSmallProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramSmallProjector_rank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=5.861

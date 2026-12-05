@@ -1,0 +1,17 @@
+UTC: 20261205T163154.656030Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean
+SHA256: 3b3c8d9ea8f5176706ab5ac231d9f76e01bf76e7421c45e961fd34debf852b92
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.olean CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean
+
+'CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_eigenvector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_basis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_clusterProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.735

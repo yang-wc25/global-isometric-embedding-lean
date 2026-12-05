@@ -1,0 +1,10 @@
+UTC: 2026-12-05T17:12:06.276823+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean
+
+'CriticalEmbedding.SignedPencils.P02.lipschitz_singularValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_singularValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.331

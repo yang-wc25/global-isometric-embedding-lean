@@ -1,0 +1,13 @@
+UTC: 2026-12-05T17:13:07.125496+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean
+
+'CriticalEmbedding.SignedPencils.P04.phaseForm_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.phaseForm_zero_of_hermitian_diagonal_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_positive_in_phase_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.482

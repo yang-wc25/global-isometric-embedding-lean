@@ -1,0 +1,12 @@
+UTC: 20261205T162027.491453Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean
+SHA256: 1242e76e9d8c79ad045222a283c89eae9675898945878cea8b74e2b59fdd6cf1
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.olean CriticalEmbedding/SignedPencils/P02/SingularValueContinuity.lean
+
+'CriticalEmbedding.SignedPencils.P02.lipschitz_singularValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_singularValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=7.851

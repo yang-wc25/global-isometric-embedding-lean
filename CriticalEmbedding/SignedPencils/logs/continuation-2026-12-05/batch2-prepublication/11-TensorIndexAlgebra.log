@@ -1,0 +1,8 @@
+UTC: 2026-12-05T17:12:45.239265+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean
+
+'CriticalEmbedding.SignedPencils.P02.index_lTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.finiteRange_lTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.081

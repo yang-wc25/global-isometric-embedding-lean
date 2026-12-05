@@ -1,0 +1,16 @@
+UTC: 20261205T165545.639777Z
+QUEUED_UTC: 20261205T165545.639777Z
+STARTED_UTC: 2026-12-05T17:00:42.490913+00:00
+SOURCE: CriticalEmbedding/SignedPencils/P04/CompatibilityNeighborhood.lean
+SHA256: 5d8bb2097d3e60fc18c32df72ccc0fca3fe8e06a8d7db830ffa766582f99273b
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/CompatibilityNeighborhood.olean CriticalEmbedding/SignedPencils/P04/CompatibilityNeighborhood.lean
+
+'CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_root_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_compatibility_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.995

@@ -95,7 +95,10 @@ def run(name, command, timeout):
         out.write('ELAPSED_SECONDS=' + str(round(time.monotonic() - start, 3)) + '\n')
     text = log.read_text()
     axioms = []
-    for declaration, raw in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", text):
+    pattern = r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]|'([^']+)' does not depend on any axioms"
+    for match in re.finditer(pattern, text):
+        declaration = match.group(1) or match.group(3)
+        raw = match.group(2) or ''
         names = [s.strip() for s in raw.split(',') if s.strip()]
         axioms.append({'declaration': declaration, 'axioms': names})
         if not set(names) <= allowed:
@@ -123,5 +126,18 @@ with open(lock_name, 'a') as lock:
     for i, item in enumerate(manifest['files']):
         run(str(i + 1).zfill(2) + '-' + Path(item['path']).stem,
             ['lake', 'env', 'lean', '-j1', item['path']], 120)
+    expected = manifest.get('public_declarations', manifest.get('public_theorems', []))
+    actual = [x['declaration'] for x in results[-1]['axioms']]
+    if len(actual) != len(set(actual)) or set(actual) != set(expected):
+        raise SystemExit('The final audit declaration list does not exactly match the manifest')
+    unchanged = all(hashlib.sha256((ROOT / item['path']).read_bytes()).hexdigest()
+        == item['sha256'] for item in manifest['files'])
+    if not unchanged:
+        raise SystemExit('A recorded source changed during verification')
+    (output / 'audit-completeness.json').write_text(json.dumps({
+        'expected': expected, 'actual': actual, 'exact_match': True,
+        'axioms': sorted({a for item in results[-1]['axioms'] for a in item['axioms']}),
+        'source_hashes_unchanged': unchanged
+    }, indent=2) + '\n')
     fcntl.flock(lock, fcntl.LOCK_UN)
 print('VERIFICATION_COMPLETE=' + args.stage)

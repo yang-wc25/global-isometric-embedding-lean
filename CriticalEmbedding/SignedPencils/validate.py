@@ -15,11 +15,18 @@ position = {node: i for i, node in enumerate(graph['topological_order'])}
 assert set(position) == set(nodes) and len(position) == len(graph['topological_order'])
 leaves = {name for name, node in nodes.items() if node['kind'] == 'proof_leaf'}
 edge_count = 0
-checked = json.loads((root / 'continuation-batch-1.json').read_text())
-declarations = set(checked['public_theorems'])
-for item in checked['files']:
-    source = root.parents[1] / item['path']
-    assert hashlib.sha256(source.read_bytes()).hexdigest() == item['sha256'], item['path']
+manifest_names = set()
+for node in nodes.values():
+    if node['status'] != 'not_proved_in_target_repository':
+        manifest_names.update(node.get('evidence_manifests', [node.get('evidence_manifest')]))
+declarations = {}
+for name in sorted(manifest_names):
+    assert name and Path(name).name == name
+    checked = json.loads((root / name).read_text())
+    declarations[name] = set(checked.get('public_declarations', checked['public_theorems']))
+    for item in checked['files']:
+        source = root.parents[1] / item['path']
+        assert hashlib.sha256(source.read_bytes()).hexdigest() == item['sha256'], item['path']
 for name, node in nodes.items():
     for dep in node['dependencies']:
         assert dep in nodes, (name, dep, 'missing dependency')
@@ -34,8 +41,10 @@ for name, node in nodes.items():
     assert node['status'] in {
         'not_proved_in_target_repository', 'partial_kernel_checked', 'locally_kernel_checked'}
     if node['status'] != 'not_proved_in_target_repository':
-        assert node['evidence_manifest'] == 'continuation-batch-1.json'
-        assert set(node['checked_declarations']) <= declarations, (name, 'unrecorded declaration')
+        evidence = node.get('evidence_manifests', [node.get('evidence_manifest')])
+        assert evidence and set(evidence) <= manifest_names
+        supported = set().union(*(declarations[item] for item in evidence))
+        assert set(node['checked_declarations']) <= supported, (name, 'unrecorded declaration')
         assert node['continuation_note']
     if node['status'] == 'locally_kernel_checked':
         assert node['checked_declarations'], (name, 'missing kernel theorem')

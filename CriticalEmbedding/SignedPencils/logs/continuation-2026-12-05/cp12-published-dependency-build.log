@@ -1,0 +1,10 @@
+QUEUED_UTC=2026-12-05T17:00:05.023613+00:00
+STARTED_UTC=2026-12-05T17:09:39.798615+00:00
+PUBLISHED_COMMIT=719f2457637a27fa6349e88506932c879bfba1e3
+COMMAND=lake build CriticalEmbedding.CompactParametrix.ProjectedCokernel
+✔ [1223/1262] Built CriticalEmbedding.CompactParametrix.ProjectedMaps (1.8s)
+✔ [1279/1279] Built CriticalEmbedding.CompactParametrix.ProjectedCokernel (1.1s)
+Build completed successfully (1279 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=5.990110181999626

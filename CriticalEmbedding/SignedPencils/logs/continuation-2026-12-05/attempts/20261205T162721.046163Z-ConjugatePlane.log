@@ -1,0 +1,56 @@
+UTC: 20261205T162721.046163Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean
+SHA256: 5b31d69e4ad490989ca60718fd8132a9495b0ed0ac9bac0e5bd20dd00e375a06
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/ConjugatePlane.olean CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean
+
+CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:17:8: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P04.mem_conjugatePhaseSpace`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:24:41: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:31:40: error(lean.unknownIdentifier): Unknown constant `Complex.finrank_real_complex`
+CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:21:69: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+P : Submodule ℂ ((ι → ℂ) × (ι → ℂ))
+e : ↥(conjugatePhaseSpace P) ≃ₗ[ℝ] ↥P :=
+  { toFun := fun x => ⟨star ↑x, ⋯⟩, map_add' := ⋯, map_smul' := ⋯, invFun := fun x => ⟨star ↑x, ⋯⟩, left_inv := ⋯,
+    right_inv := ⋯ }
+h : Module.finrank ℝ ℂ * Module.finrank ℂ ↥(conjugatePhaseSpace P) = Module.finrank ℝ ℂ * Module.finrank ℂ ↥P
+⊢ Module.finrank ℂ ↥(conjugatePhaseSpace P) = Module.finrank ℂ ↥P
+CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:63:27: error: Function expected at
+  le_sup_right
+but this term has type
+  ?m.161 ≤ ?m.160 ⊔ ?m.161
+
+Note: Expected a function because this term is being applied to the argument
+  hp'
+CriticalEmbedding/SignedPencils/P04/ConjugatePlane.lean:70:62: error: Function expected at
+  le_sup_left
+but this term has type
+  ?m.229 ≤ ?m.229 ⊔ ?m.230
+
+Note: Expected a function because this term is being applied to the argument
+  hq'
+'CriticalEmbedding.SignedPencils.P04.finrank_conjugatePhaseSpace' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.doubled_phase_separating' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.phaseValue_add_of_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.phaseValue_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.995

@@ -1,0 +1,30 @@
+UTC: 20261205T163537.391665Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean
+SHA256: f00d382cedf7f276f90c1961742a362c4de207ba07da7499b75edd840826ea8e
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.olean CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean
+
+CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean:19:10: warning: This simp argument is unused:
+  LinearMap.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.sum_apply, LinearMap.single_apply, Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean:19:49: warning: This simp argument is unused:
+  LinearMap.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LinearMap.sum_apply, Finset.sum_apply, Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean:19:73: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [LinearMap.sum_apply, Finset.sum_apply, LinearMap.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.SignedPencils.P02.trace_finite_direct_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=2.734

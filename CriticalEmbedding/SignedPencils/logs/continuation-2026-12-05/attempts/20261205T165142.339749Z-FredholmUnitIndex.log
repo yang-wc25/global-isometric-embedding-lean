@@ -1,0 +1,11 @@
+UTC: 20261205T165142.339749Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.lean
+SHA256: ea52073ff5e9376828fa2f7bfb47bea785e2c5afda11938c14387e43147e5555
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.olean CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.lean
+
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_one_of_harmonic_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.693

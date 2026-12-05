@@ -1,0 +1,132 @@
+import CriticalEmbedding.SignedPencils.P02.SingularGap
+import CriticalEmbedding.SignedPencils.P02.SingularValueContinuity
+import CriticalEmbedding.SignedPencils.P02.SingularAdjoint
+import CriticalEmbedding.SignedPencils.P02.SpectralGapProjector
+import CriticalEmbedding.SignedPencils.P02.GramSpectralProjector
+import CriticalEmbedding.SignedPencils.P02.ProjectiveGapCover
+import CriticalEmbedding.SignedPencils.P02.TestPlaneGapCover
+import CriticalEmbedding.SignedPencils.P02.ProjectorCharts
+import CriticalEmbedding.SignedPencils.P02.ProjectiveSmallBundle
+import CriticalEmbedding.SignedPencils.P02.ProjectiveUnitSection
+import CriticalEmbedding.SignedPencils.P02.TensorIndexAlgebra
+import CriticalEmbedding.SignedPencils.P02.TensorIndexTrace
+import CriticalEmbedding.SignedPencils.P02.FredholmTensorIndex
+import CriticalEmbedding.SignedPencils.P02.FiniteSumTrace
+import CriticalEmbedding.SignedPencils.P02.FredholmUnitIndex
+import CriticalEmbedding.SignedPencils.P04.PositivePhaseGraph
+import CriticalEmbedding.SignedPencils.P04.PhaseOrthogonal
+import CriticalEmbedding.SignedPencils.P04.ConjugatePlane
+import CriticalEmbedding.SignedPencils.P04.MarkedPhaseSpan
+import CriticalEmbedding.SignedPencils.P04.SymmetricInterpolation
+import CriticalEmbedding.SignedPencils.P04.PositiveGraphNeighborhood
+import CriticalEmbedding.SignedPencils.P04.SmoothImplicitPatch
+import CriticalEmbedding.SignedPencils.P04.CompatibilityNeighborhood
+
+/-! Exact public declarations of the second independently checked continuation batch.
+The main embedding theorem is not asserted by this audit. -/
+
+#print axioms CriticalEmbedding.SignedPencils.P02.singularGap
+#print axioms CriticalEmbedding.SignedPencils.P02.singularGap_zero_iff
+#print axioms CriticalEmbedding.SignedPencils.P02.singularGap_at_corank
+#print axioms CriticalEmbedding.SignedPencils.P02.compactClosedSingularGapCover
+#print axioms CriticalEmbedding.SignedPencils.P02.lipschitz_singularValue
+#print axioms CriticalEmbedding.SignedPencils.P02.continuous_singularValue
+#print axioms CriticalEmbedding.SignedPencils.P02.singularValues_adjoint_of_finrank_eq
+#print axioms CriticalEmbedding.SignedPencils.P02.unit_of_diagonal_ne_zero
+#print axioms CriticalEmbedding.SignedPencils.P02.clusterProjector
+#print axioms CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_eigenvector
+#print axioms CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_basis
+#print axioms CriticalEmbedding.SignedPencils.P02.continuous_clusterProjector
+#print axioms CriticalEmbedding.SignedPencils.P02.pencilGram
+#print axioms CriticalEmbedding.SignedPencils.P02.continuous_pencilGram
+#print axioms CriticalEmbedding.SignedPencils.P02.gramBasis
+#print axioms CriticalEmbedding.SignedPencils.P02.gram_apply_basis
+#print axioms CriticalEmbedding.SignedPencils.P02.gramSmallProjector
+#print axioms CriticalEmbedding.SignedPencils.P02.gramSmallProjector_apply_eigenvector
+#print axioms CriticalEmbedding.SignedPencils.P02.gramSmallProjector_apply_basis
+#print axioms CriticalEmbedding.SignedPencils.P02.continuousOn_gramSmallProjector
+#print axioms CriticalEmbedding.SignedPencils.P02.gramSmallProjector_rank
+#print axioms CriticalEmbedding.SignedPencils.P02.antipodalSetoid
+#print axioms CriticalEmbedding.SignedPencils.P02.ProjectiveTestPlane
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveTestPlaneEquiv
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveQuotientOpen
+#print axioms CriticalEmbedding.SignedPencils.P02.singularValues_neg
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveSingularValue
+#print axioms CriticalEmbedding.SignedPencils.P02.continuous_projectiveSingularValue
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveGapCover
+#print axioms CriticalEmbedding.SignedPencils.P02.PencilCoordinates
+#print axioms CriticalEmbedding.SignedPencils.P02.coordinatePencil
+#print axioms CriticalEmbedding.SignedPencils.P02.coordinatePencil_rank
+#print axioms CriticalEmbedding.SignedPencils.P02.testPlaneGapCover
+#print axioms CriticalEmbedding.SignedPencils.P02.projector_local_chart
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveGram
+#print axioms CriticalEmbedding.SignedPencils.P02.continuous_projectiveGram
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveCut
+#print axioms CriticalEmbedding.SignedPencils.P02.isOpen_projectiveCut
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_mk
+#print axioms CriticalEmbedding.SignedPencils.P02.continuousOn_projectiveSmallProjector
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_rank
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_local_chart
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveLineVector
+#print axioms CriticalEmbedding.SignedPencils.P02.continuous_projectiveLineVector
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveUnitChart
+#print axioms CriticalEmbedding.SignedPencils.P02.isOpen_projectiveUnitChart
+#print axioms CriticalEmbedding.SignedPencils.P02.mem_projectiveUnitChart_self
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveUnitSection
+#print axioms CriticalEmbedding.SignedPencils.P02.continuous_projectiveUnitSection
+#print axioms CriticalEmbedding.SignedPencils.P02.projectiveUnitSection_represents
+#print axioms CriticalEmbedding.SignedPencils.P02.exists_local_projectiveUnitSection
+#print axioms CriticalEmbedding.SignedPencils.P02.tensorKernelEquiv
+#print axioms CriticalEmbedding.SignedPencils.P02.tensorCokernelEquiv
+#print axioms CriticalEmbedding.SignedPencils.P02.index_lTensor
+#print axioms CriticalEmbedding.SignedPencils.P02.finiteRange_lTensor
+#print axioms CriticalEmbedding.SignedPencils.P02.linearKernelAction
+#print axioms CriticalEmbedding.SignedPencils.P02.linearCokernelAction
+#print axioms CriticalEmbedding.SignedPencils.P02.linearIndexTrace
+#print axioms CriticalEmbedding.SignedPencils.P02.tensor_intertwines
+#print axioms CriticalEmbedding.SignedPencils.P02.linearIndexTrace_lTensor
+#print axioms CriticalEmbedding.SignedPencils.P02.fredholm_lTensor
+#print axioms CriticalEmbedding.SignedPencils.P02.fredholm_lTensor_index
+#print axioms CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_lTensor
+#print axioms CriticalEmbedding.SignedPencils.P02.trace_finite_direct_sum
+#print axioms CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_one_of_harmonic_line
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseHermitianValue
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseSymplectic
+#print axioms CriticalEmbedding.SignedPencils.P04.positive_position_injective
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_unique_positive_graph
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseForm
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseForm_apply
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseForm_skew
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseForm_isAlt
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseForm_nondegenerate
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseForm_star_self
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseHermitianValue_star
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseForm_zero_of_hermitian_diagonal_zero
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_positive_in_phase_complement
+#print axioms CriticalEmbedding.SignedPencils.P04.conjugatePhaseSpace
+#print axioms CriticalEmbedding.SignedPencils.P04.mem_conjugatePhaseSpace
+#print axioms CriticalEmbedding.SignedPencils.P04.finrank_conjugatePhaseSpace
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseForm_conjugate
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseValue_zero_of_star_pair_zero
+#print axioms CriticalEmbedding.SignedPencils.P04.conjugate_closed_double
+#print axioms CriticalEmbedding.SignedPencils.P04.doubled_phase_separating
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseValue_add_of_orthogonal
+#print axioms CriticalEmbedding.SignedPencils.P04.phaseValue_smul
+#print axioms CriticalEmbedding.SignedPencils.P04.markedPhaseGram
+#print axioms CriticalEmbedding.SignedPencils.P04.markedPhaseGram_pairing
+#print axioms CriticalEmbedding.SignedPencils.P04.markedPhaseSpan_positive_isotropic
+#print axioms CriticalEmbedding.SignedPencils.P04.symmetricCorrection
+#print axioms CriticalEmbedding.SignedPencils.P04.symmetricCorrection_transpose
+#print axioms CriticalEmbedding.SignedPencils.P04.symmetricCorrection_mul
+#print axioms CriticalEmbedding.SignedPencils.P04.symmetricCorrection_zero
+#print axioms CriticalEmbedding.SignedPencils.P04.phase_residual_compatible
+#print axioms CriticalEmbedding.SignedPencils.P04.corrected_graph_interpolates
+#print axioms CriticalEmbedding.SignedPencils.P04.leftInverse_on_pivot
+#print axioms CriticalEmbedding.SignedPencils.P04.imagGraphValue
+#print axioms CriticalEmbedding.SignedPencils.P04.imagGraphValue_smul
+#print axioms CriticalEmbedding.SignedPencils.P04.isOpen_positive_imaginary_graph
+#print axioms CriticalEmbedding.SignedPencils.P04.smoothAt_implicit_branch
+#print axioms CriticalEmbedding.SignedPencils.P04.smoothNear_implicit_branch
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_root_coefficients
+#print axioms CriticalEmbedding.SignedPencils.P04.exists_nearby_smooth_compatibility_root

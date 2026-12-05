@@ -25,7 +25,7 @@ the prescribed-metric Theorem 1 has not been proved by this batch.
 | 1865–1871 | A finite open cover of a compact normal space has a finite closed refinement with each member compact. | This applies after a genuine spectral-gap cover exists. Using closed sets in place of subcomplexes is a candidate local simplification: the following extension/tensor argument needs closedness, but its bundle construction is still required. |
 | 1923 | Differentiating an actual continued right-kernel section gives `Q(eta,b)=0` for stresses annihilating the base direction, on curves and multivariable charts. Rank-nullity bounds the affine tangent dimension by `t+J+1`; quotienting by a genuine radial line gives `t+J`. | Rank strata, local pivot sections and global incidence-dimension bounds still need to be assembled. |
 | 1948 | If three real alternating forms never have three independent evaluations, a nonzero vector of coefficients gives an alternating combination of finite-dimensional image and rank at most two. | The coefficient vector is nonzero; the resulting form may be zero. The proof finds one fixed image by maximizing the rank of the same linear family. |
-| 1952–1954 | A nonempty open set, including the positive cone, contains an independent three-row evaluation once one exists. Common-kernel directions, a Hermitian crossing, the exact binary compatibility polynomial and its simple root are proved. The actual smooth contraction tables have a locally unique smooth root near the marked simple root. | A genuine Schur opening of the final elected pencil must supply those tables and physical floors. Positive Lagrangian completion is being continued separately. |
+| 1952–1954 | A nonempty open set, including the positive cone, contains an independent three-row evaluation once one exists. Common-kernel directions, a Hermitian crossing, the exact binary compatibility polynomial and its simple root are proved. First-batch compatibility continuation gives a locally unique root and smoothness at the marked point. | A genuine Schur opening of the final elected pencil must supply those tables and physical floors. The common-neighborhood smoothness upgrade is supplied by `CompatibilityNeighborhood` in the second batch; positive Lagrangian completion is continued separately. |
 
 The degree-zero gap is included: `D_0=n`. All determinant and numerical
 claims cover `c=1` and `n=c=1` where applicable. The tangent estimates do not
@@ -99,7 +99,7 @@ axioms. Its raw logs and JSON results, plus per-attempt logs, are retained
 under `logs/continuation-2026-12-05/`. Failed and interrupted attempts are
 retained as failed attempts, never counted as proofs.
 
-One interrupted compilation left the original shared lock held. All registered
+One interrupted compilation left the original per-window lock held. All registered
 sessions were stopped; the queue recovery and its limits are recorded in
 `queue-recovery.json`. A new serialized runner records its holder and kills
 the full compiler process group on timeout. This was a runtime issue and
@@ -110,3 +110,7 @@ reuse details in `REUSE_CONTINUATION.md`. Passing the root build only checks
 its current imported proposition definition; it is not an end-to-end proof
 of Theorem 1. Work continues through the remaining geometric and analytic
 dependencies without altering the theorem's quantifiers or target dimension.
+
+The next frozen source and dependency inventory is in `CONTINUATION_BATCH_2.md`.
+The first batch's 124-file readback and complete 26-command postpublication
+success are now recorded in `logs/continuation-2026-12-05/batch1-publication-receipt.json`.

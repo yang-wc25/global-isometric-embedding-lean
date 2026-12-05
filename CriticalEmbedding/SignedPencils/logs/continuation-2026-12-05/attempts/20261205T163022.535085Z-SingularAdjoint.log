@@ -1,0 +1,11 @@
+UTC: 20261205T163022.535085Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/SingularAdjoint.lean
+SHA256: 65a9318271fabf160a044c6a343865957d1d7a1f92f64aca8f1afccb5452d413
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/SingularAdjoint.olean CriticalEmbedding/SignedPencils/P02/SingularAdjoint.lean
+
+'CriticalEmbedding.SignedPencils.P02.singularValues_adjoint_of_finrank_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.393

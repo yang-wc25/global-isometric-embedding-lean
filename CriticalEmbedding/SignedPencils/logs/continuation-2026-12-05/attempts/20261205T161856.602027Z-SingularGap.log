@@ -1,0 +1,46 @@
+UTC: 20261205T161856.602027Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/SingularGap.lean
+SHA256: 95558b74aa5347e6f790e4c00b7f6899024ab73fdaa34443cf2a542915b1a1a1
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/SingularGap.olean CriticalEmbedding/SignedPencils/P02/SingularGap.lean
+
+CriticalEmbedding/SignedPencils/P02/SingularGap.lean:22:26: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/SignedPencils/P02/SingularGap.lean:25:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 1
+  a - b ≥ 1
+where
+ a := ↑(finrank ℝ E)
+ b := ↑(finrank ℝ ↥T.range)
+CriticalEmbedding/SignedPencils/P02/SingularGap.lean:22:26: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [singularGap, LinearMap.singularValues_pos_iff_lt_finrank_range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P02/SingularGap.lean:37:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+CriticalEmbedding/SignedPencils/P02/SingularGap.lean:57:31: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/SignedPencils/P02/SingularGap.lean:58:31: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'CriticalEmbedding.SignedPencils.P02.singularGap_at_corank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.compactClosedSingularGapCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.055

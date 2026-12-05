@@ -1,0 +1,33 @@
+UTC: 20261205T162128.638609Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean
+SHA256: 0a3b088069e2275557bd723f3c6501a8100f4c553bb925dec2a6c2455c22a231
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.olean CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean
+
+CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean:33:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [phaseHermitianValue, hfst, star_zero, zero_dotProduct, Complex.zero_im, lt_self_iff_false] at hp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean:70:4: error: Type mismatch: After simplification, term
+  Eq.symm h
+ has type
+  0 = H i j - H j i
+but is expected to have type
+  H j i = H i j
+CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean:80:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  0 < ∑ x_1, (x x_1 * ∑ x_2, (H x_1 x_2).im * x x_2 + 0 * (∑ x_2, H x_1 x_2 * ↑(x x_2)).re)
+but is expected to have type
+  0 < ∑ x_1, x x_1 * ∑ x_2, (H x_1 x_2).im * x x_2
+'CriticalEmbedding.SignedPencils.P04.positive_position_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_unique_positive_graph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.364

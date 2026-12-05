@@ -1,0 +1,68 @@
+UTC: 20261205T163201.734709Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean
+SHA256: d10554c79f530e8117c41c4e024bb4e281ee6a25c8b4a5a4203ea059b6ff5800
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.olean CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean
+
+CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean:19:59: error: unsolved goals
+ι : Type u_1
+inst✝ : Fintype ι
+H : Matrix ι ι ℂ
+c : ℝ
+x : ι → ℝ
+⊢ c * x ⬝ᵥ (fun i j => (H i j).im) *ᵥ c • x = c * (c * x ⬝ᵥ (fun i j => (H i j).im) *ᵥ x)
+CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean:20:29: warning: This simp argument is unused:
+  Matrix.mulVec_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [imagGraphValue, smul_dotProduct, dotProduct_smul, smul_eq_mul, pow_two, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean:20:66: warning: This simp argument is unused:
+  dotProduct_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [imagGraphValue, Matrix.mulVec_smul, smul_dotProduct, smul_eq_mul, pow_two, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean:43:35: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [U, Metric.mem_sphere, dist_zero_right]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean:50:18: warning: This simp argument is unused:
+  Metric.mem_sphere
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [U, u, dist_zero_right, norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr hnorm.le), hnorm.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean:50:37: warning: This simp argument is unused:
+  dist_zero_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [U, u, Metric.mem_sphere, norm_smul, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr hnorm.le),
+    hnorm.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean:50:65: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [U, u, Metric.mem_sphere, dist_zero_right, norm_smul, abs_of_nonneg (inv_nonneg.mpr hnorm.le), hnorm.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/PositiveGraphNeighborhood.lean:51:8: warning: This simp argument is unused:
+  abs_of_nonneg (inv_nonneg.mpr hnorm.le)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [U, u, Metric.mem_sphere, dist_zero_right, norm_smul, Real.norm_eq_abs, hnorm.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.SignedPencils.P04.isOpen_positive_imaginary_graph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.387

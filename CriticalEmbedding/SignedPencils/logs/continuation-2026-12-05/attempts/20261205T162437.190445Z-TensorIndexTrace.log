@@ -1,0 +1,13 @@
+UTC: 20261205T162437.190445Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/TensorIndexTrace.lean
+SHA256: 6429b959f84a811b08814fa73fdd87c8b2f8245c4860238fb8b4745537ffd391
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/TensorIndexTrace.olean CriticalEmbedding/SignedPencils/P02/TensorIndexTrace.lean
+
+CriticalEmbedding/SignedPencils/P02/TensorIndexTrace.lean:41:2: error: Invalid alternative name `zero`: There are no unhandled alternatives
+CriticalEmbedding/SignedPencils/P02/TensorIndexTrace.lean:76:4: error: Invalid alternative name `zero`: There are no unhandled alternatives
+'CriticalEmbedding.SignedPencils.P02.linearIndexTrace_lTensor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.444

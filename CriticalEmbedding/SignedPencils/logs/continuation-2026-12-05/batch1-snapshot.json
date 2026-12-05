@@ -1,0 +1,9 @@
+{
+  "source_commit": "6625cb0f0b998ada37c46741b9f28c1e6d3fa75f",
+  "published_snapshot": "/workspace/scratch/f5a7ae6d542e/published-6625cb0",
+  "full_content_readback_files": 124,
+  "materialized_matching_blobs": 966,
+  "missing_historical_nonsource_files": 2174,
+  "missing_lean_or_lake_sources": [],
+  "shared_dependencies": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages"
+}

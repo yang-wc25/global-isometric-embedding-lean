@@ -1,0 +1,23 @@
+UTC: 20261205T162553.863871Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean
+SHA256: e16f3eb99b4c078f65db907644ec6391a9975a80bb597ef22a1be508fe8cc02a
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.olean CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean
+
+CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean:82:4: error: Type mismatch: After simplification, term
+  h₂
+ has type
+  Complex.I * (phaseForm (star u)) y + -(Complex.I * (phaseForm (star y)) u) = 0
+but is expected to have type
+  Complex.I * ((phaseForm (star u)) y + -(phaseForm (star y)) u) = 0
+'CriticalEmbedding.SignedPencils.P04.phaseForm_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.phaseForm_zero_of_hermitian_diagonal_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_positive_in_phase_complement' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.685

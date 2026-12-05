@@ -1,0 +1,31 @@
+UTC: 20261205T162525.202807Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.lean
+SHA256: 5bd35611e1a1fbad50ce2015eb45c34d036cb05f6e5158d4bc02c763fc240042
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.olean CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.lean
+
+CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.lean:23:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.lean:37:10: warning: This simp argument is unused:
+  TensorProduct.tmul_sub
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.lean:40:0: warning: automatically included section variable(s) unused in theorem `CriticalEmbedding.SignedPencils.P02.fredholm_lTensor_index`:
+  [FiniteDimensional ℂ Q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℂ Q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.lean:42:2: warning: Unused tactic linter: `change (T.lTensor Q).toLinearMap.index = _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'CriticalEmbedding.SignedPencils.P02.fredholm_lTensor' does not depend on any axioms
+'CriticalEmbedding.SignedPencils.P02.fredholm_lTensor_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=20.707

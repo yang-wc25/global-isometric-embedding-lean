@@ -1,0 +1,12 @@
+UTC: 2026-12-05T16:45:44.869954+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean
+
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_root_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_smooth_compatibility_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.878

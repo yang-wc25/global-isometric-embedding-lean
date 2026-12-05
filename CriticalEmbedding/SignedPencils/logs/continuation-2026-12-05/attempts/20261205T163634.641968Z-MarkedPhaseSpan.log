@@ -1,0 +1,37 @@
+UTC: 20261205T163634.641968Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean
+SHA256: 9f6a5562c9500b946c4257cb721afbfcb70afa5bbd2f5fd9a1b6c885ab7ee0bb
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.olean CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean
+
+CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean:31:29: error(lean.unknownIdentifier): Unknown constant `Finset.sum_div`
+CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean:32:2: error: Tactic `apply` failed: could not unify the conclusion of `Finset.sum_congr rfl`
+  Finset.sum ?m.81 ?m.78 = Finset.sum ?m.81 ?m.79
+with the goal
+  ∑ x, ∑ i, star (c x) * ((phaseForm (star (Z x))) (Z i) / (2 * Complex.I) * c i) =
+    (∑ x, ∑ i, c x * (star (c i) * (phaseForm (star (Z i))) (Z x))) / (2 * Complex.I)
+
+Note: The full type of `Finset.sum_congr rfl` is
+  (∀ x ∈ ?m.81, ?m.78 x = ?m.79 x) → Finset.sum ?m.81 ?m.78 = Finset.sum ?m.81 ?m.79
+
+ι : Type u_1
+κ : Type u_2
+inst✝¹ : Fintype ι
+inst✝ : Fintype κ
+Z : κ → (ι → ℂ) × (ι → ℂ)
+c : κ → ℂ
+z : (ι → ℂ) × (ι → ℂ) := ∑ i, c i • Z i
+h : (phaseForm (star z)) z / (2 * Complex.I) = ↑(phaseHermitianValue z)
+⊢ ∑ x, ∑ i, star (c x) * ((phaseForm (star (Z x))) (Z i) / (2 * Complex.I) * c i) =
+    (∑ x, ∑ i, c x * (star (c i) * (phaseForm (star (Z i))) (Z x))) / (2 * Complex.I)
+CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean:51:10: error(lean.unknownIdentifier): Unknown constant `Complex.ofReal_pos.mp`
+'CriticalEmbedding.SignedPencils.P04.markedPhaseGram_pairing' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.markedPhaseSpan_positive_isotropic' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.351

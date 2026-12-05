@@ -1,0 +1,9 @@
+UTC: 20261205T162823.707292Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/TestPlaneGapCover.lean
+SHA256: c63615121e35efabbaf3b60189cba9c1f36cda02a2031852cc73078570c77a75
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/TestPlaneGapCover.olean CriticalEmbedding/SignedPencils/P02/TestPlaneGapCover.lean
+
+'CriticalEmbedding.SignedPencils.P02.testPlaneGapCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.491

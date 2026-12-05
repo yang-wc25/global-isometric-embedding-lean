@@ -1,0 +1,14 @@
+{
+  "nodes": 81,
+  "summary_nodes": 19,
+  "proof_leaves": 62,
+  "leaf_edges": 101,
+  "acyclic": true,
+  "proof_of_global_theorem": false,
+  "local_results_kernel_checked": 5,
+  "partial_results_kernel_checked": 12,
+  "blueprint_sha256": "9083241f2d76f3e78096eaad03c54d51ef9f0d4535e7d1508def0c3386b1cd4a",
+  "dependencies_sha256": "f764c603d347c57dacebe8699048102a2d3042b0d6515096b9e9193c82e5f20d"
+}
+
+EXIT_STATUS=0

@@ -1,0 +1,12 @@
+UTC: 2026-12-05T17:12:36.678172+00:00
+COMMAND: lake env lean -j1 CriticalEmbedding/SignedPencils/P02/ProjectiveSmallBundle.lean
+
+'CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_local_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=5.132

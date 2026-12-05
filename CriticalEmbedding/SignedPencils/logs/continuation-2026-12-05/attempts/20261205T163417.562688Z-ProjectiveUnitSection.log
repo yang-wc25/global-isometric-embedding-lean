@@ -1,0 +1,36 @@
+UTC: 20261205T163417.562688Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.lean
+SHA256: 746098229ce9f943518944335714accab6f3414e9d3bd72f49019fd8d803ba97
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.olean CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.lean
+
+CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.lean:31:8: warning: This simp argument is unused:
+  real_inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ne_zero_of_mem_unit_sphere]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.lean:37:14: error: unsolved goals
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : InnerProductSpace ℝ V
+w : V
+x : ↑(projectiveUnitChart w)
+p : V := projectiveLineVector w ↑x
+h : p ≠ 0
+⊢ ‖‖p‖⁻¹ • p‖ = 1
+CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.lean:39:10: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.lean:41:8: warning: declaration uses `sorry`
+'CriticalEmbedding.SignedPencils.P02.exists_local_projectiveUnitSection' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.492

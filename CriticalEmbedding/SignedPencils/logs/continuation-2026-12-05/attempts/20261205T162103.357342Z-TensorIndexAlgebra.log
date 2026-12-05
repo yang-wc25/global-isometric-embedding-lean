@@ -1,0 +1,17 @@
+UTC: 20261205T162103.357342Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean
+SHA256: ad6205798d8418d8cfc208ecc283d24a53f66abb82c4cc3610d860da4c7159f0
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.olean CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean
+
+CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean:27:2: error(lean.unknownIdentifier): Unknown constant `TensorProduct.lTensor.equiv`
+CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean:40:12: error(lean.invalidField): Invalid field `HasFiniteRange`: The environment does not contain `LinearMap.HasFiniteRange`, so it is not possible to project the field `HasFiniteRange` from an expression
+  f
+of type `E →ₗ[K] F`
+CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean:40:44: error(lean.invalidField): Invalid field `HasFiniteRange`: The environment does not contain `LinearMap.HasFiniteRange`, so it is not possible to project the field `HasFiniteRange` from an expression
+  LinearMap.lTensor Q f
+of type `Q ⊗[K] E →ₗ[K] Q ⊗[K] F`
+'CriticalEmbedding.SignedPencils.P02.index_lTensor' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.finiteRange_lTensor' does not depend on any axioms
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=5.818

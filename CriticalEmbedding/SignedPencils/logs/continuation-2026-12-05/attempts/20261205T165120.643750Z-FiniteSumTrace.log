@@ -1,0 +1,9 @@
+UTC: 20261205T165120.643750Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean
+SHA256: 68cdaf17cbdf0fb61ee7d673b72ef15b5c50f1882487932f1d0217a7f3484762
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.olean CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean
+
+'CriticalEmbedding.SignedPencils.P02.trace_finite_direct_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.246

@@ -1,0 +1,12 @@
+UTC: 20261205T162920.321307Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean
+SHA256: 403b725d8bdaddd421c097d5a025b2f7dd2e05fadb646baa3de39b5c588927a2
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.olean CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean
+
+'CriticalEmbedding.SignedPencils.P02.continuousOn_gramSmallProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramSmallProjector_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=5.145

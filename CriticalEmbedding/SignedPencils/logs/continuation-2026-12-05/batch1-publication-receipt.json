@@ -1,0 +1,22 @@
+{
+  "commit": "6625cb0f0b998ada37c46741b9f28c1e6d3fa75f",
+  "parent": "6cfacc55d54803ceacdced0d56c8413a591d3cc0",
+  "expected_sha": "6cfacc55d54803ceacdced0d56c8413a591d3cc0",
+  "force": false,
+  "readback_files": 124,
+  "readback_exact_match": true,
+  "published_source_hashes_verified": true,
+  "postpublication_commands": 26,
+  "all_exit_zero": true,
+  "audited_declarations": 86,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "utc_recorded": "2026-12-05T16:46:34.719633+00:00",
+  "theorem1_proved": false,
+  "public_dag_frozen": false,
+  "snapshot": "/workspace/scratch/f5a7ae6d542e/published-6625cb0",
+  "raw_logs": "batch1-postpublication/"
+}

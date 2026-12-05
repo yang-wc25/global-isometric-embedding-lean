@@ -1,0 +1,14 @@
+UTC: 20261205T162505.362801Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean
+SHA256: 518d96103a84f3f4b62d6fe788843e7862125d2124bfcdf1215b66199c7aad27
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.olean CriticalEmbedding/SignedPencils/P04/PositivePhaseGraph.lean
+
+'CriticalEmbedding.SignedPencils.P04.positive_position_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_unique_positive_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.064

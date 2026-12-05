@@ -1,0 +1,11 @@
+UTC: 20261205T164913.787709Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.lean
+SHA256: 2cd8919fd423f8c8da3fa7ded94293676ac72c50a5977f7bfd51622b14680e69
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.olean CriticalEmbedding/SignedPencils/P02/ProjectiveUnitSection.lean
+
+'CriticalEmbedding.SignedPencils.P02.exists_local_projectiveUnitSection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.336

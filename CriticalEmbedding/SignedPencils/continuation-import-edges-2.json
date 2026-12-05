@@ -1,0 +1,177 @@
+{
+  "base_main": "bc6d492ec9c5960e8c165b3aa7f051f61dc71361",
+  "public_dag_frozen": false,
+  "modules": [
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.SingularGap",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.ClosedGapCover",
+        "Mathlib.Analysis.InnerProductSpace.SingularValues"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.SingularValueContinuity",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.SingularGap",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Lemmas"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.SingularAdjoint",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.SingularValueContinuity"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.SpectralGapProjector",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.SingularValueContinuity",
+        "Mathlib.Analysis.Normed.Ring.Units"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.GramSpectralProjector",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.SpectralGapProjector",
+        "Mathlib.Order.Interval.Finset.Fin"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.ProjectiveGapCover",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.SingularValueContinuity",
+        "Mathlib.Analysis.Normed.Group.BallSphere",
+        "Mathlib.LinearAlgebra.Projectivization.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.TestPlaneGapCover",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.ProjectiveGapCover",
+        "CriticalEmbedding.SignedPencils.Checks.PencilSignature"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.ProjectorCharts",
+      "imports": [
+        "Mathlib.Analysis.Normed.Operator.BoundedLinearMaps",
+        "Mathlib.Analysis.Normed.Ring.Units"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.ProjectiveSmallBundle",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.GramSpectralProjector",
+        "CriticalEmbedding.SignedPencils.P02.ProjectiveGapCover",
+        "CriticalEmbedding.SignedPencils.P02.ProjectorCharts"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.ProjectiveUnitSection",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.ProjectiveGapCover"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.TensorIndexAlgebra",
+      "imports": [
+        "Mathlib.RingTheory.Flat.Equalizer",
+        "Mathlib.Algebra.Module.LinearMap.Index",
+        "Mathlib.Algebra.Module.LinearMap.FiniteRange",
+        "Mathlib.LinearAlgebra.TensorProduct.RightExactness",
+        "Mathlib.LinearAlgebra.Dimension.Constructions",
+        "Mathlib.LinearAlgebra.Trace"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.TensorIndexTrace",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.TensorIndexAlgebra"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.FredholmTensorIndex",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.TensorIndexTrace",
+        "CriticalEmbedding.SignedPencils.P02.FredholmInvolution",
+        "Mathlib.Analysis.InnerProductSpace.TensorProduct",
+        "Mathlib.Analysis.Normed.Operator.Fredholm.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.FiniteSumTrace",
+      "imports": [
+        "Mathlib.LinearAlgebra.Trace",
+        "Mathlib.LinearAlgebra.Pi"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P02.FredholmUnitIndex",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P02.FredholmInvolution",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.PositivePhaseGraph",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+        "Mathlib.LinearAlgebra.Matrix.ToLin"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.PhaseOrthogonal",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P04.PositivePhaseGraph",
+        "Mathlib.LinearAlgebra.BilinearForm.Properties",
+        "Mathlib.LinearAlgebra.Matrix.ConjTranspose"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.ConjugatePlane",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P04.PhaseOrthogonal",
+        "Mathlib.LinearAlgebra.Dimension.Free"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.MarkedPhaseSpan",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P04.PhaseOrthogonal",
+        "Mathlib.LinearAlgebra.Matrix.PosDef",
+        "Mathlib.Analysis.Complex.Order"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.SymmetricInterpolation",
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Basic.Complex.Basic"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.PositiveGraphNeighborhood",
+      "imports": [
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Topology.Maps.Proper.Basic",
+        "Mathlib.Topology.Instances.Matrix"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.SmoothImplicitPatch",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ImplicitContDiff"
+      ]
+    },
+    {
+      "module": "CriticalEmbedding.SignedPencils.P04.CompatibilityNeighborhood",
+      "imports": [
+        "CriticalEmbedding.SignedPencils.P04.CompatibilityContinuation",
+        "CriticalEmbedding.SignedPencils.P04.SmoothImplicitPatch"
+      ]
+    }
+  ]
+}

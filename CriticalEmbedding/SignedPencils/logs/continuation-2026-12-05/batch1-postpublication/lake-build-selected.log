@@ -1,0 +1,428 @@
+UTC: 2026-12-05T16:43:42.237064+00:00
+COMMAND: lake build CriticalEmbedding.SignedPencils.P02.AdjugateAnnihilator CriticalEmbedding.SignedPencils.P02.Algebra CriticalEmbedding.SignedPencils.P02.AlgebraInvolutionTrace CriticalEmbedding.SignedPencils.P02.AnnihilatorBound CriticalEmbedding.SignedPencils.P02.AnnihilatorDeterminant CriticalEmbedding.SignedPencils.P02.ClosedGapCover CriticalEmbedding.SignedPencils.P02.CompactCommutators CriticalEmbedding.SignedPencils.P02.DeterminantAudit CriticalEmbedding.SignedPencils.P02.DeterminantBounds CriticalEmbedding.SignedPencils.P02.DeterminantMinorSteps CriticalEmbedding.SignedPencils.P02.DeterminantPositiveRows CriticalEmbedding.SignedPencils.P02.DeterminantPositivity CriticalEmbedding.SignedPencils.P02.FredholmInvolution CriticalEmbedding.SignedPencils.P02.FredholmParametrix CriticalEmbedding.SignedPencils.P02.FredholmSignSectors CriticalEmbedding.SignedPencils.P02.GapCoefficient CriticalEmbedding.SignedPencils.P03.KernelStratumTangent CriticalEmbedding.SignedPencils.P04.BinaryCompatibility CriticalEmbedding.SignedPencils.P04.CompatibilityContinuation CriticalEmbedding.SignedPencils.P04.HermitianCrossing CriticalEmbedding.SignedPencils.P04.MaximalRankExtraction CriticalEmbedding.SignedPencils.P04.PolarizationDirections CriticalEmbedding.SignedPencils.P04.PositiveConeElection CriticalEmbedding.SignedPencils.ContinuationBatch1Audit
+
+⚠ [1643/1649] Built CriticalEmbedding.SignedPencils.P02.GapCoefficient (1.4s)
+warning: CriticalEmbedding/SignedPencils/P02/GapCoefficient.lean: imports `Mathlib.Data.Nat.Choose.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1646/1796] Built CriticalEmbedding.SignedPencils.P02.AdjugateAnnihilator (1.8s)
+warning: CriticalEmbedding/SignedPencils/P02/AdjugateAnnihilator.lean: imports `Mathlib.LinearAlgebra.Matrix.Adjugate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/AdjugateAnnihilator.lean:39:0: 'CriticalEmbedding.SignedPencils.P02.det_mul_eq_zero_of_mulVec_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/AdjugateAnnihilator.lean:40:0: 'CriticalEmbedding.SignedPencils.P02.det_annihilates_of_row_relations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [1872/1938] Built CriticalEmbedding.SignedPencils.P02.Algebra (2.2s)
+warning: CriticalEmbedding/SignedPencils/P02/Algebra.lean: imports `Mathlib.RingTheory.PowerSeries.WellKnown` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/Algebra.lean: imports `Mathlib.RingTheory.PowerSeries.Inverse` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/Algebra.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/Algebra.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/Algebra.lean:196:0: 'CriticalEmbedding.SignedPencils.P02.reducedLine_pow_succ' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/Algebra.lean:197:0: 'CriticalEmbedding.SignedPencils.P02.lineRatio_mul_denominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/Algebra.lean:198:0: 'CriticalEmbedding.SignedPencils.P02.lineRatio_pow_mul_denominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/Algebra.lean:199:0: 'CriticalEmbedding.SignedPencils.P02.coeff_lineRatio_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/Algebra.lean:201:0: 'CriticalEmbedding.SignedPencils.P02.positive_line_annihilator' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/Algebra.lean:202:0: 'CriticalEmbedding.SignedPencils.P02.coeff_gap_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/Algebra.lean:204:0: 'CriticalEmbedding.SignedPencils.P02.gap_row_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/Algebra.lean:206:0: 'CriticalEmbedding.SignedPencils.P02.coeff_negative_lineRatio_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [1956/2064] Built CriticalEmbedding.SignedPencils.P02.AlgebraInvolutionTrace (2.3s)
+warning: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean: imports `Mathlib.LinearAlgebra.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean:82:0: 'CriticalEmbedding.SignedPencils.P02.trace_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean:83:0: 'CriticalEmbedding.SignedPencils.P02.virtual_trace_involution_isInt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/AlgebraInvolutionTrace.lean:84:0: 'CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_virtual_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2363/2365] Built CriticalEmbedding.SignedPencils.P02.DeterminantBounds (1.6s)
+warning: CriticalEmbedding/SignedPencils/P02/DeterminantBounds.lean: imports `Mathlib.Data.Nat.Choose.Bounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/DeterminantBounds.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/DeterminantBounds.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/DeterminantBounds.lean: imports `Mathlib.Data.Fintype.Perm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/DeterminantBounds.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2364/2370] Built CriticalEmbedding.SignedPencils.Checks.PencilSignature (1.8s)
+warning: CriticalEmbedding/SignedPencils/Checks/PencilSignature.lean: imports `Mathlib.Algebra.Order.Floor.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/Checks/PencilSignature.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/Checks/PencilSignature.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Defs` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/Checks/PencilSignature.lean: imports `Mathlib.LinearAlgebra.Matrix.Rank` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/Checks/PencilSignature.lean:29:0: SignedPencilScratch.pencilTestDim (c n : ℕ) : ℕ
+info: CriticalEmbedding/SignedPencils/Checks/PencilSignature.lean:30:0: SignedPencilScratch.RealPencilHighCorankClaim.{u} : Prop
+info: CriticalEmbedding/SignedPencils/Checks/PencilSignature.lean:31:0: 'SignedPencilScratch.finiteDimensional_testPlane_of_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2365/2370] Built CriticalEmbedding.SignedPencils.P02.DeterminantMinorSteps (1.6s)
+warning: CriticalEmbedding/SignedPencils/P02/DeterminantMinorSteps.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/DeterminantMinorSteps.lean: imports `Mathlib.Algebra.Order.BigOperators.Group.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/DeterminantMinorSteps.lean: imports `Mathlib.Order.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/DeterminantMinorSteps.lean: imports `Mathlib.Data.Int.Interval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/DeterminantMinorSteps.lean: imports `Mathlib.Order.Interval.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2366/2370] Built CriticalEmbedding.SignedPencils.P02.AnnihilatorDeterminant (2.0s)
+info: CriticalEmbedding/SignedPencils/P02/AnnihilatorDeterminant.lean:46:0: 'CriticalEmbedding.SignedPencils.P02.gapDeterminant_annihilates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2367/2372] Built CriticalEmbedding.SignedPencils.P02.DeterminantPositiveRows (2.0s)
+warning: CriticalEmbedding/SignedPencils/P02/DeterminantPositiveRows.lean: imports `Mathlib.Order.Preorder.Finite` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2368/2372] Built CriticalEmbedding.SignedPencils.P02.DeterminantPositivity (2.2s)
+warning: CriticalEmbedding/SignedPencils/P02/DeterminantPositivity.lean: imports `Mathlib.Algebra.BigOperators.NatAntidiagonal` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2370/2372] Built CriticalEmbedding.SignedPencils.P02.AnnihilatorBound (3.5s)
+warning: CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.lean: imports `Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.lean:115:0: 'CriticalEmbedding.SignedPencils.P02.gapAnnihilator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.lean:116:0: 'CriticalEmbedding.SignedPencils.P02.gapAnnihilator_lt_torsionPower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/AnnihilatorBound.lean:117:0: 'CriticalEmbedding.SignedPencils.P02.torsionPower_not_dvd_gapAnnihilator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2371/2454] Built CriticalEmbedding.SignedPencils.P02.ClosedGapCover (1.1s)
+warning: CriticalEmbedding/SignedPencils/P02/ClosedGapCover.lean: imports `Mathlib.Topology.ShrinkingLemma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/ClosedGapCover.lean:18:0: 'CriticalEmbedding.SignedPencils.P02.compactClosedCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [2452/2456] Built CriticalEmbedding.SignedPencils.P02.DeterminantAudit (1.5s)
+info: CriticalEmbedding/SignedPencils/P02/DeterminantAudit.lean:3:0: 'CriticalEmbedding.SignedPencils.P02.gapCoefficient_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/DeterminantAudit.lean:4:0: 'CriticalEmbedding.SignedPencils.P02.sum_gapIndex_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/DeterminantAudit.lean:5:0: 'CriticalEmbedding.SignedPencils.P02.abs_gapDeterminant_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/DeterminantAudit.lean:6:0: 'CriticalEmbedding.SignedPencils.P02.iteratedRows_consecutive_minor_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/DeterminantAudit.lean:7:0: 'CriticalEmbedding.SignedPencils.P02.gapDeterminant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/DeterminantAudit.lean:8:0: 'CriticalEmbedding.SignedPencils.P02.gapDeterminant_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2454/2488] Built CriticalEmbedding.SignedPencils.P02.CompactCommutators (2.6s)
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Analysis.Normed.Operator.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean: imports `Mathlib.Tactic.NoncommRing` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:110:0: 'CriticalEmbedding.SignedPencils.P02.CompactCommutes.mul_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:111:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_list_prod_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:112:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/CompactCommutators.lean:113:0: 'CriticalEmbedding.SignedPencils.P02.compact_multiplicative_defect_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2493/2542] Built CriticalEmbedding.SignedPencils.P02.FredholmInvolution (2.7s)
+warning: CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean: imports `Mathlib.Analysis.Normed.Operator.Fredholm.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:71:0: 'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_isInt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmInvolution.lean:72:0: 'CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_fredholmIndexTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2540/2542] Built CriticalEmbedding.SignedPencils.P02.FredholmParametrix (2.9s)
+warning: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean: imports `Mathlib.Analysis.InnerProductSpace.Projection.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean: imports `Mathlib.Analysis.Normed.Operator.Compact.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean: imports `Mathlib.Analysis.Normed.Operator.Fredholm.Open` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean: imports `Mathlib.Topology.LocallyConstant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean:150:0: 'CriticalEmbedding.SignedPencils.P02.exists_finiteRank_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean:151:0: 'CriticalEmbedding.SignedPencils.P02.fredholm_add_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean:152:0: 'CriticalEmbedding.SignedPencils.P02.index_add_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean:153:0: 'CriticalEmbedding.SignedPencils.P02.fredholm_of_compact_parametrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean:154:0: 'CriticalEmbedding.SignedPencils.P02.fredholm_iff_exists_compact_parametrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmParametrix.lean:155:0: 'CriticalEmbedding.SignedPencils.P02.fredholm_restrict_of_compact_parametrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2541/2545] Built CriticalEmbedding.SignedPencils.P02.FredholmSignSectors (2.9s)
+warning: CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean:132:0: 'CriticalEmbedding.SignedPencils.P02.signRestriction_fredholm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean:133:0: 'CriticalEmbedding.SignedPencils.P02.signIndex_add_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P02/FredholmSignSectors.lean:134:0: 'CriticalEmbedding.SignedPencils.P02.signIndex_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2595/2597] Built CriticalEmbedding.SignedPencils.P04.BinaryCompatibility (2.3s)
+warning: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean:93:0: 'CriticalEmbedding.SignedPencils.P04.compatibilityChart_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean:94:0: 'CriticalEmbedding.SignedPencils.P04.compatibility_simple_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2596/2627] Built CriticalEmbedding.SignedPencils.P03.KernelStratumTangent (2.6s)
+warning: CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean:87:0: 'CriticalEmbedding.SignedPencils.P03.bilinear_kernel_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean:88:0: 'CriticalEmbedding.SignedPencils.P03.bilinear_kernel_chart_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean:89:0: 'CriticalEmbedding.SignedPencils.P03.finrank_tangent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/P03/KernelStratumTangent.lean:90:0: 'CriticalEmbedding.SignedPencils.P03.finrank_projective_tangent_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2622/2627] Built CriticalEmbedding.SignedPencils.P04.PolarizationDirections (2.0s)
+warning: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean: imports `Mathlib.LinearAlgebra.Dual.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean: imports `Mathlib.Algebra.Order.Field.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean: imports `Mathlib.Basic.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean:64:0: 'CriticalEmbedding.SignedPencils.P04.exists_common_null_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean:65:0: 'CriticalEmbedding.SignedPencils.P04.exists_separating_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PolarizationDirections.lean:66:0: 'CriticalEmbedding.SignedPencils.P04.exists_normalized_crossing_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2626/2634] Built CriticalEmbedding.SignedPencils.P04.PositiveConeElection (2.4s)
+warning: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean: imports `Mathlib.Algebra.Polynomial.Roots` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean: imports `Mathlib.LinearAlgebra.Matrix.Determinant.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean: imports `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean:72:0: 'CriticalEmbedding.SignedPencils.P04.exists_independent_positive_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/PositiveConeElection.lean:73:0: 'CriticalEmbedding.SignedPencils.P04.exists_independent_evaluation_in_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2630/2634] Built CriticalEmbedding.SignedPencils.P04.CompatibilityContinuation (2.8s)
+warning: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean: imports `Mathlib.Analysis.Calculus.ImplicitContDiff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:107:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_root_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/CompatibilityContinuation.lean:108:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_compatibility_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2632/2634] Built CriticalEmbedding.SignedPencils.P04.MaximalRankExtraction (3.8s)
+warning: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean: imports `Mathlib.Analysis.Normed.Module.FiniteDimension` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean: imports `Mathlib.LinearAlgebra.FiniteDimensional.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean: imports `Mathlib.LinearAlgebra.Dimension.OrzechProperty` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:172:0: 'CriticalEmbedding.SignedPencils.P04.exists_lowRank_alternating_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:173:0: 'CriticalEmbedding.SignedPencils.P04.exists_rank_le_two_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:174:0: 'CriticalEmbedding.SignedPencils.P04.image_of_kernel_at_maxRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/MaximalRankExtraction.lean:175:0: 'CriticalEmbedding.SignedPencils.P04.exists_lowRank_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2633/2634] Built CriticalEmbedding.SignedPencils.P04.HermitianCrossing (2.6s)
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean: imports `Mathlib.Analysis.SpecialFunctions.Sqrt` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean: imports `Mathlib.Analysis.Calculus.Deriv.Inv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean: imports `Mathlib.Analysis.Calculus.Deriv.Mul` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:68:55: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:68:55: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:70:0: 'CriticalEmbedding.SignedPencils.P04.exists_positive_crossing_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/P04/HermitianCrossing.lean:71:0: 'CriticalEmbedding.SignedPencils.P04.crossingDeterminant_transverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2634/2634] Built CriticalEmbedding.SignedPencils.ContinuationBatch1Audit (2.4s)
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:28:0: 'CriticalEmbedding.SignedPencils.P02.CompactCommutes.add_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:29:0: 'CriticalEmbedding.SignedPencils.P02.CompactCommutes.mul_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:30:0: 'CriticalEmbedding.SignedPencils.P02.CompactCommutes.pow_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:31:0: 'CriticalEmbedding.SignedPencils.P02.CompactCommutes.smul_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:32:0: 'CriticalEmbedding.SignedPencils.P02.CompactCommutes.symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:33:0: 'CriticalEmbedding.SignedPencils.P02.abs_gapDeterminant_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:34:0: 'CriticalEmbedding.SignedPencils.P02.coeff_gap_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:35:0: 'CriticalEmbedding.SignedPencils.P02.coeff_lineRatio_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:36:0: 'CriticalEmbedding.SignedPencils.P02.coeff_negative_lineRatio_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:37:0: 'CriticalEmbedding.SignedPencils.P02.coeff_zero_lineRatio_pow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:38:0: 'CriticalEmbedding.SignedPencils.P02.cokernelAction_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:39:0: 'CriticalEmbedding.SignedPencils.P02.compactClosedCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:40:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_finset_sum_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:41:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_list_prod_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:42:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:43:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:44:0: 'CriticalEmbedding.SignedPencils.P02.compactCommutes_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:45:0: 'CriticalEmbedding.SignedPencils.P02.compact_multiplicative_defect_of_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:46:0: 'CriticalEmbedding.SignedPencils.P02.compact_of_finiteRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:47:0: 'CriticalEmbedding.SignedPencils.P02.compact_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:48:0: 'CriticalEmbedding.SignedPencils.P02.consecutiveRows_strictMono' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:49:0: 'CriticalEmbedding.SignedPencils.P02.cumulativeRows_preserves_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:50:0: 'CriticalEmbedding.SignedPencils.P02.det_annihilates_of_row_relations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:51:0: 'CriticalEmbedding.SignedPencils.P02.det_mul_eq_zero_of_mulVec_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:52:0: 'CriticalEmbedding.SignedPencils.P02.exists_finiteRank_approximation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:53:0: 'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_isInt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:54:0: 'CriticalEmbedding.SignedPencils.P02.fredholm_add_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:55:0: 'CriticalEmbedding.SignedPencils.P02.fredholm_iff_exists_compact_parametrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:56:0: 'CriticalEmbedding.SignedPencils.P02.fredholm_of_compact_parametrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:57:0: 'CriticalEmbedding.SignedPencils.P02.fredholm_restrict_of_compact_parametrix' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:58:0: 'CriticalEmbedding.SignedPencils.P02.gapAnnihilator_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:59:0: 'CriticalEmbedding.SignedPencils.P02.gapAnnihilator_lt_torsionPower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:60:0: 'CriticalEmbedding.SignedPencils.P02.gapAnnihilator_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:61:0: 'CriticalEmbedding.SignedPencils.P02.gapCoefficient_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:62:0: 'CriticalEmbedding.SignedPencils.P02.gapCoefficient_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:63:0: 'CriticalEmbedding.SignedPencils.P02.gapCoefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:64:0: 'CriticalEmbedding.SignedPencils.P02.gapDeterminant_annihilates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:65:0: 'CriticalEmbedding.SignedPencils.P02.gapDeterminant_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:66:0: 'CriticalEmbedding.SignedPencils.P02.gapDeterminant_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:67:0: 'CriticalEmbedding.SignedPencils.P02.gapDeterminant_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:68:0: 'CriticalEmbedding.SignedPencils.P02.gap_row_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:69:0: 'CriticalEmbedding.SignedPencils.P02.index_add_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:70:0: 'CriticalEmbedding.SignedPencils.P02.isIdempotent_involutionPositiveProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:71:0: 'CriticalEmbedding.SignedPencils.P02.iteratedRows_consecutive_minor_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:72:0: 'CriticalEmbedding.SignedPencils.P02.iteratedRows_minor_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:73:0: 'CriticalEmbedding.SignedPencils.P02.kernelAction_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:74:0: 'CriticalEmbedding.SignedPencils.P02.lineRatio_eq_mul_invOfUnit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:75:0: 'CriticalEmbedding.SignedPencils.P02.lineRatio_mul_denominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:76:0: 'CriticalEmbedding.SignedPencils.P02.lineRatio_pow_mul_denominator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:77:0: 'CriticalEmbedding.SignedPencils.P02.mem_signSector' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:78:0: 'CriticalEmbedding.SignedPencils.P02.positive_line_annihilator' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:79:0: 'CriticalEmbedding.SignedPencils.P02.reducedLine_pow_succ' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:80:0: 'CriticalEmbedding.SignedPencils.P02.rowMinor_le_adjacentRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:81:0: 'CriticalEmbedding.SignedPencils.P02.rowMinor_le_cumulativeRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:82:0: 'CriticalEmbedding.SignedPencils.P02.rowMinor_le_det_rowSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:83:0: 'CriticalEmbedding.SignedPencils.P02.rowMinor_nonneg_of_monotone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:84:0: 'CriticalEmbedding.SignedPencils.P02.signIndex_add_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:85:0: 'CriticalEmbedding.SignedPencils.P02.signIndex_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:86:0: 'CriticalEmbedding.SignedPencils.P02.signRestriction_fredholm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:87:0: 'CriticalEmbedding.SignedPencils.P02.signSector_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:88:0: 'CriticalEmbedding.SignedPencils.P02.sum_gapIndex_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:89:0: 'CriticalEmbedding.SignedPencils.P02.torsionPower_not_dvd_gapAnnihilator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:90:0: 'CriticalEmbedding.SignedPencils.P02.trace_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:91:0: 'CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_fredholmIndexTrace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:92:0: 'CriticalEmbedding.SignedPencils.P02.two_pow_dvd_of_virtual_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:93:0: 'CriticalEmbedding.SignedPencils.P02.virtual_trace_involution_isInt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:94:0: 'CriticalEmbedding.SignedPencils.P03.bilinear_kernel_chart_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:95:0: 'CriticalEmbedding.SignedPencils.P03.bilinear_kernel_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:96:0: 'CriticalEmbedding.SignedPencils.P03.finrank_projective_tangent_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:97:0: 'CriticalEmbedding.SignedPencils.P03.finrank_tangent_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:98:0: 'CriticalEmbedding.SignedPencils.P04.combinationEvaluation_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:99:0: 'CriticalEmbedding.SignedPencils.P04.compatibilityChart_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:100:0: 'CriticalEmbedding.SignedPencils.P04.compatibility_simple_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:101:0: 'CriticalEmbedding.SignedPencils.P04.crossingDeterminant_transverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:102:0: 'CriticalEmbedding.SignedPencils.P04.exists_common_null_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:103:0: 'CriticalEmbedding.SignedPencils.P04.exists_independent_evaluation_in_open' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:104:0: 'CriticalEmbedding.SignedPencils.P04.exists_independent_positive_evaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:105:0: 'CriticalEmbedding.SignedPencils.P04.exists_lowRank_alternating_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:106:0: 'CriticalEmbedding.SignedPencils.P04.exists_lowRank_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:107:0: 'CriticalEmbedding.SignedPencils.P04.exists_normalized_crossing_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:108:0: 'CriticalEmbedding.SignedPencils.P04.exists_positive_crossing_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:109:0: 'CriticalEmbedding.SignedPencils.P04.exists_rank_le_two_combination' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:110:0: 'CriticalEmbedding.SignedPencils.P04.exists_separating_direction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:111:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_compatibility_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:112:0: 'CriticalEmbedding.SignedPencils.P04.exists_smooth_root_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/SignedPencils/ContinuationBatch1Audit.lean:113:0: 'CriticalEmbedding.SignedPencils.P04.image_of_kernel_at_maxRank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2634 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=59.014

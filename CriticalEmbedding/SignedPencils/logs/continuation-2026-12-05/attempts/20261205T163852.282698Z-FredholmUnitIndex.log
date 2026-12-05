@@ -1,0 +1,26 @@
+UTC: 20261205T163852.282698Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.lean
+SHA256: 9e1a3c8312a05d641ddd74884ab747ffcdae5b5196501c0eac939eb79969e392
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.olean CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.lean
+
+CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.lean:23:40: error: Function expected at
+  Submodule.Quotient.subsingleton_iff
+but this term has type
+  Subsingleton (?m.192 ⧸ ?m.196) ↔ ?m.196 = ⊤
+
+Note: Expected a function because this term is being applied to the argument
+  _
+CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.lean:26:54: error: invalid `▸` notation, failed to compute motive for the substitution
+CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.lean:28:8: error: Invalid rewrite argument: The pattern to be substituted is a metavariable (`?m.242`) in this equality
+  ?m.242 = c • ?m.243
+CriticalEmbedding/SignedPencils/P02/FredholmUnitIndex.lean:31:38: error: failed to synthesize
+  Module.Finite ℂ ↥(↑T).ker
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_eq_one_of_harmonic_line' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.704

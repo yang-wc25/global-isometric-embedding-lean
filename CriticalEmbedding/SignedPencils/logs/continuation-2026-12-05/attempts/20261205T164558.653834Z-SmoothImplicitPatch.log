@@ -1,0 +1,14 @@
+UTC: 20261205T164558.653834Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean
+SHA256: 58d56d8318d77806ccfc9365721ab9f9d74fd1b970bf1df886f0dc2382c7f1f2
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.olean CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean
+
+'CriticalEmbedding.SignedPencils.P04.smoothAt_implicit_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.smoothNear_implicit_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.48

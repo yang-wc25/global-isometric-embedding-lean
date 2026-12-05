@@ -1,0 +1,12 @@
+UTC: 20261205T165054.401552Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean
+SHA256: f0321af84f7fd069a7777c02724c325bd90af22a3f1492d45596792e9039449e
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.olean CriticalEmbedding/SignedPencils/P04/MarkedPhaseSpan.lean
+
+'CriticalEmbedding.SignedPencils.P04.markedPhaseGram_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.markedPhaseSpan_positive_isotropic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.338

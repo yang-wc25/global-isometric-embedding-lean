@@ -1,0 +1,14 @@
+UTC: 20261205T163124.718607Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/ProjectiveSmallBundle.lean
+SHA256: f707fed3bf940cc7a43c3ab9bd6d59a01e4f303edd9be8569de4d42a35631282
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ProjectiveSmallBundle.olean CriticalEmbedding/SignedPencils/P02/ProjectiveSmallBundle.lean
+
+'CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveSmallProjector_local_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=5.692

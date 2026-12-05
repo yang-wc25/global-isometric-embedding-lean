@@ -1,0 +1,10 @@
+UTC: 20261205T162130.940114Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean
+SHA256: 2fe3906ab0063dc437978567ba888a1602ab781060399bb253df64d6e905a169
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.olean CriticalEmbedding/SignedPencils/P02/TensorIndexAlgebra.lean
+
+'CriticalEmbedding.SignedPencils.P02.index_lTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.finiteRange_lTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.242

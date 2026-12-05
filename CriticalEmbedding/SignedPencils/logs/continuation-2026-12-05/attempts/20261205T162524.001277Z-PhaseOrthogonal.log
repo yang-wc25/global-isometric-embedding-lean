@@ -1,0 +1,65 @@
+UTC: 20261205T162524.001277Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean
+SHA256: 62625dbe7c01655a282909c1ffdf4868c319f7a264ab4c3c457741f4d0cdcc91
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.olean CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean
+
+CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean:74:4: error: Type mismatch
+  hh
+has type
+  (phaseForm (star v)) u + (phaseForm (star u)) v = 0
+but is expected to have type
+  (phaseForm (star u)) v + (phaseForm (star v)) u = 0
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean:81:39: error: unsolved goals
+case a
+ι : Type u_1
+inst✝ : Fintype ι
+W : Submodule ℂ ((ι → ℂ) × (ι → ℂ))
+hstar : ∀ z ∈ W, star z ∈ W
+hz : ∀ z ∈ W, phaseHermitianValue z = 0
+x : (ι → ℂ) × (ι → ℂ)
+hx : x ∈ W
+y : (ι → ℂ) × (ι → ℂ)
+hy : y ∈ W
+hd : ∀ v ∈ W, (phaseForm (star v)) v = 0
+hadd : ∀ (u v : (ι → ℂ) × (ι → ℂ)), u ∈ W → v ∈ W → (phaseForm (star u)) v + (phaseForm (star v)) u = 0
+u : (ι → ℂ) × (ι → ℂ) := star x
+hu : u ∈ W
+h₁ : (phaseForm (star u)) y + (phaseForm (star y)) u = 0
+h₂ : Complex.I * (phaseForm (star u)) y + -(Complex.I * (phaseForm (star y)) u) = 0
+⊢ phaseSymplectic (star u) y * (1 / 2) + phaseSymplectic (star u) y * Complex.I ^ 2 * (1 / 2) +
+        Complex.I ^ 2 * phaseSymplectic (star y) u * (-1 / 2) +
+      phaseSymplectic (star y) u * (-1 / 2) =
+    0
+CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean:79:56: warning: This simp argument is unused:
+  RingHom.id_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [star_smul, map_smul, LinearMap.smul_apply, Complex.star_def, Complex.conj_I, smul_eq_mul,
+    neg_mul] at h₂
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean:82:39: warning: This simp argument is unused:
+  Complex.I_sq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.SignedPencils.P04.phaseForm_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.phaseForm_zero_of_hermitian_diagonal_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_positive_in_phase_complement' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.449

@@ -1,0 +1,15 @@
+UTC: 20261205T162628.054073Z
+SOURCE: CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean
+SHA256: d2c52be6f15bcf6949813f78ee84e13d02dc05dbc99e13946cf93741a8fd25e8
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.olean CriticalEmbedding/SignedPencils/P04/PhaseOrthogonal.lean
+
+'CriticalEmbedding.SignedPencils.P04.phaseForm_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.phaseForm_zero_of_hermitian_diagonal_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P04.exists_positive_in_phase_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=3.888

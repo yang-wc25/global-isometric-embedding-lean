@@ -1,0 +1,44 @@
+UTC: 20261205T162733.521160Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean
+SHA256: dc01e53fdbf880676f61dfcd7be455a67684424d61b502ea9b08eb1deff89323
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.olean CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean
+
+CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean:85:2: error: unsolved goals
+case right
+E : Type u_1
+F : Type u_2
+inst✝⁵ : NormedAddCommGroup E
+inst✝⁴ : InnerProductSpace ℝ E
+inst✝³ : FiniteDimensional ℝ E
+inst✝² : NormedAddCommGroup F
+inst✝¹ : InnerProductSpace ℝ F
+inst✝ : FiniteDimensional ℝ F
+n : ℕ
+hn : finrank ℝ E = n
+k : Fin n
+T : E →L[ℝ] F
+hg : (↑T).singularValues ↑k < (↑T).singularValues (↑k - 1)
+P : E →L[ℝ] E := gramSmallProjector k T
+b : Basis (Fin n) ℝ E := gramBasis T hn
+hb : ∀ (i : Fin n), P (b i) = if i < k then 0 else b i
+S : Submodule ℝ E := Submodule.span ℝ (range fun i => b ↑i)
+hS : (↑P).range = S
+hind : LinearIndependent ℝ fun i => b ↑i
+⊢ Fintype.card { x // k ≤ x } = n - ↑k
+CriticalEmbedding/SignedPencils/P02/GramSpectralProjector.lean:106:10: warning: This simp argument is unused:
+  Fin.card_Ici
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.SignedPencils.P02.continuousOn_gramSmallProjector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.gramSmallProjector_rank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=5.122

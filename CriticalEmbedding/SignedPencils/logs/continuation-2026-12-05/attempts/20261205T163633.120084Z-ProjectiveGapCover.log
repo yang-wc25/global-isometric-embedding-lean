@@ -1,0 +1,15 @@
+UTC: 20261205T163633.120084Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/ProjectiveGapCover.lean
+SHA256: fa66e7937818fa9fc54f569817bf3a4a628eabfce90f208f4da4c9d9fc5c6568
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/ProjectiveGapCover.olean CriticalEmbedding/SignedPencils/P02/ProjectiveGapCover.lean
+
+'CriticalEmbedding.SignedPencils.P02.projectiveTestPlaneEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_projectiveSingularValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.projectiveGapCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=5.014

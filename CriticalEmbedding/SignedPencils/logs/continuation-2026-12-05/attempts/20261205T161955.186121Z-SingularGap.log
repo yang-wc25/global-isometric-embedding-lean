@@ -1,0 +1,12 @@
+UTC: 20261205T161955.186121Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/SingularGap.lean
+SHA256: 84c630e7fc216cc99326645f7509a0d97f7223c9ad34b8f5fd585207fd10b132
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/SingularGap.olean CriticalEmbedding/SignedPencils/P02/SingularGap.lean
+
+'CriticalEmbedding.SignedPencils.P02.singularGap_at_corank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.compactClosedSingularGapCover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=6.958

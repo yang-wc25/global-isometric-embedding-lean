@@ -1,0 +1,47 @@
+UTC: 20261205T162414.833633Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean
+SHA256: 2c02aa72691147772729ef9bc7674017206064dbd81ef2bd45967912463c845c
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.olean CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean
+
+CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean:24:19: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [rootWeight, sub_ne_zero]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean:35:4: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean:37:8: warning: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.SignedPencils.P02.SpectralGapProjector.0.CriticalEmbedding.SignedPencils.P02.continuous_rootBlock`:
+  [FiniteDimensional ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean:105:11: error: Function expected at
+  Ring.inverse ?m.132
+but this term has type
+  ?m.130
+
+Note: Expected a function because this term is being applied to the argument
+  (rootBlock H μ hi (b i))
+CriticalEmbedding/SignedPencils/P02/SpectralGapProjector.lean:131:18: error: Application type mismatch: The argument
+  x
+has type
+  X
+of sort `Type u_3` but is expected to have type
+  ContinuousAt (HAdd.hAdd (rootBlock (H x) (μ x) hi)) (rootBlock (H x) (μ x) lo)
+of sort `Prop` in the application
+  ContinuousAt.comp hu' x
+'CriticalEmbedding.SignedPencils.P02.clusterProjector_apply_basis' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.continuous_clusterProjector' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.952

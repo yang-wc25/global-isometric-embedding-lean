@@ -1,0 +1,65 @@
+UTC: 20261205T162723.290241Z
+SOURCE: CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.lean
+SHA256: 8c669a4a5a6fd3207945a111f4f5de8deff9f1ea2c9beb0299645d570f50eaa0
+COMMAND: lake env lean -j1 -o .lake/build/lib/lean/CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.olean CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.lean
+
+CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.lean:67:85: error: don't know how to synthesize placeholder for argument `hu`
+context:
+E : Type u_1
+F : Type u_2
+inst✝⁶ : NormedAddCommGroup E
+inst✝⁵ : NormedAddCommGroup F
+inst✝⁴ : InnerProductSpace ℂ E
+inst✝³ : InnerProductSpace ℂ F
+Q : Type u_3
+inst✝² : NormedAddCommGroup Q
+inst✝¹ : InnerProductSpace ℂ Q
+inst✝ : FiniteDimensional ℂ Q
+T : E →L[ℂ] F
+hT : T.IsFredholm
+a : Module.End ℂ E
+b : Module.End ℂ F
+h : ∀ (x : E), T (a x) = b (T x)
+c : Module.End ℂ Q
+this✝ : FiniteDimensional ℂ ↥(↑T).ker := ⋯
+this : (↑T).range.CoFG := ⋯
+hlin :
+  ∀ (U : Q ⊗[ℂ] E →ₗ[ℂ] Q ⊗[ℂ] F),
+    U = LinearMap.lTensor Q ↑T →
+      ∀ (hu : ∀ (z : Q ⊗[ℂ] E), U ((map c a) z) = (map c b) (U z)),
+        linearIndexTrace U (map c a) (map c b) hu = (LinearMap.trace ℂ Q) c * linearIndexTrace (↑T) a b h
+⊢ ∀ (z : Q ⊗[ℂ] E), ↑(lTensor Q T) ((map c a) z) = (map c b) (↑(lTensor Q T) z)
+CriticalEmbedding/SignedPencils/P02/FredholmTensorIndex.lean:58:60: error: unsolved goals
+E : Type u_1
+F : Type u_2
+inst✝⁶ : NormedAddCommGroup E
+inst✝⁵ : NormedAddCommGroup F
+inst✝⁴ : InnerProductSpace ℂ E
+inst✝³ : InnerProductSpace ℂ F
+Q : Type u_3
+inst✝² : NormedAddCommGroup Q
+inst✝¹ : InnerProductSpace ℂ Q
+inst✝ : FiniteDimensional ℂ Q
+T : E →L[ℂ] F
+hT : T.IsFredholm
+a : Module.End ℂ E
+b : Module.End ℂ F
+h : ∀ (x : E), T (a x) = b (T x)
+c : Module.End ℂ Q
+this✝ : FiniteDimensional ℂ ↥(↑T).ker := hT.finite_ker
+this : (↑T).range.CoFG := hT.finite_coker
+hlin :
+  ∀ (U : Q ⊗[ℂ] E →ₗ[ℂ] Q ⊗[ℂ] F),
+    U = LinearMap.lTensor Q ↑T →
+      ∀ (hu : ∀ (z : Q ⊗[ℂ] E), U ((map c a) z) = (map c b) (U z)),
+        linearIndexTrace U (map c a) (map c b) hu = (LinearMap.trace ℂ Q) c * linearIndexTrace (↑T) a b h
+⊢ fredholmIndexTrace (lTensor Q T) (map c a) (map c b) ⋯ = (LinearMap.trace ℂ Q) c * fredholmIndexTrace T a b h
+'CriticalEmbedding.SignedPencils.P02.fredholm_lTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.fredholm_lTensor_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.SignedPencils.P02.fredholmIndexTrace_lTensor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=4.297
