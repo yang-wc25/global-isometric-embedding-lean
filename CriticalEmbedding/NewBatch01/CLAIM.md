@@ -112,3 +112,29 @@ consumer (comment 7444251877) was graphed after the complete 328-comment
 review and main c84f8c41's exact 188-blob synchronization. This later scope
 does not add analyticity at perturbed material parameters and is excluded
 from UnitImmersion, UnitMeasure and the two-name GramFamily aggregate.
+
+The sixth packet is published as
+`239525aa85eddb4a3c1dcd0d220c53b2c5295433`, parent and expected SHA
+`3e63b49e978619294777fbfe4bb9a4aef6423f16`, force=false. All 37 files
+were read back in full UTF-8 with matching Git blobs; the compare and full
+tree match the owned allowlist. Issue 7444341971 and
+Logs/publication-239525aa.json record the result. The intervening 206 and
+37 foreign blobs were preserved and did not intersect its 77 frozen inputs.
+
+UnitMeasure's two names and GramFamily's two names now have author strict
+and independent fresh-source/exact-query success. Their canonical aggregate
+gates remain separately tracked. FamilySublevel AH17 and the actual
+ReferenceFamily AH18 producer (comment 7444367676) are not counted in either
+scope. AH18 was graphed after reviewing the original P04/P05.02.d ownership
+and all 341 comments through 7444341971. Its actual physical R, zero/corank
+identity and vertical derivative surjectivity remain upstream obligations.
+The later c3d6c9fa main update was synchronized as 141 exact B06/B07 blobs,
+with no owned source or shared control changes before further compilation.
+
+UnitMeasure has now completed its own explicit 2965-job build, default
+2608-job build and fresh two-name query, all exit 0 with 83 unchanged inputs.
+Both exact declarations have only the three standard Lean axioms. Its
+one-source/two-name publication scope remains disjoint from GramFamily,
+FamilySublevel and ReferenceFamily.
+
+Before the seventh scope was frozen, main 65098f81cc11a8cfa7ca03aca12137fb846bb605 added 118 B08 blobs. All were synchronized by exact published Git blob, with no owned or shared control changes. The 83 UnitMeasure gate inputs remain unchanged.

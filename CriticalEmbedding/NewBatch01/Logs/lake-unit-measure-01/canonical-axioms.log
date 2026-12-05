@@ -1,0 +1,69 @@
+@mixedStress_gram_host_hausdorff_bounds : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} {P : Type u_4}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup S]
+  [inst_4 : InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [inst_6 : NormedAddCommGroup W]
+  [inst_7 : InnerProductSpace ℝ W] [inst_8 : NormedAddCommGroup P] [inst_9 : NormedSpace ℝ P]
+  [inst_10 : FiniteDimensional ℝ P] {Z : Type u_5} [inst_11 : NormedAddCommGroup Z] [inst_12 : NormedSpace ℝ Z]
+  [FiniteDimensional ℝ Z] [inst_14 : MeasurableSpace Z] [BorelSpace Z]
+  (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W) (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V)
+  (G : QuadraticForm ℝ (StrongDual ℝ V)),
+  QuadraticMap.PosDef G →
+    ∀ (σ : Z → P) (Ψ : P → Z) (μ : MeasureTheory.Measure Z) [μ.IsAddHaarMeasure] {K : Set Z},
+      IsCompact K →
+        (∀ w ∈ K, AnalyticAt ℝ σ w) →
+          (∀ w ∈ K, AnalyticAt ℝ Ψ (σ w)) →
+            (∀ w ∈ K, Ψ ∘ σ =ᶠ[nhds w] id) →
+              have ξ := fun w => e (1, σ w);
+              have ν := fun w => (√(G (ξ w)))⁻¹ • ξ w;
+              have Pν := MeasureTheory.Measure.map ν (μ.restrict K);
+              have M := (MeasureTheory.Measure.hausdorffMeasure ↑(Module.finrank ℝ Z)).restrict (ν '' K);
+              ∃ a b,
+                0 < a ∧
+                  0 < b ∧
+                    Pν ≤ ↑a • M ∧
+                      M ≤ ↑b • Pν ∧
+                        ∀ (B ε β : ℝ),
+                          (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                              homogeneousCoefficientNorm ⋯ = 1 → ∀ (t : ℝ), 0 < t → ⋯) →
+                            ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                              homogeneousCoefficientNorm ⋯ = 1 → ∀ (t : ℝ), 0 < t → ⋯
+'CriticalEmbedding.NewBatch01.mixedStress_gram_host_hausdorff_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_gram_unit_immersed_mixed_stress_hausdorff_host : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} {P : Type u_4}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S]
+  [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W] [inst_8 : NormedAddCommGroup P]
+  [inst_9 : NormedSpace ℝ P] [inst_10 : FiniteDimensional ℝ P] {r : ℕ},
+  4 ≤ r →
+    ∀ (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W),
+      Function.Surjective ⇑C →
+        Module.finrank ℝ S = Module.finrank ℝ W + Module.finrank ℝ V →
+          ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V) (G : QuadraticForm ℝ (StrongDual ℝ V)),
+            QuadraticMap.PosDef G →
+              Module.finrank ℝ ↥(↑(Phase1.mixedStressPencil j C (e (1, 0)))).ker = r →
+                Function.Surjective
+                    ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock ((mixedStressRieszPencil j C) (e (1, 0))) ∘SL
+                        mixedStressRieszPencil j C) →
+                  ∃ d U,
+                    IsOpen U ∧
+                      0 ∈ U ∧
+                        Module.finrank ℝ (Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) + 5 =
+                            Module.finrank ℝ V ∧
+                          0 ∈ closure {p | Module.finrank ℝ ↥(↑(Phase1.mixedStressPencil j C (e (1, p)))).ker = 2} ∧
+                            ∀ x ∈ U,
+                              Module.finrank ℝ ↥(↑(Phase1.mixedStressPencil j C (e (1, x)))).ker = 2 →
+                                ∃ H Ψ z δ s N c,
+                                  0 < δ ∧
+                                    z ∈ H.source ∧
+                                      ↑(↑H z) = x ∧
+                                        IsCompact (Metric.closedBall z δ) ∧
+                                          Metric.closedBall z δ ⊆ H.source ∧
+                                            (∀ w ∈ ⋯, ⋯ ∈ U) ∧
+                                              (∀
+                                                  (u :
+                                                    Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)),
+                                                  ⋯ → ⋯) ∧
+                                                0 < c ∧ ⋯ ∧ ⋯
+'CriticalEmbedding.NewBatch01.exists_gram_unit_immersed_mixed_stress_hausdorff_host' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

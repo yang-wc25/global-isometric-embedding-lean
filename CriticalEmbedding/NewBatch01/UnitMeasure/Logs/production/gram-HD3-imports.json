@@ -1,0 +1,32 @@
+{
+  "CriticalEmbedding.NewBatch07.Sublevel.CompactImmersedMeasure": {
+    "blob": "d2a55db7936025b7317927083ef8e8e6d5d26377",
+    "sha256": "f2e8baf81ab64a123035737fa33282bfd0e80c53d80b1f44cfda8e85ceb2246b",
+    "object": "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/CompactImmersedMeasure.olean",
+    "object_sha256": "69675bb0e3a37536ab27270740b94b751a42e42d7e497cc49879c1daea29225c"
+  },
+  "CriticalEmbedding.NewBatch07.Sublevel.InverseChartMeasure": {
+    "blob": "e47d9c3b9ab18e60be1f055536ddfb723cb95b4f",
+    "sha256": "8b8253aee345373b591ab7c871bfca5c8b7a6e8cba8621731d80b2b75cf98ce5",
+    "object": "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.olean",
+    "object_sha256": "92d6acc3106fdf6f370ca6a4914693fadf6b02e8a0bff20d5859e997a832595b"
+  },
+  "CriticalEmbedding.NewBatch07.Sublevel.HaarLipschitz": {
+    "blob": "4509b6d75b801b9b3cf79166841473d2074f8b40",
+    "sha256": "ef065a3079a14c85b3f73c2ee28200ceb407765984871b6fe7923f805c0d279b",
+    "object": "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.olean",
+    "object_sha256": "c27c05f53081817e9e3bfdd4bfbb93a057397613bf16fae4ed1a755719d1e7b1"
+  },
+  "CriticalEmbedding.NewBatch07.Sublevel.HausdorffPushforward": {
+    "blob": "9579dc2c3c1d12b3fc2e2eeed27763ed3c9d15be",
+    "sha256": "b02182e9b995cc17f6b8005448eea21899ab5742dbfee98d3249f14383a3d516",
+    "object": "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/HausdorffPushforward.olean",
+    "object_sha256": "145c76a35fb5f3d9acb9c01497a4dd41a8e10253126c100dabf92830383578b2"
+  },
+  "CriticalEmbedding.NewBatch07.Sublevel.HausdorffEmbedding": {
+    "blob": "a0fe18fece00fc2c70d6ce3f0687136e2b1cbf9e",
+    "sha256": "519e58d0934bcfca5dae82e472522a7bfbe965294e3b2bea8212168c52d5160c",
+    "object": "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/HausdorffEmbedding.olean",
+    "object_sha256": "0fe56b7e6d0c8ca38221d15bed7ede29a04a94c117a1de7282316c84c2bf43c2"
+  }
+}

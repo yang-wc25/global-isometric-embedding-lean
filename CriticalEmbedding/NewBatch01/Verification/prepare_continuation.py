@@ -25,7 +25,7 @@ def main() -> None:
                         help='JSON list of already-read remote blob entries')
     parser.add_argument('--output-dir', required=True)
     parser.add_argument('--scope', choices=['Continuation', 'ActualHosts', 'HostRefinements',
-                                           'PencilGeometry', 'UnitImmersion'],
+                                           'PencilGeometry', 'UnitImmersion', 'UnitMeasure'],
                         default='Continuation')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
@@ -34,10 +34,10 @@ def main() -> None:
     production = exports['production_files']
     source_count, declaration_count = {'Continuation': (14, 70), 'ActualHosts': (7, 12),
                                      'HostRefinements': (4, 8), 'PencilGeometry': (4, 7),
-                                     'UnitImmersion': (2, 2)}[args.scope]
+                                     'UnitImmersion': (2, 2), 'UnitMeasure': (1, 2)}[args.scope]
     gate_label = {'Continuation': 'continuation', 'ActualHosts': 'actual-hosts',
                   'HostRefinements': 'host-refinements', 'PencilGeometry': 'pencil-geometry',
-                  'UnitImmersion': 'unit-immersion'}[args.scope]
+                  'UnitImmersion': 'unit-immersion', 'UnitMeasure': 'unit-measure'}[args.scope]
     assert len(production) == source_count
     names = ['CriticalEmbedding.NewBatch01.' + name
              for entry in production for name in entry['declarations']]
@@ -107,6 +107,11 @@ def main() -> None:
             'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
             'Verification/prepare_continuation.py', 'Logs/publication-b07dac26.json',
         ]}
+    if args.scope == 'UnitMeasure':
+        selected = {packet / name for name in [
+            'CLAIM.md', 'BUILD.md', 'REUSE.md', 'Verification/build_continuation.py',
+            'Verification/prepare_continuation.py', 'Logs/publication-239525aa.json',
+        ]}
     for path in (packet / args.scope).rglob('*'):
         if path.is_file() and path.suffix in {'.lean', '.md', '.json', '.log'}:
             selected.add(path)
@@ -126,9 +131,11 @@ def main() -> None:
         assert relative.startswith('CriticalEmbedding/NewBatch01/')
         if args.scope != 'UnitImmersion':
             assert '/UnitImmersion/' not in relative
-        assert '/UnitMeasure/' not in relative
+        if args.scope != 'UnitMeasure':
+            assert '/UnitMeasure/' not in relative
         assert '/GramFamily/' not in relative
         assert '/FamilySublevel/' not in relative
+        assert '/ReferenceFamily/' not in relative
         if args.scope != 'PencilGeometry':
             assert '/RadialHosts/' not in relative
             assert '/ImmersedPencils/' not in relative
@@ -159,9 +166,10 @@ def main() -> None:
               'radial_hosts_excluded': args.scope != 'PencilGeometry',
               'immersed_pencils_excluded': args.scope != 'PencilGeometry',
               'unit_immersion_excluded': args.scope != 'UnitImmersion',
-              'unit_measure_excluded': True,
+              'unit_measure_excluded': args.scope != 'UnitMeasure',
               'gram_family_excluded': True,
               'family_sublevel_excluded': True,
+              'reference_family_excluded': True,
               'main_theorem_proved': False}
     (result / 'preparation-review.json').write_text(json.dumps(review, indent=2) + '\n')
     print(json.dumps(review))

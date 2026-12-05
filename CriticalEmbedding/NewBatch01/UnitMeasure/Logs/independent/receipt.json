@@ -1,0 +1,82 @@
+{
+  "start_utc": "2026-12-05T19:46:44.874889+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "UnitMeasure/GramHost": "d3f34d5a0f477f5c558b9ef386d6e30b6440059a07b7b02e462e12660838d43d"
+  },
+  "fresh_sources": [
+    "UnitMeasure/GramHost"
+  ],
+  "b07_source_and_objects": {
+    "CriticalEmbedding.NewBatch07.Sublevel.CompactImmersedMeasure": [
+      "f2e8baf81ab64a123035737fa33282bfd0e80c53d80b1f44cfda8e85ceb2246b",
+      "d2a55db7936025b7317927083ef8e8e6d5d26377",
+      "69675bb0e3a37536ab27270740b94b751a42e42d7e497cc49879c1daea29225c"
+    ],
+    "CriticalEmbedding.NewBatch07.Sublevel.InverseChartMeasure": [
+      "8b8253aee345373b591ab7c871bfca5c8b7a6e8cba8621731d80b2b75cf98ce5",
+      "e47d9c3b9ab18e60be1f055536ddfb723cb95b4f",
+      "92d6acc3106fdf6f370ca6a4914693fadf6b02e8a0bff20d5859e997a832595b"
+    ],
+    "CriticalEmbedding.NewBatch07.Sublevel.HaarLipschitz": [
+      "ef065a3079a14c85b3f73c2ee28200ceb407765984871b6fe7923f805c0d279b",
+      "4509b6d75b801b9b3cf79166841473d2074f8b40",
+      "c27c05f53081817e9e3bfdd4bfbb93a057397613bf16fae4ed1a755719d1e7b1"
+    ],
+    "CriticalEmbedding.NewBatch07.Sublevel.HausdorffPushforward": [
+      "b02182e9b995cc17f6b8005448eea21899ab5742dbfee98d3249f14383a3d516",
+      "9579dc2c3c1d12b3fc2e2eeed27763ed3c9d15be",
+      "145c76a35fb5f3d9acb9c01497a4dd41a8e10253126c100dabf92830383578b2"
+    ],
+    "CriticalEmbedding.NewBatch07.Sublevel.HausdorffEmbedding": [
+      "519e58d0934bcfca5dae82e472522a7bfbe965294e3b2bea8212168c52d5160c",
+      "a0fe18fece00fc2c70d6ce3f0687136e2b1cbf9e",
+      "0fe56b7e6d0c8ca38221d15bed7ede29a04a94c117a1de7282316c84c2bf43c2"
+    ]
+  },
+  "query_sha256": "e6660f66477d6e3df191e0d1c6d537510426335d0ddf96f978fcb41335860039",
+  "entries": [
+    {
+      "source": "UnitMeasure/GramHost",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/gram-audit-9znvixfa/CriticalEmbedding/NewBatch01/UnitMeasure/GramHost.olean",
+        "CriticalEmbedding/NewBatch01/UnitMeasure/GramHost.lean"
+      ],
+      "start_utc": "2026-12-05T19:46:44.915687+00:00",
+      "finish_utc": "2026-12-05T19:46:52.670356+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/gram-audit-9znvixfa/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T19:46:52.670700+00:00",
+      "finish_utc": "2026-12-05T19:46:54.812542+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "faea5567caeeac096b9cff8f462f951dcd450cc882d4f8467bb2d2cec563f290"
+    }
+  ],
+  "axioms": {
+    "mixedStress_gram_host_hausdorff_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_gram_unit_immersed_mixed_stress_hausdorff_host": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T19:46:54.813358+00:00"
+}

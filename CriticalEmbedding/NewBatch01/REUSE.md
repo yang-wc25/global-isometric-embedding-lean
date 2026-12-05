@@ -108,3 +108,13 @@ remain separate later scopes. The latter's scalar regularity input is the
 actual continuous-linear coefficient functional of G, evaluated on the
 actual quadratic feature; no norm on the bare algebraic QuadraticForm
 type or regularity of a matrix square root is assumed.
+
+The actual ReferenceFamily producer directly reuses the published
+SignedPencils.P04.smoothNear_implicit_branch and Mathlib's implicit-function
+selection and uniqueness API. Its paired derivative is proved invertible
+from the two genuine reference germs, the actual vertical surjectivity and
+the actual dimension equality. The local root is identified with the given
+reference chart by uniqueness; no second chart is chosen. Original physical
+Schur equations, their normal derivative and their zero/corank identity
+remain original-owner inputs. The source is a later scope, not a completed
+claim of the current UnitMeasure or GramFamily packets.

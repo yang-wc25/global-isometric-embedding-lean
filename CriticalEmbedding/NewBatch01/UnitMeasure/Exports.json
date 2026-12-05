@@ -1,0 +1,36 @@
+{
+  "scope": "UnitMeasure",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/UnitMeasure/GramHost.lean",
+      "bytes": 10653,
+      "sha256": "d3f34d5a0f477f5c558b9ef386d6e30b6440059a07b7b02e462e12660838d43d",
+      "git_blob": "bbfdde2a926a372513b45daac7287c1a9f90190b",
+      "declarations": [
+        "mixedStress_gram_host_hausdorff_bounds",
+        "exists_gram_unit_immersed_mixed_stress_hausdorff_host"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/UnitMeasure/All.lean",
+      "bytes": 57,
+      "sha256": "33a17693ef552a9663e2908f0adcdb2e66b40ac90efd10d54bb57c0152bc853a",
+      "git_blob": "86a4b5c6a77fb4f5f3eabb1096d055167e3d36a3",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/UnitMeasure/Checks.lean",
+      "bytes": 358,
+      "sha256": "ea251a4f98508dac7ec86a63067d9de519381e6166b3cb25e05189ab70fcb54c",
+      "git_blob": "7a39bc8f279d9689e0b1f5096bf87a8ca5fbc47f",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 2,
+  "family_sublevel_excluded": true,
+  "reference_family_excluded": true,
+  "main_theorem_proved": false
+}

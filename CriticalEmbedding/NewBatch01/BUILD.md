@@ -67,3 +67,11 @@ strict canonical queries all exited 0 with 75 unchanged inputs. The next
 two-source, two-name scope is documented separately in
 [UnitImmersion/BUILD.md](UnitImmersion/BUILD.md); later UnitMeasure and
 GramFamily declarations remain outside those two names.
+
+UnitImmersion was published as
+`239525aa85eddb4a3c1dcd0d220c53b2c5295433` with complete 37-file readback.
+Its explicit 2943-job build, default 2608-job build and fresh two-name strict
+queries all exited 0 with 77 unchanged inputs. The next scopes have their
+own evidence in [UnitMeasure/BUILD.md](UnitMeasure/BUILD.md) and
+[GramFamily/BUILD.md](GramFamily/BUILD.md). Their later FamilySublevel and
+ReferenceFamily consumers are kept outside those aggregates.

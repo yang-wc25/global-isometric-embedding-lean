@@ -1,0 +1,21 @@
+[
+  {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/UnitMeasure/GramHost.lean",
+    "sha256": "ca72e99b39a91cf8444c6b851ac3e2e059dab3e0330feb444b23884aa0ed0b30",
+    "git_blob": "95bd461e2db812b7d10d5d3a1361a3e1364a0c3a",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/gram-area-oleans/CriticalEmbedding/NewBatch01/UnitMeasure/GramHost.olean",
+      "CriticalEmbedding/NewBatch01/UnitMeasure/GramHost.lean"
+    ],
+    "start_utc": "2026-12-05T19:38:02.816101+00:00",
+    "exit": 1,
+    "log_sha256": "8c7058b1c2238b18fb89c7bf150e144db49884beeb3842f3de902ad1a19bb0c7",
+    "log": "first-GramHost.log",
+    "source_unchanged": true,
+    "unit_mixed_stress_object_sha256": "b326b072844164b76299edba76b08d6c28113212e02e6fd5ffe7ffdb4e597382"
+  }
+]

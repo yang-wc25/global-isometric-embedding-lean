@@ -1,0 +1,17 @@
+[
+  {
+    "module": "CriticalEmbedding.NewBatch01.UnitImmersion.MixedStress",
+    "source_sha256": "3e33fd42ee7114323fa9ae5c975c94be9029b456300c34e55cf1af6749e17edf",
+    "object_sha256": "b326b072844164b76299edba76b08d6c28113212e02e6fd5ffe7ffdb4e597382"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch01.UnitImmersion.Gram",
+    "source_sha256": "3ee8f6bcf1bfcf098943354af71e8a81db52c10f3932ffc111a045c31e9c8f1b",
+    "object_sha256": "0eebb9842ee781bd89f6160d32192a93c75c8009bf5dbbe2e9209912ab488664"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch01.UnitMeasure.GramHost",
+    "source_sha256": "d3f34d5a0f477f5c558b9ef386d6e30b6440059a07b7b02e462e12660838d43d",
+    "object_sha256": "bffba7aee7fe9317efdea55a7edf5355018fa2dcdb58415b3b295ba9ece735d3"
+  }
+]

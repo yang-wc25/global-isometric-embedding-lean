@@ -1,0 +1,11 @@
+import CriticalEmbedding.NewBatch01.UnitMeasure.All
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @mixedStress_gram_host_hausdorff_bounds
+#print axioms mixedStress_gram_host_hausdorff_bounds
+
+#check @exists_gram_unit_immersed_mixed_stress_hausdorff_host
+#print axioms exists_gram_unit_immersed_mixed_stress_hausdorff_host
+
+end CriticalEmbedding.NewBatch01
