@@ -106,3 +106,33 @@ The actual parity_energy_lake21 command started19:20:22.007005 UTC and completed
 ## 2026-12-05 — CP20 source readback and separate parity allowlist
 
 CP20 sourcefe3b1384bb3308e73c09a433e51007c3d9841a4a was published with expected parentb74fc094 and forcefalse. All19 files matched fulltext/blob; compare17 differs only by the two unchanged frozen plan/reuse files. The two downloaded Lean sources were materialized at19:24:01.914002 UTC. Actual postpublication rebuilding remains pending. The already strictly and explicitly Lake-verified CP18/19 five-source9-declaration packet is frozen separately; it does not count CP20 again.
+
+## 2026-12-05 19:37 UTC — published parity and energy actually rebuilt
+
+Source `fe3b1384` and `7c9e53c8` passed their separate 19/19 and 34/34
+full-text/Git-blob readbacks. Their actual comparison scopes were 17 and 30
+changed paths. Two and five downloaded Lean sources were materialized before
+the recorded 72-product reset. The sole post22 command then began at
+19:37:00.156562 UTC and actually rebuilt all seven, completing 2684 jobs
+with exit zero in 21.828431474 seconds. All fourteen project-source hashes
+remained fixed, and the eleven exact native closures comprised the two
+CP20 and nine CP18/19 declarations, each using only standard axioms. Twelve
+module-format warnings, including our parity consumer's one warning, remain
+explicit. Raw log SHA256: 92dbb6d7d94f8cdb30f2292d62b334605e761a1be2ce843c3529251eab41ecf9.
+
+Main has been synchronized through `90cdafb3ad620b7bfffa44d2221b8705de9a9507`.
+Its intervening B09, B05 and B06 changes did not intersect the fourteen-source
+closure. The 326 Issue comments through 7444100477 were checked. The same
+three direct agents reviewed concrete homogeneous preimages and continuous
+Toeplitz multiplication interfaces without claiming B04's nodes or opening
+another compiler stream. Existing Mathlib/P02 closure and Fredholm-restriction
+APIs suffice; no cosmetic generic wrapper is added. The next publication is
+evidence and handoff documentation only. Theorem 1 remains open.
+
+Before this evidence publication, B04 committed its actual sphere moments and
+bounded Hardy–Koszul complex in `c84f8c4112ddd864677eb3af7bdbe5b2c76f29e3`.
+The 86-path comparison was checked and 36 nonhistorical files synchronized
+with exact Git blobs. Its HilbertKoszul blob is the same one independently
+reviewed in the homogeneous-preimage handoff. No member of our fourteen-file
+post22 closure changed. The full claim inventory was read through comment
+7444122538 (328 entries); no new B03 node is claimed in this evidence packet.

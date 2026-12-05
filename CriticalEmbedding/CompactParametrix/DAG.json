@@ -390,8 +390,9 @@
         "Mathlib Set.powersetCard.prodEquiv",
         "Mathlib finrank_fin_fun and card_le_univ"
       ],
-      "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a"
     },
     {
       "id": "NB03.CP18b",
@@ -401,8 +402,9 @@
         "NB03.CP14e",
         "Mathlib Pi linear equivalences"
       ],
-      "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a"
     },
     {
       "id": "NB03.CP18c",
@@ -412,8 +414,9 @@
         "NB03.CP14e actual inclusion square",
         "Mathlib LinearIsometry.piLpExtendByZero"
       ],
-      "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a"
     },
     {
       "id": "NB03.CP18d",
@@ -423,8 +426,9 @@
         "Published SignedPencils.P02.parityExteriorAction",
         "Mathlib exteriorPower.coe_map"
       ],
-      "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a"
     },
     {
       "id": "NB03.CP19",
@@ -435,8 +439,9 @@
         "NB03.CP18c actual isometric inclusion",
         "Mathlib starProjection characterization"
       ],
-      "status": "strict_and_explicit_lake_verified_before_source_publication",
-      "publish": true
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
+      "publish": true,
+      "published_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a"
     },
     {
       "id": "NB03.CP20a",
@@ -446,7 +451,7 @@
         "Mathlib Pythagorean norm identity",
         "actual bounded differential comp-self equals zero"
       ],
-      "status": "published_full_readback_actual_postpublication_rebuild_pending",
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
       "publish": true,
       "published_commit": "fe3b1384bb3308e73c09a433e51007c3d9841a4a"
     },
@@ -457,7 +462,7 @@
         "Mathlib ContinuousLinearMap.ker_self_comp_adjoint",
         "actual square-zero equation and actual kernel"
       ],
-      "status": "published_full_readback_actual_postpublication_rebuild_pending",
+      "status": "published_full_readback_and_actual_postpublication_rebuild_verified",
       "publish": true,
       "published_commit": "fe3b1384bb3308e73c09a433e51007c3d9841a4a"
     }
@@ -502,5 +507,9 @@
   "degree_source_commit": "221eb7596850b2416b6cf672b6581335b1846b23",
   "degree_postpublication": "DEGREE_POST_PUBLICATION_VERIFICATION.json; actual six-module rebuild exit0, 2920jobs,20standard axiom closures",
   "energy_source_commit": "fe3b1384bb3308e73c09a433e51007c3d9841a4a",
-  "energy_source_readback": "READBACK_ENERGY.json; exact19 full files,17 actual changes,downloaded2sources; actual postrebuild pending"
+  "energy_source_readback": "READBACK_ENERGY.json; exact19 full files,17 actual changes,downloaded2sources",
+  "energy_postpublication": "HARMONIC_POST_PUBLICATION_VERIFICATION.json; actual2source rebuild,2standard closures in joint2684job exit0 gate",
+  "parity_source_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a",
+  "parity_source_readback": "READBACK_PARITY.json; exact34 full files,30 actual changes,downloaded5sources",
+  "parity_postpublication": "PARITY_POST_PUBLICATION_VERIFICATION.json; actual5source rebuild,9standard closures in same joint gate"
 }

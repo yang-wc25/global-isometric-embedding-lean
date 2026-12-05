@@ -1,0 +1,61 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +CriticalEmbedding.CompactParametrix.ExteriorParityChecks:olean +CriticalEmbedding.CompactParametrix.ExteriorParityProjectionChecks:olean +CriticalEmbedding.CompactParametrix.SquareZeroHilbertChecks:olean CriticalEmbedding
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SHARED_LOCK=/workspace/shared/critical-lean-build.lock
+PROJECT_SOURCE_HASHES={"CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56", "CriticalEmbedding/CompactParametrix/ExteriorGrades.lean": "d6f0c2caeb87cb9c9d7816effd983984b08c50e1b336a55471923f5082c36ccd", "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c", "CriticalEmbedding/CompactParametrix/ExteriorHilbertProjection.lean": "bac4d4d9358452e85c2639b3aaecd4fbe4f389a6832594ae5fd6fde2cac89af1", "CriticalEmbedding/CompactParametrix/ExteriorParity.lean": "96eba78eb5bf4341b88a46effd2902cf36e49fc2fc8613d3d661247fdb46d483", "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean": "4b98cf5441f8eaa03e4222ea9d680224292677e6267e6af57b8c39fc8e896dc3", "CriticalEmbedding/CompactParametrix/ExteriorParityProjection.lean": "7477853900692ff9f535b9f23a2b42f55916d95815c17868f906ddd2424657ce", "CriticalEmbedding/CompactParametrix/ExteriorParityProjectionChecks.lean": "d70c6bf095d07244c6fcc41949455019223c51daf6a29c3cd9626f04f5f455a0", "CriticalEmbedding/CompactParametrix/ExteriorParityTransport.lean": "b8b388c0b96d381e15b4b08c30bf361901f21d46c310b1f70067ea41f548b7b6", "CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean": "10789bf9973b5215acc9c469ac8675814e7afe3b26d7e62600c5bd5509814a74", "CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean": "cb1de62cd9cb3290e98f9ecae9eb65c6c5762d97b388550937dfa64b9bc6e175", "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8", "CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean": "284abb58520db0f913bf55b62a73c743269c411e2556ff617cb79e0394a7ceec", "CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean": "68cdaf17cbdf0fb61ee7d673b72ef15b5c50f1882487932f1d0217a7f3484762"}
+⚠ [2542/2547] Replayed CriticalEmbedding.SignedPencils.P02.FiniteSumTrace
+warning: CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean: imports `Mathlib.LinearAlgebra.Trace` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean: imports `Mathlib.LinearAlgebra.Pi` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean:28:0: 'CriticalEmbedding.SignedPencils.P02.trace_finite_direct_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [2543/2547] Replayed CriticalEmbedding.SignedPencils.P02.ExteriorParitySum
+warning: CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean: imports `Mathlib.LinearAlgebra.ExteriorPower.Basis` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean:39:0: 'CriticalEmbedding.SignedPencils.P02.trace_parityExteriorAction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2544/2547] Built CriticalEmbedding.CompactParametrix.ExteriorParity (2.2s)
+✔ [2545/2550] Built CriticalEmbedding.CompactParametrix.ExteriorParityTransport (2.4s)
+⚠ [2546/2567] Built CriticalEmbedding.CompactParametrix.ExteriorParityChecks (4.0s)
+warning: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean: imports `Mathlib.Tactic.NormNum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:85:0: 'CriticalEmbedding.CompactParametrix.ExteriorParityDegrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:86:0: 'CriticalEmbedding.CompactParametrix.ExteriorParityHilbert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:87:0: 'CriticalEmbedding.CompactParametrix.exteriorParityBladeIndexEquiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:88:0: 'CriticalEmbedding.CompactParametrix.exteriorParityEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:89:0: 'CriticalEmbedding.CompactParametrix.exteriorParityEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:90:0: 'CriticalEmbedding.CompactParametrix.exteriorParityInclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:91:0: 'CriticalEmbedding.CompactParametrix.exteriorParityInclusion_apply_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean:92:0: 'CriticalEmbedding.CompactParametrix.exteriorParityInclusion_action' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2563/2568] Built CriticalEmbedding.CompactParametrix.SquareZeroHilbert (2.6s)
+✔ [2564/2568] Built CriticalEmbedding.CompactParametrix.ExteriorParityProjection (3.1s)
+ℹ [2565/2568] Built CriticalEmbedding.CompactParametrix.SquareZeroHilbertChecks (2.3s)
+info: CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean:49:0: 'CriticalEmbedding.CompactParametrix.norm_add_adjoint_sq_of_square_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean:50:0: 'CriticalEmbedding.CompactParametrix.ker_add_adjoint_eq_inf_of_square_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2567/2630] Built CriticalEmbedding.CompactParametrix.ExteriorParityProjectionChecks (3.2s)
+info: CriticalEmbedding/CompactParametrix/ExteriorParityProjectionChecks.lean:47:0: 'CriticalEmbedding.CompactParametrix.sum_exteriorHilbertDegreeProjection_parity_eq_starProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2648/2684] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2682/2684] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2684 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=21.828

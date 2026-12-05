@@ -221,8 +221,8 @@ The two CP20 files add two theorems and no definitions: the cumulative source
 allowlist becomes 45 theorems and fourteen definitions or abbreviations,
 59 declarations in 24 Lean source/check files. The five parity files are not
 part of this two-source allowlist. `HARMONIC_AUDIT.md` and
-`HARMONIC_VERIFICATION.json` record the exact gates; downloaded-source
-readback and actual postpublication rebuilding remain separate pending steps.
+`HARMONIC_VERIFICATION.json` record the prepublication gates. The separate
+readback and actual postpublication rebuild are now recorded below.
 `HARMONIC_CONSUMER_HANDOFF.md` maps the remaining actual total-degree,
 closed-sector and fixed-vacuum requirements to B04 and original window 6,
 using the existing Mathlib and published Fredholm restriction APIs.
@@ -233,8 +233,8 @@ using `b74fc0943d1597a7ea45ca996b894b68a3b8a6b0` as the actual expected
 parent. All nineteen files matched full text and Git-blob readback; seventeen
 were changes and the two frozen plans/reuse notes were unchanged. Its two
 downloaded Lean sources were materialized at 2026-12-05 19:24:01.914002 UTC.
-`READBACK_ENERGY.json` records this separate gate. Actual postpublication
-rebuilding is pending and will check the same downloaded sources.
+`READBACK_ENERGY.json` records this separate gate. The actual reconstruction
+of these downloaded sources subsequently passed, as documented below.
 
 ## Original parity representation and projection (CP18 and CP19)
 
@@ -265,5 +265,35 @@ fixed; its nine parity closures and two separately counted CP20 closures
 use only the standard three axioms. The twelve module-format warnings and
 three earlier failing command records are retained. `PARITY_PACKET_AUDIT.md`
 and `PARITY_VERIFICATION.json` give the exact source/log hashes and scope.
-Immutable complete readback and an actual downloaded-source rebuild follow
-this five-source publication and are not implied by the prepublication build.
+Immutable complete readback and the actual downloaded-source rebuild were
+subsequently completed as separate gates, recorded below.
+
+## Published parity and energy: reconstruction and remaining interfaces
+
+The parity source commit is `7c9e53c85b32a9cd14019ade16807e8ee0967d7a`.
+All 34 allowlisted files matched full text and Git blobs; the comparison
+contained exactly 30 changed paths. Its five downloaded sources and the
+two downloaded CP20 sources were rebuilt after only their 72 reproducible
+build products were removed. The actual Lake command began at
+2026-12-05 19:37:00.156562 UTC, rebuilt all seven modules, and completed
+2684 jobs with exit zero in 21.828431 seconds. All fourteen tracked project
+source hashes remained unchanged. The nine parity and two energy closures
+were printed again with only the standard three axioms. The twelve module
+format warnings, including one in our parity consumer, remain documented.
+
+`PARITY_POST_PUBLICATION_VERIFICATION.json`,
+`HARMONIC_POST_PUBLICATION_VERIFICATION.json` and
+`PARITY_ENERGY_POST_PUBLICATION_AUDIT.md` preserve the distinct source
+commits, download times, actual reconstruction and exact declaration counts.
+The earlier verification and failure records retain their historical status.
+This evidence update adds no Lean declaration; the cumulative public scope
+remains 68 declarations in 29 source/check files.
+
+The remaining analytic interfaces are documented in
+`HARMONIC_QD_REUSE_AUDIT.md` and `TOEPLITZ_CONSUMER_HANDOFF.md`. They use
+existing published APIs and distinguish B04's active, unpublished interfaces.
+In particular, total-degree projection ranges need actual homogeneous
+polynomial preimages, and the continuous-symbol Toeplitz step still needs
+the actual mixed-monomial compression identity and point separation. These
+are source audits and proof outlines, not new formalized theorems. The
+concrete Hardy kernel, equivariant index and Theorem 1 remain open.

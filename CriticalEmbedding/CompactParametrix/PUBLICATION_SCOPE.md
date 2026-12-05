@@ -134,3 +134,18 @@ consumers remain in the explicit payload. The final consumers preserve their
 original zero-dimensional and actual-representation statements. No original
 owner source, public root or dependency pin is changed. Full immutable file
 readback and actual postpublication reconstruction remain separate gates.
+
+## Parity and energy postpublication evidence
+
+This metadata-only allowlist adds both immutable readback records, their
+shared seven-module cache-reset inventory, the actual postpublication Lake
+log/receipt, two separately counted verification records, the independent
+audit and the two downstream reuse reviews. It updates only this directory's
+coordination documents and contains no Lean source. Source commits remain
+`fe3b1384bb3308e73c09a433e51007c3d9841a4a` and
+`7c9e53c85b32a9cd14019ade16807e8ee0967d7a`. Their downloaded sources
+were actually rebuilt in the joint 2684-job, exit-zero gate at 19:37:00 UTC.
+The two CP20 and nine CP18/19 axiom queries are disjoint and counted once.
+The cumulative total remains 49 theorems plus nineteen definitions or
+abbreviations, 68 declarations in 29 Lean files. Neither a proof outline
+nor the unchanged root proposition is counted as a formal theorem.

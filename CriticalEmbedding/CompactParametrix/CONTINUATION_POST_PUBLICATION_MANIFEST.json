@@ -1,0 +1,103 @@
+{
+  "publication_parent": "c84f8c4112ddd864677eb3af7bdbe5b2c76f29e3",
+  "branch": "main",
+  "force": false,
+  "scope": "Postpublication evidence and downstream source audits only; no Lean source or added declaration",
+  "source_commits": {
+    "energy": "fe3b1384bb3308e73c09a433e51007c3d9841a4a",
+    "parity": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a"
+  },
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "sha256": "65e50e15b6f501997738da0115814a844a2ade2b0941ca870246b76617a1a7d5",
+      "git_blob": "b6aad670519eedd6966db0a3020258e7fc615395"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PUBLICATION_SCOPE.md",
+      "sha256": "8e850224fb2f9dd97e46c4f2487fb4f31713485099b2e5176cc2e145f78ed15f",
+      "git_blob": "9fb0170a88ae30fe363590a107ee5c907962a34a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "sha256": "38387db4dbaf65cd0ac986c69bef12e2b84c513041d6a5a9e0963d86d53c00d8",
+      "git_blob": "e2ea766e67a1cabb8e70fe4e609e5b09159fbe8d"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/EXTERIOR_INTEGRATION.md",
+      "sha256": "8a7c43adb1f9e02805b3c085612ddc1b091c977bb07a0dd0fc076f8c9b427142",
+      "git_blob": "99552562a08a4e803770c6c4f4232df110c13cc6"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "sha256": "4a4540c386880a415dac01ad9515b5f8825d71105bfee0f0903f64288c0ca877",
+      "git_blob": "c94869e045fcc5f1d159f3c05fe2522df09971f5"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_ENERGY.json",
+      "sha256": "9543490c7ff7d81ccf67d0aa86ce67a3297f35dbb0845f1c1fba87e4d33d2abc",
+      "git_blob": "099bf149c0e637f2d313643cfdf0aaa6e27a14fc"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_PARITY.json",
+      "sha256": "a71a9ff5f41a9a1c1e4ae8f42614ff227d96ee3d07e6d09abd4ac6a41699d0dd",
+      "git_blob": "3cc08e6ec399484bb1ad8922a8b2e07153cfaf7d"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HARMONIC_POST_PUBLICATION_VERIFICATION.json",
+      "sha256": "08ec5c3e4b8a6a54e03f25da82bd412608ba9b4350461c4a185117bcbb3174ea",
+      "git_blob": "cb5ed73988af8fcdaa1fe4ea785eecd39e73c3ee"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PARITY_POST_PUBLICATION_VERIFICATION.json",
+      "sha256": "c337568b10b41a0e6078274770b1e567e0c98be3d22392793bf7702753cb7406",
+      "git_blob": "b72bcadb6f206ce3e5da686b143eaee36ef2615c"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PARITY_ENERGY_POST_PUBLICATION_AUDIT.md",
+      "sha256": "24e2dde64c49810b1d99f7b6e13601177ff5c95965bdaf91c71274fb33d3d242",
+      "git_blob": "37a9926b187603702ca749cd48e91bbd2b3ccaaf"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TOEPLITZ_CONSUMER_HANDOFF.md",
+      "sha256": "f8bc9ca542548f0a66b9d9682689e3122b9421bca788cda59268851b170c9bdc",
+      "git_blob": "df23228b340fca87fd92bc2b5ac53cc1c678a038"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HARMONIC_QD_REUSE_AUDIT.md",
+      "sha256": "acf1f78cba4b1b89d6b5935c81824c5522a97826db250ff74ef0d98fdfd1cc4b",
+      "git_blob": "36b8112f39a797e0759aa4cdd8fda785812fb507"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/parity-energy-postpublication-cache-reset.json",
+      "sha256": "51e96cf4bcac0c50d60ab5c3c421984e162fe66c8ddff7167f1c961785d9ed32",
+      "git_blob": "082433542772103f79463049a0609cca49c8f10c"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-parity_energy_post22.log",
+      "sha256": "92dbb6d7d94f8cdb30f2292d62b334605e761a1be2ce843c3529251eab41ecf9",
+      "git_blob": "c70c0dd5227a701d02dc35d0e9d538d9b552a571"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-parity_energy_post22.json",
+      "sha256": "e6be9572cb8753b78224e9a6ae341e6c335467e46a6a870c288ae6d425e40951",
+      "git_blob": "aabc20b7829df45feee67b1b9a146fc0b3b9369a"
+    }
+  ],
+  "file_count_excluding_manifest": 15,
+  "lean_source_count": 0,
+  "new_declaration_count": 0,
+  "cumulative_published_declarations": 68,
+  "cumulative_published_lean_files": 29,
+  "actual_rebuild": {
+    "jobs": 2684,
+    "exit": 0,
+    "seconds": 21.828431474001263,
+    "own_sources_built": 7,
+    "stable_project_sources": 14,
+    "exact_own_queries": 11,
+    "standard_axioms_only": true,
+    "module_format_warnings": 12
+  },
+  "theorem1": "open"
+}

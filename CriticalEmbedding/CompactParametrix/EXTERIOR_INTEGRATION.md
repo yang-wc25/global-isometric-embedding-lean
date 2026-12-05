@@ -75,9 +75,25 @@ bidirectional interchange directly. No second restriction theorem is needed.
 
 
 CP20 source commit `fe3b1384bb3308e73c09a433e51007c3d9841a4a` has complete
-nineteen-file readback and two downloaded sources; postpublication rebuilding
-remains pending. CP18/19's separate five-source allowlist identifies the
+nineteen-file readback and two downloaded sources; the separate actual
+postpublication reconstruction is recorded below. CP18/19's separate five-source allowlist identifies the
 original algebraic parity representation with the finite Hilbert factor and
 its actual orthogonal parity projection. It does not choose the completed
 Hardy tensor's even/odd carriers or prove the concrete total-degree kernel;
 those actual instances remain B04's next consumers.
+
+## Published parity and harmonic interfaces after reconstruction
+
+CP18/19 are published in `7c9e53c85b32a9cd14019ade16807e8ee0967d7a`;
+CP20 is published separately in `fe3b1384bb3308e73c09a433e51007c3d9841a4a`.
+Their seven downloaded sources were genuinely rebuilt in the shared
+postpublication gate: 2684 jobs, exit zero, fourteen stable source hashes,
+and eleven exact standard-axiom closures. The separate verification records
+and joint independent audit give the chronology and warnings.
+
+`HARMONIC_QD_REUSE_AUDIT.md` supplies the remaining same-degree preimage
+and commutation proof outline for B04's actual total-degree projections.
+`TOEPLITZ_CONSUMER_HANDOFF.md` identifies the already available compact-limit
+and dense-induction results and the still-required concrete multiplier
+identities. These documents add no Lean claims or ownership. The original
+Fredholm/index owner and B04 retain their concrete production boundaries.

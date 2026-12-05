@@ -1,0 +1,78 @@
+{
+  "packet": "energy",
+  "source_commit": "fe3b1384bb3308e73c09a433e51007c3d9841a4a",
+  "source_parent": "b74fc0943d1597a7ea45ca996b894b68a3b8a6b0",
+  "status": "full_readback_and_actual_postpublication_rebuild_verified",
+  "readback_record": "CriticalEmbedding/CompactParametrix/READBACK_ENERGY.json",
+  "readback_sha256": "9543490c7ff7d81ccf67d0aa86ce67a3297f35dbb0845f1c1fba87e4d33d2abc",
+  "full_text_and_git_blob_equal": 19,
+  "actual_changes": 17,
+  "downloaded_lean_sources": 2,
+  "materialized_at": "2026-12-05T19:24:01.914002+00:00",
+  "cache_reset_at": "2026-12-05T19:27:19.404805+00:00",
+  "joint_removed_reproducible_artifacts": 72,
+  "cache_reset_receipt": "CriticalEmbedding/CompactParametrix/Logs/parity-energy-postpublication-cache-reset.json",
+  "cache_reset_sha256": "51e96cf4bcac0c50d60ab5c3c421984e162fe66c8ddff7167f1c961785d9ed32",
+  "actual_lake_started_at": "2026-12-05T19:37:00.156562+00:00",
+  "seconds_after_materialization": 778.24256,
+  "seconds_after_cache_reset": 580.751757,
+  "actual_rebuilt_modules": [
+    "CriticalEmbedding.CompactParametrix.SquareZeroHilbert",
+    "CriticalEmbedding.CompactParametrix.SquareZeroHilbertChecks"
+  ],
+  "joint_actual_rebuilt_modules": [
+    "CriticalEmbedding.CompactParametrix.ExteriorParity",
+    "CriticalEmbedding.CompactParametrix.ExteriorParityTransport",
+    "CriticalEmbedding.CompactParametrix.ExteriorParityChecks",
+    "CriticalEmbedding.CompactParametrix.SquareZeroHilbert",
+    "CriticalEmbedding.CompactParametrix.ExteriorParityProjection",
+    "CriticalEmbedding.CompactParametrix.SquareZeroHilbertChecks",
+    "CriticalEmbedding.CompactParametrix.ExteriorParityProjectionChecks"
+  ],
+  "lake_command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "--fail-fast",
+    "+CriticalEmbedding.CompactParametrix.ExteriorParityChecks:olean",
+    "+CriticalEmbedding.CompactParametrix.ExteriorParityProjectionChecks:olean",
+    "+CriticalEmbedding.CompactParametrix.SquareZeroHilbertChecks:olean",
+    "CriticalEmbedding"
+  ],
+  "lake_jobs": 2684,
+  "lake_exit": 0,
+  "lake_seconds": 21.828431474001263,
+  "lake_receipt": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-parity_energy_post22.json",
+  "lake_log_sha256": "92dbb6d7d94f8cdb30f2292d62b334605e761a1be2ce843c3529251eab41ecf9",
+  "lake_json_sha256": "e6be9572cb8753b78224e9a6ae341e6c335467e46a6a870c288ae6d425e40951",
+  "project_source_count": 14,
+  "all_project_source_hashes_unchanged": true,
+  "declaration_count": 2,
+  "exact_printed_axioms": {
+    "CriticalEmbedding.CompactParametrix.norm_add_adjoint_sq_of_square_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.ker_add_adjoint_eq_inf_of_square_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "joint_declaration_count": 11,
+  "queries_counted_only_once": true,
+  "warning_count": 12,
+  "warning_count_by_source": {
+    "CriticalEmbedding/CompactParametrix/ExteriorParityChecks.lean": 1,
+    "CriticalEmbedding/Foundations/Target.lean": 2,
+    "CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean": 2,
+    "CriticalEmbedding/SignedPencils/P02/FiniteSumTrace.lean": 2,
+    "src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean": 5
+  },
+  "own_legacy_consumer_warning_count": 1,
+  "no_warning_check_disabled": true,
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "prepublication_record_preserved": "CriticalEmbedding/CompactParametrix/HARMONIC_VERIFICATION.json",
+  "theorem1": "open; unchanged target proposition is not a proof"
+}
