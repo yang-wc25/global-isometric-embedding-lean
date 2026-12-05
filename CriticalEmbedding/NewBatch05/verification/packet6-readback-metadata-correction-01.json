@@ -1,0 +1,9 @@
+{
+  "kind": "Readback receipt serialization correction",
+  "old_files_field": 101,
+  "new_files_entry_count": 101,
+  "cause": "A spread of frozen candidate metadata replaced the per-file list with its count. Full downloaded contents remained stored and had already passed all 101 equality checks.",
+  "verification_results_unchanged": true,
+  "compiler_runs_changed": false,
+  "git_writes_changed": false
+}

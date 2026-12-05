@@ -1,0 +1,135 @@
+{
+  "module": "Mathlib.MeasureTheory.Group.IntegralConvolution",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Group/IntegralConvolution.lean",
+  "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "package": "mathlib",
+  "expected_source_sha256": "046cce7906832f655bfba37ed2f207494c036688551fc60661ebee8246aac27d",
+  "source_git_blob": "3693c5c4ca3b52932debaece2b79ae9f33c2cb37",
+  "queued_utc": "2026-12-05T22:10:02.820419+00:00",
+  "locked_utc": "2026-12-05T22:10:02.820428+00:00",
+  "block_slot": 1,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "046cce7906832f655bfba37ed2f207494c036688551fc60661ebee8246aac27d",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 645935104,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2314424320,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Icc.setup.json",
+    "sha256": "ba0ff3e7c9c6ab4adae07cd2421291b17b1a6ec32b53171ab158e414d4e46734"
+  },
+  "staged_setup": {
+    "path": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Group/IntegralConvolution.setup.json",
+    "sha256": "d1ca6e267504df7a7c551700259704f88f503e5d6f9a6d2acb85d5962bb1c8ff",
+    "contents": {
+      "plugins": [],
+      "package": "mathlib",
+      "options": {
+        "weak.linter.unreachableTactic": false,
+        "weak.linter.unnecessarySeqFocus": false,
+        "weak.linter.style.longFile": 1500,
+        "weak.linter.style.header": true,
+        "weak.linter.mathlibStandardSet": true,
+        "weak.linter.checkInitImports": true,
+        "weak.linter.allScriptsDocumented": true,
+        "pp.unicode.fun": true,
+        "maxSynthPendingDepth": 3,
+        "autoImplicit": false
+      },
+      "isModule": true,
+      "dynlibs": [],
+      "name": "Mathlib.MeasureTheory.Group.IntegralConvolution",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/MeasureTheory/Group/IntegralConvolution.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Group/IntegralConvolution.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Group/IntegralConvolution.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Group/IntegralConvolution.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Group/IntegralConvolution.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 1.9979799920110963,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-106-03.log",
+  "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_after": "046cce7906832f655bfba37ed2f207494c036688551fc60661ebee8246aac27d",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ilean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Group/IntegralConvolution.ilean",
+      "sha256": "e29bc2f713b95f377df51a5eb345def197087f0786b50e832bec5ffe5f5e299a",
+      "bytes": 4286
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Group/IntegralConvolution.c": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Group/IntegralConvolution.c",
+      "sha256": "22cf99786ce34ac072c2213d67a3b2bfe2f82d6926ca9e20076850cd35735b2d",
+      "bytes": 3017
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Group/IntegralConvolution.setup.json": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Group/IntegralConvolution.setup.json",
+      "sha256": "d1ca6e267504df7a7c551700259704f88f503e5d6f9a6d2acb85d5962bb1c8ff",
+      "bytes": 567
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.private": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.private",
+      "sha256": "7c4743a1c4be9f643df5e4d7037db4b64f42154c9c349d1f87d6033a3891b297",
+      "bytes": 33448
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.server": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.server",
+      "sha256": "b6b54999836dd7824d1758134d71450cb0ebdffcc36e7dd2a93606729fc6f01b",
+      "bytes": 2328
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ir": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Group/IntegralConvolution.ir",
+      "sha256": "07d84bb4022589fec49d62bd0ccd2352b01a7ef1fb153a09790659e1e90e5054",
+      "bytes": 1576
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ir.sig": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Group/IntegralConvolution.ir.sig",
+      "sha256": "e50aaa82f615fa41ec15b6d6049473e738384c57f5d98a1abebc17c204fc4d0b",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Group/IntegralConvolution.olean",
+      "sha256": "91eb8269f7f6ef3a5372c2e3aa37ab4825b5127972ff17b9ee47808792098429",
+      "bytes": 27320
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 645804032,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2314424320,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T22:10:04.837941+00:00"
+}

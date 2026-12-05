@@ -1,0 +1,9 @@
+'CriticalEmbedding.Coefficients.Continuation.finiteCoprimeResidueLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.finiteCoprimeResiduesAtAllLargeScales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Coefficients.Continuation.finitePrimeResiduesInOpenCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,135 @@
+{
+  "module": "Mathlib.MeasureTheory.Measure.Complex",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Complex.lean",
+  "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "package": "mathlib",
+  "expected_source_sha256": "25fcdd70c94672c868af6e135371ba3745e4c2a9cf536944d4750562abff1921",
+  "source_git_blob": "58a81c0ee5135133df2102700d245389e204bc96",
+  "queued_utc": "2026-12-05T22:01:47.372526+00:00",
+  "locked_utc": "2026-12-05T22:01:47.372535+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "25fcdd70c94672c868af6e135371ba3745e4c2a9cf536944d4750562abff1921",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 717864960,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2331955200,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Icc.setup.json",
+    "sha256": "ba0ff3e7c9c6ab4adae07cd2421291b17b1a6ec32b53171ab158e414d4e46734"
+  },
+  "staged_setup": {
+    "path": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Measure/Complex.setup.json",
+    "sha256": "10debfde78b60c663a256e43283793f9e8cc745c36d8c4adebd8c0fd3bcb9e1f",
+    "contents": {
+      "plugins": [],
+      "package": "mathlib",
+      "options": {
+        "weak.linter.unreachableTactic": false,
+        "weak.linter.unnecessarySeqFocus": false,
+        "weak.linter.style.longFile": 1500,
+        "weak.linter.style.header": true,
+        "weak.linter.mathlibStandardSet": true,
+        "weak.linter.checkInitImports": true,
+        "weak.linter.allScriptsDocumented": true,
+        "pp.unicode.fun": true,
+        "maxSynthPendingDepth": 3,
+        "autoImplicit": false
+      },
+      "isModule": true,
+      "dynlibs": [],
+      "name": "Mathlib.MeasureTheory.Measure.Complex",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/MeasureTheory/Measure/Complex.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Measure/Complex.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Measure/Complex.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Measure/Complex.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Measure/Complex.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 2.3565319150002324,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-066-03.log",
+  "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_after": "25fcdd70c94672c868af6e135371ba3745e4c2a9cf536944d4750562abff1921",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ilean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Measure/Complex.ilean",
+      "sha256": "0a61d057707f024afadd4d59441ad5376bbdac136c3daa510e757899f4a24c42",
+      "bytes": 12831
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/Complex.c": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Measure/Complex.c",
+      "sha256": "4222ebf4f9c4cbe7967d20356141c34448067b889530eb6c27e85ae0d911866b",
+      "bytes": 5175
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/Complex.setup.json": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Measure/Complex.setup.json",
+      "sha256": "10debfde78b60c663a256e43283793f9e8cc745c36d8c4adebd8c0fd3bcb9e1f",
+      "bytes": 557
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.private": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Measure/Complex.olean.private",
+      "sha256": "174fc534b503550d655d9ac25feed78b718737d587e7e1ddff41de151933bdb5",
+      "bytes": 68008
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.server": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Measure/Complex.olean.server",
+      "sha256": "2622ed98adb2473b520f0fe1c5a5b503974b05400d06ef045356d2829a1ea745",
+      "bytes": 6328
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ir": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Measure/Complex.ir",
+      "sha256": "8f817a0b3fb2314b8bf4c2569e1c819446c3790b25546aaf69cfea7be1148041",
+      "bytes": 3560
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ir.sig": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Measure/Complex.ir.sig",
+      "sha256": "d3194cf979de80916cd19ae1d63b2e35a065144a4c5331460b15ecc18a933fbd",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Measure/Complex.olean",
+      "sha256": "874025ee2ec99e55227934977d991ba3d0b4ac13ee0d5fb4bf529c5a2e8da73f",
+      "bytes": 107768
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 717623296,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2331955200,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T22:01:55.996845+00:00"
+}

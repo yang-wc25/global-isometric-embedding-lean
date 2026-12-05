@@ -1,0 +1,229 @@
+{
+  "module": "Smoothing.WeightedActualGram",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedActualGram.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "2171d759a0d10363e4fea032902c0af845122192f2531b2d087c87390b7e38bd",
+  "source_git_blob": "a39da6d5fbd719f0a4c4ba13d1e5e4834e28fdcb",
+  "queued_utc": "2026-12-05T21:47:55.165632+00:00",
+  "locked_utc": "2026-12-05T21:49:04.095221+00:00",
+  "block_slot": 1,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "2171d759a0d10363e4fea032902c0af845122192f2531b2d087c87390b7e38bd",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 926998528,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2364780544,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "Smoothing.WeightedActualGram",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedActualGram.lean",
+    "source_git_blob": "a39da6d5fbd719f0a4c4ba13d1e5e4834e28fdcb",
+    "source_sha256": "2171d759a0d10363e4fea032902c0af845122192f2531b2d087c87390b7e38bd",
+    "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "globalEmbedding/Smoothing:extraDep",
+          [
+            [
+              "@globalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "Smoothing.WeightedCoerciveInverse transitive imports (legacy)",
+              "d31a48f65a7bfcb9"
+            ],
+            [
+              "Smoothing.WeightedCoerciveInverse:importAllArts",
+              "aec44f0362f3b560"
+            ],
+            [
+              "GlobalEmbedding.Paper.IncrementsWeightedFirstOrder transitive imports (legacy)",
+              "7b79b25c8d2ddc1b"
+            ],
+            [
+              "GlobalEmbedding.Paper.IncrementsWeightedFirstOrder:importAllArts",
+              "11d3483d6d31c3f7"
+            ],
+            [
+              "GlobalEmbedding.Paper.FreeGramRightInverse transitive imports (legacy)",
+              "f3fd97e8abb2b2c0"
+            ],
+            [
+              "GlobalEmbedding.Paper.FreeGramRightInverse:importAllArts",
+              "5d4dd19da849a548"
+            ],
+            [
+              "GlobalEmbedding.Paper.NormalProjectionGramFormula transitive imports (legacy)",
+              "ab18246d97e0c31a"
+            ],
+            [
+              "GlobalEmbedding.Paper.NormalProjectionGramFormula:importAllArts",
+              "e99676c1376190f3"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedActualGram.lean": "290551a5ae51d171",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: Smoothing.WeightedActualGram": "ee91c9384db2ddaa",
+      "Package.id?: (some globalEmbedding)": "2c52ac3f4be1ecad",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedActualGram.lean -o /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.olean -i /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.c --setup /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.olean",
+        "sha256": "67b815e7755198f92d79c4839d47fe706ce026381e710aba42194b11b2f5b008",
+        "bytes": 580008
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.olean.hash",
+        "sha256": "fe5902a7bd1a95c792138d5fafbbcfe47034f1cd315acd2f672f3c4a631f6cb9",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.ilean",
+        "sha256": "d446a34661f47899149bd205f7be265dad4f9d8ff35e7db05c209dbad075285e",
+        "bytes": 20774
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.ilean.hash",
+        "sha256": "7f682e3cb69ddbaff0b8da850cc668869c1b47cf84073df332623ed0fb431d7b",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.c",
+        "sha256": "6a9ba0d200d0600faa96dd839a2a4753bf8d09514b4609e9e562af7e7170dd2a",
+        "bytes": 2418
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.c.hash",
+        "sha256": "476f802bbe7caf8dc7007e4dabe109015073d2c7cfa4d418e1de9e807c7bc826",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.setup.json",
+        "sha256": "0ed31e3b5ef1c891c5df17c7693a90225b8577013389404504db872090c5bddd",
+        "bytes": 1776883
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.trace",
+        "sha256": "b232d509382b64bda329425c0777e24813895a123c4c9696b22938b520286680",
+        "bytes": 3955
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-020-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "2171d759a0d10363e4fea032902c0af845122192f2531b2d087c87390b7e38bd",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.olean.hash",
+      "sha256": "fe5902a7bd1a95c792138d5fafbbcfe47034f1cd315acd2f672f3c4a631f6cb9",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.ilean",
+      "sha256": "d446a34661f47899149bd205f7be265dad4f9d8ff35e7db05c209dbad075285e",
+      "bytes": 20774
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.ilean.hash",
+      "sha256": "7f682e3cb69ddbaff0b8da850cc668869c1b47cf84073df332623ed0fb431d7b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.c",
+      "sha256": "6a9ba0d200d0600faa96dd839a2a4753bf8d09514b4609e9e562af7e7170dd2a",
+      "bytes": 2418
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.c.hash",
+      "sha256": "476f802bbe7caf8dc7007e4dabe109015073d2c7cfa4d418e1de9e807c7bc826",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedActualGram.setup.json",
+      "sha256": "0ed31e3b5ef1c891c5df17c7693a90225b8577013389404504db872090c5bddd",
+      "bytes": 1776883
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.trace",
+      "sha256": "b232d509382b64bda329425c0777e24813895a123c4c9696b22938b520286680",
+      "bytes": 3955
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.olean",
+      "sha256": "67b815e7755198f92d79c4839d47fe706ce026381e710aba42194b11b2f5b008",
+      "bytes": 580008
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 926994432,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2364780544,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:49:04.121944+00:00"
+}

@@ -1,0 +1,135 @@
+{
+  "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Lebesgue",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.lean",
+  "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "package": "mathlib",
+  "expected_source_sha256": "c8ea713339cc57005822aeacea086887a460be0a5093c1d81dc59499ee3a73cc",
+  "source_git_blob": "09199622873cfb58c9304f66fb1e054c3db5afe1",
+  "queued_utc": "2026-12-05T22:02:05.991994+00:00",
+  "locked_utc": "2026-12-05T22:02:50.911331+00:00",
+  "block_slot": 2,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "c8ea713339cc57005822aeacea086887a460be0a5093c1d81dc59499ee3a73cc",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 712040448,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2331955200,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Icc.setup.json",
+    "sha256": "ba0ff3e7c9c6ab4adae07cd2421291b17b1a6ec32b53171ab158e414d4e46734"
+  },
+  "staged_setup": {
+    "path": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.setup.json",
+    "sha256": "ebb800c6e105b2cf3348b988c394d9fe8b5205520f2129ffe250fd117a775e0c",
+    "contents": {
+      "plugins": [],
+      "package": "mathlib",
+      "options": {
+        "weak.linter.unreachableTactic": false,
+        "weak.linter.unnecessarySeqFocus": false,
+        "weak.linter.style.longFile": 1500,
+        "weak.linter.style.header": true,
+        "weak.linter.mathlibStandardSet": true,
+        "weak.linter.checkInitImports": true,
+        "weak.linter.allScriptsDocumented": true,
+        "pp.unicode.fun": true,
+        "maxSynthPendingDepth": 3,
+        "autoImplicit": false
+      },
+      "isModule": true,
+      "dynlibs": [],
+      "name": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Lebesgue",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 4.1571905560049345,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-071-03.log",
+  "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_after": "c8ea713339cc57005822aeacea086887a460be0a5093c1d81dc59499ee3a73cc",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ilean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ilean",
+      "sha256": "d891af9a16fc4f2a024db282320b42e1a8cd869d55b42d6dad5ad56d6dbf845f",
+      "bytes": 80586
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.c": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.c",
+      "sha256": "ee0b99da4fa5d65075f9a3ae77c613d91beca3d835ec967068ee3a15b64e405a",
+      "bytes": 4884
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.setup.json": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.setup.json",
+      "sha256": "ebb800c6e105b2cf3348b988c394d9fe8b5205520f2129ffe250fd117a775e0c",
+      "bytes": 578
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.private": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.private",
+      "sha256": "5e2a5a8a3ef82a1d96d8866deb6b308b68748f930742b922ca8fa4d19176de41",
+      "bytes": 442024
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.server": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.server",
+      "sha256": "6bcf036aff551c7dfdef1bb91f32b5f1f538fcec735ce738a0f5274ee7bfbb4f",
+      "bytes": 15112
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir",
+      "sha256": "de4f57bfc90311bbf7dc6477c2a4c961c23f4d880ffe6bb442ca87bb7bee4710",
+      "bytes": 2088
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir.sig": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir.sig",
+      "sha256": "e5195a41b8dd0a329b1e8e0d9e5dd6fa48146c2ea120fa7cf3ac7440266a7a6c",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean",
+      "sha256": "976de114c15b9dd1d142956bb13f1cfaad67e71533907bdf6425a9117c2028fa",
+      "bytes": 125384
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 711352320,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2331955200,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T22:02:57.808691+00:00"
+}

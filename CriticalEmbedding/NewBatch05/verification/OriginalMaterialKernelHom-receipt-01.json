@@ -1,0 +1,31 @@
+{
+  "source_sha256": "98dcdabcdfd19e82e68bc1bf053abcf3cd194750564eed396e0f0eda7badff12",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch05/OriginalMaterialKernelHom.olean",
+        "CriticalEmbedding/NewBatch05/OriginalMaterialKernelHom.lean"
+      ],
+      "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+      "returncode": 0,
+      "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/original-material-hom-01-producer.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/OriginalMaterialKernelHomAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+      "returncode": 0,
+      "log": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/original-material-hom-01-consumer.log",
+      "sha256": "1c3ff8d9fd86ea934c20c02315b71e5323b3db71f4064d2e549a3a57c325c83f"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "module": "Mathlib.Probability.Process.PartitionFiltration",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Process/PartitionFiltration.lean",
+  "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "package": "mathlib",
+  "expected_source_sha256": "e04dd41206587a82ebb1d380eca83c8f764e8633c01cb919a113a10ef7fb126d",
+  "source_git_blob": "c939d13315f3effdc033d0680723f4321dd40cee",
+  "queued_utc": "2026-12-05T22:08:09.065070+00:00",
+  "locked_utc": "2026-12-05T22:08:33.843207+00:00",
+  "block_slot": 2,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "e04dd41206587a82ebb1d380eca83c8f764e8633c01cb919a113a10ef7fb126d",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 657268736,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2314727424,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Icc.setup.json",
+    "sha256": "ba0ff3e7c9c6ab4adae07cd2421291b17b1a6ec32b53171ab158e414d4e46734"
+  },
+  "staged_setup": {
+    "path": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Probability/Process/PartitionFiltration.setup.json",
+    "sha256": "b29dc1439c6fc7d2ba083c27964ae024a0baa0bbf190e6e7a6da7f2fc08950e3",
+    "contents": {
+      "plugins": [],
+      "package": "mathlib",
+      "options": {
+        "weak.linter.unreachableTactic": false,
+        "weak.linter.unnecessarySeqFocus": false,
+        "weak.linter.style.longFile": 1500,
+        "weak.linter.style.header": true,
+        "weak.linter.mathlibStandardSet": true,
+        "weak.linter.checkInitImports": true,
+        "weak.linter.allScriptsDocumented": true,
+        "pp.unicode.fun": true,
+        "maxSynthPendingDepth": 3,
+        "autoImplicit": false
+      },
+      "isModule": true,
+      "dynlibs": [],
+      "name": "Mathlib.Probability.Process.PartitionFiltration",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/Probability/Process/PartitionFiltration.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Probability/Process/PartitionFiltration.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Probability/Process/PartitionFiltration.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Probability/Process/PartitionFiltration.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Probability/Process/PartitionFiltration.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 2.0880704970040824,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-095-03.log",
+  "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_after": "e04dd41206587a82ebb1d380eca83c8f764e8633c01cb919a113a10ef7fb126d",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/PartitionFiltration.ilean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Probability/Process/PartitionFiltration.ilean",
+      "sha256": "e2e6d6aa5f33f70505854bae23bd5163ecbb267d80745211eac916df79d94218",
+      "bytes": 17374
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Process/PartitionFiltration.c": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Probability/Process/PartitionFiltration.c",
+      "sha256": "764df0d40141263b50bc76e1a7db0fc2628b48e0adbdb52c680dfc54c5360753",
+      "bytes": 5427
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Process/PartitionFiltration.setup.json": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Probability/Process/PartitionFiltration.setup.json",
+      "sha256": "b29dc1439c6fc7d2ba083c27964ae024a0baa0bbf190e6e7a6da7f2fc08950e3",
+      "bytes": 567
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/PartitionFiltration.olean.private": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Probability/Process/PartitionFiltration.olean.private",
+      "sha256": "e95d6db8c3169127141438e670a5e243d9f0851e3becaa19acd399f3afaadb42",
+      "bytes": 53128
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/PartitionFiltration.olean.server": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Probability/Process/PartitionFiltration.olean.server",
+      "sha256": "ea5147aa902f63b481b100ae2a87444954b653bc6ecd5d63598593ad0d2eb328",
+      "bytes": 6240
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/PartitionFiltration.ir": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Probability/Process/PartitionFiltration.ir",
+      "sha256": "9bbf5fa86a510659de13937484533ae229fa0c0d1f681223bfe6ad2b373428fa",
+      "bytes": 3760
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/PartitionFiltration.ir.sig": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Probability/Process/PartitionFiltration.ir.sig",
+      "sha256": "df4c803a70b5bd9825734cbce2e2d541680294817d1d194a945d54e466408b30",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/PartitionFiltration.olean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Probability/Process/PartitionFiltration.olean",
+      "sha256": "95fc184e77ab655d6d2898a56f56188b8c5c9079536402846e8ba69c8326128a",
+      "bytes": 37400
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 657121280,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2314727424,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T22:08:39.884610+00:00"
+}

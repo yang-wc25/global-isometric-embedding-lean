@@ -1,0 +1,228 @@
+{
+  "plan_seq": 112,
+  "module": "CriticalEmbedding.Installation.FourPartMean",
+  "package": "CriticalEmbedding",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/FourPartMean.lean",
+  "source_pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "source_sha256_pinned": "a82c204e6b57c41205ca55159d36af2ef6f2040a71149a2270cf9edb1d3aac7b",
+  "queued_utc": "2026-12-05T22:39:03.882636+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:39:12.496351+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "a82c204e6b57c41205ca55159d36af2ef6f2040a71149a2270cf9edb1d3aac7b",
+  "space_before_workspace": 603770880,
+  "space_before_tmp": 2046734336,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartMean.ilean": {
+      "sha256": "165f565a5aadfae0bca0ecfd93b2b0bd60a010de85f3a7e2e841285f1025788a",
+      "bytes": 104461
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartMean.olean": {
+      "sha256": "0525e730d525c7796e6420e7edde71d9deb3993ea149912904f2df8a9ea69804",
+      "bytes": 1190520
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/FourPartMean.c": {
+      "sha256": "e608c0df0aabc4a69b81ef936252151710854df5848de9fefeecf3c95ff81a2e",
+      "bytes": 17562
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/FourPartMean.setup.json": {
+      "sha256": "cd4e745e0ad5e5dd89c5af68fa5335b309c28a6c575eb357f80ca20ef967a0ab",
+      "bytes": 186
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+CriticalEmbedding.Installation.FourPartMean:leanArts"
+  ],
+  "global_files_before": 64206,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 19.96515180300048,
+  "source_sha256_after": "a82c204e6b57c41205ca55159d36af2ef6f2040a71149a2270cf9edb1d3aac7b",
+  "global_files_after": 64210,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartMean.ilean": {
+      "sha256": "165f565a5aadfae0bca0ecfd93b2b0bd60a010de85f3a7e2e841285f1025788a",
+      "bytes": 104461
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartMean.ilean.hash": {
+      "sha256": "2f3de5bf97c1aab56ce73d9e4db1e8466bbb27fbc523835f8a83f3de75b2d10a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartMean.olean": {
+      "sha256": "0525e730d525c7796e6420e7edde71d9deb3993ea149912904f2df8a9ea69804",
+      "bytes": 1190520
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartMean.olean.hash": {
+      "sha256": "45c159b84a97b565cae13db7138941c28cd31b4c378809e4a3d8444d8bb65689",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartMean.trace": {
+      "sha256": "f4093e87de23bfb2b559c2052bdbc28239bdf604e7a68cfbc09cd24e96a90ed7",
+      "bytes": 8265
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/FourPartMean.c": {
+      "sha256": "e608c0df0aabc4a69b81ef936252151710854df5848de9fefeecf3c95ff81a2e",
+      "bytes": 17562
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/FourPartMean.c.hash": {
+      "sha256": "540f5821e875b9f1b29bcce93055b00fac0ac3a5158fb77d59b00b5a6658abc4",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/FourPartMean.setup.json": {
+      "sha256": "334f729b0baf6a58031fb67884f096f292a94911c034037f66fd697cbcdbbad3",
+      "bytes": 2758872
+    }
+  },
+  "raw_log_sha256": "96b76b6bb88c4daec347ca401c2ad75cc3858b5d7b0ac9ef82a5fac73535c24a",
+  "all_changed_build_files": {
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Installation/FourPartMean.c": {
+      "before_stat": [
+        20952,
+        17562,
+        1796508852269256921,
+        33188
+      ],
+      "after_stat": [
+        22309,
+        17562,
+        1796510372428318696,
+        33188
+      ],
+      "sha256_after": "e608c0df0aabc4a69b81ef936252151710854df5848de9fefeecf3c95ff81a2e",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Installation/FourPartMean.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22312,
+        16,
+        1796510372599542681,
+        33188
+      ],
+      "sha256_after": "540f5821e875b9f1b29bcce93055b00fac0ac3a5158fb77d59b00b5a6658abc4",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Installation/FourPartMean.setup.json": {
+      "before_stat": [
+        20949,
+        186,
+        1796508843653477377,
+        33188
+      ],
+      "after_stat": [
+        20949,
+        2758872,
+        1796510356469932803,
+        33188
+      ],
+      "sha256_after": "334f729b0baf6a58031fb67884f096f292a94911c034037f66fd697cbcdbbad3",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Installation/FourPartMean.ilean": {
+      "before_stat": [
+        20951,
+        104461,
+        1796508852268484547,
+        33188
+      ],
+      "after_stat": [
+        22308,
+        104461,
+        1796510372424663281,
+        33188
+      ],
+      "sha256_after": "165f565a5aadfae0bca0ecfd93b2b0bd60a010de85f3a7e2e841285f1025788a",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Installation/FourPartMean.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22311,
+        16,
+        1796510372599351477,
+        33188
+      ],
+      "sha256_after": "2f3de5bf97c1aab56ce73d9e4db1e8466bbb27fbc523835f8a83f3de75b2d10a",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Installation/FourPartMean.olean": {
+      "before_stat": [
+        20950,
+        1190520,
+        1796508852004416862,
+        33188
+      ],
+      "after_stat": [
+        22307,
+        1190520,
+        1796510372116527867,
+        33188
+      ],
+      "sha256_after": "0525e730d525c7796e6420e7edde71d9deb3993ea149912904f2df8a9ea69804",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Installation/FourPartMean.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22310,
+        16,
+        1796510372599063451,
+        33188
+      ],
+      "sha256_after": "45c159b84a97b565cae13db7138941c28cd31b4c378809e4a3d8444d8bb65689",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Installation/FourPartMean.trace": {
+      "before_stat": null,
+      "after_stat": [
+        22313,
+        8265,
+        1796510372600299071,
+        33188
+      ],
+      "sha256_after": "f4093e87de23bfb2b559c2052bdbc28239bdf604e7a68cfbc09cd24e96a90ed7",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartMean.trace",
+    "sha256": "f4093e87de23bfb2b559c2052bdbc28239bdf604e7a68cfbc09cd24e96a90ed7",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "o": [
+        "4c0be462b3c3af3e.olean"
+      ],
+      "m": false,
+      "i": "dcdd6c7dd7813019.ilean",
+      "c": "1f16ba72c782f9c7.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 603676672,
+  "space_after_tmp": 2042634240,
+  "lock_elapsed_seconds": 20.891195244010305,
+  "finished_utc": "2026-12-05T22:39:33.387540+00:00"
+}

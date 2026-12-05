@@ -1,0 +1,135 @@
+{
+  "module": "Mathlib.Probability.Kernel.MeasurableIntegral",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/MeasurableIntegral.lean",
+  "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "package": "mathlib",
+  "expected_source_sha256": "cb3328028aaf16844ed77aaaf93a84c5b3ac151387721e10ab0eb3d6cb8bacf2",
+  "source_git_blob": "75f460d859ff1d058e4cb4013ce4ea61edb5874f",
+  "queued_utc": "2026-12-05T21:53:15.706935+00:00",
+  "locked_utc": "2026-12-05T21:53:20.562415+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "cb3328028aaf16844ed77aaaf93a84c5b3ac151387721e10ab0eb3d6cb8bacf2",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 866766848,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2339708928,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Icc.setup.json",
+    "sha256": "ba0ff3e7c9c6ab4adae07cd2421291b17b1a6ec32b53171ab158e414d4e46734"
+  },
+  "staged_setup": {
+    "path": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/MeasurableIntegral.setup.json",
+    "sha256": "50f46b689f67fe81495f49dd1f20dad88cd0d3c269fb57a32f513d81592c49f0",
+    "contents": {
+      "plugins": [],
+      "package": "mathlib",
+      "options": {
+        "weak.linter.unreachableTactic": false,
+        "weak.linter.unnecessarySeqFocus": false,
+        "weak.linter.style.longFile": 1500,
+        "weak.linter.style.header": true,
+        "weak.linter.mathlibStandardSet": true,
+        "weak.linter.checkInitImports": true,
+        "weak.linter.allScriptsDocumented": true,
+        "pp.unicode.fun": true,
+        "maxSynthPendingDepth": 3,
+        "autoImplicit": false
+      },
+      "isModule": true,
+      "dynlibs": [],
+      "name": "Mathlib.Probability.Kernel.MeasurableIntegral",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/Probability/Kernel/MeasurableIntegral.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/MeasurableIntegral.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/MeasurableIntegral.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/MeasurableIntegral.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/MeasurableIntegral.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 3.56757145300071,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-042-02.log",
+  "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_after": "cb3328028aaf16844ed77aaaf93a84c5b3ac151387721e10ab0eb3d6cb8bacf2",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/MeasurableIntegral.ilean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/MeasurableIntegral.ilean",
+      "sha256": "691079c8bae1dca952b10f6620453c58dcad10e29cbf262f7a665e3280c16077",
+      "bytes": 25994
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/MeasurableIntegral.c": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/MeasurableIntegral.c",
+      "sha256": "74b2381fe9ba3dbdce4c99780225906b0471e7e96decdbcd4660d559724a5147",
+      "bytes": 3648
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/MeasurableIntegral.setup.json": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/MeasurableIntegral.setup.json",
+      "sha256": "50f46b689f67fe81495f49dd1f20dad88cd0d3c269fb57a32f513d81592c49f0",
+      "bytes": 565
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/MeasurableIntegral.olean.private": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/MeasurableIntegral.olean.private",
+      "sha256": "626f422541256e85657309cf078f888bea1ecd2dec5a041d830cdbfdf55dd7b6",
+      "bytes": 205704
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/MeasurableIntegral.olean.server": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/MeasurableIntegral.olean.server",
+      "sha256": "b24d7b1ccdabfcde47000c34334728f17fcb0a949e4a88018cd6e8d7274ee0b2",
+      "bytes": 3368
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/MeasurableIntegral.ir": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/MeasurableIntegral.ir",
+      "sha256": "4d89bff9fecfac4fa1c0ab879d750187fe36ad4294acc93764842e8964289e54",
+      "bytes": 1864
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/MeasurableIntegral.ir.sig": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/MeasurableIntegral.ir.sig",
+      "sha256": "986bbf3d8ffe333e190bc5cf0d5fb073b1b62556dc397662c3a2ffa5bfa292b4",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/MeasurableIntegral.olean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/MeasurableIntegral.olean",
+      "sha256": "de2b17e4f0aad24672f655f56a1b6f47a4a7c7236b393a365aa37b8f15c9cd57",
+      "bytes": 32976
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 866430976,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2339708928,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T21:53:28.302767+00:00"
+}

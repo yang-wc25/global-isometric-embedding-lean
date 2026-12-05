@@ -1,0 +1,103 @@
+{
+  "module": "GlobalEmbedding.Paper.FreeFiniteProductManifold",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FreeFiniteProductManifold.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "10bbcf0a1496572fe680c8d7e25379d9709e12841a57ebfdf96860e4ca9d4ed0",
+  "source_git_blob": "ae133a89f515119de7afc6925d464dc627dff65e",
+  "queued_utc": "2026-12-05T21:41:50.174452+00:00",
+  "locked_utc": "2026-12-05T21:44:21.446083+00:00",
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "10bbcf0a1496572fe680c8d7e25379d9709e12841a57ebfdf96860e4ca9d4ed0",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 1061556224,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2394267648,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/AvoidanceCountableLocalNull.setup.json",
+    "sha256": "68f36b0eb36c31d63539b0d0c2da94b38af212883ec8e2f447f87101e119f986"
+  },
+  "staged_setup": {
+    "path": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-01/GlobalEmbedding/Paper/FreeFiniteProductManifold.setup.json",
+    "sha256": "91ce2f0496124768763544854d4d0b594880fb1119f9377fd4a1d8f116a848b3",
+    "contents": {
+      "plugins": [],
+      "package": "globalEmbedding",
+      "options": {},
+      "isModule": false,
+      "dynlibs": [],
+      "name": "GlobalEmbedding.Paper.FreeFiniteProductManifold",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "GlobalEmbedding/Paper/FreeFiniteProductManifold.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-01/GlobalEmbedding/Paper/FreeFiniteProductManifold.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-01/GlobalEmbedding/Paper/FreeFiniteProductManifold.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-01/GlobalEmbedding/Paper/FreeFiniteProductManifold.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-01/GlobalEmbedding/Paper/FreeFiniteProductManifold.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations",
+  "exit_code": 0,
+  "elapsed_seconds": 2.2856606210043537,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-001-01.log",
+  "raw_log_sha256": "a276065555e750f5dedc88ea0ee86f0dae86e4da998ad6b77576d154b699ee66",
+  "source_after": "10bbcf0a1496572fe680c8d7e25379d9709e12841a57ebfdf96860e4ca9d4ed0",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.ilean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-01/GlobalEmbedding/Paper/FreeFiniteProductManifold.ilean",
+      "sha256": "a1f32efcc493dad0abb20b30822f9ebf23dd380b59b9dbe450d1ea799ab993a6",
+      "bytes": 9165
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FreeFiniteProductManifold.c": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-01/GlobalEmbedding/Paper/FreeFiniteProductManifold.c",
+      "sha256": "bf423bf267d59d2f9d87fef8f3015893ef5b6b246dc57283411b8c5b0a3e6f1b",
+      "bytes": 3581
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FreeFiniteProductManifold.setup.json": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-01/GlobalEmbedding/Paper/FreeFiniteProductManifold.setup.json",
+      "sha256": "91ce2f0496124768763544854d4d0b594880fb1119f9377fd4a1d8f116a848b3",
+      "bytes": 188
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.olean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-01/GlobalEmbedding/Paper/FreeFiniteProductManifold.olean",
+      "sha256": "c2db68df0d7a5270da9a5b7d08a040aa371df3e368c6586f7f1350c971e2dcf2",
+      "bytes": 162832
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 1061355520,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2394267648,
+      "total_bytes": 5225701376
+    }
+  ],
+  "released_utc": "2026-12-05T21:44:23.758615+00:00"
+}

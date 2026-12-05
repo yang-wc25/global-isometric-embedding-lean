@@ -1,0 +1,237 @@
+{
+  "module": "Probes.ActualFixedMetricNormalProjection",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/Probes/ActualFixedMetricNormalProjection.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "66721b4401ebc8923857ab08f1ff19f3065a84c50350e2093df09a5c8c9d7aac",
+  "source_git_blob": "7320cf4a16b34b0e8370728e4f350df10529edb6",
+  "queued_utc": "2026-12-05T21:46:49.910735+00:00",
+  "locked_utc": "2026-12-05T21:47:20.820687+00:00",
+  "block_slot": 2,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "66721b4401ebc8923857ab08f1ff19f3065a84c50350e2093df09a5c8c9d7aac",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 960045056,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2393341952,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "Probes.ActualFixedMetricNormalProjection",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/Probes/ActualFixedMetricNormalProjection.lean",
+    "source_git_blob": "7320cf4a16b34b0e8370728e4f350df10529edb6",
+    "source_sha256": "66721b4401ebc8923857ab08f1ff19f3065a84c50350e2093df09a5c8c9d7aac",
+    "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "globalEmbedding/Probes:extraDep",
+          [
+            [
+              "@globalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "GlobalEmbedding.Paper.NormalProjectionGramFormula transitive imports (legacy)",
+              "ab18246d97e0c31a"
+            ],
+            [
+              "GlobalEmbedding.Paper.NormalProjectionGramFormula:importAllArts",
+              "e99676c1376190f3"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.FDeriv.CompCLM transitive imports (legacy)",
+              "62a59c7e597e2625"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.FDeriv.CompCLM:importAllArts",
+              "f34bef27a998f8a4"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.FDeriv.Add transitive imports (legacy)",
+              "14dffa792a2d0508"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.FDeriv.Add:importAllArts",
+              "20c784c5760a0ead"
+            ],
+            [
+              "Mathlib.Tactic.Module transitive imports (legacy)",
+              "d2e037d98ae00358"
+            ],
+            [
+              "Mathlib.Tactic.Module:importAllArts",
+              "0f2b1cddd5e34d02"
+            ],
+            [
+              "Mathlib.Tactic.GCongr transitive imports (legacy)",
+              "95b09e41893d8459"
+            ],
+            [
+              "Mathlib.Tactic.GCongr:importAllArts",
+              "de2c70001c1ffa97"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/Probes/ActualFixedMetricNormalProjection.lean": "adeaac2573ee5487",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: Probes.ActualFixedMetricNormalProjection": "f7bb188bdf6799a0",
+      "Package.id?: (some globalEmbedding)": "2c52ac3f4be1ecad",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/Probes/ActualFixedMetricNormalProjection.lean -o /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean -i /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.c --setup /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean",
+        "sha256": "38caea913256654d251429503e22432e675537f6dd6a1389d94dcea5182e064e",
+        "bytes": 894000
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean.hash",
+        "sha256": "979ddbf012aa2e686b2b9491eef75a488823b584d3b15575b8ee7d80db64fd97",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.ilean",
+        "sha256": "0c023daa9a597f2341c2ca14307f46434ad3b8d5e7e8f78e4134f418f5e463f4",
+        "bytes": 31637
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.ilean.hash",
+        "sha256": "387716d0fd0190e5daf8f9b81606dd6ac1fbed457fd0869a2e6c412b7cfff2f0",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.c",
+        "sha256": "c48736966f41cf01d203c0cb5784adc37750d021cae21efa425943f78b812cc3",
+        "bytes": 2540
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.c.hash",
+        "sha256": "12ebaf889b2f861d99097b6360001290a13dd64512dc4985ecdec5fd89c4ce08",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.setup.json",
+        "sha256": "3d2e2f70ef149b45311de3155d09a05f1ee26fe3d381b003881da7af8acc6911",
+        "bytes": 1723996
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.trace",
+        "sha256": "2434127d6ea444ac9bd8398c4aba7081d23cc35d43242f276aef816fcfbdd26a",
+        "bytes": 6926
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-012-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "66721b4401ebc8923857ab08f1ff19f3065a84c50350e2093df09a5c8c9d7aac",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean.hash",
+      "sha256": "979ddbf012aa2e686b2b9491eef75a488823b584d3b15575b8ee7d80db64fd97",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.ilean",
+      "sha256": "0c023daa9a597f2341c2ca14307f46434ad3b8d5e7e8f78e4134f418f5e463f4",
+      "bytes": 31637
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.ilean.hash",
+      "sha256": "387716d0fd0190e5daf8f9b81606dd6ac1fbed457fd0869a2e6c412b7cfff2f0",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.c",
+      "sha256": "c48736966f41cf01d203c0cb5784adc37750d021cae21efa425943f78b812cc3",
+      "bytes": 2540
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.c.hash",
+      "sha256": "12ebaf889b2f861d99097b6360001290a13dd64512dc4985ecdec5fd89c4ce08",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualFixedMetricNormalProjection.setup.json",
+      "sha256": "3d2e2f70ef149b45311de3155d09a05f1ee26fe3d381b003881da7af8acc6911",
+      "bytes": 1723996
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.trace",
+      "sha256": "2434127d6ea444ac9bd8398c4aba7081d23cc35d43242f276aef816fcfbdd26a",
+      "bytes": 6926
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean",
+      "sha256": "38caea913256654d251429503e22432e675537f6dd6a1389d94dcea5182e064e",
+      "bytes": 894000
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 960028672,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2393341952,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:47:20.859730+00:00"
+}

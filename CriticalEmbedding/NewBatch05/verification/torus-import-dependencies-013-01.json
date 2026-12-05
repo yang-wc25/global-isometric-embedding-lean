@@ -1,0 +1,213 @@
+{
+  "module": "GlobalEmbedding.Paper.InverseDerivativeBounds",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "aa18ca4caa4971bb8e19f7b7930a29d8dfdf3c5816a67ec1f7e630c28fc77608",
+  "source_git_blob": "6a85a21c51eb7b38029e36dabc50734517db001b",
+  "queued_utc": "2026-12-05T21:46:49.910735+00:00",
+  "locked_utc": "2026-12-05T21:47:20.820687+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "aa18ca4caa4971bb8e19f7b7930a29d8dfdf3c5816a67ec1f7e630c28fc77608",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 960012288,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2393341952,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "GlobalEmbedding.Paper.InverseDerivativeBounds",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean",
+    "source_git_blob": "6a85a21c51eb7b38029e36dabc50734517db001b",
+    "source_sha256": "aa18ca4caa4971bb8e19f7b7930a29d8dfdf3c5816a67ec1f7e630c28fc77608",
+    "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "globalEmbedding/GlobalEmbedding:extraDep",
+          [
+            [
+              "@globalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "Mathlib.Analysis.Calculus.ContDiff.Bounds transitive imports (legacy)",
+              "e6fca788a41937c1"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.ContDiff.Bounds:importAllArts",
+              "7a7c775636882869"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.FDeriv.Mul transitive imports (legacy)",
+              "c8f31765302277cc"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.FDeriv.Mul:importAllArts",
+              "2521ae26100b3c8a"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean": "539ce9e466291019",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: GlobalEmbedding.Paper.InverseDerivativeBounds": "f146047c3229465f",
+      "Package.id?: (some globalEmbedding)": "2c52ac3f4be1ecad",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean -o /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean -i /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.c --setup /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean",
+        "sha256": "ae864cd9cbced1c5559d0a428785338f7057404da256ce63bc7d68b2c60bc70e",
+        "bytes": 588192
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean.hash",
+        "sha256": "cc27a9b2644e6bbb9cf7be549839091b100ce0512e68f9295a4983d6f5137074",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.ilean",
+        "sha256": "f5e97b1630baef2bb2de90f833490292484b7b02c70bf3fb315b15783f77b1a8",
+        "bytes": 18197
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.ilean.hash",
+        "sha256": "cc0b2f3004583c727eef405799fa8f598695aa49dafabca12f5adcbb1fad035b",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.c",
+        "sha256": "5d0115589de4190e4f95f3cfe6d284c2b98518906a74dd08e7e6efd3963aa45f",
+        "bytes": 1763
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.c.hash",
+        "sha256": "47cbae920d5a5339b076b8f5e06adb66998f0e3950c0a1f7b414144483a2d068",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.setup.json",
+        "sha256": "25eeb2d816ea63e1f6c72eb413ce9319d078c403c6e863bb9b6f28b4197ab408",
+        "bytes": 1427221
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.trace",
+        "sha256": "cdf0529b068107f26bc8765b6c548bf4fbc77ae1ee7a19ecc7323edb041d4eb0",
+        "bytes": 3220
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-013-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "aa18ca4caa4971bb8e19f7b7930a29d8dfdf3c5816a67ec1f7e630c28fc77608",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean.hash",
+      "sha256": "cc27a9b2644e6bbb9cf7be549839091b100ce0512e68f9295a4983d6f5137074",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.ilean",
+      "sha256": "f5e97b1630baef2bb2de90f833490292484b7b02c70bf3fb315b15783f77b1a8",
+      "bytes": 18197
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.ilean.hash",
+      "sha256": "cc0b2f3004583c727eef405799fa8f598695aa49dafabca12f5adcbb1fad035b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.c",
+      "sha256": "5d0115589de4190e4f95f3cfe6d284c2b98518906a74dd08e7e6efd3963aa45f",
+      "bytes": 1763
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.c.hash",
+      "sha256": "47cbae920d5a5339b076b8f5e06adb66998f0e3950c0a1f7b414144483a2d068",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/InverseDerivativeBounds.setup.json",
+      "sha256": "25eeb2d816ea63e1f6c72eb413ce9319d078c403c6e863bb9b6f28b4197ab408",
+      "bytes": 1427221
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.trace",
+      "sha256": "cdf0529b068107f26bc8765b6c548bf4fbc77ae1ee7a19ecc7323edb041d4eb0",
+      "bytes": 3220
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean",
+      "sha256": "ae864cd9cbced1c5559d0a428785338f7057404da256ce63bc7d68b2c60bc70e",
+      "bytes": 588192
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 960008192,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2393341952,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:47:20.877185+00:00"
+}

@@ -1,0 +1,104 @@
+{
+  "module": "CriticalEmbedding.Installation.TerminalHaar",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/TerminalHaar.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "6261035f43e02afe92bb2d5262c541e1a8a9a69b63497ef995b5e8e3eb0d7674",
+  "source_git_blob": "e5f8c8674834888656696da5876c71860205e9c5",
+  "queued_utc": "2026-12-05T22:14:00.932347+00:00",
+  "locked_utc": "2026-12-05T22:14:00.932481+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "6261035f43e02afe92bb2d5262c541e1a8a9a69b63497ef995b5e8e3eb0d7674",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 610373632,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2288185344,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/PulsePrimitive.setup.json",
+    "sha256": "835197c1893757f1c96a22a035b60a78bcbd1684d9bba2ae762f04f855566d56"
+  },
+  "staged_setup": {
+    "path": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Installation/TerminalHaar.setup.json",
+    "sha256": "bd85a9df7bd2b2a8d4e9fd9bd241cb3e2096972b5d5cc5ed558cafc1bd987d84",
+    "contents": {
+      "plugins": [],
+      "package": "criticalEmbedding",
+      "options": {},
+      "isModule": false,
+      "dynlibs": [],
+      "name": "CriticalEmbedding.Installation.TerminalHaar",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "CriticalEmbedding/Installation/TerminalHaar.lean",
+    "-o",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Installation/TerminalHaar.olean",
+    "-i",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Installation/TerminalHaar.ilean",
+    "-c",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Installation/TerminalHaar.c",
+    "--setup",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Installation/TerminalHaar.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 3.9724594660074217,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-147-03.log",
+  "raw_log_sha256": "e4fc96e7f940b206c82bbf50b48ed14e5bd1cdaa678426c4e4f68dc58d67189b",
+  "source_after": "6261035f43e02afe92bb2d5262c541e1a8a9a69b63497ef995b5e8e3eb0d7674",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TerminalHaar.ilean": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Installation/TerminalHaar.ilean",
+      "sha256": "ec981e13b658885e4d8d453d97545ebfe9734c68c262758005ac371d30f50743",
+      "bytes": 38299
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/TerminalHaar.c": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Installation/TerminalHaar.c",
+      "sha256": "4098b5e5151546e21d15fb620dcc999768147976887e4bae62596044d7b70e46",
+      "bytes": 2672
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/TerminalHaar.setup.json": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Installation/TerminalHaar.setup.json",
+      "sha256": "bd85a9df7bd2b2a8d4e9fd9bd241cb3e2096972b5d5cc5ed558cafc1bd987d84",
+      "bytes": 186
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/TerminalHaar.olean": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Installation/TerminalHaar.olean",
+      "sha256": "d57de94950390d581e54eecb8a45a67d6073c2008e4948f912dcad4e21169284",
+      "bytes": 296552
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 610365440,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2285969408,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T22:14:16.435878+00:00"
+}

@@ -1,0 +1,36 @@
+ℹ [1742/1772] Replayed CriticalEmbedding.Coefficients.Continuation.TorsionCharacterDetection
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:109:0: 'CriticalEmbedding.Coefficients.Continuation.integerRowCharacter_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.residueCircleMap_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:111:0: 'CriticalEmbedding.Coefficients.Continuation.residueCircleMap_surjective_on_torsion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:112:0: 'CriticalEmbedding.Coefficients.Continuation.residueCircleMap_dot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:113:0: 'CriticalEmbedding.Coefficients.Continuation.primeTorsionCharacterDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean:114:0: 'CriticalEmbedding.Coefficients.Continuation.finiteOrderCharacterDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2122/2122] Built CriticalEmbedding.Coefficients.Continuation.TorusCharacterDetection (1.7s)
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:106:0: 'CriticalEmbedding.Coefficients.Continuation.integerRowCharacter_matrix_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:107:0: 'CriticalEmbedding.Coefficients.Continuation.integerMinorAnnihilates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:108:0: 'CriticalEmbedding.Coefficients.Continuation.existsBinaryNullVectorOfFewRows' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:109:0: 'CriticalEmbedding.Coefficients.Continuation.circleCharacterDetection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean:110:0: 'CriticalEmbedding.Coefficients.Continuation.torusCharacterSeparation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2122 jobs).

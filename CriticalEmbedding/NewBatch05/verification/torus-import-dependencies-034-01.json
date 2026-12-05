@@ -1,0 +1,221 @@
+{
+  "module": "CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "68786048b03e59a6a3224d0b985b685f5bbdc8dad00afc031a35cff79c809b85",
+  "source_git_blob": "5ec5f4138b381435e822964de9e32b009596fbf7",
+  "queued_utc": "2026-12-05T21:50:13.527810+00:00",
+  "locked_utc": "2026-12-05T21:50:13.527817+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "68786048b03e59a6a3224d0b985b685f5bbdc8dad00afc031a35cff79c809b85",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 902344704,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2359902208,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+    "source_path": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+    "source_git_blob": "5ec5f4138b381435e822964de9e32b009596fbf7",
+    "source_sha256": "68786048b03e59a6a3224d0b985b685f5bbdc8dad00afc031a35cff79c809b85",
+    "source_pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "criticalEmbedding/CriticalEmbedding:extraDep",
+          [
+            [
+              "@criticalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "CriticalEmbedding.Foundations.Target transitive imports (legacy)",
+              "95ced54587de721a"
+            ],
+            [
+              "CriticalEmbedding.Foundations.Target:importAllArts",
+              "1916a57e5c72f23d"
+            ],
+            [
+              "GlobalEmbedding.Paper.SymmetricBilinearDescendUnique transitive imports (legacy)",
+              "a7685fcf34bb13ab"
+            ],
+            [
+              "GlobalEmbedding.Paper.SymmetricBilinearDescendUnique:importAllArts",
+              "c4fa02e9b114ae5d"
+            ],
+            [
+              "GlobalEmbedding.Paper.SymmetricSquareLinearMap transitive imports (legacy)",
+              "90b39f424376deca"
+            ],
+            [
+              "GlobalEmbedding.Paper.SymmetricSquareLinearMap:importAllArts",
+              "47d7e824f050d538"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean": "d0f3681ff26311b7",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: CriticalEmbedding.Foundations.Phase1.TensorInterfaces": "3b442891b94bbb75",
+      "Package.id?: (some criticalEmbedding)": "f154153451573a91",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/aa5e29f1112f/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean -o /workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean -i /workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean -c /workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c --setup /workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean",
+        "sha256": "e1f162a632ee6b71ee9d4297952e1911bee6d9d8f227fead3f22ebec7c1bb8ab",
+        "bytes": 279056
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean.hash",
+        "sha256": "145a969424a5432d0aea075588a130b23447dd872883975ee943e1e6e0335d64",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean",
+        "sha256": "62d9ea74c57fcc12c9bb3fbf6aa9eff99ec449b6dee9c54434099545d6f6b337",
+        "bytes": 14924
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean.hash",
+        "sha256": "6ba9c486681bb8b4d0b67c22fb8fa3a32d1502fbe181d7752179a6ee71b8c002",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c",
+        "sha256": "30f2acd105541e19a0ee91fe73a9c18c3915058606f03024e92e169a55cd97be",
+        "bytes": 2171
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c.hash",
+        "sha256": "75545467255eb529414e56cc9a8c9682fbe2ceddd1b9ccde7a2b79dfe1733fb6",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.setup.json",
+        "sha256": "54b667394ced30733bdb0f24053bc508f0f9d1f1f7cdff42ba8c21f5db84dad8",
+        "bytes": 1789693
+      },
+      ".trace": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.trace",
+        "sha256": "40db47c4f6fa7533c9f2ecdec163a44c08556eb8f7d3a9f8efa88432b3210103",
+        "bytes": 3300
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean.hash",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean.hash",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c.hash",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.setup.json",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-034-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "68786048b03e59a6a3224d0b985b685f5bbdc8dad00afc031a35cff79c809b85",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean.hash": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean.hash",
+      "sha256": "145a969424a5432d0aea075588a130b23447dd872883975ee943e1e6e0335d64",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean",
+      "sha256": "62d9ea74c57fcc12c9bb3fbf6aa9eff99ec449b6dee9c54434099545d6f6b337",
+      "bytes": 14924
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean.hash": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.ilean.hash",
+      "sha256": "6ba9c486681bb8b4d0b67c22fb8fa3a32d1502fbe181d7752179a6ee71b8c002",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c",
+      "sha256": "30f2acd105541e19a0ee91fe73a9c18c3915058606f03024e92e169a55cd97be",
+      "bytes": 2171
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c.hash": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.c.hash",
+      "sha256": "75545467255eb529414e56cc9a8c9682fbe2ceddd1b9ccde7a2b79dfe1733fb6",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.setup.json": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.setup.json",
+      "sha256": "54b667394ced30733bdb0f24053bc508f0f9d1f1f7cdff42ba8c21f5db84dad8",
+      "bytes": 1789693
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.trace": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.trace",
+      "sha256": "40db47c4f6fa7533c9f2ecdec163a44c08556eb8f7d3a9f8efa88432b3210103",
+      "bytes": 3300
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean",
+      "sha256": "e1f162a632ee6b71ee9d4297952e1911bee6d9d8f227fead3f22ebec7c1bb8ab",
+      "bytes": 279056
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 902340608,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2357792768,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:50:17.425827+00:00"
+}

@@ -1,0 +1,135 @@
+{
+  "module": "Mathlib.Topology.Semicontinuity.Lindelof",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Lindelof.lean",
+  "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "package": "mathlib",
+  "expected_source_sha256": "56b961a49b4b5a52f183bd5cb3e0417429354e3c6934979f5eb2b9b1a7618a12",
+  "source_git_blob": "ba3859a347fca4cd5a203d6b562407d8bf8d7746",
+  "queued_utc": "2026-12-05T22:02:59.654255+00:00",
+  "locked_utc": "2026-12-05T22:04:45.286113+00:00",
+  "block_slot": 1,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "56b961a49b4b5a52f183bd5cb3e0417429354e3c6934979f5eb2b9b1a7618a12",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 688062464,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2316124160,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Icc.setup.json",
+    "sha256": "ba0ff3e7c9c6ab4adae07cd2421291b17b1a6ec32b53171ab158e414d4e46734"
+  },
+  "staged_setup": {
+    "path": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Topology/Semicontinuity/Lindelof.setup.json",
+    "sha256": "7a1432a34ad0285d369f7c7b857a36619beaf815645de8525f842f5c3de60214",
+    "contents": {
+      "plugins": [],
+      "package": "mathlib",
+      "options": {
+        "weak.linter.unreachableTactic": false,
+        "weak.linter.unnecessarySeqFocus": false,
+        "weak.linter.style.longFile": 1500,
+        "weak.linter.style.header": true,
+        "weak.linter.mathlibStandardSet": true,
+        "weak.linter.checkInitImports": true,
+        "weak.linter.allScriptsDocumented": true,
+        "pp.unicode.fun": true,
+        "maxSynthPendingDepth": 3,
+        "autoImplicit": false
+      },
+      "isModule": true,
+      "dynlibs": [],
+      "name": "Mathlib.Topology.Semicontinuity.Lindelof",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/Topology/Semicontinuity/Lindelof.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Topology/Semicontinuity/Lindelof.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Topology/Semicontinuity/Lindelof.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Topology/Semicontinuity/Lindelof.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Topology/Semicontinuity/Lindelof.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 2.2058083769952646,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-073-03.log",
+  "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_after": "56b961a49b4b5a52f183bd5cb3e0417429354e3c6934979f5eb2b9b1a7618a12",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Semicontinuity/Lindelof.ilean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Topology/Semicontinuity/Lindelof.ilean",
+      "sha256": "61d735a77347424f96a92467bd271bb2848c299fc97aae648066adbc1b194b49",
+      "bytes": 6835
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Semicontinuity/Lindelof.c": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Topology/Semicontinuity/Lindelof.c",
+      "sha256": "a44b71e4ee9d093fa2ee63fa8f0e5bed41308a4c8589f234d25a3b8b95bda222",
+      "bytes": 2978
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Semicontinuity/Lindelof.setup.json": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Topology/Semicontinuity/Lindelof.setup.json",
+      "sha256": "7a1432a34ad0285d369f7c7b857a36619beaf815645de8525f842f5c3de60214",
+      "bytes": 560
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Semicontinuity/Lindelof.olean.private": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Topology/Semicontinuity/Lindelof.olean.private",
+      "sha256": "e05d692c277e093be22fd5ed89ab2251306d6f530eccea0ead043bfc57567cc7",
+      "bytes": 111728
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Semicontinuity/Lindelof.olean.server": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Topology/Semicontinuity/Lindelof.olean.server",
+      "sha256": "8b779fd3bb9acc4244cfe4089f2c81a00f8321903e2c3336880f81b57157ddf1",
+      "bytes": 4064
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Semicontinuity/Lindelof.ir": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Topology/Semicontinuity/Lindelof.ir",
+      "sha256": "3f0b0898961fcdd2079c09fd168bbed13751a59ba21b26ba1fa8aa87cd6d102f",
+      "bytes": 1576
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Semicontinuity/Lindelof.ir.sig": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Topology/Semicontinuity/Lindelof.ir.sig",
+      "sha256": "6990cfe3801e0bc270cb9e04b60309451f2e971e47f05aa7c97d9103320d840f",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Semicontinuity/Lindelof.olean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Topology/Semicontinuity/Lindelof.olean",
+      "sha256": "80dc5e355fe705820f0cbb63f8ee783c4f5ddc493f184dd6222cc480d3a0a8a3",
+      "bytes": 15168
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 687894528,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2316124160,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T22:04:47.706606+00:00"
+}

@@ -1,0 +1,221 @@
+{
+  "module": "NormalPolar.ConstructionProjectorAlgebra",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "f90dff57db88a65d826c8c73c87faebca626e5b742693c5d06638ee9864fccb9",
+  "source_git_blob": "09d215674ed8d090b1f4f15a9bf32028e21c1381",
+  "queued_utc": "2026-12-05T21:45:19.431255+00:00",
+  "locked_utc": "2026-12-05T21:45:55.013511+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "f90dff57db88a65d826c8c73c87faebca626e5b742693c5d06638ee9864fccb9",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 992784384,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2393407488,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "NormalPolar.ConstructionProjectorAlgebra",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean",
+    "source_git_blob": "09d215674ed8d090b1f4f15a9bf32028e21c1381",
+    "source_sha256": "f90dff57db88a65d826c8c73c87faebca626e5b742693c5d06638ee9864fccb9",
+    "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "globalEmbedding/NormalPolar:extraDep",
+          [
+            [
+              "@globalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional transitive imports (legacy)",
+              "31c1a34dbf3190ac"
+            ],
+            [
+              "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional:importAllArts",
+              "83b53858bbc7c796"
+            ],
+            [
+              "Mathlib.Analysis.InnerProductSpace.Adjoint transitive imports (legacy)",
+              "c31cd53dba173925"
+            ],
+            [
+              "Mathlib.Analysis.InnerProductSpace.Adjoint:importAllArts",
+              "359ae9e51ca32f93"
+            ],
+            [
+              "Mathlib.Tactic.NoncommRing transitive imports (legacy)",
+              "e7beb413baa3e384"
+            ],
+            [
+              "Mathlib.Tactic.NoncommRing:importAllArts",
+              "fbe74c9188334b98"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean": "cd2da5d92d88cd1d",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: NormalPolar.ConstructionProjectorAlgebra": "1c373800336650ed",
+      "Package.id?: (some globalEmbedding)": "2c52ac3f4be1ecad",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean -o /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean -i /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.c --setup /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean",
+        "sha256": "69c1aac8a0ac33567de7e94f897849724cf0ce14e9c5b4b9da0b1c20546a6cac",
+        "bytes": 239960
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean.hash",
+        "sha256": "7b036c393c3d5649687786a14a3b75d2cf80267e3dd994a144631b3a44791f13",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.ilean",
+        "sha256": "5a1e6d2b5c2ddb9cdb0bc9aee6f98f5200bbed61a2813bd06db8f2226b6d7408",
+        "bytes": 9035
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.ilean.hash",
+        "sha256": "d835dcccad1e1b1e28a177967f5e340bc9057bb0f9dc3c3804167255beb43dc1",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.c",
+        "sha256": "dc47aad63cbeba3f8f0b1f2e17d540fdbc46d405413d88bd2c7a8730b538d56e",
+        "bytes": 6296
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.c.hash",
+        "sha256": "f27560aaaed2bb5e3233c6eca4fa98adfb908b39ef7906b2688a5317267131d9",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.setup.json",
+        "sha256": "cd01ba1556d455c7aa1631c9fc2fe59ddc4a4ad7bfdd2e90df2354647fe16bee",
+        "bytes": 1709561
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.trace",
+        "sha256": "9029cea826d8df542636bb1bb52aab17a31ff87431be513a22cc9ced1e1d54ea",
+        "bytes": 3389
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-007-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "f90dff57db88a65d826c8c73c87faebca626e5b742693c5d06638ee9864fccb9",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean.hash",
+      "sha256": "7b036c393c3d5649687786a14a3b75d2cf80267e3dd994a144631b3a44791f13",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.ilean",
+      "sha256": "5a1e6d2b5c2ddb9cdb0bc9aee6f98f5200bbed61a2813bd06db8f2226b6d7408",
+      "bytes": 9035
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.ilean.hash",
+      "sha256": "d835dcccad1e1b1e28a177967f5e340bc9057bb0f9dc3c3804167255beb43dc1",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.c",
+      "sha256": "dc47aad63cbeba3f8f0b1f2e17d540fdbc46d405413d88bd2c7a8730b538d56e",
+      "bytes": 6296
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.c.hash",
+      "sha256": "f27560aaaed2bb5e3233c6eca4fa98adfb908b39ef7906b2688a5317267131d9",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionProjectorAlgebra.setup.json",
+      "sha256": "cd01ba1556d455c7aa1631c9fc2fe59ddc4a4ad7bfdd2e90df2354647fe16bee",
+      "bytes": 1709561
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.trace",
+      "sha256": "9029cea826d8df542636bb1bb52aab17a31ff87431be513a22cc9ced1e1d54ea",
+      "bytes": 3389
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean",
+      "sha256": "69c1aac8a0ac33567de7e94f897849724cf0ce14e9c5b4b9da0b1c20546a6cac",
+      "bytes": 239960
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 992768000,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2393407488,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:45:55.081584+00:00"
+}

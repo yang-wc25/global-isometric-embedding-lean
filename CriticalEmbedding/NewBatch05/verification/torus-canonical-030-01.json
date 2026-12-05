@@ -1,0 +1,388 @@
+{
+  "plan_seq": 30,
+  "module": "Mathlib.MeasureTheory.VectorMeasure.Operations",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Operations.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "c0c9a88f556df2182729ff43e53bac06ee26825d364a7a60cf6d45014870ab6a",
+  "queued_utc": "2026-12-05T22:26:51.611641+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:26:51.611680+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "c0c9a88f556df2182729ff43e53bac06ee26825d364a7a60cf6d45014870ab6a",
+  "space_before_workspace": 534564864,
+  "space_before_tmp": 2097860608,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ilean": {
+      "sha256": "213fcb44e410a33416387cffc311c2142a62aaffe96ff77374a3c92bfa95dc8c",
+      "bytes": 65342
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ir": {
+      "sha256": "276229243b3a033c77d24ff4e698b5164c03eb5fbea10ac9d3cc24207852685c",
+      "bytes": 8664
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ir.sig": {
+      "sha256": "cb3b4d4d0b4cc8dba538b085310ea45d686c26d4b5aa85dcbad035aeae527203",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean": {
+      "sha256": "5968ba9f5c1f26e2acf33c443731588e018346dc7ec94611dedf510a8c374ed8",
+      "bytes": 362120
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean.private": {
+      "sha256": "c4b8374d042f5b2e91b1a276919fc6ac168173e41d340057f7593668930467ac",
+      "bytes": 485464
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean.server": {
+      "sha256": "7c77628cfac02fd868d73e0a3bf889c51e05fa30fe477f3ee897cf854072ee57",
+      "bytes": 21176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Operations.c": {
+      "sha256": "4390724b4051aa2eb96cffeac12c4c8a0d21b2a8ddbace0a3374129edf5e1d28",
+      "bytes": 15067
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Operations.setup.json": {
+      "sha256": "603724ca2672ea771ed793b6aac3a995aa046a67d58c2f0de01a90449da2bc69",
+      "bytes": 566
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.VectorMeasure.Operations:leanArts"
+  ],
+  "global_files_before": 63522,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 3.9518159040017053,
+  "source_sha256_after": "c0c9a88f556df2182729ff43e53bac06ee26825d364a7a60cf6d45014870ab6a",
+  "global_files_after": 63530,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ilean": {
+      "sha256": "213fcb44e410a33416387cffc311c2142a62aaffe96ff77374a3c92bfa95dc8c",
+      "bytes": 65342
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ilean.hash": {
+      "sha256": "73d4afcebc2a8f1c164f79518efe74f4be9676f88bf5b68660bc477f65fc4aaf",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ir": {
+      "sha256": "276229243b3a033c77d24ff4e698b5164c03eb5fbea10ac9d3cc24207852685c",
+      "bytes": 8664
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ir.hash": {
+      "sha256": "c279e2c8c763b64c146d798693f42a8b34c0bb15e62331b75befa610ecdd5627",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ir.sig": {
+      "sha256": "cb3b4d4d0b4cc8dba538b085310ea45d686c26d4b5aa85dcbad035aeae527203",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ir.sig.hash": {
+      "sha256": "3fb83c1b027d67fbaa81acab84b1fb45bfa9812302b7001025253af166d0a94e",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean": {
+      "sha256": "5968ba9f5c1f26e2acf33c443731588e018346dc7ec94611dedf510a8c374ed8",
+      "bytes": 362120
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean.hash": {
+      "sha256": "323ea21fb0ac922eecb1d7eef0995215b71a37f6889bdf6ecb9646a522f7765f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean.private": {
+      "sha256": "c4b8374d042f5b2e91b1a276919fc6ac168173e41d340057f7593668930467ac",
+      "bytes": 485464
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean.private.hash": {
+      "sha256": "52c5e8da012558cd6c9abfebc9b530c8e7719b18b79f6e33ea9e688875158cd3",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean.server": {
+      "sha256": "7c77628cfac02fd868d73e0a3bf889c51e05fa30fe477f3ee897cf854072ee57",
+      "bytes": 21176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean.server.hash": {
+      "sha256": "e2e01c212c0aefc7379d465ddce57c2bd80f560def6263f49332d1a69f196b71",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.trace": {
+      "sha256": "99c0a9d9e674b0cf60fe9887139d0447e4659c7f8f277535340fe0a001e99db8",
+      "bytes": 3828
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Operations.c": {
+      "sha256": "4390724b4051aa2eb96cffeac12c4c8a0d21b2a8ddbace0a3374129edf5e1d28",
+      "bytes": 15067
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Operations.c.hash": {
+      "sha256": "7c2b4f19279542ec0a0af52d0fa88a346a9dc166f8196140bf69489cb2d1e666",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Operations.setup.json": {
+      "sha256": "88cafb2bc50791637c14fd2ac1f1dbf9cdb2fa04a3bb06f79f809762f2742228",
+      "bytes": 946991
+    }
+  },
+  "raw_log_sha256": "64b250975a44ea9fac4062ea8cf9e153d2c0e3e9bcc13f701c7218b032f9dfdf",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Operations.c": {
+      "before_stat": [
+        861487,
+        15067,
+        1796508111275987512,
+        33188
+      ],
+      "after_stat": [
+        862512,
+        15067,
+        1796509615656821744,
+        33188
+      ],
+      "sha256_after": "4390724b4051aa2eb96cffeac12c4c8a0d21b2a8ddbace0a3374129edf5e1d28",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Operations.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862519,
+        16,
+        1796509615723041875,
+        33188
+      ],
+      "sha256_after": "7c2b4f19279542ec0a0af52d0fa88a346a9dc166f8196140bf69489cb2d1e666",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Operations.setup.json": {
+      "before_stat": [
+        861479,
+        566,
+        1796508107383159774,
+        33188
+      ],
+      "after_stat": [
+        861479,
+        946991,
+        1796509613182915731,
+        33188
+      ],
+      "sha256_after": "88cafb2bc50791637c14fd2ac1f1dbf9cdb2fa04a3bb06f79f809762f2742228",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ilean": {
+      "before_stat": [
+        861486,
+        65342,
+        1796508111264540395,
+        33188
+      ],
+      "after_stat": [
+        862511,
+        65342,
+        1796509615654061619,
+        33188
+      ],
+      "sha256_after": "213fcb44e410a33416387cffc311c2142a62aaffe96ff77374a3c92bfa95dc8c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862516,
+        16,
+        1796509615722782290,
+        33188
+      ],
+      "sha256_after": "73d4afcebc2a8f1c164f79518efe74f4be9676f88bf5b68660bc477f65fc4aaf",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ir": {
+      "before_stat": [
+        861485,
+        8664,
+        1796508111142297284,
+        33188
+      ],
+      "after_stat": [
+        862510,
+        8664,
+        1796509615468670325,
+        33188
+      ],
+      "sha256_after": "276229243b3a033c77d24ff4e698b5164c03eb5fbea10ac9d3cc24207852685c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862518,
+        16,
+        1796509615723001976,
+        33188
+      ],
+      "sha256_after": "c279e2c8c763b64c146d798693f42a8b34c0bb15e62331b75befa610ecdd5627",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ir.sig": {
+      "before_stat": [
+        861484,
+        176,
+        1796508111142188694,
+        33188
+      ],
+      "after_stat": [
+        862509,
+        176,
+        1796509615468165547,
+        33188
+      ],
+      "sha256_after": "cb3b4d4d0b4cc8dba538b085310ea45d686c26d4b5aa85dcbad035aeae527203",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862517,
+        16,
+        1796509615722900035,
+        33188
+      ],
+      "sha256_after": "3fb83c1b027d67fbaa81acab84b1fb45bfa9812302b7001025253af166d0a94e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean": {
+      "before_stat": [
+        861481,
+        362120,
+        1796508111127987471,
+        33188
+      ],
+      "after_stat": [
+        862506,
+        362120,
+        1796509615452821639,
+        33188
+      ],
+      "sha256_after": "5968ba9f5c1f26e2acf33c443731588e018346dc7ec94611dedf510a8c374ed8",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862513,
+        16,
+        1796509615722107501,
+        33188
+      ],
+      "sha256_after": "323ea21fb0ac922eecb1d7eef0995215b71a37f6889bdf6ecb9646a522f7765f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean.private": {
+      "before_stat": [
+        861483,
+        485464,
+        1796508111135987473,
+        33188
+      ],
+      "after_stat": [
+        862508,
+        485464,
+        1796509615460821643,
+        33188
+      ],
+      "sha256_after": "c4b8374d042f5b2e91b1a276919fc6ac168173e41d340057f7593668930467ac",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862515,
+        16,
+        1796509615722545590,
+        33188
+      ],
+      "sha256_after": "52c5e8da012558cd6c9abfebc9b530c8e7719b18b79f6e33ea9e688875158cd3",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean.server": {
+      "before_stat": [
+        861482,
+        21176,
+        1796508111131255550,
+        33188
+      ],
+      "after_stat": [
+        862507,
+        21176,
+        1796509615456431695,
+        33188
+      ],
+      "sha256_after": "7c77628cfac02fd868d73e0a3bf889c51e05fa30fe477f3ee897cf854072ee57",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862514,
+        16,
+        1796509615722161801,
+        33188
+      ],
+      "sha256_after": "e2e01c212c0aefc7379d465ddce57c2bd80f560def6263f49332d1a69f196b71",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.trace": {
+      "before_stat": null,
+      "after_stat": [
+        862520,
+        3828,
+        1796509615723444932,
+        33188
+      ],
+      "sha256_after": "99c0a9d9e674b0cf60fe9887139d0447e4659c7f8f277535340fe0a001e99db8",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Operations.trace",
+    "sha256": "99c0a9d9e674b0cf60fe9887139d0447e4659c7f8f277535340fe0a001e99db8",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "c3cdfe9f074702f8.ir.sig",
+      "r": "5026e5874fea3ed5.ir",
+      "o": [
+        "4870ef348ce78d14.olean",
+        "27f74dde59d0f9a4.olean.server",
+        "c3a17c63b50f2745.olean.private"
+      ],
+      "m": true,
+      "i": "dc5a4b2d00314f1a.ilean",
+      "c": "d71bbdc543a85b0d.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 532606976,
+  "space_after_tmp": 2097860608,
+  "lock_elapsed_seconds": 4.554823623999255,
+  "finished_utc": "2026-12-05T22:26:56.166507+00:00"
+}

@@ -1,0 +1,135 @@
+{
+  "module": "Mathlib.MeasureTheory.Function.UniformIntegrable",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/UniformIntegrable.lean",
+  "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "package": "mathlib",
+  "expected_source_sha256": "99d29c31a13ffc076b3524dd22d0f200f2e00191c3ae307c66a1fb9e23adbd49",
+  "source_git_blob": "9e7113217e77a1058e35bd6348317d2e79eecd0a",
+  "queued_utc": "2026-12-05T22:00:49.035462+00:00",
+  "locked_utc": "2026-12-05T22:01:35.457490+00:00",
+  "block_slot": 1,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "99d29c31a13ffc076b3524dd22d0f200f2e00191c3ae307c66a1fb9e23adbd49",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 722214912,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2331955200,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Icc.setup.json",
+    "sha256": "ba0ff3e7c9c6ab4adae07cd2421291b17b1a6ec32b53171ab158e414d4e46734"
+  },
+  "staged_setup": {
+    "path": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/UniformIntegrable.setup.json",
+    "sha256": "d1cd8c96c7d44f74deaf096ac32913866440c29b5a9e24c69db08fb49abcb5a4",
+    "contents": {
+      "plugins": [],
+      "package": "mathlib",
+      "options": {
+        "weak.linter.unreachableTactic": false,
+        "weak.linter.unnecessarySeqFocus": false,
+        "weak.linter.style.longFile": 1500,
+        "weak.linter.style.header": true,
+        "weak.linter.mathlibStandardSet": true,
+        "weak.linter.checkInitImports": true,
+        "weak.linter.allScriptsDocumented": true,
+        "pp.unicode.fun": true,
+        "maxSynthPendingDepth": 3,
+        "autoImplicit": false
+      },
+      "isModule": true,
+      "dynlibs": [],
+      "name": "Mathlib.MeasureTheory.Function.UniformIntegrable",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/MeasureTheory/Function/UniformIntegrable.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/UniformIntegrable.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/UniformIntegrable.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/UniformIntegrable.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/UniformIntegrable.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 7.518015263995039,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-061-03.log",
+  "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_after": "99d29c31a13ffc076b3524dd22d0f200f2e00191c3ae307c66a1fb9e23adbd49",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/UniformIntegrable.ilean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/UniformIntegrable.ilean",
+      "sha256": "c2dc23151dff0610824b0e12e2aa796bbb5f0cc564174099fca099a70b4eb615",
+      "bytes": 134478
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/UniformIntegrable.c": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/UniformIntegrable.c",
+      "sha256": "77913deaa669cba447eedadf35732348508d612975b394bdf8253824362d8949",
+      "bytes": 3094
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/UniformIntegrable.setup.json": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/UniformIntegrable.setup.json",
+      "sha256": "d1cd8c96c7d44f74deaf096ac32913866440c29b5a9e24c69db08fb49abcb5a4",
+      "bytes": 568
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/UniformIntegrable.olean.private": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/UniformIntegrable.olean.private",
+      "sha256": "6bbb94b231e74cb2174b7ef4b2e8fde7b3711968118e44d635ae04f4086949a6",
+      "bytes": 1192912
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/UniformIntegrable.olean.server": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/UniformIntegrable.olean.server",
+      "sha256": "7d3445eebbb9dfc2e31b607b0c4ff8c44af54f99192896d042b22556d1228438",
+      "bytes": 25096
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/UniformIntegrable.ir": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/UniformIntegrable.ir",
+      "sha256": "704c915d7e6ebdbeacf0f876264fc78c4f584dcb58adf4e292185dbfef5329b2",
+      "bytes": 1656
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/UniformIntegrable.ir.sig": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/UniformIntegrable.ir.sig",
+      "sha256": "6e103063b9158d7effc4f417a4d2788e7cb5dd7e17780b7bd9ee17cc6a99cd90",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/UniformIntegrable.olean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/UniformIntegrable.olean",
+      "sha256": "63cf87f70138b6c163cc010729f2b7a9083b565936d0cc2376ee4ba5c154bc95",
+      "bytes": 179728
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 720584704,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2331955200,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T22:01:43.006316+00:00"
+}

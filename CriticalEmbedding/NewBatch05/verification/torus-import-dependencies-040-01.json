@@ -1,0 +1,71 @@
+{
+  "module": "CriticalEmbedding.Coefficients.Continuation.TorusCharacterDetection",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "c2eb3442a419b2415c21a90a8443ec5c73a75beae0a9908c011304533f85c73f",
+  "source_git_blob": "5878faa81cd9da043623e47fc944d9b26c510e73",
+  "queued_utc": "2026-12-05T21:52:18.192474+00:00",
+  "locked_utc": "2026-12-05T21:52:18.192483+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "c2eb3442a419b2415c21a90a8443ec5c73a75beae0a9908c011304533f85c73f",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 880013312,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2344562688,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/PulsePrimitive.setup.json",
+    "sha256": "835197c1893757f1c96a22a035b60a78bcbd1684d9bba2ae762f04f855566d56"
+  },
+  "staged_setup": {
+    "path": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.setup.json",
+    "sha256": "b1e4e2910391d764072482f185c6b10d93c48abb282294b05d5ebb1c10409edd",
+    "contents": {
+      "plugins": [],
+      "package": "criticalEmbedding",
+      "options": {},
+      "isModule": false,
+      "dynlibs": [],
+      "name": "CriticalEmbedding.Coefficients.Continuation.TorusCharacterDetection",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean",
+    "-o",
+    "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.olean",
+    "-i",
+    "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.ilean",
+    "-c",
+    "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.c",
+    "--setup",
+    "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "exit_code": 1,
+  "elapsed_seconds": 0.1367885200015735,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-040-01.log",
+  "raw_log_sha256": "ebf667ace50b0da42eabe15331a078fbb78ed5c724347ed4d075c7e4498ac601",
+  "failure": "compiler exit 1",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/restore_torus_imports_short_blocks.py\", line 104, in <module>\n    try:execute(i,r,rec,label)\n        ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/restore_torus_imports_short_blocks.py\", line 87, in execute\n    if cmdres['exit_code']:raise RuntimeError('compiler exit '+str(cmdres['exit_code']))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: compiler exit 1\n",
+  "finished_utc": "2026-12-05T21:52:37.486224+00:00"
+}

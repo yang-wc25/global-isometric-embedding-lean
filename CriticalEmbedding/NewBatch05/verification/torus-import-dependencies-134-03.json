@@ -1,0 +1,124 @@
+{
+  "module": "CriticalEmbedding.Coefficients.Continuation.SmallPrimeDetection",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "bb457da9663305a4b30481769318b07933b852722f300e6cdd5a5ac49cd6b349",
+  "source_git_blob": "1300703bf19ed74b0406bb8f3d33be2cc60c01e9",
+  "queued_utc": "2026-12-05T22:13:37.396735+00:00",
+  "locked_utc": "2026-12-05T22:13:37.396742+00:00",
+  "block_slot": 2,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "bb457da9663305a4b30481769318b07933b852722f300e6cdd5a5ac49cd6b349",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 611512320,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2294243328,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/PulsePrimitive.setup.json",
+    "sha256": "835197c1893757f1c96a22a035b60a78bcbd1684d9bba2ae762f04f855566d56"
+  },
+  "staged_setup": {
+    "path": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.setup.json",
+    "sha256": "53a5ec39926dfa3fc4d1583078033005d5a12b25729f6b6e0429149926ae6b10",
+    "contents": {
+      "plugins": [],
+      "package": "criticalEmbedding",
+      "options": {},
+      "isModule": true,
+      "dynlibs": [],
+      "name": "CriticalEmbedding.Coefficients.Continuation.SmallPrimeDetection",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean",
+    "-o",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean",
+    "-i",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.ilean",
+    "-c",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.c",
+    "--setup",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 2.164507544992375,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-134-03.log",
+  "raw_log_sha256": "e60c1c981ce08e5ef7ed6c34da7f9b20e020d05cbd6475bf483927ee9733ea36",
+  "source_after": "bb457da9663305a4b30481769318b07933b852722f300e6cdd5a5ac49cd6b349",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.ilean": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.ilean",
+      "sha256": "395ffd6aa4bb21b1e2365babb144736a1f5fa7320a898f84ed2da7288036293b",
+      "bytes": 14261
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.c": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.c",
+      "sha256": "ff807135d5779c0be562a1a40fc60fc4dd052dd02bc3fa18c3c947aabe2aa544",
+      "bytes": 4749
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.setup.json": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.setup.json",
+      "sha256": "53a5ec39926dfa3fc4d1583078033005d5a12b25729f6b6e0429149926ae6b10",
+      "bytes": 205
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean.private": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean.private",
+      "sha256": "0c8db2166d151224b95a777c9a54ecc107ec76b8df4429785c4329bfca7977b2",
+      "bytes": 165280
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean.server": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean.server",
+      "sha256": "c51dc5cb3e1db696cb9b615ba812da2ee93f17c006446f15a8c29eeb55766480",
+      "bytes": 1968
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.ir": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.ir",
+      "sha256": "fe678a6d7aed1c23b6593815fbc240bb04b8d398643dfda5d6d026e69ba48187",
+      "bytes": 1864
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.ir.sig": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.ir.sig",
+      "sha256": "43f81ab83c24ff6459de519bd9c8c9fc5e1a3175ba1dc3d02eef00dd66f16f65",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.olean",
+      "sha256": "684f8afb264aedb811a21c99dc871b9171ef5d8bf3af2294db0bdf18b8d8263a",
+      "bytes": 21104
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 611487744,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2294009856,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T22:13:42.890744+00:00"
+}

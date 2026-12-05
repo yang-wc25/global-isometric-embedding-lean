@@ -1,0 +1,17 @@
+'CriticalEmbedding.Installation.SlowDebit.phaseSquare_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.phaseSquare_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.weightedPhaseSum_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.weightedPhaseSum_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.weightedPhaseSum_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.exists_uniform_tensor_absolute' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.weightedPhaseSum_amplitude_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

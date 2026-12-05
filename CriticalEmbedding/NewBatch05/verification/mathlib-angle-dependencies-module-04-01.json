@@ -1,0 +1,71 @@
+{
+  "module": "Mathlib.Analysis.SpecialFunctions.Complex.Circle",
+  "started_utc": "2026-12-05T21:23:29.608362+00:00",
+  "source_path": "Mathlib/Analysis/SpecialFunctions/Complex/Circle.lean",
+  "source_sha256": "cca0c5dcbf92996123948cbe3285fc118161525d2c5575f2878aaa0456ee99e1",
+  "source_matches_pin": true,
+  "mathlib_git_head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "before": {},
+  "lean_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "runtime": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/Analysis/SpecialFunctions/Complex/Circle.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Analysis/SpecialFunctions/Complex/Circle.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Analysis/SpecialFunctions/Complex/Circle.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 7.743131101000472,
+  "raw_log": "mathlib-angle-dependencies-module-04-01.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "setup": {
+    "plugins": [],
+    "package": "mathlib",
+    "options": {
+      "weak.linter.unreachableTactic": false,
+      "weak.linter.unnecessarySeqFocus": false,
+      "weak.linter.style.longFile": 1500,
+      "weak.linter.style.header": true,
+      "weak.linter.mathlibStandardSet": true,
+      "weak.linter.checkInitImports": true,
+      "weak.linter.allScriptsDocumented": true,
+      "pp.unicode.fun": true,
+      "maxSynthPendingDepth": 3,
+      "autoImplicit": false
+    },
+    "isModule": true,
+    "dynlibs": [],
+    "name": "Mathlib.Analysis.SpecialFunctions.Complex.Circle",
+    "importArts": {}
+  },
+  "source_after": "cca0c5dcbf92996123948cbe3285fc118161525d2c5575f2878aaa0456ee99e1",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean": "ed09f222218099a066b7a33150fda9d9a5b92e33c9c5c886e73944ccd6034289",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.private": "475cef687891d71f582e721b6c8e401b050d646c090d2d57b6199efe9a1de4e2",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.server": "108a7ae0106c9c609e22b07adc90c014e7ec44498ca5fd3128381503c2ca643d",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir": "a5c40d873ca7d72c2546220af00eb5f9f0e39f277f9397b923b4c30ae81abea9",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir.sig": "3cb1efb50fb06832d4f9ad09a932b4ac66868ca712e07bd0a72b49912e0f3fc6",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ilean": "d3c5bdce6067f3851b7d951c3639bf54c001142e75f467cf3892485c80ef3a5d",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.c": "6b82bcf748fd791f7f88ff88669b41e57b6572c5fbb63a6f1adeb000d8602518",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.setup.json": "50c25818582ebfb62c10eff7c0640a9a5fc94fd71c611032c5d73864d01718e8"
+  },
+  "staged": {
+    "Circle.c": "6b82bcf748fd791f7f88ff88669b41e57b6572c5fbb63a6f1adeb000d8602518",
+    "Circle.ilean": "d3c5bdce6067f3851b7d951c3639bf54c001142e75f467cf3892485c80ef3a5d",
+    "Circle.ir": "a5c40d873ca7d72c2546220af00eb5f9f0e39f277f9397b923b4c30ae81abea9",
+    "Circle.ir.sig": "3cb1efb50fb06832d4f9ad09a932b4ac66868ca712e07bd0a72b49912e0f3fc6",
+    "Circle.olean": "ed09f222218099a066b7a33150fda9d9a5b92e33c9c5c886e73944ccd6034289",
+    "Circle.olean.private": "475cef687891d71f582e721b6c8e401b050d646c090d2d57b6199efe9a1de4e2",
+    "Circle.olean.server": "108a7ae0106c9c609e22b07adc90c014e7ec44498ca5fd3128381503c2ca643d",
+    "Circle.setup.json": "50c25818582ebfb62c10eff7c0640a9a5fc94fd71c611032c5d73864d01718e8"
+  },
+  "finished_utc": "2026-12-05T21:23:37.354699+00:00"
+}

@@ -1,0 +1,71 @@
+{
+  "module": "Mathlib.Topology.Covering.AddCircle",
+  "started_utc": "2026-12-05T21:23:27.692973+00:00",
+  "source_path": "Mathlib/Topology/Covering/AddCircle.lean",
+  "source_sha256": "ba2159ccbad1a253129a607eb3adb58c8db38853d9d63932f85368ce1ed2fec1",
+  "source_matches_pin": true,
+  "mathlib_git_head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "before": {},
+  "lean_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "runtime": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/Topology/Covering/AddCircle.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Topology/Covering/AddCircle.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Topology/Covering/AddCircle.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Topology/Covering/AddCircle.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Topology/Covering/AddCircle.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 1.913940731996263,
+  "raw_log": "mathlib-angle-dependencies-module-03-01.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "setup": {
+    "plugins": [],
+    "package": "mathlib",
+    "options": {
+      "weak.linter.unreachableTactic": false,
+      "weak.linter.unnecessarySeqFocus": false,
+      "weak.linter.style.longFile": 1500,
+      "weak.linter.style.header": true,
+      "weak.linter.mathlibStandardSet": true,
+      "weak.linter.checkInitImports": true,
+      "weak.linter.allScriptsDocumented": true,
+      "pp.unicode.fun": true,
+      "maxSynthPendingDepth": 3,
+      "autoImplicit": false
+    },
+    "isModule": true,
+    "dynlibs": [],
+    "name": "Mathlib.Topology.Covering.AddCircle",
+    "importArts": {}
+  },
+  "source_after": "ba2159ccbad1a253129a607eb3adb58c8db38853d9d63932f85368ce1ed2fec1",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean": "30868a8a9b1753d21cf1706f50d4ca1d18c9516a2650c00032d2431843dd0279",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.private": "edf7564ab78a64fe42af058784da596863083f8aa80dc2a47b70dd573866a8a2",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.server": "857517ab7a7d4375d9be346b26d18c6cc0f7ca2d185f18ee789a4135ec8b17ec",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir": "fe776b719d7781ac4deb6ae32eb880b5954038310be8f1707fb19dd2892b5071",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir.sig": "a35b9b9067af693a3d110749d92e521501d78c9fdbf6656cfb98cabbfc04a21d",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ilean": "e6571a2b40847b92969257cb7f3b7c50a16c3012590543716d39dfca716f0857",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.c": "080a1ee877da22ef33fd1360e075fdca909f62b0320f582098f7799c42d82dbb",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.setup.json": "38f8919410e70913d82e586031946e5b566f40e93c2758ccf8e38a0606690d32"
+  },
+  "staged": {
+    "AddCircle.c": "080a1ee877da22ef33fd1360e075fdca909f62b0320f582098f7799c42d82dbb",
+    "AddCircle.ilean": "e6571a2b40847b92969257cb7f3b7c50a16c3012590543716d39dfca716f0857",
+    "AddCircle.ir": "fe776b719d7781ac4deb6ae32eb880b5954038310be8f1707fb19dd2892b5071",
+    "AddCircle.ir.sig": "a35b9b9067af693a3d110749d92e521501d78c9fdbf6656cfb98cabbfc04a21d",
+    "AddCircle.olean": "30868a8a9b1753d21cf1706f50d4ca1d18c9516a2650c00032d2431843dd0279",
+    "AddCircle.olean.private": "edf7564ab78a64fe42af058784da596863083f8aa80dc2a47b70dd573866a8a2",
+    "AddCircle.olean.server": "857517ab7a7d4375d9be346b26d18c6cc0f7ca2d185f18ee789a4135ec8b17ec",
+    "AddCircle.setup.json": "38f8919410e70913d82e586031946e5b566f40e93c2758ccf8e38a0606690d32"
+  },
+  "finished_utc": "2026-12-05T21:23:29.607972+00:00"
+}

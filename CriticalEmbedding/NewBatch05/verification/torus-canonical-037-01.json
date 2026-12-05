@@ -1,0 +1,388 @@
+{
+  "plan_seq": 37,
+  "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Lebesgue",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "c8ea713339cc57005822aeacea086887a460be0a5093c1d81dc59499ee3a73cc",
+  "queued_utc": "2026-12-05T22:27:38.249042+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:27:38.249073+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "c8ea713339cc57005822aeacea086887a460be0a5093c1d81dc59499ee3a73cc",
+  "space_before_workspace": 517124096,
+  "space_before_tmp": 2097860608,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ilean": {
+      "sha256": "d891af9a16fc4f2a024db282320b42e1a8cd869d55b42d6dad5ad56d6dbf845f",
+      "bytes": 80586
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir": {
+      "sha256": "de4f57bfc90311bbf7dc6477c2a4c961c23f4d880ffe6bb442ca87bb7bee4710",
+      "bytes": 2088
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir.sig": {
+      "sha256": "e5195a41b8dd0a329b1e8e0d9e5dd6fa48146c2ea120fa7cf3ac7440266a7a6c",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean": {
+      "sha256": "976de114c15b9dd1d142956bb13f1cfaad67e71533907bdf6425a9117c2028fa",
+      "bytes": 125384
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.private": {
+      "sha256": "5e2a5a8a3ef82a1d96d8866deb6b308b68748f930742b922ca8fa4d19176de41",
+      "bytes": 442024
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.server": {
+      "sha256": "6bcf036aff551c7dfdef1bb91f32b5f1f538fcec735ce738a0f5274ee7bfbb4f",
+      "bytes": 15112
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.c": {
+      "sha256": "ee0b99da4fa5d65075f9a3ae77c613d91beca3d835ec967068ee3a15b64e405a",
+      "bytes": 4884
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.setup.json": {
+      "sha256": "ebb800c6e105b2cf3348b988c394d9fe8b5205520f2129ffe250fd117a775e0c",
+      "bytes": 578
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.VectorMeasure.Decomposition.Lebesgue:leanArts"
+  ],
+  "global_files_before": 63578,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 4.424000150000211,
+  "source_sha256_after": "c8ea713339cc57005822aeacea086887a460be0a5093c1d81dc59499ee3a73cc",
+  "global_files_after": 63586,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ilean": {
+      "sha256": "d891af9a16fc4f2a024db282320b42e1a8cd869d55b42d6dad5ad56d6dbf845f",
+      "bytes": 80586
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ilean.hash": {
+      "sha256": "d8fecb4d411722914d22fe3a88b9e84a9ff7db97ebd62b92e150a78ed48f9d63",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir": {
+      "sha256": "de4f57bfc90311bbf7dc6477c2a4c961c23f4d880ffe6bb442ca87bb7bee4710",
+      "bytes": 2088
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir.hash": {
+      "sha256": "0a705ae3155afcd16696c42e0812d5963f68a575d7301cce5a1d4d9265b92ce2",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir.sig": {
+      "sha256": "e5195a41b8dd0a329b1e8e0d9e5dd6fa48146c2ea120fa7cf3ac7440266a7a6c",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir.sig.hash": {
+      "sha256": "610b4782e589d0b2a1bdddaaf1be9cf92a419111208f3ecca8175f6c092b344c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean": {
+      "sha256": "976de114c15b9dd1d142956bb13f1cfaad67e71533907bdf6425a9117c2028fa",
+      "bytes": 125384
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.hash": {
+      "sha256": "4b5d226d7b58651249107e9bd9075229969619dceac5f03a6a7c274f09940442",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.private": {
+      "sha256": "5e2a5a8a3ef82a1d96d8866deb6b308b68748f930742b922ca8fa4d19176de41",
+      "bytes": 442024
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.private.hash": {
+      "sha256": "e927551024f99dd537e414645bfb95274af602c02693635980981b9c9943a10f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.server": {
+      "sha256": "6bcf036aff551c7dfdef1bb91f32b5f1f538fcec735ce738a0f5274ee7bfbb4f",
+      "bytes": 15112
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.server.hash": {
+      "sha256": "aaf0e14da6ba3b25b50af9494a488ef6841e3490f5fe95ad17831495fdc3719b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.trace": {
+      "sha256": "c0d1ec12b422ab3fbb68ffe5b54b63ac59cafbadcc3455fff76396fef8194c82",
+      "bytes": 4380
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.c": {
+      "sha256": "ee0b99da4fa5d65075f9a3ae77c613d91beca3d835ec967068ee3a15b64e405a",
+      "bytes": 4884
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.c.hash": {
+      "sha256": "4b8a7f63286e7ee9d846468fe9deb9965f951216b26cd64b0ba1957a59c7cf7b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.setup.json": {
+      "sha256": "a763519b7abee414cb166f28e9861e60fec0f0817310f75f965333cf00a6532a",
+      "bytes": 1459714
+    }
+  },
+  "raw_log_sha256": "ddda5bafd89115e56d8b2a79da0b2c1598e360ec5b2df32fb5c6ca23cffb38d2",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.c": {
+      "before_stat": [
+        861707,
+        4884,
+        1796508177709546799,
+        33188
+      ],
+      "after_stat": [
+        862631,
+        4884,
+        1796509662676161869,
+        33188
+      ],
+      "sha256_after": "ee0b99da4fa5d65075f9a3ae77c613d91beca3d835ec967068ee3a15b64e405a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862638,
+        16,
+        1796509662747624211,
+        33188
+      ],
+      "sha256_after": "4b8a7f63286e7ee9d846468fe9deb9965f951216b26cd64b0ba1957a59c7cf7b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.setup.json": {
+      "before_stat": [
+        861699,
+        578,
+        1796508173642824731,
+        33188
+      ],
+      "after_stat": [
+        861699,
+        1459714,
+        1796509660232844726,
+        33188
+      ],
+      "sha256_after": "a763519b7abee414cb166f28e9861e60fec0f0817310f75f965333cf00a6532a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ilean": {
+      "before_stat": [
+        861706,
+        80586,
+        1796508177708944697,
+        33188
+      ],
+      "after_stat": [
+        862630,
+        80586,
+        1796509662675928764,
+        33188
+      ],
+      "sha256_after": "d891af9a16fc4f2a024db282320b42e1a8cd869d55b42d6dad5ad56d6dbf845f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862635,
+        16,
+        1796509662747541399,
+        33188
+      ],
+      "sha256_after": "d8fecb4d411722914d22fe3a88b9e84a9ff7db97ebd62b92e150a78ed48f9d63",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir": {
+      "before_stat": [
+        861705,
+        2088,
+        1796508177599628590,
+        33188
+      ],
+      "after_stat": [
+        862629,
+        2088,
+        1796509662573625263,
+        33188
+      ],
+      "sha256_after": "de4f57bfc90311bbf7dc6477c2a4c961c23f4d880ffe6bb442ca87bb7bee4710",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862637,
+        16,
+        1796509662747590772,
+        33188
+      ],
+      "sha256_after": "0a705ae3155afcd16696c42e0812d5963f68a575d7301cce5a1d4d9265b92ce2",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir.sig": {
+      "before_stat": [
+        861704,
+        176,
+        1796508177599378860,
+        33188
+      ],
+      "after_stat": [
+        862628,
+        176,
+        1796509662573586245,
+        33188
+      ],
+      "sha256_after": "e5195a41b8dd0a329b1e8e0d9e5dd6fa48146c2ea120fa7cf3ac7440266a7a6c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862636,
+        16,
+        1796509662747566015,
+        33188
+      ],
+      "sha256_after": "610b4782e589d0b2a1bdddaaf1be9cf92a419111208f3ecca8175f6c092b344c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean": {
+      "before_stat": [
+        861701,
+        125384,
+        1796508177588018564,
+        33188
+      ],
+      "after_stat": [
+        862625,
+        125384,
+        1796509662565887681,
+        33188
+      ],
+      "sha256_after": "976de114c15b9dd1d142956bb13f1cfaad67e71533907bdf6425a9117c2028fa",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862632,
+        16,
+        1796509662746995971,
+        33188
+      ],
+      "sha256_after": "4b5d226d7b58651249107e9bd9075229969619dceac5f03a6a7c274f09940442",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.private": {
+      "before_stat": [
+        861703,
+        442024,
+        1796508177597750308,
+        33188
+      ],
+      "after_stat": [
+        862627,
+        442024,
+        1796509662568845928,
+        33188
+      ],
+      "sha256_after": "5e2a5a8a3ef82a1d96d8866deb6b308b68748f930742b922ca8fa4d19176de41",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862634,
+        16,
+        1796509662747462121,
+        33188
+      ],
+      "sha256_after": "e927551024f99dd537e414645bfb95274af602c02693635980981b9c9943a10f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.server": {
+      "before_stat": [
+        861702,
+        15112,
+        1796508177592034942,
+        33188
+      ],
+      "after_stat": [
+        862626,
+        15112,
+        1796509662566286992,
+        33188
+      ],
+      "sha256_after": "6bcf036aff551c7dfdef1bb91f32b5f1f538fcec735ce738a0f5274ee7bfbb4f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862633,
+        16,
+        1796509662747051192,
+        33188
+      ],
+      "sha256_after": "aaf0e14da6ba3b25b50af9494a488ef6841e3490f5fe95ad17831495fdc3719b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.trace": {
+      "before_stat": null,
+      "after_stat": [
+        862639,
+        4380,
+        1796509662747889935,
+        33188
+      ],
+      "sha256_after": "c0d1ec12b422ab3fbb68ffe5b54b63ac59cafbadcc3455fff76396fef8194c82",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.trace",
+    "sha256": "c0d1ec12b422ab3fbb68ffe5b54b63ac59cafbadcc3455fff76396fef8194c82",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "67dfbd76f751859c.ir.sig",
+      "r": "ed9d06d277631a36.ir",
+      "o": [
+        "d6a1156082a891a6.olean",
+        "1f6eb343726a1318.olean.server",
+        "76cb05c9d9954ab5.olean.private"
+      ],
+      "m": true,
+      "i": "7cbb064246c50f02.ilean",
+      "c": "3ed9ae4855d4c044.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 514912256,
+  "space_after_tmp": 2097840128,
+  "lock_elapsed_seconds": 5.279120552004315,
+  "finished_utc": "2026-12-05T22:27:43.528196+00:00"
+}

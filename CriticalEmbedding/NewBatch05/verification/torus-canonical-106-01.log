@@ -1,0 +1,38 @@
+ℹ [1722/1878] Replayed CriticalEmbedding.Coefficients.Continuation.ResidueLattice
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:116:0: 'CriticalEmbedding.Coefficients.Continuation.residueRoundCoordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:117:0: 'CriticalEmbedding.Coefficients.Continuation.residueRoundNormError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:118:0: 'CriticalEmbedding.Coefficients.Continuation.residueLatticeAtAllLargeScales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean:119:0: 'CriticalEmbedding.Coefficients.Continuation.residueLatticeInOpenCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [1756/1878] Replayed CriticalEmbedding.Coefficients.Continuation.FiniteResidueCRT
+info: CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean:81:0: 'CriticalEmbedding.Coefficients.Continuation.finiteCoprimeResidueLift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean:82:0: 'CriticalEmbedding.Coefficients.Continuation.finiteCoprimeResiduesAtAllLargeScales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean:83:0: 'CriticalEmbedding.Coefficients.Continuation.finitePrimeResiduesInOpenCone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2169/2170] Replayed CriticalEmbedding.Coefficients.Continuation.FullSparkDensity
+info: CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean:72:0: 'CriticalEmbedding.Coefficients.Continuation.isOpenNonzeroRowMinor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean:73:0: 'CriticalEmbedding.Coefficients.Continuation.denseNonzeroRowMinor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean:74:0: 'CriticalEmbedding.Coefficients.Continuation.fullSparkRowsOpenDense' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2170/2170] Built CriticalEmbedding.Coefficients.Continuation.PrimeResidueFullSpark (1.6s)
+info: CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.lean:50:0: 'CriticalEmbedding.Coefficients.Continuation.primeResidueFullSparkInOpen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2170 jobs).

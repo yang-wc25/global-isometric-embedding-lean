@@ -1,0 +1,213 @@
+{
+  "module": "Probes.ActualNormalCompression",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/Probes/ActualNormalCompression.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "1a407ba4886f90b4b88f344f669b3288fdb592b2ffdb4e2c74b3076800c853ca",
+  "source_git_blob": "583de65321c43432b2326a0bcdbe2d58623aa4f9",
+  "queued_utc": "2026-12-05T21:47:55.165632+00:00",
+  "locked_utc": "2026-12-05T21:49:04.095221+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "1a407ba4886f90b4b88f344f669b3288fdb592b2ffdb4e2c74b3076800c853ca",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 926957568,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2364780544,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "Probes.ActualNormalCompression",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/Probes/ActualNormalCompression.lean",
+    "source_git_blob": "583de65321c43432b2326a0bcdbe2d58623aa4f9",
+    "source_sha256": "1a407ba4886f90b4b88f344f669b3288fdb592b2ffdb4e2c74b3076800c853ca",
+    "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "globalEmbedding/Probes:extraDep",
+          [
+            [
+              "@globalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "Probes.ActualFixedMetricNormalProjection transitive imports (legacy)",
+              "5b813d79de924993"
+            ],
+            [
+              "Probes.ActualFixedMetricNormalProjection:importAllArts",
+              "0acabf0c59a712cb"
+            ],
+            [
+              "Smoothing.WeightedActualOperations transitive imports (legacy)",
+              "7fa0484bcd0f427d"
+            ],
+            [
+              "Smoothing.WeightedActualOperations:importAllArts",
+              "2de9bf60610f986c"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/Probes/ActualNormalCompression.lean": "39b158d3260a66d9",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: Probes.ActualNormalCompression": "eb6bfb02d0f76ca2",
+      "Package.id?: (some globalEmbedding)": "2c52ac3f4be1ecad",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/Probes/ActualNormalCompression.lean -o /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.olean -i /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.c --setup /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.olean",
+        "sha256": "93b928017153dc5749a85b5a832554897f8ae9f1db775098b311c0d04b6a3db0",
+        "bytes": 545952
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.olean.hash",
+        "sha256": "44afd54b16939b0acd9c4f4569d44f9a6c7f600299bfa1fd189009debae3318f",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.ilean",
+        "sha256": "e67c66fa74daff0aace49bc0b36cc58ed2587ba1ceb54fda7b6b10d29ce7c2e3",
+        "bytes": 37913
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.ilean.hash",
+        "sha256": "8cb1ae5600bba04c551a33dd8192891d3dc77dcfcafc9c8efbd6e8ffcf869521",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.c",
+        "sha256": "d408ecbe8164a57665ce45c5f0bfb7311677da5bf29740f9278fc8f540f2429e",
+        "bytes": 1756
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.c.hash",
+        "sha256": "b49428a38b61fa67b0e4cea8a3352393c9ce25a00189c52c1e98a8c9932e6a4f",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.setup.json",
+        "sha256": "e0d3b816a4d1550c156342491cd4983a8d9efb575f83ceaa905a54131bac6442",
+        "bytes": 1777422
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.trace",
+        "sha256": "9fec774f8838e58955fe103f0a0c7b8ace9bbdb3494cf1aceef1ed558dabcf8b",
+        "bytes": 4245
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-022-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "1a407ba4886f90b4b88f344f669b3288fdb592b2ffdb4e2c74b3076800c853ca",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.olean.hash",
+      "sha256": "44afd54b16939b0acd9c4f4569d44f9a6c7f600299bfa1fd189009debae3318f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.ilean",
+      "sha256": "e67c66fa74daff0aace49bc0b36cc58ed2587ba1ceb54fda7b6b10d29ce7c2e3",
+      "bytes": 37913
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.ilean.hash",
+      "sha256": "8cb1ae5600bba04c551a33dd8192891d3dc77dcfcafc9c8efbd6e8ffcf869521",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.c",
+      "sha256": "d408ecbe8164a57665ce45c5f0bfb7311677da5bf29740f9278fc8f540f2429e",
+      "bytes": 1756
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.c.hash",
+      "sha256": "b49428a38b61fa67b0e4cea8a3352393c9ce25a00189c52c1e98a8c9932e6a4f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Probes/ActualNormalCompression.setup.json",
+      "sha256": "e0d3b816a4d1550c156342491cd4983a8d9efb575f83ceaa905a54131bac6442",
+      "bytes": 1777422
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.trace",
+      "sha256": "9fec774f8838e58955fe103f0a0c7b8ace9bbdb3494cf1aceef1ed558dabcf8b",
+      "bytes": 4245
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.olean",
+      "sha256": "93b928017153dc5749a85b5a832554897f8ae9f1db775098b311c0d04b6a3db0",
+      "bytes": 545952
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 926953472,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2364780544,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:49:04.162064+00:00"
+}

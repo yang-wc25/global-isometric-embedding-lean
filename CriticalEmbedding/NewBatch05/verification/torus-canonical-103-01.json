@@ -1,0 +1,388 @@
+{
+  "plan_seq": 103,
+  "module": "Mathlib.Data.Nat.ChineseRemainder",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Data/Nat/ChineseRemainder.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "26f023b37522cb31e12664da7c212e76547df8715a42f311acdabdb33a2a6fb8",
+  "queued_utc": "2026-12-05T22:38:00.193707+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:38:00.193744+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "26f023b37522cb31e12664da7c212e76547df8715a42f311acdabdb33a2a6fb8",
+  "space_before_workspace": 528449536,
+  "space_before_tmp": 2062991360,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ilean": {
+      "sha256": "52a9fcce14f53097db6062edefd992f31fbc44fdfa3145c138a16da955b46b3e",
+      "bytes": 20229
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ir": {
+      "sha256": "10a8418a4acafbbf86f120a0daac132f4668a37eed0c75f08655eb83c05c683d",
+      "bytes": 13672
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ir.sig": {
+      "sha256": "ff4155eb56f065682f403bb02b38c452a3be6601ad91c65ca7eefb6308a34286",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean": {
+      "sha256": "3863cd7a9091fdeddf5a60f1eaaa2fb3ba637b9516d0cec2d180ba0c57f663ad",
+      "bytes": 369392
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean.private": {
+      "sha256": "d086f6e90f777f5c007793f3e639c2360c2550926d36e5584e58513b3885e80d",
+      "bytes": 160920
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean.server": {
+      "sha256": "430f061be9be9e680553d958774f3ac188cf360f59c5fcefeb0885d956c9592a",
+      "bytes": 4464
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Data/Nat/ChineseRemainder.c": {
+      "sha256": "209300790f34278d8affae35f27890a7abb7daca95e34e92d9fa9a42da63ef95",
+      "bytes": 15414
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Data/Nat/ChineseRemainder.setup.json": {
+      "sha256": "e2097c9b0bdf35969fb328eccbfb1967e1c15345503640f678f256f2a3168dea",
+      "bytes": 553
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Data.Nat.ChineseRemainder:leanArts"
+  ],
+  "global_files_before": 64120,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 2.42959172699193,
+  "source_sha256_after": "26f023b37522cb31e12664da7c212e76547df8715a42f311acdabdb33a2a6fb8",
+  "global_files_after": 64128,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ilean": {
+      "sha256": "52a9fcce14f53097db6062edefd992f31fbc44fdfa3145c138a16da955b46b3e",
+      "bytes": 20229
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ilean.hash": {
+      "sha256": "79912ea21d4bb9bc853fce1505f5de896987b43c380a82d750e8931f9390bc3a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ir": {
+      "sha256": "10a8418a4acafbbf86f120a0daac132f4668a37eed0c75f08655eb83c05c683d",
+      "bytes": 13672
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ir.hash": {
+      "sha256": "1f7d0afd7a4e0b130d6ae22f3ebb3655665e97f024f96b3322c59444fdcb6cad",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ir.sig": {
+      "sha256": "ff4155eb56f065682f403bb02b38c452a3be6601ad91c65ca7eefb6308a34286",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ir.sig.hash": {
+      "sha256": "954b18041ba4534bf1347dc9d24479987a3d2685197214e172c966f99d9e78d3",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean": {
+      "sha256": "3863cd7a9091fdeddf5a60f1eaaa2fb3ba637b9516d0cec2d180ba0c57f663ad",
+      "bytes": 369392
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean.hash": {
+      "sha256": "5dd552865347b064e673fe133b2a33b617c7c4e954d0ed6a79de3ce182ed2c73",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean.private": {
+      "sha256": "d086f6e90f777f5c007793f3e639c2360c2550926d36e5584e58513b3885e80d",
+      "bytes": 160920
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean.private.hash": {
+      "sha256": "c7e7096512ce238cb4120ba21a99cca4437cdc8ce203f23bbf71fe5cd1ee6f4a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean.server": {
+      "sha256": "430f061be9be9e680553d958774f3ac188cf360f59c5fcefeb0885d956c9592a",
+      "bytes": 4464
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean.server.hash": {
+      "sha256": "a4bfe8026ff746bf0ec6cae1cd24bbc0ca7638e9e89e0d7007a093169ef1f268",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.trace": {
+      "sha256": "336e24f5594d5d02977dc6d84707566e53a7eabcc6bfc8fc5e6aad37a59307aa",
+      "bytes": 4031
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Data/Nat/ChineseRemainder.c": {
+      "sha256": "209300790f34278d8affae35f27890a7abb7daca95e34e92d9fa9a42da63ef95",
+      "bytes": 15414
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Data/Nat/ChineseRemainder.c.hash": {
+      "sha256": "f2da3ed1223c0c0250801ac29bf98a5df90979ea1bc256851c67170149c98335",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Data/Nat/ChineseRemainder.setup.json": {
+      "sha256": "ece5995cdba7ca9e4947942158dcb2a58b2e3999c2c5c750a0303056e0513536",
+      "bytes": 386693
+    }
+  },
+  "raw_log_sha256": "117f93441b9cb50f7c62b5c6a135e4a2e2baa12ae0b216e4e06f64c740bd267c",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Data/Nat/ChineseRemainder.c": {
+      "before_stat": [
+        1080555,
+        15414,
+        1796508828494875349,
+        33188
+      ],
+      "after_stat": [
+        470176,
+        15414,
+        1796510282758416166,
+        33188
+      ],
+      "sha256_after": "209300790f34278d8affae35f27890a7abb7daca95e34e92d9fa9a42da63ef95",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Data/Nat/ChineseRemainder.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470183,
+        16,
+        1796510282804064458,
+        33188
+      ],
+      "sha256_after": "f2da3ed1223c0c0250801ac29bf98a5df90979ea1bc256851c67170149c98335",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Data/Nat/ChineseRemainder.setup.json": {
+      "before_stat": [
+        1080548,
+        553,
+        1796508826908208623,
+        33188
+      ],
+      "after_stat": [
+        1080548,
+        386693,
+        1796510281637078138,
+        33188
+      ],
+      "sha256_after": "ece5995cdba7ca9e4947942158dcb2a58b2e3999c2c5c750a0303056e0513536",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ilean": {
+      "before_stat": [
+        1080554,
+        20229,
+        1796508828494108744,
+        33188
+      ],
+      "after_stat": [
+        470175,
+        20229,
+        1796510282757241246,
+        33188
+      ],
+      "sha256_after": "52a9fcce14f53097db6062edefd992f31fbc44fdfa3145c138a16da955b46b3e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470180,
+        16,
+        1796510282803429548,
+        33188
+      ],
+      "sha256_after": "79912ea21d4bb9bc853fce1505f5de896987b43c380a82d750e8931f9390bc3a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ir": {
+      "before_stat": [
+        1080553,
+        13672,
+        1796508828475484134,
+        33188
+      ],
+      "after_stat": [
+        470174,
+        13672,
+        1796510282739527873,
+        33188
+      ],
+      "sha256_after": "10a8418a4acafbbf86f120a0daac132f4668a37eed0c75f08655eb83c05c683d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470182,
+        16,
+        1796510282803998701,
+        33188
+      ],
+      "sha256_after": "1f7d0afd7a4e0b130d6ae22f3ebb3655665e97f024f96b3322c59444fdcb6cad",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ir.sig": {
+      "before_stat": [
+        1080552,
+        176,
+        1796508828475318148,
+        33188
+      ],
+      "after_stat": [
+        470173,
+        176,
+        1796510282739366554,
+        33188
+      ],
+      "sha256_after": "ff4155eb56f065682f403bb02b38c452a3be6601ad91c65ca7eefb6308a34286",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470181,
+        16,
+        1796510282803459923,
+        33188
+      ],
+      "sha256_after": "954b18041ba4534bf1347dc9d24479987a3d2685197214e172c966f99d9e78d3",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean": {
+      "before_stat": [
+        1080549,
+        369392,
+        1796508828468404422,
+        33188
+      ],
+      "after_stat": [
+        470170,
+        369392,
+        1796510282728514820,
+        33188
+      ],
+      "sha256_after": "3863cd7a9091fdeddf5a60f1eaaa2fb3ba637b9516d0cec2d180ba0c57f663ad",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470177,
+        16,
+        1796510282803096254,
+        33188
+      ],
+      "sha256_after": "5dd552865347b064e673fe133b2a33b617c7c4e954d0ed6a79de3ce182ed2c73",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean.private": {
+      "before_stat": [
+        1080551,
+        160920,
+        1796508828474340249,
+        33188
+      ],
+      "after_stat": [
+        470172,
+        160920,
+        1796510282738173507,
+        33188
+      ],
+      "sha256_after": "d086f6e90f777f5c007793f3e639c2360c2550926d36e5584e58513b3885e80d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470179,
+        16,
+        1796510282803353826,
+        33188
+      ],
+      "sha256_after": "c7e7096512ce238cb4120ba21a99cca4437cdc8ce203f23bbf71fe5cd1ee6f4a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean.server": {
+      "before_stat": [
+        1080550,
+        4464,
+        1796508828471521724,
+        33188
+      ],
+      "after_stat": [
+        470171,
+        4464,
+        1796510282734293511,
+        33188
+      ],
+      "sha256_after": "430f061be9be9e680553d958774f3ac188cf360f59c5fcefeb0885d956c9592a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470178,
+        16,
+        1796510282803210804,
+        33188
+      ],
+      "sha256_after": "a4bfe8026ff746bf0ec6cae1cd24bbc0ca7638e9e89e0d7007a093169ef1f268",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.trace": {
+      "before_stat": null,
+      "after_stat": [
+        470184,
+        4031,
+        1796510282804349681,
+        33188
+      ],
+      "sha256_after": "336e24f5594d5d02977dc6d84707566e53a7eabcc6bfc8fc5e6aad37a59307aa",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Data/Nat/ChineseRemainder.trace",
+    "sha256": "336e24f5594d5d02977dc6d84707566e53a7eabcc6bfc8fc5e6aad37a59307aa",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "ccce4ec6545aa536.ir.sig",
+      "r": "decbacd979197964.ir",
+      "o": [
+        "7b460f90128d1e48.olean",
+        "58ac5cfe0bff6e4a.olean.server",
+        "173d79ceb23b842a.olean.private"
+      ],
+      "m": true,
+      "i": "e2f667ab3f5c7916.ilean",
+      "c": "83c76707a339e5da.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 527417344,
+  "space_after_tmp": 2062991360,
+  "lock_elapsed_seconds": 3.4365820980019635,
+  "finished_utc": "2026-12-05T22:38:03.630329+00:00"
+}

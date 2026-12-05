@@ -1,0 +1,229 @@
+{
+  "module": "NormalPolar.ConstructionInverseSqrtAlgebra",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "c9814cce5e3d870fb2f06bdd534c84e2b4ea174ad8524626d5c4830ecfd2c4ce",
+  "source_git_blob": "d581a02187ab98e6320a32ba227f47c2c625e9bd",
+  "queued_utc": "2026-12-05T21:45:55.081935+00:00",
+  "locked_utc": "2026-12-05T21:46:49.816961+00:00",
+  "block_slot": 2,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "c9814cce5e3d870fb2f06bdd534c84e2b4ea174ad8524626d5c4830ecfd2c4ce",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 974147584,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2393374720,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "NormalPolar.ConstructionInverseSqrtAlgebra",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean",
+    "source_git_blob": "d581a02187ab98e6320a32ba227f47c2c625e9bd",
+    "source_sha256": "c9814cce5e3d870fb2f06bdd534c84e2b4ea174ad8524626d5c4830ecfd2c4ce",
+    "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "globalEmbedding/NormalPolar:extraDep",
+          [
+            [
+              "@globalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "NormalPolar.InverseSqrtSeries transitive imports (legacy)",
+              "b0ff211676ea5ef3"
+            ],
+            [
+              "NormalPolar.InverseSqrtSeries:importAllArts",
+              "eb1d59a3e25f08c9"
+            ],
+            [
+              "Mathlib.Analysis.Normed.Ring.InfiniteSum transitive imports (legacy)",
+              "2135669d601b95a1"
+            ],
+            [
+              "Mathlib.Analysis.Normed.Ring.InfiniteSum:importAllArts",
+              "10448f0cd362ae5f"
+            ],
+            [
+              "Mathlib.Analysis.SpecificLimits.Normed transitive imports (legacy)",
+              "8fd16751dbdda417"
+            ],
+            [
+              "Mathlib.Analysis.SpecificLimits.Normed:importAllArts",
+              "a22ce708f7491038"
+            ],
+            [
+              "Mathlib.Tactic transitive imports (legacy)",
+              "f6be714813e4ae35"
+            ],
+            [
+              "Mathlib.Tactic:importAllArts",
+              "fbe4a5176a9782d9"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean": "f002576bb83d6286",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: NormalPolar.ConstructionInverseSqrtAlgebra": "fe8d622fb66d7026",
+      "Package.id?: (some globalEmbedding)": "2c52ac3f4be1ecad",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean -o /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean -i /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.c --setup /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean",
+        "sha256": "cb49a88ffbd4819eba8207521d96e08fed5e336200e1c7c1874f7a507e3ff882",
+        "bytes": 173136
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean.hash",
+        "sha256": "1be65abf8ded44ec048fd0c6d062a1192754e91131612eb8c04f7e358892c554",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.ilean",
+        "sha256": "c940ec7ec96cdcc519cc9373cef049ab426678308436f1ef5bd563f5e35327f6",
+        "bytes": 12885
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.ilean.hash",
+        "sha256": "f45ce60cfe2c07ded9c8aa10b39cc40a7dade52d738835eaa96285b443b65a03",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.c",
+        "sha256": "47276d96b414a09510fa5ca02d46571db1b57dce3faf1b5173ac30fd39b321ec",
+        "bytes": 2239
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.c.hash",
+        "sha256": "325f43eb6e62954bf9de0aaaf6f58f016a641e3754bf1b033aca724ddf58b4e2",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.setup.json",
+        "sha256": "44e123b4a1d83e70cdda0fc32ebe3ed3a15f7b392014b7aef9ba570137417844",
+        "bytes": 2489877
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.trace",
+        "sha256": "a6e1968895b03f9d44c5c6c9f3dae15a7d901869b7b96011defc2166c9d1de52",
+        "bytes": 3492
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-009-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "c9814cce5e3d870fb2f06bdd534c84e2b4ea174ad8524626d5c4830ecfd2c4ce",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean.hash",
+      "sha256": "1be65abf8ded44ec048fd0c6d062a1192754e91131612eb8c04f7e358892c554",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.ilean",
+      "sha256": "c940ec7ec96cdcc519cc9373cef049ab426678308436f1ef5bd563f5e35327f6",
+      "bytes": 12885
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.ilean.hash",
+      "sha256": "f45ce60cfe2c07ded9c8aa10b39cc40a7dade52d738835eaa96285b443b65a03",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.c",
+      "sha256": "47276d96b414a09510fa5ca02d46571db1b57dce3faf1b5173ac30fd39b321ec",
+      "bytes": 2239
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.c.hash",
+      "sha256": "325f43eb6e62954bf9de0aaaf6f58f016a641e3754bf1b033aca724ddf58b4e2",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionInverseSqrtAlgebra.setup.json",
+      "sha256": "44e123b4a1d83e70cdda0fc32ebe3ed3a15f7b392014b7aef9ba570137417844",
+      "bytes": 2489877
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.trace",
+      "sha256": "a6e1968895b03f9d44c5c6c9f3dae15a7d901869b7b96011defc2166c9d1de52",
+      "bytes": 3492
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean",
+      "sha256": "cb49a88ffbd4819eba8207521d96e08fed5e336200e1c7c1874f7a507e3ff882",
+      "bytes": 173136
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 974143488,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2393374720,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:46:49.877330+00:00"
+}

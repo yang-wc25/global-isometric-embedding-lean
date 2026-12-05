@@ -1,0 +1,843 @@
+[
+  {
+    "module": "GlobalEmbedding.Paper.FreeFiniteProductManifold",
+    "receipt": "torus-import-dependencies-001-01.json",
+    "old_sha256": "91ce2f0496124768763544854d4d0b594880fb1119f9377fd4a1d8f116a848b3",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"globalEmbedding\",\n  \"options\": {},\n  \"isModule\": false,\n  \"dynlibs\": [],\n  \"name\": \"GlobalEmbedding.Paper.FreeFiniteProductManifold\",\n  \"importArts\": {}\n}\n",
+    "capture": "reconstructed_from_original_receipt"
+  },
+  {
+    "module": "CriticalEmbedding.Installation.FourierMeanDebit",
+    "receipt": "torus-import-dependencies-032-01.json",
+    "old_sha256": "a9b4cd758e5e79bb953779038808a0d1342b25ce7c98a3f3a722c610c597c119",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": false,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Installation.FourierMeanDebit\",\n  \"importArts\": {}\n}\n",
+    "capture": "reconstructed_from_original_receipt"
+  },
+  {
+    "module": "CriticalEmbedding.Installation.SlowDebit",
+    "receipt": "torus-import-dependencies-037-01.json",
+    "old_sha256": "ac447474732d4cd729960247297fca0e75920a5274d23feb1a25fbd20232be0c",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": false,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Installation.SlowDebit\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Installation.FourPartDebit",
+    "receipt": "torus-import-dependencies-038-01.json",
+    "old_sha256": "582c7c2d5f577f19bebb0de0aced10c32b86f394a151038e28d7cf4614d7b376",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": false,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Installation.FourPartDebit\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.TorsionCharacterDetection",
+    "receipt": "torus-import-dependencies-039-01.json",
+    "old_sha256": "c05159679ec49c6338d95203a5b41e84eb24ba3942483de61e81b1c03e0b16c1",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": false,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.TorsionCharacterDetection\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.TorusCharacterDetection",
+    "receipt": "torus-import-dependencies-040-01.json",
+    "old_sha256": "b1e4e2910391d764072482f185c6b10d93c48abb282294b05d5ebb1c10409edd",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": false,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.TorusCharacterDetection\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.TorusCharacterDetection",
+    "receipt": "torus-import-dependencies-040-02.json",
+    "old_sha256": "9f9d177c543c62200cf90a5c892e72cb93a74aa60a10ae068f599a5ea73ce5ac",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.TorusCharacterDetection\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Kernel.Composition.Lemmas",
+    "receipt": "torus-import-dependencies-041-02.json",
+    "old_sha256": "e4a51c6cc89fa4186fe0bdac823cf057f8118ff6fd5a1fd53471e24e74006518",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Kernel.Composition.Lemmas\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Kernel.MeasurableIntegral",
+    "receipt": "torus-import-dependencies-042-02.json",
+    "old_sha256": "50f46b689f67fe81495f49dd1f20dad88cd0d3c269fb57a32f513d81592c49f0",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Kernel.MeasurableIntegral\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Kernel.Composition.IntegralCompProd",
+    "receipt": "torus-import-dependencies-043-02.json",
+    "old_sha256": "468d68f99816d3cee205e0b9e187a873d23ae4ea043630954e3deb2d25c64d01",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Kernel.Composition.IntegralCompProd\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal",
+    "receipt": "torus-import-dependencies-044-02.json",
+    "old_sha256": "ceb277c2f9e2d2c5f3e90aa4adbc71b090e2db50f11c5574b7109e2697051058",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Kernel.Disintegration.Basic",
+    "receipt": "torus-import-dependencies-045-02.json",
+    "old_sha256": "aab88f1fa8f539b5fb028f35b2ea87b8a20f921a661985f56abadaf238c79382",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Kernel.Disintegration.Basic\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp",
+    "receipt": "torus-import-dependencies-046-03.json",
+    "old_sha256": "26e48c09cb7fd0a01738fad9b80e13dc11582de3b003404bec5b039268a584e3",
+    "stable_private_copy": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.setup.json",
+    "capture": "compiler_input_file",
+    "bytes": 1410939
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.AEEqOfIntegral",
+    "receipt": "torus-import-dependencies-047-03.json",
+    "old_sha256": "e2bf42fa09e794a4f26e7b8d06f064a887e4df3b3212b96c508980efc653ba26",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.AEEqOfIntegral\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Kernel.Disintegration.MeasurableStieltjes",
+    "receipt": "torus-import-dependencies-048-03.json",
+    "old_sha256": "683177796404df3216d813e9b97f9f20e3e43775d7861fd41cf28f1dc759c565",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Kernel.Disintegration.MeasurableStieltjes\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Kernel.Disintegration.CDFToKernel",
+    "receipt": "torus-import-dependencies-049-03.json",
+    "old_sha256": "47bf607499d399990922b6d8a10b2706c94e7899bcf760d66bf22fa86ac60e9d",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Kernel.Disintegration.CDFToKernel\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Kernel.Disintegration.CondCDF",
+    "receipt": "torus-import-dependencies-050-03.json",
+    "old_sha256": "0e3e71cbb55504add90d4c870bb8d7f5499353f479a4d2a01925f6dd05ae61bd",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Kernel.Disintegration.CondCDF\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.LpSeminorm.Trim",
+    "receipt": "torus-import-dependencies-051-03.json",
+    "old_sha256": "f03d5be11f50d4df8c87cb622ee9e155c5b4c51505a38a890fedd92c9789300c",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.LpSeminorm.Trim\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.AEMeasurable",
+    "receipt": "torus-import-dependencies-052-03.json",
+    "old_sha256": "866c80d1f99b93eeee783a36ccf0721fe7ee0ecb988bd87737b0e694e5fee495",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.ConditionalExpectation.AEMeasurable\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.Unique",
+    "receipt": "torus-import-dependencies-053-03.json",
+    "old_sha256": "80448f02ca48d11af64812925425082a833f03a033180e8aa477869664d76ca4",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.ConditionalExpectation.Unique\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL2",
+    "receipt": "torus-import-dependencies-054-03.json",
+    "old_sha256": "f0525cbe5233265f4f362dbe0f493c98faf44d9c532b8fbff82f29dda309639d",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL2\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.LpSpace.CompleteOfCompleteLp",
+    "receipt": "torus-import-dependencies-055-03.json",
+    "old_sha256": "5229b18aa78be1058b2a20aae3e6b8f387f51efd4c26c1abe9a3fceee2400e27",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.LpSpace.CompleteOfCompleteLp\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1",
+    "receipt": "torus-import-dependencies-056-03.json",
+    "old_sha256": "90d06eeb27d2b99988ecd96dd6866454e06e00b0b3cd3684cbf0ef62f9fdfefe",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum",
+    "receipt": "torus-import-dependencies-057-03.json",
+    "old_sha256": "8168df0ee486dee68ed50771b853f9bf26dd60938a698b5e91ea0ea7a0cc69f6",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic",
+    "receipt": "torus-import-dependencies-058-03.json",
+    "old_sha256": "6b53b25abee3ce7faeedbece88a246e93bdd806318df6dd0e72a292a0ad52594",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator",
+    "receipt": "torus-import-dependencies-059-03.json",
+    "old_sha256": "fa77cb8a5f78626cc4cc14e4b590e06a967b18ca03894ec812ef28536d31c800",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut",
+    "receipt": "torus-import-dependencies-060-03.json",
+    "old_sha256": "ff3005b9d028cb9540747c1453bc2e35aa7f05c5f7290187862c7dcdec6677cd",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.UniformIntegrable",
+    "receipt": "torus-import-dependencies-061-03.json",
+    "old_sha256": "d1cd8c96c7d44f74deaf096ac32913866440c29b5a9e24c69db08fb49abcb5a4",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.UniformIntegrable\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Defs",
+    "receipt": "torus-import-dependencies-062-03.json",
+    "old_sha256": "67596d585510347f3837b39470bd2c568a65fdf2bc8fc65c5d183d08b9095964",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.VectorMeasure.Defs\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Basic",
+    "receipt": "torus-import-dependencies-063-03.json",
+    "old_sha256": "ad3092df30f79074c29e02d7c9b349d190bbb4501ab47e4bdd5141408eecfb59",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.VectorMeasure.Basic\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Operations",
+    "receipt": "torus-import-dependencies-064-03.json",
+    "old_sha256": "603724ca2672ea771ed793b6aac3a995aa046a67d58c2f0de01a90449da2bc69",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.VectorMeasure.Operations\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Relations",
+    "receipt": "torus-import-dependencies-065-03.json",
+    "old_sha256": "463692089d8538d3dffb9b7cc9d45c422e08586e07678ff7999b9414391629cc",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.VectorMeasure.Relations\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Measure.Complex",
+    "receipt": "torus-import-dependencies-066-03.json",
+    "old_sha256": "10debfde78b60c663a256e43283793f9e8cc745c36d8c4adebd8c0fd3bcb9e1f",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Measure.Complex\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Order",
+    "receipt": "torus-import-dependencies-067-03.json",
+    "old_sha256": "433a90955d6eb0e621025a996166754eb3260218754270f636ae0caaba2f4786",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.VectorMeasure.Order\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn",
+    "receipt": "torus-import-dependencies-068-03.json",
+    "old_sha256": "90fc00982b2b6f28c96f8b481ccbc83c45a52b02c4665117f33486b256242174",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan",
+    "receipt": "torus-import-dependencies-069-03.json",
+    "old_sha256": "63385e30c4afddd53ee9d3032cb12e826a4bdda0637926ad4ed5d06f3278009e",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.WithDensity",
+    "receipt": "torus-import-dependencies-070-03.json",
+    "old_sha256": "3de5e75cc8617be6a1b20951fbd6bd3fd95fe8cf3e06866120114f65d1b83787",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.VectorMeasure.WithDensity\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Lebesgue",
+    "receipt": "torus-import-dependencies-071-03.json",
+    "old_sha256": "ebb800c6e105b2cf3348b988c394d9fe8b5205520f2129ffe250fd117a775e0c",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.VectorMeasure.Decomposition.Lebesgue\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym",
+    "receipt": "torus-import-dependencies-072-03.json",
+    "old_sha256": "60b7d0072d2ed7b59d09363bbb619d17dc528cc7d7cd0fd144a49c3a91f7b3de",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Topology.Semicontinuity.Lindelof",
+    "receipt": "torus-import-dependencies-073-03.json",
+    "old_sha256": "7a1432a34ad0285d369f7c7b857a36619beaf815645de8525f842f5c3de60214",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Topology.Semicontinuity.Lindelof\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Analysis.Convex.Approximation",
+    "receipt": "torus-import-dependencies-074-03.json",
+    "old_sha256": "a0ea04666fe843b5a77f98936b74e06be744c8d197f51eabffd5f72d249c5f09",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Analysis.Convex.Approximation\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Analysis.Normed.Affine.Convex",
+    "receipt": "torus-import-dependencies-075-03.json",
+    "old_sha256": "95b1061341ef43f12da4ad374880a9ef23c6f778b140bebe4d2c16da252577bc",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Analysis.Normed.Affine.Convex\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Analysis.Convex.Continuous",
+    "receipt": "torus-import-dependencies-076-03.json",
+    "old_sha256": "7822692646ae754a85d53694f471b8e7d5fdf4a410ae7e10066608a33d092f63",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Analysis.Convex.Continuous\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen",
+    "receipt": "torus-import-dependencies-077-03.json",
+    "old_sha256": "3385d931d47cd941838c6b9fab87c3097938323e025128e622ad74652ea96d3d",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm",
+    "receipt": "torus-import-dependencies-078-03.json",
+    "old_sha256": "bd46410d50c79e90ee99b184bf775393562ee057ce6562f9f83e5a87a1fcf01c",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.Real",
+    "receipt": "torus-import-dependencies-079-03.json",
+    "old_sha256": "8fd090b104b56a0900ef18aea85febf472351e87b4c26c287154f1e2c73db162",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Function.ConditionalExpectation.Real\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Order.Restriction",
+    "receipt": "torus-import-dependencies-080-03.json",
+    "old_sha256": "0e4a20a0adc834fd6c6a43d40fe2e7850630048a10edfbfc560c2b4bccb92d5d",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Order.Restriction\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.MeasurableSpace.PreorderRestrict",
+    "receipt": "torus-import-dependencies-081-03.json",
+    "old_sha256": "05d53bacb66da2f122f1dbe557734314d05d90a104aaf2d31e0b68a64a333984",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.MeasurableSpace.PreorderRestrict\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Process.Filtration",
+    "receipt": "torus-import-dependencies-082-03.json",
+    "old_sha256": "0adcd465fe23b6191b99464c2de9a9a216ae85b7ef5822ffff1dc56e51848387",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Process.Filtration\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Process.Adapted",
+    "receipt": "torus-import-dependencies-083-03.json",
+    "old_sha256": "be93a803f5d82f5978f15f887f19bd2c47494d5856135ac08bc132c9534cf96a",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Process.Adapted\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Process.Predictable",
+    "receipt": "torus-import-dependencies-084-03.json",
+    "old_sha256": "97462e97d4b77b4ca098c5c3477d9eff5f135d98ce9bd19c8c29fe67b3a1cd5b",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Process.Predictable\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Topology.Order.WithTop",
+    "receipt": "torus-import-dependencies-085-03.json",
+    "old_sha256": "d5fd2a86cfc1a08f196b407aa5a8ce0a18dd2062c820bd71c6d4b508c8238136",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Topology.Order.WithTop\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop",
+    "receipt": "torus-import-dependencies-086-03.json",
+    "old_sha256": "3cf1f1ed3d2c00cacbd453bfd02c3291e0e627d4933e972fff73a6ae9316a472",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Process.Stopping",
+    "receipt": "torus-import-dependencies-087-03.json",
+    "old_sha256": "ed223a515f203e504bd7d30a461e08ba79a9e78f6bca7d4267bd5faea659f4bb",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Process.Stopping\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Martingale.Basic",
+    "receipt": "torus-import-dependencies-088-03.json",
+    "old_sha256": "2e1c03481e9b0f9411f363220214a006b1d4c46d9349c501d155d67ba7781ddf",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Martingale.Basic\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Notation",
+    "receipt": "torus-import-dependencies-089-03.json",
+    "old_sha256": "71475410ef55a5a0dc3b6479ddc1f800cacf0b3827511c78bbf3f617991feb45",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Notation\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Process.HittingTime",
+    "receipt": "torus-import-dependencies-090-03.json",
+    "old_sha256": "c6eb40afe63f6c76d4cc9fe9e236a1b16453c07b96a23a85ae10a63bc9ebd923",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Process.HittingTime\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Martingale.Upcrossing",
+    "receipt": "torus-import-dependencies-091-03.json",
+    "old_sha256": "4e4a11bbf9199a652e008e9f08c7dc0cc8c5b0ea79dd9a25a68053ce2e23254c",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Martingale.Upcrossing\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Process.Indistinguishable",
+    "receipt": "torus-import-dependencies-092-03.json",
+    "old_sha256": "0e285518eeab6a6dbebad32d38b9c9310d3ec020037a84272d7f45e2e7e3c43b",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Process.Indistinguishable\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Process.LimitProcess",
+    "receipt": "torus-import-dependencies-093-03.json",
+    "old_sha256": "1aaacffed85aab3eed003831d65ad0b5b9edbaf43177649f25a9b77cddb781c4",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Process.LimitProcess\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Martingale.Convergence",
+    "receipt": "torus-import-dependencies-094-03.json",
+    "old_sha256": "8cf559982b828adbe4d84ed79b492d6ff264625e47bb326f651ce09d7d004738",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Martingale.Convergence\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Process.PartitionFiltration",
+    "receipt": "torus-import-dependencies-095-03.json",
+    "old_sha256": "b29dc1439c6fc7d2ba083c27964ae024a0baa0bbf190e6e7a6da7f2fc08950e3",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Process.PartitionFiltration\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Kernel.Disintegration.Density",
+    "receipt": "torus-import-dependencies-096-03.json",
+    "old_sha256": "d92204af172bf26c3b808405990a9514fb0ae068f38f997e8ea1f1e0fe8a767b",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Kernel.Disintegration.Density\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Kernel.Disintegration.StandardBorel",
+    "receipt": "torus-import-dependencies-097-03.json",
+    "old_sha256": "cc8d6e9706d65bd15bc270f1fbd65bff7fde62d78c9c84f710a840806baa2bba",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Kernel.Disintegration.StandardBorel\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Kernel.Disintegration.Integral",
+    "receipt": "torus-import-dependencies-098-03.json",
+    "old_sha256": "a00a5935981f22d21480cafed0b637382c5edce11a500c89238be5272bab5360",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Kernel.Disintegration.Integral\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Kernel.Disintegration.Unique",
+    "receipt": "torus-import-dependencies-099-03.json",
+    "old_sha256": "3f48d6d243cd2cc20bd4931577cb3d1141824f2993240367814533720675e7c1",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Kernel.Disintegration.Unique\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Kernel.CondDistrib",
+    "receipt": "torus-import-dependencies-100-03.json",
+    "old_sha256": "dcc104ea82263d9acd6d5fdfde1a288a4e315be4640391c8f31f61e6a0d97f1a",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Kernel.CondDistrib\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Kernel.Condexp",
+    "receipt": "torus-import-dependencies-101-03.json",
+    "old_sha256": "4e6ff84a75dcc87dcf51a07996e9f83f7208a29fecdca7b7bb640d00d3f023dd",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Kernel.Condexp\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Measure.Tilted",
+    "receipt": "torus-import-dependencies-102-03.json",
+    "old_sha256": "dd9b73a362c7e2144c300c1df3e33b6a2689cbd1002afdb332048d6281f98c1e",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Measure.Tilted\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar",
+    "receipt": "torus-import-dependencies-103-03.json",
+    "old_sha256": "88ed5a22a0ee189589609c71e257ed0208344d0e49687f01c38f93d35cce7d79",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Analysis.Fourier.Notation",
+    "receipt": "torus-import-dependencies-104-03.json",
+    "old_sha256": "a60a17f07163f7c3cf7bdeeff2f9ae36c778f54ef53742e7fe079990670b7436",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Analysis.Fourier.Notation\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Analysis.Fourier.FourierTransform",
+    "receipt": "torus-import-dependencies-105-03.json",
+    "old_sha256": "c7cb59a163f0e72f810a82d2b439ac05e6fb243b8e28474992e99c8fd93a9353",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Analysis.Fourier.FourierTransform\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Group.IntegralConvolution",
+    "receipt": "torus-import-dependencies-106-03.json",
+    "old_sha256": "d1ca6e267504df7a7c551700259704f88f503e5d6f9a6d2acb85d5962bb1c8ff",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Group.IntegralConvolution\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Analysis.SpecificLimits.RCLike",
+    "receipt": "torus-import-dependencies-107-03.json",
+    "old_sha256": "1e160a0405d67971031602f7670417324cc52f72a94a1a0ae286dbb0d7b4d451",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Analysis.SpecificLimits.RCLike\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+    "receipt": "torus-import-dependencies-108-03.json",
+    "old_sha256": "d705426b1c14e59f166a56f0299b7635352e95a8f9a054899c148623187d086b",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Analysis.SpecialFunctions.Complex.LogBounds\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Analysis.SpecialFunctions.MulExpNegMulSq",
+    "receipt": "torus-import-dependencies-109-03.json",
+    "old_sha256": "5e8241261dc12964487a911c3bcd7e0bd1d12e3a3050b4cc0b9849d943731236",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Analysis.SpecialFunctions.MulExpNegMulSq\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Measure.RegularityCompacts",
+    "receipt": "torus-import-dependencies-110-03.json",
+    "old_sha256": "569b82bbb390128821f8e75f46de38e16fa5e9d02f55cc8a5324db5e3fe976aa",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Measure.RegularityCompacts\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Algebra.Order.Group.DenselyOrdered",
+    "receipt": "torus-import-dependencies-111-03.json",
+    "old_sha256": "e5df8906e2c6ba7ced2e74c311c7933297a519e4f57d13944ebe2c3e9e16b4ad",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Algebra.Order.Group.DenselyOrdered\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.Order.LiminfLimsup",
+    "receipt": "torus-import-dependencies-112-03.json",
+    "old_sha256": "33e77618145f7168d7d28aba82c237b8497e24c4b902fabb33fae54a720e8a04",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Topology.Algebra.Order.LiminfLimsup\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Integral.BoundedContinuousFunction",
+    "receipt": "torus-import-dependencies-113-03.json",
+    "old_sha256": "6c87eb1ff05393d7d159d4d10fc4e4932a01e84becdbaafef357cfb6b4aa2ce6",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Integral.BoundedContinuousFunction\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Analysis.SpecialFunctions.MulExpNegMulSqIntegral",
+    "receipt": "torus-import-dependencies-114-03.json",
+    "old_sha256": "90a45629bdbc8100530e890d51960f90ae21395371ed95a05043a51abe3e3b5c",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Analysis.SpecialFunctions.MulExpNegMulSqIntegral\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Measure.HasOuterApproxClosed",
+    "receipt": "torus-import-dependencies-115-03.json",
+    "old_sha256": "9801615228f4887011d9b9297104d117ea38a4e33b232d9adf5c96e016762584",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Measure.HasOuterApproxClosed\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Analysis.RCLike.BoundedContinuous",
+    "receipt": "torus-import-dependencies-116-03.json",
+    "old_sha256": "cbd24ffb7607a37889ce65834233b2beba70124c71763358b71f5b355d88c742",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Analysis.RCLike.BoundedContinuous\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Measure.FiniteMeasureExt",
+    "receipt": "torus-import-dependencies-117-03.json",
+    "old_sha256": "76ea04ba888f8e7e7633092204eb1f84d9141ae93cd5bad568139258559d70f4",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Measure.FiniteMeasureExt\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic",
+    "receipt": "torus-import-dependencies-118-03.json",
+    "old_sha256": "c477968d382f6e624ab1a3ab6949f72bfade200bfef0d9797814908d3bd99b2c",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Independence.Integrable",
+    "receipt": "torus-import-dependencies-119-03.json",
+    "old_sha256": "13f53c9fdc27ab3963379ee2faa0a025b27ab70651ea370d68abd251c5e80cc6",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Independence.Integrable\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Independence.Integration",
+    "receipt": "torus-import-dependencies-120-03.json",
+    "old_sha256": "3fc9800539af759265825827230aa1491f0f20e2f4a358f24776f1bf1ede4f02",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Independence.Integration\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Moments.Covariance",
+    "receipt": "torus-import-dependencies-121-03.json",
+    "old_sha256": "6c542c03d11b3ed174500073cdd27538ed174949daf14d0b4ea4c395bee95ce0",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Moments.Covariance\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Moments.Variance",
+    "receipt": "torus-import-dependencies-122-03.json",
+    "old_sha256": "92a53c47dc3aa8e3458a97e8c245e9181e632d29da75f9555283d15de04ce7e0",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Moments.Variance\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.HasLaw",
+    "receipt": "torus-import-dependencies-123-03.json",
+    "old_sha256": "820e22be520253fd9e27d627a535da13c3ab42b3e39a951850a4fdae4660c4c1",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.HasLaw\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.IdentDistrib",
+    "receipt": "torus-import-dependencies-124-03.json",
+    "old_sha256": "a72d4532ab5bf7aa78e8c34837550a48a5cf97af0f48708385040dc08638db0c",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.IdentDistrib\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Moments.Basic",
+    "receipt": "torus-import-dependencies-125-03.json",
+    "old_sha256": "14f9adbe16a3b19b3b4be1223307aa52e02275c00960d8986c73737d05cf78d8",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Moments.Basic\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Moments.IntegrableExpMul",
+    "receipt": "torus-import-dependencies-126-03.json",
+    "old_sha256": "ead37d02caf4cd925bf1a7693b270b888144664e11b1df75d3a36b294d84bdd1",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Moments.IntegrableExpMul\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Moments.ComplexMGF",
+    "receipt": "torus-import-dependencies-127-03.json",
+    "old_sha256": "996975fa76ce8041628449637eb68d0c1ee7fab338c64698668fa40bf708fe0a",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Moments.ComplexMGF\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Moments.MGFAnalytic",
+    "receipt": "torus-import-dependencies-128-03.json",
+    "old_sha256": "d902a8dfc04f1c30005ee82ad135a8b6b006651221448f6119c996a83e98d047",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Moments.MGFAnalytic\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Moments.Tilted",
+    "receipt": "torus-import-dependencies-129-03.json",
+    "old_sha256": "f0b390071c796f790b53c905179447a2d04ce1a65f381cb2bb082d97c5696846",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Moments.Tilted\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Probability.Moments.SubGaussian",
+    "receipt": "torus-import-dependencies-130-03.json",
+    "old_sha256": "8414801f9a59a76769895304a2469675beee3bdc74305d9e632acf1001c5225d",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Probability.Moments.SubGaussian\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.DetectorConcentration",
+    "receipt": "torus-import-dependencies-131-03.json",
+    "old_sha256": "47821971a9a3dbeddec427803e5a5832b007103683a08280aa0e73133c111442",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.DetectorConcentration\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.FiniteFieldDetection",
+    "receipt": "torus-import-dependencies-132-03.json",
+    "old_sha256": "76cb6210b90a04ff2976e7350f6454a3355241a70a7785c00850aca5af4e4da8",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.FiniteFieldDetection\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.SmallPrimeBudget",
+    "receipt": "torus-import-dependencies-133-03.json",
+    "old_sha256": "8aed10c85dc7fefea3776f818a0de8568c3b72fbb12a98d2fdd4c8cbb953a4a2",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.SmallPrimeBudget\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.SmallPrimeDetection",
+    "receipt": "torus-import-dependencies-134-03.json",
+    "old_sha256": "53a5ec39926dfa3fc4d1583078033005d5a12b25729f6b6e0429149926ae6b10",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.SmallPrimeDetection\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.LargePrimeDetection",
+    "receipt": "torus-import-dependencies-135-03.json",
+    "old_sha256": "a4467df7c95e6d5f29c7680cf127ba986599f8e51d6d2d27e0d3c7a08426d209",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.LargePrimeDetection\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.ResidueLattice",
+    "receipt": "torus-import-dependencies-136-03.json",
+    "old_sha256": "3ea9701d2418d7ed9aae64a9f672fd8d4d7ca7b545f13bc8a945bbe3f4a4b911",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.ResidueLattice\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Data.Nat.ChineseRemainder",
+    "receipt": "torus-import-dependencies-137-03.json",
+    "old_sha256": "e2097c9b0bdf35969fb328eccbfb1967e1c15345503640f678f256f2a3168dea",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Data.Nat.ChineseRemainder\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.FiniteResidueCRT",
+    "receipt": "torus-import-dependencies-138-03.json",
+    "old_sha256": "bafc8f886f4bde7efa82bd935ce57c1123ddac235d4a32afda04cb39be387ff2",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.FiniteResidueCRT\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.FullSparkDensity",
+    "receipt": "torus-import-dependencies-139-03.json",
+    "old_sha256": "c096ac0e8185240f8db64540008fc967baa86360c586efcaf5b343199bd87856",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.FullSparkDensity\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.PrimeResidueFullSpark",
+    "receipt": "torus-import-dependencies-140-03.json",
+    "old_sha256": "59263e0c9db7c3d2e2c4315b0ba8543cd631f038d459d987f94a9993a3a53a9e",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.PrimeResidueFullSpark\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.PrimeMinorDetection",
+    "receipt": "torus-import-dependencies-141-03.json",
+    "old_sha256": "f0fe0cb2ea203fbf45a769fd3ace5cf2dca2a70554dfdde9fd1e736846ea9b4f",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.PrimeMinorDetection\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.PrimeDetectionTransfer",
+    "receipt": "torus-import-dependencies-142-03.json",
+    "old_sha256": "22ddb34db6ed0a6516d8ea84c624cecf725211e569f56ea021e1769b8b059159",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.PrimeDetectionTransfer\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.TwoBatchIntegerElection",
+    "receipt": "torus-import-dependencies-143-03.json",
+    "old_sha256": "85450822aa0d936616c444d60d2478f1b709dbd030fa988fd423828dd42a7262",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.TwoBatchIntegerElection\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.TangentCharacterDetection",
+    "receipt": "torus-import-dependencies-144-03.json",
+    "old_sha256": "d52b6f3c89b167b626f51e4c60e0dc48b1e3af313dae8f8c0094af5c61b4fcd8",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.TangentCharacterDetection\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Coefficients.Continuation.PhysicalCharacterReadings",
+    "receipt": "torus-import-dependencies-145-03.json",
+    "old_sha256": "8519bcb5ba61e0f824468606ffc20f91b5aa89e92b23d120fa58d1cd22fa9f8a",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Coefficients.Continuation.PhysicalCharacterReadings\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Installation.FourPartMean",
+    "receipt": "torus-import-dependencies-146-03.json",
+    "old_sha256": "cd4e745e0ad5e5dd89c5af68fa5335b309c28a6c575eb357f80ca20ef967a0ab",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": false,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Installation.FourPartMean\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "CriticalEmbedding.Installation.TerminalHaar",
+    "receipt": "torus-import-dependencies-147-03.json",
+    "old_sha256": "bd85a9df7bd2b2a8d4e9fd9bd241cb3e2096972b5d5cc5ed558cafc1bd987d84",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"criticalEmbedding\",\n  \"options\": {},\n  \"isModule\": false,\n  \"dynlibs\": [],\n  \"name\": \"CriticalEmbedding.Installation.TerminalHaar\",\n  \"importArts\": {}\n}\n",
+    "capture": "compiler_input_file"
+  },
+  {
+    "module": "Mathlib.Topology.Covering.Basic",
+    "receipt": "mathlib-angle-dependencies-module-01-01.json",
+    "old_sha256": "e2aa83ca67c7f0af2b5390297354f4a9cefde590b2c57008ca42a61c142b477e",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Topology.Covering.Basic\",\n  \"importArts\": {}\n}\n",
+    "capture": "reconstructed_from_original_receipt"
+  },
+  {
+    "module": "Mathlib.Topology.Covering.Quotient",
+    "receipt": "mathlib-angle-dependencies-module-02-01.json",
+    "old_sha256": "710312e22adc1cd2fe1c27280d450a8e5bd14e667bfecb1020c0b91cb71b4418",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Topology.Covering.Quotient\",\n  \"importArts\": {}\n}\n",
+    "capture": "reconstructed_from_original_receipt"
+  },
+  {
+    "module": "Mathlib.Topology.Covering.AddCircle",
+    "receipt": "mathlib-angle-dependencies-module-03-01.json",
+    "old_sha256": "38f8919410e70913d82e586031946e5b566f40e93c2758ccf8e38a0606690d32",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Topology.Covering.AddCircle\",\n  \"importArts\": {}\n}\n",
+    "capture": "reconstructed_from_original_receipt"
+  },
+  {
+    "module": "Mathlib.Analysis.SpecialFunctions.Complex.Circle",
+    "receipt": "mathlib-angle-dependencies-module-04-01.json",
+    "old_sha256": "50c25818582ebfb62c10eff7c0640a9a5fc94fd71c611032c5d73864d01718e8",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Analysis.SpecialFunctions.Complex.Circle\",\n  \"importArts\": {}\n}\n",
+    "capture": "reconstructed_from_original_receipt"
+  },
+  {
+    "module": "Mathlib.Analysis.Normed.Module.Ball.Action",
+    "receipt": "mathlib-angle-dependencies-module-05-01.json",
+    "old_sha256": "37d102aac4369cb86c55cc13f0b4ead4a30fe9fb34d9ae4909b427b4bd5362b6",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Analysis.Normed.Module.Ball.Action\",\n  \"importArts\": {}\n}\n",
+    "capture": "reconstructed_from_original_receipt"
+  },
+  {
+    "module": "Mathlib.Geometry.Manifold.Instances.Sphere",
+    "receipt": "mathlib-angle-dependencies-module-06-01.json",
+    "old_sha256": "2c71d1c6bf4e328f3e68c290b274d97f6457704c6c5c0e5012559fe643cdc9f6",
+    "original_bytes_utf8": "{\n  \"plugins\": [],\n  \"package\": \"mathlib\",\n  \"options\": {\n    \"weak.linter.unreachableTactic\": false,\n    \"weak.linter.unnecessarySeqFocus\": false,\n    \"weak.linter.style.longFile\": 1500,\n    \"weak.linter.style.header\": true,\n    \"weak.linter.mathlibStandardSet\": true,\n    \"weak.linter.checkInitImports\": true,\n    \"weak.linter.allScriptsDocumented\": true,\n    \"pp.unicode.fun\": true,\n    \"maxSynthPendingDepth\": 3,\n    \"autoImplicit\": false\n  },\n  \"isModule\": true,\n  \"dynlibs\": [],\n  \"name\": \"Mathlib.Geometry.Manifold.Instances.Sphere\",\n  \"importArts\": {}\n}\n",
+    "capture": "reconstructed_from_original_receipt"
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "module": "CriticalEmbedding.Coefficients.Continuation.FiniteResidueCRT",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "8b7eacb98c3062b2ce8ff12c923425d6af6778e747933b8fd00c3cf9a7f566a1",
+  "source_git_blob": "606636ca5ac8d486bb471c13d1f050353f72f93f",
+  "queued_utc": "2026-12-05T22:13:45.093404+00:00",
+  "locked_utc": "2026-12-05T22:13:45.093411+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "8b7eacb98c3062b2ce8ff12c923425d6af6778e747933b8fd00c3cf9a7f566a1",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 610631680,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2293280768,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/PulsePrimitive.setup.json",
+    "sha256": "835197c1893757f1c96a22a035b60a78bcbd1684d9bba2ae762f04f855566d56"
+  },
+  "staged_setup": {
+    "path": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.setup.json",
+    "sha256": "bafc8f886f4bde7efa82bd935ce57c1123ddac235d4a32afda04cb39be387ff2",
+    "contents": {
+      "plugins": [],
+      "package": "criticalEmbedding",
+      "options": {},
+      "isModule": true,
+      "dynlibs": [],
+      "name": "CriticalEmbedding.Coefficients.Continuation.FiniteResidueCRT",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean",
+    "-o",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.olean",
+    "-i",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.ilean",
+    "-c",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.c",
+    "--setup",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 1.3578546109929448,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-138-03.log",
+  "raw_log_sha256": "4a63a30e48d54f11cb067de00abdad22d481f3fada61d9a76d8f0cfeb9392e02",
+  "source_after": "8b7eacb98c3062b2ce8ff12c923425d6af6778e747933b8fd00c3cf9a7f566a1",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.ilean": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.ilean",
+      "sha256": "17136cce0c7beb81e98377ce77cfa703f03b4342bd572a966e4506cfd0c10eb2",
+      "bytes": 13768
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.c": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.c",
+      "sha256": "852088d1c73d9e5855d4f2a49c1f079102bab3a8666c95932a1784b0b57db3d3",
+      "bytes": 4748
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.setup.json": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.setup.json",
+      "sha256": "bafc8f886f4bde7efa82bd935ce57c1123ddac235d4a32afda04cb39be387ff2",
+      "bytes": 202
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.olean.private": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.olean.private",
+      "sha256": "7f2c3b91f4a9b686a389c1cb9935de5ab8c4c6a696c5ba5bca47a1f9c2e0906b",
+      "bytes": 85216
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.olean.server": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.olean.server",
+      "sha256": "be2f7d42fce284abf570169e41c4391987f9e978b3fe8cd6aa1e0d2c3302aa8b",
+      "bytes": 2528
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.ir": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.ir",
+      "sha256": "032aaa81b9ce85247b509df1573557549f69a59146995e4ff1fe395c1c3cb23e",
+      "bytes": 2264
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.ir.sig": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.ir.sig",
+      "sha256": "2ec2b6fa6a937cd8eab1776305cc2b72fc49361c669f26d449d4de018b2c3618",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.olean": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.olean",
+      "sha256": "a4366ea9d31b3b2d3b41bc2e0ed02725c5bf6f84989ac114833334d807eadb67",
+      "bytes": 28944
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 610627584,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2293121024,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T22:13:49.930433+00:00"
+}

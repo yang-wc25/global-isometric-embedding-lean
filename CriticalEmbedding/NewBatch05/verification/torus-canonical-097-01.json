@@ -1,0 +1,388 @@
+{
+  "plan_seq": 97,
+  "module": "CriticalEmbedding.Coefficients.Continuation.DetectorConcentration",
+  "package": "CriticalEmbedding",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean",
+  "source_pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "source_sha256_pinned": "dc8a5092f8f47644b1e870dd12d54c49aff6fa3bee9ffe81d252dfb2d717de11",
+  "queued_utc": "2026-12-05T22:37:10.179005+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:37:10.179042+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "dc8a5092f8f47644b1e870dd12d54c49aff6fa3bee9ffe81d252dfb2d717de11",
+  "space_before_workspace": 359006208,
+  "space_before_tmp": 2081566720,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ilean": {
+      "sha256": "077301c8b7069830c8c78bfb30be74a2728687ee26cef1c282347bdd7f49797a",
+      "bytes": 10108
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir": {
+      "sha256": "811440c7ea978b12b8ad781c0a2b4a6701f08f65d5f1a11d533f3905458df228",
+      "bytes": 1592
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir.sig": {
+      "sha256": "59dc0b6de232c8b695d0f999b10208681c4937ff41c3aeb4725514eaf41f76bf",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean": {
+      "sha256": "d31e786db7d04fe27e619c8b8ccc554f8380aa9c127a502294fc63cf8f92694a",
+      "bytes": 27224
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.private": {
+      "sha256": "d78a77661b703fd6304674cad0ad402b074fe503ae66f02463a6c37f7271f170",
+      "bytes": 170240
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.server": {
+      "sha256": "09ecea35c38937bc2a3079d6459262dce53b30834043aa3e218f3ba1bf0acece",
+      "bytes": 2184
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.c": {
+      "sha256": "b7ba3969e0129e457488cd1fb1c2fdf28206ba78eb9d4feebe86d602e8a68ff2",
+      "bytes": 3223
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.setup.json": {
+      "sha256": "47821971a9a3dbeddec427803e5a5832b007103683a08280aa0e73133c111442",
+      "bytes": 207
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+CriticalEmbedding.Coefficients.Continuation.DetectorConcentration:leanArts"
+  ],
+  "global_files_before": 64072,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 4.0087127840088215,
+  "source_sha256_after": "dc8a5092f8f47644b1e870dd12d54c49aff6fa3bee9ffe81d252dfb2d717de11",
+  "global_files_after": 64080,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ilean": {
+      "sha256": "077301c8b7069830c8c78bfb30be74a2728687ee26cef1c282347bdd7f49797a",
+      "bytes": 10108
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ilean.hash": {
+      "sha256": "432a0b9052c7044b22678226aaca529a9e4c87e2a5b8f40d242d0a50ba6fa6d1",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir": {
+      "sha256": "811440c7ea978b12b8ad781c0a2b4a6701f08f65d5f1a11d533f3905458df228",
+      "bytes": 1592
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir.hash": {
+      "sha256": "7793719e9ba7d842cd19e4d7e402f24366753460d36c7917de0f9481ec4a87e2",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir.sig": {
+      "sha256": "59dc0b6de232c8b695d0f999b10208681c4937ff41c3aeb4725514eaf41f76bf",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir.sig.hash": {
+      "sha256": "33a0ba35738c39ace16d8e5cc36b9276c4d5ca1404127e88df31e54b499c200b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean": {
+      "sha256": "d31e786db7d04fe27e619c8b8ccc554f8380aa9c127a502294fc63cf8f92694a",
+      "bytes": 27224
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.hash": {
+      "sha256": "33763600708f1612fb3b6e7565574031c6df3020e9fd7c5b745dec6ff29483c6",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.private": {
+      "sha256": "d78a77661b703fd6304674cad0ad402b074fe503ae66f02463a6c37f7271f170",
+      "bytes": 170240
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.private.hash": {
+      "sha256": "7e463a54da2fa10ce925b868c756c85fe8f2d3fbf5fa5e14a95b9eaec69e8c63",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.server": {
+      "sha256": "09ecea35c38937bc2a3079d6459262dce53b30834043aa3e218f3ba1bf0acece",
+      "bytes": 2184
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.server.hash": {
+      "sha256": "5f8cac7ec655ed1db92c187422428ab2587de8d14f925b307d449be7299531c2",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.trace": {
+      "sha256": "45cff17d2e20f30d9e5893035897bcddfd588c338ca3a589e2b4fc5523cae2ea",
+      "bytes": 3605
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.c": {
+      "sha256": "b7ba3969e0129e457488cd1fb1c2fdf28206ba78eb9d4feebe86d602e8a68ff2",
+      "bytes": 3223
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.c.hash": {
+      "sha256": "ebf34446ac3385e5da92e499f4a09a4a7597d9a021b4d0f3da264664cecdf10f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.setup.json": {
+      "sha256": "854ea3305d7a5b850fd10eab9c50a17d61302ab19e7d543825adc220caa5602a",
+      "bytes": 1650602
+    }
+  },
+  "raw_log_sha256": "24a1ae24ecf1123e941d8bd919051659a6442f966d15bc07ecfa1e068b88d293",
+  "all_changed_build_files": {
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.c": {
+      "before_stat": [
+        20799,
+        3223,
+        1796508815069377075,
+        33188
+      ],
+      "after_stat": [
+        22072,
+        3223,
+        1796510234213733999,
+        33188
+      ],
+      "sha256_after": "b7ba3969e0129e457488cd1fb1c2fdf28206ba78eb9d4feebe86d602e8a68ff2",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22079,
+        16,
+        1796510234289748197,
+        33188
+      ],
+      "sha256_after": "ebf34446ac3385e5da92e499f4a09a4a7597d9a021b4d0f3da264664cecdf10f",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.setup.json": {
+      "before_stat": [
+        20792,
+        207,
+        1796508812900536439,
+        33188
+      ],
+      "after_stat": [
+        20792,
+        1650602,
+        1796510232450186638,
+        33188
+      ],
+      "sha256_after": "854ea3305d7a5b850fd10eab9c50a17d61302ab19e7d543825adc220caa5602a",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ilean": {
+      "before_stat": [
+        20798,
+        10108,
+        1796508815069203517,
+        33188
+      ],
+      "after_stat": [
+        22071,
+        10108,
+        1796510234213553552,
+        33188
+      ],
+      "sha256_after": "077301c8b7069830c8c78bfb30be74a2728687ee26cef1c282347bdd7f49797a",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22076,
+        16,
+        1796510234289680197,
+        33188
+      ],
+      "sha256_after": "432a0b9052c7044b22678226aaca529a9e4c87e2a5b8f40d242d0a50ba6fa6d1",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir": {
+      "before_stat": [
+        20797,
+        1592,
+        1796508815046332216,
+        33188
+      ],
+      "after_stat": [
+        22070,
+        1592,
+        1796510234193667534,
+        33188
+      ],
+      "sha256_after": "811440c7ea978b12b8ad781c0a2b4a6701f08f65d5f1a11d533f3905458df228",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22078,
+        16,
+        1796510234289725023,
+        33188
+      ],
+      "sha256_after": "7793719e9ba7d842cd19e4d7e402f24366753460d36c7917de0f9481ec4a87e2",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir.sig": {
+      "before_stat": [
+        20796,
+        176,
+        1796508815046312007,
+        33188
+      ],
+      "after_stat": [
+        22069,
+        176,
+        1796510234193647375,
+        33188
+      ],
+      "sha256_after": "59dc0b6de232c8b695d0f999b10208681c4937ff41c3aeb4725514eaf41f76bf",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22077,
+        16,
+        1796510234289701849,
+        33188
+      ],
+      "sha256_after": "33a0ba35738c39ace16d8e5cc36b9276c4d5ca1404127e88df31e54b499c200b",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean": {
+      "before_stat": [
+        20793,
+        27224,
+        1796508815043811803,
+        33188
+      ],
+      "after_stat": [
+        22066,
+        27224,
+        1796510234192100424,
+        33188
+      ],
+      "sha256_after": "d31e786db7d04fe27e619c8b8ccc554f8380aa9c127a502294fc63cf8f92694a",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22073,
+        16,
+        1796510234289453691,
+        33188
+      ],
+      "sha256_after": "33763600708f1612fb3b6e7565574031c6df3020e9fd7c5b745dec6ff29483c6",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.private": {
+      "before_stat": [
+        20795,
+        170240,
+        1796508815046037900,
+        33188
+      ],
+      "after_stat": [
+        22068,
+        170240,
+        1796510234193381000,
+        33188
+      ],
+      "sha256_after": "d78a77661b703fd6304674cad0ad402b074fe503ae66f02463a6c37f7271f170",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22075,
+        16,
+        1796510234289651965,
+        33188
+      ],
+      "sha256_after": "7e463a54da2fa10ce925b868c756c85fe8f2d3fbf5fa5e14a95b9eaec69e8c63",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.server": {
+      "before_stat": [
+        20794,
+        2184,
+        1796508815043870640,
+        33188
+      ],
+      "after_stat": [
+        22067,
+        2184,
+        1796510234192157979,
+        33188
+      ],
+      "sha256_after": "09ecea35c38937bc2a3079d6459262dce53b30834043aa3e218f3ba1bf0acece",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22074,
+        16,
+        1796510234289500190,
+        33188
+      ],
+      "sha256_after": "5f8cac7ec655ed1db92c187422428ab2587de8d14f925b307d449be7299531c2",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.trace": {
+      "before_stat": null,
+      "after_stat": [
+        22080,
+        3605,
+        1796510234289968504,
+        33188
+      ],
+      "sha256_after": "45cff17d2e20f30d9e5893035897bcddfd588c338ca3a589e2b4fc5523cae2ea",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.trace",
+    "sha256": "45cff17d2e20f30d9e5893035897bcddfd588c338ca3a589e2b4fc5523cae2ea",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "18a9699582a0263d.ir.sig",
+      "r": "41b9ef6a8ea16e42.ir",
+      "o": [
+        "ae21710b676fc906.olean",
+        "c72df90c4014492e.olean.server",
+        "d39168e12299bbc9.olean.private"
+      ],
+      "m": true,
+      "i": "38c5ce8ec0941d42.ilean",
+      "c": "b0cf2fe6fd1a42ca.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 359002112,
+  "space_after_tmp": 2079657984,
+  "lock_elapsed_seconds": 4.6092048280115705,
+  "finished_utc": "2026-12-05T22:37:14.788250+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-05T22:23:01.706185+00:00",
+  "reader_sha256": "b47420a4c725cf089ae62fc441056bb66d5a1f629b916fa51a0315f3a775d2fa",
+  "audit_sha256": "7aa7febc5291574508d0ac91b5d7b95d3774eae226e3dc9a64ca352439942902",
+  "receipt_sha256": "f4a1d3d3ecd31badb050fd766049c90cadc5507d006a7fd49b0407b9a7431f9c",
+  "log_sha256": "8970775d74ae34176e86ac582f668eff4e7eba11d2ddf6ad43c3fb36c481d1b2",
+  "whole_strict_exit": 0,
+  "exact_native_queries": 10,
+  "axiom_closures": "propext Classical.choice Quot.sound",
+  "all_eleven_inputs_unchanged": true,
+  "public_contract_root_reviewed": true,
+  "original_angular_torus_and_product_imports": true,
+  "target_model_in_material_consumer_not_required_finite": true,
+  "only_attempt_change": "three proof-local letI bindings changed to let _",
+  "first_attempt_exit": 1,
+  "first_attempt_not_counted_success": true,
+  "lake_integration_or_publication_claimed": false
+}

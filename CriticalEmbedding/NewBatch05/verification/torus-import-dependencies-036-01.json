@@ -1,0 +1,253 @@
+{
+  "module": "CriticalEmbedding.Reference.MetricReserve",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Reference/MetricReserve.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "dfacc031547c322b0ac64d83b50447e166071638d565e278b0083a7382ec90fd",
+  "source_git_blob": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9",
+  "queued_utc": "2026-12-05T21:50:17.426158+00:00",
+  "locked_utc": "2026-12-05T21:51:55.554835+00:00",
+  "block_slot": 2,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "dfacc031547c322b0ac64d83b50447e166071638d565e278b0083a7382ec90fd",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 889786368,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2351968256,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "CriticalEmbedding.Reference.MetricReserve",
+    "source_path": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Reference/MetricReserve.lean",
+    "source_git_blob": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9",
+    "source_sha256": "dfacc031547c322b0ac64d83b50447e166071638d565e278b0083a7382ec90fd",
+    "source_pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "criticalEmbedding/CriticalEmbedding:extraDep",
+          [
+            [
+              "@criticalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "CriticalEmbedding.Foundations.Phase1.TensorInterfaces transitive imports (legacy)",
+              "a5f4a23a7011d516"
+            ],
+            [
+              "CriticalEmbedding.Foundations.Phase1.TensorInterfaces:importAllArts",
+              "761f2773a9a58dbd"
+            ],
+            [
+              "CriticalEmbedding.Reference.InterfaceDraft transitive imports (legacy)",
+              "6133c7b81445fda2"
+            ],
+            [
+              "CriticalEmbedding.Reference.InterfaceDraft:importAllArts",
+              "9dc9b051a28e66e6"
+            ],
+            [
+              "Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection transitive imports (legacy)",
+              "694afd3ee6e7e9a0"
+            ],
+            [
+              "Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection:importAllArts",
+              "410d34489f1e0e68"
+            ],
+            [
+              "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace transitive imports (legacy)",
+              "b73b809bd31dd21d"
+            ],
+            [
+              "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace:importAllArts",
+              "16d7f596019a2f22"
+            ],
+            [
+              "Mathlib.Geometry.Manifold.ContMDiffMFDeriv transitive imports (legacy)",
+              "85b9120d5462bff0"
+            ],
+            [
+              "Mathlib.Geometry.Manifold.ContMDiffMFDeriv:importAllArts",
+              "7558d0f1e9864cfb"
+            ],
+            [
+              "Mathlib.Analysis.LocallyConvex.Bounded transitive imports (legacy)",
+              "98e1121912bdaebc"
+            ],
+            [
+              "Mathlib.Analysis.LocallyConvex.Bounded:importAllArts",
+              "217b620ee3f329fd"
+            ],
+            [
+              "Mathlib.Tactic.Linarith transitive imports (legacy)",
+              "63d69494d1894ed8"
+            ],
+            [
+              "Mathlib.Tactic.Linarith:importAllArts",
+              "46e5fa9e7a3cbed3"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Reference/MetricReserve.lean": "822a1c962638c807",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: CriticalEmbedding.Reference.MetricReserve": "419893d7d7d22d58",
+      "Package.id?: (some criticalEmbedding)": "f154153451573a91",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/aa5e29f1112f/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Reference/MetricReserve.lean -o /workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.olean -i /workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.ilean -c /workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.c --setup /workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.olean",
+        "sha256": "8495f65b56a56406468f41c447f91cc299d1c875ff3e883372f8700f9a39f394",
+        "bytes": 3145040
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.olean.hash",
+        "sha256": "050cf9a22ecd9421b4847e97d37222f1133576841dd0bab063cc919c47ee121f",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.ilean",
+        "sha256": "1a45e32c867dfd14c66b452ef5175c4fd933a35ee0200197d16cb3e76c78e639",
+        "bytes": 72126
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.ilean.hash",
+        "sha256": "b119d36b5c1e2945b57fda9d8fa4d640d1ae99cdf57cdc39a817d60f1789f0be",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.c",
+        "sha256": "a82af040b2d40c6c5e8d084aecebfa3c5d61fac3921a87c4b38893512225850d",
+        "bytes": 5674
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.c.hash",
+        "sha256": "43aae3b223f53ef568cfe0b57b1a1bc4556792ac16d343665267fc607cb0a92f",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.setup.json",
+        "sha256": "58695c425cc34877c120c7eedd57c58c57f49c8a2eae823eff7cea83b8bfe4bf",
+        "bytes": 1793099
+      },
+      ".trace": {
+        "path": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.trace",
+        "sha256": "f00dd444b6e2b7d5d252dbb74418ab68cc7145aaeda29ec96c53927e48ef69d7",
+        "bytes": 4017
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.olean",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.olean.hash",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.ilean",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.ilean.hash",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.c",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.c.hash",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.setup.json",
+    "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-036-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "dfacc031547c322b0ac64d83b50447e166071638d565e278b0083a7382ec90fd",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.olean.hash": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.olean.hash",
+      "sha256": "050cf9a22ecd9421b4847e97d37222f1133576841dd0bab063cc919c47ee121f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.ilean": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.ilean",
+      "sha256": "1a45e32c867dfd14c66b452ef5175c4fd933a35ee0200197d16cb3e76c78e639",
+      "bytes": 72126
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.ilean.hash": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.ilean.hash",
+      "sha256": "b119d36b5c1e2945b57fda9d8fa4d640d1ae99cdf57cdc39a817d60f1789f0be",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.c": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.c",
+      "sha256": "a82af040b2d40c6c5e8d084aecebfa3c5d61fac3921a87c4b38893512225850d",
+      "bytes": 5674
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.c.hash": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.c.hash",
+      "sha256": "43aae3b223f53ef568cfe0b57b1a1bc4556792ac16d343665267fc607cb0a92f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.setup.json": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/ir/CriticalEmbedding/Reference/MetricReserve.setup.json",
+      "sha256": "58695c425cc34877c120c7eedd57c58c57f49c8a2eae823eff7cea83b8bfe4bf",
+      "bytes": 1793099
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.trace": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.trace",
+      "sha256": "f00dd444b6e2b7d5d252dbb74418ab68cc7145aaeda29ec96c53927e48ef69d7",
+      "bytes": 4017
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.olean": {
+      "source": "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.olean",
+      "sha256": "8495f65b56a56406468f41c447f91cc299d1c875ff3e883372f8700f9a39f394",
+      "bytes": 3145040
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 889782272,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2346930176,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:51:55.608317+00:00"
+}

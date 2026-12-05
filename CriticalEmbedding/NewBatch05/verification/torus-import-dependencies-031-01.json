@@ -1,0 +1,229 @@
+{
+  "module": "CriticalEmbedding.Installation.NativeNaturality",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/NativeNaturality.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef",
+  "source_git_blob": "e4a484cb44d842410bfb50ae10bb39c7336c93c4",
+  "queued_utc": "2026-12-05T21:50:13.478470+00:00",
+  "locked_utc": "2026-12-05T21:50:13.478477+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 902402048,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2361184256,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "CriticalEmbedding.Installation.NativeNaturality",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/NativeNaturality.lean",
+    "source_git_blob": "e4a484cb44d842410bfb50ae10bb39c7336c93c4",
+    "source_sha256": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef",
+    "source_pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "criticalEmbedding/CriticalEmbedding:extraDep",
+          [
+            [
+              "@criticalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "CriticalEmbedding.Installation.NativeResidual transitive imports (legacy)",
+              "61d09a060bc9704d"
+            ],
+            [
+              "CriticalEmbedding.Installation.NativeResidual:importAllArts",
+              "e0e8e9560c3199d9"
+            ],
+            [
+              "CriticalEmbedding.Installation.UniformPolar transitive imports (legacy)",
+              "856050b3429887c4"
+            ],
+            [
+              "CriticalEmbedding.Installation.UniformPolar:importAllArts",
+              "5b98be8a34045834"
+            ],
+            [
+              "GlobalEmbedding.Paper.NormalSpace transitive imports (legacy)",
+              "ab686ea1cc2f9152"
+            ],
+            [
+              "GlobalEmbedding.Paper.NormalSpace:importAllArts",
+              "cfefa76cdb64c545"
+            ],
+            [
+              "Mathlib.Geometry.Manifold.MFDeriv.Atlas transitive imports (legacy)",
+              "394adfa9a8aafff2"
+            ],
+            [
+              "Mathlib.Geometry.Manifold.MFDeriv.Atlas:importAllArts",
+              "8a9a3a9ce3a4c9fc"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/NativeNaturality.lean": "8ab0745b6dcff834",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: CriticalEmbedding.Installation.NativeNaturality": "b8086c18f8db3652",
+      "Package.id?: (some criticalEmbedding)": "f154153451573a91",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/NativeNaturality.lean -o /workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.olean -i /workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.c --setup /workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.olean",
+        "sha256": "8c4d6d95968ec27da266f2179c4a8be3a6f5ea20ab9e04c13bcda9bc362d93e0",
+        "bytes": 414888
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.olean.hash",
+        "sha256": "ba6406ccecc141140c4cfa75290e4972786e5f6cafb08b09bc935b02281292a5",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.ilean",
+        "sha256": "0191fb021ec3c79d86761e0c9cd592816e2524c4aecb11b8210b92fdac3c03cb",
+        "bytes": 44653
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.ilean.hash",
+        "sha256": "5584006c64c38ba17c1aa5e887329b39153c47f20ca570046d4c4690b14448eb",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.c",
+        "sha256": "30f1b6565a0724ffe302246579d14429ff083d90e19c194da2a4213fcaec1965",
+        "bytes": 2408
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.c.hash",
+        "sha256": "62044909c4fb9dd03ecf3c0a333599d702d36191256425e96f47a77d0793d419",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.setup.json",
+        "sha256": "05b03ffd85b2b1d21d5d7995ddd39a285c6109efd84b85d9433b1c76b8a5944e",
+        "bytes": 2570326
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.trace",
+        "sha256": "5bbbfe702545c8eee0312c6ed0f1e1ee11e9e13ba2e0a123f3f0d2369956367c",
+        "bytes": 5213
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-031-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.olean.hash",
+      "sha256": "ba6406ccecc141140c4cfa75290e4972786e5f6cafb08b09bc935b02281292a5",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.ilean",
+      "sha256": "0191fb021ec3c79d86761e0c9cd592816e2524c4aecb11b8210b92fdac3c03cb",
+      "bytes": 44653
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.ilean.hash",
+      "sha256": "5584006c64c38ba17c1aa5e887329b39153c47f20ca570046d4c4690b14448eb",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.c",
+      "sha256": "30f1b6565a0724ffe302246579d14429ff083d90e19c194da2a4213fcaec1965",
+      "bytes": 2408
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.c.hash",
+      "sha256": "62044909c4fb9dd03ecf3c0a333599d702d36191256425e96f47a77d0793d419",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeNaturality.setup.json",
+      "sha256": "05b03ffd85b2b1d21d5d7995ddd39a285c6109efd84b85d9433b1c76b8a5944e",
+      "bytes": 2570326
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.trace",
+      "sha256": "5bbbfe702545c8eee0312c6ed0f1e1ee11e9e13ba2e0a123f3f0d2369956367c",
+      "bytes": 5213
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.olean",
+      "sha256": "8c4d6d95968ec27da266f2179c4a8be3a6f5ea20ab9e04c13bcda9bc362d93e0",
+      "bytes": 414888
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 902397952,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2360705024,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:50:13.527512+00:00"
+}

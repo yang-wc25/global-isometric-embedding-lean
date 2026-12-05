@@ -1,0 +1,174 @@
+{
+  "started_utc": "2026-12-05T21:23:17.257563+00:00",
+  "mode": "Single outer flock, direct Lean isolated output, no-clobber hard links. No Lake build trace is synthesized.",
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "lean_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "LEAN_NUM_THREADS": "1",
+  "runtime": {
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "--version"
+    ],
+    "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+    "exit_code": 0,
+    "elapsed_seconds": 0.038837277999846265,
+    "raw_log": "mathlib-angle-dependencies-version-01.log",
+    "log_sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a",
+    "text": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "pinned_options_reference": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Icc.setup.json",
+  "options_reference_sha256": "ba0ff3e7c9c6ab4adae07cd2421291b17b1a6ec32b53171ab158e414d4e46734",
+  "modules": [
+    {
+      "source": "Mathlib/Topology/Covering/Basic.lean",
+      "sha256": "74c51cd2009aafd9f05889cf2c64966786126f5336172c92dbd33e1e259b9b51",
+      "expected_files": [
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Basic.olean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Basic.olean.private",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Basic.olean.server",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Basic.ir",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Basic.ir.sig",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Basic.ilean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Basic.c",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Basic.setup.json"
+      ],
+      "absent_files": [
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Basic.olean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Basic.olean.private",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Basic.olean.server",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Basic.ir",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Basic.ir.sig",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Basic.ilean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Basic.c",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Basic.setup.json"
+      ],
+      "existing_siblings": {}
+    },
+    {
+      "source": "Mathlib/Topology/Covering/Quotient.lean",
+      "sha256": "ae832160d43d002fd749cbd6e9f9b800aa85b5ce72bf2b6fd71dad2fc95ffb3d",
+      "expected_files": [
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.private",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.server",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir.sig",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ilean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.c",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.setup.json"
+      ],
+      "absent_files": [
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.private",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.server",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir.sig",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ilean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.c",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.setup.json"
+      ],
+      "existing_siblings": {}
+    },
+    {
+      "source": "Mathlib/Topology/Covering/AddCircle.lean",
+      "sha256": "ba2159ccbad1a253129a607eb3adb58c8db38853d9d63932f85368ce1ed2fec1",
+      "expected_files": [
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.private",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.server",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir.sig",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ilean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.c",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.setup.json"
+      ],
+      "absent_files": [
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.private",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.server",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir.sig",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ilean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.c",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.setup.json"
+      ],
+      "existing_siblings": {}
+    },
+    {
+      "source": "Mathlib/Analysis/SpecialFunctions/Complex/Circle.lean",
+      "sha256": "cca0c5dcbf92996123948cbe3285fc118161525d2c5575f2878aaa0456ee99e1",
+      "expected_files": [
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.private",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.server",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir.sig",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ilean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.c",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.setup.json"
+      ],
+      "absent_files": [
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.private",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.server",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir.sig",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ilean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.c",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.setup.json"
+      ],
+      "existing_siblings": {}
+    },
+    {
+      "source": "Mathlib/Analysis/Normed/Module/Ball/Action.lean",
+      "sha256": "3e230ef304075fd05e1014b38aed3419bea4c6572307ca58eed33cc323351fed",
+      "expected_files": [
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.olean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.olean.private",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.olean.server",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.ir",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.ir.sig",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.ilean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Normed/Module/Ball/Action.c",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Normed/Module/Ball/Action.setup.json"
+      ],
+      "absent_files": [
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.olean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.olean.private",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.olean.server",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.ir",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.ir.sig",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.ilean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Normed/Module/Ball/Action.c",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Normed/Module/Ball/Action.setup.json"
+      ],
+      "existing_siblings": {}
+    },
+    {
+      "source": "Mathlib/Geometry/Manifold/Instances/Sphere.lean",
+      "sha256": "7a7a42bb2f66a0d0240d5ffdfc5205a200c9458e588c2fa953cd4c042361f32e",
+      "expected_files": [
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.private",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.server",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir.sig",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ilean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Sphere.c",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Sphere.setup.json"
+      ],
+      "absent_files": [
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.private",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.server",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir.sig",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ilean",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Sphere.c",
+        "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Sphere.setup.json"
+      ],
+      "existing_siblings": {}
+    }
+  ]
+}

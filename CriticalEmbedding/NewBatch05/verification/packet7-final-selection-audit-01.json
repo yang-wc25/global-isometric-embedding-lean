@@ -1,0 +1,172 @@
+{
+  "result": "passed",
+  "checked_utc": "2026-12-05T22:51:05.836027+00:00",
+  "stage": "Independent read-only prepublication audit of the frozen 652-path candidate before this audit is appended. No Lean, Lake, packing-helper, Git write or CAS was run by this audit.",
+  "prepublication_parent": "983d15ea009d299b36681396c7c952d5fdad224f",
+  "parent_tree": "49a4d142679a178f47f173bec2d2b6aac14937d3",
+  "candidate_sha256": "5fabea7783600b6fc16f3203aa5e69c10730903d57fa46d31f0d6f45ad317976",
+  "manifest_sha256": "f9e08e0e766a44c66c1f678d96401ab24d8a9c65614404d85a7373ff0408087c",
+  "packing_script_sha256": "fc0f2bfde3de91abe3cea0caaac73d37ab49ea46aed3cf9969ebc159a3d3d412",
+  "files": 652,
+  "utf8_bytes": 8493638,
+  "batches": 550,
+  "fragments": 1025,
+  "file_classes": {
+    "direct-.md": 16,
+    "direct-.lean": 5,
+    "other-verification": 66,
+    "attempt-sources": 7,
+    "consumer-sources": 1,
+    "canonical": 243,
+    "dependency": 314
+  },
+  "modified_existing_paths": [
+    "CriticalEmbedding/NewBatch05/CLAIM.md",
+    "CriticalEmbedding/NewBatch05/DEPENDENCIES.md",
+    "CriticalEmbedding/NewBatch05/README.md",
+    "CriticalEmbedding/NewBatch05/VERIFICATION.md"
+  ],
+  "additions": 648,
+  "byte_validation": "Every selected file independently decoded from disk, hashed with SHA-256 plus Git blob framing and compared to the candidate. All upload offsets and Unicode fragments reconstructed in original order; bytes match every file. Computed changed allowlist equals candidate; only owned paths; no deletion or unchanged blob.",
+  "production_source_scope": {
+    "inherited_immutable_sources": 44,
+    "new_modules": [
+      "AllHomAngle",
+      "AngleAtlas",
+      "ChecksHomAngle",
+      "HomEvaluation",
+      "OriginalMaterialKernelHom"
+    ],
+    "checked_source_count": 49,
+    "parent_manifest_sha256": "1eae6ccfb2833d5f1acac0582f1f2a50bc0649c5da52f281f1511b28a8d51df6",
+    "scope_before_after_current": true,
+    "lake_raw_receipt_before_after_key_count": 56,
+    "basis": "The 49-key scoped gate was checked separately from the runner raw historical ambient source inventory."
+  },
+  "strict": {
+    "producer_sources": [
+      "AngleAtlas",
+      "HomEvaluation",
+      "OriginalMaterialKernelHom"
+    ],
+    "attempt_snapshot_count": 7,
+    "attempt_exit_codes": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "native_reader_source_and_object_inputs": 7,
+    "native_reader_original_supporting_inputs": 4,
+    "native_reader_receipt_sha256": "f4a1d3d3ecd31badb050fd766049c90cadc5507d006a7fd49b0407b9a7431f9c",
+    "native_reader_log_sha256": "8970775d74ae34176e86ac582f668eff4e7eba11d2ddf6ad43c3fb36c481d1b2",
+    "actual_native_query_names": [
+      "CriticalEmbedding.NewBatch05.ChecksHomAngle.angular_torus_quotient_contMDiff",
+      "CriticalEmbedding.NewBatch05.ChecksHomAngle.original_material_epimorphism_transport",
+      "CriticalEmbedding.NewBatch05.contMDiff_bundleEquiv_of_totalSpace_diffeomorph",
+      "CriticalEmbedding.NewBatch05.contMDiff_bundleHom_iff_totalSpace",
+      "CriticalEmbedding.NewBatch05.exists_original_material_kernel_hom_comparison",
+      "CriticalEmbedding.NewBatch05.realAngleChartedSpace",
+      "CriticalEmbedding.NewBatch05.realAngleCircleDiffeomorph",
+      "CriticalEmbedding.NewBatch05.realAngleCircleDiffeomorph_apply",
+      "CriticalEmbedding.NewBatch05.realAngleCircleDiffeomorph_symm_apply",
+      "CriticalEmbedding.NewBatch05.realAngle_isManifold"
+    ],
+    "axioms_per_query": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "readerspec": "8 production names plus 2 independently proved consumers",
+    "independent_lake_prebuild_seconds": 52.43523486900085,
+    "independent_lake_prebuild_limit_seconds": 55,
+    "prebuild_log_sha256": "874dd077565a025db0ba91a526318a27811ed34b9761345f1e934a18d6f437d8"
+  },
+  "canonical": {
+    "native_import_inventory_modules": 147,
+    "native_new_same_pin": 113,
+    "verified_existing_donors": 34,
+    "native_received_events_hashed": 150,
+    "earlier_angle_dependencies": 6,
+    "individual_canonical_lake_runs": 119,
+    "source_raw_receipt_genuine_trace_and_public_olean_checked_per_run": true,
+    "target_after_files_sha256_rechecked": 1856,
+    "canonical_summary_sha256": "2461feee0a03a08debb8fc16758622e7cc76bf7c821d150e6465f5ca5da8fd62",
+    "native_to_canonical_changed_suffix_counts": {
+      ".setup.json": 118,
+      ".olean.private": 3,
+      ".olean.server": 3
+    },
+    "nonpublic_changes": [
+      {
+        "module": "CriticalEmbedding.Coefficients.Continuation.PrimeDetectionTransfer",
+        "changed_nonpublic": [
+          ".olean.private",
+          ".olean.server"
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.Coefficients.Continuation.TwoBatchIntegerElection",
+        "changed_nonpublic": [
+          ".olean.private",
+          ".olean.server"
+        ]
+      },
+      {
+        "module": "CriticalEmbedding.Coefficients.Continuation.PhysicalCharacterReadings",
+        "changed_nonpublic": [
+          ".olean.private",
+          ".olean.server"
+        ]
+      }
+    ],
+    "canonical_public_olean_equal_to_native": 119,
+    "two_separate_B05_historical_to_canonical_olean": [
+      {
+        "module": "HomEvaluation",
+        "historical_native": "fe6a1a490a18d7ddc4b120503f16062c25112c6860d3535a93205ed372812578",
+        "canonical": "36e602bba6e1875d9444b85831f1f9311a767f3f7604b83d8aa409fd0c707b37"
+      },
+      {
+        "module": "OriginalMaterialKernelHom",
+        "historical_native": "fad46d279f54255586817a794ac9a914033ed48d370feb27b0b682bd50c1c0ea",
+        "canonical": "9382f369851da623fd2fe261f3b1b406dd10caeec1f6695400b3b55bad056193"
+      }
+    ]
+  },
+  "integration": {
+    "targets": [
+      "CriticalEmbedding.NewBatch05.AllHomAngle",
+      "CriticalEmbedding.NewBatch05.ChecksHomAngle",
+      "CriticalEmbedding.NewBatch05.ChecksMaterialComparison",
+      "CriticalEmbedding.NewBatch05.ChecksFullKernelComparison",
+      "CriticalEmbedding.NewBatch05.ChecksKernelChain",
+      "CriticalEmbedding.NewBatch05.ChecksCancellation",
+      "CriticalEmbedding.NewBatch05.ChecksNext",
+      "CriticalEmbedding.NewBatch05.Checks",
+      "CriticalEmbedding"
+    ],
+    "exit_code": 0,
+    "jobs": 4124,
+    "elapsed_seconds": 10.72070751299907,
+    "log_sha256": "ea45df270a473f445dc16866e3b268ecfe5f5576be1e4c8823ed6a5d75f3edb9"
+  },
+  "publication_boundary": {
+    "packet7_queries": 10,
+    "cumulative_with_published_packets_1_through_6": 171,
+    "reference_epi_and_main_theorem_open": true,
+    "future_registration_only": [
+      "compact-metric-floor-registration-01.json",
+      "fourier-angle-bridge-plan-correction-01.json",
+      "fourier-angle-bridge-registration-01.json",
+      "metric-kernel-extension-registration-01.json",
+      "prescribed-metric-floor-registration-01.json"
+    ],
+    "future_producer_sources_checks_and_strict_logs_included": false,
+    "planning_and_read_only_reuse_docs_can_mention_later_results": true,
+    "packet7_publication_and_postreadback_not_checked_in_this_prepublication_audit": true
+  }
+}

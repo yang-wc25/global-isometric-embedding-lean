@@ -1,0 +1,388 @@
+{
+  "plan_seq": 109,
+  "module": "CriticalEmbedding.Coefficients.Continuation.TwoBatchIntegerElection",
+  "package": "CriticalEmbedding",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean",
+  "source_pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "source_sha256_pinned": "c5e3e91e55b2f63ad7faa45fd37e984540a1e2d850efc722eb1b2edf7661900c",
+  "queued_utc": "2026-12-05T22:38:22.180853+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:38:22.180884+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "c5e3e91e55b2f63ad7faa45fd37e984540a1e2d850efc722eb1b2edf7661900c",
+  "space_before_workspace": 527147008,
+  "space_before_tmp": 2056912896,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ilean": {
+      "sha256": "279a0284b717cc399595367be62daef6a3495da9e7d847170718ad6e962c68e2",
+      "bytes": 41995
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir": {
+      "sha256": "a9c1751922d3cf3519eac44e093d74f17247602ddbe275150107cd25bf2fd772",
+      "bytes": 1984
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir.sig": {
+      "sha256": "a466a022717d6e42efe0dafac0496b61e6ff0b507f6a1f07ece0ba462a1c2e51",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean": {
+      "sha256": "15fdfbd3d5cb9aa4894954d8cac10ace0feee9674c9c247f3754296dd5aa43b8",
+      "bytes": 38096
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.private": {
+      "sha256": "8f07063fb1d7b69ef2a16c9f7fa9f62c38952527651b0d536f9070af2ee634d1",
+      "bytes": 390016
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.server": {
+      "sha256": "69a55c9ee7501da9dae1f01e52ab6394bc6667284d068fb66da3fb2994f843a0",
+      "bytes": 6112
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.c": {
+      "sha256": "bd07a3c3a364cee8eeca98b73b9a75a653ac70f444b1eb95b4efcea1324a826c",
+      "bytes": 5492
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.setup.json": {
+      "sha256": "85450822aa0d936616c444d60d2478f1b709dbd030fa988fd423828dd42a7262",
+      "bytes": 209
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+CriticalEmbedding.Coefficients.Continuation.TwoBatchIntegerElection:leanArts"
+  ],
+  "global_files_before": 64168,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 4.695378428994445,
+  "source_sha256_after": "c5e3e91e55b2f63ad7faa45fd37e984540a1e2d850efc722eb1b2edf7661900c",
+  "global_files_after": 64176,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ilean": {
+      "sha256": "279a0284b717cc399595367be62daef6a3495da9e7d847170718ad6e962c68e2",
+      "bytes": 41995
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ilean.hash": {
+      "sha256": "c8406eff5ef5ade0f4ae78dd3302cc65d6a438db2d50026e4b6df9c343dd35e7",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir": {
+      "sha256": "a9c1751922d3cf3519eac44e093d74f17247602ddbe275150107cd25bf2fd772",
+      "bytes": 1984
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir.hash": {
+      "sha256": "4eee6e8cb5ae074f4dfdd6bc16b36edd18ad4f744a7264810ac5bd498dda6bc0",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir.sig": {
+      "sha256": "a466a022717d6e42efe0dafac0496b61e6ff0b507f6a1f07ece0ba462a1c2e51",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir.sig.hash": {
+      "sha256": "854262270312561f222c32d93d4da857de6589717837efb932e9482ce822a142",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean": {
+      "sha256": "15fdfbd3d5cb9aa4894954d8cac10ace0feee9674c9c247f3754296dd5aa43b8",
+      "bytes": 38096
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.hash": {
+      "sha256": "d4534084552b8f560335169f12fde2bcb6e8c9b94c88491f231bd748b4aba287",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.private": {
+      "sha256": "f7a69b5c2f270c3cb2564056e74b2d4436660b8e1517289a8f6f549c5767d1cf",
+      "bytes": 390016
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.private.hash": {
+      "sha256": "4c705085cd386fef97870addbd6cc14a91efe51b5c227b52ada1a1d989a59b0a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.server": {
+      "sha256": "9dd24c5f11eb12e2237733935967a6b80be1c50dd9649576137581aaf7ebbd00",
+      "bytes": 6144
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.server.hash": {
+      "sha256": "e7934567dc3d22a6352566613c0dcbe01186e43c542de5301067fde00acc8d0f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.trace": {
+      "sha256": "7db108a0052824d0331d777dd84361feb5d9d4ed9c58edbe7700c92ad2d0bfae",
+      "bytes": 7157
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.c": {
+      "sha256": "bd07a3c3a364cee8eeca98b73b9a75a653ac70f444b1eb95b4efcea1324a826c",
+      "bytes": 5492
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.c.hash": {
+      "sha256": "d0413ba5e91fd964855038cad8e63c0e88dd0383b3500dc7df5451a1bc4750ef",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.setup.json": {
+      "sha256": "a03d95925748601137c066a54e26ac0bb2182febef22102f59aad60aca7aaa39",
+      "bytes": 1666076
+    }
+  },
+  "raw_log_sha256": "9663be51e7d4897733e7edf20194cc787e8d2d487cf6d4bc65b24863e7cd3321",
+  "all_changed_build_files": {
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.c": {
+      "before_stat": [
+        20931,
+        5492,
+        1796508838923787593,
+        33188
+      ],
+      "after_stat": [
+        22250,
+        5492,
+        1796510306833607845,
+        33188
+      ],
+      "sha256_after": "bd07a3c3a364cee8eeca98b73b9a75a653ac70f444b1eb95b4efcea1324a826c",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22257,
+        16,
+        1796510306907134590,
+        33188
+      ],
+      "sha256_after": "d0413ba5e91fd964855038cad8e63c0e88dd0383b3500dc7df5451a1bc4750ef",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.setup.json": {
+      "before_stat": [
+        20880,
+        209,
+        1796508836032645994,
+        33188
+      ],
+      "after_stat": [
+        20880,
+        1666076,
+        1796510304513555908,
+        33188
+      ],
+      "sha256_after": "a03d95925748601137c066a54e26ac0bb2182febef22102f59aad60aca7aaa39",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ilean": {
+      "before_stat": [
+        20930,
+        41995,
+        1796508838923576510,
+        33188
+      ],
+      "after_stat": [
+        22249,
+        41995,
+        1796510306833226380,
+        33188
+      ],
+      "sha256_after": "279a0284b717cc399595367be62daef6a3495da9e7d847170718ad6e962c68e2",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22254,
+        16,
+        1796510306907059729,
+        33188
+      ],
+      "sha256_after": "c8406eff5ef5ade0f4ae78dd3302cc65d6a438db2d50026e4b6df9c343dd35e7",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir": {
+      "before_stat": [
+        20929,
+        1984,
+        1796508838842430512,
+        33188
+      ],
+      "after_stat": [
+        22248,
+        1984,
+        1796510306712308991,
+        33188
+      ],
+      "sha256_after": "a9c1751922d3cf3519eac44e093d74f17247602ddbe275150107cd25bf2fd772",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22256,
+        16,
+        1796510306907106869,
+        33188
+      ],
+      "sha256_after": "4eee6e8cb5ae074f4dfdd6bc16b36edd18ad4f744a7264810ac5bd498dda6bc0",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir.sig": {
+      "before_stat": [
+        20928,
+        176,
+        1796508838842374038,
+        33188
+      ],
+      "after_stat": [
+        22247,
+        176,
+        1796510306712262943,
+        33188
+      ],
+      "sha256_after": "a466a022717d6e42efe0dafac0496b61e6ff0b507f6a1f07ece0ba462a1c2e51",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22255,
+        16,
+        1796510306907083545,
+        33188
+      ],
+      "sha256_after": "854262270312561f222c32d93d4da857de6589717837efb932e9482ce822a142",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean": {
+      "before_stat": [
+        20925,
+        38096,
+        1796508838836752300,
+        33188
+      ],
+      "after_stat": [
+        22244,
+        38096,
+        1796510306700517617,
+        33188
+      ],
+      "sha256_after": "15fdfbd3d5cb9aa4894954d8cac10ace0feee9674c9c247f3754296dd5aa43b8",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22251,
+        16,
+        1796510306906634209,
+        33188
+      ],
+      "sha256_after": "d4534084552b8f560335169f12fde2bcb6e8c9b94c88491f231bd748b4aba287",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.private": {
+      "before_stat": [
+        20927,
+        390016,
+        1796508838841181932,
+        33188
+      ],
+      "after_stat": [
+        22246,
+        390016,
+        1796510306704517618,
+        33188
+      ],
+      "sha256_after": "f7a69b5c2f270c3cb2564056e74b2d4436660b8e1517289a8f6f549c5767d1cf",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22253,
+        16,
+        1796510306906998669,
+        33188
+      ],
+      "sha256_after": "4c705085cd386fef97870addbd6cc14a91efe51b5c227b52ada1a1d989a59b0a",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.server": {
+      "before_stat": [
+        20926,
+        6112,
+        1796508838837011023,
+        33188
+      ],
+      "after_stat": [
+        22245,
+        6144,
+        1796510306703674932,
+        33188
+      ],
+      "sha256_after": "9dd24c5f11eb12e2237733935967a6b80be1c50dd9649576137581aaf7ebbd00",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22252,
+        16,
+        1796510306906671885,
+        33188
+      ],
+      "sha256_after": "e7934567dc3d22a6352566613c0dcbe01186e43c542de5301067fde00acc8d0f",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.trace": {
+      "before_stat": null,
+      "after_stat": [
+        22258,
+        7157,
+        1796510306907510187,
+        33188
+      ],
+      "sha256_after": "7db108a0052824d0331d777dd84361feb5d9d4ed9c58edbe7700c92ad2d0bfae",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.trace",
+    "sha256": "7db108a0052824d0331d777dd84361feb5d9d4ed9c58edbe7700c92ad2d0bfae",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "9c363d8baf2ee7c9.ir.sig",
+      "r": "aa8be00bc81477a1.ir",
+      "o": [
+        "5e3c3c020a084b0d.olean",
+        "ae2298715926c23b.olean.server",
+        "07ca7f9dc1cfaa85.olean.private"
+      ],
+      "m": true,
+      "i": "18961c0ed01df926.ilean",
+      "c": "12cce89bbae2a1c1.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 527097856,
+  "space_after_tmp": 2054709248,
+  "lock_elapsed_seconds": 5.646115226001712,
+  "finished_utc": "2026-12-05T22:38:27.827002+00:00"
+}

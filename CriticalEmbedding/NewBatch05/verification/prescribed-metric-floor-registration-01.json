@@ -1,0 +1,15 @@
+{
+  "time_utc": "2026-12-05T21:44:47.675763+00:00",
+  "main": "29da96685ab360ed5a10128910627abda3fbb113",
+  "claim_comment": 7445959117,
+  "claims_read_through_before_registration": 7445909826,
+  "plan_sha256": "fd5532eb5fab39ea74afc44b349e5770137a4fd4a9b8385b115d4b0d353f61e5",
+  "source_existed_at_registration": false,
+  "producer_compiled_at_registration": false,
+  "source": "CriticalEmbedding/NewBatch05/PrescribedMetricFloor.lean",
+  "public_declarations": [
+    "CriticalEmbedding.NewBatch05.exists_prescribed_metric_kernel_adjoint_floor"
+  ],
+  "direct_project_import": "CriticalEmbedding.Stress.BundleKernelConorm",
+  "assigned_existing_agent": "/root/theorem_proof"
+}

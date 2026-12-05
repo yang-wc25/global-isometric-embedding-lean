@@ -1,0 +1,2589 @@
+{
+  "repository_commit": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package_pins": {
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "lean_path_local_order": [
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean"
+  ],
+  "examined_ltar_headers": 3912,
+  "full_source_verified": true,
+  "module_count": 147,
+  "package_counts": {
+    "globalEmbedding": 26,
+    "CriticalEmbedding": 30,
+    "mathlib": 91
+  },
+  "modules": [
+    {
+      "module": "GlobalEmbedding.Paper.FreeFiniteProductManifold",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FreeFiniteProductManifold.lean",
+      "package_relative_path": "src/Foundations/GlobalEmbedding/Paper/FreeFiniteProductManifold.lean",
+      "source_git_blob": "ae133a89f515119de7afc6925d464dc627dff65e",
+      "source_sha256": "10bbcf0a1496572fe680c8d7e25379d9709e12841a57ebfdf96860e4ca9d4ed0",
+      "imports": [
+        "Mathlib.Geometry.Manifold.ContMDiff.Constructions"
+      ],
+      "source_bytes": 3010,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Installation.Bridges",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/Bridges.lean",
+      "package_relative_path": "CriticalEmbedding/Installation/Bridges.lean",
+      "source_git_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+      "source_sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+      "imports": [
+        "CriticalEmbedding.Foundations.Target",
+        "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries"
+      ],
+      "source_bytes": 2012,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean",
+        "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeResidual",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/NativeResidual.lean",
+      "package_relative_path": "CriticalEmbedding/Installation/NativeResidual.lean",
+      "source_git_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+      "source_sha256": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+      "imports": [
+        "CriticalEmbedding.Installation.Bridges",
+        "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+        "Mathlib.Geometry.Manifold.ContMDiff.Atlas"
+      ],
+      "source_bytes": 5211,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean",
+        "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.FrameCrossProjectionNorm",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FrameCrossProjectionNorm.lean",
+      "package_relative_path": "src/Foundations/GlobalEmbedding/Paper/FrameCrossProjectionNorm.lean",
+      "source_git_blob": "faa25e7593acac0a4621303ca85f07dfbfe74c47",
+      "source_sha256": "cad104bfcc890ba841f9451a48b883880a8e580bc001de09841edca3026d466c",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Projection.Basic",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ],
+      "source_bytes": 2395,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameCrossProjectionNorm.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameCrossProjectionNorm.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.FrameProjectionGap",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FrameProjectionGap.lean",
+      "package_relative_path": "src/Foundations/GlobalEmbedding/Paper/FrameProjectionGap.lean",
+      "source_git_blob": "f26738615d6a2e1f27a3c44d6bc8b4be4b565d53",
+      "source_sha256": "b0dec8fed55c7d48abe179d9c9b5a436654db7f155da203dde9e07d6d4d664c4",
+      "imports": [
+        "GlobalEmbedding.Paper.FrameCrossProjectionNorm",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint"
+      ],
+      "source_bytes": 2710,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Installation.FirstJetClass",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/FirstJetClass.lean",
+      "package_relative_path": "CriticalEmbedding/Installation/FirstJetClass.lean",
+      "source_git_blob": "7244acf526f8129dfa3603b443edf4d9bdd30526",
+      "source_sha256": "6fff604321590ebb16087876b9d6b61380b2ebfcb37e014d26488005371e776f",
+      "imports": [
+        "GlobalEmbedding.Paper.FrameProjectionGap",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ],
+      "source_bytes": 5390,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FirstJetClass.olean",
+        "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FirstJetClass.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "NormalPolar.ConstructionProjectorAlgebra",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean",
+      "package_relative_path": "src/Probes/NormalPolar/ConstructionProjectorAlgebra.lean",
+      "source_git_blob": "09d215674ed8d090b1f4f15a9bf32028e21c1381",
+      "source_sha256": "f90dff57db88a65d826c8c73c87faebca626e5b742693c5d06638ee9864fccb9",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Tactic.NoncommRing"
+      ],
+      "source_bytes": 3094,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionProjectorAlgebra.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "NormalPolar.InverseSqrtSeries",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/InverseSqrtSeries.lean",
+      "package_relative_path": "src/Probes/NormalPolar/InverseSqrtSeries.lean",
+      "source_git_blob": "938bc1f0b0a8efe89a40c077750090ccb9437bca",
+      "source_sha256": "243cf4e5a12c1b81deb692299a0930b05b408f7f23fdef950fc5be9eb3d58350",
+      "imports": [
+        "Mathlib.Analysis.Analytic.Binomial",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.Analysis.Normed.Group.Bounded"
+      ],
+      "source_bytes": 5451,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "NormalPolar.ConstructionInverseSqrtAlgebra",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean",
+      "package_relative_path": "src/Probes/NormalPolar/ConstructionInverseSqrtAlgebra.lean",
+      "source_git_blob": "d581a02187ab98e6320a32ba227f47c2c625e9bd",
+      "source_sha256": "c9814cce5e3d870fb2f06bdd534c84e2b4ea174ad8524626d5c4830ecfd2c4ce",
+      "imports": [
+        "NormalPolar.InverseSqrtSeries",
+        "Mathlib.Analysis.Normed.Ring.InfiniteSum",
+        "Mathlib.Analysis.SpecificLimits.Normed",
+        "Mathlib.Tactic"
+      ],
+      "source_bytes": 2825,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionInverseSqrtAlgebra.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "NormalPolar.ConstructionPolarAlgebra",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionPolarAlgebra.lean",
+      "package_relative_path": "src/Probes/NormalPolar/ConstructionPolarAlgebra.lean",
+      "source_git_blob": "5d39824ae6c7da590bb7480628153e893e5ae14d",
+      "source_sha256": "92343548b51c971e98efd8c5d8cb94d493a263057f90f44192249c2f0bb8cfff",
+      "imports": [
+        "NormalPolar.ConstructionProjectorAlgebra",
+        "NormalPolar.ConstructionInverseSqrtAlgebra"
+      ],
+      "source_bytes": 5223,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPolarAlgebra.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPolarAlgebra.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "NormalPolar.ConstructionNormalEquiv",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionNormalEquiv.lean",
+      "package_relative_path": "src/Probes/NormalPolar/ConstructionNormalEquiv.lean",
+      "source_git_blob": "1a9d3ef19f1e9128cd6ad975f09c45e5c4e14de5",
+      "source_sha256": "bc332c4d1e42cce253d0ac865fdc212b1f84af6c05d4ab1b12a49215b31620c8",
+      "imports": [
+        "NormalPolar.ConstructionPolarAlgebra"
+      ],
+      "source_bytes": 4732,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionNormalEquiv.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionNormalEquiv.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Probes.ActualFixedMetricNormalProjection",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/Probes/ActualFixedMetricNormalProjection.lean",
+      "package_relative_path": "src/Probes/Probes/ActualFixedMetricNormalProjection.lean",
+      "source_git_blob": "7320cf4a16b34b0e8370728e4f350df10529edb6",
+      "source_sha256": "66721b4401ebc8923857ab08f1ff19f3065a84c50350e2093df09a5c8c9d7aac",
+      "imports": [
+        "GlobalEmbedding.Paper.NormalProjectionGramFormula",
+        "Mathlib.Analysis.Calculus.FDeriv.CompCLM",
+        "Mathlib.Analysis.Calculus.FDeriv.Add",
+        "Mathlib.Tactic.Module",
+        "Mathlib.Tactic.GCongr"
+      ],
+      "source_bytes": 7752,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Probes/ActualFixedMetricNormalProjection.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.InverseDerivativeBounds",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean",
+      "package_relative_path": "src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean",
+      "source_git_blob": "6a85a21c51eb7b38029e36dabc50734517db001b",
+      "source_sha256": "aa18ca4caa4971bb8e19f7b7930a29d8dfdf3c5816a67ec1f7e630c28fc77608",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+        "Mathlib.Analysis.Calculus.FDeriv.Mul"
+      ],
+      "source_bytes": 6917,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Smoothing.WeightedActualInverse",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedActualInverse.lean",
+      "package_relative_path": "src/Analysis/Smoothing/WeightedActualInverse.lean",
+      "source_git_blob": "bd0cf1d7793ba87d0efa8f5a040382e5ab96b9e2",
+      "source_sha256": "2cf58dcb064175ac796411cb4fec3f77c7ac5d3bdef9e2eeb1886a35ba2dc716",
+      "imports": [
+        "GlobalEmbedding.Paper.InverseDerivativeBounds",
+        "Mathlib.Analysis.Calculus.ContDiff.Operations"
+      ],
+      "source_bytes": 5654,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualInverse.olean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Smoothing/WeightedActualInverse.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualInverse.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.CoerciveInverseBounds",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean",
+      "package_relative_path": "src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean",
+      "source_git_blob": "52d7fe5f24f1614b36689f03aab6bdfa95f38a5f",
+      "source_sha256": "09535a9a79dc845119f976dfd56fd495af5943223d50890ae50b9b40ed99f12b",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Topology.Algebra.Module.FiniteDimension",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ],
+      "source_bytes": 2932,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Smoothing.WeightedCoerciveInverse",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedCoerciveInverse.lean",
+      "package_relative_path": "src/Analysis/Smoothing/WeightedCoerciveInverse.lean",
+      "source_git_blob": "d611a604d7264c01dd864a83fd5ce5dae4727fe5",
+      "source_sha256": "af9bd5ca3287e93bba83396b451b369a4adf932fed62fcd541572ecdf59b3caa",
+      "imports": [
+        "Smoothing.WeightedActualInverse",
+        "GlobalEmbedding.Paper.CoerciveInverseBounds",
+        "Mathlib.Analysis.Normed.Operator.Banach"
+      ],
+      "source_bytes": 2222,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.FiniteCjNorm",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean",
+      "package_relative_path": "src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean",
+      "source_git_blob": "2b18040e84b519e2570d99e7f5ec7c3eac89724b",
+      "source_sha256": "1e49311fb45b04b94654ec6598f45e8b42a15d032f9372dace8a7fcfb150de62",
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries",
+        "Mathlib.Order.ConditionallyCompleteLattice.Basic"
+      ],
+      "source_bytes": 1014,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.FiniteCjNormSpecification",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FiniteCjNormSpecification.lean",
+      "package_relative_path": "src/Foundations/GlobalEmbedding/Paper/FiniteCjNormSpecification.lean",
+      "source_git_blob": "26f3d9dafc8eda26cf94a6d09e66cd3db6307036",
+      "source_sha256": "0b081e5be2663caa2d67117bf6dcef46587f3ce7aa4b195aceff0671225ce954",
+      "imports": [
+        "GlobalEmbedding.Paper.FiniteCjNorm"
+      ],
+      "source_bytes": 2310,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNormSpecification.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNormSpecification.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.IncrementsWeightedFirstOrder",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean",
+      "package_relative_path": "src/Foundations/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean",
+      "source_git_blob": "c80d991f4a520979192e92a915b4c5f0f932e378",
+      "source_sha256": "416b1355c09bb802f75ec8156598178fefb7e5d9ac6e041617891e7258e75481",
+      "imports": [
+        "GlobalEmbedding.Paper.FiniteCjNormSpecification",
+        "Mathlib.Analysis.Calculus.ContDiff.Bounds"
+      ],
+      "source_bytes": 11913,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Smoothing.WeightedActualGram",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedActualGram.lean",
+      "package_relative_path": "src/Analysis/Smoothing/WeightedActualGram.lean",
+      "source_git_blob": "a39da6d5fbd719f0a4c4ba13d1e5e4834e28fdcb",
+      "source_sha256": "2171d759a0d10363e4fea032902c0af845122192f2531b2d087c87390b7e38bd",
+      "imports": [
+        "Smoothing.WeightedCoerciveInverse",
+        "GlobalEmbedding.Paper.IncrementsWeightedFirstOrder",
+        "GlobalEmbedding.Paper.FreeGramRightInverse",
+        "GlobalEmbedding.Paper.NormalProjectionGramFormula"
+      ],
+      "source_bytes": 7901,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualGram.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Smoothing.WeightedActualOperations",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedActualOperations.lean",
+      "package_relative_path": "src/Analysis/Smoothing/WeightedActualOperations.lean",
+      "source_git_blob": "72974ffb7b48317383b9af4ad8ee82a1d5f03366",
+      "source_sha256": "be2159126d60a413b8fc0ddebc7cd1d9f62006a2f3b19d482dcba8ea7219e3d1",
+      "imports": [
+        "Smoothing.WeightedActualGram"
+      ],
+      "source_bytes": 2330,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualOperations.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedActualOperations.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Probes.ActualNormalCompression",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/Probes/ActualNormalCompression.lean",
+      "package_relative_path": "src/Probes/Probes/ActualNormalCompression.lean",
+      "source_git_blob": "583de65321c43432b2326a0bcdbe2d58623aa4f9",
+      "source_sha256": "1a407ba4886f90b4b88f344f669b3288fdb592b2ffdb4e2c74b3076800c853ca",
+      "imports": [
+        "Probes.ActualFixedMetricNormalProjection",
+        "Smoothing.WeightedActualOperations"
+      ],
+      "source_bytes": 10343,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompression.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Probes.ActualNormalCompressionResponse",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/Probes/ActualNormalCompressionResponse.lean",
+      "package_relative_path": "src/Probes/Probes/ActualNormalCompressionResponse.lean",
+      "source_git_blob": "06514484406907995832231f5da21c8da931a747",
+      "source_sha256": "ee14f11dce4117e713cbcd3231143ea2530cbab754b7869937d2774c8599b48a",
+      "imports": [
+        "Probes.ActualNormalCompression",
+        "Probes.ActualFixedMetricNormalProjection",
+        "Mathlib.Analysis.Calculus.FDeriv.Mul"
+      ],
+      "source_bytes": 9566,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompressionResponse.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/Probes/ActualNormalCompressionResponse.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "NormalPolar.ConstructionCompression",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionCompression.lean",
+      "package_relative_path": "src/Probes/NormalPolar/ConstructionCompression.lean",
+      "source_git_blob": "ff0fd00d7b71e73b7d1a33299b0bf9180c7782ff",
+      "source_sha256": "d2d66f49a8c8a2bcee321efb6245e2e6392b9fa0682454084c662b66f0cc6c32",
+      "imports": [
+        "NormalPolar.ConstructionNormalEquiv",
+        "Probes.ActualNormalCompressionResponse"
+      ],
+      "source_bytes": 8151,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionCompression.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionCompression.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "NormalPolar.ConstructionPositiveBranch",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionPositiveBranch.lean",
+      "package_relative_path": "src/Probes/NormalPolar/ConstructionPositiveBranch.lean",
+      "source_git_blob": "789ea9b500024e45e7a8c9c33ff022a1348c841c",
+      "source_sha256": "1d274916bf16b1cb31280b11839494a54a72cf89c178a88a3b5d3d079c56e034",
+      "imports": [
+        "NormalPolar.ConstructionCompression",
+        "Mathlib.Analysis.InnerProductSpace.Positive"
+      ],
+      "source_bytes": 4806,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "NormalPolar.CompressionQuantitative",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/CompressionQuantitative.lean",
+      "package_relative_path": "src/Probes/NormalPolar/CompressionQuantitative.lean",
+      "source_git_blob": "449a82ae93c0d064afa079029cf152797488d48c",
+      "source_sha256": "65f018320ced74659ea1cf2f72bf1134a88d8de19eca154993f28abb19f01dbb",
+      "imports": [
+        "NormalPolar.ConstructionPositiveBranch"
+      ],
+      "source_bytes": 7400,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/CompressionQuantitative.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/CompressionQuantitative.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "NormalPolar.InverseSqrtQuantitative",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/InverseSqrtQuantitative.lean",
+      "package_relative_path": "src/Probes/NormalPolar/InverseSqrtQuantitative.lean",
+      "source_git_blob": "7dd611f1fa4391c1ed5bf3137272989b33a33002",
+      "source_sha256": "a632c4791343e0f3beb50f7e334bd66f7b68f7a6f174a29354f3ddf68d0fdb9c",
+      "imports": [
+        "NormalPolar.CompressionQuantitative"
+      ],
+      "source_bytes": 5646,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtQuantitative.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtQuantitative.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "NormalPolar.ExplicitGapOperator",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ExplicitGapOperator.lean",
+      "package_relative_path": "src/Probes/NormalPolar/ExplicitGapOperator.lean",
+      "source_git_blob": "5780e47244a2dce3bdb95ac9387a96cdda072bb6",
+      "source_sha256": "809608dd2dce8f11305d8ac49e54adc3fef1283f116b6d1cd130cc87c2e65bf6",
+      "imports": [
+        "NormalPolar.InverseSqrtQuantitative"
+      ],
+      "source_bytes": 5433,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Installation.PolarGap",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/PolarGap.lean",
+      "package_relative_path": "CriticalEmbedding/Installation/PolarGap.lean",
+      "source_git_blob": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+      "source_sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+      "imports": [
+        "GlobalEmbedding.Paper.FrameProjectionGap",
+        "NormalPolar.ExplicitGapOperator",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "source_bytes": 6728,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean",
+        "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Installation.UniformPolar",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/UniformPolar.lean",
+      "package_relative_path": "CriticalEmbedding/Installation/UniformPolar.lean",
+      "source_git_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+      "source_sha256": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+      "imports": [
+        "CriticalEmbedding.Installation.FirstJetClass",
+        "CriticalEmbedding.Installation.PolarGap",
+        "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+        "Mathlib.Analysis.Calculus.ContDiff.Comp"
+      ],
+      "source_bytes": 7195,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean",
+        "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeNaturality",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/NativeNaturality.lean",
+      "package_relative_path": "CriticalEmbedding/Installation/NativeNaturality.lean",
+      "source_git_blob": "e4a484cb44d842410bfb50ae10bb39c7336c93c4",
+      "source_sha256": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef",
+      "imports": [
+        "CriticalEmbedding.Installation.NativeResidual",
+        "CriticalEmbedding.Installation.UniformPolar",
+        "GlobalEmbedding.Paper.NormalSpace",
+        "Mathlib.Geometry.Manifold.MFDeriv.Atlas"
+      ],
+      "source_bytes": 10161,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeNaturality.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Installation.FourierMeanDebit",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/FourierMeanDebit.lean",
+      "package_relative_path": "CriticalEmbedding/Installation/FourierMeanDebit.lean",
+      "source_git_blob": "9fd1edcd504823fe47f61255fdf2e71530e31ff2",
+      "source_sha256": "af034a6fc80a138b1eef8111da3ba0f69aa03d718cf0aa2a5649d95f01d22484",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Algebra.Ring.Periodic",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+        "Mathlib.LinearAlgebra.Finsupp.LinearCombination",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Module"
+      ],
+      "source_bytes": 15140,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "GlobalEmbedding.Paper.SymmetricBilinearDescendUnique",
+      "package": "globalEmbedding",
+      "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.lean",
+      "package_relative_path": "src/Foundations/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.lean",
+      "source_git_blob": "67974707230a64d57d6a13178038fae4a0b239b1",
+      "source_sha256": "0240c850797d0d90bebfe2f94202d674ee07edab2e19f08f6453fd90c0ffd1ce",
+      "imports": [
+        "GlobalEmbedding.Paper.SymmetricBilinearDescendEvaluation"
+      ],
+      "source_bytes": 1477,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.olean",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.olean",
+        "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.olean",
+        "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/SymmetricBilinearDescendUnique.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+      "package_relative_path": "CriticalEmbedding/Foundations/Phase1/TensorInterfaces.lean",
+      "source_git_blob": "5ec5f4138b381435e822964de9e32b009596fbf7",
+      "source_sha256": "68786048b03e59a6a3224d0b985b685f5bbdc8dad00afc031a35cff79c809b85",
+      "imports": [
+        "CriticalEmbedding.Foundations.Target",
+        "GlobalEmbedding.Paper.SymmetricBilinearDescendUnique",
+        "GlobalEmbedding.Paper.SymmetricSquareLinearMap"
+      ],
+      "source_bytes": 4170,
+      "other_objects": [
+        "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Phase1/TensorInterfaces.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Reference.InterfaceDraft",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Reference/InterfaceDraft.lean",
+      "package_relative_path": "CriticalEmbedding/Reference/InterfaceDraft.lean",
+      "source_git_blob": "f87322759b8bb5121523bdc574a8dde7fd214a33",
+      "source_sha256": "212d7bd7f30b34831e6776de5ab9b443c455394d3c143e6955c3af8f51a9f5d7",
+      "imports": [
+        "CriticalEmbedding.Foundations.Target"
+      ],
+      "source_bytes": 3407,
+      "other_objects": [
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/InterfaceDraft.olean",
+        "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/InterfaceDraft.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/InterfaceDraft.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Reference.MetricReserve",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Reference/MetricReserve.lean",
+      "package_relative_path": "CriticalEmbedding/Reference/MetricReserve.lean",
+      "source_git_blob": "81ee08351a824f6ddd8560ce6438ad4c61de2ab9",
+      "source_sha256": "dfacc031547c322b0ac64d83b50447e166071638d565e278b0083a7382ec90fd",
+      "imports": [
+        "CriticalEmbedding.Foundations.Phase1.TensorInterfaces",
+        "CriticalEmbedding.Reference.InterfaceDraft",
+        "Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection",
+        "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+        "Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+        "Mathlib.Analysis.LocallyConvex.Bounded",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "source_bytes": 21755,
+      "other_objects": [
+        "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.olean",
+        "/workspace/scratch/b4ae3891f810/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/MetricReserve.olean"
+      ],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Installation.SlowDebit",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/SlowDebit.lean",
+      "package_relative_path": "CriticalEmbedding/Installation/SlowDebit.lean",
+      "source_git_blob": "442cd24ae26c79927dac616b8b83a515131a8836",
+      "source_sha256": "54e50766a2fefc77eaa3c28a2aa5bb7d8bb2e14ab085e1594edd3004ee96ae42",
+      "imports": [
+        "CriticalEmbedding.Reference.MetricReserve"
+      ],
+      "source_bytes": 7270,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Installation.FourPartDebit",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/FourPartDebit.lean",
+      "package_relative_path": "CriticalEmbedding/Installation/FourPartDebit.lean",
+      "source_git_blob": "1c69197df2c0994a5b2553be667e91df597126ec",
+      "source_sha256": "65121fd0cfc8d51264e15aac72f1a751074f6fa9071364f7d520b336c5adb523",
+      "imports": [
+        "CriticalEmbedding.Installation.SlowDebit",
+        "Mathlib.Geometry.Manifold.Algebra.Structures"
+      ],
+      "source_bytes": 8913,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.TorsionCharacterDetection",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean",
+      "source_git_blob": "236cfc9cebf5c7de2e2d6a5dfa8a5da607c37711",
+      "source_sha256": "1b415cdbba1155ab81e27eb41bfbf8af3c1068013a818ef15879c565eae73731",
+      "imports": [
+        "Mathlib.Algebra.Field.ZMod",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Topology.Instances.AddCircle.Real"
+      ],
+      "source_bytes": 5298,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.TorusCharacterDetection",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean",
+      "source_git_blob": "5878faa81cd9da043623e47fc944d9b26c510e73",
+      "source_sha256": "c2eb3442a419b2415c21a90a8443ec5c73a75beae0a9908c011304533f85c73f",
+      "imports": [
+        "CriticalEmbedding.Coefficients.Continuation.TorsionCharacterDetection",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        "Mathlib.LinearAlgebra.Matrix.Adjugate"
+      ],
+      "source_bytes": 5526,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Kernel.Composition.Lemmas",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Composition/Lemmas.lean",
+      "package_relative_path": "Mathlib/Probability/Kernel/Composition/Lemmas.lean",
+      "source_git_blob": "b8e1bfc27491132b03a78ddf617a3bad539f8e74",
+      "source_sha256": "477e2653c0f0c3fc2e090f0c3b88c03327e85a53d669c33a749cbd35b1e8d496",
+      "imports": [
+        "Mathlib.Probability.Kernel.Composition.MeasureComp"
+      ],
+      "source_bytes": 6849,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Kernel.MeasurableIntegral",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/MeasurableIntegral.lean",
+      "package_relative_path": "Mathlib/Probability/Kernel/MeasurableIntegral.lean",
+      "source_git_blob": "75f460d859ff1d058e4cb4013ce4ea61edb5874f",
+      "source_sha256": "cb3328028aaf16844ed77aaaf93a84c5b3ac151387721e10ab0eb3d6cb8bacf2",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.Probability.Kernel.MeasurableLIntegral"
+      ],
+      "source_bytes": 7597,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Kernel.Composition.IntegralCompProd",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Composition/IntegralCompProd.lean",
+      "package_relative_path": "Mathlib/Probability/Kernel/Composition/IntegralCompProd.lean",
+      "source_git_blob": "e5dc82faf185a81a9ee9d5bfe9343af3bb164176",
+      "source_sha256": "63d6910812460219e752c47108f455d68cd8f0b3d159a42a9931563091561dab",
+      "imports": [
+        "Mathlib.Probability.Kernel.Composition.MeasureComp",
+        "Mathlib.Probability.Kernel.MeasurableIntegral"
+      ],
+      "source_bytes": 26702,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.lean",
+      "source_git_blob": "b6d5bd3eea65a4061a06a8a941147183f4b346b4",
+      "source_sha256": "54a1c16a7c65792d80521ffcb089649ec686cfd661234fe3ae5005b302dc0dc0",
+      "imports": [
+        "Mathlib.MeasureTheory.Constructions.Polish.Basic",
+        "Mathlib.Analysis.Real.Cardinality"
+      ],
+      "source_bytes": 3137,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Kernel.Disintegration.Basic",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Disintegration/Basic.lean",
+      "package_relative_path": "Mathlib/Probability/Kernel/Disintegration/Basic.lean",
+      "source_git_blob": "3ec17eed315ce6601cf737c3f1024c2707c9afc7",
+      "source_sha256": "33d05226faea1931341d24f9b47eb43d31d8c5f9ae189103708cbf6f3e8d56d6",
+      "imports": [
+        "Mathlib.Probability.Kernel.Composition.MeasureCompProd"
+      ],
+      "source_bytes": 9811,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.lean",
+      "source_git_blob": "bb7532ccf189e14096f4d85bf11590432c1ac3ce",
+      "source_sha256": "707869a6d29cb73ac03b7c6b579d01707acdfe7a4cefa1c1ad2683fb5763543d",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.SimpleFuncDenseLp"
+      ],
+      "source_bytes": 2636,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.AEEqOfIntegral",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/AEEqOfIntegral.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/AEEqOfIntegral.lean",
+      "source_git_blob": "e0bdeb7200c298d30bd50a41bdcb3cb982e8ffc5",
+      "source_sha256": "08afb977f9b8574ffdb0a8e3c3b442ad32394f1bdf4f9117bbaa1bb57edccfc3",
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Continuous",
+        "Mathlib.Analysis.Normed.Module.HahnBanach",
+        "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+        "Mathlib.Order.Filter.Ring",
+        "Mathlib.MeasureTheory.Function.AEEqOfLIntegral",
+        "Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp"
+      ],
+      "source_bytes": 22789,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Kernel.Disintegration.MeasurableStieltjes",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Disintegration/MeasurableStieltjes.lean",
+      "package_relative_path": "Mathlib/Probability/Kernel/Disintegration/MeasurableStieltjes.lean",
+      "source_git_blob": "592efa05dd4e2ee2bf58bc3edadce35501e8612c",
+      "source_sha256": "699616a49df54f4aeeeb2c29c74861cf08e76cfe4c78effd3da1979b47b47774",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic",
+        "Mathlib.MeasureTheory.Measure.GiryMonad",
+        "Mathlib.MeasureTheory.Measure.Stieltjes",
+        "Mathlib.Analysis.Normed.Order.Lattice"
+      ],
+      "source_bytes": 22955,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Kernel.Disintegration.CDFToKernel",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.lean",
+      "package_relative_path": "Mathlib/Probability/Kernel/Disintegration/CDFToKernel.lean",
+      "source_git_blob": "ffda87e1c3370647a584a62c8bc589d235d0bfce",
+      "source_sha256": "849360d552757c37943a0f7b34e37fb172a4e82984327716da7b43eb6e5db4c0",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.AEEqOfIntegral",
+        "Mathlib.Probability.Kernel.Composition.CompProd",
+        "Mathlib.Probability.Kernel.Disintegration.MeasurableStieltjes"
+      ],
+      "source_bytes": 32903,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Kernel.Disintegration.CondCDF",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Disintegration/CondCDF.lean",
+      "package_relative_path": "Mathlib/Probability/Kernel/Disintegration/CondCDF.lean",
+      "source_git_blob": "f99e677c84148626a089cb7c583aafd13ef1e7b3",
+      "source_sha256": "aa2d68e816b64567d6f7014bc3ab27b380f43086a55de08dbe6b568cf0e432da",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym",
+        "Mathlib.Probability.Kernel.Disintegration.CDFToKernel"
+      ],
+      "source_bytes": 16395,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.LpSeminorm.Trim",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/LpSeminorm/Trim.lean",
+      "source_git_blob": "f27509ea01a24cc4770a665d3963b2f988cdfdd1",
+      "source_sha256": "294c32b829b71b2afb563b2db61c3f8dadcc6a9df3c84b537d641ece0fad1f3d",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.LpSeminorm.Basic"
+      ],
+      "source_bytes": 3051,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.AEMeasurable",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.lean",
+      "source_git_blob": "6566cb235b68416988c418f1d95fa885b9e7d2ec",
+      "source_sha256": "907eab65ef5a4000aa4b09c10f50e44b9e5ce2f10b70503acf5217351bf11032",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.LpSeminorm.Trim",
+        "Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp"
+      ],
+      "source_bytes": 24657,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.Unique",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/ConditionalExpectation/Unique.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/ConditionalExpectation/Unique.lean",
+      "source_git_blob": "a03439cfd343c030fd43241b83bd927a3771c56a",
+      "source_sha256": "4abf9c9ec864500d35921f198de8297ddc741da0439edf26a6c763ced36458d1",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.AEEqOfIntegral",
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.AEMeasurable"
+      ],
+      "source_bytes": 10099,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL2",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/ConditionalExpectation/CondexpL2.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/ConditionalExpectation/CondexpL2.lean",
+      "source_git_blob": "4b4d7489851daa292836dafebc838c56ac66df7f",
+      "source_sha256": "f557b0de3842a24dd6d4cc5742f36ca16d4540b88ea380c3a7fc32bd910bc98a",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.Unique",
+        "Mathlib.MeasureTheory.Function.L2Space"
+      ],
+      "source_bytes": 24507,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.LpSpace.CompleteOfCompleteLp",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSpace/CompleteOfCompleteLp.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/LpSpace/CompleteOfCompleteLp.lean",
+      "source_git_blob": "98935feb74aa633e09711b7c312c819c5a06e05f",
+      "source_sha256": "9b64d8f3e58c77a99d5c057d5abb5e5ea919ae52bb0337e94ed63721bf0d4972",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp"
+      ],
+      "source_bytes": 5695,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/ConditionalExpectation/CondexpL1.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/ConditionalExpectation/CondexpL1.lean",
+      "source_git_blob": "a8a0ec2eff2e1c58433b067a466b207dda62c384",
+      "source_sha256": "88606ee571b17af24343581d668a25144cbd3cf66d9c1bc061acb1396de176a3",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL2",
+        "Mathlib.MeasureTheory.Function.LpSpace.CompleteOfCompleteLp"
+      ],
+      "source_bytes": 25568,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.lean",
+      "source_git_blob": "934fedb89273bcbb364df940c6786a54edb0b341",
+      "source_sha256": "0582d8e79c33b3f292404e288bf59e7d483b47fbb21037e0010818b56999e3a6",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.LpSpace.Basic",
+        "Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp"
+      ],
+      "source_bytes": 7409,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/ConditionalExpectation/Basic.lean",
+      "source_git_blob": "ceab3f723318d73ce7cf09d15969ba521dee03f2",
+      "source_sha256": "2cb74d9fa592b990532d3a36f40f0ea4ccd4c949be6db924e466fde85b848bd7",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.CondexpL1",
+        "Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum"
+      ],
+      "source_bytes": 24972,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/ConditionalExpectation/Indicator.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/ConditionalExpectation/Indicator.lean",
+      "source_git_blob": "ade8b4e56b4b657da29933acf17a62827e0353ee",
+      "source_sha256": "0e7ad224c57a6af902ba42330da97af280ea7125bb1d24103e15de1342293311",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic"
+      ],
+      "source_bytes": 9517,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/ConditionalExpectation/PullOut.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/ConditionalExpectation/PullOut.lean",
+      "source_git_blob": "a9d4af203f065cc8eb9f18a664e4cd01a7cc9cf0",
+      "source_sha256": "8646ad86f61437941f0ed707acb95d61fa08fac2095e5777884f4d3da121a3d0",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic",
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator",
+        "Mathlib.MeasureTheory.Function.Holder"
+      ],
+      "source_bytes": 14821,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.UniformIntegrable",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/UniformIntegrable.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/UniformIntegrable.lean",
+      "source_git_blob": "9e7113217e77a1058e35bd6348317d2e79eecd0a",
+      "source_sha256": "99d29c31a13ffc076b3524dd22d0f200f2e00191c3ae307c66a1fb9e23adbd49",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.L1Space.Integrable"
+      ],
+      "source_bytes": 49723,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.VectorMeasure.Defs",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Defs.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/VectorMeasure/Defs.lean",
+      "source_git_blob": "6a1e66ea3e80eb91862e3ca7f2ea8d3aab018b71",
+      "source_sha256": "569027875dd5acb89536b9342034750dda4d51445b847f220ee8a92a0cb1fcf1",
+      "imports": [
+        "Mathlib.MeasureTheory.MeasurableSpace.Defs",
+        "Mathlib.Topology.Algebra.InfiniteSum.Defs",
+        "Mathlib.Topology.MetricSpace.Pseudo.Defs"
+      ],
+      "source_bytes": 2900,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.VectorMeasure.Basic",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Basic.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/VectorMeasure/Basic.lean",
+      "source_git_blob": "6ae832d16bfa07eed23bf1ca4a29e8ae2f1fd5a0",
+      "source_sha256": "9b0a3e475e71612eeb89fb85cae9aef368249bf0b5ee285be803607418021f2b",
+      "imports": [
+        "Mathlib.MeasureTheory.PiSystem",
+        "Mathlib.MeasureTheory.VectorMeasure.Defs",
+        "Mathlib.Topology.Algebra.InfiniteSum.Module",
+        "Mathlib.MeasureTheory.MeasurableSpace.Constructions",
+        "Mathlib.Topology.Algebra.InfiniteSum.Order",
+        "Mathlib.Topology.Metrizable.Uniformity"
+      ],
+      "source_bytes": 15812,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.VectorMeasure.Operations",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Operations.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/VectorMeasure/Operations.lean",
+      "source_git_blob": "b5ea6d1ec0144ab8d74ba7b26175736e1312aab3",
+      "source_sha256": "c0c9a88f556df2182729ff43e53bac06ee26825d364a7a60cf6d45014870ab6a",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Real",
+        "Mathlib.MeasureTheory.VectorMeasure.Basic"
+      ],
+      "source_bytes": 20602,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.VectorMeasure.Relations",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Relations.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/VectorMeasure/Relations.lean",
+      "source_git_blob": "e363a4a64b4bcfa011b2c40502c0351d6e5a6142",
+      "source_sha256": "c76ddc3ff2ea758cdbbaa3360e38dbd31d1da57c38583e387a753cc39bdaa621",
+      "imports": [
+        "Mathlib.MeasureTheory.VectorMeasure.Operations"
+      ],
+      "source_bytes": 8527,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Complex",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Complex.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Measure/Complex.lean",
+      "source_git_blob": "58a81c0ee5135133df2102700d245389e204bc96",
+      "source_sha256": "25fcdd70c94672c868af6e135371ba3745e4c2a9cf536944d4750562abff1921",
+      "imports": [
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.MeasureTheory.VectorMeasure.Relations"
+      ],
+      "source_bytes": 4512,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.VectorMeasure.Order",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Order.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/VectorMeasure/Order.lean",
+      "source_git_blob": "602ee5467d07171d5b737c437b08ba4cb775ce70",
+      "source_sha256": "86e50becdb4bbef7c0fafa4ddbeb43d2be21ad431665a09b4a8cd5576416d5fa",
+      "imports": [
+        "Mathlib.MeasureTheory.VectorMeasure.Operations"
+      ],
+      "source_bytes": 15009,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Hahn.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/VectorMeasure/Decomposition/Hahn.lean",
+      "source_git_blob": "fe98449eda1b54e08d61e8840245a15ae2a77f46",
+      "source_sha256": "4767a4de2d6183ce8d4486dd52dbb31cbb65c5b4980d75ee328d6a1b5ba625d6",
+      "imports": [
+        "Mathlib.MeasureTheory.VectorMeasure.Order"
+      ],
+      "source_bytes": 20935,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.lean",
+      "source_git_blob": "4625d244f80003ca2470bf1a082946de985ff170",
+      "source_sha256": "498fbbe317d536b67feefddc702d31d5192c55ef81194dea4556e385129392bb",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.MutuallySingular",
+        "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Hahn",
+        "Mathlib.MeasureTheory.VectorMeasure.Relations"
+      ],
+      "source_bytes": 25243,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.VectorMeasure.WithDensity",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/WithDensity.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/VectorMeasure/WithDensity.lean",
+      "source_git_blob": "72f0ca3782527d19dd5efdd2a82b0fe0ed943cfd",
+      "source_sha256": "43801a5720f91d210544af63fe9d25b617a1ad7c51af8e4bb948070951ce1f8a",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.AEEqOfIntegral",
+        "Mathlib.MeasureTheory.VectorMeasure.Relations"
+      ],
+      "source_bytes": 9773,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Lebesgue",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/VectorMeasure/Decomposition/Lebesgue.lean",
+      "source_git_blob": "09199622873cfb58c9304f66fb1e054c3db5afe1",
+      "source_sha256": "c8ea713339cc57005822aeacea086887a460be0a5093c1d81dc59499ee3a73cc",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Complex",
+        "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue",
+        "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan",
+        "Mathlib.MeasureTheory.VectorMeasure.WithDensity"
+      ],
+      "source_bytes": 23041,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.lean",
+      "source_git_blob": "e61eedeb921bc4fdf7c6fa4f37f20cbb531d6071",
+      "source_sha256": "306c205c8a0ed4115efdd6b17953cfa33cd9a4e6e75cb57d9818eada1018ef92",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym",
+        "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Lebesgue"
+      ],
+      "source_bytes": 2671,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Topology.Semicontinuity.Lindelof",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Topology/Semicontinuity/Lindelof.lean",
+      "package_relative_path": "Mathlib/Topology/Semicontinuity/Lindelof.lean",
+      "source_git_blob": "ba3859a347fca4cd5a203d6b562407d8bf8d7746",
+      "source_sha256": "56b961a49b4b5a52f183bd5cb3e0417429354e3c6934979f5eb2b9b1a7618a12",
+      "imports": [
+        "Mathlib.Topology.Semicontinuity.Basic"
+      ],
+      "source_bytes": 4935,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Analysis.Convex.Approximation",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/Convex/Approximation.lean",
+      "package_relative_path": "Mathlib/Analysis/Convex/Approximation.lean",
+      "source_git_blob": "2c4a7786869a978384b29c607150e4045dfaeb93",
+      "source_sha256": "08d4dd9fd04a52257e721a23899b7d9976b84ef5ed0234e990150efc8556f265",
+      "imports": [
+        "Mathlib.Analysis.LocallyConvex.Separation",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Topology.Semicontinuity.Lindelof"
+      ],
+      "source_bytes": 15300,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Analysis.Normed.Affine.Convex",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Affine/Convex.lean",
+      "package_relative_path": "Mathlib/Analysis/Normed/Affine/Convex.lean",
+      "source_git_blob": "2076919715b73e091f3e936514c06a7b5b73b344",
+      "source_sha256": "169862270ab2871405c878aa11337472992523c695f9171a71d8a2b13d7e7ebc",
+      "imports": [
+        "Mathlib.Analysis.Convex.Between",
+        "Mathlib.Analysis.Normed.Affine.AddTorsorBases",
+        "Mathlib.Analysis.Normed.Affine.AddTorsor"
+      ],
+      "source_bytes": 5358,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Analysis.Convex.Continuous",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/Convex/Continuous.lean",
+      "package_relative_path": "Mathlib/Analysis/Convex/Continuous.lean",
+      "source_git_blob": "dc605f46dc73b0c6e5645e301f9f96deabbf2860",
+      "source_sha256": "1139e6653bced4668345509447f2465c89d51933a1a16b0f4205a99bc70484ea",
+      "imports": [
+        "Mathlib.Analysis.Convex.Intrinsic",
+        "Mathlib.Analysis.Normed.Affine.Convex"
+      ],
+      "source_bytes": 17130,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/ConditionalExpectation/CondJensen.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/ConditionalExpectation/CondJensen.lean",
+      "source_git_blob": "414b1d42c2da4a615c330a5ea3f7cd806834a330",
+      "source_sha256": "e204a27ca8953c318cc750be2d96ed5df200a430a2ba859ad326a0007884d41e",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator",
+        "Mathlib.Analysis.Convex.Approximation",
+        "Mathlib.Analysis.Convex.Continuous"
+      ],
+      "source_bytes": 16835,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSeminorm/LpNorm.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/LpSeminorm/LpNorm.lean",
+      "source_git_blob": "1368cc30d77173ce8b9f2649c969f55cd3de9ea6",
+      "source_sha256": "d03faf0e74d786d3b22c088909da478c9d4e021269e4efee89c3675b6c2229c6",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.Analysis.RCLike.Lemmas",
+        "Mathlib.Tactic.Positivity.Finset"
+      ],
+      "source_bytes": 12005,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.Real",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.lean",
+      "source_git_blob": "8395c7fee07318bfe164afa2d6509184a9cfd188",
+      "source_sha256": "73dc847418d064c7b8da3bdd7e49fa371f9e0fc50fb9c5263151afdf3ab222df",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic",
+        "Mathlib.MeasureTheory.Function.UniformIntegrable",
+        "Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym",
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm"
+      ],
+      "source_bytes": 18181,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Order.Restriction",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Order/Restriction.lean",
+      "package_relative_path": "Mathlib/Order/Restriction.lean",
+      "source_git_blob": "e5f7475638b24ff2566e119d5658fe38746e48f3",
+      "source_sha256": "4bafab8764beb5ae47d427df17b623038f70ac2aa194c50d976a8bb0bc7eeb12",
+      "imports": [
+        "Mathlib.Data.Finset.Update",
+        "Mathlib.Order.Interval.Finset.Basic"
+      ],
+      "source_bytes": 4455,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.MeasurableSpace.PreorderRestrict",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/MeasurableSpace/PreorderRestrict.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/MeasurableSpace/PreorderRestrict.lean",
+      "source_git_blob": "245776759ccb947b4625da466e07c8a6b2d00ca5",
+      "source_sha256": "4e5e2a2ecc2d9bb47cadaa0a7721a4fc9481e5160691611bb7ea6d30ff442e58",
+      "imports": [
+        "Mathlib.MeasureTheory.MeasurableSpace.Constructions",
+        "Mathlib.Order.Restriction"
+      ],
+      "source_bytes": 1192,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Process.Filtration",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Process/Filtration.lean",
+      "package_relative_path": "Mathlib/Probability/Process/Filtration.lean",
+      "source_git_blob": "8fab3265a953cb3fd72fcc9999b2ab4515d00644",
+      "source_sha256": "37c0c17b49973d734155a1db9b061d1e38d288a1d55cd99b856adc3fe4273d5d",
+      "imports": [
+        "Mathlib.MeasureTheory.Constructions.Cylinders",
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.Real",
+        "Mathlib.MeasureTheory.MeasurableSpace.PreorderRestrict"
+      ],
+      "source_bytes": 20965,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Process.Adapted",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Process/Adapted.lean",
+      "package_relative_path": "Mathlib/Probability/Process/Adapted.lean",
+      "source_git_blob": "f8307bdad2139fea88fb9a3a373ff1fd0534ed34",
+      "source_sha256": "a25fc28db542236648dc7a298c6c0ea0fd1789a5eba43c634b59b8ff2f26fa38",
+      "imports": [
+        "Mathlib.Probability.Process.Filtration"
+      ],
+      "source_bytes": 18983,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Process.Predictable",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Process/Predictable.lean",
+      "package_relative_path": "Mathlib/Probability/Process/Predictable.lean",
+      "source_git_blob": "256cb3bff218421de976104a3231aacad07c5b6e",
+      "source_sha256": "c630b30043afead15bd717dcdfaaec9ffb5ff17a1228542e40694b67cf61bc0a",
+      "imports": [
+        "Mathlib.Probability.Process.Adapted"
+      ],
+      "source_bytes": 12844,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Topology.Order.WithTop",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Topology/Order/WithTop.lean",
+      "package_relative_path": "Mathlib/Topology/Order/WithTop.lean",
+      "source_git_blob": "88fae060bbd92d743989cd8960fc5432219a1a36",
+      "source_sha256": "64a69214c6877576930c29f4b0bfd135486b6b3786a1333ca32bd732e072b0e1",
+      "imports": [
+        "Mathlib.Topology.Order.Basic"
+      ],
+      "source_bytes": 13008,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/BorelSpace/WithTop.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Constructions/BorelSpace/WithTop.lean",
+      "source_git_blob": "9a13abed88439e018183388d1697e55b76c9437b",
+      "source_sha256": "914a332e270be91281c69ef0642040ce463fe630a9b83bc074a9ab0a233f9a54",
+      "imports": [
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic",
+        "Mathlib.Topology.Order.WithTop"
+      ],
+      "source_bytes": 3101,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Process.Stopping",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Process/Stopping.lean",
+      "package_relative_path": "Mathlib/Probability/Process/Stopping.lean",
+      "source_git_blob": "bed86359b6881770aabda6e4c430093ff19f7b4b",
+      "source_sha256": "269ed2f5c2746a38c19c848a9945beb9468a0e54d1ed33017173cd41f65fb85a",
+      "imports": [
+        "Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop",
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator",
+        "Mathlib.Probability.Process.Adapted"
+      ],
+      "source_bytes": 67766,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Martingale.Basic",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Martingale/Basic.lean",
+      "package_relative_path": "Mathlib/Probability/Martingale/Basic.lean",
+      "source_git_blob": "9dfeeac93db1cb7188765cf97f724b55523a2f02",
+      "source_sha256": "5ba5ee7c324336d7910c2cf39d14838c3fccf602f4fbdf243ddc8c98f2b472e6",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut",
+        "Mathlib.Probability.Process.Predictable",
+        "Mathlib.Probability.Process.Stopping"
+      ],
+      "source_bytes": 30079,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Notation",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Notation.lean",
+      "package_relative_path": "Mathlib/Probability/Notation.lean",
+      "source_git_blob": "64c55535e22fb4209dda9ef1370239f15cb0c924",
+      "source_sha256": "4645668703593e7234bf04bca817bbc3be142ce9005f31f6f73de6323595b032",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic",
+        "Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue"
+      ],
+      "source_bytes": 3156,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Process.HittingTime",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Process/HittingTime.lean",
+      "package_relative_path": "Mathlib/Probability/Process/HittingTime.lean",
+      "source_git_blob": "14676deec89586b9940dce3f9f86842618e5b15d",
+      "source_sha256": "48a7b7f18dff4734230077c62ddc431a2f37165783ea81b6a35a2b601bffd36e",
+      "imports": [
+        "Mathlib.Probability.Process.Stopping",
+        "Mathlib.Tactic.AdaptationNote"
+      ],
+      "source_bytes": 22260,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Martingale.Upcrossing",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Martingale/Upcrossing.lean",
+      "package_relative_path": "Mathlib/Probability/Martingale/Upcrossing.lean",
+      "source_git_blob": "6d8d90621445ee83bd6755df1fd9e7847d116cd2",
+      "source_sha256": "33d199772b492427c738292c005135e688ff37d22d1c820f96ad3c5313e018be",
+      "imports": [
+        "Mathlib.Probability.Martingale.Basic",
+        "Mathlib.Probability.Notation",
+        "Mathlib.Probability.Process.HittingTime",
+        "Mathlib.Tactic.AdaptationNote"
+      ],
+      "source_bytes": 40196,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Process.Indistinguishable",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Process/Indistinguishable.lean",
+      "package_relative_path": "Mathlib/Probability/Process/Indistinguishable.lean",
+      "source_git_blob": "8b05edf62f3f30e892d891532cfea0a71d78e100",
+      "source_sha256": "9e52ef0371aa647c63c9ddae754a03fb54d715e8aa23fa7adbb4c35cf2c79506",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.MeasureSpaceDef"
+      ],
+      "source_bytes": 4262,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Process.LimitProcess",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Process/LimitProcess.lean",
+      "package_relative_path": "Mathlib/Probability/Process/LimitProcess.lean",
+      "source_git_blob": "acbe2dc24ab0ca2020aacc784af97f94b3f7dafa",
+      "source_sha256": "08454414d6100cbc7aafe31d8c24bb07d6ef330608258cd932e80ce09b25cc02",
+      "imports": [
+        "Mathlib.Probability.Process.Filtration",
+        "Mathlib.Probability.Process.Indistinguishable"
+      ],
+      "source_bytes": 13095,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Martingale.Convergence",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Martingale/Convergence.lean",
+      "package_relative_path": "Mathlib/Probability/Martingale/Convergence.lean",
+      "source_git_blob": "98aae26f428723c31aa89624ae93f898c6158fb0",
+      "source_sha256": "56d9dd22d2f245307b2ca6e9f2f8d87d1189e589f84ed52bf62496c1e4ca749c",
+      "imports": [
+        "Mathlib.Probability.Martingale.Upcrossing",
+        "Mathlib.Probability.Process.LimitProcess"
+      ],
+      "source_bytes": 25053,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Process.PartitionFiltration",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Process/PartitionFiltration.lean",
+      "package_relative_path": "Mathlib/Probability/Process/PartitionFiltration.lean",
+      "source_git_blob": "c939d13315f3effdc033d0680723f4321dd40cee",
+      "source_sha256": "e04dd41206587a82ebb1d380eca83c8f764e8633c01cb919a113a10ef7fb126d",
+      "imports": [
+        "Mathlib.Probability.Process.Filtration"
+      ],
+      "source_bytes": 6507,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Kernel.Disintegration.Density",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Disintegration/Density.lean",
+      "package_relative_path": "Mathlib/Probability/Kernel/Disintegration/Density.lean",
+      "source_git_blob": "751ef5e489652a04ffe21850ae1b215f06a19784",
+      "source_sha256": "bd40be5760f81f3d5d27ec86ca22279322a66f1b4b23f9421aad6b8a57a7f585",
+      "imports": [
+        "Mathlib.Probability.Kernel.Composition.MapComap",
+        "Mathlib.Probability.Martingale.Convergence",
+        "Mathlib.Probability.Process.PartitionFiltration"
+      ],
+      "source_bytes": 39665,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Kernel.Disintegration.StandardBorel",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Disintegration/StandardBorel.lean",
+      "package_relative_path": "Mathlib/Probability/Kernel/Disintegration/StandardBorel.lean",
+      "source_git_blob": "1b53cb7f6b0c7c3efe78f02442d9ff9d835d901a",
+      "source_sha256": "292a2faeedc9960aefc2d0f1f89fc114bc25c57d597f7131c12ddebf066a0d82",
+      "imports": [
+        "Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal",
+        "Mathlib.Probability.Kernel.Disintegration.Basic",
+        "Mathlib.Probability.Kernel.Disintegration.CondCDF",
+        "Mathlib.Probability.Kernel.Disintegration.Density"
+      ],
+      "source_bytes": 20275,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Kernel.Disintegration.Integral",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Disintegration/Integral.lean",
+      "package_relative_path": "Mathlib/Probability/Kernel/Disintegration/Integral.lean",
+      "source_git_blob": "075d79c51a27d88e0aa1bddbdd68e679603ca626",
+      "source_sha256": "c7026554cee6aab693ac055cf1852b7d122b86b5dcf7c21d4fa627b4bbeccbee",
+      "imports": [
+        "Mathlib.Probability.Kernel.Composition.IntegralCompProd",
+        "Mathlib.Probability.Kernel.Disintegration.StandardBorel"
+      ],
+      "source_bytes": 11577,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Kernel.Disintegration.Unique",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Disintegration/Unique.lean",
+      "package_relative_path": "Mathlib/Probability/Kernel/Disintegration/Unique.lean",
+      "source_git_blob": "5813fe8241ba5070a409d1c2ba3808f983134b79",
+      "source_sha256": "8548ebe451cbe533816bee5fd76c3b2d23ae1defabac321c8af37463822bf0c2",
+      "imports": [
+        "Mathlib.Probability.Kernel.Disintegration.Integral"
+      ],
+      "source_bytes": 8465,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Kernel.CondDistrib",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/CondDistrib.lean",
+      "package_relative_path": "Mathlib/Probability/Kernel/CondDistrib.lean",
+      "source_git_blob": "543a4dcb8202b941d9a2d88d4ab312b7a7f8267f",
+      "source_sha256": "815f468944aa75722ca2b2d7174142f54873fc772eb2c3aaf78db58f8c7187ae",
+      "imports": [
+        "Mathlib.Probability.Kernel.Composition.Lemmas",
+        "Mathlib.Probability.Kernel.Disintegration.Unique"
+      ],
+      "source_bytes": 24716,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Kernel.Condexp",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Condexp.lean",
+      "package_relative_path": "Mathlib/Probability/Kernel/Condexp.lean",
+      "source_git_blob": "608ba550e9476b5368d91db5a45f9435366b4f36",
+      "source_sha256": "924115e7b7145e342403354ee0a0af682550a3df6f6398a5ecc5b4544ac39d5a",
+      "imports": [
+        "Mathlib.Probability.Kernel.CondDistrib"
+      ],
+      "source_bytes": 16299,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.Tilted",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Tilted.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Measure/Tilted.lean",
+      "source_git_blob": "8233b26569c9ed030708480060214a82a5bd448e",
+      "source_sha256": "355cce542b03dd9130d9511f80ae803cc11a12ba9e6a947e68402b124be2165f",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym"
+      ],
+      "source_bytes": 16989,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/Fourier/BoundedContinuousFunctionChar.lean",
+      "package_relative_path": "Mathlib/Analysis/Fourier/BoundedContinuousFunctionChar.lean",
+      "source_git_blob": "a256b08941600c9d1c71e3f6467b34cbd7d9b49a",
+      "source_sha256": "b186d7913b3a1b1e6571afac202fd96b49e58a486957aaf69e3672b8c5b6d197",
+      "imports": [
+        "Mathlib.Algebra.MonoidAlgebra.Basic",
+        "Mathlib.Analysis.Complex.Circle",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Topology.ContinuousMap.Bounded.Star"
+      ],
+      "source_bytes": 7183,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Analysis.Fourier.Notation",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/Fourier/Notation.lean",
+      "package_relative_path": "Mathlib/Analysis/Fourier/Notation.lean",
+      "source_git_blob": "137ab2bee2815752b86af2d1ab0c570754d66a10",
+      "source_sha256": "45365b23797e851900639fdf7ffd1370ac8d8c345f0f18653b1b36da67adf5b2",
+      "imports": [
+        "Mathlib.Topology.Algebra.Module.Equiv.Basic"
+      ],
+      "source_bytes": 8506,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Analysis.Fourier.FourierTransform",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/Fourier/FourierTransform.lean",
+      "package_relative_path": "Mathlib/Analysis/Fourier/FourierTransform.lean",
+      "source_git_blob": "a4fcdb63bca2f4f33931522aaa1675200c50411a",
+      "source_sha256": "c0ec17d6fe299ef298af1391769dd809268e894055fa2470abc932f11ddc775b",
+      "imports": [
+        "Mathlib.Analysis.Complex.Circle",
+        "Mathlib.Analysis.Fourier.Notation",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Integral.Prod"
+      ],
+      "source_bytes": 28129,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Group.IntegralConvolution",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Group/IntegralConvolution.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Group/IntegralConvolution.lean",
+      "source_git_blob": "3693c5c4ca3b52932debaece2b79ae9f33c2cb37",
+      "source_sha256": "046cce7906832f655bfba37ed2f207494c036688551fc60661ebee8246aac27d",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Prod"
+      ],
+      "source_bytes": 1855,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Analysis.SpecificLimits.RCLike",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/SpecificLimits/RCLike.lean",
+      "package_relative_path": "Mathlib/Analysis/SpecificLimits/RCLike.lean",
+      "source_git_blob": "13ffc14903f3a07269da877a76fa99cd84325d03",
+      "source_sha256": "fa95aaf90f89fe2a34e14f3332cb59156f45997b7481b7e2c4bff0153039fe99",
+      "imports": [
+        "Mathlib.Analysis.RCLike.Basic",
+        "Mathlib.Data.EReal.Inv"
+      ],
+      "source_bytes": 985,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.lean",
+      "package_relative_path": "Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.lean",
+      "source_git_blob": "055231c5fd74fe3f509adef1ccd86a0940e97f7c",
+      "source_sha256": "d3711d5d5b528b8d1733d531d5ae78bc77d13a68079a7243af3251abc48380f7",
+      "imports": [
+        "Mathlib.Analysis.Complex.Convex",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv",
+        "Mathlib.Analysis.SpecificLimits.RCLike"
+      ],
+      "source_bytes": 20512,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.MulExpNegMulSq",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSq.lean",
+      "package_relative_path": "Mathlib/Analysis/SpecialFunctions/MulExpNegMulSq.lean",
+      "source_git_blob": "d8eb861fbb9afade8d3eae7095e2110df813c272",
+      "source_sha256": "cf3f89d018b4ab0c8cc08aabe6bb622286d0b2ba3ccc6e9a2457301d4b710ba5",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Topology.ContinuousMap.Bounded.Normed",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic"
+      ],
+      "source_bytes": 7390,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.RegularityCompacts",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/RegularityCompacts.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Measure/RegularityCompacts.lean",
+      "source_git_blob": "5be996f8de22adba2f36117cedc2e2b70704f1ef",
+      "source_sha256": "42e5d9b7eb46368d6193419404a0f2dfa604644a31e35b1d9fd52c1561ab7722",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Regular",
+        "Mathlib.Topology.Metrizable.CompletelyMetrizable",
+        "Mathlib.Analysis.Normed.Group.Basic"
+      ],
+      "source_bytes": 10531,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Algebra.Order.Group.DenselyOrdered",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Algebra/Order/Group/DenselyOrdered.lean",
+      "package_relative_path": "Mathlib/Algebra/Order/Group/DenselyOrdered.lean",
+      "source_git_blob": "a9d94d80b08850301feefdd58067c1edac361f1e",
+      "source_sha256": "5f775d47f35e7f6def297fcf009d2d2cb96d85725fb4c51752989b3f871f1b79",
+      "imports": [
+        "Mathlib.Algebra.Order.Monoid.Defs",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE",
+        "Mathlib.Algebra.Order.Group.Defs",
+        "Mathlib.Algebra.Order.Group.Unbundled.Basic",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual",
+        "Mathlib.Algebra.Order.Monoid.Unbundled.Pow"
+      ],
+      "source_bytes": 4712,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Topology.Algebra.Order.LiminfLimsup",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Topology/Algebra/Order/LiminfLimsup.lean",
+      "package_relative_path": "Mathlib/Topology/Algebra/Order/LiminfLimsup.lean",
+      "source_git_blob": "75b4ea8bded1fdbe7fb7f60bd1b15fd2145b7829",
+      "source_sha256": "7426e0fe0cefb8a20c66bc552dccbb2dac6547dad6adb04ed6ef6d2cf35726dc",
+      "imports": [
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Topology.Algebra.Group.ContinuousDiv",
+        "Mathlib.Topology.Order.LiminfLimsup",
+        "Mathlib.Algebra.Order.Group.DenselyOrdered"
+      ],
+      "source_bytes": 13625,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Integral.BoundedContinuousFunction",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.lean",
+      "source_git_blob": "bc4df9e2112c7b0a2e66f90c5df31126723cc62b",
+      "source_sha256": "89c45aeaa9a8d521f104047c81b1a5542ad6475884805b68f336755a61fd61fa",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        "Mathlib.Topology.Algebra.Order.LiminfLimsup",
+        "Mathlib.Topology.ContinuousMap.Bounded.Normed"
+      ],
+      "source_bytes": 9320,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Analysis.SpecialFunctions.MulExpNegMulSqIntegral",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.lean",
+      "package_relative_path": "Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.lean",
+      "source_git_blob": "4fbab02894724c3b799c9e04e4a8da77cae36e8c",
+      "source_sha256": "7a29e46a98d82c802d22756e65ea7245e166167fda9fe3bc212b74cbf2c1379c",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+        "Mathlib.Analysis.SpecialFunctions.MulExpNegMulSq",
+        "Mathlib.MeasureTheory.Measure.RegularityCompacts",
+        "Mathlib.Topology.ContinuousMap.StoneWeierstrass",
+        "Mathlib.MeasureTheory.Integral.BoundedContinuousFunction"
+      ],
+      "source_bytes": 14281,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.HasOuterApproxClosed",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/HasOuterApproxClosed.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Measure/HasOuterApproxClosed.lean",
+      "source_git_blob": "2aa356cacf4ed762da8100df1865d134ba0a7b04",
+      "source_sha256": "c6d93043e58153710aae856cc8883a13f9df936847a6d075fd85899ae8de5ca5",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.BoundedContinuousFunction",
+        "Mathlib.Topology.MetricSpace.ThickenedIndicator",
+        "Mathlib.MeasureTheory.Integral.IntegrableOn"
+      ],
+      "source_bytes": 15156,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Analysis.RCLike.BoundedContinuous",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/RCLike/BoundedContinuous.lean",
+      "package_relative_path": "Mathlib/Analysis/RCLike/BoundedContinuous.lean",
+      "source_git_blob": "5a0a8dbf629a397b2b62ca8c0537456b9cfb40fe",
+      "source_sha256": "ecddf3bab76306f2c8e1e2c53d7a18f5941666a7c49917c9366e8eba5c8b6b91",
+      "imports": [
+        "Mathlib.Algebra.Algebra.Subalgebra.Tower",
+        "Mathlib.Analysis.RCLike.Basic",
+        "Mathlib.Topology.ContinuousMap.Bounded.Star",
+        "Mathlib.Analysis.Normed.Operator.NNNorm"
+      ],
+      "source_bytes": 2218,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.FiniteMeasureExt",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/FiniteMeasureExt.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Measure/FiniteMeasureExt.lean",
+      "source_git_blob": "9a41ab5ebf517200f9ec358bb9b47093b7af7406",
+      "source_sha256": "184ec3123a661a4bcd97024ae01451e73876fb972de66e832d30fc014895d19c",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.MulExpNegMulSqIntegral",
+        "Mathlib.MeasureTheory.Measure.HasOuterApproxClosed",
+        "Mathlib.Analysis.RCLike.BoundedContinuous"
+      ],
+      "source_bytes": 4048,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean",
+      "package_relative_path": "Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean",
+      "source_git_blob": "8642bb731c6c7d7982c045bce1fced92b98765f1",
+      "source_sha256": "3f90bba2eb49b295a4dd7bb80f5434f66c31ebdd2801a0bc82e5c9476c9b54e4",
+      "imports": [
+        "Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar",
+        "Mathlib.Analysis.Fourier.FourierTransform",
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.MeasureTheory.Group.IntegralConvolution",
+        "Mathlib.MeasureTheory.Integral.Pi",
+        "Mathlib.MeasureTheory.Measure.FiniteMeasureExt"
+      ],
+      "source_bytes": 26407,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Independence.Integrable",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Independence/Integrable.lean",
+      "package_relative_path": "Mathlib/Probability/Independence/Integrable.lean",
+      "source_git_blob": "c358de8d7f83abd6ef353dee38d355a4cddd2ad2",
+      "source_sha256": "37f12a99010067999efbed6bf9b2ea89a87c1a9ba42d10bc17a0b5b2aa1565c4",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.L1Space.Integrable",
+        "Mathlib.Probability.Independence.Basic"
+      ],
+      "source_bytes": 2590,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Independence.Integration",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Independence/Integration.lean",
+      "package_relative_path": "Mathlib/Probability/Independence/Integration.lean",
+      "source_git_blob": "545d20576b1184e691a5f438a1380e202d4eae8e",
+      "source_sha256": "2db634dc88af5572dec0b49e79de4fd509c49f891b311cc76b318627a5d4786a",
+      "imports": [
+        "Mathlib.MeasureTheory.Integral.Pi",
+        "Mathlib.Probability.Independence.Integrable",
+        "Mathlib.Probability.Notation"
+      ],
+      "source_bytes": 28787,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Moments.Covariance",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Moments/Covariance.lean",
+      "package_relative_path": "Mathlib/Probability/Moments/Covariance.lean",
+      "source_git_blob": "ab7994201d9b6d3e1adb81554329fd8215469d27",
+      "source_sha256": "7f261bcecb104697357f2c51f1c66154153236f3266264ba7c5dd7b8519665fd",
+      "imports": [
+        "Mathlib.Probability.Independence.Basic",
+        "Mathlib.Probability.Notation",
+        "Mathlib.Probability.Independence.Integration"
+      ],
+      "source_bytes": 14062,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Moments.Variance",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Moments/Variance.lean",
+      "package_relative_path": "Mathlib/Probability/Moments/Variance.lean",
+      "source_git_blob": "11864e20ef5d62daf68d4d316c0dd06d73d90d18",
+      "source_sha256": "0bcf0e00025e061b358fbde009fc35cd2e6dc28749d724513d08caa76e69415e",
+      "imports": [
+        "Mathlib.Probability.Moments.Covariance",
+        "Mathlib.MeasureTheory.Function.LpSeminorm.Prod",
+        "Mathlib.Probability.Independence.Integrable"
+      ],
+      "source_bytes": 25464,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.HasLaw",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/HasLaw.lean",
+      "package_relative_path": "Mathlib/Probability/HasLaw.lean",
+      "source_git_blob": "69037c1c1f65abaf7d0ac9dd12ea55fe5abdf27d",
+      "source_sha256": "7c8d6e2fc09e6d8a17148c1c32435a6826e6426f7127f16d76e1d964ad38ee2c",
+      "imports": [
+        "Mathlib.Probability.Density",
+        "Mathlib.Probability.Moments.Variance"
+      ],
+      "source_bytes": 12171,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.IdentDistrib",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/IdentDistrib.lean",
+      "package_relative_path": "Mathlib/Probability/IdentDistrib.lean",
+      "source_git_blob": "cff31a42fd1cab23efd54170d73c532ba7f24b99",
+      "source_sha256": "6b570dd12c3fb9fb6adf0b9fd77189a1b6cd5e6c2648f4005f8dd9e82f3cd227",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.UniformIntegrable",
+        "Mathlib.Probability.HasLaw"
+      ],
+      "source_bytes": 17300,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Moments.Basic",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Moments/Basic.lean",
+      "package_relative_path": "Mathlib/Probability/Moments/Basic.lean",
+      "source_git_blob": "cb1afda7058ca378322e3c06319c71979479deb0",
+      "source_sha256": "73264d34c22038347bc73821a45442346ce12756475359325ebb9340a89af8fa",
+      "imports": [
+        "Mathlib.Probability.IdentDistrib",
+        "Mathlib.Probability.Independence.Integration"
+      ],
+      "source_bytes": 24699,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Moments.IntegrableExpMul",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Moments/IntegrableExpMul.lean",
+      "package_relative_path": "Mathlib/Probability/Moments/IntegrableExpMul.lean",
+      "source_git_blob": "9762a0c75e83f3608a4cf67366a04e4e6a4b09ce",
+      "source_sha256": "9ddfb99776091f424dc7e1a86b6a456180e8186cae9ca1084541eff41aa9e3a8",
+      "imports": [
+        "Mathlib.MeasureTheory.Function.L1Space.Integrable"
+      ],
+      "source_bytes": 27380,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Moments.ComplexMGF",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Moments/ComplexMGF.lean",
+      "package_relative_path": "Mathlib/Probability/Moments/ComplexMGF.lean",
+      "source_git_blob": "51f2a264f12f5a088051e2f9d4b1350c9b2e3810",
+      "source_sha256": "f751605fb2770cacacae8fdf13756f31c97abe2c1ae0ad77f05b1374c660ba18",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic",
+        "Mathlib.Probability.Moments.Basic",
+        "Mathlib.Probability.Moments.IntegrableExpMul",
+        "Mathlib.Analysis.Calculus.ParametricIntegral",
+        "Mathlib.Analysis.Complex.CauchyIntegral"
+      ],
+      "source_bytes": 15396,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Moments.MGFAnalytic",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Moments/MGFAnalytic.lean",
+      "package_relative_path": "Mathlib/Probability/Moments/MGFAnalytic.lean",
+      "source_git_blob": "6a84881f747428f0a9b517d0c3a906be8a9ba105",
+      "source_sha256": "4cd9ee9d7724459443aef04ad083267bc1e11da13a98b28b6cf59bee9dbb94c2",
+      "imports": [
+        "Mathlib.Probability.Moments.ComplexMGF",
+        "Mathlib.Analysis.Calculus.Taylor",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Analytic"
+      ],
+      "source_bytes": 13235,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Moments.Tilted",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Moments/Tilted.lean",
+      "package_relative_path": "Mathlib/Probability/Moments/Tilted.lean",
+      "source_git_blob": "f2220a015e9ed803fde2716262005cda876ad51c",
+      "source_sha256": "122d9a24f200605a745ca7818012561f0bb182f687972d481e8947ce6ee7d59d",
+      "imports": [
+        "Mathlib.MeasureTheory.Measure.Tilted",
+        "Mathlib.Probability.Moments.MGFAnalytic"
+      ],
+      "source_bytes": 7302,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Probability.Moments.SubGaussian",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Moments/SubGaussian.lean",
+      "package_relative_path": "Mathlib/Probability/Moments/SubGaussian.lean",
+      "source_git_blob": "1ed5a3fa5441cd34745de2ff0f7ac7b2234db902",
+      "source_sha256": "37cb8c3862d015f9757d7071e21ff8d529ada9a5d0e82eb2e7f4ff05bbcfab70",
+      "imports": [
+        "Mathlib.Probability.Kernel.Condexp",
+        "Mathlib.Probability.Moments.Tilted"
+      ],
+      "source_bytes": 44817,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.DetectorConcentration",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/DetectorConcentration.lean",
+      "source_git_blob": "ba980c78c2f51585e59ad0c839901268db62ec5a",
+      "source_sha256": "dc8a5092f8f47644b1e870dd12d54c49aff6fa3bee9ffe81d252dfb2d717de11",
+      "imports": [
+        "Mathlib.Probability.Moments.SubGaussian"
+      ],
+      "source_bytes": 3891,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.FiniteFieldDetection",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/FiniteFieldDetection.lean",
+      "source_git_blob": "26bf1e528a770023a896f1edf8d4fc029d9644dc",
+      "source_sha256": "12d0913a783e9c1127237d760ad90fd1446bb810e125f04f67b73ac7bae68116",
+      "imports": [
+        "Mathlib.Algebra.Field.ZMod",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Data.ZMod.Basic",
+        "Mathlib.GroupTheory.Coset.Basic",
+        "Mathlib.MeasureTheory.Integral.Bochner.Set",
+        "Mathlib.MeasureTheory.Integral.Pi",
+        "Mathlib.MeasureTheory.MeasurableSpace.Instances",
+        "Mathlib.Probability.Independence.Basic",
+        "Mathlib.Probability.UniformOn",
+        "Mathlib.Tactic.FieldSimp"
+      ],
+      "source_bytes": 5663,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.SmallPrimeBudget",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean",
+      "source_git_blob": "06e1605e82a2086144f6d13a21ab4dd33ef4a574",
+      "source_sha256": "ea61a48accd68f03f40e998d72b1a343f7b74bba192ed640509fd6d441f1e659",
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "source_bytes": 3807,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.SmallPrimeDetection",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/SmallPrimeDetection.lean",
+      "source_git_blob": "1300703bf19ed74b0406bb8f3d33be2cc60c01e9",
+      "source_sha256": "bb457da9663305a4b30481769318b07933b852722f300e6cdd5a5ac49cd6b349",
+      "imports": [
+        "CriticalEmbedding.Coefficients.Continuation.DetectorConcentration",
+        "CriticalEmbedding.Coefficients.Continuation.FiniteFieldDetection",
+        "CriticalEmbedding.Coefficients.Continuation.SmallPrimeBudget"
+      ],
+      "source_bytes": 3549,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.LargePrimeDetection",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/LargePrimeDetection.lean",
+      "source_git_blob": "dcfd536ac1f05753dbc96ae2d88861bf7bb2c55b",
+      "source_sha256": "c214b0151b441fd5bbc19232adce68fdc20b584006a937919f42350c006d8569",
+      "imports": [
+        "CriticalEmbedding.Coefficients.Continuation.FiniteFieldDetection",
+        "Mathlib.Data.Nat.Choose.Bounds"
+      ],
+      "source_bytes": 6081,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.ResidueLattice",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/ResidueLattice.lean",
+      "source_git_blob": "bf85d9a7f72b9648ffaa324bc445f66ba50d6f34",
+      "source_sha256": "e370144cebb3a22523a353c2a19c2b50b2d995fdfc929659eef1e7bd29e6188a",
+      "imports": [
+        "Mathlib.Algebra.Order.Archimedean.Real.Basic",
+        "Mathlib.Analysis.Normed.Group.Constructions",
+        "Mathlib.Data.Int.ModEq",
+        "Mathlib.Analysis.Normed.Module.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "source_bytes": 5566,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "Mathlib.Data.Nat.ChineseRemainder",
+      "package": "mathlib",
+      "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Data/Nat/ChineseRemainder.lean",
+      "package_relative_path": "Mathlib/Data/Nat/ChineseRemainder.lean",
+      "source_git_blob": "431445943028575aeeab9f76872ed0e130a68b4c",
+      "source_sha256": "26f023b37522cb31e12664da7c212e76547df8715a42f311acdabdb33a2a6fb8",
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring.List",
+        "Mathlib.Algebra.Ring.Nat",
+        "Mathlib.Data.Nat.GCD.BigOperators",
+        "Mathlib.Data.Nat.ModEq"
+      ],
+      "source_bytes": 7842,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.FiniteResidueCRT",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/FiniteResidueCRT.lean",
+      "source_git_blob": "606636ca5ac8d486bb471c13d1f050353f72f93f",
+      "source_sha256": "8b7eacb98c3062b2ce8ff12c923425d6af6778e747933b8fd00c3cf9a7f566a1",
+      "imports": [
+        "CriticalEmbedding.Coefficients.Continuation.ResidueLattice",
+        "Mathlib.Data.Nat.ChineseRemainder",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Data.ZMod.Basic"
+      ],
+      "source_bytes": 4346,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.FullSparkDensity",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean",
+      "source_git_blob": "5d699871dc2d7baa290758eccdd5b0eac7f77dc9",
+      "source_sha256": "bbe6f1e07f9dff32f910a278bf1855a1e2afab171274d98ea3bbc7cd34790f08",
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Roots",
+        "Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff",
+        "Mathlib.Topology.Baire.Lemmas",
+        "Mathlib.Topology.Instances.Matrix",
+        "Mathlib.Topology.Instances.Real.Lemmas"
+      ],
+      "source_bytes": 3400,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.PrimeResidueFullSpark",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/PrimeResidueFullSpark.lean",
+      "source_git_blob": "9d04dd928a3bb3d004f22f3c391cd4951b85d4b4",
+      "source_sha256": "a6e384d30b8b7e3aed86b32bb2c89494d14f0b6db5b643f9caab2d66b90e979f",
+      "imports": [
+        "CriticalEmbedding.Coefficients.Continuation.FiniteResidueCRT",
+        "CriticalEmbedding.Coefficients.Continuation.FullSparkDensity"
+      ],
+      "source_bytes": 2453,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.PrimeMinorDetection",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean",
+      "source_git_blob": "661e34d9cf50110d77d9ff6c1fc9fbd8524fe322",
+      "source_sha256": "7873bad37e7ce67d3ee32bd685f0db3bd0a7d3b920a1280888a844c4f90b1216",
+      "imports": [
+        "Mathlib.Algebra.Field.ZMod",
+        "Mathlib.Data.Nat.PrimeFin",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse"
+      ],
+      "source_bytes": 3280,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.PrimeDetectionTransfer",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/PrimeDetectionTransfer.lean",
+      "source_git_blob": "6c967724a2278bd79db9b2cd3b1909a5d5a4cb93",
+      "source_sha256": "7cd9e802c9ccc1c752a3d097f78d9062f9ac441589be8eed34d1cbe5646e007e",
+      "imports": [
+        "CriticalEmbedding.Coefficients.Continuation.PrimeMinorDetection"
+      ],
+      "source_bytes": 4186,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.TwoBatchIntegerElection",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean",
+      "source_git_blob": "491191b34b246c7c1245f380a6369b26dc47acf4",
+      "source_sha256": "c5e3e91e55b2f63ad7faa45fd37e984540a1e2d850efc722eb1b2edf7661900c",
+      "imports": [
+        "CriticalEmbedding.Coefficients.Continuation.SmallPrimeDetection",
+        "CriticalEmbedding.Coefficients.Continuation.LargePrimeDetection",
+        "CriticalEmbedding.Coefficients.Continuation.PrimeResidueFullSpark",
+        "CriticalEmbedding.Coefficients.Continuation.PrimeDetectionTransfer"
+      ],
+      "source_bytes": 9748,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.TangentCharacterDetection",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/TangentCharacterDetection.lean",
+      "source_git_blob": "52d2736e5a15625cbdc23bf2e3d6fb83d0bcb21c",
+      "source_sha256": "20236cbd86d7d865049257d307161e85ad0219f90dcb6a9169d6bdc7e7ff4a69",
+      "imports": [
+        "CriticalEmbedding.Coefficients.Continuation.TorusCharacterDetection",
+        "CriticalEmbedding.Coefficients.Continuation.TwoBatchIntegerElection"
+      ],
+      "source_bytes": 3612,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Coefficients.Continuation.PhysicalCharacterReadings",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean",
+      "package_relative_path": "CriticalEmbedding/Coefficients/Continuation/PhysicalCharacterReadings.lean",
+      "source_git_blob": "78d455a77596b52515fb2fa95d6d67ffddec5591",
+      "source_sha256": "f4b496230113799806868e5342febd73cadab8ab2dce322f378eafd550d4bcf8",
+      "imports": [
+        "CriticalEmbedding.Coefficients.Continuation.TangentCharacterDetection",
+        "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+        "Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions"
+      ],
+      "source_bytes": 6372,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Installation.FourPartMean",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/FourPartMean.lean",
+      "package_relative_path": "CriticalEmbedding/Installation/FourPartMean.lean",
+      "source_git_blob": "14b4fc735c03d6ac3cafd7620d9a7babedc42eea",
+      "source_sha256": "a82c204e6b57c41205ca55159d36af2ef6f2040a71149a2270cf9edb1d3aac7b",
+      "imports": [
+        "CriticalEmbedding.Installation.NativeNaturality",
+        "CriticalEmbedding.Installation.FourierMeanDebit",
+        "CriticalEmbedding.Installation.FourPartDebit",
+        "CriticalEmbedding.Coefficients.Continuation.PhysicalCharacterReadings",
+        "Mathlib.Analysis.InnerProductSpace.LinearMap"
+      ],
+      "source_bytes": 21672,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    },
+    {
+      "module": "CriticalEmbedding.Installation.TerminalHaar",
+      "package": "CriticalEmbedding",
+      "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/TerminalHaar.lean",
+      "package_relative_path": "CriticalEmbedding/Installation/TerminalHaar.lean",
+      "source_git_blob": "e5f8c8674834888656696da5876c71860205e9c5",
+      "source_sha256": "6261035f43e02afe92bb2d5262c541e1a8a9a69b63497ef995b5e8e3eb0d7674",
+      "imports": [
+        "CriticalEmbedding.Installation.FourPartMean",
+        "Mathlib.Topology.Algebra.Group.ZPow",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Measure.Haar.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle"
+      ],
+      "source_bytes": 7698,
+      "other_objects": [],
+      "pinned_mathlib_local_cache_archives": []
+    }
+  ]
+}

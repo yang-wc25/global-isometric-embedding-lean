@@ -1,0 +1,5 @@
+ℹ [1979/1979] Built CriticalEmbedding.Coefficients.Continuation.SmallPrimeBudget (2.8s)
+info: CriticalEmbedding/Coefficients/Continuation/SmallPrimeBudget.lean:74:0: 'CriticalEmbedding.Coefficients.Continuation.smallPrimeMeanAndUnionBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (1979 jobs).

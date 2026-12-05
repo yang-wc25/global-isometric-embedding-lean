@@ -1,0 +1,22 @@
+{
+  "from_commit": "f7259096ee141996594fd06b59638a3c67a1639f",
+  "to_commit": "8baf34cc64f130b669be3ecf58c183cb5f5efed0",
+  "review": "FiniteReadings public theorem header byte-equal; anonymous top-level inverse-of-two instance moved inside proof. Checks adds original QuadraticUnitSphere import to cover the observed joint-import collision. Both outside all present B05 sources and prospective Stress-floor dependency closure.",
+  "project_import_closure_count": 122,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/Checks.lean",
+      "published_blob": "b987f9e8f5dda7716ecb8cbb6b36cc45dd276db3",
+      "not_in_own_project_import_closure": true,
+      "old_sha256": "e0e601d7acf4d4ee49b270aff09041d36830557684cb823198e16ad8354c2b6b",
+      "new_sha256": "21e2d4c3bc21fff0e3046f1146e25b0864fd1e53963758e7e1b9c2afd28b3aef"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramCoefficients/FiniteReadings.lean",
+      "published_blob": "0485b268a6d46205f3b0310fdb84311d46b9060a",
+      "not_in_own_project_import_closure": true,
+      "old_sha256": "7a20afdb885c99bfc0e6bd51f43caf68d8eee141b1b0b30bcbf68aa6aa7c0fd6",
+      "new_sha256": "5f2c0c1e0b2978cd7447adc49f4c73578e72c467019cafac7ae6371f06d3eeb8"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "time_utc": "2026-12-05T21:53:19.674781+00:00",
+  "main": "eee0302663d4934380f7cd3889fb1510be69f28b",
+  "claim_comment": 7446104081,
+  "claims_read_through_before_registration": 7446060821,
+  "plan_sha256": "663366a28dd3e832e11d2a0a2dab2ef5bdf8193e89af8822b1b9a6fddd8882e6",
+  "source_existed_at_registration": false,
+  "producer_compiled_at_registration": false,
+  "source": "CriticalEmbedding/NewBatch05/MetricKernelExtension.lean",
+  "public_declarations": [
+    "CriticalEmbedding.NewBatch05.smooth_metric_kernel_extension"
+  ],
+  "missing_original_dependency": "CriticalEmbedding.Foundations.Phase1.KernelLift",
+  "assigned_existing_agent": "/root"
+}

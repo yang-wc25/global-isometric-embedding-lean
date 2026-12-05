@@ -1,0 +1,1 @@
+CriticalEmbedding/NewBatch05/AngleAtlas.lean:1:0: error: object file '/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean' of module Mathlib.Analysis.SpecialFunctions.Complex.Circle does not exist

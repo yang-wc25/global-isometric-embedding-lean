@@ -1,0 +1,104 @@
+{
+  "module": "CriticalEmbedding.Coefficients.Continuation.TorsionCharacterDetection",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "1b415cdbba1155ab81e27eb41bfbf8af3c1068013a818ef15879c565eae73731",
+  "source_git_blob": "236cfc9cebf5c7de2e2d6a5dfa8a5da607c37711",
+  "queued_utc": "2026-12-05T21:52:18.192474+00:00",
+  "locked_utc": "2026-12-05T21:52:18.192483+00:00",
+  "block_slot": 2,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "1b415cdbba1155ab81e27eb41bfbf8af3c1068013a818ef15879c565eae73731",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 880033792,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2344882176,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/PulsePrimitive.setup.json",
+    "sha256": "835197c1893757f1c96a22a035b60a78bcbd1684d9bba2ae762f04f855566d56"
+  },
+  "staged_setup": {
+    "path": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.setup.json",
+    "sha256": "c05159679ec49c6338d95203a5b41e84eb24ba3942483de61e81b1c03e0b16c1",
+    "contents": {
+      "plugins": [],
+      "package": "criticalEmbedding",
+      "options": {},
+      "isModule": false,
+      "dynlibs": [],
+      "name": "CriticalEmbedding.Coefficients.Continuation.TorsionCharacterDetection",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean",
+    "-o",
+    "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean",
+    "-i",
+    "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.ilean",
+    "-c",
+    "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.c",
+    "--setup",
+    "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 1.9706068719970062,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-039-01.log",
+  "raw_log_sha256": "aa440d29c2378072706e787fcb7c0bc70f3dfa693f566900d920aa48ce8b64c5",
+  "source_after": "1b415cdbba1155ab81e27eb41bfbf8af3c1068013a818ef15879c565eae73731",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.ilean": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.ilean",
+      "sha256": "f269624d18045ee805906a40489dad8b2396746c20271cb9d07a00ff5f9cf1e6",
+      "bytes": 23427
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.c": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.c",
+      "sha256": "48401f0c9536706de6edc58431cfa812ac12398aa8eafa80c6d3fba645e90832",
+      "bytes": 8210
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.setup.json": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.setup.json",
+      "sha256": "c05159679ec49c6338d95203a5b41e84eb24ba3942483de61e81b1c03e0b16c1",
+      "bytes": 212
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean",
+      "sha256": "222961b2555680613fc5a5ff8c65795d7af4dc3585d55b221dd935ba6ff1591d",
+      "bytes": 82632
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 880021504,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2344562688,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T21:52:37.334958+00:00"
+}

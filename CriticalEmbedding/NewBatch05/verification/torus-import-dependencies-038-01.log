@@ -1,0 +1,15 @@
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.family_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.siteSum_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.masterPhase_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.base_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.SlowDebit.FourPartData.amplitude_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

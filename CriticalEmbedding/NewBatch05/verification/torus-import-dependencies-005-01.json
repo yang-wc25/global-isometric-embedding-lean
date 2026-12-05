@@ -1,0 +1,213 @@
+{
+  "module": "GlobalEmbedding.Paper.FrameProjectionGap",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FrameProjectionGap.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "b0dec8fed55c7d48abe179d9c9b5a436654db7f155da203dde9e07d6d4d664c4",
+  "source_git_blob": "f26738615d6a2e1f27a3c44d6bc8b4be4b565d53",
+  "queued_utc": "2026-12-05T21:45:19.431255+00:00",
+  "locked_utc": "2026-12-05T21:45:55.013511+00:00",
+  "block_slot": 1,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "b0dec8fed55c7d48abe179d9c9b5a436654db7f155da203dde9e07d6d4d664c4",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 992829440,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2393747456,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "GlobalEmbedding.Paper.FrameProjectionGap",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FrameProjectionGap.lean",
+    "source_git_blob": "f26738615d6a2e1f27a3c44d6bc8b4be4b565d53",
+    "source_sha256": "b0dec8fed55c7d48abe179d9c9b5a436654db7f155da203dde9e07d6d4d664c4",
+    "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "globalEmbedding/GlobalEmbedding:extraDep",
+          [
+            [
+              "@globalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "GlobalEmbedding.Paper.FrameCrossProjectionNorm transitive imports (legacy)",
+              "9d695827658e0eda"
+            ],
+            [
+              "GlobalEmbedding.Paper.FrameCrossProjectionNorm:importAllArts",
+              "3c1e2704f456a4c4"
+            ],
+            [
+              "Mathlib.Analysis.InnerProductSpace.Adjoint transitive imports (legacy)",
+              "c31cd53dba173925"
+            ],
+            [
+              "Mathlib.Analysis.InnerProductSpace.Adjoint:importAllArts",
+              "359ae9e51ca32f93"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FrameProjectionGap.lean": "df25e99fcc35e867",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: GlobalEmbedding.Paper.FrameProjectionGap": "71cbef16146a39ea",
+      "Package.id?: (some globalEmbedding)": "2c52ac3f4be1ecad",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FrameProjectionGap.lean -o /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean -i /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.c --setup /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean",
+        "sha256": "564009772470a4aab0b41fabc449ec3134b566ee3c1fc0bc108816b93e700b0c",
+        "bytes": 201216
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean.hash",
+        "sha256": "c4d6528946932ab7779b316dcc6a0e10676f906f354e839c3b1f9450b82b5961",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.ilean",
+        "sha256": "216a8cecbb0fb44e1521acd7b8f088c5a6408f06721c02470df64911a99b1f07",
+        "bytes": 8220
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.ilean.hash",
+        "sha256": "de5d784832347dead986a399a52e19b5ac0bd7dea4c8bd7cd49aceb20f988e93",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.c",
+        "sha256": "e7cca73c09d5bfa180b725074ee5d15e3905721f399969c35d865e155b5d1264",
+        "bytes": 1802
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.c.hash",
+        "sha256": "833878772a0f604bb1c43974ea5423ec4525677e47870522ae1c438360a18739",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.setup.json",
+        "sha256": "0244e96f9274d222b9d989e050e825261dd780e7901fb5610907d4e0a5187c77",
+        "bytes": 1709764
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.trace",
+        "sha256": "7c334753572fcb3280beecebea56c360c3338234877882267efb70ee71603520",
+        "bytes": 3204
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-005-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "b0dec8fed55c7d48abe179d9c9b5a436654db7f155da203dde9e07d6d4d664c4",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean.hash",
+      "sha256": "c4d6528946932ab7779b316dcc6a0e10676f906f354e839c3b1f9450b82b5961",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.ilean",
+      "sha256": "216a8cecbb0fb44e1521acd7b8f088c5a6408f06721c02470df64911a99b1f07",
+      "bytes": 8220
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.ilean.hash",
+      "sha256": "de5d784832347dead986a399a52e19b5ac0bd7dea4c8bd7cd49aceb20f988e93",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.c",
+      "sha256": "e7cca73c09d5bfa180b725074ee5d15e3905721f399969c35d865e155b5d1264",
+      "bytes": 1802
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.c.hash",
+      "sha256": "833878772a0f604bb1c43974ea5423ec4525677e47870522ae1c438360a18739",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FrameProjectionGap.setup.json",
+      "sha256": "0244e96f9274d222b9d989e050e825261dd780e7901fb5610907d4e0a5187c77",
+      "bytes": 1709764
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.trace",
+      "sha256": "7c334753572fcb3280beecebea56c360c3338234877882267efb70ee71603520",
+      "bytes": 3204
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FrameProjectionGap.olean",
+      "sha256": "564009772470a4aab0b41fabc449ec3134b566ee3c1fc0bc108816b93e700b0c",
+      "bytes": 201216
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 992825344,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2393747456,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:45:55.040832+00:00"
+}

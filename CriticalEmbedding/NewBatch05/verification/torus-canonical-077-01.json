@@ -1,0 +1,388 @@
+{
+  "plan_seq": 77,
+  "module": "Mathlib.Algebra.Order.Group.DenselyOrdered",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Algebra/Order/Group/DenselyOrdered.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "5f775d47f35e7f6def297fcf009d2d2cb96d85725fb4c51752989b3f871f1b79",
+  "queued_utc": "2026-12-05T22:35:16.670353+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:35:16.670406+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "5f775d47f35e7f6def297fcf009d2d2cb96d85725fb4c51752989b3f871f1b79",
+  "space_before_workspace": 405786624,
+  "space_before_tmp": 2082844672,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ilean": {
+      "sha256": "0f24928a448d97f47b77829d818f3e48c5de2ab32cb78a35ba5fbb40e69ec903",
+      "bytes": 15318
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ir": {
+      "sha256": "6a4ce4a103ef854bd8128d38f52506b70425545cdb5ddc5cd3f02e4f27ee8757",
+      "bytes": 2312
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ir.sig": {
+      "sha256": "ac700aef31910ce74ba924c8992887e18e8278fc2a186b9c6b26caa299f9ba86",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean": {
+      "sha256": "1eebe27103c478549b175a0f7d98b19b22dac90af7b9c15cf0f6f0b4cc12a4f0",
+      "bytes": 59896
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean.private": {
+      "sha256": "ada39e5a01bfc51598dd7bc7849f0c47274fc4a00dbf83aa27b32271f34aee00",
+      "bytes": 259304
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean.server": {
+      "sha256": "dac390eca94a59ba163c9c10c300e4a15fab67c603f7b184b4bed6e95686adc4",
+      "bytes": 5552
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Algebra/Order/Group/DenselyOrdered.c": {
+      "sha256": "bc84adcd213ba87f6391ab8cc04d82fd223723df17393dd1a144e89716c03568",
+      "bytes": 5689
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Algebra/Order/Group/DenselyOrdered.setup.json": {
+      "sha256": "e5df8906e2c6ba7ced2e74c311c7933297a519e4f57d13944ebe2c3e9e16b4ad",
+      "bytes": 562
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Algebra.Order.Group.DenselyOrdered:leanArts"
+  ],
+  "global_files_before": 63912,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 2.00036972000089,
+  "source_sha256_after": "5f775d47f35e7f6def297fcf009d2d2cb96d85725fb4c51752989b3f871f1b79",
+  "global_files_after": 63920,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ilean": {
+      "sha256": "0f24928a448d97f47b77829d818f3e48c5de2ab32cb78a35ba5fbb40e69ec903",
+      "bytes": 15318
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ilean.hash": {
+      "sha256": "abee73f141c74f117976c9b90f769f61c3c525c663ec1a3a6875611a47d9bfc1",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ir": {
+      "sha256": "6a4ce4a103ef854bd8128d38f52506b70425545cdb5ddc5cd3f02e4f27ee8757",
+      "bytes": 2312
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ir.hash": {
+      "sha256": "2d687fe1f2f187b5fc635cd8db80bddfde69bddf7605b80d26d915f8b3a9f0ec",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ir.sig": {
+      "sha256": "ac700aef31910ce74ba924c8992887e18e8278fc2a186b9c6b26caa299f9ba86",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ir.sig.hash": {
+      "sha256": "9d9d8a81688fd4dbe35b8598dbdc0f870331ea028d7e75448296a2237906fa8f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean": {
+      "sha256": "1eebe27103c478549b175a0f7d98b19b22dac90af7b9c15cf0f6f0b4cc12a4f0",
+      "bytes": 59896
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean.hash": {
+      "sha256": "c7d2577d57e02e30927a1875f4a7fd449fb60447b657ded18ee4b3adeedaf04d",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean.private": {
+      "sha256": "ada39e5a01bfc51598dd7bc7849f0c47274fc4a00dbf83aa27b32271f34aee00",
+      "bytes": 259304
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean.private.hash": {
+      "sha256": "c4774b9899b22546562ab1b98cd8675ad03e570ffd6c426d633ecb32d5fed6b7",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean.server": {
+      "sha256": "dac390eca94a59ba163c9c10c300e4a15fab67c603f7b184b4bed6e95686adc4",
+      "bytes": 5552
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean.server.hash": {
+      "sha256": "abc80c5398ed4726f9935b178b516545fcebf68911d3881b266229eb7443971f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.trace": {
+      "sha256": "866962c3bdd4021f5c4b2c09888e97785eb2cdd2d007c6c17d164ed5e1292cc3",
+      "bytes": 4605
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Algebra/Order/Group/DenselyOrdered.c": {
+      "sha256": "bc84adcd213ba87f6391ab8cc04d82fd223723df17393dd1a144e89716c03568",
+      "bytes": 5689
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Algebra/Order/Group/DenselyOrdered.c.hash": {
+      "sha256": "c7f7451a1d92b5338e3bf0cc71ce15e51c5ea5a0e82c60f948b0304c2aafc19e",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Algebra/Order/Group/DenselyOrdered.setup.json": {
+      "sha256": "d641d7bf1502567a384e494114b5c1353ff6309b7eb1aec0dc85b4c8d9ceb477",
+      "bytes": 216122
+    }
+  },
+  "raw_log_sha256": "8ff791f379439b1915fd21a0f34bab301c73966bf86ac35ca29b7660873e9315",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Algebra/Order/Group/DenselyOrdered.c": {
+      "before_stat": [
+        1080053,
+        5689,
+        1796508621391873258,
+        33188
+      ],
+      "after_stat": [
+        470115,
+        5689,
+        1796510118807749860,
+        33188
+      ],
+      "sha256_after": "bc84adcd213ba87f6391ab8cc04d82fd223723df17393dd1a144e89716c03568",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Algebra/Order/Group/DenselyOrdered.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470122,
+        16,
+        1796510118838932251,
+        33188
+      ],
+      "sha256_after": "c7f7451a1d92b5338e3bf0cc71ce15e51c5ea5a0e82c60f948b0304c2aafc19e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Algebra/Order/Group/DenselyOrdered.setup.json": {
+      "before_stat": [
+        1080046,
+        562,
+        1796508620217819256,
+        33188
+      ],
+      "after_stat": [
+        1080046,
+        216122,
+        1796510117724905361,
+        33188
+      ],
+      "sha256_after": "d641d7bf1502567a384e494114b5c1353ff6309b7eb1aec0dc85b4c8d9ceb477",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ilean": {
+      "before_stat": [
+        1080052,
+        15318,
+        1796508621391668835,
+        33188
+      ],
+      "after_stat": [
+        470114,
+        15318,
+        1796510118807493331,
+        33188
+      ],
+      "sha256_after": "0f24928a448d97f47b77829d818f3e48c5de2ab32cb78a35ba5fbb40e69ec903",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470119,
+        16,
+        1796510118838817671,
+        33188
+      ],
+      "sha256_after": "abee73f141c74f117976c9b90f769f61c3c525c663ec1a3a6875611a47d9bfc1",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ir": {
+      "before_stat": [
+        1080051,
+        2312,
+        1796508621384267159,
+        33188
+      ],
+      "after_stat": [
+        470113,
+        2312,
+        1796510118799851669,
+        33188
+      ],
+      "sha256_after": "6a4ce4a103ef854bd8128d38f52506b70425545cdb5ddc5cd3f02e4f27ee8757",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470121,
+        16,
+        1796510118838897289,
+        33188
+      ],
+      "sha256_after": "2d687fe1f2f187b5fc635cd8db80bddfde69bddf7605b80d26d915f8b3a9f0ec",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ir.sig": {
+      "before_stat": [
+        1080050,
+        176,
+        1796508621384225387,
+        33188
+      ],
+      "after_stat": [
+        470112,
+        176,
+        1796510118799806753,
+        33188
+      ],
+      "sha256_after": "ac700aef31910ce74ba924c8992887e18e8278fc2a186b9c6b26caa299f9ba86",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470120,
+        16,
+        1796510118838848407,
+        33188
+      ],
+      "sha256_after": "9d9d8a81688fd4dbe35b8598dbdc0f870331ea028d7e75448296a2237906fa8f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean": {
+      "before_stat": [
+        1080047,
+        59896,
+        1796508621376287066,
+        33188
+      ],
+      "after_stat": [
+        470109,
+        59896,
+        1796510118792524757,
+        33188
+      ],
+      "sha256_after": "1eebe27103c478549b175a0f7d98b19b22dac90af7b9c15cf0f6f0b4cc12a4f0",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470116,
+        16,
+        1796510118838314006,
+        33188
+      ],
+      "sha256_after": "c7d2577d57e02e30927a1875f4a7fd449fb60447b657ded18ee4b3adeedaf04d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean.private": {
+      "before_stat": [
+        1080049,
+        259304,
+        1796508621380287069,
+        33188
+      ],
+      "after_stat": [
+        470111,
+        259304,
+        1796510118796524756,
+        33188
+      ],
+      "sha256_after": "ada39e5a01bfc51598dd7bc7849f0c47274fc4a00dbf83aa27b32271f34aee00",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470118,
+        16,
+        1796510118838674800,
+        33188
+      ],
+      "sha256_after": "c4774b9899b22546562ab1b98cd8675ad03e570ffd6c426d633ecb32d5fed6b7",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean.server": {
+      "before_stat": [
+        1080048,
+        5552,
+        1796508621379223937,
+        33188
+      ],
+      "after_stat": [
+        470110,
+        5552,
+        1796510118794993137,
+        33188
+      ],
+      "sha256_after": "dac390eca94a59ba163c9c10c300e4a15fab67c603f7b184b4bed6e95686adc4",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470117,
+        16,
+        1796510118838357230,
+        33188
+      ],
+      "sha256_after": "abc80c5398ed4726f9935b178b516545fcebf68911d3881b266229eb7443971f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.trace": {
+      "before_stat": null,
+      "after_stat": [
+        470123,
+        4605,
+        1796510118839170023,
+        33188
+      ],
+      "sha256_after": "866962c3bdd4021f5c4b2c09888e97785eb2cdd2d007c6c17d164ed5e1292cc3",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.trace",
+    "sha256": "866962c3bdd4021f5c4b2c09888e97785eb2cdd2d007c6c17d164ed5e1292cc3",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "6e6e3bf86b948042.ir.sig",
+      "r": "b15738a4f4167527.ir",
+      "o": [
+        "d296e301f58e6d81.olean",
+        "e26382cb7db43ecb.olean.server",
+        "e6a4a2419a2b7236.olean.private"
+      ],
+      "m": true,
+      "i": "624a87403389882b.ilean",
+      "c": "406377c4ffc7dd10.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 405168128,
+  "space_after_tmp": 2082844672,
+  "lock_elapsed_seconds": 2.588186916997074,
+  "finished_utc": "2026-12-05T22:35:19.258595+00:00"
+}

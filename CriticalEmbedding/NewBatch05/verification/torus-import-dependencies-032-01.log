@@ -1,0 +1,29 @@
+'CriticalEmbedding.Installation.trigWave_eq_coefficient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.trigRealize_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.formalTrigMean_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.formalTrigMean_gram_of_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.formalTrigMean_gram_injective_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.formalTrigMean_gram_integer_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.formalTrigMean_coefficients_of_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.harmonicWave_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.harmonicPrimitive_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.harmonicPrimitiveVelocity_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.harmonicWave_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.harmonicPrimitive_velocity_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.fourModePrimitive_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.sharedAxis_site_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.sharedAxis_zeroCharacter_debit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

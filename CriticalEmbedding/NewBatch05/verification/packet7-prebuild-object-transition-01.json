@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-05T22:38:02.813370+00:00",
+  "modules": [
+    {
+      "module": "HomEvaluation",
+      "actual_canonical_receipt": "packet7-prebuild-hom-evaluation-01.json",
+      "exit_code": 0,
+      "elapsed_seconds": 4.510963569002342,
+      "source_sha256": "7ccccc7c9c1d126947a71a937d305e6e2a67317789ab83a7e5e334bee39768bf",
+      "historical_independent_import_object_sha256": "fe6a1a490a18d7ddc4b120503f16062c25112c6860d3535a93205ed372812578",
+      "canonical_object_sha256_at_root_check": "36e602bba6e1875d9444b85831f1f9311a767f3f7604b83d8aa409fd0c707b37",
+      "real_trace_sha256": "0c41c08d67a20a6b90f18e8b3593bca2615234ebbe8e46af7ea728848916ce83",
+      "trace_synthetic": false,
+      "raw_log_sha256": "a1bfa9933a37c416ce2a3c7dd02b59c4d397f0499417ab54119c5be9843f626b"
+    },
+    {
+      "module": "OriginalMaterialKernelHom",
+      "actual_canonical_receipt": "packet7-prebuild-material-hom-01.json",
+      "exit_code": 0,
+      "elapsed_seconds": 25.305418614996597,
+      "source_sha256": "98dcdabcdfd19e82e68bc1bf053abcf3cd194750564eed396e0f0eda7badff12",
+      "historical_independent_import_object_sha256": "fad46d279f54255586817a794ac9a914033ed48d370feb27b0b682bd50c1c0ea",
+      "canonical_object_sha256_at_root_check": "9382f369851da623fd2fe261f3b1b406dd10caeec1f6695400b3b55bad056193",
+      "real_trace_sha256": "41539523772ce3a40fc8e446798c3ac8138adcd13dabceb35ee8a8a3ad694b91",
+      "trace_synthetic": false,
+      "raw_log_sha256": "62bee59db35a9cc663aa72e5af0361fc55302afad8df94a99525ff16c211b7c9"
+    }
+  ],
+  "historical_strict_reader_inputs_not_rewritten": true,
+  "canonical_objects_need_not_equal_prior_native_objects": true,
+  "final_reader_lake_build_still_pending": true
+}

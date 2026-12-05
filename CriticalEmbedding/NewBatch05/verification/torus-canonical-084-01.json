@@ -1,0 +1,388 @@
+{
+  "plan_seq": 84,
+  "module": "Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "3f90bba2eb49b295a4dd7bb80f5434f66c31ebdd2801a0bc82e5c9476c9b54e4",
+  "queued_utc": "2026-12-05T22:35:58.597239+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:35:58.597271+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "3f90bba2eb49b295a4dd7bb80f5434f66c31ebdd2801a0bc82e5c9476c9b54e4",
+  "space_before_workspace": 391221248,
+  "space_before_tmp": 2081599488,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ilean": {
+      "sha256": "5676a2ed57c5900e2633ab5c9fd252005e7ebf57af2f4e45fee06ad29a196c20",
+      "bytes": 75697
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ir": {
+      "sha256": "0cb6fb7ed02e20b59bb561af04265914040020fbc46138190649719c5b74ee36",
+      "bytes": 2552
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ir.sig": {
+      "sha256": "e5c390913ec34389890e717a1777b129fe35fb4cb0ea603620294a2d91762aa4",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean": {
+      "sha256": "610b2087fe67d9920b3bc7489ae91bd68ce74c2efd2f6e5399cefae208a3af10",
+      "bytes": 341832
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean.private": {
+      "sha256": "c0ee9db64c7f6a924a7498653f6ec203df2d42f2422a834bf168f55b96c15755",
+      "bytes": 810824
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean.server": {
+      "sha256": "2b128199a1c7cb7cc9d996dad409d5f736aa38007593b4f2297aca259bf58967",
+      "bytes": 21304
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.c": {
+      "sha256": "05ee242070f24bf75e98b7537d1322ed85491ee5b4c6b58d85b65f47bee80be6",
+      "bytes": 5894
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.setup.json": {
+      "sha256": "c477968d382f6e624ab1a3ab6949f72bfade200bfef0d9797814908d3bd99b2c",
+      "bytes": 578
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic:leanArts"
+  ],
+  "global_files_before": 63968,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 6.761371286993381,
+  "source_sha256_after": "3f90bba2eb49b295a4dd7bb80f5434f66c31ebdd2801a0bc82e5c9476c9b54e4",
+  "global_files_after": 63976,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ilean": {
+      "sha256": "5676a2ed57c5900e2633ab5c9fd252005e7ebf57af2f4e45fee06ad29a196c20",
+      "bytes": 75697
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ilean.hash": {
+      "sha256": "bf0caf1d82a86e404fbc1d8ddec4c45df133f191ee366cdb1451f25d5abfd340",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ir": {
+      "sha256": "0cb6fb7ed02e20b59bb561af04265914040020fbc46138190649719c5b74ee36",
+      "bytes": 2552
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ir.hash": {
+      "sha256": "304b0ece7eb5f9eac3db7d4e091f475949dc7304931587b9e6afce9de9af3ead",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ir.sig": {
+      "sha256": "e5c390913ec34389890e717a1777b129fe35fb4cb0ea603620294a2d91762aa4",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ir.sig.hash": {
+      "sha256": "5a7b73d6ae7cbbeaef70574f53393063a5aa6b95ce269cb693f6776bb8c6d4aa",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean": {
+      "sha256": "610b2087fe67d9920b3bc7489ae91bd68ce74c2efd2f6e5399cefae208a3af10",
+      "bytes": 341832
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean.hash": {
+      "sha256": "bc40de01171e85f8b18b74a6b229b3668d57a9f4147eeaa4facadc5debe19895",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean.private": {
+      "sha256": "c0ee9db64c7f6a924a7498653f6ec203df2d42f2422a834bf168f55b96c15755",
+      "bytes": 810824
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean.private.hash": {
+      "sha256": "6ed94af923c223854e3c6648ec499b12b8793cdabd9a08f3fca79322eebc1dc1",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean.server": {
+      "sha256": "2b128199a1c7cb7cc9d996dad409d5f736aa38007593b4f2297aca259bf58967",
+      "bytes": 21304
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean.server.hash": {
+      "sha256": "54d699d70a89a73e270f8823342de9f988d1f8b2e3da4e7dd612b2d9a4f3e643",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.trace": {
+      "sha256": "39cf10b130a930c34889ee3f45294cece069c3cd10441a3b6282dc8050b8571c",
+      "bytes": 4750
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.c": {
+      "sha256": "05ee242070f24bf75e98b7537d1322ed85491ee5b4c6b58d85b65f47bee80be6",
+      "bytes": 5894
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.c.hash": {
+      "sha256": "ca1d1d09fa39e4d579f4e4eecaec962af23d0ba3b55d0456eab25710195729bb",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.setup.json": {
+      "sha256": "d0f44ee6282ac762741108665ead4ab9aa67670e07311ff78e3a432b6e009d36",
+      "bytes": 1578731
+    }
+  },
+  "raw_log_sha256": "1f5aa27ba0ec0274735403b840a3ff23e94f51e5ddedf6a4e14f9f2c7a7ef172",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.c": {
+      "before_stat": [
+        1080433,
+        5894,
+        1796508746148473450,
+        33188
+      ],
+      "after_stat": [
+        1081974,
+        5894,
+        1796510165449856269,
+        33188
+      ],
+      "sha256_after": "05ee242070f24bf75e98b7537d1322ed85491ee5b4c6b58d85b65f47bee80be6",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081981,
+        16,
+        1796510165523911323,
+        33188
+      ],
+      "sha256_after": "ca1d1d09fa39e4d579f4e4eecaec962af23d0ba3b55d0456eab25710195729bb",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.setup.json": {
+      "before_stat": [
+        1080426,
+        578,
+        1796508737568798307,
+        33188
+      ],
+      "after_stat": [
+        1080426,
+        1578731,
+        1796510160732549713,
+        33188
+      ],
+      "sha256_after": "d0f44ee6282ac762741108665ead4ab9aa67670e07311ff78e3a432b6e009d36",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ilean": {
+      "before_stat": [
+        1080432,
+        75697,
+        1796508746147878638,
+        33188
+      ],
+      "after_stat": [
+        1081973,
+        75697,
+        1796510165449308768,
+        33188
+      ],
+      "sha256_after": "5676a2ed57c5900e2633ab5c9fd252005e7ebf57af2f4e45fee06ad29a196c20",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081978,
+        16,
+        1796510165523832606,
+        33188
+      ],
+      "sha256_after": "bf0caf1d82a86e404fbc1d8ddec4c45df133f191ee366cdb1451f25d5abfd340",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ir": {
+      "before_stat": [
+        1080431,
+        2552,
+        1796508745771337637,
+        33188
+      ],
+      "after_stat": [
+        1081972,
+        2552,
+        1796510165097680732,
+        33188
+      ],
+      "sha256_after": "0cb6fb7ed02e20b59bb561af04265914040020fbc46138190649719c5b74ee36",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081980,
+        16,
+        1796510165523884173,
+        33188
+      ],
+      "sha256_after": "304b0ece7eb5f9eac3db7d4e091f475949dc7304931587b9e6afce9de9af3ead",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ir.sig": {
+      "before_stat": [
+        1080430,
+        176,
+        1796508745771295365,
+        33188
+      ],
+      "after_stat": [
+        1081971,
+        176,
+        1796510165097644528,
+        33188
+      ],
+      "sha256_after": "e5c390913ec34389890e717a1777b129fe35fb4cb0ea603620294a2d91762aa4",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081979,
+        16,
+        1796510165523858405,
+        33188
+      ],
+      "sha256_after": "5a7b73d6ae7cbbeaef70574f53393063a5aa6b95ce269cb693f6776bb8c6d4aa",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean": {
+      "before_stat": [
+        1080427,
+        341832,
+        1796508745752363950,
+        33188
+      ],
+      "after_stat": [
+        1081968,
+        341832,
+        1796510165076514580,
+        33188
+      ],
+      "sha256_after": "610b2087fe67d9920b3bc7489ae91bd68ce74c2efd2f6e5399cefae208a3af10",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081975,
+        16,
+        1796510165523209644,
+        33188
+      ],
+      "sha256_after": "bc40de01171e85f8b18b74a6b229b3668d57a9f4147eeaa4facadc5debe19895",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean.private": {
+      "before_stat": [
+        1080429,
+        810824,
+        1796508745764363958,
+        33188
+      ],
+      "after_stat": [
+        1081970,
+        810824,
+        1796510165092514575,
+        33188
+      ],
+      "sha256_after": "c0ee9db64c7f6a924a7498653f6ec203df2d42f2422a834bf168f55b96c15755",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081977,
+        16,
+        1796510165523777054,
+        33188
+      ],
+      "sha256_after": "6ed94af923c223854e3c6648ec499b12b8793cdabd9a08f3fca79322eebc1dc1",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean.server": {
+      "before_stat": [
+        1080428,
+        21304,
+        1796508745755146671,
+        33188
+      ],
+      "after_stat": [
+        1081969,
+        21304,
+        1796510165082493126,
+        33188
+      ],
+      "sha256_after": "2b128199a1c7cb7cc9d996dad409d5f736aa38007593b4f2297aca259bf58967",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081976,
+        16,
+        1796510165523264415,
+        33188
+      ],
+      "sha256_after": "54d699d70a89a73e270f8823342de9f988d1f8b2e3da4e7dd612b2d9a4f3e643",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.trace": {
+      "before_stat": null,
+      "after_stat": [
+        1081982,
+        4750,
+        1796510165524179410,
+        33188
+      ],
+      "sha256_after": "39cf10b130a930c34889ee3f45294cece069c3cd10441a3b6282dc8050b8571c",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.trace",
+    "sha256": "39cf10b130a930c34889ee3f45294cece069c3cd10441a3b6282dc8050b8571c",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "dc81795df8a33daa.ir.sig",
+      "r": "56a4e48bdc2e4b0b.ir",
+      "o": [
+        "6f3ce50418207f10.olean",
+        "1db38427a55ee0f3.olean.server",
+        "6d1b101476221005.olean.private"
+      ],
+      "m": true,
+      "i": "631a0b409df4a3df.ilean",
+      "c": "1842b2efce0c5697.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 388325376,
+  "space_after_tmp": 2081599488,
+  "lock_elapsed_seconds": 7.37075990800804,
+  "finished_utc": "2026-12-05T22:36:05.968033+00:00"
+}

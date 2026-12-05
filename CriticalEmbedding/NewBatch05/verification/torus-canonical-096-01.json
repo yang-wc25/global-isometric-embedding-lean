@@ -1,0 +1,388 @@
+{
+  "plan_seq": 96,
+  "module": "Mathlib.Probability.Moments.SubGaussian",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Moments/SubGaussian.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "37cb8c3862d015f9757d7071e21ff8d529ada9a5d0e82eb2e7f4ff05bbcfab70",
+  "queued_utc": "2026-12-05T22:37:03.079576+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:37:03.079607+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "37cb8c3862d015f9757d7071e21ff8d529ada9a5d0e82eb2e7f4ff05bbcfab70",
+  "space_before_workspace": 362512384,
+  "space_before_tmp": 2081599488,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ilean": {
+      "sha256": "134bc6d3c26b60204c90117b00327814d66c3453ee808e38a5ec6dc86839bd63",
+      "bytes": 125146
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ir": {
+      "sha256": "c747e39038844bd51d6f23de2b90c1d18c81bb5b35a1d483c5761c78c3f93e13",
+      "bytes": 10768
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ir.sig": {
+      "sha256": "3bef11a40a984abb09bfcfe810de1cdf6824bf009e75fffa8a1d542b1bf3bcb0",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean": {
+      "sha256": "f1fd15aec4a6889feabc2e3c863ffdf53b9b476bdbca1de706d8e9c6cd081f1d",
+      "bytes": 217952
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean.private": {
+      "sha256": "3a229f449b8d7bb2e1aa991fbd75d18b34e92ced673be7349df413a202a36c22",
+      "bytes": 1377688
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean.server": {
+      "sha256": "423eeb2d8b8a7d58dcfb0a372a2d9486fcd8c8475ca6b85466bf907778af4efd",
+      "bytes": 31192
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/SubGaussian.c": {
+      "sha256": "185100edf77fdc70eb3bb93a42278334b793f759fd832efe59a2b70041e4510a",
+      "bytes": 25073
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/SubGaussian.setup.json": {
+      "sha256": "8414801f9a59a76769895304a2469675beee3bdc74305d9e632acf1001c5225d",
+      "bytes": 559
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Probability.Moments.SubGaussian:leanArts"
+  ],
+  "global_files_before": 64064,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 6.27592457299761,
+  "source_sha256_after": "37cb8c3862d015f9757d7071e21ff8d529ada9a5d0e82eb2e7f4ff05bbcfab70",
+  "global_files_after": 64072,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ilean": {
+      "sha256": "134bc6d3c26b60204c90117b00327814d66c3453ee808e38a5ec6dc86839bd63",
+      "bytes": 125146
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ilean.hash": {
+      "sha256": "4319124e38d90698082fd9f341667df6860d91da7e16c0ba8a1ae1dbcd9b72e8",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ir": {
+      "sha256": "c747e39038844bd51d6f23de2b90c1d18c81bb5b35a1d483c5761c78c3f93e13",
+      "bytes": 10768
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ir.hash": {
+      "sha256": "4328912a03842ff09196d0f5389d2f5b8469e62faedfa21b3a7d3f4e97c060bb",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ir.sig": {
+      "sha256": "3bef11a40a984abb09bfcfe810de1cdf6824bf009e75fffa8a1d542b1bf3bcb0",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ir.sig.hash": {
+      "sha256": "94b9a194902107ef424be4dcdc3db3fa2692031ac120d436078b2c7c86e36cf6",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean": {
+      "sha256": "f1fd15aec4a6889feabc2e3c863ffdf53b9b476bdbca1de706d8e9c6cd081f1d",
+      "bytes": 217952
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean.hash": {
+      "sha256": "0a3a070367a4f37c7d486fac525c2900de12ff017c60e08814b9f8977b0414cb",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean.private": {
+      "sha256": "3a229f449b8d7bb2e1aa991fbd75d18b34e92ced673be7349df413a202a36c22",
+      "bytes": 1377688
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean.private.hash": {
+      "sha256": "e9a9f37d854027c864c9ceb516bbffad48a9f194c56262a6318015dc97b6d75e",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean.server": {
+      "sha256": "423eeb2d8b8a7d58dcfb0a372a2d9486fcd8c8475ca6b85466bf907778af4efd",
+      "bytes": 31192
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean.server.hash": {
+      "sha256": "21b96f05bea87c6ab45e1fba4ea91e7d22e7a60c8d3c88aa2426efbdc21c29b3",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.trace": {
+      "sha256": "c4ea373d94f0183ef1e4b47ee869cf7c39cb954923bbcb9527ca800806dd7f95",
+      "bytes": 3755
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/SubGaussian.c": {
+      "sha256": "185100edf77fdc70eb3bb93a42278334b793f759fd832efe59a2b70041e4510a",
+      "bytes": 25073
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/SubGaussian.c.hash": {
+      "sha256": "962837f36f430863ffb6729e5f18fb434590cf681ea56e5fc7b9df7a7bc8000b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/SubGaussian.setup.json": {
+      "sha256": "adeda3e4f8047d9d4e957304d872974d6a5f2e74ac868caeaf994953ca47ef75",
+      "bytes": 1650340
+    }
+  },
+  "raw_log_sha256": "b1362d04c8279bfc6663a3178db52640ae6bcc38d654f289aafcf04aadbd589e",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/SubGaussian.c": {
+      "before_stat": [
+        1080545,
+        25073,
+        1796508812785298449,
+        33188
+      ],
+      "after_stat": [
+        1082124,
+        25073,
+        1796510229449205483,
+        33188
+      ],
+      "sha256_after": "185100edf77fdc70eb3bb93a42278334b793f759fd832efe59a2b70041e4510a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/SubGaussian.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082131,
+        16,
+        1796510229580159354,
+        33188
+      ],
+      "sha256_after": "962837f36f430863ffb6729e5f18fb434590cf681ea56e5fc7b9df7a7bc8000b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/SubGaussian.setup.json": {
+      "before_stat": [
+        1080538,
+        559,
+        1796508803899331474,
+        33188
+      ],
+      "after_stat": [
+        1080538,
+        1650340,
+        1796510225616511159,
+        33188
+      ],
+      "sha256_after": "adeda3e4f8047d9d4e957304d872974d6a5f2e74ac868caeaf994953ca47ef75",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ilean": {
+      "before_stat": [
+        1080544,
+        125146,
+        1796508812784333730,
+        33188
+      ],
+      "after_stat": [
+        1082123,
+        125146,
+        1796510229445447078,
+        33188
+      ],
+      "sha256_after": "134bc6d3c26b60204c90117b00327814d66c3453ee808e38a5ec6dc86839bd63",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082128,
+        16,
+        1796510229579179453,
+        33188
+      ],
+      "sha256_after": "4319124e38d90698082fd9f341667df6860d91da7e16c0ba8a1ae1dbcd9b72e8",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ir": {
+      "before_stat": [
+        1080543,
+        10768,
+        1796508812470884075,
+        33188
+      ],
+      "after_stat": [
+        1082122,
+        10768,
+        1796510229135996152,
+        33188
+      ],
+      "sha256_after": "c747e39038844bd51d6f23de2b90c1d18c81bb5b35a1d483c5761c78c3f93e13",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082130,
+        16,
+        1796510229579624362,
+        33188
+      ],
+      "sha256_after": "4328912a03842ff09196d0f5389d2f5b8469e62faedfa21b3a7d3f4e97c060bb",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ir.sig": {
+      "before_stat": [
+        1080542,
+        176,
+        1796508812470771618,
+        33188
+      ],
+      "after_stat": [
+        1082121,
+        176,
+        1796510229135865589,
+        33188
+      ],
+      "sha256_after": "3bef11a40a984abb09bfcfe810de1cdf6824bf009e75fffa8a1d542b1bf3bcb0",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082129,
+        16,
+        1796510229579301023,
+        33188
+      ],
+      "sha256_after": "94b9a194902107ef424be4dcdc3db3fa2692031ac120d436078b2c7c86e36cf6",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean": {
+      "before_stat": [
+        1080539,
+        217952,
+        1796508812440396276,
+        33188
+      ],
+      "after_stat": [
+        1082118,
+        217952,
+        1796510229100511018,
+        33188
+      ],
+      "sha256_after": "f1fd15aec4a6889feabc2e3c863ffdf53b9b476bdbca1de706d8e9c6cd081f1d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082125,
+        16,
+        1796510229577539685,
+        33188
+      ],
+      "sha256_after": "0a3a070367a4f37c7d486fac525c2900de12ff017c60e08814b9f8977b0414cb",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean.private": {
+      "before_stat": [
+        1080541,
+        1377688,
+        1796508812464396289,
+        33188
+      ],
+      "after_stat": [
+        1082120,
+        1377688,
+        1796510229128511015,
+        33188
+      ],
+      "sha256_after": "3a229f449b8d7bb2e1aa991fbd75d18b34e92ced673be7349df413a202a36c22",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082127,
+        16,
+        1796510229578763036,
+        33188
+      ],
+      "sha256_after": "e9a9f37d854027c864c9ceb516bbffad48a9f194c56262a6318015dc97b6d75e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean.server": {
+      "before_stat": [
+        1080540,
+        31192,
+        1796508812445843530,
+        33188
+      ],
+      "after_stat": [
+        1082119,
+        31192,
+        1796510229105809724,
+        33188
+      ],
+      "sha256_after": "423eeb2d8b8a7d58dcfb0a372a2d9486fcd8c8475ca6b85466bf907778af4efd",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082126,
+        16,
+        1796510229578039915,
+        33188
+      ],
+      "sha256_after": "21b96f05bea87c6ab45e1fba4ea91e7d22e7a60c8d3c88aa2426efbdc21c29b3",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.trace": {
+      "before_stat": null,
+      "after_stat": [
+        1082132,
+        3755,
+        1796510229581574860,
+        33188
+      ],
+      "sha256_after": "c4ea373d94f0183ef1e4b47ee869cf7c39cb954923bbcb9527ca800806dd7f95",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/SubGaussian.trace",
+    "sha256": "c4ea373d94f0183ef1e4b47ee869cf7c39cb954923bbcb9527ca800806dd7f95",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "106354a8cf1c024a.ir.sig",
+      "r": "7fd8e599407793b1.ir",
+      "o": [
+        "1477ac484c88a296.olean",
+        "37cde6522875c9ba.olean.server",
+        "e073919e5c2badc6.olean.private"
+      ],
+      "m": true,
+      "i": "066bc984468bb94a.ilean",
+      "c": "7e1008b71fdf244b.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 359022592,
+  "space_after_tmp": 2081566720,
+  "lock_elapsed_seconds": 7.098713804996805,
+  "finished_utc": "2026-12-05T22:37:10.178324+00:00"
+}

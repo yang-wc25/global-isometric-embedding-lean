@@ -1,0 +1,135 @@
+{
+  "module": "Mathlib.Analysis.SpecialFunctions.MulExpNegMulSqIntegral",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.lean",
+  "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "package": "mathlib",
+  "expected_source_sha256": "7a29e46a98d82c802d22756e65ea7245e166167fda9fe3bc212b74cbf2c1379c",
+  "source_git_blob": "4fbab02894724c3b799c9e04e4a8da77cae36e8c",
+  "queued_utc": "2026-12-05T22:10:21.438620+00:00",
+  "locked_utc": "2026-12-05T22:11:56.143168+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "7a29e46a98d82c802d22756e65ea7245e166167fda9fe3bc212b74cbf2c1379c",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 628035584,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2296426496,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Icc.setup.json",
+    "sha256": "ba0ff3e7c9c6ab4adae07cd2421291b17b1a6ec32b53171ab158e414d4e46734"
+  },
+  "staged_setup": {
+    "path": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.setup.json",
+    "sha256": "90a45629bdbc8100530e890d51960f90ae21395371ed95a05043a51abe3e3b5c",
+    "contents": {
+      "plugins": [],
+      "package": "mathlib",
+      "options": {
+        "weak.linter.unreachableTactic": false,
+        "weak.linter.unnecessarySeqFocus": false,
+        "weak.linter.style.longFile": 1500,
+        "weak.linter.style.header": true,
+        "weak.linter.mathlibStandardSet": true,
+        "weak.linter.checkInitImports": true,
+        "weak.linter.allScriptsDocumented": true,
+        "pp.unicode.fun": true,
+        "maxSynthPendingDepth": 3,
+        "autoImplicit": false
+      },
+      "isModule": true,
+      "dynlibs": [],
+      "name": "Mathlib.Analysis.SpecialFunctions.MulExpNegMulSqIntegral",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 4.43724733099225,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-114-03.log",
+  "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_after": "7a29e46a98d82c802d22756e65ea7245e166167fda9fe3bc212b74cbf2c1379c",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.ilean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.ilean",
+      "sha256": "76eaa534a4affa2edf9366fa0a9cc3313a670f73d45828ccbaa4762221653525",
+      "bytes": 41140
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.c": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.c",
+      "sha256": "a3db43b1881076254c7878fb6110b8b5cec86522797d3e0a794bbe97d356d2c5",
+      "bytes": 5488
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.setup.json": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.setup.json",
+      "sha256": "90a45629bdbc8100530e890d51960f90ae21395371ed95a05043a51abe3e3b5c",
+      "bytes": 576
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.olean.private": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.olean.private",
+      "sha256": "ed48db9fe12afaab320e48d918258f23a69930f5ad0217f4f835b19a1df880d7",
+      "bytes": 404920
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.olean.server": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.olean.server",
+      "sha256": "c962f20e4251c11432c7ce5ee94cf95a49f530f4d02917827605e7b3c3ca662d",
+      "bytes": 5120
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.ir": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.ir",
+      "sha256": "93f77775a683711c8339a587dc7925204a5c86bb785a0b2be9e82d1e8410b805",
+      "bytes": 2536
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.ir.sig": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.ir.sig",
+      "sha256": "d15fee29f9e530dd8f3b2b5dbc97c07150f38d62e58932b04d9c76a84676cb80",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.olean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/Analysis/SpecialFunctions/MulExpNegMulSqIntegral.olean",
+      "sha256": "f03abc5c509a6a28483e30f57d63f34f9bf830d18576631a964ac21b9d7fbade",
+      "bytes": 69392
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 627486720,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2296426496,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T22:12:06.192470+00:00"
+}

@@ -1,0 +1,11 @@
+CriticalEmbedding/NewBatch05/AngleAtlas.lean:22:0: error: Definition `CriticalEmbedding.NewBatch05.realAngleChartedSpace` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+'CriticalEmbedding.NewBatch05.realAngleChartedSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.realAngle_isManifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.realAngleCircleDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.realAngleCircleDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.realAngleCircleDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,229 @@
+{
+  "module": "NormalPolar.InverseSqrtSeries",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/InverseSqrtSeries.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "243cf4e5a12c1b81deb692299a0930b05b408f7f23fdef950fc5be9eb3d58350",
+  "source_git_blob": "938bc1f0b0a8efe89a40c077750090ccb9437bca",
+  "queued_utc": "2026-12-05T21:45:55.081935+00:00",
+  "locked_utc": "2026-12-05T21:46:49.816961+00:00",
+  "block_slot": 1,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "243cf4e5a12c1b81deb692299a0930b05b408f7f23fdef950fc5be9eb3d58350",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 974168064,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2393374720,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "NormalPolar.InverseSqrtSeries",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/InverseSqrtSeries.lean",
+    "source_git_blob": "938bc1f0b0a8efe89a40c077750090ccb9437bca",
+    "source_sha256": "243cf4e5a12c1b81deb692299a0930b05b408f7f23fdef950fc5be9eb3d58350",
+    "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "globalEmbedding/NormalPolar:extraDep",
+          [
+            [
+              "@globalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "Mathlib.Analysis.Analytic.Binomial transitive imports (legacy)",
+              "5f983e0039859695"
+            ],
+            [
+              "Mathlib.Analysis.Analytic.Binomial:importAllArts",
+              "366c39d0d58b9f47"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.ContDiff.Operations transitive imports (legacy)",
+              "5a1b9829d5c73d5e"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.ContDiff.Operations:importAllArts",
+              "b06d1014c048a255"
+            ],
+            [
+              "Mathlib.Analysis.InnerProductSpace.Adjoint transitive imports (legacy)",
+              "c31cd53dba173925"
+            ],
+            [
+              "Mathlib.Analysis.InnerProductSpace.Adjoint:importAllArts",
+              "359ae9e51ca32f93"
+            ],
+            [
+              "Mathlib.Analysis.Normed.Group.Bounded transitive imports (legacy)",
+              "a1cd70c5eee1c27d"
+            ],
+            [
+              "Mathlib.Analysis.Normed.Group.Bounded:importAllArts",
+              "1c028f0352349a9b"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/InverseSqrtSeries.lean": "ad43231243787ab0",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: NormalPolar.InverseSqrtSeries": "4284806358c2fae1",
+      "Package.id?: (some globalEmbedding)": "2c52ac3f4be1ecad",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/InverseSqrtSeries.lean -o /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean -i /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.c --setup /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean",
+        "sha256": "03cb742492542c7693c3ec70b56c470d4972d179dbca1a5ba0c840c24969713c",
+        "bytes": 344952
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean.hash",
+        "sha256": "cfe8c932f3f0be18048c13960c2b983f96c39e49125bca78f64ee6da7125b5dd",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.ilean",
+        "sha256": "a00f5fea4b5ce2c3f7f9f83e8d4425863391a77214af6d189e734790ec8c353b",
+        "bytes": 23251
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.ilean.hash",
+        "sha256": "a3ccff2f217f14f423fd823747a37f05024f2bc49e113bf20d3064995eecf49f",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.c",
+        "sha256": "ac99eae05ecd255be801863b90735ebf1e25263dae8aa5006aafd7862d7307bb",
+        "bytes": 2308
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.c.hash",
+        "sha256": "591062f564dfd75170cf26facc8dd314251d3fc590bb737d3c5b82fd2a125960",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.setup.json",
+        "sha256": "1bb715a157bc7a537aba963d54951e1c6222836c4ebaa78a5960f161f9226817",
+        "bytes": 1988620
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.trace",
+        "sha256": "64f9247cc5254a9b1d1c355ed132580c66a8e3d99e691b1d343f10fa417e6beb",
+        "bytes": 3958
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-008-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "243cf4e5a12c1b81deb692299a0930b05b408f7f23fdef950fc5be9eb3d58350",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean.hash",
+      "sha256": "cfe8c932f3f0be18048c13960c2b983f96c39e49125bca78f64ee6da7125b5dd",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.ilean",
+      "sha256": "a00f5fea4b5ce2c3f7f9f83e8d4425863391a77214af6d189e734790ec8c353b",
+      "bytes": 23251
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.ilean.hash",
+      "sha256": "a3ccff2f217f14f423fd823747a37f05024f2bc49e113bf20d3064995eecf49f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.c",
+      "sha256": "ac99eae05ecd255be801863b90735ebf1e25263dae8aa5006aafd7862d7307bb",
+      "bytes": 2308
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.c.hash",
+      "sha256": "591062f564dfd75170cf26facc8dd314251d3fc590bb737d3c5b82fd2a125960",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/InverseSqrtSeries.setup.json",
+      "sha256": "1bb715a157bc7a537aba963d54951e1c6222836c4ebaa78a5960f161f9226817",
+      "bytes": 1988620
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.trace",
+      "sha256": "64f9247cc5254a9b1d1c355ed132580c66a8e3d99e691b1d343f10fa417e6beb",
+      "bytes": 3958
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/InverseSqrtSeries.olean",
+      "sha256": "03cb742492542c7693c3ec70b56c470d4972d179dbca1a5ba0c840c24969713c",
+      "bytes": 344952
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 974163968,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2393374720,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:46:49.843757+00:00"
+}

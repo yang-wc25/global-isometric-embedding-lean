@@ -1,0 +1,388 @@
+{
+  "plan_seq": 42,
+  "module": "Mathlib.Analysis.Convex.Continuous",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/Convex/Continuous.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "1139e6653bced4668345509447f2465c89d51933a1a16b0f4205a99bc70484ea",
+  "queued_utc": "2026-12-05T22:29:01.937357+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:29:01.937409+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "1139e6653bced4668345509447f2465c89d51933a1a16b0f4205a99bc70484ea",
+  "space_before_workspace": 491794432,
+  "space_before_tmp": 2094907392,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ilean": {
+      "sha256": "ffeb9e8ee15651dfded43c305738fec42d895339a340fcf4ebe0c14e1d3453ea",
+      "bytes": 58850
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ir": {
+      "sha256": "f4afef46c8541f79bda59ea5758754bf75b7a76fc3f677581f59e7efe6971d45",
+      "bytes": 1784
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ir.sig": {
+      "sha256": "06ff529b6916cbfd84d9af21918eb8c2bb95a34e6e1c272a0ba776f263bf9fcb",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean": {
+      "sha256": "85f8b3252b06efcb425efda569e39e2edbfa087966c92a071e4c1ada91e35352",
+      "bytes": 71248
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean.private": {
+      "sha256": "5711167aacfceb190fb083548fe7e6db883d008838f4463e42a4f13cc3ce1947",
+      "bytes": 877328
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean.server": {
+      "sha256": "ed7530f62b0da552e19116d1614408d573e783c954eec23c051aced93a10885d",
+      "bytes": 8896
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Convex/Continuous.c": {
+      "sha256": "c7232b041f69f7183957edc59947c9f03a02704f8f7303b114af67b967361d9d",
+      "bytes": 3429
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Convex/Continuous.setup.json": {
+      "sha256": "7822692646ae754a85d53694f471b8e7d5fdf4a410ae7e10066608a33d092f63",
+      "bytes": 554
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Analysis.Convex.Continuous:leanArts"
+  ],
+  "global_files_before": 63618,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 4.158452887000749,
+  "source_sha256_after": "1139e6653bced4668345509447f2465c89d51933a1a16b0f4205a99bc70484ea",
+  "global_files_after": 63626,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ilean": {
+      "sha256": "ffeb9e8ee15651dfded43c305738fec42d895339a340fcf4ebe0c14e1d3453ea",
+      "bytes": 58850
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ilean.hash": {
+      "sha256": "c56d9e87c2f4407a7f2186a915b456dd3a09e70cf1ff6c1726a4816f3a1a7546",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ir": {
+      "sha256": "f4afef46c8541f79bda59ea5758754bf75b7a76fc3f677581f59e7efe6971d45",
+      "bytes": 1784
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ir.hash": {
+      "sha256": "4d8b7a6069e98c1ede2e24b3552a7a70c45c3926dccd73e91645fb3882485961",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ir.sig": {
+      "sha256": "06ff529b6916cbfd84d9af21918eb8c2bb95a34e6e1c272a0ba776f263bf9fcb",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ir.sig.hash": {
+      "sha256": "c01011e2649fd0b29cea7bbbfde06540d721d498323d47141d4ca98d52b02764",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean": {
+      "sha256": "85f8b3252b06efcb425efda569e39e2edbfa087966c92a071e4c1ada91e35352",
+      "bytes": 71248
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean.hash": {
+      "sha256": "899338d2090e18701fa17a16909577e1da291048c979c4a674e26bcacf983eae",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean.private": {
+      "sha256": "5711167aacfceb190fb083548fe7e6db883d008838f4463e42a4f13cc3ce1947",
+      "bytes": 877328
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean.private.hash": {
+      "sha256": "41dfe536dfcfae979f60d45267fcc793862067f6b49f2690b1b60b67ed94828e",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean.server": {
+      "sha256": "ed7530f62b0da552e19116d1614408d573e783c954eec23c051aced93a10885d",
+      "bytes": 8896
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean.server.hash": {
+      "sha256": "942d435b8c885cbfd0981c536742ceed9533639bb1e9fbb289396620c2f36a7a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.trace": {
+      "sha256": "6c3418b7fdefd336f563434b929f82246508a5452308ef6df6879dff9505b24b",
+      "bytes": 3731
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Convex/Continuous.c": {
+      "sha256": "c7232b041f69f7183957edc59947c9f03a02704f8f7303b114af67b967361d9d",
+      "bytes": 3429
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Convex/Continuous.c.hash": {
+      "sha256": "6ad468ff295f140d935628b3b44abc35dddc7ef8beccee15408308da74c54645",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Convex/Continuous.setup.json": {
+      "sha256": "792f82298075f9a5e0eaa78dfb3ec317d2832168864f89e465ef56bacfb2c145",
+      "bytes": 1291566
+    }
+  },
+  "raw_log_sha256": "5308ce5203dcd24420b61988f0c5ea6ca2d2532742c1f4189525d317c412bc6f",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Convex/Continuous.c": {
+      "before_stat": [
+        861819,
+        3429,
+        1796508307118790334,
+        33188
+      ],
+      "after_stat": [
+        470030,
+        3429,
+        1796509746254216071,
+        33188
+      ],
+      "sha256_after": "c7232b041f69f7183957edc59947c9f03a02704f8f7303b114af67b967361d9d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Convex/Continuous.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470037,
+        16,
+        1796509746318015944,
+        33188
+      ],
+      "sha256_after": "6ad468ff295f140d935628b3b44abc35dddc7ef8beccee15408308da74c54645",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Convex/Continuous.setup.json": {
+      "before_stat": [
+        861809,
+        554,
+        1796508300642711036,
+        33188
+      ],
+      "after_stat": [
+        861809,
+        1291566,
+        1796509743709539571,
+        33188
+      ],
+      "sha256_after": "792f82298075f9a5e0eaa78dfb3ec317d2832168864f89e465ef56bacfb2c145",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ilean": {
+      "before_stat": [
+        861818,
+        58850,
+        1796508307118352746,
+        33188
+      ],
+      "after_stat": [
+        470029,
+        58850,
+        1796509746253966301,
+        33188
+      ],
+      "sha256_after": "ffeb9e8ee15651dfded43c305738fec42d895339a340fcf4ebe0c14e1d3453ea",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470034,
+        16,
+        1796509746317929476,
+        33188
+      ],
+      "sha256_after": "c56d9e87c2f4407a7f2186a915b456dd3a09e70cf1ff6c1726a4816f3a1a7546",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ir": {
+      "before_stat": [
+        861817,
+        1784,
+        1796508306902121277,
+        33188
+      ],
+      "after_stat": [
+        470028,
+        1784,
+        1796509746070187687,
+        33188
+      ],
+      "sha256_after": "f4afef46c8541f79bda59ea5758754bf75b7a76fc3f677581f59e7efe6971d45",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470036,
+        16,
+        1796509746317987252,
+        33188
+      ],
+      "sha256_after": "4d8b7a6069e98c1ede2e24b3552a7a70c45c3926dccd73e91645fb3882485961",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ir.sig": {
+      "before_stat": [
+        861816,
+        176,
+        1796508306902088378,
+        33188
+      ],
+      "after_stat": [
+        470027,
+        176,
+        1796509746070153787,
+        33188
+      ],
+      "sha256_after": "06ff529b6916cbfd84d9af21918eb8c2bb95a34e6e1c272a0ba776f263bf9fcb",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470035,
+        16,
+        1796509746317957718,
+        33188
+      ],
+      "sha256_after": "c01011e2649fd0b29cea7bbbfde06540d721d498323d47141d4ca98d52b02764",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean": {
+      "before_stat": [
+        861813,
+        71248,
+        1796508306884086935,
+        33188
+      ],
+      "after_stat": [
+        470024,
+        71248,
+        1796509746056939430,
+        33188
+      ],
+      "sha256_after": "85f8b3252b06efcb425efda569e39e2edbfa087966c92a071e4c1ada91e35352",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470031,
+        16,
+        1796509746317262228,
+        33188
+      ],
+      "sha256_after": "899338d2090e18701fa17a16909577e1da291048c979c4a674e26bcacf983eae",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean.private": {
+      "before_stat": [
+        861815,
+        877328,
+        1796508306896086933,
+        33188
+      ],
+      "after_stat": [
+        470026,
+        877328,
+        1796509746064888429,
+        33188
+      ],
+      "sha256_after": "5711167aacfceb190fb083548fe7e6db883d008838f4463e42a4f13cc3ce1947",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470033,
+        16,
+        1796509746317878381,
+        33188
+      ],
+      "sha256_after": "41dfe536dfcfae979f60d45267fcc793862067f6b49f2690b1b60b67ed94828e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean.server": {
+      "before_stat": [
+        861814,
+        8896,
+        1796508306887441941,
+        33188
+      ],
+      "after_stat": [
+        470025,
+        8896,
+        1796509746057089172,
+        33188
+      ],
+      "sha256_after": "ed7530f62b0da552e19116d1614408d573e783c954eec23c051aced93a10885d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470032,
+        16,
+        1796509746317313354,
+        33188
+      ],
+      "sha256_after": "942d435b8c885cbfd0981c536742ceed9533639bb1e9fbb289396620c2f36a7a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.trace": {
+      "before_stat": null,
+      "after_stat": [
+        470038,
+        3731,
+        1796509746318286025,
+        33188
+      ],
+      "sha256_after": "6c3418b7fdefd336f563434b929f82246508a5452308ef6df6879dff9505b24b",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Continuous.trace",
+    "sha256": "6c3418b7fdefd336f563434b929f82246508a5452308ef6df6879dff9505b24b",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "68ca4c38af57fa18.ir.sig",
+      "r": "9a1e6d553ff9185c.ir",
+      "o": [
+        "5c107ca1086e89a9.olean",
+        "8afb0c4eca99bdda.olean.server",
+        "193c0563f60c66ad.olean.private"
+      ],
+      "m": true,
+      "i": "65c966746ab143ac.ilean",
+      "c": "053fd9ba4a939a58.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 489418752,
+  "space_after_tmp": 2094907392,
+  "lock_elapsed_seconds": 4.973472477999167,
+  "finished_utc": "2026-12-05T22:29:06.910884+00:00"
+}

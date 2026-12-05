@@ -6,14 +6,14 @@ The mathematical source remains 60a95780c6dbbfca98a43b67b6837965cf17ff1d, TeX bl
 
 ## Current integration boundary
 
-Five packets are published and independently checked. The latest is
-`d72d50c1e0dbab451d9f6cdaeb0eae8a5c752aee`, with expected parent
-`8b64fcae5097893c918758075c4a1e99a55d1535` and `force=false`.
-All 107 full submitted contents and Git blobs were read back at that
-immutable commit; the tree change was exactly the 107 owned paths.
-After seven downloaded Lean files were materialized, the same seven-target
-Lake command actually passed again: 3,276 jobs in 2.155943 seconds.
-All 38 published source hashes remained unchanged. This follow-up uses
+Six packets are published and independently checked. The latest is
+`733bfa5bdec9e204b0dea2564f4fed6877e9a47b`, with expected parent
+`68fdb24509ff610194b2356d2b1e81c59b97f8b8` and `force=false`.
+All 101 full submitted contents and Git blobs were read back at that
+immutable commit; the tree change was exactly the 101 owned paths.
+After six downloaded Lean files were materialized, the same eight-target
+Lake command actually passed again: 3,282 jobs in 2.303604 seconds.
+All 44 published source hashes remained unchanged. This follow-up uses
 valid build artifacts and is not a forced clean source rebuild.
 
 The four published independent scopes contain 127 axiom queries.
@@ -38,7 +38,37 @@ packet's 44-source, eight-target Lake run exited 0: 3,282 jobs in
 UT25 and UT26 have separate strict successes for the original Hom-section
 criterion and the same original-order comparison's two Hom sections;
 they are excluded from the sixth packet. UT27's five angle-atlas interfaces
-were registered after independent plan review and await strict validation.
+passed strict attempt 03 with five standard-three native axiom closures.
+The independent ten-query Hom/angle reader passed whole-file strict
+attempt 02 in 33.342837 seconds. All ten native closures are exactly the
+standard three axioms. Its eleven producer, support and reader identities
+remained unchanged. Its canonical nine-target Lake integration passed:
+4,124 jobs in 10.720708 seconds, with all 49 scope sources unchanged.
+Publication and readback remain separate subsequent steps. The first
+strict attempt remains a recorded failure.
+UT28's two-metric restricted adjoint and physical floor passed strict
+producer attempt 02 and a separate import test with source and target
+equal to the same original bundle. UT29's actual metric-projection
+extension passed strict producer attempt 02. Each successful query uses
+only the standard three axioms, and each full public statement matches
+its pre-implementation plan. The separately planned four-query numerical reader passed whole-file
+strict attempt 03 in 7.317677 seconds. All four native closures are the
+standard three, with all five input identities unchanged. The same-line
+example keeps both independent metrics and computes the actual adjoint
+9y/4; the non-diagonal plane example computes the same metric extension
+as v₀+v₁/2. These two producers and that reader are outside the seventh
+Hom/angle scope. Their eighth Lake integration and publication are pending.
+UT30 has passed strict producer attempt 02 and a separate import test,
+selecting the same adjoint before global regularity and rank hypotheses
+and obtaining a single positive floor on a compact parameter product.
+Its ninth two-query material consumer, planned before implementation in
+`MATERIAL_FLOOR_PACKET_PLAN.md`, passed whole-file strict attempt 03 in
+39.118858 seconds. Both native closures use the standard three axioms,
+and all seven input identities were unchanged. Its single comparison
+precedes every given reference row; its same extension and adjoint retain
+the physical pairing and a single lower bound on all parameters. These
+three new independent scopes bring the local total to 177, with their
+Lake integrations and publications still pending.
 The original smooth onto geometric held table and the global theorem
 remain open; the root entry still defines the target proposition
 without a proof term.

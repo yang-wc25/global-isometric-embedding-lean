@@ -1,0 +1,221 @@
+{
+  "module": "CriticalEmbedding.Installation.NativeResidual",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/NativeResidual.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+  "source_git_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+  "queued_utc": "2026-12-05T21:44:26.735461+00:00",
+  "locked_utc": "2026-12-05T21:45:19.371046+00:00",
+  "block_slot": 2,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 1003945984,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2394075136,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "CriticalEmbedding.Installation.NativeResidual",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/NativeResidual.lean",
+    "source_git_blob": "780e21b19e9b278da7e7bb15555e6c6503db21dd",
+    "source_sha256": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+    "source_pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "criticalEmbedding/CriticalEmbedding:extraDep",
+          [
+            [
+              "@criticalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "CriticalEmbedding.Installation.Bridges transitive imports (legacy)",
+              "e5b4236c9284992b"
+            ],
+            [
+              "CriticalEmbedding.Installation.Bridges:importAllArts",
+              "2d72d2e96439a63f"
+            ],
+            [
+              "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace transitive imports (legacy)",
+              "b73b809bd31dd21d"
+            ],
+            [
+              "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace:importAllArts",
+              "16d7f596019a2f22"
+            ],
+            [
+              "Mathlib.Geometry.Manifold.ContMDiff.Atlas transitive imports (legacy)",
+              "dcb0f3ddcdbc1ce2"
+            ],
+            [
+              "Mathlib.Geometry.Manifold.ContMDiff.Atlas:importAllArts",
+              "0b6bf15570a494a2"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/NativeResidual.lean": "d4c17bf9ab81ea25",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: CriticalEmbedding.Installation.NativeResidual": "a5b505a48c28d224",
+      "Package.id?: (some criticalEmbedding)": "f154153451573a91",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/NativeResidual.lean -o /workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean -i /workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.c --setup /workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean",
+        "sha256": "6ce6ed2874ef859e410e0e2e9736b5cb5ba0d73e948bc82df1034337d296ee91",
+        "bytes": 289640
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean.hash",
+        "sha256": "e578a1376456ec2a14649e6c6b7e8232ba9275a61ad921befa883199c3716b43",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.ilean",
+        "sha256": "6f52d99d322638eba99323e3969e73ed161a6bc570ff537fa4a01d5891f81032",
+        "bytes": 22800
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.ilean.hash",
+        "sha256": "48203cd160a5648016317a0c2b5a60e736e5bcc259d39c470a937f5e1fbb527c",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.c",
+        "sha256": "82c7f12a1b4116c4300fd45213d6717a09d184e82fd0b1981ccdab549c377a99",
+        "bytes": 2093
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.c.hash",
+        "sha256": "55d2cfcf0507aaac335496e685b3300274d48342d7dface7fe2332b8a60ab6c0",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.setup.json",
+        "sha256": "a07029c8bee92750592ce74c8583e800d116f72bbf46c7dda9533b46f2027dee",
+        "bytes": 1788605
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.trace",
+        "sha256": "cb1e18b98392eb2e1061d9eb7c4ada28a594ec9582f344842725f71a773f330d",
+        "bytes": 3880
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-003-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean.hash",
+      "sha256": "e578a1376456ec2a14649e6c6b7e8232ba9275a61ad921befa883199c3716b43",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.ilean",
+      "sha256": "6f52d99d322638eba99323e3969e73ed161a6bc570ff537fa4a01d5891f81032",
+      "bytes": 22800
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.ilean.hash",
+      "sha256": "48203cd160a5648016317a0c2b5a60e736e5bcc259d39c470a937f5e1fbb527c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.c",
+      "sha256": "82c7f12a1b4116c4300fd45213d6717a09d184e82fd0b1981ccdab549c377a99",
+      "bytes": 2093
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.c.hash",
+      "sha256": "55d2cfcf0507aaac335496e685b3300274d48342d7dface7fe2332b8a60ab6c0",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/NativeResidual.setup.json",
+      "sha256": "a07029c8bee92750592ce74c8583e800d116f72bbf46c7dda9533b46f2027dee",
+      "bytes": 1788605
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.trace",
+      "sha256": "cb1e18b98392eb2e1061d9eb7c4ada28a594ec9582f344842725f71a773f330d",
+      "bytes": 3880
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeResidual.olean",
+      "sha256": "6ce6ed2874ef859e410e0e2e9736b5cb5ba0d73e948bc82df1034337d296ee91",
+      "bytes": 289640
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 1003941888,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2393747456,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:45:19.410604+00:00"
+}

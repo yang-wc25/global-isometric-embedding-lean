@@ -1,0 +1,388 @@
+{
+  "plan_seq": 73,
+  "module": "Mathlib.Analysis.SpecificLimits.RCLike",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/SpecificLimits/RCLike.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "fa95aaf90f89fe2a34e14f3332cb59156f45997b7481b7e2c4bff0153039fe99",
+  "queued_utc": "2026-12-05T22:34:57.549597+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:34:57.549639+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "fa95aaf90f89fe2a34e14f3332cb59156f45997b7481b7e2c4bff0153039fe99",
+  "space_before_workspace": 412639232,
+  "space_before_tmp": 2082873344,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ilean": {
+      "sha256": "798df948b925556adbd3b59630f1b26e7a43a9433495154a4e8987e3ed29ee87",
+      "bytes": 3423
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ir": {
+      "sha256": "282ebd8e3abed812ab0744ce45ea7bc45071c6c672f5fa9b356015c3ae8af6af",
+      "bytes": 1816
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ir.sig": {
+      "sha256": "ee098dc1dca54d9075d75100b11e566d9f1c1ad5fa2aaa2c3428d5650284adc8",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean": {
+      "sha256": "5aab473e73c0004e7229b2e70e3750bd33a9b59e02d5283897a99fdad380b461",
+      "bytes": 8624
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean.private": {
+      "sha256": "8d0d20b26474bf733dfc808bebdb8e2150b817070dfab285741474384f45520a",
+      "bytes": 11512
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean.server": {
+      "sha256": "09686e2d23b3a6f665354c8ac448966f335c174875db159873d30ab1ce524782",
+      "bytes": 1616
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecificLimits/RCLike.c": {
+      "sha256": "d0229e48e95888af7ca8f04376ba249590a6adba30e425d0a832e7996ba0e59d",
+      "bytes": 3362
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecificLimits/RCLike.setup.json": {
+      "sha256": "1e160a0405d67971031602f7670417324cc52f72a94a1a0ae286dbb0d7b4d451",
+      "bytes": 558
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Analysis.SpecificLimits.RCLike:leanArts"
+  ],
+  "global_files_before": 63880,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 3.0286597139929654,
+  "source_sha256_after": "fa95aaf90f89fe2a34e14f3332cb59156f45997b7481b7e2c4bff0153039fe99",
+  "global_files_after": 63888,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ilean": {
+      "sha256": "798df948b925556adbd3b59630f1b26e7a43a9433495154a4e8987e3ed29ee87",
+      "bytes": 3423
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ilean.hash": {
+      "sha256": "ae46064f300036e4606914d622056133b2c3202445c7a25ec52aea635abf0833",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ir": {
+      "sha256": "282ebd8e3abed812ab0744ce45ea7bc45071c6c672f5fa9b356015c3ae8af6af",
+      "bytes": 1816
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ir.hash": {
+      "sha256": "e8969407958be104bff0f22c0ae27e8114d51a5efa40815ee266088f08576b11",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ir.sig": {
+      "sha256": "ee098dc1dca54d9075d75100b11e566d9f1c1ad5fa2aaa2c3428d5650284adc8",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ir.sig.hash": {
+      "sha256": "353edb3a0c0ef0a476f8ea864f2e90ed66b3125c9f6e2f8ecde8fc8aa2954548",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean": {
+      "sha256": "5aab473e73c0004e7229b2e70e3750bd33a9b59e02d5283897a99fdad380b461",
+      "bytes": 8624
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean.hash": {
+      "sha256": "07511c98edb6845071fd6c857ce401fc0d610e5ea9e0903765c8b5384bbeb288",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean.private": {
+      "sha256": "8d0d20b26474bf733dfc808bebdb8e2150b817070dfab285741474384f45520a",
+      "bytes": 11512
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean.private.hash": {
+      "sha256": "db08f1a92c2617c0a4ff2e8793f6e47c6665ebbe6b70a35e0c75969ef8604204",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean.server": {
+      "sha256": "09686e2d23b3a6f665354c8ac448966f335c174875db159873d30ab1ce524782",
+      "bytes": 1616
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean.server.hash": {
+      "sha256": "f0e0aa41c5dab90da675a6ff8cbe52e8f3ebf660814c40baf78ba48be0766171",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.trace": {
+      "sha256": "b6e382a69dc7b8ceaf5ac669d8958cae2dc4923cb33824bfbfd05bd08ad3ab52",
+      "bytes": 3714
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecificLimits/RCLike.c": {
+      "sha256": "d0229e48e95888af7ca8f04376ba249590a6adba30e425d0a832e7996ba0e59d",
+      "bytes": 3362
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecificLimits/RCLike.c.hash": {
+      "sha256": "c0f84e9eb53ad66f6486ca221e219c240bfd4ffdcd5bf9f37e87e19d49f5ac41",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecificLimits/RCLike.setup.json": {
+      "sha256": "35447f5b011f49a106c546fe4cced7304aeb9efd8bff60324a0f5fac67a4e957",
+      "bytes": 1001762
+    }
+  },
+  "raw_log_sha256": "503852ad72c01cae2df404055315446a441b1b37744bb378c43d7faebb804776",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecificLimits/RCLike.c": {
+      "before_stat": [
+        1080011,
+        3362,
+        1796508606089173062,
+        33188
+      ],
+      "after_stat": [
+        470085,
+        3362,
+        1796510100687094827,
+        33188
+      ],
+      "sha256_after": "d0229e48e95888af7ca8f04376ba249590a6adba30e425d0a832e7996ba0e59d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecificLimits/RCLike.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470092,
+        16,
+        1796510100691019041,
+        33188
+      ],
+      "sha256_after": "c0f84e9eb53ad66f6486ca221e219c240bfd4ffdcd5bf9f37e87e19d49f5ac41",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecificLimits/RCLike.setup.json": {
+      "before_stat": [
+        1080004,
+        558,
+        1796508604846309499,
+        33188
+      ],
+      "after_stat": [
+        1080004,
+        1001762,
+        1796510099413564158,
+        33188
+      ],
+      "sha256_after": "35447f5b011f49a106c546fe4cced7304aeb9efd8bff60324a0f5fac67a4e957",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ilean": {
+      "before_stat": [
+        1080010,
+        3423,
+        1796508606089026355,
+        33188
+      ],
+      "after_stat": [
+        470084,
+        3423,
+        1796510100686923353,
+        33188
+      ],
+      "sha256_after": "798df948b925556adbd3b59630f1b26e7a43a9433495154a4e8987e3ed29ee87",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470089,
+        16,
+        1796510100690909689,
+        33188
+      ],
+      "sha256_after": "ae46064f300036e4606914d622056133b2c3202445c7a25ec52aea635abf0833",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ir": {
+      "before_stat": [
+        1080009,
+        1816,
+        1796508606086360185,
+        33188
+      ],
+      "after_stat": [
+        470083,
+        1816,
+        1796510100683930152,
+        33188
+      ],
+      "sha256_after": "282ebd8e3abed812ab0744ce45ea7bc45071c6c672f5fa9b356015c3ae8af6af",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470091,
+        16,
+        1796510100690983748,
+        33188
+      ],
+      "sha256_after": "e8969407958be104bff0f22c0ae27e8114d51a5efa40815ee266088f08576b11",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ir.sig": {
+      "before_stat": [
+        1080008,
+        176,
+        1796508606086338493,
+        33188
+      ],
+      "after_stat": [
+        470082,
+        176,
+        1796510100683907549,
+        33188
+      ],
+      "sha256_after": "ee098dc1dca54d9075d75100b11e566d9f1c1ad5fa2aaa2c3428d5650284adc8",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470090,
+        16,
+        1796510100690946874,
+        33188
+      ],
+      "sha256_after": "353edb3a0c0ef0a476f8ea864f2e90ed66b3125c9f6e2f8ecde8fc8aa2954548",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean": {
+      "before_stat": [
+        1080005,
+        8624,
+        1796508606085991739,
+        33188
+      ],
+      "after_stat": [
+        470079,
+        8624,
+        1796510100683528798,
+        33188
+      ],
+      "sha256_after": "5aab473e73c0004e7229b2e70e3750bd33a9b59e02d5283897a99fdad380b461",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470086,
+        16,
+        1796510100690729832,
+        33188
+      ],
+      "sha256_after": "07511c98edb6845071fd6c857ce401fc0d610e5ea9e0903765c8b5384bbeb288",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean.private": {
+      "before_stat": [
+        1080007,
+        11512,
+        1796508606086189372,
+        33188
+      ],
+      "after_stat": [
+        470081,
+        11512,
+        1796510100683752439,
+        33188
+      ],
+      "sha256_after": "8d0d20b26474bf733dfc808bebdb8e2150b817070dfab285741474384f45520a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470088,
+        16,
+        1796510100690871632,
+        33188
+      ],
+      "sha256_after": "db08f1a92c2617c0a4ff2e8793f6e47c6665ebbe6b70a35e0c75969ef8604204",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean.server": {
+      "before_stat": [
+        1080006,
+        1616,
+        1796508606086059569,
+        33188
+      ],
+      "after_stat": [
+        470080,
+        1616,
+        1796510100683611350,
+        33188
+      ],
+      "sha256_after": "09686e2d23b3a6f665354c8ac448966f335c174875db159873d30ab1ce524782",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470087,
+        16,
+        1796510100690786797,
+        33188
+      ],
+      "sha256_after": "f0e0aa41c5dab90da675a6ff8cbe52e8f3ebf660814c40baf78ba48be0766171",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.trace": {
+      "before_stat": null,
+      "after_stat": [
+        470093,
+        3714,
+        1796510100691289741,
+        33188
+      ],
+      "sha256_after": "b6e382a69dc7b8ceaf5ac669d8958cae2dc4923cb33824bfbfd05bd08ad3ab52",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecificLimits/RCLike.trace",
+    "sha256": "b6e382a69dc7b8ceaf5ac669d8958cae2dc4923cb33824bfbfd05bd08ad3ab52",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "704f986de4768698.ir.sig",
+      "r": "ad6034d1b425016c.ir",
+      "o": [
+        "af4759cadd969c24.olean",
+        "a5f7492658c2195c.olean.server",
+        "1f4acc589e5e51e5.olean.private"
+      ],
+      "m": true,
+      "i": "431293bf511aa4f1.ilean",
+      "c": "3bc2c2432e27a36a.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 411508736,
+  "space_after_tmp": 2082873344,
+  "lock_elapsed_seconds": 3.6486980189947644,
+  "finished_utc": "2026-12-05T22:35:01.198340+00:00"
+}

@@ -1,0 +1,229 @@
+{
+  "module": "CriticalEmbedding.Installation.UniformPolar",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/UniformPolar.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+  "source_git_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+  "queued_utc": "2026-12-05T21:50:13.478470+00:00",
+  "locked_utc": "2026-12-05T21:50:13.478477+00:00",
+  "block_slot": 2,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 902422528,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2361733120,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "CriticalEmbedding.Installation.UniformPolar",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/UniformPolar.lean",
+    "source_git_blob": "4d3ba3fd12e532ac33cec943a949a066abe09da0",
+    "source_sha256": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+    "source_pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "criticalEmbedding/CriticalEmbedding:extraDep",
+          [
+            [
+              "@criticalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "CriticalEmbedding.Installation.FirstJetClass transitive imports (legacy)",
+              "7a08867127d5c4d2"
+            ],
+            [
+              "CriticalEmbedding.Installation.FirstJetClass:importAllArts",
+              "f17da1367dda8ce4"
+            ],
+            [
+              "CriticalEmbedding.Installation.PolarGap transitive imports (legacy)",
+              "504effa48b53faa2"
+            ],
+            [
+              "CriticalEmbedding.Installation.PolarGap:importAllArts",
+              "3a896dffc3fac8af"
+            ],
+            [
+              "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection transitive imports (legacy)",
+              "2f0e8b7eebaf97c8"
+            ],
+            [
+              "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection:importAllArts",
+              "74c399106ca3c83a"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.ContDiff.Comp transitive imports (legacy)",
+              "d06dc467345ae6bb"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.ContDiff.Comp:importAllArts",
+              "b3feee052565bb3d"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/UniformPolar.lean": "61c3f4f2cae764ce",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: CriticalEmbedding.Installation.UniformPolar": "2236dc8db680a41e",
+      "Package.id?: (some criticalEmbedding)": "f154153451573a91",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/UniformPolar.lean -o /workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean -i /workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.c --setup /workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean",
+        "sha256": "c9ada7cb48595ecfc1bee5cee7d75d2f2b5b41cba8bcc6b262c340e5584dd0f4",
+        "bytes": 500128
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean.hash",
+        "sha256": "3a76234fdc77c9c33bc09e6dc1ccd547f26aa0952707c28d6340cb769e575fe2",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.ilean",
+        "sha256": "d57d56fb89cf612f7b4f560fc703333e3d7798b5622cf151b2e7e0dbe6672539",
+        "bytes": 27081
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.ilean.hash",
+        "sha256": "99dbde2cfd8e3425e2bde04e48755021b9ad1d8119864eb04bf35ca1ef39e00a",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.c",
+        "sha256": "14dc56646417d700f3f6ba1b76d92d22e0a2a88e008f8fb8b0fd266ff46405dd",
+        "bytes": 2451
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.c.hash",
+        "sha256": "2a18bf3e789abc84ecc53fc02bc0f5b457c52a4e0f3688b396ee82ba564f3bb3",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.setup.json",
+        "sha256": "a11c7208ea8b512ffc2b4c60ef1c15e95083d4aedd72391c96f75dba0dcb6402",
+        "bytes": 2549714
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.trace",
+        "sha256": "a497d41886a8bb423515f687bffc8c6b986dc61e218f7a537f0132595306946f",
+        "bytes": 4834
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-030-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean.hash",
+      "sha256": "3a76234fdc77c9c33bc09e6dc1ccd547f26aa0952707c28d6340cb769e575fe2",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.ilean",
+      "sha256": "d57d56fb89cf612f7b4f560fc703333e3d7798b5622cf151b2e7e0dbe6672539",
+      "bytes": 27081
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.ilean.hash",
+      "sha256": "99dbde2cfd8e3425e2bde04e48755021b9ad1d8119864eb04bf35ca1ef39e00a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.c",
+      "sha256": "14dc56646417d700f3f6ba1b76d92d22e0a2a88e008f8fb8b0fd266ff46405dd",
+      "bytes": 2451
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.c.hash",
+      "sha256": "2a18bf3e789abc84ecc53fc02bc0f5b457c52a4e0f3688b396ee82ba564f3bb3",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/UniformPolar.setup.json",
+      "sha256": "a11c7208ea8b512ffc2b4c60ef1c15e95083d4aedd72391c96f75dba0dcb6402",
+      "bytes": 2549714
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.trace",
+      "sha256": "a497d41886a8bb423515f687bffc8c6b986dc61e218f7a537f0132595306946f",
+      "bytes": 4834
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/UniformPolar.olean",
+      "sha256": "c9ada7cb48595ecfc1bee5cee7d75d2f2b5b41cba8bcc6b262c340e5584dd0f4",
+      "bytes": 500128
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 902418432,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2361184256,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:50:13.512218+00:00"
+}

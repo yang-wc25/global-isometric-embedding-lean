@@ -1,0 +1,388 @@
+{
+  "plan_seq": 45,
+  "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.Real",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "73dc847418d064c7b8da3bdd7e49fa371f9e0fc50fb9c5263151afdf3ab222df",
+  "queued_utc": "2026-12-05T22:29:17.737937+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:29:17.737968+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "73dc847418d064c7b8da3bdd7e49fa371f9e0fc50fb9c5263151afdf3ab222df",
+  "space_before_workspace": 484937728,
+  "space_before_tmp": 2094907392,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ilean": {
+      "sha256": "d8d43c9e70aee518ea757d1141f24b65996a1d588ea8bc51c68f0cfd1a1b8137",
+      "bytes": 59853
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ir": {
+      "sha256": "5495299f4f8eef9e31fc428d7f14dd2e223b394777f85a704405f23e844a419e",
+      "bytes": 2352
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ir.sig": {
+      "sha256": "3ce5d0eabb67985ebb74c1dc4caa611b186c76ca4cbab314c5a8babde3ade706",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean": {
+      "sha256": "eac247de21b1b12e2257c9270b0ee7f8785c26c6e2609436d02d3f0794e28c9a",
+      "bytes": 79808
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean.private": {
+      "sha256": "f84c7b73452ab3986e8438adf97d1cceeb1a2e28799dd9c5e94f374901375485",
+      "bytes": 579728
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean.server": {
+      "sha256": "c11c2a950801dfdc60fa5291b874b697c85f6abf2b9f93f74c862a0c86fc3b4d",
+      "bytes": 7472
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.c": {
+      "sha256": "16f0dbe292b2c170d0eb6b50c9145dd03beaffe8ab2b429683ca29a13ecc08e9",
+      "bytes": 5650
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.setup.json": {
+      "sha256": "8fd090b104b56a0900ef18aea85febf472351e87b4c26c287154f1e2c73db162",
+      "bytes": 578
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.Function.ConditionalExpectation.Real:leanArts"
+  ],
+  "global_files_before": 63642,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 5.2326493239961565,
+  "source_sha256_after": "73dc847418d064c7b8da3bdd7e49fa371f9e0fc50fb9c5263151afdf3ab222df",
+  "global_files_after": 63650,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ilean": {
+      "sha256": "d8d43c9e70aee518ea757d1141f24b65996a1d588ea8bc51c68f0cfd1a1b8137",
+      "bytes": 59853
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ilean.hash": {
+      "sha256": "c77467e9452bd9f40259446e35a01257d94d13c45c3a8ebd26eac55f5798d79a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ir": {
+      "sha256": "5495299f4f8eef9e31fc428d7f14dd2e223b394777f85a704405f23e844a419e",
+      "bytes": 2352
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ir.hash": {
+      "sha256": "6f9844247054fd3c38bc41363702ffbd7e02c6327a5a584e0635e8536416e778",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ir.sig": {
+      "sha256": "3ce5d0eabb67985ebb74c1dc4caa611b186c76ca4cbab314c5a8babde3ade706",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ir.sig.hash": {
+      "sha256": "9116153f58526ed2dbeb00ce4cf069c0de7fb5977153f8455fbdf175269622cc",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean": {
+      "sha256": "eac247de21b1b12e2257c9270b0ee7f8785c26c6e2609436d02d3f0794e28c9a",
+      "bytes": 79808
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean.hash": {
+      "sha256": "a5477cfff5a821278d055c0ab57cdc2c8031e9539b025b8d882f720290c6e280",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean.private": {
+      "sha256": "f84c7b73452ab3986e8438adf97d1cceeb1a2e28799dd9c5e94f374901375485",
+      "bytes": 579728
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean.private.hash": {
+      "sha256": "22bd4dbd350338f7d11c9cf89ff3bac3bfc0c47d8d40c45385c3e9b1f24bd247",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean.server": {
+      "sha256": "c11c2a950801dfdc60fa5291b874b697c85f6abf2b9f93f74c862a0c86fc3b4d",
+      "bytes": 7472
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean.server.hash": {
+      "sha256": "d546aa1737e4bdc13314b6145679228a280594b698546f308fd77842988a8c86",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.trace": {
+      "sha256": "ed2adab0724acd453d5c33a99bf3f1ef41f34770c879fecec4c5fa687b02136e",
+      "bytes": 4682
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.c": {
+      "sha256": "16f0dbe292b2c170d0eb6b50c9145dd03beaffe8ab2b429683ca29a13ecc08e9",
+      "bytes": 5650
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.c.hash": {
+      "sha256": "b72527aaf5583107852e7915d20e06c36c196203bb51530d88b04d7e3c1073f7",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.setup.json": {
+      "sha256": "126d171b2bc390ce1c570ec5cd14109d1cb9a2fb338e49dbba526a6b1e8529b5",
+      "bytes": 1502669
+    }
+  },
+  "raw_log_sha256": "8fdf4b9a9d4f37070d3fb8d6d70e51c4a9c89c1efdee65580a8f15211f803132",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.c": {
+      "before_stat": [
+        861849,
+        5650,
+        1796508323359321067,
+        33188
+      ],
+      "after_stat": [
+        862709,
+        5650,
+        1796509763003672842,
+        33188
+      ],
+      "sha256_after": "16f0dbe292b2c170d0eb6b50c9145dd03beaffe8ab2b429683ca29a13ecc08e9",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862716,
+        16,
+        1796509763074738480,
+        33188
+      ],
+      "sha256_after": "b72527aaf5583107852e7915d20e06c36c196203bb51530d88b04d7e3c1073f7",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.setup.json": {
+      "before_stat": [
+        861841,
+        578,
+        1796508318037011424,
+        33188
+      ],
+      "after_stat": [
+        861841,
+        1502669,
+        1796509760053023642,
+        33188
+      ],
+      "sha256_after": "126d171b2bc390ce1c570ec5cd14109d1cb9a2fb338e49dbba526a6b1e8529b5",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ilean": {
+      "before_stat": [
+        861848,
+        59853,
+        1796508323358934214,
+        33188
+      ],
+      "after_stat": [
+        862708,
+        59853,
+        1796509763003190057,
+        33188
+      ],
+      "sha256_after": "d8d43c9e70aee518ea757d1141f24b65996a1d588ea8bc51c68f0cfd1a1b8137",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862713,
+        16,
+        1796509763074652252,
+        33188
+      ],
+      "sha256_after": "c77467e9452bd9f40259446e35a01257d94d13c45c3a8ebd26eac55f5798d79a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ir": {
+      "before_stat": [
+        861847,
+        2352,
+        1796508323220680115,
+        33188
+      ],
+      "after_stat": [
+        862707,
+        2352,
+        1796509762871015863,
+        33188
+      ],
+      "sha256_after": "5495299f4f8eef9e31fc428d7f14dd2e223b394777f85a704405f23e844a419e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862715,
+        16,
+        1796509763074707564,
+        33188
+      ],
+      "sha256_after": "6f9844247054fd3c38bc41363702ffbd7e02c6327a5a584e0635e8536416e778",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ir.sig": {
+      "before_stat": [
+        861846,
+        176,
+        1796508323220641908,
+        33188
+      ],
+      "after_stat": [
+        862706,
+        176,
+        1796509762870840964,
+        33188
+      ],
+      "sha256_after": "3ce5d0eabb67985ebb74c1dc4caa611b186c76ca4cbab314c5a8babde3ade706",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862714,
+        16,
+        1796509763074681706,
+        33188
+      ],
+      "sha256_after": "9116153f58526ed2dbeb00ce4cf069c0de7fb5977153f8455fbdf175269622cc",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean": {
+      "before_stat": [
+        861843,
+        79808,
+        1796508323208092733,
+        33188
+      ],
+      "after_stat": [
+        862703,
+        79808,
+        1796509762861464724,
+        33188
+      ],
+      "sha256_after": "eac247de21b1b12e2257c9270b0ee7f8785c26c6e2609436d02d3f0794e28c9a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862710,
+        16,
+        1796509763074099684,
+        33188
+      ],
+      "sha256_after": "a5477cfff5a821278d055c0ab57cdc2c8031e9539b025b8d882f720290c6e280",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean.private": {
+      "before_stat": [
+        861845,
+        579728,
+        1796508323216092737,
+        33188
+      ],
+      "after_stat": [
+        862705,
+        579728,
+        1796509762864897700,
+        33188
+      ],
+      "sha256_after": "f84c7b73452ab3986e8438adf97d1cceeb1a2e28799dd9c5e94f374901375485",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862712,
+        16,
+        1796509763074601728,
+        33188
+      ],
+      "sha256_after": "22bd4dbd350338f7d11c9cf89ff3bac3bfc0c47d8d40c45385c3e9b1f24bd247",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean.server": {
+      "before_stat": [
+        861844,
+        7472,
+        1796508323211726100,
+        33188
+      ],
+      "after_stat": [
+        862704,
+        7472,
+        1796509762861900540,
+        33188
+      ],
+      "sha256_after": "c11c2a950801dfdc60fa5291b874b697c85f6abf2b9f93f74c862a0c86fc3b4d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862711,
+        16,
+        1796509763074144931,
+        33188
+      ],
+      "sha256_after": "d546aa1737e4bdc13314b6145679228a280594b698546f308fd77842988a8c86",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.trace": {
+      "before_stat": null,
+      "after_stat": [
+        862717,
+        4682,
+        1796509763075093426,
+        33188
+      ],
+      "sha256_after": "ed2adab0724acd453d5c33a99bf3f1ef41f34770c879fecec4c5fa687b02136e",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/Real.trace",
+    "sha256": "ed2adab0724acd453d5c33a99bf3f1ef41f34770c879fecec4c5fa687b02136e",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "4c6b977085f93f94.ir.sig",
+      "r": "9f22fde709fc145e.ir",
+      "o": [
+        "7adb5b91c8d074e7.olean",
+        "f381f6a9eaefdc7e.olean.server",
+        "3340440fc4c55732.olean.private"
+      ],
+      "m": true,
+      "i": "968bcce69e11c895.ilean",
+      "c": "7f515c105320dfcf.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 482570240,
+  "space_after_tmp": 2094907392,
+  "lock_elapsed_seconds": 6.154641949993675,
+  "finished_utc": "2026-12-05T22:29:23.892612+00:00"
+}

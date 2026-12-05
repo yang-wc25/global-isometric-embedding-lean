@@ -1,0 +1,135 @@
+{
+  "module": "Mathlib.Probability.Kernel.Disintegration.Basic",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Disintegration/Basic.lean",
+  "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "package": "mathlib",
+  "expected_source_sha256": "33d05226faea1931341d24f9b47eb43d31d8c5f9ae189103708cbf6f3e8d56d6",
+  "source_git_blob": "3ec17eed315ce6601cf737c3f1024c2707c9afc7",
+  "queued_utc": "2026-12-05T21:53:28.303076+00:00",
+  "locked_utc": "2026-12-05T21:53:33.585744+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "33d05226faea1931341d24f9b47eb43d31d8c5f9ae189103708cbf6f3e8d56d6",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 862588928,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2337673216,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Icc.setup.json",
+    "sha256": "ba0ff3e7c9c6ab4adae07cd2421291b17b1a6ec32b53171ab158e414d4e46734"
+  },
+  "staged_setup": {
+    "path": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Disintegration/Basic.setup.json",
+    "sha256": "aab88f1fa8f539b5fb028f35b2ea87b8a20f921a661985f56abadaf238c79382",
+    "contents": {
+      "plugins": [],
+      "package": "mathlib",
+      "options": {
+        "weak.linter.unreachableTactic": false,
+        "weak.linter.unnecessarySeqFocus": false,
+        "weak.linter.style.longFile": 1500,
+        "weak.linter.style.header": true,
+        "weak.linter.mathlibStandardSet": true,
+        "weak.linter.checkInitImports": true,
+        "weak.linter.allScriptsDocumented": true,
+        "pp.unicode.fun": true,
+        "maxSynthPendingDepth": 3,
+        "autoImplicit": false
+      },
+      "isModule": true,
+      "dynlibs": [],
+      "name": "Mathlib.Probability.Kernel.Disintegration.Basic",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/Probability/Kernel/Disintegration/Basic.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Disintegration/Basic.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Disintegration/Basic.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Disintegration/Basic.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Disintegration/Basic.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 2.296180479999748,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-045-02.log",
+  "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_after": "33d05226faea1931341d24f9b47eb43d31d8c5f9ae189103708cbf6f3e8d56d6",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/Basic.ilean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Disintegration/Basic.ilean",
+      "sha256": "90114ad944e36a660be6357bc3b7e74d14a8ff251c0ce0d483487bd476fba812",
+      "bytes": 29519
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/Disintegration/Basic.c": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Disintegration/Basic.c",
+      "sha256": "de63d4e50e64f1f3d5973cad4e4cb42be73599f44fd11aa5b73349ec5c167f13",
+      "bytes": 3112
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/Disintegration/Basic.setup.json": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Disintegration/Basic.setup.json",
+      "sha256": "aab88f1fa8f539b5fb028f35b2ea87b8a20f921a661985f56abadaf238c79382",
+      "bytes": 567
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/Basic.olean.private": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Disintegration/Basic.olean.private",
+      "sha256": "d9f5cef0bd42806a833b38ea48ebbe07c1b00c2ca55a81b4ea9b69c490c50239",
+      "bytes": 257200
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/Basic.olean.server": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Disintegration/Basic.olean.server",
+      "sha256": "66a769077092e1b52f6f9a39eddc401941d76e677e163f6d9fd6881e2f303f25",
+      "bytes": 8760
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/Basic.ir": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Disintegration/Basic.ir",
+      "sha256": "3124d5a388a6107293706f260e03a5c955450ecc359d99ca0c6c8f0ab26da9a9",
+      "bytes": 1656
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/Basic.ir.sig": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Disintegration/Basic.ir.sig",
+      "sha256": "4c18553e3f26e1ee2a6d43373179423f59f3a33cc2b2bacb9d39e1d0d4e35cf6",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/Basic.olean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Disintegration/Basic.olean",
+      "sha256": "41d7b72531d1a3798d668eb85b41370833bab03a14dbe72ef575ed6bfc68d497",
+      "bytes": 72832
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 862171136,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2337673216,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T21:53:42.902980+00:00"
+}

@@ -1,0 +1,388 @@
+{
+  "plan_seq": 35,
+  "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "498fbbe317d536b67feefddc702d31d5192c55ef81194dea4556e385129392bb",
+  "queued_utc": "2026-12-05T22:27:28.604667+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:27:28.604700+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "498fbbe317d536b67feefddc702d31d5192c55ef81194dea4556e385129392bb",
+  "space_before_workspace": 521076736,
+  "space_before_tmp": 2097860608,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ilean": {
+      "sha256": "260da29a2273979e7caa3390e4ff76de4309e2254dacd16898835052deba304c",
+      "bytes": 81906
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ir": {
+      "sha256": "2284b33db0e62f0a996709ebb87cefa8ff209c9c4ab27e4599fc69f105f99d6d",
+      "bytes": 8272
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ir.sig": {
+      "sha256": "dc647c273bed7dc18031fbc6c1850b0642f9eb0587b8dca2c156377dfb6dace1",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean": {
+      "sha256": "a91332aaa4e1358d7ec6b041ca96c815d8c8383f011a9c24715ecb4eea904413",
+      "bytes": 180392
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean.private": {
+      "sha256": "845d2e66edfe27b5cdd3ac6a3e992639f91665bf8d8e00b50ef2ce3fa2eb63db",
+      "bytes": 658016
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean.server": {
+      "sha256": "eb4c1c959202e84bad39b5c0ebb2be423bcca4fe8e761c0c102f65c08e27bc35",
+      "bytes": 20824
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.c": {
+      "sha256": "fc82758fdda4a20bbd9eeae69f56b739f526bf8f3a55305e43d67f828c12df99",
+      "bytes": 13348
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.setup.json": {
+      "sha256": "63385e30c4afddd53ee9d3032cb12e826a4bdda0637926ad4ed5d06f3278009e",
+      "bytes": 576
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan:leanArts"
+  ],
+  "global_files_before": 63562,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 3.7750298239989206,
+  "source_sha256_after": "498fbbe317d536b67feefddc702d31d5192c55ef81194dea4556e385129392bb",
+  "global_files_after": 63570,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ilean": {
+      "sha256": "260da29a2273979e7caa3390e4ff76de4309e2254dacd16898835052deba304c",
+      "bytes": 81906
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ilean.hash": {
+      "sha256": "233b7a15ff13d2ab66644ddf60492cbaeeb98a379c98549cd4965908793424b8",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ir": {
+      "sha256": "2284b33db0e62f0a996709ebb87cefa8ff209c9c4ab27e4599fc69f105f99d6d",
+      "bytes": 8272
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ir.hash": {
+      "sha256": "ec257b532908633062f62246ae4e25add857b3f7f6041d4a441739e0f6c6e936",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ir.sig": {
+      "sha256": "dc647c273bed7dc18031fbc6c1850b0642f9eb0587b8dca2c156377dfb6dace1",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ir.sig.hash": {
+      "sha256": "0c707def8d6bbd803c2da8aa8eda1232fc53cc86bfad8b8bfbb8c46ca9840181",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean": {
+      "sha256": "a91332aaa4e1358d7ec6b041ca96c815d8c8383f011a9c24715ecb4eea904413",
+      "bytes": 180392
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean.hash": {
+      "sha256": "29316c14e314ad27039feca8369c0eb5bc0a982cb9b7093e8093fa991dbe1736",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean.private": {
+      "sha256": "845d2e66edfe27b5cdd3ac6a3e992639f91665bf8d8e00b50ef2ce3fa2eb63db",
+      "bytes": 658016
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean.private.hash": {
+      "sha256": "8bc2c99c7f64e16f6b7d1466e651f7f54f5fd0b9b1d760a41e877d8b702146cd",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean.server": {
+      "sha256": "eb4c1c959202e84bad39b5c0ebb2be423bcca4fe8e761c0c102f65c08e27bc35",
+      "bytes": 20824
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean.server.hash": {
+      "sha256": "0bd0a1309ac011dd0ae3a6989ba74fc42f2026eeb41a4028e3261a601168d842",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.trace": {
+      "sha256": "498b4c292335f8bd6ea9eefb17d5740105c59779072f52e470d0db8c2ade531c",
+      "bytes": 4162
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.c": {
+      "sha256": "fc82758fdda4a20bbd9eeae69f56b739f526bf8f3a55305e43d67f828c12df99",
+      "bytes": 13348
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.c.hash": {
+      "sha256": "80b04b591d551d474cee0eb231ba543b1fde610bf4783ab141f0eb51817871fa",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.setup.json": {
+      "sha256": "f1e655e4eb0facee8a523ec1a949ee3d9f0a6264ed8d98cd7e3f38e3ffc40dda",
+      "bytes": 950131
+    }
+  },
+  "raw_log_sha256": "00c731f72cf6348229f21f4f9d3f2008d1b421a9578c2c849336c8ce91487944",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.c": {
+      "before_stat": [
+        861677,
+        13348,
+        1796508125903998132,
+        33188
+      ],
+      "after_stat": [
+        862597,
+        13348,
+        1796509652432840709,
+        33188
+      ],
+      "sha256_after": "fc82758fdda4a20bbd9eeae69f56b739f526bf8f3a55305e43d67f828c12df99",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862604,
+        16,
+        1796509652492600561,
+        33188
+      ],
+      "sha256_after": "80b04b591d551d474cee0eb231ba543b1fde610bf4783ab141f0eb51817871fa",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.setup.json": {
+      "before_stat": [
+        861669,
+        576,
+        1796508122630015154,
+        33188
+      ],
+      "after_stat": [
+        861669,
+        950131,
+        1796509650298036795,
+        33188
+      ],
+      "sha256_after": "f1e655e4eb0facee8a523ec1a949ee3d9f0a6264ed8d98cd7e3f38e3ffc40dda",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ilean": {
+      "before_stat": [
+        861676,
+        81906,
+        1796508125900055687,
+        33188
+      ],
+      "after_stat": [
+        862596,
+        81906,
+        1796509652431533172,
+        33188
+      ],
+      "sha256_after": "260da29a2273979e7caa3390e4ff76de4309e2254dacd16898835052deba304c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862601,
+        16,
+        1796509652492510538,
+        33188
+      ],
+      "sha256_after": "233b7a15ff13d2ab66644ddf60492cbaeeb98a379c98549cd4965908793424b8",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ir": {
+      "before_stat": [
+        861675,
+        8272,
+        1796508125767342783,
+        33188
+      ],
+      "after_stat": [
+        862595,
+        8272,
+        1796509652325200328,
+        33188
+      ],
+      "sha256_after": "2284b33db0e62f0a996709ebb87cefa8ff209c9c4ab27e4599fc69f105f99d6d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862603,
+        16,
+        1796509652492568003,
+        33188
+      ],
+      "sha256_after": "ec257b532908633062f62246ae4e25add857b3f7f6041d4a441739e0f6c6e936",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ir.sig": {
+      "before_stat": [
+        861674,
+        176,
+        1796508125767250337,
+        33188
+      ],
+      "after_stat": [
+        862594,
+        176,
+        1796509652324907444,
+        33188
+      ],
+      "sha256_after": "dc647c273bed7dc18031fbc6c1850b0642f9eb0587b8dca2c156377dfb6dace1",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862602,
+        16,
+        1796509652492534784,
+        33188
+      ],
+      "sha256_after": "0c707def8d6bbd803c2da8aa8eda1232fc53cc86bfad8b8bfbb8c46ca9840181",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean": {
+      "before_stat": [
+        861671,
+        180392,
+        1796508125747998022,
+        33188
+      ],
+      "after_stat": [
+        862591,
+        180392,
+        1796509652292840637,
+        33188
+      ],
+      "sha256_after": "a91332aaa4e1358d7ec6b041ca96c815d8c8383f011a9c24715ecb4eea904413",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862598,
+        16,
+        1796509652490942265,
+        33188
+      ],
+      "sha256_after": "29316c14e314ad27039feca8369c0eb5bc0a982cb9b7093e8093fa991dbe1736",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean.private": {
+      "before_stat": [
+        861673,
+        658016,
+        1796508125759998030,
+        33188
+      ],
+      "after_stat": [
+        862593,
+        658016,
+        1796509652316840649,
+        33188
+      ],
+      "sha256_after": "845d2e66edfe27b5cdd3ac6a3e992639f91665bf8d8e00b50ef2ce3fa2eb63db",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862600,
+        16,
+        1796509652492284273,
+        33188
+      ],
+      "sha256_after": "8bc2c99c7f64e16f6b7d1466e651f7f54f5fd0b9b1d760a41e877d8b702146cd",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean.server": {
+      "before_stat": [
+        861672,
+        20824,
+        1796508125754458144,
+        33188
+      ],
+      "after_stat": [
+        862592,
+        20824,
+        1796509652297463830,
+        33188
+      ],
+      "sha256_after": "eb4c1c959202e84bad39b5c0ebb2be423bcca4fe8e761c0c102f65c08e27bc35",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862599,
+        16,
+        1796509652491001563,
+        33188
+      ],
+      "sha256_after": "0bd0a1309ac011dd0ae3a6989ba74fc42f2026eeb41a4028e3261a601168d842",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.trace": {
+      "before_stat": null,
+      "after_stat": [
+        862605,
+        4162,
+        1796509652493682865,
+        33188
+      ],
+      "sha256_after": "498b4c292335f8bd6ea9eefb17d5740105c59779072f52e470d0db8c2ade531c",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/Jordan.trace",
+    "sha256": "498b4c292335f8bd6ea9eefb17d5740105c59779072f52e470d0db8c2ade531c",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "6afac819ca1546dc.ir.sig",
+      "r": "1c846576bbe84d3e.ir",
+      "o": [
+        "f05e9eb2e76cf8ed.olean",
+        "50f6dd05326ee5de.olean.server",
+        "d6f0360e9703693b.olean.private"
+      ],
+      "m": true,
+      "i": "03272659ba557c9f.ilean",
+      "c": "696956399f183660.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 519106560,
+  "space_after_tmp": 2097860608,
+  "lock_elapsed_seconds": 4.3779763680067845,
+  "finished_utc": "2026-12-05T22:27:32.982679+00:00"
+}

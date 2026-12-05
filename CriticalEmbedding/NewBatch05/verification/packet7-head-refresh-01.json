@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-05T22:53:46.354045+00:00",
+  "independently_audited_candidate_sha256": "5fabea7783600b6fc16f3203aa5e69c10730903d57fa46d31f0d6f45ad317976",
+  "independent_audit_sha256": "9a5d570f6b8e5a8238bec91e01cd20395b5405c6e4211a8f6e3759646122ef8a",
+  "previous_parent": "983d15ea009d299b36681396c7c952d5fdad224f",
+  "new_parent": "6c92a8c6bca8fa898948870f2af19b1ed4dad5ed",
+  "new_tree": "aed7c57a382b6dd0514f68c977fd210dcef9e575",
+  "external_changed_blobs": 146,
+  "actual_sync_receipt": "main-sync-39.json",
+  "all_initial_652_contents_still_equal": true,
+  "all_49_sources_equal": true,
+  "existing_lean_control_pin_and_owned_changes": 0,
+  "next_changes_are_metadata_only": [
+    "new-parent manifest",
+    "this root preflight",
+    "exact initial candidate and manifest copies",
+    "independent audit",
+    "main-sync-39 receipt"
+  ],
+  "lake_retest_required_for_import_changes": false
+}

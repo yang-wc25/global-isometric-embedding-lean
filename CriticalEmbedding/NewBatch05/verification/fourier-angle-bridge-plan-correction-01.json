@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-05T22:42:17.585911+00:00",
+  "old_sha256": "499d879f992e8025e8e350f8ba6fc6fb36d273f23cae51f7d80347eef70f21cd",
+  "new_sha256": "2407e97eafdf76b0c10ab051765587c8dd07d3c72e2f1a9a91a7535b5bedd7c6",
+  "changes": [
+    "AddCircle.fourier_apply -> global fourier_apply",
+    "AddCircle.fourier_coe_apply -> global fourier_coe_apply"
+  ],
+  "typed_lean_header_unchanged": true,
+  "source_absent": true,
+  "already_compiled": false,
+  "reviewer": "the existing theorem_proof direct agent identified the namespace boundary; root read the full plan and applied the two documentation corrections"
+}

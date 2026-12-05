@@ -1,0 +1,229 @@
+{
+  "module": "GlobalEmbedding.Paper.CoerciveInverseBounds",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "09535a9a79dc845119f976dfd56fd495af5943223d50890ae50b9b40ed99f12b",
+  "source_git_blob": "52d7fe5f24f1614b36689f03aab6bdfa95f38a5f",
+  "queued_utc": "2026-12-05T21:47:20.877487+00:00",
+  "locked_utc": "2026-12-05T21:47:55.030880+00:00",
+  "block_slot": 2,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "09535a9a79dc845119f976dfd56fd495af5943223d50890ae50b9b40ed99f12b",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 941010944,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2391056384,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "GlobalEmbedding.Paper.CoerciveInverseBounds",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean",
+    "source_git_blob": "52d7fe5f24f1614b36689f03aab6bdfa95f38a5f",
+    "source_sha256": "09535a9a79dc845119f976dfd56fd495af5943223d50890ae50b9b40ed99f12b",
+    "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "globalEmbedding/GlobalEmbedding:extraDep",
+          [
+            [
+              "@globalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "Mathlib.Analysis.Calculus.ContDiff.Operations transitive imports (legacy)",
+              "5a1b9829d5c73d5e"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.ContDiff.Operations:importAllArts",
+              "b06d1014c048a255"
+            ],
+            [
+              "Mathlib.Analysis.InnerProductSpace.Basic transitive imports (legacy)",
+              "512144049beffba9"
+            ],
+            [
+              "Mathlib.Analysis.InnerProductSpace.Basic:importAllArts",
+              "11122933027fd644"
+            ],
+            [
+              "Mathlib.Topology.Algebra.Module.FiniteDimension transitive imports (legacy)",
+              "35f45f2f8acb2d2a"
+            ],
+            [
+              "Mathlib.Topology.Algebra.Module.FiniteDimension:importAllArts",
+              "a7ef8f5fa4b937c8"
+            ],
+            [
+              "Mathlib.Analysis.Normed.Module.FiniteDimension transitive imports (legacy)",
+              "2ba85010f3a176b0"
+            ],
+            [
+              "Mathlib.Analysis.Normed.Module.FiniteDimension:importAllArts",
+              "ec7e8005cf05aa35"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean": "6fddf1e96027c8ec",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: GlobalEmbedding.Paper.CoerciveInverseBounds": "585817f292a39656",
+      "Package.id?: (some globalEmbedding)": "2c52ac3f4be1ecad",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/CoerciveInverseBounds.lean -o /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean -i /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.c --setup /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean",
+        "sha256": "e45d7d2d8db72bcef63eb387a8b7aed5d6ef48f52028912d2ba1b9bb0c94b8ae",
+        "bytes": 181840
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean.hash",
+        "sha256": "6f7cf5045d3fa3ace3862595b097c8945015aaad4c6893d429094b58d7bc5d87",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.ilean",
+        "sha256": "3d9719f5669ec94bf2f7309dd954e8583960492a56917de3f78afb360516fdb6",
+        "bytes": 8915
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.ilean.hash",
+        "sha256": "fbc0b47ef5be4bd83f3300fe3654ef032e025889d52503f48077de7be8b65334",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.c",
+        "sha256": "cee4da927011afce9fabdec68ec4c6177e5c9786e1529b36de2c540e73a65141",
+        "bytes": 2396
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.c.hash",
+        "sha256": "5bb052b4514952fd69f33e919c2fe16ff657bc6ec223e5ab7a8d8881c971e5bc",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.setup.json",
+        "sha256": "38e291a270303d4fadd00bf135594b92493bd29ee728552154173b1ad6a77dcf",
+        "bytes": 1694100
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.trace",
+        "sha256": "94559ce7fdf45e6868df16d62d884a922cac3ebb0127039fa09837bed4e76f1d",
+        "bytes": 3648
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-015-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "09535a9a79dc845119f976dfd56fd495af5943223d50890ae50b9b40ed99f12b",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean.hash",
+      "sha256": "6f7cf5045d3fa3ace3862595b097c8945015aaad4c6893d429094b58d7bc5d87",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.ilean",
+      "sha256": "3d9719f5669ec94bf2f7309dd954e8583960492a56917de3f78afb360516fdb6",
+      "bytes": 8915
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.ilean.hash",
+      "sha256": "fbc0b47ef5be4bd83f3300fe3654ef032e025889d52503f48077de7be8b65334",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.c",
+      "sha256": "cee4da927011afce9fabdec68ec4c6177e5c9786e1529b36de2c540e73a65141",
+      "bytes": 2396
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.c.hash",
+      "sha256": "5bb052b4514952fd69f33e919c2fe16ff657bc6ec223e5ab7a8d8881c971e5bc",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/CoerciveInverseBounds.setup.json",
+      "sha256": "38e291a270303d4fadd00bf135594b92493bd29ee728552154173b1ad6a77dcf",
+      "bytes": 1694100
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.trace",
+      "sha256": "94559ce7fdf45e6868df16d62d884a922cac3ebb0127039fa09837bed4e76f1d",
+      "bytes": 3648
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/CoerciveInverseBounds.olean",
+      "sha256": "e45d7d2d8db72bcef63eb387a8b7aed5d6ef48f52028912d2ba1b9bb0c94b8ae",
+      "bytes": 181840
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 941006848,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2391056384,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:47:55.088876+00:00"
+}

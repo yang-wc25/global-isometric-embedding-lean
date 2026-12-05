@@ -1,0 +1,205 @@
+{
+  "module": "NormalPolar.ExplicitGapOperator",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ExplicitGapOperator.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "809608dd2dce8f11305d8ac49e54adc3fef1283f116b6d1cd130cc87c2e65bf6",
+  "source_git_blob": "5780e47244a2dce3bdb95ac9387a96cdda072bb6",
+  "queued_utc": "2026-12-05T21:50:13.414045+00:00",
+  "locked_utc": "2026-12-05T21:50:13.414053+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "809608dd2dce8f11305d8ac49e54adc3fef1283f116b6d1cd130cc87c2e65bf6",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 902463488,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2362466304,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "NormalPolar.ExplicitGapOperator",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ExplicitGapOperator.lean",
+    "source_git_blob": "5780e47244a2dce3bdb95ac9387a96cdda072bb6",
+    "source_sha256": "809608dd2dce8f11305d8ac49e54adc3fef1283f116b6d1cd130cc87c2e65bf6",
+    "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "globalEmbedding/NormalPolar:extraDep",
+          [
+            [
+              "@globalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "NormalPolar.InverseSqrtQuantitative transitive imports (legacy)",
+              "6bebae82bad3c5c5"
+            ],
+            [
+              "NormalPolar.InverseSqrtQuantitative:importAllArts",
+              "b80a091643bd90a4"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ExplicitGapOperator.lean": "70e0b4a2d26ce6d4",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: NormalPolar.ExplicitGapOperator": "68bb1427fe7cddaf",
+      "Package.id?: (some globalEmbedding)": "2c52ac3f4be1ecad",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ExplicitGapOperator.lean -o /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean -i /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.c --setup /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean",
+        "sha256": "17dfcc505c5f4ed2272b10450455980edd4288b6423bbb04d483cd7cb92aad02",
+        "bytes": 222000
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean.hash",
+        "sha256": "ca9bdcbc6679100e74df5665220e6adf8761ca763f755ad1aa2edeea8eca4ff0",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.ilean",
+        "sha256": "aef359240d73d5a104cce9643b2134fc0334dbd847599f47e30ea26bb1ba9a27",
+        "bytes": 21819
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.ilean.hash",
+        "sha256": "8c1bb2458265654000156dc55e0379d526e09debff9ab5ada92fc3498b21d9e4",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.c",
+        "sha256": "864058f8e6bee8cc3a63b73df3b1084809c93b69f78075558ab43a0cebb1dbd8",
+        "bytes": 1458
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.c.hash",
+        "sha256": "09b37da24ebff1b58b746729898548a61ce6775279b208ac41a6e5de80894350",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.setup.json",
+        "sha256": "7ebf859f61fd07ff780639d03477d5de215fea16b7d2d2d1844b83da5d940cc5",
+        "bytes": 2546813
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.trace",
+        "sha256": "8e88ba93fbe384d069d6bd90c12ce44a1d819005bbcc1da15ab56861a31c1d41",
+        "bytes": 2901
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-028-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "809608dd2dce8f11305d8ac49e54adc3fef1283f116b6d1cd130cc87c2e65bf6",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean.hash",
+      "sha256": "ca9bdcbc6679100e74df5665220e6adf8761ca763f755ad1aa2edeea8eca4ff0",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.ilean",
+      "sha256": "aef359240d73d5a104cce9643b2134fc0334dbd847599f47e30ea26bb1ba9a27",
+      "bytes": 21819
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.ilean.hash",
+      "sha256": "8c1bb2458265654000156dc55e0379d526e09debff9ab5ada92fc3498b21d9e4",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.c",
+      "sha256": "864058f8e6bee8cc3a63b73df3b1084809c93b69f78075558ab43a0cebb1dbd8",
+      "bytes": 1458
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.c.hash",
+      "sha256": "09b37da24ebff1b58b746729898548a61ce6775279b208ac41a6e5de80894350",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ExplicitGapOperator.setup.json",
+      "sha256": "7ebf859f61fd07ff780639d03477d5de215fea16b7d2d2d1844b83da5d940cc5",
+      "bytes": 2546813
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.trace",
+      "sha256": "8e88ba93fbe384d069d6bd90c12ce44a1d819005bbcc1da15ab56861a31c1d41",
+      "bytes": 2901
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ExplicitGapOperator.olean",
+      "sha256": "17dfcc505c5f4ed2272b10450455980edd4288b6423bbb04d483cd7cb92aad02",
+      "bytes": 222000
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 902459392,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2362466304,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:50:13.478150+00:00"
+}

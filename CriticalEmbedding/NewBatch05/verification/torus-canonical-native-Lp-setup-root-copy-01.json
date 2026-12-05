@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-05T22:35:25.846896+00:00",
+  "copies": [
+    {
+      "module": "Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp",
+      "native_receipt": "torus-import-dependencies-046-03.json",
+      "source_private_copy": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.setup.json",
+      "published_archive_candidate": "CriticalEmbedding/NewBatch05/verification/torus-canonical-native-Lp-setup-01.json",
+      "sha256": "26e48c09cb7fd0a01738fad9b80e13dc11582de3b003404bec5b039268a584e3",
+      "bytes": 1410939,
+      "byte_exact": true
+    }
+  ],
+  "native_setup_inventory_unchanged": true
+}

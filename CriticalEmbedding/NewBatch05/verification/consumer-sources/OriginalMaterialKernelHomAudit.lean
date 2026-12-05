@@ -1,0 +1,5 @@
+import CriticalEmbedding.NewBatch05.OriginalMaterialKernelHom
+
+open CriticalEmbedding.NewBatch05
+#check @exists_original_material_kernel_hom_comparison
+#print axioms exists_original_material_kernel_hom_comparison

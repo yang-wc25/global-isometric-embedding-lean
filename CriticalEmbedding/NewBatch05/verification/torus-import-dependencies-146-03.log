@@ -1,0 +1,57 @@
+'CriticalEmbedding.Installation.TerminalFourierData.install_eq_of_preserved_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterPhase_eq_integerRead' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_master_character' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_residual_character' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.installed_residualEnergy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterPhase_material_covector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualPhase_material_covector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterVelocity_eq_site_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_master_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterMean_allPairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterMean_of_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.masterMean_of_axis_separation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualVelocity_eq_primitive_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.physical_residual_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualMean_allPairs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualMean_of_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.family_eq_terminal_means' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualGram_isometric_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalFourierData.residualGram_nativeChartPolar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

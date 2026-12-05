@@ -1,0 +1,213 @@
+{
+  "module": "GlobalEmbedding.Paper.FiniteCjNorm",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "1e49311fb45b04b94654ec6598f45e8b42a15d032f9372dace8a7fcfb150de62",
+  "source_git_blob": "2b18040e84b519e2570d99e7f5ec7c3eac89724b",
+  "queued_utc": "2026-12-05T21:47:55.107772+00:00",
+  "locked_utc": "2026-12-05T21:47:55.107779+00:00",
+  "block_slot": 1,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "1e49311fb45b04b94654ec6598f45e8b42a15d032f9372dace8a7fcfb150de62",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 940969984,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2391056384,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "GlobalEmbedding.Paper.FiniteCjNorm",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean",
+    "source_git_blob": "2b18040e84b519e2570d99e7f5ec7c3eac89724b",
+    "source_sha256": "1e49311fb45b04b94654ec6598f45e8b42a15d032f9372dace8a7fcfb150de62",
+    "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "globalEmbedding/GlobalEmbedding:extraDep",
+          [
+            [
+              "@globalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries transitive imports (legacy)",
+              "3dde5bae5c3b900e"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries:importAllArts",
+              "ef6c508c6f567487"
+            ],
+            [
+              "Mathlib.Order.ConditionallyCompleteLattice.Basic transitive imports (legacy)",
+              "718a84b536062b68"
+            ],
+            [
+              "Mathlib.Order.ConditionallyCompleteLattice.Basic:importAllArts",
+              "b62f13c6e88e1596"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean": "c07a9b2e9c9cf62a",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: GlobalEmbedding.Paper.FiniteCjNorm": "948c2721e6f2e5e1",
+      "Package.id?: (some globalEmbedding)": "2c52ac3f4be1ecad",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FiniteCjNorm.lean -o /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean -i /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.c --setup /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean",
+        "sha256": "ca8e909885db4d939dd7e6dcfa2a1f0eb73e6241e785391f8fc5453dccbafcde",
+        "bytes": 22512
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean.hash",
+        "sha256": "2981e09e4ceb59dfa3b5c72e123076c9202ff77c8ccb2a4f288bd0feee3b6a4f",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.ilean",
+        "sha256": "980442c6f130725f4ca92bb7a44b94d9ed64f0a168ea8c0c4af3cd4331154ea3",
+        "bytes": 2218
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.ilean.hash",
+        "sha256": "c724c4aaafdb90f9ce1984324e81cc3221d0b3ec269582672d6840fe046bc058",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.c",
+        "sha256": "f647756436ec23193f759c4aa2e5167fab74b9c1f2cbcb8e1d91de66accaca13",
+        "bytes": 1798
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.c.hash",
+        "sha256": "078c5d2c45af66935eccb04bb28bf9376383d9dee2fb35e8af55fe4dc540e14a",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.setup.json",
+        "sha256": "02a9272faa6e40da65eb3dc80eaeac016fe0102858cd517109ebd254d5c0e890",
+        "bytes": 1383657
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.trace",
+        "sha256": "9f4dcef3148492cec5be8f7835df6cb13bc8cfcb96a0bbe8b4c4ec8ea89c789a",
+        "bytes": 3178
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-017-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "1e49311fb45b04b94654ec6598f45e8b42a15d032f9372dace8a7fcfb150de62",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean.hash",
+      "sha256": "2981e09e4ceb59dfa3b5c72e123076c9202ff77c8ccb2a4f288bd0feee3b6a4f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.ilean",
+      "sha256": "980442c6f130725f4ca92bb7a44b94d9ed64f0a168ea8c0c4af3cd4331154ea3",
+      "bytes": 2218
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.ilean.hash",
+      "sha256": "c724c4aaafdb90f9ce1984324e81cc3221d0b3ec269582672d6840fe046bc058",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.c",
+      "sha256": "f647756436ec23193f759c4aa2e5167fab74b9c1f2cbcb8e1d91de66accaca13",
+      "bytes": 1798
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.c.hash",
+      "sha256": "078c5d2c45af66935eccb04bb28bf9376383d9dee2fb35e8af55fe4dc540e14a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FiniteCjNorm.setup.json",
+      "sha256": "02a9272faa6e40da65eb3dc80eaeac016fe0102858cd517109ebd254d5c0e890",
+      "bytes": 1383657
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.trace",
+      "sha256": "9f4dcef3148492cec5be8f7835df6cb13bc8cfcb96a0bbe8b4c4ec8ea89c789a",
+      "bytes": 3178
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean",
+      "sha256": "ca8e909885db4d939dd7e6dcfa2a1f0eb73e6241e785391f8fc5453dccbafcde",
+      "bytes": 22512
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 940965888,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2391056384,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:47:55.125954+00:00"
+}

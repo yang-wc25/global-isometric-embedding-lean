@@ -1,0 +1,135 @@
+{
+  "module": "Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.lean",
+  "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "package": "mathlib",
+  "expected_source_sha256": "54a1c16a7c65792d80521ffcb089649ec686cfd661234fe3ae5005b302dc0dc0",
+  "source_git_blob": "b6d5bd3eea65a4061a06a8a941147183f4b346b4",
+  "queued_utc": "2026-12-05T21:53:28.303076+00:00",
+  "locked_utc": "2026-12-05T21:53:33.585744+00:00",
+  "block_slot": 2,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "54a1c16a7c65792d80521ffcb089649ec686cfd661234fe3ae5005b302dc0dc0",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 864251904,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2337673216,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Icc.setup.json",
+    "sha256": "ba0ff3e7c9c6ab4adae07cd2421291b17b1a6ec32b53171ab158e414d4e46734"
+  },
+  "staged_setup": {
+    "path": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.setup.json",
+    "sha256": "ceb277c2f9e2d2c5f3e90aa4adbc71b090e2db50f11c5574b7109e2697051058",
+    "contents": {
+      "plugins": [],
+      "package": "mathlib",
+      "options": {
+        "weak.linter.unreachableTactic": false,
+        "weak.linter.unnecessarySeqFocus": false,
+        "weak.linter.style.longFile": 1500,
+        "weak.linter.style.header": true,
+        "weak.linter.mathlibStandardSet": true,
+        "weak.linter.checkInitImports": true,
+        "weak.linter.allScriptsDocumented": true,
+        "pp.unicode.fun": true,
+        "maxSynthPendingDepth": 3,
+        "autoImplicit": false
+      },
+      "isModule": true,
+      "dynlibs": [],
+      "name": "Mathlib.MeasureTheory.Constructions.Polish.EmbeddingReal",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 1.7106155710062012,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-044-02.log",
+  "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_after": "54a1c16a7c65792d80521ffcb089649ec686cfd661234fe3ae5005b302dc0dc0",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.ilean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.ilean",
+      "sha256": "0fddc8cfe3dc7583e3cd8f11ffeede81669cfe8ac1cf2c0d482e55e0358527ac",
+      "bytes": 12884
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.c": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.c",
+      "sha256": "85cf5540c56b296bbf021e0c036d19d7d60e5ea09316b9a3a405ca449bfafcc2",
+      "bytes": 3638
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.setup.json": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.setup.json",
+      "sha256": "ceb277c2f9e2d2c5f3e90aa4adbc71b090e2db50f11c5574b7109e2697051058",
+      "bytes": 576
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.olean.private": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.olean.private",
+      "sha256": "67089223dbbc82bbaf353d70bab9e1e16e414154a545456554d9666062c5582e",
+      "bytes": 41528
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.olean.server": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.olean.server",
+      "sha256": "9845f64e8b2b07444abb102abebbcc6ba68ea0bbb293ef3d96f6670967d9b1e7",
+      "bytes": 3104
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.ir": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.ir",
+      "sha256": "34af73c766f0ee5e0365a6515bfb59aad728b19755cc1d7b554af8456f352428",
+      "bytes": 1912
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.ir.sig": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.ir.sig",
+      "sha256": "a4fd11591f7c11233f5b07744ae254e992c518d783f52b6400fef11409378c06",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.olean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/MeasureTheory/Constructions/Polish/EmbeddingReal.olean",
+      "sha256": "7576bf896a85f51f35c0e1827c176945e66ca06a4a1164c4e9fdb9277af3cf7f",
+      "bytes": 16424
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 862601216,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2337673216,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T21:53:40.589769+00:00"
+}

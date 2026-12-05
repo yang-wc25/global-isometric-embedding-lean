@@ -1,0 +1,388 @@
+{
+  "plan_seq": 13,
+  "module": "Mathlib.MeasureTheory.Function.AEEqOfIntegral",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/AEEqOfIntegral.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "08afb977f9b8574ffdb0a8e3c3b442ad32394f1bdf4f9117bbaa1bb57edccfc3",
+  "queued_utc": "2026-12-05T22:24:52.779886+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:25:20.888997+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "08afb977f9b8574ffdb0a8e3c3b442ad32394f1bdf4f9117bbaa1bb57edccfc3",
+  "space_before_workspace": 572076032,
+  "space_before_tmp": 2100105216,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ilean": {
+      "sha256": "228726a23737ba239fa0ade99b857c65f24a3ad9a6dd609d625e29e027ab3fe8",
+      "bytes": 64056
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ir": {
+      "sha256": "aa776433a76abed4c30ba98610f053b0d728f10cc93ea23487372a0f963985f4",
+      "bytes": 19392
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ir.sig": {
+      "sha256": "b0e884f909b7e48ef06606cf6c7b9fa8c032d2bee66861e39df908dd205eb0e9",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean": {
+      "sha256": "7e413a26b5420635ac08cf4457f936df83bf1c784ef13269044310402de8c69a",
+      "bytes": 135544
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean.private": {
+      "sha256": "a0c3f25c4227fefc1e1a61b887b443326f6cef71e6e3610bb1dc346c3cc90fb9",
+      "bytes": 494016
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean.server": {
+      "sha256": "c9eb38ea961d026c030813ea3c76de5f16753b1d6b32c658b2eb55da379df30e",
+      "bytes": 9264
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/AEEqOfIntegral.c": {
+      "sha256": "493d0a5120603e1076cc3babd282f68b7af423d87aef602b7cc383bb66a96cc3",
+      "bytes": 45545
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/AEEqOfIntegral.setup.json": {
+      "sha256": "e2bf42fa09e794a4f26e7b8d06f064a887e4df3b3212b96c508980efc653ba26",
+      "bytes": 565
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.Function.AEEqOfIntegral:leanArts"
+  ],
+  "global_files_before": 63386,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 4.9207429609959945,
+  "source_sha256_after": "08afb977f9b8574ffdb0a8e3c3b442ad32394f1bdf4f9117bbaa1bb57edccfc3",
+  "global_files_after": 63394,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ilean": {
+      "sha256": "228726a23737ba239fa0ade99b857c65f24a3ad9a6dd609d625e29e027ab3fe8",
+      "bytes": 64056
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ilean.hash": {
+      "sha256": "8b48e7d3d0cc809c36ba5715cca6db73486dc6f963e74eceffd565885b696291",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ir": {
+      "sha256": "aa776433a76abed4c30ba98610f053b0d728f10cc93ea23487372a0f963985f4",
+      "bytes": 19392
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ir.hash": {
+      "sha256": "0552642ba6f7b81e4c42bed87cb360645d37ab34316bb29bb5aa4a4e569a251e",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ir.sig": {
+      "sha256": "b0e884f909b7e48ef06606cf6c7b9fa8c032d2bee66861e39df908dd205eb0e9",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ir.sig.hash": {
+      "sha256": "d25ce674c8c58f690f2f3c969e9535c67552b33e67e677105619570199928b5e",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean": {
+      "sha256": "7e413a26b5420635ac08cf4457f936df83bf1c784ef13269044310402de8c69a",
+      "bytes": 135544
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean.hash": {
+      "sha256": "7f7bb0db02e97e323818ab244543f783986c69a860fc22b50dfa17a228d54dcb",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean.private": {
+      "sha256": "a0c3f25c4227fefc1e1a61b887b443326f6cef71e6e3610bb1dc346c3cc90fb9",
+      "bytes": 494016
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean.private.hash": {
+      "sha256": "4e1ccd41fa10564aa2eb7e846a935c7a071012b0f2741582cd2c990a2c662f5c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean.server": {
+      "sha256": "c9eb38ea961d026c030813ea3c76de5f16753b1d6b32c658b2eb55da379df30e",
+      "bytes": 9264
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean.server.hash": {
+      "sha256": "6eadf3d97ffef3e3e0862dd0a02290b3b94d71f5100edadb246f9f3d241da421",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.trace": {
+      "sha256": "3b56c4145d784573a6897f6ed8d0de329277d0553b3c4fabc29a356ac34a4995",
+      "bytes": 4673
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/AEEqOfIntegral.c": {
+      "sha256": "493d0a5120603e1076cc3babd282f68b7af423d87aef602b7cc383bb66a96cc3",
+      "bytes": 45545
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/AEEqOfIntegral.c.hash": {
+      "sha256": "b4ee0c6ad841bcf4bd877f57071b39dd6323521858ff4c9fe2b22fe009358fd5",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/AEEqOfIntegral.setup.json": {
+      "sha256": "480499d25d857327db23cceb6be851d29a854dc31cc573a2cae3d4d86fd84808",
+      "bytes": 1452308
+    }
+  },
+  "raw_log_sha256": "b485ab7ce6424b061a30d162d3f1580dba751584fd5de73100522b067c7b3ecb",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/AEEqOfIntegral.c": {
+      "before_stat": [
+        859549,
+        45545,
+        1796507667943204386,
+        33188
+      ],
+      "after_stat": [
+        862267,
+        45545,
+        1796509526411502725,
+        33188
+      ],
+      "sha256_after": "493d0a5120603e1076cc3babd282f68b7af423d87aef602b7cc383bb66a96cc3",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/AEEqOfIntegral.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862274,
+        16,
+        1796509526489432408,
+        33188
+      ],
+      "sha256_after": "b4ee0c6ad841bcf4bd877f57071b39dd6323521858ff4c9fe2b22fe009358fd5",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/AEEqOfIntegral.setup.json": {
+      "before_stat": [
+        859541,
+        565,
+        1796507663803830931,
+        33188
+      ],
+      "after_stat": [
+        859541,
+        1452308,
+        1796509523876775996,
+        33188
+      ],
+      "sha256_after": "480499d25d857327db23cceb6be851d29a854dc31cc573a2cae3d4d86fd84808",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ilean": {
+      "before_stat": [
+        859548,
+        64056,
+        1796507667941652307,
+        33188
+      ],
+      "after_stat": [
+        862266,
+        64056,
+        1796509526410467492,
+        33188
+      ],
+      "sha256_after": "228726a23737ba239fa0ade99b857c65f24a3ad9a6dd609d625e29e027ab3fe8",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862271,
+        16,
+        1796509526489222487,
+        33188
+      ],
+      "sha256_after": "8b48e7d3d0cc809c36ba5715cca6db73486dc6f963e74eceffd565885b696291",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ir": {
+      "before_stat": [
+        859547,
+        19392,
+        1796507667754147373,
+        33188
+      ],
+      "after_stat": [
+        862265,
+        19392,
+        1796509526263528430,
+        33188
+      ],
+      "sha256_after": "aa776433a76abed4c30ba98610f053b0d728f10cc93ea23487372a0f963985f4",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862273,
+        16,
+        1796509526489330548,
+        33188
+      ],
+      "sha256_after": "0552642ba6f7b81e4c42bed87cb360645d37ab34316bb29bb5aa4a4e569a251e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ir.sig": {
+      "before_stat": [
+        859546,
+        176,
+        1796507667753952815,
+        33188
+      ],
+      "after_stat": [
+        862264,
+        176,
+        1796509526263261635,
+        33188
+      ],
+      "sha256_after": "b0e884f909b7e48ef06606cf6c7b9fa8c032d2bee66861e39df908dd205eb0e9",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862272,
+        16,
+        1796509526489247204,
+        33188
+      ],
+      "sha256_after": "d25ce674c8c58f690f2f3c969e9535c67552b33e67e677105619570199928b5e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean": {
+      "before_stat": [
+        859543,
+        135544,
+        1796507667739832238,
+        33188
+      ],
+      "after_stat": [
+        862261,
+        135544,
+        1796509526252777024,
+        33188
+      ],
+      "sha256_after": "7e413a26b5420635ac08cf4457f936df83bf1c784ef13269044310402de8c69a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862268,
+        16,
+        1796509526488796917,
+        33188
+      ],
+      "sha256_after": "7f7bb0db02e97e323818ab244543f783986c69a860fc22b50dfa17a228d54dcb",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean.private": {
+      "before_stat": [
+        859545,
+        494016,
+        1796507667747832240,
+        33188
+      ],
+      "after_stat": [
+        862263,
+        494016,
+        1796509526256777025,
+        33188
+      ],
+      "sha256_after": "a0c3f25c4227fefc1e1a61b887b443326f6cef71e6e3610bb1dc346c3cc90fb9",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862270,
+        16,
+        1796509526489146415,
+        33188
+      ],
+      "sha256_after": "4e1ccd41fa10564aa2eb7e846a935c7a071012b0f2741582cd2c990a2c662f5c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean.server": {
+      "before_stat": [
+        859544,
+        9264,
+        1796507667744161693,
+        33188
+      ],
+      "after_stat": [
+        862262,
+        9264,
+        1796509526256003634,
+        33188
+      ],
+      "sha256_after": "c9eb38ea961d026c030813ea3c76de5f16753b1d6b32c658b2eb55da379df30e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862269,
+        16,
+        1796509526488852319,
+        33188
+      ],
+      "sha256_after": "6eadf3d97ffef3e3e0862dd0a02290b3b94d71f5100edadb246f9f3d241da421",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.trace": {
+      "before_stat": null,
+      "after_stat": [
+        862275,
+        4673,
+        1796509526489769678,
+        33188
+      ],
+      "sha256_after": "3b56c4145d784573a6897f6ed8d0de329277d0553b3c4fabc29a356ac34a4995",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AEEqOfIntegral.trace",
+    "sha256": "3b56c4145d784573a6897f6ed8d0de329277d0553b3c4fabc29a356ac34a4995",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "f96a937995832a96.ir.sig",
+      "r": "f8e87dfdfcaf9954.ir",
+      "o": [
+        "adcf7c79f52aaabe.olean",
+        "08d706230f1b2a22.olean.server",
+        "eaa211d1eb1ea1dd.olean.private"
+      ],
+      "m": true,
+      "i": "6e0e2608eb989fcf.ilean",
+      "c": "3bd940d8c0c69aba.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 569724928,
+  "space_after_tmp": 2100105216,
+  "lock_elapsed_seconds": 6.018772144001559,
+  "finished_utc": "2026-12-05T22:25:26.907765+00:00"
+}

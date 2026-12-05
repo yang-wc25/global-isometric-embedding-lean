@@ -1,0 +1,38 @@
+⚠ [2214/2214] Built CriticalEmbedding.Installation.FourierMeanDebit (3.0s)
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.Algebra.Ring.Periodic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.LinearAlgebra.Finsupp.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Installation/FourierMeanDebit.lean: imports `Mathlib.Tactic.Module` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:292:0: 'CriticalEmbedding.Installation.trigWave_eq_coefficient_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:293:0: 'CriticalEmbedding.Installation.trigRealize_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:294:0: 'CriticalEmbedding.Installation.formalTrigMean_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:295:0: 'CriticalEmbedding.Installation.formalTrigMean_gram_of_separated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:296:0: 'CriticalEmbedding.Installation.formalTrigMean_gram_injective_reindex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:297:0: 'CriticalEmbedding.Installation.formalTrigMean_gram_integer_row' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:298:0: 'CriticalEmbedding.Installation.formalTrigMean_coefficients_of_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:299:0: 'CriticalEmbedding.Installation.harmonicWave_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:300:0: 'CriticalEmbedding.Installation.harmonicPrimitive_hasDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:301:0: 'CriticalEmbedding.Installation.harmonicPrimitiveVelocity_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:302:0: 'CriticalEmbedding.Installation.harmonicWave_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:303:0: 'CriticalEmbedding.Installation.harmonicPrimitive_velocity_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:304:0: 'CriticalEmbedding.Installation.fourModePrimitive_debit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:305:0: 'CriticalEmbedding.Installation.sharedAxis_site_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/Installation/FourierMeanDebit.lean:306:0: 'CriticalEmbedding.Installation.sharedAxis_zeroCharacter_debit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2214 jobs).

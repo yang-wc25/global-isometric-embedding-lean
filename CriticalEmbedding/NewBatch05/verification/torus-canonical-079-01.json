@@ -1,0 +1,388 @@
+{
+  "plan_seq": 79,
+  "module": "Mathlib.MeasureTheory.Integral.BoundedContinuousFunction",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "89c45aeaa9a8d521f104047c81b1a5542ad6475884805b68f336755a61fd61fa",
+  "queued_utc": "2026-12-05T22:35:23.367020+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:35:32.587439+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "89c45aeaa9a8d521f104047c81b1a5542ad6475884805b68f336755a61fd61fa",
+  "space_before_workspace": 400674816,
+  "space_before_tmp": 2082844672,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ilean": {
+      "sha256": "e2e7ca6f5411c5be9c59dd6e00a12fe87fa7226b278fe4fd0faa5a9de2c4cce2",
+      "bytes": 33186
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ir": {
+      "sha256": "ce089554ad10376381d88b4cede3a7d2c9b5f92d9785ca374360147de16675e6",
+      "bytes": 2240
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ir.sig": {
+      "sha256": "c882fc9f3e9e7881bfad7d6959c7adde49331b1e856343726b9f181b9e90e3fe",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean": {
+      "sha256": "64a75f14d87ebce7b1c0390416975e3739207a8d6ff0d53aa448260584dfe333",
+      "bytes": 70856
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean.private": {
+      "sha256": "3d1ac94e3ca54df2593dd9ba6d6e6fe9724bb28b4542c41f63fcc5272447325d",
+      "bytes": 189808
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean.server": {
+      "sha256": "d55b23b3451d2d1c900a9bddc732e580e4fe079958749ed5da873a909cb155ab",
+      "bytes": 5432
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.c": {
+      "sha256": "4c7db25b89c91f6d965a8def86b8dddcf34b1d54daa4511baa9904d94c932635",
+      "bytes": 4235
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.setup.json": {
+      "sha256": "6c87eb1ff05393d7d159d4d10fc4e4932a01e84becdbaafef357cfb6b4aa2ce6",
+      "bytes": 576
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.Integral.BoundedContinuousFunction:leanArts"
+  ],
+  "global_files_before": 63928,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 4.588870981009677,
+  "source_sha256_after": "89c45aeaa9a8d521f104047c81b1a5542ad6475884805b68f336755a61fd61fa",
+  "global_files_after": 63936,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ilean": {
+      "sha256": "e2e7ca6f5411c5be9c59dd6e00a12fe87fa7226b278fe4fd0faa5a9de2c4cce2",
+      "bytes": 33186
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ilean.hash": {
+      "sha256": "3e2534978fcabe7954e6dd100cbb91a38762d95c99600e88ba9de7f454bfd206",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ir": {
+      "sha256": "ce089554ad10376381d88b4cede3a7d2c9b5f92d9785ca374360147de16675e6",
+      "bytes": 2240
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ir.hash": {
+      "sha256": "602ef1f97da47802acc6731433d6e596836cd2ff59c5ff7f71203458b2bb0b43",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ir.sig": {
+      "sha256": "c882fc9f3e9e7881bfad7d6959c7adde49331b1e856343726b9f181b9e90e3fe",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ir.sig.hash": {
+      "sha256": "7a2b91dbf726a100feeed9bfca3efd8ca3250dcfb441a9dd87a7a8a82cd9ce39",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean": {
+      "sha256": "64a75f14d87ebce7b1c0390416975e3739207a8d6ff0d53aa448260584dfe333",
+      "bytes": 70856
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean.hash": {
+      "sha256": "d9c97e43abdce18f2b5983dbd07e932610a02434bcb3b8a63f4de47ea3d3977b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean.private": {
+      "sha256": "3d1ac94e3ca54df2593dd9ba6d6e6fe9724bb28b4542c41f63fcc5272447325d",
+      "bytes": 189808
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean.private.hash": {
+      "sha256": "39e168e70fb577dd8c6363d312ab7bd2e17a0a73fc44f9d6e77a2591c026c786",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean.server": {
+      "sha256": "d55b23b3451d2d1c900a9bddc732e580e4fe079958749ed5da873a909cb155ab",
+      "bytes": 5432
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean.server.hash": {
+      "sha256": "d5c46bed6c6ffc62964a37b782e24b555446d30d5fdc9e6c18180fb708eed2cc",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.trace": {
+      "sha256": "09e9e0ec55b0e68641de7d6faa187ed51f722bd0f6c7976cfe0d9062c76e880f",
+      "bytes": 4136
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.c": {
+      "sha256": "4c7db25b89c91f6d965a8def86b8dddcf34b1d54daa4511baa9904d94c932635",
+      "bytes": 4235
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.c.hash": {
+      "sha256": "f6198d87e4406909410099d676ba5fcccc6282908bc1a75e8900e92517fad072",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.setup.json": {
+      "sha256": "3aa842be98d19a8d9dcf30f745054940a959edefc0936e3054e9e181aa26fdab",
+      "bytes": 1424516
+    }
+  },
+  "raw_log_sha256": "7333906296db3dfe082d14c18699bd61a08b9bf8c8b3bda2ba02fdcb363015f3",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.c": {
+      "before_stat": [
+        1080393,
+        4235,
+        1796508721652689938,
+        33188
+      ],
+      "after_stat": [
+        862936,
+        4235,
+        1796510137254410436,
+        33188
+      ],
+      "sha256_after": "4c7db25b89c91f6d965a8def86b8dddcf34b1d54daa4511baa9904d94c932635",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862943,
+        16,
+        1796510137321935321,
+        33188
+      ],
+      "sha256_after": "f6198d87e4406909410099d676ba5fcccc6282908bc1a75e8900e92517fad072",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.setup.json": {
+      "before_stat": [
+        1080386,
+        576,
+        1796508718816274606,
+        33188
+      ],
+      "after_stat": [
+        1080386,
+        1424516,
+        1796510135029662833,
+        33188
+      ],
+      "sha256_after": "3aa842be98d19a8d9dcf30f745054940a959edefc0936e3054e9e181aa26fdab",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ilean": {
+      "before_stat": [
+        1080392,
+        33186,
+        1796508721652259530,
+        33188
+      ],
+      "after_stat": [
+        862935,
+        33186,
+        1796510137254172103,
+        33188
+      ],
+      "sha256_after": "e2e7ca6f5411c5be9c59dd6e00a12fe87fa7226b278fe4fd0faa5a9de2c4cce2",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862940,
+        16,
+        1796510137321841692,
+        33188
+      ],
+      "sha256_after": "3e2534978fcabe7954e6dd100cbb91a38762d95c99600e88ba9de7f454bfd206",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ir": {
+      "before_stat": [
+        1080391,
+        2240,
+        1796508721591632422,
+        33188
+      ],
+      "after_stat": [
+        862934,
+        2240,
+        1796510137190567924,
+        33188
+      ],
+      "sha256_after": "ce089554ad10376381d88b4cede3a7d2c9b5f92d9785ca374360147de16675e6",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862942,
+        16,
+        1796510137321901501,
+        33188
+      ],
+      "sha256_after": "602ef1f97da47802acc6731433d6e596836cd2ff59c5ff7f71203458b2bb0b43",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ir.sig": {
+      "before_stat": [
+        1080390,
+        176,
+        1796508721591603740,
+        33188
+      ],
+      "after_stat": [
+        862933,
+        176,
+        1796510137190501445,
+        33188
+      ],
+      "sha256_after": "c882fc9f3e9e7881bfad7d6959c7adde49331b1e856343726b9f181b9e90e3fe",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862941,
+        16,
+        1796510137321874361,
+        33188
+      ],
+      "sha256_after": "7a2b91dbf726a100feeed9bfca3efd8ca3250dcfb441a9dd87a7a8a82cd9ce39",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean": {
+      "before_stat": [
+        1080387,
+        70856,
+        1796508721588282299,
+        33188
+      ],
+      "after_stat": [
+        862930,
+        70856,
+        1796510137185007870,
+        33188
+      ],
+      "sha256_after": "64a75f14d87ebce7b1c0390416975e3739207a8d6ff0d53aa448260584dfe333",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862937,
+        16,
+        1796510137321513326,
+        33188
+      ],
+      "sha256_after": "d9c97e43abdce18f2b5983dbd07e932610a02434bcb3b8a63f4de47ea3d3977b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean.private": {
+      "before_stat": [
+        1080389,
+        189808,
+        1796508721590967417,
+        33188
+      ],
+      "after_stat": [
+        862932,
+        189808,
+        1796510137189721040,
+        33188
+      ],
+      "sha256_after": "3d1ac94e3ca54df2593dd9ba6d6e6fe9724bb28b4542c41f63fcc5272447325d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862939,
+        16,
+        1796510137321705491,
+        33188
+      ],
+      "sha256_after": "39e168e70fb577dd8c6363d312ab7bd2e17a0a73fc44f9d6e77a2591c026c786",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean.server": {
+      "before_stat": [
+        1080388,
+        5432,
+        1796508721588515054,
+        33188
+      ],
+      "after_stat": [
+        862931,
+        5432,
+        1796510137185156670,
+        33188
+      ],
+      "sha256_after": "d55b23b3451d2d1c900a9bddc732e580e4fe079958749ed5da873a909cb155ab",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862938,
+        16,
+        1796510137321557802,
+        33188
+      ],
+      "sha256_after": "d5c46bed6c6ffc62964a37b782e24b555446d30d5fdc9e6c18180fb708eed2cc",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.trace": {
+      "before_stat": null,
+      "after_stat": [
+        862944,
+        4136,
+        1796510137322208966,
+        33188
+      ],
+      "sha256_after": "09e9e0ec55b0e68641de7d6faa187ed51f722bd0f6c7976cfe0d9062c76e880f",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/BoundedContinuousFunction.trace",
+    "sha256": "09e9e0ec55b0e68641de7d6faa187ed51f722bd0f6c7976cfe0d9062c76e880f",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "a0911f8969fb92c7.ir.sig",
+      "r": "20ec43b2e83eda57.ir",
+      "o": [
+        "e3f2bf47253196c4.olean",
+        "6ca66d586bea5088.olean.server",
+        "0e367ff9a47d27f9.olean.private"
+      ],
+      "m": true,
+      "i": "475a63b5825dbe5c.ilean",
+      "c": "dc3afec1dc135d67.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 398868480,
+  "space_after_tmp": 2081599488,
+  "lock_elapsed_seconds": 5.216012878008769,
+  "finished_utc": "2026-12-05T22:35:37.803446+00:00"
+}

@@ -1,0 +1,124 @@
+{
+  "module": "CriticalEmbedding.Coefficients.Continuation.TwoBatchIntegerElection",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "c5e3e91e55b2f63ad7faa45fd37e984540a1e2d850efc722eb1b2edf7661900c",
+  "source_git_blob": "491191b34b246c7c1245f380a6369b26dc47acf4",
+  "queued_utc": "2026-12-05T22:13:54.664119+00:00",
+  "locked_utc": "2026-12-05T22:13:54.664126+00:00",
+  "block_slot": 2,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "c5e3e91e55b2f63ad7faa45fd37e984540a1e2d850efc722eb1b2edf7661900c",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 610426880,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2292494336,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/PulsePrimitive.setup.json",
+    "sha256": "835197c1893757f1c96a22a035b60a78bcbd1684d9bba2ae762f04f855566d56"
+  },
+  "staged_setup": {
+    "path": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.setup.json",
+    "sha256": "85450822aa0d936616c444d60d2478f1b709dbd030fa988fd423828dd42a7262",
+    "contents": {
+      "plugins": [],
+      "package": "criticalEmbedding",
+      "options": {},
+      "isModule": true,
+      "dynlibs": [],
+      "name": "CriticalEmbedding.Coefficients.Continuation.TwoBatchIntegerElection",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.lean",
+    "-o",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean",
+    "-i",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ilean",
+    "-c",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.c",
+    "--setup",
+    "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 2.991284584000823,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-143-03.log",
+  "raw_log_sha256": "24a10e211818424ad59ed44ac296cef9082fd1043d085c697f768b9818bd412c",
+  "source_after": "c5e3e91e55b2f63ad7faa45fd37e984540a1e2d850efc722eb1b2edf7661900c",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ilean": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ilean",
+      "sha256": "279a0284b717cc399595367be62daef6a3495da9e7d847170718ad6e962c68e2",
+      "bytes": 41995
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.c": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.c",
+      "sha256": "bd07a3c3a364cee8eeca98b73b9a75a653ac70f444b1eb95b4efcea1324a826c",
+      "bytes": 5492
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.setup.json": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.setup.json",
+      "sha256": "85450822aa0d936616c444d60d2478f1b709dbd030fa988fd423828dd42a7262",
+      "bytes": 209
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.private": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.private",
+      "sha256": "8f07063fb1d7b69ef2a16c9f7fa9f62c38952527651b0d536f9070af2ee634d1",
+      "bytes": 390016
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.server": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean.server",
+      "sha256": "69a55c9ee7501da9dae1f01e52ab6394bc6667284d068fb66da3fb2994f843a0",
+      "bytes": 6112
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir",
+      "sha256": "a9c1751922d3cf3519eac44e093d74f17247602ddbe275150107cd25bf2fd772",
+      "bytes": 1984
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir.sig": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.ir.sig",
+      "sha256": "a466a022717d6e42efe0dafac0496b61e6ff0b507f6a1f07ece0ba462a1c2e51",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-03/CriticalEmbedding/Coefficients/Continuation/TwoBatchIntegerElection.olean",
+      "sha256": "15fdfbd3d5cb9aa4894954d8cac10ace0feee9674c9c247f3754296dd5aa43b8",
+      "bytes": 38096
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 610422784,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2290065408,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T22:13:59.031455+00:00"
+}

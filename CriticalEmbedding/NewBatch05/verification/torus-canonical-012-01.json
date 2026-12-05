@@ -1,0 +1,388 @@
+{
+  "plan_seq": 12,
+  "module": "Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "707869a6d29cb73ac03b7c6b579d01707acdfe7a4cefa1c1ad2683fb5763543d",
+  "queued_utc": "2026-12-05T22:24:48.285820+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:24:48.285851+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "707869a6d29cb73ac03b7c6b579d01707acdfe7a4cefa1c1ad2683fb5763543d",
+  "space_before_workspace": 544698368,
+  "space_before_tmp": 2105159680,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ilean": {
+      "sha256": "1a3eaf75f383cf6646dcedeccccfcb05dbd4dfcc37290af6f8e56644061c9f3d",
+      "bytes": 9038
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ir": {
+      "sha256": "a90d265deefaec1aac09a0ca0a84cece01197ba50b5e7fc562e13bb366863d4b",
+      "bytes": 25824
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ir.sig": {
+      "sha256": "75915cb7b5ebd325a1854b35ddf35eb78894b00358f0ed61db6febf24a1d28ff",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean": {
+      "sha256": "4c959e8974f1c83537e3397a105ae281e3cf7dc430950055fb46a45f8834be77",
+      "bytes": 48648
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean.private": {
+      "sha256": "83982208311dad45cbc6ab1a8187e3275bbd6fa3ff91f5c4c6e74087a5573427",
+      "bytes": 124616
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean.server": {
+      "sha256": "6955a0255ea0b00d45d40fb3c79bda8b346f0add4fc8e4206c888acacd4ae4ba",
+      "bytes": 2920
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.c": {
+      "sha256": "c409c641d267f1e24fd528a69d3f65b4c879abb63f172dc54f77b8f71dd247b7",
+      "bytes": 64020
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.setup.json": {
+      "sha256": "26e48c09cb7fd0a01738fad9b80e13dc11582de3b003404bec5b039268a584e3",
+      "bytes": 1410939
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp:leanArts"
+  ],
+  "global_files_before": 63378,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 3.9217877900082385,
+  "source_sha256_after": "707869a6d29cb73ac03b7c6b579d01707acdfe7a4cefa1c1ad2683fb5763543d",
+  "global_files_after": 63386,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ilean": {
+      "sha256": "1a3eaf75f383cf6646dcedeccccfcb05dbd4dfcc37290af6f8e56644061c9f3d",
+      "bytes": 9038
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ilean.hash": {
+      "sha256": "4f23ce12fe7f54f83c226798135827f0b2c35431d826d1f1ba480c953acc9b7c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ir": {
+      "sha256": "a90d265deefaec1aac09a0ca0a84cece01197ba50b5e7fc562e13bb366863d4b",
+      "bytes": 25824
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ir.hash": {
+      "sha256": "4b01baa5d9de596b49bf5224382b997636f34c253b014a2837b9f4e445257a03",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ir.sig": {
+      "sha256": "75915cb7b5ebd325a1854b35ddf35eb78894b00358f0ed61db6febf24a1d28ff",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ir.sig.hash": {
+      "sha256": "a4c8d7a6a9a58fece242f94cc43cbf8f86f36324a2f750ec6f243b41fc39241b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean": {
+      "sha256": "4c959e8974f1c83537e3397a105ae281e3cf7dc430950055fb46a45f8834be77",
+      "bytes": 48648
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean.hash": {
+      "sha256": "4dee210ddcedca360854db5dd72e080e5ce3362e67e7ebc38d52b52e63ae792c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean.private": {
+      "sha256": "83982208311dad45cbc6ab1a8187e3275bbd6fa3ff91f5c4c6e74087a5573427",
+      "bytes": 124616
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean.private.hash": {
+      "sha256": "46db6f8e5aeff538871da9bed071fb4bbfd9c9bd2e629b1de5ee6b6896ae9988",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean.server": {
+      "sha256": "6955a0255ea0b00d45d40fb3c79bda8b346f0add4fc8e4206c888acacd4ae4ba",
+      "bytes": 2920
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean.server.hash": {
+      "sha256": "780ebc894f149be95d8ce34fd165a66cd7d9385a179e6828651a7d31c8d70f00",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.trace": {
+      "sha256": "8c97655e8d8dbb8a9649500db87be51167f65ff19f9dc005fe78fee897d75d29",
+      "bytes": 3706
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.c": {
+      "sha256": "c409c641d267f1e24fd528a69d3f65b4c879abb63f172dc54f77b8f71dd247b7",
+      "bytes": 64020
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.c.hash": {
+      "sha256": "23be97a26d3496d64bdf75ee62f3536c8290acddfe69a5f6286f35ac93259fb9",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.setup.json": {
+      "sha256": "26e48c09cb7fd0a01738fad9b80e13dc11582de3b003404bec5b039268a584e3",
+      "bytes": 1410939
+    }
+  },
+  "raw_log_sha256": "72da0f391d7d5ab962b445a70c9ce29f7670a7287328c8ef7264d7bbb10375ad",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.c": {
+      "before_stat": [
+        859539,
+        64020,
+        1796507663710369668,
+        33188
+      ],
+      "after_stat": [
+        862249,
+        64020,
+        1796509492285382699,
+        33188
+      ],
+      "sha256_after": "c409c641d267f1e24fd528a69d3f65b4c879abb63f172dc54f77b8f71dd247b7",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862256,
+        16,
+        1796509492367156782,
+        33188
+      ],
+      "sha256_after": "23be97a26d3496d64bdf75ee62f3536c8290acddfe69a5f6286f35ac93259fb9",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.setup.json": {
+      "before_stat": [
+        796597,
+        1410939,
+        1796505415773628052,
+        33188
+      ],
+      "after_stat": [
+        796597,
+        1410939,
+        1796509490452758911,
+        33188
+      ],
+      "sha256_after": "26e48c09cb7fd0a01738fad9b80e13dc11582de3b003404bec5b039268a584e3",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ilean": {
+      "before_stat": [
+        859538,
+        9038,
+        1796507663709321716,
+        33188
+      ],
+      "after_stat": [
+        862248,
+        9038,
+        1796509492283981323,
+        33188
+      ],
+      "sha256_after": "1a3eaf75f383cf6646dcedeccccfcb05dbd4dfcc37290af6f8e56644061c9f3d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862253,
+        16,
+        1796509492367033269,
+        33188
+      ],
+      "sha256_after": "4f23ce12fe7f54f83c226798135827f0b2c35431d826d1f1ba480c953acc9b7c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ir": {
+      "before_stat": [
+        859537,
+        25824,
+        1796507663682655752,
+        33188
+      ],
+      "after_stat": [
+        862247,
+        25824,
+        1796509492257159829,
+        33188
+      ],
+      "sha256_after": "a90d265deefaec1aac09a0ca0a84cece01197ba50b5e7fc562e13bb366863d4b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862255,
+        16,
+        1796509492367104555,
+        33188
+      ],
+      "sha256_after": "4b01baa5d9de596b49bf5224382b997636f34c253b014a2837b9f4e445257a03",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ir.sig": {
+      "before_stat": [
+        859536,
+        176,
+        1796507663682385161,
+        33188
+      ],
+      "after_stat": [
+        862246,
+        176,
+        1796509492256894847,
+        33188
+      ],
+      "sha256_after": "75915cb7b5ebd325a1854b35ddf35eb78894b00358f0ed61db6febf24a1d28ff",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862254,
+        16,
+        1796509492367058236,
+        33188
+      ],
+      "sha256_after": "a4c8d7a6a9a58fece242f94cc43cbf8f86f36324a2f750ec6f243b41fc39241b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean": {
+      "before_stat": [
+        859533,
+        48648,
+        1796507663679604572,
+        33188
+      ],
+      "after_stat": [
+        862243,
+        48648,
+        1796509492254154527,
+        33188
+      ],
+      "sha256_after": "4c959e8974f1c83537e3397a105ae281e3cf7dc430950055fb46a45f8834be77",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862250,
+        16,
+        1796509492366841195,
+        33188
+      ],
+      "sha256_after": "4dee210ddcedca360854db5dd72e080e5ce3362e67e7ebc38d52b52e63ae792c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean.private": {
+      "before_stat": [
+        859535,
+        124616,
+        1796507663681621841,
+        33188
+      ],
+      "after_stat": [
+        862245,
+        124616,
+        1796509492256257903,
+        33188
+      ],
+      "sha256_after": "83982208311dad45cbc6ab1a8187e3275bbd6fa3ff91f5c4c6e74087a5573427",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862252,
+        16,
+        1796509492366998788,
+        33188
+      ],
+      "sha256_after": "46db6f8e5aeff538871da9bed071fb4bbfd9c9bd2e629b1de5ee6b6896ae9988",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean.server": {
+      "before_stat": [
+        859534,
+        2920,
+        1796507663680211401,
+        33188
+      ],
+      "after_stat": [
+        862244,
+        2920,
+        1796509492254793454,
+        33188
+      ],
+      "sha256_after": "6955a0255ea0b00d45d40fb3c79bda8b346f0add4fc8e4206c888acacd4ae4ba",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862251,
+        16,
+        1796509492366887433,
+        33188
+      ],
+      "sha256_after": "780ebc894f149be95d8ce34fd165a66cd7d9385a179e6828651a7d31c8d70f00",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.trace": {
+      "before_stat": null,
+      "after_stat": [
+        862257,
+        3706,
+        1796509492367495804,
+        33188
+      ],
+      "sha256_after": "8c97655e8d8dbb8a9649500db87be51167f65ff19f9dc005fe78fee897d75d29",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.trace",
+    "sha256": "8c97655e8d8dbb8a9649500db87be51167f65ff19f9dc005fe78fee897d75d29",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "cc8860f41f646e80.ir.sig",
+      "r": "0c29ee18937d2ac1.ir",
+      "o": [
+        "cd30eff447f4d67d.olean",
+        "db37b1113ddb1234.olean.server",
+        "710f6d43d762440f.olean.private"
+      ],
+      "m": true,
+      "i": "bf8fcab88704a887.ilean",
+      "c": "52ef504a378f78f3.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 544174080,
+  "space_after_tmp": 2105159680,
+  "lock_elapsed_seconds": 4.493443531988305,
+  "finished_utc": "2026-12-05T22:24:52.779299+00:00"
+}

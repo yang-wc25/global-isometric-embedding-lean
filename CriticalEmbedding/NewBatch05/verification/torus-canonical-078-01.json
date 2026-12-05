@@ -1,0 +1,388 @@
+{
+  "plan_seq": 78,
+  "module": "Mathlib.Topology.Algebra.Order.LiminfLimsup",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Topology/Algebra/Order/LiminfLimsup.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "7426e0fe0cefb8a20c66bc552dccbb2dac6547dad6adb04ed6ef6d2cf35726dc",
+  "queued_utc": "2026-12-05T22:35:19.259205+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:35:19.259237+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "7426e0fe0cefb8a20c66bc552dccbb2dac6547dad6adb04ed6ef6d2cf35726dc",
+  "space_before_workspace": 405151744,
+  "space_before_tmp": 2082844672,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ilean": {
+      "sha256": "37bec4e703a5deef418a65f6af9dec59661538295e148da9a77b2caa7bd03d89",
+      "bytes": 25920
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ir": {
+      "sha256": "4d2b76b9eee94c77f44ae2947fea7bdee0ba7179b118e8d1f08ccd22b15b9752",
+      "bytes": 12680
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ir.sig": {
+      "sha256": "18fe7499e6a53c7c128c0bea156f4986ea85858eeb1f32dd46fd5a1fa43b1126",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean": {
+      "sha256": "77cfa6e771a4c44eb00df97e215441e14b19813c4350bd191d26f8382ad5a288",
+      "bytes": 84184
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean.private": {
+      "sha256": "e4e6aec5445bb4d77888f5317c86765b424fdafdccbea11e77b5b93447d550b3",
+      "bytes": 269008
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean.server": {
+      "sha256": "3f866df1aef4f8d7172694871bffc1e0a10150aa359678a5d8dd0e45cd8cb02a",
+      "bytes": 6016
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Algebra/Order/LiminfLimsup.c": {
+      "sha256": "78cdca1a9c907d6f9bb6fa960e3cd9a9762ad697576408257b7a48e272c430c8",
+      "bytes": 29091
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Algebra/Order/LiminfLimsup.setup.json": {
+      "sha256": "33e77618145f7168d7d28aba82c237b8497e24c4b902fabb33fae54a720e8a04",
+      "bytes": 563
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Topology.Algebra.Order.LiminfLimsup:leanArts"
+  ],
+  "global_files_before": 63920,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 3.1408092839992605,
+  "source_sha256_after": "7426e0fe0cefb8a20c66bc552dccbb2dac6547dad6adb04ed6ef6d2cf35726dc",
+  "global_files_after": 63928,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ilean": {
+      "sha256": "37bec4e703a5deef418a65f6af9dec59661538295e148da9a77b2caa7bd03d89",
+      "bytes": 25920
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ilean.hash": {
+      "sha256": "a08c51bbafd9a146a965267598ec7cd073445642a403c5935b50bc49c4097419",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ir": {
+      "sha256": "4d2b76b9eee94c77f44ae2947fea7bdee0ba7179b118e8d1f08ccd22b15b9752",
+      "bytes": 12680
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ir.hash": {
+      "sha256": "1172d0d86777a998f9da0e60bf6fde9f04cded37d01e128cff73169fd9ed3219",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ir.sig": {
+      "sha256": "18fe7499e6a53c7c128c0bea156f4986ea85858eeb1f32dd46fd5a1fa43b1126",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ir.sig.hash": {
+      "sha256": "30123cbe80eeca66593c0fd0c7bfec963bf8a53551e1154ab530e642932bb988",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean": {
+      "sha256": "77cfa6e771a4c44eb00df97e215441e14b19813c4350bd191d26f8382ad5a288",
+      "bytes": 84184
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean.hash": {
+      "sha256": "97cdb0217a85dd9dfe126243692bc2e91de01ac91d13d62400ffea7ab1b431ae",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean.private": {
+      "sha256": "e4e6aec5445bb4d77888f5317c86765b424fdafdccbea11e77b5b93447d550b3",
+      "bytes": 269008
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean.private.hash": {
+      "sha256": "fcbcae563c06649639becba72573c78c6047618ef6e596ae6103e90ca447354e",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean.server": {
+      "sha256": "3f866df1aef4f8d7172694871bffc1e0a10150aa359678a5d8dd0e45cd8cb02a",
+      "bytes": 6016
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean.server.hash": {
+      "sha256": "4f4d8d4a006fa5c4fae70560c26b1e3257961a4e70f3383df7dea186248ae1b0",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.trace": {
+      "sha256": "bed35d2b14dfd2891d7261a53b197d4af168ab7523f15577b8e999366c46a66e",
+      "bytes": 4221
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Algebra/Order/LiminfLimsup.c": {
+      "sha256": "78cdca1a9c907d6f9bb6fa960e3cd9a9762ad697576408257b7a48e272c430c8",
+      "bytes": 29091
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Algebra/Order/LiminfLimsup.c.hash": {
+      "sha256": "7f5aa473bb8c3f63a740d40fe63e3d9b813bdef6d55cca8461f1feb026aa9f5b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Algebra/Order/LiminfLimsup.setup.json": {
+      "sha256": "7c4e3bb67424c1bb3f34cb473d6da23c4ee1bcaafbf66560e7d9b9f9c8d15360",
+      "bytes": 692759
+    }
+  },
+  "raw_log_sha256": "455c903a91f5449ad57701f297d49747610a5ed2473cfa859e4b819dcfeb5523",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Algebra/Order/LiminfLimsup.c": {
+      "before_stat": [
+        1080384,
+        29091,
+        1796508718737051378,
+        33188
+      ],
+      "after_stat": [
+        470134,
+        29091,
+        1796510122445957057,
+        33188
+      ],
+      "sha256_after": "78cdca1a9c907d6f9bb6fa960e3cd9a9762ad697576408257b7a48e272c430c8",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Algebra/Order/LiminfLimsup.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470141,
+        16,
+        1796510122499281955,
+        33188
+      ],
+      "sha256_after": "7f5aa473bb8c3f63a740d40fe63e3d9b813bdef6d55cca8461f1feb026aa9f5b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Algebra/Order/LiminfLimsup.setup.json": {
+      "before_stat": [
+        1080377,
+        563,
+        1796508716196625645,
+        33188
+      ],
+      "after_stat": [
+        1080377,
+        692759,
+        1796510120976178343,
+        33188
+      ],
+      "sha256_after": "7c4e3bb67424c1bb3f34cb473d6da23c4ee1bcaafbf66560e7d9b9f9c8d15360",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ilean": {
+      "before_stat": [
+        1080383,
+        25920,
+        1796508718736266996,
+        33188
+      ],
+      "after_stat": [
+        470133,
+        25920,
+        1796510122445052238,
+        33188
+      ],
+      "sha256_after": "37bec4e703a5deef418a65f6af9dec59661538295e148da9a77b2caa7bd03d89",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470138,
+        16,
+        1796510122499171251,
+        33188
+      ],
+      "sha256_after": "a08c51bbafd9a146a965267598ec7cd073445642a403c5935b50bc49c4097419",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ir": {
+      "before_stat": [
+        1080382,
+        12680,
+        1796508718695079427,
+        33188
+      ],
+      "after_stat": [
+        470132,
+        12680,
+        1796510122396297955,
+        33188
+      ],
+      "sha256_after": "4d2b76b9eee94c77f44ae2947fea7bdee0ba7179b118e8d1f08ccd22b15b9752",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470140,
+        16,
+        1796510122499231901,
+        33188
+      ],
+      "sha256_after": "1172d0d86777a998f9da0e60bf6fde9f04cded37d01e128cff73169fd9ed3219",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ir.sig": {
+      "before_stat": [
+        1080381,
+        176,
+        1796508718694969915,
+        33188
+      ],
+      "after_stat": [
+        470131,
+        176,
+        1796510122396175224,
+        33188
+      ],
+      "sha256_after": "18fe7499e6a53c7c128c0bea156f4986ea85858eeb1f32dd46fd5a1fa43b1126",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470139,
+        16,
+        1796510122499200444,
+        33188
+      ],
+      "sha256_after": "30123cbe80eeca66593c0fd0c7bfec963bf8a53551e1154ab530e642932bb988",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean": {
+      "before_stat": [
+        1080378,
+        84184,
+        1796508718689545599,
+        33188
+      ],
+      "after_stat": [
+        470128,
+        84184,
+        1796510122389961716,
+        33188
+      ],
+      "sha256_after": "77cfa6e771a4c44eb00df97e215441e14b19813c4350bd191d26f8382ad5a288",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470135,
+        16,
+        1796510122498767844,
+        33188
+      ],
+      "sha256_after": "97cdb0217a85dd9dfe126243692bc2e91de01ac91d13d62400ffea7ab1b431ae",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean.private": {
+      "before_stat": [
+        1080380,
+        269008,
+        1796508718693960640,
+        33188
+      ],
+      "after_stat": [
+        470130,
+        269008,
+        1796510122392522781,
+        33188
+      ],
+      "sha256_after": "e4e6aec5445bb4d77888f5317c86765b424fdafdccbea11e77b5b93447d550b3",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470137,
+        16,
+        1796510122498964735,
+        33188
+      ],
+      "sha256_after": "fcbcae563c06649639becba72573c78c6047618ef6e596ae6103e90ca447354e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean.server": {
+      "before_stat": [
+        1080379,
+        6016,
+        1796508718689694790,
+        33188
+      ],
+      "after_stat": [
+        470129,
+        6016,
+        1796510122390472992,
+        33188
+      ],
+      "sha256_after": "3f866df1aef4f8d7172694871bffc1e0a10150aa359678a5d8dd0e45cd8cb02a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        470136,
+        16,
+        1796510122498815695,
+        33188
+      ],
+      "sha256_after": "4f4d8d4a006fa5c4fae70560c26b1e3257961a4e70f3383df7dea186248ae1b0",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.trace": {
+      "before_stat": null,
+      "after_stat": [
+        470142,
+        4221,
+        1796510122499581959,
+        33188
+      ],
+      "sha256_after": "bed35d2b14dfd2891d7261a53b197d4af168ab7523f15577b8e999366c46a66e",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.trace",
+    "sha256": "bed35d2b14dfd2891d7261a53b197d4af168ab7523f15577b8e999366c46a66e",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "8543019a60f45b93.ir.sig",
+      "r": "8860001144155ad7.ir",
+      "o": [
+        "b73b9f885005ba52.olean",
+        "e82b678e5e486859.olean.server",
+        "63d2f1ec2c15a561.olean.private"
+      ],
+      "m": true,
+      "i": "9e32ba586f589c7d.ilean",
+      "c": "af3ab0d5f19ed42b.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 403808256,
+  "space_after_tmp": 2082844672,
+  "lock_elapsed_seconds": 4.106994939997094,
+  "finished_utc": "2026-12-05T22:35:23.366235+00:00"
+}

@@ -1,0 +1,88 @@
+{
+  "start_utc": "2026-12-05T22:15:00.126214+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/independent_review/build/CriticalEmbedding/NewBatch05/ChecksHomAngle.olean",
+    "CriticalEmbedding/NewBatch05/ChecksHomAngle.lean"
+  ],
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "b47420a4c725cf089ae62fc441056bb66d5a1f629b916fa51a0315f3a775d2fa",
+  "exit_code": 0,
+  "inputs_sha256": {
+    "CriticalEmbedding/NewBatch05/ChecksHomAngle.lean": "b47420a4c725cf089ae62fc441056bb66d5a1f629b916fa51a0315f3a775d2fa",
+    "CriticalEmbedding/NewBatch05/HomEvaluation.lean": "7ccccc7c9c1d126947a71a937d305e6e2a67317789ab83a7e5e334bee39768bf",
+    "CriticalEmbedding/NewBatch05/HomEvaluation.olean": "fe6a1a490a18d7ddc4b120503f16062c25112c6860d3535a93205ed372812578",
+    "CriticalEmbedding/NewBatch05/OriginalMaterialKernelHom.lean": "98dcdabcdfd19e82e68bc1bf053abcf3cd194750564eed396e0f0eda7badff12",
+    "CriticalEmbedding/NewBatch05/OriginalMaterialKernelHom.olean": "fad46d279f54255586817a794ac9a914033ed48d370feb27b0b682bd50c1c0ea",
+    "CriticalEmbedding/NewBatch05/AngleAtlas.lean": "1f5bdc58bf9dd4af3a82f6269358ca52899e678919fda08f28d561135a22db49",
+    "CriticalEmbedding/NewBatch05/AngleAtlas.olean": "476a6b7de3435bec6f526534792e4fdfb7b22b8c8a8d891f650241e8c1eba47d"
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "8970775d74ae34176e86ac582f668eff4e7eba11d2ddf6ad43c3fb36c481d1b2",
+  "axioms": {
+    "CriticalEmbedding.NewBatch05.contMDiff_bundleHom_iff_totalSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.contMDiff_bundleEquiv_of_totalSpace_diffeomorph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.exists_original_material_kernel_hom_comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.realAngleChartedSpace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.realAngle_isManifold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.realAngleCircleDiffeomorph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.realAngleCircleDiffeomorph_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.realAngleCircleDiffeomorph_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksHomAngle.original_material_epimorphism_transport": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksHomAngle.angular_torus_quotient_contMDiff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "all_queries_verified": true,
+  "elapsed_seconds": 33.34283661399968,
+  "support_inputs_sha256": {
+    "CriticalEmbedding/Installation/TerminalHaar.lean": "6261035f43e02afe92bb2d5262c541e1a8a9a69b63497ef995b5e8e3eb0d7674",
+    "CriticalEmbedding/Installation/TerminalHaar.olean": "d57de94950390d581e54eecb8a45a67d6073c2008e4948f912dcad4e21169284",
+    "GlobalEmbedding/Paper/FreeFiniteProductManifold.lean": "10bbcf0a1496572fe680c8d7e25379d9709e12841a57ebfdf96860e4ca9d4ed0",
+    "GlobalEmbedding/Paper/FreeFiniteProductManifold.olean": "c2db68df0d7a5270da9a5b7d08a040aa371df3e368c6586f7f1350c971e2dcf2"
+  },
+  "support_inputs_unchanged": true,
+  "consumer_object_sha256": "6e8a9327fc9ce03231032cd166eef65a4be81a155427f6d4638cefdce30d9268"
+}

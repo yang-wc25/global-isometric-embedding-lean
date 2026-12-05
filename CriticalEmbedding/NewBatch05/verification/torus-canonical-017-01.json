@@ -1,0 +1,388 @@
+{
+  "plan_seq": 17,
+  "module": "Mathlib.MeasureTheory.Function.LpSeminorm.Trim",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "294c32b829b71b2afb563b2db61c3f8dadcc6a9df3c84b537d641ece0fad1f3d",
+  "queued_utc": "2026-12-05T22:25:40.133340+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:25:40.133374+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "294c32b829b71b2afb563b2db61c3f8dadcc6a9df3c84b537d641ece0fad1f3d",
+  "space_before_workspace": 563589120,
+  "space_before_tmp": 2100060160,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ilean": {
+      "sha256": "767fda1b4c1f0ecefe023053752243254989d94a0f244e9cc1031d8567b3d6ab",
+      "bytes": 9965
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ir": {
+      "sha256": "bca73c448f1958958544db793dfed26051cfdf0f480ef4dc638f83409f90dbe2",
+      "bytes": 1656
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ir.sig": {
+      "sha256": "400335182a5a480250607cf898f6a7ad900e1eac8ee7f10fa2b88c50dc628d57",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean": {
+      "sha256": "6185c4ef471606afb64db841443f2870e61acda44e7f13c36004debc23d9e67c",
+      "bytes": 20072
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean.private": {
+      "sha256": "c3a9d70f2f233bf46f77849a75a8bc5b6d25fffe87b7496642efeaea0317b4d8",
+      "bytes": 61568
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean.server": {
+      "sha256": "2d31eb00c7e575071ed0573b13a088774779c7a09b1b656e446466f7b2da3f56",
+      "bytes": 2672
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.c": {
+      "sha256": "c9602e0801122eae72ba0c38e37e75cfead33589aaa0be3f32c694929bb97675",
+      "bytes": 3070
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.setup.json": {
+      "sha256": "f03d5be11f50d4df8c87cb622ee9e155c5b4c51505a38a890fedd92c9789300c",
+      "bytes": 566
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.Function.LpSeminorm.Trim:leanArts"
+  ],
+  "global_files_before": 63418,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 3.2442869410006097,
+  "source_sha256_after": "294c32b829b71b2afb563b2db61c3f8dadcc6a9df3c84b537d641ece0fad1f3d",
+  "global_files_after": 63426,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ilean": {
+      "sha256": "767fda1b4c1f0ecefe023053752243254989d94a0f244e9cc1031d8567b3d6ab",
+      "bytes": 9965
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ilean.hash": {
+      "sha256": "3c3f1d383800ee2fd2e8a7f55b349c80efad679260d93190a05e87e7b7edfaf1",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ir": {
+      "sha256": "bca73c448f1958958544db793dfed26051cfdf0f480ef4dc638f83409f90dbe2",
+      "bytes": 1656
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ir.hash": {
+      "sha256": "1c181ed0a65122f0e8017256e8ede535580f5e9d952d712448a50f5ee38d3291",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ir.sig": {
+      "sha256": "400335182a5a480250607cf898f6a7ad900e1eac8ee7f10fa2b88c50dc628d57",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ir.sig.hash": {
+      "sha256": "7ef727391349b75db6d56b550f573cd55ababd94c149428dcea4cb9d81d7bb37",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean": {
+      "sha256": "6185c4ef471606afb64db841443f2870e61acda44e7f13c36004debc23d9e67c",
+      "bytes": 20072
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean.hash": {
+      "sha256": "d594fee9bcc00dd5fb5549462e7bff213c9b49a9fc35c39f9a3cbcd8b3761665",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean.private": {
+      "sha256": "c3a9d70f2f233bf46f77849a75a8bc5b6d25fffe87b7496642efeaea0317b4d8",
+      "bytes": 61568
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean.private.hash": {
+      "sha256": "64f6e607c4e59bf5ea4a25d95ec985deec35218cf389d04ea773ab083c5c2e4f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean.server": {
+      "sha256": "2d31eb00c7e575071ed0573b13a088774779c7a09b1b656e446466f7b2da3f56",
+      "bytes": 2672
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean.server.hash": {
+      "sha256": "e14d89e46505f5b9245dbce76fdf8dd97d7c26534dad96a62730fca6a642f587",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.trace": {
+      "sha256": "dd0e4e03398a5cf17b1d17ec382915d9154512c0ac19177d729ccc8adfa0233e",
+      "bytes": 3662
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.c": {
+      "sha256": "c9602e0801122eae72ba0c38e37e75cfead33589aaa0be3f32c694929bb97675",
+      "bytes": 3070
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.c.hash": {
+      "sha256": "dd09f76a481f821bd7641fc4e3b2688f9289586cbe04e5c67c4e2079d84073a2",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.setup.json": {
+      "sha256": "a2afdd7a5854972fba578092d8df3f4b18242c669ef211e1d48e719891cde600",
+      "bytes": 1181905
+    }
+  },
+  "raw_log_sha256": "f271e45175c0246a17ab59e6a840039131fb33b19ccfa112b135920719aa7529",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.c": {
+      "before_stat": [
+        859594,
+        3070,
+        1796507681873542002,
+        33188
+      ],
+      "after_stat": [
+        862290,
+        3070,
+        1796509543600273004,
+        33188
+      ],
+      "sha256_after": "c9602e0801122eae72ba0c38e37e75cfead33589aaa0be3f32c694929bb97675",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862297,
+        16,
+        1796509543657089092,
+        33188
+      ],
+      "sha256_after": "dd09f76a481f821bd7641fc4e3b2688f9289586cbe04e5c67c4e2079d84073a2",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.setup.json": {
+      "before_stat": [
+        859586,
+        566,
+        1796507679823808776,
+        33188
+      ],
+      "after_stat": [
+        859586,
+        1181905,
+        1796509542034422240,
+        33188
+      ],
+      "sha256_after": "a2afdd7a5854972fba578092d8df3f4b18242c669ef211e1d48e719891cde600",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ilean": {
+      "before_stat": [
+        859593,
+        9965,
+        1796507681873259123,
+        33188
+      ],
+      "after_stat": [
+        862289,
+        9965,
+        1796509543600042142,
+        33188
+      ],
+      "sha256_after": "767fda1b4c1f0ecefe023053752243254989d94a0f244e9cc1031d8567b3d6ab",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862294,
+        16,
+        1796509543657009724,
+        33188
+      ],
+      "sha256_after": "3c3f1d383800ee2fd2e8a7f55b349c80efad679260d93190a05e87e7b7edfaf1",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ir": {
+      "before_stat": [
+        859592,
+        1656,
+        1796507681852443106,
+        33188
+      ],
+      "after_stat": [
+        862288,
+        1656,
+        1796509543580423992,
+        33188
+      ],
+      "sha256_after": "bca73c448f1958958544db793dfed26051cfdf0f480ef4dc638f83409f90dbe2",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862296,
+        16,
+        1796509543657061421,
+        33188
+      ],
+      "sha256_after": "1c181ed0a65122f0e8017256e8ede535580f5e9d952d712448a50f5ee38d3291",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ir.sig": {
+      "before_stat": [
+        859591,
+        176,
+        1796507681852413632,
+        33188
+      ],
+      "after_stat": [
+        862287,
+        176,
+        1796509543580119892,
+        33188
+      ],
+      "sha256_after": "400335182a5a480250607cf898f6a7ad900e1eac8ee7f10fa2b88c50dc628d57",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862295,
+        16,
+        1796509543657034060,
+        33188
+      ],
+      "sha256_after": "7ef727391349b75db6d56b550f573cd55ababd94c149428dcea4cb9d81d7bb37",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean": {
+      "before_stat": [
+        859588,
+        20072,
+        1796507681847837020,
+        33188
+      ],
+      "after_stat": [
+        862284,
+        20072,
+        1796509543576784414,
+        33188
+      ],
+      "sha256_after": "6185c4ef471606afb64db841443f2870e61acda44e7f13c36004debc23d9e67c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862291,
+        16,
+        1796509543656859241,
+        33188
+      ],
+      "sha256_after": "d594fee9bcc00dd5fb5549462e7bff213c9b49a9fc35c39f9a3cbcd8b3761665",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean.private": {
+      "before_stat": [
+        859590,
+        61568,
+        1796507681851719164,
+        33188
+      ],
+      "after_stat": [
+        862286,
+        61568,
+        1796509543579848410,
+        33188
+      ],
+      "sha256_after": "c3a9d70f2f233bf46f77849a75a8bc5b6d25fffe87b7496642efeaea0317b4d8",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862293,
+        16,
+        1796509543656980391,
+        33188
+      ],
+      "sha256_after": "64f6e607c4e59bf5ea4a25d95ec985deec35218cf389d04ea773ab083c5c2e4f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean.server": {
+      "before_stat": [
+        859589,
+        2672,
+        1796507681850915134,
+        33188
+      ],
+      "after_stat": [
+        862285,
+        2672,
+        1796509543578940004,
+        33188
+      ],
+      "sha256_after": "2d31eb00c7e575071ed0573b13a088774779c7a09b1b656e446466f7b2da3f56",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862292,
+        16,
+        1796509543656905420,
+        33188
+      ],
+      "sha256_after": "e14d89e46505f5b9245dbce76fdf8dd97d7c26534dad96a62730fca6a642f587",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.trace": {
+      "before_stat": null,
+      "after_stat": [
+        862298,
+        3662,
+        1796509543657347394,
+        33188
+      ],
+      "sha256_after": "dd0e4e03398a5cf17b1d17ec382915d9154512c0ac19177d729ccc8adfa0233e",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSeminorm/Trim.trace",
+    "sha256": "dd0e4e03398a5cf17b1d17ec382915d9154512c0ac19177d729ccc8adfa0233e",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "efb3b9ba663f5520.ir.sig",
+      "r": "0e297300c05a9dc5.ir",
+      "o": [
+        "7f6b7f50a2eb0c3e.olean",
+        "20195fb4f392c02e.olean.server",
+        "cb1dd04e6fcb19ec.olean.private"
+      ],
+      "m": true,
+      "i": "81490029637a562e.ilean",
+      "c": "6b16dc7e2f78d590.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 561700864,
+  "space_after_tmp": 2100060160,
+  "lock_elapsed_seconds": 3.9729799369961256,
+  "finished_utc": "2026-12-05T22:25:44.106358+00:00"
+}

@@ -1,0 +1,213 @@
+{
+  "module": "NormalPolar.ConstructionPositiveBranch",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionPositiveBranch.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "1d274916bf16b1cb31280b11839494a54a72cf89c178a88a3b5d3d079c56e034",
+  "source_git_blob": "789ea9b500024e45e7a8c9c33ff022a1348c841c",
+  "queued_utc": "2026-12-05T21:49:04.162480+00:00",
+  "locked_utc": "2026-12-05T21:50:13.344683+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "1d274916bf16b1cb31280b11839494a54a72cf89c178a88a3b5d3d079c56e034",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 902524928,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2362466304,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "NormalPolar.ConstructionPositiveBranch",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionPositiveBranch.lean",
+    "source_git_blob": "789ea9b500024e45e7a8c9c33ff022a1348c841c",
+    "source_sha256": "1d274916bf16b1cb31280b11839494a54a72cf89c178a88a3b5d3d079c56e034",
+    "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "globalEmbedding/NormalPolar:extraDep",
+          [
+            [
+              "@globalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "NormalPolar.ConstructionCompression transitive imports (legacy)",
+              "386396e57a9618dc"
+            ],
+            [
+              "NormalPolar.ConstructionCompression:importAllArts",
+              "88c0d20c640cd523"
+            ],
+            [
+              "Mathlib.Analysis.InnerProductSpace.Positive transitive imports (legacy)",
+              "3666bb0f5305ac78"
+            ],
+            [
+              "Mathlib.Analysis.InnerProductSpace.Positive:importAllArts",
+              "523b1cccd5cd7d09"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionPositiveBranch.lean": "c9dc3742a08f15cf",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: NormalPolar.ConstructionPositiveBranch": "b46cd2ed58684ab0",
+      "Package.id?: (some globalEmbedding)": "2c52ac3f4be1ecad",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Probes/NormalPolar/ConstructionPositiveBranch.lean -o /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.olean -i /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.c --setup /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.olean",
+        "sha256": "07c798a6e85b66e94186ea34a396688e88269a4ca16f3ee23c1d0fed9f1eeb60",
+        "bytes": 382160
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.olean.hash",
+        "sha256": "81753f01648ab2ba3b191be7d6a3330b2196ba63bc677bf91d4bb2edde635750",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.ilean",
+        "sha256": "dd5a6def28e75fa3ff1dfbb52976390f8cdcece7011764201366266b4261348c",
+        "bytes": 22029
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.ilean.hash",
+        "sha256": "f1414a7c251a29bee262dd941cee39dd710bf1872392c10113b1ffd11fddfe04",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.c",
+        "sha256": "ed0af8748305c65666e1d23d07dbc7e34eed41944e60d60636aac9d829603de2",
+        "bytes": 1768
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.c.hash",
+        "sha256": "6dbc0ee818ab68337e2fbee60b9eec0cd2a1cf0650e94536916c0e9aecaff9e2",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.setup.json",
+        "sha256": "a9edc0d4654dfc45846a52b94c40e21e8265d7097ebc7391beaa8481eaef6c87",
+        "bytes": 2546271
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.trace",
+        "sha256": "7af710f5880481dc9d04b115cd1e6c02fb00083e457e7fd1740f972591d08bab",
+        "bytes": 3149
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-025-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "1d274916bf16b1cb31280b11839494a54a72cf89c178a88a3b5d3d079c56e034",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.olean.hash",
+      "sha256": "81753f01648ab2ba3b191be7d6a3330b2196ba63bc677bf91d4bb2edde635750",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.ilean",
+      "sha256": "dd5a6def28e75fa3ff1dfbb52976390f8cdcece7011764201366266b4261348c",
+      "bytes": 22029
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.ilean.hash",
+      "sha256": "f1414a7c251a29bee262dd941cee39dd710bf1872392c10113b1ffd11fddfe04",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.c",
+      "sha256": "ed0af8748305c65666e1d23d07dbc7e34eed41944e60d60636aac9d829603de2",
+      "bytes": 1768
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.c.hash",
+      "sha256": "6dbc0ee818ab68337e2fbee60b9eec0cd2a1cf0650e94536916c0e9aecaff9e2",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/NormalPolar/ConstructionPositiveBranch.setup.json",
+      "sha256": "a9edc0d4654dfc45846a52b94c40e21e8265d7097ebc7391beaa8481eaef6c87",
+      "bytes": 2546271
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.trace",
+      "sha256": "7af710f5880481dc9d04b115cd1e6c02fb00083e457e7fd1740f972591d08bab",
+      "bytes": 3149
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/NormalPolar/ConstructionPositiveBranch.olean",
+      "sha256": "07c798a6e85b66e94186ea34a396688e88269a4ca16f3ee23c1d0fed9f1eeb60",
+      "bytes": 382160
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 902520832,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2362466304,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:50:13.413747+00:00"
+}

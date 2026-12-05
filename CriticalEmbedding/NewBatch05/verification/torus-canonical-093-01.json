@@ -1,0 +1,388 @@
+{
+  "plan_seq": 93,
+  "module": "Mathlib.Probability.Moments.ComplexMGF",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Moments/ComplexMGF.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "f751605fb2770cacacae8fdf13756f31c97abe2c1ae0ad77f05b1374c660ba18",
+  "queued_utc": "2026-12-05T22:36:48.062546+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:36:48.062579+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "f751605fb2770cacacae8fdf13756f31c97abe2c1ae0ad77f05b1374c660ba18",
+  "space_before_workspace": 369303552,
+  "space_before_tmp": 2081599488,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ilean": {
+      "sha256": "e9a4ecfe8c5607e798ad672433512f7bfc35308d1c03ce4b5b7287f9017e3c6a",
+      "bytes": 44843
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ir": {
+      "sha256": "79da84885daeebdc5987d75c8d060f1e0220d13e97d49414f02b024ffbb00150",
+      "bytes": 2456
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ir.sig": {
+      "sha256": "3a4d5a1bba7e1f272c64c439abdb2138e737963554285049427186774192d095",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean": {
+      "sha256": "814cc736c526a7bda2a1023837353889970b98fe395bf6d69aa420cb7ecafd08",
+      "bytes": 61792
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean.private": {
+      "sha256": "32d6a175f70cb8a7c3f55306c976f37e70e784a65a8669d994b54cad689e74f2",
+      "bytes": 384232
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean.server": {
+      "sha256": "1eeb45032b221b14bd6ddc3a5fce9f8dd9295ed24ba570aa69c5c94b8361dea8",
+      "bytes": 11800
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/ComplexMGF.c": {
+      "sha256": "f9cfc569764be59e6ee08ea696c4d8344df96670f7af98023a2afb96e594da8f",
+      "bytes": 5195
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/ComplexMGF.setup.json": {
+      "sha256": "996975fa76ce8041628449637eb68d0c1ee7fab338c64698668fa40bf708fe0a",
+      "bytes": 558
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Probability.Moments.ComplexMGF:leanArts"
+  ],
+  "global_files_before": 64040,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 4.608937091994449,
+  "source_sha256_after": "f751605fb2770cacacae8fdf13756f31c97abe2c1ae0ad77f05b1374c660ba18",
+  "global_files_after": 64048,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ilean": {
+      "sha256": "e9a4ecfe8c5607e798ad672433512f7bfc35308d1c03ce4b5b7287f9017e3c6a",
+      "bytes": 44843
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ilean.hash": {
+      "sha256": "547e34d5c55a3ccdab331529ff32805da109a8e43dd5bbb176ecc32e60885165",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ir": {
+      "sha256": "79da84885daeebdc5987d75c8d060f1e0220d13e97d49414f02b024ffbb00150",
+      "bytes": 2456
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ir.hash": {
+      "sha256": "be2176911f66036990ae0bac59318c17bc288872ea82008d7b42f1aff7af4eea",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ir.sig": {
+      "sha256": "3a4d5a1bba7e1f272c64c439abdb2138e737963554285049427186774192d095",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ir.sig.hash": {
+      "sha256": "45ce4ef2e943e9e130c00bbb83c303bafc268bf267ade6dfc2aec37da352ab8f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean": {
+      "sha256": "814cc736c526a7bda2a1023837353889970b98fe395bf6d69aa420cb7ecafd08",
+      "bytes": 61792
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean.hash": {
+      "sha256": "97bb273133a7a74fa41793e74eca5f22ea032eea1efcc28e9e4fe57f7ef45da0",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean.private": {
+      "sha256": "32d6a175f70cb8a7c3f55306c976f37e70e784a65a8669d994b54cad689e74f2",
+      "bytes": 384232
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean.private.hash": {
+      "sha256": "8230bc7469e92fa86d7052f8e63a734ffcc8071163c1ad49301971b8aa78c1d5",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean.server": {
+      "sha256": "1eeb45032b221b14bd6ddc3a5fce9f8dd9295ed24ba570aa69c5c94b8361dea8",
+      "bytes": 11800
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean.server.hash": {
+      "sha256": "768d1512e18bbbf9dbda208ff2328dbd79b6bab87eb4b1b9c62d15b0ede84df7",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.trace": {
+      "sha256": "402f86fb42482aab624aafbc916948fee1f702f836e53267209839c4a97f5ef1",
+      "bytes": 4406
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/ComplexMGF.c": {
+      "sha256": "f9cfc569764be59e6ee08ea696c4d8344df96670f7af98023a2afb96e594da8f",
+      "bytes": 5195
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/ComplexMGF.c.hash": {
+      "sha256": "2262c74e89567906523f917e92c12e94891bac7d77871caf57c89d73097b6ee5",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/ComplexMGF.setup.json": {
+      "sha256": "0aa70e49940a599f3d69df1db043e9bb03fe7300ba36474001d51e1f256d122b",
+      "bytes": 1637594
+    }
+  },
+  "raw_log_sha256": "80196831243d9ea1a9aba2720e48acd4e22bfe82d38510a696dceab87631d451",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/ComplexMGF.c": {
+      "before_stat": [
+        1080521,
+        5195,
+        1796508787893810701,
+        33188
+      ],
+      "after_stat": [
+        1082079,
+        5195,
+        1796510212914267239,
+        33188
+      ],
+      "sha256_after": "f9cfc569764be59e6ee08ea696c4d8344df96670f7af98023a2afb96e594da8f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/ComplexMGF.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082086,
+        16,
+        1796510212986976407,
+        33188
+      ],
+      "sha256_after": "2262c74e89567906523f917e92c12e94891bac7d77871caf57c89d73097b6ee5",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/ComplexMGF.setup.json": {
+      "before_stat": [
+        1080514,
+        558,
+        1796508784297205448,
+        33188
+      ],
+      "after_stat": [
+        1080514,
+        1637594,
+        1796510210256511981,
+        33188
+      ],
+      "sha256_after": "0aa70e49940a599f3d69df1db043e9bb03fe7300ba36474001d51e1f256d122b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ilean": {
+      "before_stat": [
+        1080520,
+        44843,
+        1796508787892150752,
+        33188
+      ],
+      "after_stat": [
+        1082078,
+        44843,
+        1796510212913941487,
+        33188
+      ],
+      "sha256_after": "e9a4ecfe8c5607e798ad672433512f7bfc35308d1c03ce4b5b7287f9017e3c6a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082083,
+        16,
+        1796510212986888617,
+        33188
+      ],
+      "sha256_after": "547e34d5c55a3ccdab331529ff32805da109a8e43dd5bbb176ecc32e60885165",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ir": {
+      "before_stat": [
+        1080519,
+        2456,
+        1796508787722004840,
+        33188
+      ],
+      "after_stat": [
+        1082077,
+        2456,
+        1796510212783822466,
+        33188
+      ],
+      "sha256_after": "79da84885daeebdc5987d75c8d060f1e0220d13e97d49414f02b024ffbb00150",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082085,
+        16,
+        1796510212986946473,
+        33188
+      ],
+      "sha256_after": "be2176911f66036990ae0bac59318c17bc288872ea82008d7b42f1aff7af4eea",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ir.sig": {
+      "before_stat": [
+        1080518,
+        176,
+        1796508787721876230,
+        33188
+      ],
+      "after_stat": [
+        1082076,
+        176,
+        1796510212783628949,
+        33188
+      ],
+      "sha256_after": "3a4d5a1bba7e1f272c64c439abdb2138e737963554285049427186774192d095",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082084,
+        16,
+        1796510212986918331,
+        33188
+      ],
+      "sha256_after": "45ce4ef2e943e9e130c00bbb83c303bafc268bf267ade6dfc2aec37da352ab8f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean": {
+      "before_stat": [
+        1080515,
+        61792,
+        1796508787700384570,
+        33188
+      ],
+      "after_stat": [
+        1082073,
+        61792,
+        1796510212771719274,
+        33188
+      ],
+      "sha256_after": "814cc736c526a7bda2a1023837353889970b98fe395bf6d69aa420cb7ecafd08",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082080,
+        16,
+        1796510212986310051,
+        33188
+      ],
+      "sha256_after": "97bb273133a7a74fa41793e74eca5f22ea032eea1efcc28e9e4fe57f7ef45da0",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean.private": {
+      "before_stat": [
+        1080517,
+        384232,
+        1796508787716384577,
+        33188
+      ],
+      "after_stat": [
+        1082075,
+        384232,
+        1796510212780511643,
+        33188
+      ],
+      "sha256_after": "32d6a175f70cb8a7c3f55306c976f37e70e784a65a8669d994b54cad689e74f2",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082082,
+        16,
+        1796510212986698406,
+        33188
+      ],
+      "sha256_after": "8230bc7469e92fa86d7052f8e63a734ffcc8071163c1ad49301971b8aa78c1d5",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean.server": {
+      "before_stat": [
+        1080516,
+        11800,
+        1796508787705593179,
+        33188
+      ],
+      "after_stat": [
+        1082074,
+        11800,
+        1796510212772032197,
+        33188
+      ],
+      "sha256_after": "1eeb45032b221b14bd6ddc3a5fce9f8dd9295ed24ba570aa69c5c94b8361dea8",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082081,
+        16,
+        1796510212986375077,
+        33188
+      ],
+      "sha256_after": "768d1512e18bbbf9dbda208ff2328dbd79b6bab87eb4b1b9c62d15b0ede84df7",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.trace": {
+      "before_stat": null,
+      "after_stat": [
+        1082087,
+        4406,
+        1796510212987261790,
+        33188
+      ],
+      "sha256_after": "402f86fb42482aab624aafbc916948fee1f702f836e53267209839c4a97f5ef1",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/ComplexMGF.trace",
+    "sha256": "402f86fb42482aab624aafbc916948fee1f702f836e53267209839c4a97f5ef1",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "d6b820878f923678.ir.sig",
+      "r": "71dd8a905c6ce6ff.ir",
+      "o": [
+        "72289e8854f81bf5.olean",
+        "17f74651297a2e70.olean.server",
+        "c96884e2d58bc706.olean.private"
+      ],
+      "m": true,
+      "i": "4872795753023a77.ilean",
+      "c": "8fa562855bf9c9d3.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 367104000,
+  "space_after_tmp": 2081599488,
+  "lock_elapsed_seconds": 5.394381764999707,
+  "finished_utc": "2026-12-05T22:36:53.456963+00:00"
+}

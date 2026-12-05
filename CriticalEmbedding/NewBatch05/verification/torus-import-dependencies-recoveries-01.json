@@ -1,0 +1,80 @@
+{
+  "observed_utc": "2026-12-05T21:56:09.712049+00:00",
+  "events": [
+    {
+      "tag": "039-01",
+      "exit_code": 0,
+      "receipt_sha256": "6355be138fef9d09fa1eb7c3294c77c43a44140343f205ec1f2b924b228254aa",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.lean",
+      "original_source_sha256": "1b415cdbba1155ab81e27eb41bfbf8af3c1068013a818ef15879c565eae73731",
+      "source_sha256_at_recheck": "1b415cdbba1155ab81e27eb41bfbf8af3c1068013a818ef15879c565eae73731",
+      "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-039-01.log",
+      "raw_log_sha256": "aa440d29c2378072706e787fcb7c0bc70f3dfa693f566900d920aa48ce8b64c5",
+      "staged_setup_path": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.setup.json",
+      "staged_setup_sha256": "c05159679ec49c6338d95203a5b41e84eb24ba3942483de61e81b1c03e0b16c1",
+      "isModule": false,
+      "installed_outputs_still_match": true
+    },
+    {
+      "tag": "039-extra-01",
+      "exit_code": 0,
+      "receipt_sha256": "9603f8deed696b7a8a258f2788865181253d6d83cfc2c5378130d2be91f3cc99",
+      "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-039-extra-01.log",
+      "raw_log_sha256": "d96cc338e9530773aa9959315acdffe20a9b13ba0c14bc61b2ad7d7aebdb9fd5",
+      "installed_outputs_still_match": true
+    },
+    {
+      "tag": "040-01",
+      "exit_code": 1,
+      "receipt_sha256": "eac774f7a55ee0909e7c430a7ab6b867bd77e1d6df631092ef1389348927f843",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean",
+      "original_source_sha256": "c2eb3442a419b2415c21a90a8443ec5c73a75beae0a9908c011304533f85c73f",
+      "source_sha256_at_recheck": "c2eb3442a419b2415c21a90a8443ec5c73a75beae0a9908c011304533f85c73f",
+      "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-040-01.log",
+      "raw_log_sha256": "ebf667ace50b0da42eabe15331a078fbb78ed5c724347ed4d075c7e4498ac601",
+      "failure": "compiler exit 1",
+      "staged_setup_path": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.setup.json",
+      "staged_setup_sha256": "b1e4e2910391d764072482f185c6b10d93c48abb282294b05d5ebb1c10409edd",
+      "isModule": false,
+      "installed_outputs_still_match": true
+    },
+    {
+      "tag": "040-02",
+      "exit_code": 0,
+      "receipt_sha256": "1b5292eea5954c87d9fafda70955836437e1f7e00335d821a0bfba834948d91c",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.lean",
+      "original_source_sha256": "c2eb3442a419b2415c21a90a8443ec5c73a75beae0a9908c011304533f85c73f",
+      "source_sha256_at_recheck": "c2eb3442a419b2415c21a90a8443ec5c73a75beae0a9908c011304533f85c73f",
+      "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-040-02.log",
+      "raw_log_sha256": "94c544ffe36dc630f46302dd9cc926244bf147ad3fcc906fff51b1f82b95add1",
+      "staged_setup_path": "/tmp/b05-torus-dependencies/torus-import-stage-02/CriticalEmbedding/Coefficients/Continuation/TorusCharacterDetection.setup.json",
+      "staged_setup_sha256": "9f9d177c543c62200cf90a5c892e72cb93a74aa60a10ae068f599a5ea73ce5ac",
+      "isModule": true,
+      "installed_outputs_still_match": true
+    },
+    {
+      "tag": "046-02",
+      "exit_code": 1,
+      "receipt_sha256": "20e94913b54a81f76f93121eeb2eeafa39b60008a947bb5aa733ea2fae22abac",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.lean",
+      "original_source_sha256": "707869a6d29cb73ac03b7c6b579d01707acdfe7a4cefa1c1ad2683fb5763543d",
+      "source_sha256_at_recheck": "707869a6d29cb73ac03b7c6b579d01707acdfe7a4cefa1c1ad2683fb5763543d",
+      "failure": "pre-existing destination artifacts: reconcile with earlier receipt offline before continuing",
+      "installed_outputs_still_match": true
+    },
+    {
+      "tag": "046-03",
+      "exit_code": 0,
+      "receipt_sha256": "7a1c463aeeb1a5ad24d6e7bb29fd73cbe56a3d5f0b7e8c185fbf3f83f9fc4ad0",
+      "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.lean",
+      "original_source_sha256": "707869a6d29cb73ac03b7c6b579d01707acdfe7a4cefa1c1ad2683fb5763543d",
+      "source_sha256_at_recheck": "707869a6d29cb73ac03b7c6b579d01707acdfe7a4cefa1c1ad2683fb5763543d",
+      "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-046-03.log",
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "staged_setup_path": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-03/Mathlib/MeasureTheory/Function/StronglyMeasurable/Lp.setup.json",
+      "staged_setup_sha256": "26e48c09cb7fd0a01738fad9b80e13dc11582de3b003404bec5b039268a584e3",
+      "isModule": true,
+      "installed_outputs_still_match": true
+    }
+  ]
+}

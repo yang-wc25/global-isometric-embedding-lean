@@ -1,0 +1,388 @@
+{
+  "plan_seq": 116,
+  "module": "Mathlib.Topology.Covering.AddCircle",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Topology/Covering/AddCircle.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "ba2159ccbad1a253129a607eb3adb58c8db38853d9d63932f85368ce1ed2fec1",
+  "queued_utc": "2026-12-05T22:40:19.435362+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:40:19.435418+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "ba2159ccbad1a253129a607eb3adb58c8db38853d9d63932f85368ce1ed2fec1",
+  "space_before_workspace": 596205568,
+  "space_before_tmp": 2037755904,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ilean": {
+      "sha256": "e6571a2b40847b92969257cb7f3b7c50a16c3012590543716d39dfca716f0857",
+      "bytes": 10801
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir": {
+      "sha256": "fe776b719d7781ac4deb6ae32eb880b5954038310be8f1707fb19dd2892b5071",
+      "bytes": 2016
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir.sig": {
+      "sha256": "a35b9b9067af693a3d110749d92e521501d78c9fdbf6656cfb98cabbfc04a21d",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean": {
+      "sha256": "30868a8a9b1753d21cf1706f50d4ca1d18c9516a2650c00032d2431843dd0279",
+      "bytes": 35160
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.private": {
+      "sha256": "edf7564ab78a64fe42af058784da596863083f8aa80dc2a47b70dd573866a8a2",
+      "bytes": 142688
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.server": {
+      "sha256": "857517ab7a7d4375d9be346b26d18c6cc0f7ca2d185f18ee789a4135ec8b17ec",
+      "bytes": 2520
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.c": {
+      "sha256": "080a1ee877da22ef33fd1360e075fdca909f62b0320f582098f7799c42d82dbb",
+      "bytes": 3943
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.setup.json": {
+      "sha256": "38f8919410e70913d82e586031946e5b566f40e93c2758ccf8e38a0606690d32",
+      "bytes": 555
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Topology.Covering.AddCircle:leanArts"
+  ],
+  "global_files_before": 64237,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 3.493409029993927,
+  "source_sha256_after": "ba2159ccbad1a253129a607eb3adb58c8db38853d9d63932f85368ce1ed2fec1",
+  "global_files_after": 64245,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ilean": {
+      "sha256": "e6571a2b40847b92969257cb7f3b7c50a16c3012590543716d39dfca716f0857",
+      "bytes": 10801
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ilean.hash": {
+      "sha256": "2c40ef0da46f7c2189945d2261af7b9bd61482ba15644029a094bb472c6c4fa1",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir": {
+      "sha256": "fe776b719d7781ac4deb6ae32eb880b5954038310be8f1707fb19dd2892b5071",
+      "bytes": 2016
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir.hash": {
+      "sha256": "1cf8b5ecac86fdcff03bb812c660e1a32aa66e153879dd7b2c583b93250e77b8",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir.sig": {
+      "sha256": "a35b9b9067af693a3d110749d92e521501d78c9fdbf6656cfb98cabbfc04a21d",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir.sig.hash": {
+      "sha256": "95b9941d34ababcdd5300f493fd10c2202e0421edc21fdde07705dfe79d4a624",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean": {
+      "sha256": "30868a8a9b1753d21cf1706f50d4ca1d18c9516a2650c00032d2431843dd0279",
+      "bytes": 35160
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.hash": {
+      "sha256": "4af0829958f67a74d1718839f0a55b6a92f725fe3d9ee93589eb616e09c13e7d",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.private": {
+      "sha256": "edf7564ab78a64fe42af058784da596863083f8aa80dc2a47b70dd573866a8a2",
+      "bytes": 142688
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.private.hash": {
+      "sha256": "e2d895f985d1b31a6d63f0847d2c0e80ff20dca7986ae5025d1d4ae595efca37",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.server": {
+      "sha256": "857517ab7a7d4375d9be346b26d18c6cc0f7ca2d185f18ee789a4135ec8b17ec",
+      "bytes": 2520
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.server.hash": {
+      "sha256": "a090de74ae331cd765bac9be0350d5ca618885d689670852a2dddce043f99198",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.trace": {
+      "sha256": "3dc9902d9e03571a0a0f1f0307595766998c1e99f225abff391adf0a9838fc93",
+      "bytes": 3914
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.c": {
+      "sha256": "080a1ee877da22ef33fd1360e075fdca909f62b0320f582098f7799c42d82dbb",
+      "bytes": 3943
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.c.hash": {
+      "sha256": "6adcd42f13c5fb74f8cc79e90bb1a19d14400405be24116cf424cec9aa76b03a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.setup.json": {
+      "sha256": "322e86b9cbc94c01989a8330931d4f62f73657be0227c1f31cbb6bdb776273c5",
+      "bytes": 823905
+    }
+  },
+  "raw_log_sha256": "d0f436384e7415315f36010266cb1dec96520589d5de103bf1cd11c3d7e795b7",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.c": {
+      "before_stat": [
+        1076138,
+        3943,
+        1796505809542558436,
+        33188
+      ],
+      "after_stat": [
+        562482,
+        3943,
+        1796510422942313250,
+        33188
+      ],
+      "sha256_after": "080a1ee877da22ef33fd1360e075fdca909f62b0320f582098f7799c42d82dbb",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562489,
+        16,
+        1796510423018134532,
+        33188
+      ],
+      "sha256_after": "6adcd42f13c5fb74f8cc79e90bb1a19d14400405be24116cf424cec9aa76b03a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/AddCircle.setup.json": {
+      "before_stat": [
+        1076131,
+        555,
+        1796505807693066825,
+        33188
+      ],
+      "after_stat": [
+        1076131,
+        823905,
+        1796510421298553216,
+        33188
+      ],
+      "sha256_after": "322e86b9cbc94c01989a8330931d4f62f73657be0227c1f31cbb6bdb776273c5",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ilean": {
+      "before_stat": [
+        1076137,
+        10801,
+        1796505809542291821,
+        33188
+      ],
+      "after_stat": [
+        562481,
+        10801,
+        1796510422940517259,
+        33188
+      ],
+      "sha256_after": "e6571a2b40847b92969257cb7f3b7c50a16c3012590543716d39dfca716f0857",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562486,
+        16,
+        1796510423017870190,
+        33188
+      ],
+      "sha256_after": "2c40ef0da46f7c2189945d2261af7b9bd61482ba15644029a094bb472c6c4fa1",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir": {
+      "before_stat": [
+        1076136,
+        2016,
+        1796505809532039114,
+        33188
+      ],
+      "after_stat": [
+        562480,
+        2016,
+        1796510422854024544,
+        33188
+      ],
+      "sha256_after": "fe776b719d7781ac4deb6ae32eb880b5954038310be8f1707fb19dd2892b5071",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562488,
+        16,
+        1796510423018012311,
+        33188
+      ],
+      "sha256_after": "1cf8b5ecac86fdcff03bb812c660e1a32aa66e153879dd7b2c583b93250e77b8",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir.sig": {
+      "before_stat": [
+        1076135,
+        176,
+        1796505809531998053,
+        33188
+      ],
+      "after_stat": [
+        562479,
+        176,
+        1796510422853722326,
+        33188
+      ],
+      "sha256_after": "a35b9b9067af693a3d110749d92e521501d78c9fdbf6656cfb98cabbfc04a21d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562487,
+        16,
+        1796510423017893074,
+        33188
+      ],
+      "sha256_after": "95b9941d34ababcdd5300f493fd10c2202e0421edc21fdde07705dfe79d4a624",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean": {
+      "before_stat": [
+        1076132,
+        35160,
+        1796505809529379975,
+        33188
+      ],
+      "after_stat": [
+        562476,
+        35160,
+        1796510422840546634,
+        33188
+      ],
+      "sha256_after": "30868a8a9b1753d21cf1706f50d4ca1d18c9516a2650c00032d2431843dd0279",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562483,
+        16,
+        1796510423016488574,
+        33188
+      ],
+      "sha256_after": "4af0829958f67a74d1718839f0a55b6a92f725fe3d9ee93589eb616e09c13e7d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.private": {
+      "before_stat": [
+        1076134,
+        142688,
+        1796505809531464212,
+        33188
+      ],
+      "after_stat": [
+        562478,
+        142688,
+        1796510422848546639,
+        33188
+      ],
+      "sha256_after": "edf7564ab78a64fe42af058784da596863083f8aa80dc2a47b70dd573866a8a2",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562485,
+        16,
+        1796510423017831142,
+        33188
+      ],
+      "sha256_after": "e2d895f985d1b31a6d63f0847d2c0e80ff20dca7986ae5025d1d4ae595efca37",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.server": {
+      "before_stat": [
+        1076133,
+        2520,
+        1796505809529637486,
+        33188
+      ],
+      "after_stat": [
+        562477,
+        2520,
+        1796510422843624247,
+        33188
+      ],
+      "sha256_after": "857517ab7a7d4375d9be346b26d18c6cc0f7ca2d185f18ee789a4135ec8b17ec",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562484,
+        16,
+        1796510423016533230,
+        33188
+      ],
+      "sha256_after": "a090de74ae331cd765bac9be0350d5ca618885d689670852a2dddce043f99198",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.trace": {
+      "before_stat": null,
+      "after_stat": [
+        562490,
+        3914,
+        1796510423020354150,
+        33188
+      ],
+      "sha256_after": "3dc9902d9e03571a0a0f1f0307595766998c1e99f225abff391adf0a9838fc93",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/AddCircle.trace",
+    "sha256": "3dc9902d9e03571a0a0f1f0307595766998c1e99f225abff391adf0a9838fc93",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "8648010953aaf141.ir.sig",
+      "r": "33306a3169899433.ir",
+      "o": [
+        "fa4319c41596e2d1.olean",
+        "6c3537017c34949d.olean.server",
+        "b5fbeb67d103c59d.olean.private"
+      ],
+      "m": true,
+      "i": "c0ad76a7223055e3.ilean",
+      "c": "5b79b1a00fc4406d.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 595107840,
+  "space_after_tmp": 2037755904,
+  "lock_elapsed_seconds": 4.203526120996685,
+  "finished_utc": "2026-12-05T22:40:23.638947+00:00"
+}

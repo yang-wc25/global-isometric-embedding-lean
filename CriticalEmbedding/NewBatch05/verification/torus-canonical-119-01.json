@@ -1,0 +1,388 @@
+{
+  "plan_seq": 119,
+  "module": "Mathlib.Geometry.Manifold.Instances.Sphere",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/Instances/Sphere.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "7a7a42bb2f66a0d0240d5ffdfc5205a200c9458e588c2fa953cd4c042361f32e",
+  "queued_utc": "2026-12-05T22:40:35.215765+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:40:35.215799+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "7a7a42bb2f66a0d0240d5ffdfc5205a200c9458e588c2fa953cd4c042361f32e",
+  "space_before_workspace": 591114240,
+  "space_before_tmp": 2037739520,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ilean": {
+      "sha256": "1bc5485685a21e06f50e270ea8b7fa3cfdc2d4c7315979471fcdfaf67ab60caa",
+      "bytes": 73413
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir": {
+      "sha256": "4a5fcbb8eb6738fb434f94458c55cc133722e918e45aa35acd4f5f4fe5bc8061",
+      "bytes": 15000
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir.sig": {
+      "sha256": "587fa052e2eb4f181f9bf288ca8f68968f8551712a03030435cf810fbdbbe61a",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean": {
+      "sha256": "7fd273dce155f0b32189ce65efc770f83f209c7b79cffedf5b03e12b58719f7c",
+      "bytes": 273776
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.private": {
+      "sha256": "a46cce4ad56ddd92da45ca78fe0632b3224334bd30b17a0ca760ca5e76e05248",
+      "bytes": 1625520
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.server": {
+      "sha256": "3b8f3b970b9dadee7f3e07528cff05b5a0e36121739c11a9086ae57bba187e3d",
+      "bytes": 19840
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Sphere.c": {
+      "sha256": "e36b83e3c0c601149895818d59d23edf940f81ecd136f487ede97711cad92841",
+      "bytes": 39546
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Sphere.setup.json": {
+      "sha256": "2c71d1c6bf4e328f3e68c290b274d97f6457704c6c5c0e5012559fe643cdc9f6",
+      "bytes": 562
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Geometry.Manifold.Instances.Sphere:leanArts"
+  ],
+  "global_files_before": 64261,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 10.864757995994296,
+  "source_sha256_after": "7a7a42bb2f66a0d0240d5ffdfc5205a200c9458e588c2fa953cd4c042361f32e",
+  "global_files_after": 64269,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ilean": {
+      "sha256": "1bc5485685a21e06f50e270ea8b7fa3cfdc2d4c7315979471fcdfaf67ab60caa",
+      "bytes": 73413
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ilean.hash": {
+      "sha256": "53d5282040ef94c0a00f24d6465816d74311eda88d02df3003925554fe71251c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir": {
+      "sha256": "4a5fcbb8eb6738fb434f94458c55cc133722e918e45aa35acd4f5f4fe5bc8061",
+      "bytes": 15000
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir.hash": {
+      "sha256": "f9b61c68459156625aa8d7c8a9ac583433126403304ef97f21bd5d241e3609c4",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir.sig": {
+      "sha256": "587fa052e2eb4f181f9bf288ca8f68968f8551712a03030435cf810fbdbbe61a",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir.sig.hash": {
+      "sha256": "e483fcff0139377e1a9930fb626e044ab84350c979620c6391fb87eaa0654236",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean": {
+      "sha256": "7fd273dce155f0b32189ce65efc770f83f209c7b79cffedf5b03e12b58719f7c",
+      "bytes": 273776
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.hash": {
+      "sha256": "4c07fcff882ddfeeb6b249d7eaca86fffd5a85cbd1a22c4055883f398e4ed5e6",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.private": {
+      "sha256": "a46cce4ad56ddd92da45ca78fe0632b3224334bd30b17a0ca760ca5e76e05248",
+      "bytes": 1625520
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.private.hash": {
+      "sha256": "c2984f222fbfe098565364a5225f4737d9d08df311f7ecfdb0c13a0ab6395721",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.server": {
+      "sha256": "3b8f3b970b9dadee7f3e07528cff05b5a0e36121739c11a9086ae57bba187e3d",
+      "bytes": 19840
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.server.hash": {
+      "sha256": "43a3b3f894ff207b7a2ac0edcbe8c6af1df1e57e07c1e467b1d0dbdf86498179",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.trace": {
+      "sha256": "ae930091ddcc8e0f071e7d3c40b8d3cf4d149538014963a186c9ffe005674a37",
+      "bytes": 5196
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Sphere.c": {
+      "sha256": "e36b83e3c0c601149895818d59d23edf940f81ecd136f487ede97711cad92841",
+      "bytes": 39546
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Sphere.c.hash": {
+      "sha256": "609c1c7ba7fc49260fe0f37d043dd4426cff7cb4c203938c1cb41f793511efd7",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Sphere.setup.json": {
+      "sha256": "29ea1ff4d301944982d3225cc94eb8b72a8ab9a2c58b95549719ac941cb80757",
+      "bytes": 1428063
+    }
+  },
+  "raw_log_sha256": "ce92d695a1350ffc3394c1dc2394d90695dba8b7adc5197965dace873271c394",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Sphere.c": {
+      "before_stat": [
+        1076178,
+        39546,
+        1796505839508904861,
+        33188
+      ],
+      "after_stat": [
+        852032,
+        39546,
+        1796510446091183906,
+        33188
+      ],
+      "sha256_after": "e36b83e3c0c601149895818d59d23edf940f81ecd136f487ede97711cad92841",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Sphere.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852040,
+        16,
+        1796510446164166815,
+        33188
+      ],
+      "sha256_after": "609c1c7ba7fc49260fe0f37d043dd4426cff7cb4c203938c1cb41f793511efd7",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Sphere.setup.json": {
+      "before_stat": [
+        1076171,
+        562,
+        1796505821996782582,
+        33188
+      ],
+      "after_stat": [
+        1076171,
+        1428063,
+        1796510438284552166,
+        33188
+      ],
+      "sha256_after": "29ea1ff4d301944982d3225cc94eb8b72a8ab9a2c58b95549719ac941cb80757",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ilean": {
+      "before_stat": [
+        1076177,
+        73413,
+        1796505839507815487,
+        33188
+      ],
+      "after_stat": [
+        852031,
+        73413,
+        1796510446089908277,
+        33188
+      ],
+      "sha256_after": "1bc5485685a21e06f50e270ea8b7fa3cfdc2d4c7315979471fcdfaf67ab60caa",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852036,
+        16,
+        1796510446164024424,
+        33188
+      ],
+      "sha256_after": "53d5282040ef94c0a00f24d6465816d74311eda88d02df3003925554fe71251c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir": {
+      "before_stat": [
+        1076176,
+        15000,
+        1796505839275105329,
+        33188
+      ],
+      "after_stat": [
+        852029,
+        15000,
+        1796510445858569360,
+        33188
+      ],
+      "sha256_after": "4a5fcbb8eb6738fb434f94458c55cc133722e918e45aa35acd4f5f4fe5bc8061",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852038,
+        16,
+        1796510446164073837,
+        33188
+      ],
+      "sha256_after": "f9b61c68459156625aa8d7c8a9ac583433126403304ef97f21bd5d241e3609c4",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir.sig": {
+      "before_stat": [
+        1076175,
+        176,
+        1796505839274893745,
+        33188
+      ],
+      "after_stat": [
+        852027,
+        176,
+        1796510445858256677,
+        33188
+      ],
+      "sha256_after": "587fa052e2eb4f181f9bf288ca8f68968f8551712a03030435cf810fbdbbe61a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852037,
+        16,
+        1796510446164046396,
+        33188
+      ],
+      "sha256_after": "e483fcff0139377e1a9930fb626e044ab84350c979620c6391fb87eaa0654236",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean": {
+      "before_stat": [
+        1076172,
+        273776,
+        1796505839230848825,
+        33188
+      ],
+      "after_stat": [
+        852023,
+        273776,
+        1796510445812554286,
+        33188
+      ],
+      "sha256_after": "7fd273dce155f0b32189ce65efc770f83f209c7b79cffedf5b03e12b58719f7c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852033,
+        16,
+        1796510446163291979,
+        33188
+      ],
+      "sha256_after": "4c07fcff882ddfeeb6b249d7eaca86fffd5a85cbd1a22c4055883f398e4ed5e6",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.private": {
+      "before_stat": [
+        1076174,
+        1625520,
+        1796505839266848858,
+        33188
+      ],
+      "after_stat": [
+        852025,
+        1625520,
+        1796510445852554297,
+        33188
+      ],
+      "sha256_after": "a46cce4ad56ddd92da45ca78fe0632b3224334bd30b17a0ca760ca5e76e05248",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852035,
+        16,
+        1796510446163972787,
+        33188
+      ],
+      "sha256_after": "c2984f222fbfe098565364a5225f4737d9d08df311f7ecfdb0c13a0ab6395721",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.server": {
+      "before_stat": [
+        1076173,
+        19840,
+        1796505839237248603,
+        33188
+      ],
+      "after_stat": [
+        852024,
+        19840,
+        1796510445815722488,
+        33188
+      ],
+      "sha256_after": "3b8f3b970b9dadee7f3e07528cff05b5a0e36121739c11a9086ae57bba187e3d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852034,
+        16,
+        1796510446163351247,
+        33188
+      ],
+      "sha256_after": "43a3b3f894ff207b7a2ac0edcbe8c6af1df1e57e07c1e467b1d0dbdf86498179",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.trace": {
+      "before_stat": null,
+      "after_stat": [
+        852042,
+        5196,
+        1796510446164500058,
+        33188
+      ],
+      "sha256_after": "ae930091ddcc8e0f071e7d3c40b8d3cf4d149538014963a186c9ffe005674a37",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Sphere.trace",
+    "sha256": "ae930091ddcc8e0f071e7d3c40b8d3cf4d149538014963a186c9ffe005674a37",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "51da7570663edf29.ir.sig",
+      "r": "19f0c093413b0d6b.ir",
+      "o": [
+        "c865d2f292f0d434.olean",
+        "f519edf45cc96d17.olean.server",
+        "34f5a1f22a4deb9c.olean.private"
+      ],
+      "m": true,
+      "i": "aaf25298158e48a2.ilean",
+      "c": "7057b309a84c381a.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 586731520,
+  "space_after_tmp": 2037739520,
+  "lock_elapsed_seconds": 11.47925062700233,
+  "finished_utc": "2026-12-05T22:40:46.695053+00:00"
+}

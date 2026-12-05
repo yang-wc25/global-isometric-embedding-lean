@@ -1,0 +1,388 @@
+{
+  "plan_seq": 38,
+  "module": "Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "306c205c8a0ed4115efdd6b17953cfa33cd9a4e6e75cb57d9818eada1018ef92",
+  "queued_utc": "2026-12-05T22:27:43.528946+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:27:43.528981+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "306c205c8a0ed4115efdd6b17953cfa33cd9a4e6e75cb57d9818eada1018ef92",
+  "space_before_workspace": 514891776,
+  "space_before_tmp": 2097840128,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ilean": {
+      "sha256": "5956afea355197a4cbefb4884f46dd182a890b6fae9e09f69a6c80d2e47f7003",
+      "bytes": 11466
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ir": {
+      "sha256": "334c52f88f5683686fc3d94161303f1f39298a4e18a3cd78cc7b657ffb87d5cf",
+      "bytes": 1880
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ir.sig": {
+      "sha256": "d58cbd0a9b13780174f04ecb6b367eb3d698a628a3e1929f3a47953421b614b3",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean": {
+      "sha256": "70c08d1d79feaedee73ace2884e3c58203338f1c2b88c9409c82acc3cc53bf15",
+      "bytes": 22096
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean.private": {
+      "sha256": "f1a7f8046eb68a448ade8dd0a44e16b24eb1490c54e2cd4353f3c79e60d1d665",
+      "bytes": 52768
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean.server": {
+      "sha256": "8ee4f411697fd4d013bd65d3db7dc240d7bd549056176dc0d4913370afb15c73",
+      "bytes": 2056
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.c": {
+      "sha256": "3a4f05853be7adcbd1f8295f45fd238d405d92ab757bc37581336308f034bf68",
+      "bytes": 3852
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.setup.json": {
+      "sha256": "60b7d0072d2ed7b59d09363bbb619d17dc528cc7d7cd0fd144a49c3a91f7b3de",
+      "bytes": 582
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.VectorMeasure.Decomposition.RadonNikodym:leanArts"
+  ],
+  "global_files_before": 63586,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 3.415960593993077,
+  "source_sha256_after": "306c205c8a0ed4115efdd6b17953cfa33cd9a4e6e75cb57d9818eada1018ef92",
+  "global_files_after": 63594,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ilean": {
+      "sha256": "5956afea355197a4cbefb4884f46dd182a890b6fae9e09f69a6c80d2e47f7003",
+      "bytes": 11466
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ilean.hash": {
+      "sha256": "cc49bfb20ccc5d5964a92601e2407a284c83c6f2b4f8f585a0b1368dcc813577",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ir": {
+      "sha256": "334c52f88f5683686fc3d94161303f1f39298a4e18a3cd78cc7b657ffb87d5cf",
+      "bytes": 1880
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ir.hash": {
+      "sha256": "7e00283a9e438834b59219f8cfa09031cc6311482c2649c8d9ba2d5e565a8dce",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ir.sig": {
+      "sha256": "d58cbd0a9b13780174f04ecb6b367eb3d698a628a3e1929f3a47953421b614b3",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ir.sig.hash": {
+      "sha256": "26c4bf524aa813af0ef55f0a01a682795bf2f44b68d855daa5f029d0459393c7",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean": {
+      "sha256": "70c08d1d79feaedee73ace2884e3c58203338f1c2b88c9409c82acc3cc53bf15",
+      "bytes": 22096
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean.hash": {
+      "sha256": "251f13070fcfb8592f630f56464c70e9f37f2b6cec110f6f42ee9bae73b98945",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean.private": {
+      "sha256": "f1a7f8046eb68a448ade8dd0a44e16b24eb1490c54e2cd4353f3c79e60d1d665",
+      "bytes": 52768
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean.private.hash": {
+      "sha256": "eb7538f168a9d89115fd6645c1b05f1333a002941a02efbc3035c6be9e76d4e3",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean.server": {
+      "sha256": "8ee4f411697fd4d013bd65d3db7dc240d7bd549056176dc0d4913370afb15c73",
+      "bytes": 2056
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean.server.hash": {
+      "sha256": "6097354a53c19750c8b21670a00c1ad20aee8d2c9a6f5cbc133951df88572b6c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.trace": {
+      "sha256": "ee0104676224424b92249da04fdc566ff8fe701fc655ce7bd835f697c55a76e4",
+      "bytes": 4025
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.c": {
+      "sha256": "3a4f05853be7adcbd1f8295f45fd238d405d92ab757bc37581336308f034bf68",
+      "bytes": 3852
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.c.hash": {
+      "sha256": "4148459617bd47d69abe9bdf26236dbe9291f48189ad1a56f6689ee516fbe822",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.setup.json": {
+      "sha256": "77e5515630d879ab6c126ebd7ca536bd0409431f010bf201313a1da108ab72b4",
+      "bytes": 1461076
+    }
+  },
+  "raw_log_sha256": "bbe4a55cf52c14d91167ebed39a6d5d32527cea6eebace558cee018628f760d7",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.c": {
+      "before_stat": [
+        861717,
+        3852,
+        1796508179564016504,
+        33188
+      ],
+      "after_stat": [
+        862648,
+        3852,
+        1796509666971815847,
+        33188
+      ],
+      "sha256_after": "3a4f05853be7adcbd1f8295f45fd238d405d92ab757bc37581336308f034bf68",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862655,
+        16,
+        1796509667038184554,
+        33188
+      ],
+      "sha256_after": "4148459617bd47d69abe9bdf26236dbe9291f48189ad1a56f6689ee516fbe822",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.setup.json": {
+      "before_stat": [
+        861709,
+        582,
+        1796508177818044704,
+        33188
+      ],
+      "after_stat": [
+        861709,
+        1461076,
+        1796509665525130349,
+        33188
+      ],
+      "sha256_after": "77e5515630d879ab6c126ebd7ca536bd0409431f010bf201313a1da108ab72b4",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ilean": {
+      "before_stat": [
+        861716,
+        11466,
+        1796508179563701808,
+        33188
+      ],
+      "after_stat": [
+        862647,
+        11466,
+        1796509666971345711,
+        33188
+      ],
+      "sha256_after": "5956afea355197a4cbefb4884f46dd182a890b6fae9e09f69a6c80d2e47f7003",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862652,
+        16,
+        1796509667038022224,
+        33188
+      ],
+      "sha256_after": "cc49bfb20ccc5d5964a92601e2407a284c83c6f2b4f8f585a0b1368dcc813577",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ir": {
+      "before_stat": [
+        861715,
+        1880,
+        1796508179552713732,
+        33188
+      ],
+      "after_stat": [
+        862646,
+        1880,
+        1796509666961334891,
+        33188
+      ],
+      "sha256_after": "334c52f88f5683686fc3d94161303f1f39298a4e18a3cd78cc7b657ffb87d5cf",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862654,
+        16,
+        1796509667038143784,
+        33188
+      ],
+      "sha256_after": "7e00283a9e438834b59219f8cfa09031cc6311482c2649c8d9ba2d5e565a8dce",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ir.sig": {
+      "before_stat": [
+        861714,
+        176,
+        1796508179552680432,
+        33188
+      ],
+      "after_stat": [
+        862645,
+        176,
+        1796509666961310565,
+        33188
+      ],
+      "sha256_after": "d58cbd0a9b13780174f04ecb6b367eb3d698a628a3e1929f3a47953421b614b3",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862653,
+        16,
+        1796509667038046480,
+        33188
+      ],
+      "sha256_after": "26c4bf524aa813af0ef55f0a01a682795bf2f44b68d855daa5f029d0459393c7",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean": {
+      "before_stat": [
+        861711,
+        22096,
+        1796508179551803734,
+        33188
+      ],
+      "after_stat": [
+        862642,
+        22096,
+        1796509666960147091,
+        33188
+      ],
+      "sha256_after": "70c08d1d79feaedee73ace2884e3c58203338f1c2b88c9409c82acc3cc53bf15",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862649,
+        16,
+        1796509667037882567,
+        33188
+      ],
+      "sha256_after": "251f13070fcfb8592f630f56464c70e9f37f2b6cec110f6f42ee9bae73b98945",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean.private": {
+      "before_stat": [
+        861713,
+        52768,
+        1796508179552267040,
+        33188
+      ],
+      "after_stat": [
+        862644,
+        52768,
+        1796509666960958183,
+        33188
+      ],
+      "sha256_after": "f1a7f8046eb68a448ade8dd0a44e16b24eb1490c54e2cd4353f3c79e60d1d665",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862651,
+        16,
+        1796509667037984928,
+        33188
+      ],
+      "sha256_after": "eb7538f168a9d89115fd6645c1b05f1333a002941a02efbc3035c6be9e76d4e3",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean.server": {
+      "before_stat": [
+        861712,
+        2056,
+        1796508179551912395,
+        33188
+      ],
+      "after_stat": [
+        862643,
+        2056,
+        1796509666960226999,
+        33188
+      ],
+      "sha256_after": "8ee4f411697fd4d013bd65d3db7dc240d7bd549056176dc0d4913370afb15c73",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862650,
+        16,
+        1796509667037925090,
+        33188
+      ],
+      "sha256_after": "6097354a53c19750c8b21670a00c1ad20aee8d2c9a6f5cbc133951df88572b6c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.trace": {
+      "before_stat": null,
+      "after_stat": [
+        862656,
+        4025,
+        1796509667038548633,
+        33188
+      ],
+      "sha256_after": "ee0104676224424b92249da04fdc566ff8fe701fc655ce7bd835f697c55a76e4",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/VectorMeasure/Decomposition/RadonNikodym.trace",
+    "sha256": "ee0104676224424b92249da04fdc566ff8fe701fc655ce7bd835f697c55a76e4",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "bd6f1e12c2113c03.ir.sig",
+      "r": "368b235962b7b28f.ir",
+      "o": [
+        "7198a0dd58fd56f2.olean",
+        "6412374d0c769198.olean.server",
+        "2662f3f8db011bf9.olean.private"
+      ],
+      "m": true,
+      "i": "25128a469b3a4dda.ilean",
+      "c": "6d830d91fee65cce.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 512090112,
+  "space_after_tmp": 2097840128,
+  "lock_elapsed_seconds": 4.296384373999899,
+  "finished_utc": "2026-12-05T22:27:47.825368+00:00"
+}

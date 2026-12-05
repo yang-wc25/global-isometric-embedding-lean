@@ -1,0 +1,388 @@
+{
+  "plan_seq": 87,
+  "module": "Mathlib.Probability.Moments.Covariance",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Moments/Covariance.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "7f261bcecb104697357f2c51f1c66154153236f3266264ba7c5dd7b8519665fd",
+  "queued_utc": "2026-12-05T22:36:16.957205+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:36:16.957234+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "7f261bcecb104697357f2c51f1c66154153236f3266264ba7c5dd7b8519665fd",
+  "space_before_workspace": 383528960,
+  "space_before_tmp": 2081599488,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ilean": {
+      "sha256": "0f58f1fa3f782b6f8a4c699e392108cbe679d30f7a5d266b58310e8e4f0772e1",
+      "bytes": 37694
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ir": {
+      "sha256": "f7fa5123a7b9976294522df0918629319eb03c90f3f7c5e933a76a00ddddfb23",
+      "bytes": 30800
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ir.sig": {
+      "sha256": "352707bdd3d5c9056b1f53454932611aee670902ca94120266d0b66faf9d3973",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean": {
+      "sha256": "752d537488c0aab2cab658739162717ea1a049fca44fd0d320dced958ee6f6b4",
+      "bytes": 135096
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean.private": {
+      "sha256": "542f49af262302105c77e252ca53cac18442d5d987162e6681b35661e600a457",
+      "bytes": 460760
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean.server": {
+      "sha256": "8540350e77821f16ba4d0a7bbbf79e2bd059c69cff04fc89264be4cc200311de",
+      "bytes": 14704
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/Covariance.c": {
+      "sha256": "6a940effe57b9085c29ce817a44bedccd46b96decb4d8021e24fd46b0008d6c2",
+      "bytes": 61770
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/Covariance.setup.json": {
+      "sha256": "6c542c03d11b3ed174500073cdd27538ed174949daf14d0b4ea4c395bee95ce0",
+      "bytes": 558
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Probability.Moments.Covariance:leanArts"
+  ],
+  "global_files_before": 63992,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 4.787465009998414,
+  "source_sha256_after": "7f261bcecb104697357f2c51f1c66154153236f3266264ba7c5dd7b8519665fd",
+  "global_files_after": 64000,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ilean": {
+      "sha256": "0f58f1fa3f782b6f8a4c699e392108cbe679d30f7a5d266b58310e8e4f0772e1",
+      "bytes": 37694
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ilean.hash": {
+      "sha256": "9ae7f49a82f1c6db2c927af676c62a9f661dda09242a73883cc311a3c3a4f39c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ir": {
+      "sha256": "f7fa5123a7b9976294522df0918629319eb03c90f3f7c5e933a76a00ddddfb23",
+      "bytes": 30800
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ir.hash": {
+      "sha256": "6f1ad16b9c768e7474acabfd4ba22287f9a2fe9a985a7127c23f34a7d97e6a65",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ir.sig": {
+      "sha256": "352707bdd3d5c9056b1f53454932611aee670902ca94120266d0b66faf9d3973",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ir.sig.hash": {
+      "sha256": "038d3fa32053fae86bfdc5c0fb8233761c3bd8653d4086e77f3dbfc43b8be00d",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean": {
+      "sha256": "752d537488c0aab2cab658739162717ea1a049fca44fd0d320dced958ee6f6b4",
+      "bytes": 135096
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean.hash": {
+      "sha256": "8c1ad5fa666cf9912e5e52e3acbb4cf99905d2ffd14acace63a4873c85c54c34",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean.private": {
+      "sha256": "542f49af262302105c77e252ca53cac18442d5d987162e6681b35661e600a457",
+      "bytes": 460760
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean.private.hash": {
+      "sha256": "1c2c78911eb79eb9547e67cf913e9a80dfe37beecf42fea598401401e6f29df4",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean.server": {
+      "sha256": "8540350e77821f16ba4d0a7bbbf79e2bd059c69cff04fc89264be4cc200311de",
+      "bytes": 14704
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean.server.hash": {
+      "sha256": "21d45ff2a57fee84d330b90637eea57e6008c5fa8818b2236f4617cfb09062c5",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.trace": {
+      "sha256": "9ff89f62b8b9f8cdaa6c3f825582f24bace079c66de011a8a1ce33510f8bbc3f",
+      "bytes": 3949
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/Covariance.c": {
+      "sha256": "6a940effe57b9085c29ce817a44bedccd46b96decb4d8021e24fd46b0008d6c2",
+      "bytes": 61770
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/Covariance.c.hash": {
+      "sha256": "e1be9bd0dbee36fb99d470d4538cbf04f230882732e47ea8caffa6136a864443",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/Covariance.setup.json": {
+      "sha256": "d19b17c2f9670f254e74185557223c7521b57fe7766d9ce25bbc53ecc1a69527",
+      "bytes": 1512247
+    }
+  },
+  "raw_log_sha256": "1ddbea3f8f39d832ccf590ce4589d186bf70802cb867defbc17c600a070ddcfa",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/Covariance.c": {
+      "before_stat": [
+        1080487,
+        61770,
+        1796508757748801654,
+        33188
+      ],
+      "after_stat": [
+        1082019,
+        61770,
+        1796510181746364387,
+        33188
+      ],
+      "sha256_after": "6a940effe57b9085c29ce817a44bedccd46b96decb4d8021e24fd46b0008d6c2",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/Covariance.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082026,
+        16,
+        1796510181814945490,
+        33188
+      ],
+      "sha256_after": "e1be9bd0dbee36fb99d470d4538cbf04f230882732e47ea8caffa6136a864443",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Moments/Covariance.setup.json": {
+      "before_stat": [
+        1080480,
+        558,
+        1796508754344057765,
+        33188
+      ],
+      "after_stat": [
+        1080480,
+        1512247,
+        1796510179180514471,
+        33188
+      ],
+      "sha256_after": "d19b17c2f9670f254e74185557223c7521b57fe7766d9ce25bbc53ecc1a69527",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ilean": {
+      "before_stat": [
+        1080486,
+        37694,
+        1796508757747661315,
+        33188
+      ],
+      "after_stat": [
+        1082018,
+        37694,
+        1796510181745168837,
+        33188
+      ],
+      "sha256_after": "0f58f1fa3f782b6f8a4c699e392108cbe679d30f7a5d266b58310e8e4f0772e1",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082023,
+        16,
+        1796510181814828947,
+        33188
+      ],
+      "sha256_after": "9ae7f49a82f1c6db2c927af676c62a9f661dda09242a73883cc311a3c3a4f39c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ir": {
+      "before_stat": [
+        1080485,
+        30800,
+        1796508757561123195,
+        33188
+      ],
+      "after_stat": [
+        1082017,
+        30800,
+        1796510181552547738,
+        33188
+      ],
+      "sha256_after": "f7fa5123a7b9976294522df0918629319eb03c90f3f7c5e933a76a00ddddfb23",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082025,
+        16,
+        1796510181814899952,
+        33188
+      ],
+      "sha256_after": "6f1ad16b9c768e7474acabfd4ba22287f9a2fe9a985a7127c23f34a7d97e6a65",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ir.sig": {
+      "before_stat": [
+        1080484,
+        176,
+        1796508757560855048,
+        33188
+      ],
+      "after_stat": [
+        1082016,
+        176,
+        1796510181551976462,
+        33188
+      ],
+      "sha256_after": "352707bdd3d5c9056b1f53454932611aee670902ca94120266d0b66faf9d3973",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082024,
+        16,
+        1796510181814854165,
+        33188
+      ],
+      "sha256_after": "038d3fa32053fae86bfdc5c0fb8233761c3bd8653d4086e77f3dbfc43b8be00d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean": {
+      "before_stat": [
+        1080481,
+        135096,
+        1796508757548368582,
+        33188
+      ],
+      "after_stat": [
+        1082013,
+        135096,
+        1796510181536513894,
+        33188
+      ],
+      "sha256_after": "752d537488c0aab2cab658739162717ea1a049fca44fd0d320dced958ee6f6b4",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082020,
+        16,
+        1796510181814289308,
+        33188
+      ],
+      "sha256_after": "8c1ad5fa666cf9912e5e52e3acbb4cf99905d2ffd14acace63a4873c85c54c34",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean.private": {
+      "before_stat": [
+        1080483,
+        460760,
+        1796508757556368585,
+        33188
+      ],
+      "after_stat": [
+        1082015,
+        460760,
+        1796510181548513892,
+        33188
+      ],
+      "sha256_after": "542f49af262302105c77e252ca53cac18442d5d987162e6681b35661e600a457",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082022,
+        16,
+        1796510181814768848,
+        33188
+      ],
+      "sha256_after": "1c2c78911eb79eb9547e67cf913e9a80dfe37beecf42fea598401401e6f29df4",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean.server": {
+      "before_stat": [
+        1080482,
+        14704,
+        1796508757552922508,
+        33188
+      ],
+      "after_stat": [
+        1082014,
+        14704,
+        1796510181541882797,
+        33188
+      ],
+      "sha256_after": "8540350e77821f16ba4d0a7bbbf79e2bd059c69cff04fc89264be4cc200311de",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1082021,
+        16,
+        1796510181814339793,
+        33188
+      ],
+      "sha256_after": "21d45ff2a57fee84d330b90637eea57e6008c5fa8818b2236f4617cfb09062c5",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.trace": {
+      "before_stat": null,
+      "after_stat": [
+        1082027,
+        3949,
+        1796510181815233146,
+        33188
+      ],
+      "sha256_after": "9ff89f62b8b9f8cdaa6c3f825582f24bace079c66de011a8a1ce33510f8bbc3f",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Moments/Covariance.trace",
+    "sha256": "9ff89f62b8b9f8cdaa6c3f825582f24bace079c66de011a8a1ce33510f8bbc3f",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "dc3c6c02c1fc8294.ir.sig",
+      "r": "0af1b4f07b80a6e9.ir",
+      "o": [
+        "1d374e2dedcb5ee8.olean",
+        "a4b0f686cb461b54.olean.server",
+        "ac93e16187ea2210.olean.private"
+      ],
+      "m": true,
+      "i": "0abd4cb03b495a1b.ilean",
+      "c": "e18cc9f4f3b2d0d6.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 381108224,
+  "space_after_tmp": 2081599488,
+  "lock_elapsed_seconds": 5.670489002994145,
+  "finished_utc": "2026-12-05T22:36:22.627726+00:00"
+}

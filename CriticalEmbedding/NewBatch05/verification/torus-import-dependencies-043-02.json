@@ -1,0 +1,135 @@
+{
+  "module": "Mathlib.Probability.Kernel.Composition.IntegralCompProd",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Composition/IntegralCompProd.lean",
+  "pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "package": "mathlib",
+  "expected_source_sha256": "63d6910812460219e752c47108f455d68cd8f0b3d159a42a9931563091561dab",
+  "source_git_blob": "e5dc82faf185a81a9ee9d5bfe9343af3bb164176",
+  "queued_utc": "2026-12-05T21:53:28.303076+00:00",
+  "locked_utc": "2026-12-05T21:53:33.585744+00:00",
+  "block_slot": 1,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "63d6910812460219e752c47108f455d68cd8f0b3d159a42a9931563091561dab",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 865255424,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2337673216,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Geometry/Manifold/Instances/Icc.setup.json",
+    "sha256": "ba0ff3e7c9c6ab4adae07cd2421291b17b1a6ec32b53171ab158e414d4e46734"
+  },
+  "staged_setup": {
+    "path": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Composition/IntegralCompProd.setup.json",
+    "sha256": "468d68f99816d3cee205e0b9e187a873d23ae4ea043630954e3deb2d25c64d01",
+    "contents": {
+      "plugins": [],
+      "package": "mathlib",
+      "options": {
+        "weak.linter.unreachableTactic": false,
+        "weak.linter.unnecessarySeqFocus": false,
+        "weak.linter.style.longFile": 1500,
+        "weak.linter.style.header": true,
+        "weak.linter.mathlibStandardSet": true,
+        "weak.linter.checkInitImports": true,
+        "weak.linter.allScriptsDocumented": true,
+        "pp.unicode.fun": true,
+        "maxSynthPendingDepth": 3,
+        "autoImplicit": false
+      },
+      "isModule": true,
+      "dynlibs": [],
+      "name": "Mathlib.Probability.Kernel.Composition.IntegralCompProd",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/Probability/Kernel/Composition/IntegralCompProd.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Composition/IntegralCompProd.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Composition/IntegralCompProd.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Composition/IntegralCompProd.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Composition/IntegralCompProd.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 5.253957922002883,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-043-02.log",
+  "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_after": "63d6910812460219e752c47108f455d68cd8f0b3d159a42a9931563091561dab",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Composition/IntegralCompProd.ilean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Composition/IntegralCompProd.ilean",
+      "sha256": "df3986c3f289a3daac8ce960db36fd86456f7f26a4e5bf9625441a785404e89a",
+      "bytes": 66964
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/Composition/IntegralCompProd.c": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Composition/IntegralCompProd.c",
+      "sha256": "c9c5afbc55f5695c9c2b607c80502eea256a83c05dfc1429232833ae6b84792e",
+      "bytes": 3708
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/Composition/IntegralCompProd.setup.json": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Composition/IntegralCompProd.setup.json",
+      "sha256": "468d68f99816d3cee205e0b9e187a873d23ae4ea043630954e3deb2d25c64d01",
+      "bytes": 575
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Composition/IntegralCompProd.olean.private": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Composition/IntegralCompProd.olean.private",
+      "sha256": "4401efd2a8e1838abc1e017b71955975b72acebd34f048e051d083b6a79704ae",
+      "bytes": 679712
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Composition/IntegralCompProd.olean.server": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Composition/IntegralCompProd.olean.server",
+      "sha256": "689bce5f0c5ea2bba34335426f8e88d0cd99552d7ec8e05d506204a242895ad5",
+      "bytes": 14880
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Composition/IntegralCompProd.ir": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Composition/IntegralCompProd.ir",
+      "sha256": "cf10d638b2375d38780a5344e375dec28eb6218f6fce98eda6d4714a2d2cfd0d",
+      "bytes": 1776
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Composition/IntegralCompProd.ir.sig": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Composition/IntegralCompProd.ir.sig",
+      "sha256": "23a4bf3516130a776baaf4b89939b04b21d24a01b2c0a240a0560957903c1a14",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Composition/IntegralCompProd.olean": {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/torus-import-stage-02/Mathlib/Probability/Kernel/Composition/IntegralCompProd.olean",
+      "sha256": "bafdf5ac102e4723ff11f3781a7344e54da869b69f7e7ba12adf6f1d0d05e5b5",
+      "bytes": 205304
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 864264192,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2337673216,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T21:53:38.862243+00:00"
+}

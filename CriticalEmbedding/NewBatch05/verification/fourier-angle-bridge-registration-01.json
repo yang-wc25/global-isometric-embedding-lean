@@ -1,0 +1,12 @@
+{
+  "issue": 1,
+  "comment_id": 7447007607,
+  "body": "【新增 B05 UT31 先图单叶认领｜period-one Fourier与同物理弧度整数字符】\n\n已同步 fresh main983d15ea009d299b36681396c7c952d5fdad224f；main-sync-38的84外部blob逐不可变Gitblob匹配，零既有Lean/本窗/root/control/pin变化，完整树仍无AGENTS.md或claims/。Issue已全文续读466条至7446972045，含B03刚发布的FIXED_ENERGY_FOURIER_HANDOFF（e5f7318603da7188b3608cb975e69bed2261111bb217d1414b7de42e6b9ec64a）及独审，明确它们是零Lean/零新节点的复用交接。其有限采样/多元标量密度路线与本窗库存吻合；原Stress/S04a仍负责物理行、ReferenceEpi、实际bundle误差及扩大端点。\n\n只认领 CriticalEmbedding/NewBatch05/FourierAngleBridge.lean，一公名 mFourier_eq_physical_integer_character。完整头与DAG已冻结FOURIER_ANGLE_BRIDGE_PLAN.md SHA2407e97eafdf76b0c10ab051765587c8dd07d3c72e2f1a9a91a7535b5bedd7c6，root+原proof+原独审已逐头核。独审初稿中两处说明写AddCircle.fourier_*，pinned真实namespace检查后仅改为全局fourier_apply/fourier_coe_apply；记录旧499d879到新2407，typed Lean头逐字不变。此时生产路径不存在，零编译。\n\n仅(P:Type*)[Fintype P]，两个typed let直接取AddCircle.homeomorphAddCircle 1 (2π)与Homeomorph.piCongrRight，断言∀整数频率n与UnitAddTorus点u，原UnitAddTorus.mFourier n u等于原integerRowCharacter n (angle u)的toCircle复值。使用原TerminalHaar.AngularTorus，正向为u↦2πu，逆为θ↦θ/(2π)，正指数一致；空P两边1，非正整数频率也保留。无新circle/torus/character/homeomorphism定义、无全局实例、无measure/manifold/smoothness或非空前提。只拼原homeomorphCircle_apply、equivAddCircle.map_zsmul、fourier_apply与角和到圆乘法。\n\n此叶仅为Mathlib多元span密度移植到已存在physical torusPolynomial准备，不含近似结论，更不代替实际材料bundle uniform modulus或算子误差。后续scalar density与target-independent有限采样还在先图，只保留原包边界。生产交原reuse_bridge直属，原proof与独审继续互审，根唯一上传。\n\n此前119依赖全部正式Lake真实0、真trace补齐；第七消费入口实际Lake预建52.435235s/0，10项native standard3，当前既定九目标最终集成正在执行，未报发布。继续原三直属/同一共享锁，无孙代理/新队/分支/强推/定时/自动唤醒，Theorem1开放。",
+  "readback_equal": true,
+  "main": "983d15ea009d299b36681396c7c952d5fdad224f",
+  "plan_sha256": "2407e97eafdf76b0c10ab051765587c8dd07d3c72e2f1a9a91a7535b5bedd7c6",
+  "source_absent_at_readback": true,
+  "readback_utc": "2026-12-05T22:44:20.473591+00:00",
+  "body_sha256": "7ee180662f803fd37ebc6a03f69ef35895ea2c9b35b68ef9aa7818d1d9199f01",
+  "plan_header_review": "root, existing theorem_proof, existing independent_audit"
+}

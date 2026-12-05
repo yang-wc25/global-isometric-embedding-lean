@@ -1,0 +1,237 @@
+{
+  "module": "CriticalEmbedding.Installation.PolarGap",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/PolarGap.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+  "source_git_blob": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+  "queued_utc": "2026-12-05T21:50:13.478470+00:00",
+  "locked_utc": "2026-12-05T21:50:13.478477+00:00",
+  "block_slot": 1,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 902443008,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2362466304,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "CriticalEmbedding.Installation.PolarGap",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/PolarGap.lean",
+    "source_git_blob": "41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c",
+    "source_sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+    "source_pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "criticalEmbedding/CriticalEmbedding:extraDep",
+          [
+            [
+              "@criticalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "GlobalEmbedding.Paper.FrameProjectionGap transitive imports (legacy)",
+              "59d14b599c05d7a6"
+            ],
+            [
+              "GlobalEmbedding.Paper.FrameProjectionGap:importAllArts",
+              "2776fcb80ae535f3"
+            ],
+            [
+              "NormalPolar.ExplicitGapOperator transitive imports (legacy)",
+              "1de459c1d50b1742"
+            ],
+            [
+              "NormalPolar.ExplicitGapOperator:importAllArts",
+              "998868604e404c9b"
+            ],
+            [
+              "Mathlib.Tactic.FieldSimp transitive imports (legacy)",
+              "dfe5e3195f55079b"
+            ],
+            [
+              "Mathlib.Tactic.FieldSimp:importAllArts",
+              "1513ef5670d8d505"
+            ],
+            [
+              "Mathlib.Tactic.Linarith transitive imports (legacy)",
+              "63d69494d1894ed8"
+            ],
+            [
+              "Mathlib.Tactic.Linarith:importAllArts",
+              "46e5fa9e7a3cbed3"
+            ],
+            [
+              "Mathlib.Tactic.Ring transitive imports (legacy)",
+              "8b8ceb727b27f81e"
+            ],
+            [
+              "Mathlib.Tactic.Ring:importAllArts",
+              "db1323a3c2ee9388"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/PolarGap.lean": "b9d51621c3ecfd88",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: CriticalEmbedding.Installation.PolarGap": "dea8106131d38d3d",
+      "Package.id?: (some criticalEmbedding)": "f154153451573a91",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/PolarGap.lean -o /workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean -i /workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.c --setup /workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean",
+        "sha256": "dd832b1d85091b631f3e0d8038bc421561ead4cbde37114098a5aaee3c8549b0",
+        "bytes": 694128
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean.hash",
+        "sha256": "e76998152fc136727308e7f2385379b39967847377c9de5cb7a3fc69c9c90eb0",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.ilean",
+        "sha256": "afa4cab4c121aca4925834fe52415b83a347b60b69d7c0e22961c2c05092e5a5",
+        "bytes": 16937
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.ilean.hash",
+        "sha256": "fe6a2bbf8a3030e9d584815cb1d672eea67c25aed7d7fddfb9d13fddee2e0de5",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.c",
+        "sha256": "014f7fc421513a841e5753f8b5658d14f367e95d34f8a18f5b9591d348e09476",
+        "bytes": 2466
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.c.hash",
+        "sha256": "5426fa2e64862f01bfb6c0da0a6975c2eba96b4f1bf59226f1e7d6bae0de2ce0",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.setup.json",
+        "sha256": "3d1ed70f7dda60f08edf6528c6c46008b9bb7c967e068ea8d3030e9116068648",
+        "bytes": 2547390
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.trace",
+        "sha256": "2c480fbf557c998f1d5ea7715aa3bbb435cba610d194b681317ae2e16eb075f3",
+        "bytes": 4298
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-029-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean.hash",
+      "sha256": "e76998152fc136727308e7f2385379b39967847377c9de5cb7a3fc69c9c90eb0",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.ilean",
+      "sha256": "afa4cab4c121aca4925834fe52415b83a347b60b69d7c0e22961c2c05092e5a5",
+      "bytes": 16937
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.ilean.hash",
+      "sha256": "fe6a2bbf8a3030e9d584815cb1d672eea67c25aed7d7fddfb9d13fddee2e0de5",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.c",
+      "sha256": "014f7fc421513a841e5753f8b5658d14f367e95d34f8a18f5b9591d348e09476",
+      "bytes": 2466
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.c.hash",
+      "sha256": "5426fa2e64862f01bfb6c0da0a6975c2eba96b4f1bf59226f1e7d6bae0de2ce0",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/PolarGap.setup.json",
+      "sha256": "3d1ed70f7dda60f08edf6528c6c46008b9bb7c967e068ea8d3030e9116068648",
+      "bytes": 2547390
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.trace",
+      "sha256": "2c480fbf557c998f1d5ea7715aa3bbb435cba610d194b681317ae2e16eb075f3",
+      "bytes": 4298
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PolarGap.olean",
+      "sha256": "dd832b1d85091b631f3e0d8038bc421561ead4cbde37114098a5aaee3c8549b0",
+      "bytes": 694128
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 902438912,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2361733120,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:50:13.495961+00:00"
+}

@@ -1,0 +1,388 @@
+{
+  "plan_seq": 115,
+  "module": "Mathlib.Topology.Covering.Quotient",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Topology/Covering/Quotient.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "ae832160d43d002fd749cbd6e9f9b800aa85b5ce72bf2b6fd71dad2fc95ffb3d",
+  "queued_utc": "2026-12-05T22:40:13.727204+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:40:13.727236+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "ae832160d43d002fd749cbd6e9f9b800aa85b5ce72bf2b6fd71dad2fc95ffb3d",
+  "space_before_workspace": 598769664,
+  "space_before_tmp": 2037755904,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ilean": {
+      "sha256": "b0fdb3f2eaf061ad21cfcbc0b94d1f159ed9fe7863e1db693448d418a4895532",
+      "bytes": 57386
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir": {
+      "sha256": "b7268570ba0b5ba48fc1b4e7d108428113ad4ca0f317e57c4107781d3b94c4e3",
+      "bytes": 5264
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir.sig": {
+      "sha256": "9e3c27d4591257488154debc4dec76bbb378ac6abdae8d625f11c998177fc717",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean": {
+      "sha256": "5e756aa5696fcdfa36ade0a090c745b7c6debc180f3d8b79ec0b2f73e8b6e828",
+      "bytes": 477040
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.private": {
+      "sha256": "f1ddc8d8aeef0009973d0115ed061656fc8732b27f72e16cb55887eb96f0bc25",
+      "bytes": 1282464
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.server": {
+      "sha256": "ba8b0a48d92a5c7dbdb17fd6a6280677bd077c0a272e220e484e8f771f4faafa",
+      "bytes": 18488
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.c": {
+      "sha256": "58cc621460a2ae133fd5bc08254169174c96d635dd6e5496e755888d178c3d6d",
+      "bytes": 7811
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.setup.json": {
+      "sha256": "710312e22adc1cd2fe1c27280d450a8e5bd14e667bfecb1020c0b91cb71b4418",
+      "bytes": 554
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Topology.Covering.Quotient:leanArts"
+  ],
+  "global_files_before": 64229,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 5.079973120999057,
+  "source_sha256_after": "ae832160d43d002fd749cbd6e9f9b800aa85b5ce72bf2b6fd71dad2fc95ffb3d",
+  "global_files_after": 64237,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ilean": {
+      "sha256": "b0fdb3f2eaf061ad21cfcbc0b94d1f159ed9fe7863e1db693448d418a4895532",
+      "bytes": 57386
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ilean.hash": {
+      "sha256": "7676082c6d404ff982fb628ae64581550abeb472eeea7f7fa8065c39126764fb",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir": {
+      "sha256": "b7268570ba0b5ba48fc1b4e7d108428113ad4ca0f317e57c4107781d3b94c4e3",
+      "bytes": 5264
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir.hash": {
+      "sha256": "5e356132a7b5483d772f02dd79bceb36cca9c1d1afd7a50c88a7061c0a7e152e",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir.sig": {
+      "sha256": "9e3c27d4591257488154debc4dec76bbb378ac6abdae8d625f11c998177fc717",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir.sig.hash": {
+      "sha256": "cfee2137d1b09de1266c23bc54f1b1dfd51ee18f88f603338e5881a75c6bf288",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean": {
+      "sha256": "5e756aa5696fcdfa36ade0a090c745b7c6debc180f3d8b79ec0b2f73e8b6e828",
+      "bytes": 477040
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.hash": {
+      "sha256": "0aa78038ba76f6f60d92c347c756c242ee3c1ebd963c80fb7264d31f73beef3b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.private": {
+      "sha256": "f1ddc8d8aeef0009973d0115ed061656fc8732b27f72e16cb55887eb96f0bc25",
+      "bytes": 1282464
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.private.hash": {
+      "sha256": "54d305316cdcd48a25feb554f9dccbfd6e82a44d012ad13653e251afe0f38bf0",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.server": {
+      "sha256": "ba8b0a48d92a5c7dbdb17fd6a6280677bd077c0a272e220e484e8f771f4faafa",
+      "bytes": 18488
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.server.hash": {
+      "sha256": "0a055fbb28de3accb860f261e6aac76a73e2c5741a215e70eb77103ba7b1b98a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.trace": {
+      "sha256": "0c2b79f14078178299cf3b3fb430c1275704d395765c568512c2b799a0b37bc8",
+      "bytes": 3731
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.c": {
+      "sha256": "58cc621460a2ae133fd5bc08254169174c96d635dd6e5496e755888d178c3d6d",
+      "bytes": 7811
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.c.hash": {
+      "sha256": "f98cf31c16a22ab5e54e4efd2d5434dbf568c389924930808af053afd9435094",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.setup.json": {
+      "sha256": "1a3f5c4cb7aa9583445f4fc5f41280543aac56d9fa85050840f5c3f007428801",
+      "bytes": 641143
+    }
+  },
+  "raw_log_sha256": "5ddcc0e1af096aa376dbcfd659592f8bbefb226a03b385db19c0a70196eb4b07",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.c": {
+      "before_stat": [
+        1076130,
+        7811,
+        1796505807623034117,
+        33188
+      ],
+      "after_stat": [
+        562467,
+        7811,
+        1796510418884545759,
+        33188
+      ],
+      "sha256_after": "58cc621460a2ae133fd5bc08254169174c96d635dd6e5496e755888d178c3d6d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562474,
+        16,
+        1796510418968844881,
+        33188
+      ],
+      "sha256_after": "f98cf31c16a22ab5e54e4efd2d5434dbf568c389924930808af053afd9435094",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.setup.json": {
+      "before_stat": [
+        1076123,
+        554,
+        1796505803246254899,
+        33188
+      ],
+      "after_stat": [
+        1076123,
+        641143,
+        1796510415591956486,
+        33188
+      ],
+      "sha256_after": "1a3f5c4cb7aa9583445f4fc5f41280543aac56d9fa85050840f5c3f007428801",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ilean": {
+      "before_stat": [
+        1076129,
+        57386,
+        1796505807622148465,
+        33188
+      ],
+      "after_stat": [
+        562466,
+        57386,
+        1796510418880773146,
+        33188
+      ],
+      "sha256_after": "b0fdb3f2eaf061ad21cfcbc0b94d1f159ed9fe7863e1db693448d418a4895532",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562471,
+        16,
+        1796510418968538637,
+        33188
+      ],
+      "sha256_after": "7676082c6d404ff982fb628ae64581550abeb472eeea7f7fa8065c39126764fb",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir": {
+      "before_stat": [
+        1076128,
+        5264,
+        1796505807557882358,
+        33188
+      ],
+      "after_stat": [
+        562465,
+        5264,
+        1796510418771683107,
+        33188
+      ],
+      "sha256_after": "b7268570ba0b5ba48fc1b4e7d108428113ad4ca0f317e57c4107781d3b94c4e3",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562473,
+        16,
+        1796510418968597885,
+        33188
+      ],
+      "sha256_after": "5e356132a7b5483d772f02dd79bceb36cca9c1d1afd7a50c88a7061c0a7e152e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir.sig": {
+      "before_stat": [
+        1076127,
+        176,
+        1796505807557682482,
+        33188
+      ],
+      "after_stat": [
+        562464,
+        176,
+        1796510418771547056,
+        33188
+      ],
+      "sha256_after": "9e3c27d4591257488154debc4dec76bbb378ac6abdae8d625f11c998177fc717",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562472,
+        16,
+        1796510418968568752,
+        33188
+      ],
+      "sha256_after": "cfee2137d1b09de1266c23bc54f1b1dfd51ee18f88f603338e5881a75c6bf288",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean": {
+      "before_stat": [
+        1076124,
+        477040,
+        1796505807518834291,
+        33188
+      ],
+      "after_stat": [
+        562461,
+        477040,
+        1796510418684545664,
+        33188
+      ],
+      "sha256_after": "5e756aa5696fcdfa36ade0a090c745b7c6debc180f3d8b79ec0b2f73e8b6e828",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562468,
+        16,
+        1796510418966898748,
+        33188
+      ],
+      "sha256_after": "0aa78038ba76f6f60d92c347c756c242ee3c1ebd963c80fb7264d31f73beef3b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.private": {
+      "before_stat": [
+        1076126,
+        1282464,
+        1796505807550834304,
+        33188
+      ],
+      "after_stat": [
+        562463,
+        1282464,
+        1796510418764545702,
+        33188
+      ],
+      "sha256_after": "f1ddc8d8aeef0009973d0115ed061656fc8732b27f72e16cb55887eb96f0bc25",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562470,
+        16,
+        1796510418967713935,
+        33188
+      ],
+      "sha256_after": "54d305316cdcd48a25feb554f9dccbfd6e82a44d012ad13653e251afe0f38bf0",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.server": {
+      "before_stat": [
+        1076125,
+        18488,
+        1796505807525508794,
+        33188
+      ],
+      "after_stat": [
+        562462,
+        18488,
+        1796510418689114735,
+        33188
+      ],
+      "sha256_after": "ba8b0a48d92a5c7dbdb17fd6a6280677bd077c0a272e220e484e8f771f4faafa",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        562469,
+        16,
+        1796510418966964555,
+        33188
+      ],
+      "sha256_after": "0a055fbb28de3accb860f261e6aac76a73e2c5741a215e70eb77103ba7b1b98a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.trace": {
+      "before_stat": null,
+      "after_stat": [
+        562475,
+        3731,
+        1796510418970115443,
+        33188
+      ],
+      "sha256_after": "0c2b79f14078178299cf3b3fb430c1275704d395765c568512c2b799a0b37bc8",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.trace",
+    "sha256": "0c2b79f14078178299cf3b3fb430c1275704d395765c568512c2b799a0b37bc8",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "4b2f732b8f2fbb18.ir.sig",
+      "r": "54ac73576195d87d.ir",
+      "o": [
+        "ef33732b757a825c.olean",
+        "933566df522fd783.olean.server",
+        "30e748859380bcd4.olean.private"
+      ],
+      "m": true,
+      "i": "c9340e4e0d3190fd.ilean",
+      "c": "def5a9d9f543a7c0.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 596221952,
+  "space_after_tmp": 2037755904,
+  "lock_elapsed_seconds": 5.707300915004453,
+  "finished_utc": "2026-12-05T22:40:19.434539+00:00"
+}

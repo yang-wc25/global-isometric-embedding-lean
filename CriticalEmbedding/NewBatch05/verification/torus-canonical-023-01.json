@@ -1,0 +1,388 @@
+{
+  "plan_seq": 23,
+  "module": "Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "0582d8e79c33b3f292404e288bf59e7d483b47fbb21037e0010818b56999e3a6",
+  "queued_utc": "2026-12-05T22:26:17.063317+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:26:17.063353+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "0582d8e79c33b3f292404e288bf59e7d483b47fbb21037e0010818b56999e3a6",
+  "space_before_workspace": 549597184,
+  "space_before_tmp": 2098143232,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ilean": {
+      "sha256": "1d2db81206830f31dd21388ee203a52499ec83395d6bbd53e9d83aa5354755b2",
+      "bytes": 25459
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ir": {
+      "sha256": "5bdca61b01212b29031a9ef4f0a9403b40d85aba101124955c2eece7692b0548",
+      "bytes": 1840
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ir.sig": {
+      "sha256": "39f9cab3480066c486bd838553669e6dc8a672dc5bd192623b4db0589b9f00c8",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean": {
+      "sha256": "8d551540b50a91cdc6b318e38b9cc7bf38553bd111fbbe2f4ed699ac8baca1f5",
+      "bytes": 36904
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean.private": {
+      "sha256": "b686c5a9bf34f7b4578dac828c6e08da95cc825459d397783d49b8d4f549a2fc",
+      "bytes": 303872
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean.server": {
+      "sha256": "f48da0590c80a958689c783fa74eb37895b6a179f2c179f3bcefed2736844787",
+      "bytes": 2768
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.c": {
+      "sha256": "0945ea258f5ea97e486ff51dc68f1ac6fa1dae00659065bba2b2e0f3fd8c5353",
+      "bytes": 3671
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.setup.json": {
+      "sha256": "8168df0ee486dee68ed50771b853f9bf26dd60938a698b5e91ea0ea7a0cc69f6",
+      "bytes": 570
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.Function.LpSpace.InfiniteSum:leanArts"
+  ],
+  "global_files_before": 63466,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 4.077929482999025,
+  "source_sha256_after": "0582d8e79c33b3f292404e288bf59e7d483b47fbb21037e0010818b56999e3a6",
+  "global_files_after": 63474,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ilean": {
+      "sha256": "1d2db81206830f31dd21388ee203a52499ec83395d6bbd53e9d83aa5354755b2",
+      "bytes": 25459
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ilean.hash": {
+      "sha256": "f6803f3989879305ddcad67ca7485f2b2953f27ac5b010856d704ff338ab4e4b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ir": {
+      "sha256": "5bdca61b01212b29031a9ef4f0a9403b40d85aba101124955c2eece7692b0548",
+      "bytes": 1840
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ir.hash": {
+      "sha256": "77ee47aa5eec27e39749dc01f69f01a6ebfd4864ba76cd2564cf8dd1f1d266cd",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ir.sig": {
+      "sha256": "39f9cab3480066c486bd838553669e6dc8a672dc5bd192623b4db0589b9f00c8",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ir.sig.hash": {
+      "sha256": "0e1dda3f8e018f1e05b7bbe159726bbf8b4c8a0396e5fcb07aac2477452152a8",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean": {
+      "sha256": "8d551540b50a91cdc6b318e38b9cc7bf38553bd111fbbe2f4ed699ac8baca1f5",
+      "bytes": 36904
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean.hash": {
+      "sha256": "4b1cf3b68f19b740c8c2b7d6e8cc1e811e3a6e79c1605997fb8408673b74d66c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean.private": {
+      "sha256": "b686c5a9bf34f7b4578dac828c6e08da95cc825459d397783d49b8d4f549a2fc",
+      "bytes": 303872
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean.private.hash": {
+      "sha256": "81e91df13169e2f2755107da70847011deb21e01f0a4457caa99c7b8820f40bb",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean.server": {
+      "sha256": "f48da0590c80a958689c783fa74eb37895b6a179f2c179f3bcefed2736844787",
+      "bytes": 2768
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean.server.hash": {
+      "sha256": "b90c342349ff4d67689d13a08c64f0dbda9cc52e701695ce49c57d45ed564eb2",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.trace": {
+      "sha256": "de407f4488a4246f05fecf63ea037f76bebefdba72853bcdb9f4e360091954db",
+      "bytes": 3905
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.c": {
+      "sha256": "0945ea258f5ea97e486ff51dc68f1ac6fa1dae00659065bba2b2e0f3fd8c5353",
+      "bytes": 3671
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.c.hash": {
+      "sha256": "0a5da8f20e3fa77165b196a778e90d3b68f1cda5ece324ffe4c9486a2d84b469",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.setup.json": {
+      "sha256": "d416fb1f0d2d802340bbc3b3bbbe215318c16c4fb0d072a8aa68c996de7323b7",
+      "bytes": 1411591
+    }
+  },
+  "raw_log_sha256": "412577f77c718a25c75535c8602ebcbe1b58dca328c15e0ed90483162c75564f",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.c": {
+      "before_stat": [
+        860466,
+        3671,
+        1796508020972074839,
+        33188
+      ],
+      "after_stat": [
+        862393,
+        3671,
+        1796509581169090146,
+        33188
+      ],
+      "sha256_after": "0945ea258f5ea97e486ff51dc68f1ac6fa1dae00659065bba2b2e0f3fd8c5353",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862400,
+        16,
+        1796509581240465178,
+        33188
+      ],
+      "sha256_after": "0a5da8f20e3fa77165b196a778e90d3b68f1cda5ece324ffe4c9486a2d84b469",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.setup.json": {
+      "before_stat": [
+        860458,
+        570,
+        1796508018052558554,
+        33188
+      ],
+      "after_stat": [
+        860458,
+        1411591,
+        1796509579117909000,
+        33188
+      ],
+      "sha256_after": "d416fb1f0d2d802340bbc3b3bbbe215318c16c4fb0d072a8aa68c996de7323b7",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ilean": {
+      "before_stat": [
+        860465,
+        25459,
+        1796508020970318448,
+        33188
+      ],
+      "after_stat": [
+        862392,
+        25459,
+        1796509581168885683,
+        33188
+      ],
+      "sha256_after": "1d2db81206830f31dd21388ee203a52499ec83395d6bbd53e9d83aa5354755b2",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862397,
+        16,
+        1796509581240361495,
+        33188
+      ],
+      "sha256_after": "f6803f3989879305ddcad67ca7485f2b2953f27ac5b010856d704ff338ab4e4b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ir": {
+      "before_stat": [
+        860464,
+        1840,
+        1796508020915569314,
+        33188
+      ],
+      "after_stat": [
+        862391,
+        1840,
+        1796509581124089191,
+        33188
+      ],
+      "sha256_after": "5bdca61b01212b29031a9ef4f0a9403b40d85aba101124955c2eece7692b0548",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862399,
+        16,
+        1796509581240433782,
+        33188
+      ],
+      "sha256_after": "77ee47aa5eec27e39749dc01f69f01a6ebfd4864ba76cd2564cf8dd1f1d266cd",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ir.sig": {
+      "before_stat": [
+        860463,
+        176,
+        1796508020915532800,
+        33188
+      ],
+      "after_stat": [
+        862390,
+        176,
+        1796509581124048731,
+        33188
+      ],
+      "sha256_after": "39f9cab3480066c486bd838553669e6dc8a672dc5bd192623b4db0589b9f00c8",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862398,
+        16,
+        1796509581240385510,
+        33188
+      ],
+      "sha256_after": "0e1dda3f8e018f1e05b7bbe159726bbf8b4c8a0396e5fcb07aac2477452152a8",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean": {
+      "before_stat": [
+        860460,
+        36904,
+        1796508020907953084,
+        33188
+      ],
+      "after_stat": [
+        862387,
+        36904,
+        1796509581119470959,
+        33188
+      ],
+      "sha256_after": "8d551540b50a91cdc6b318e38b9cc7bf38553bd111fbbe2f4ed699ac8baca1f5",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862394,
+        16,
+        1796509581239971457,
+        33188
+      ],
+      "sha256_after": "4b1cf3b68f19b740c8c2b7d6e8cc1e811e3a6e79c1605997fb8408673b74d66c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean.private": {
+      "before_stat": [
+        860462,
+        303872,
+        1796508020914295227,
+        33188
+      ],
+      "after_stat": [
+        862389,
+        303872,
+        1796509581120804843,
+        33188
+      ],
+      "sha256_after": "b686c5a9bf34f7b4578dac828c6e08da95cc825459d397783d49b8d4f549a2fc",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862396,
+        16,
+        1796509581240232193,
+        33188
+      ],
+      "sha256_after": "81e91df13169e2f2755107da70847011deb21e01f0a4457caa99c7b8820f40bb",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean.server": {
+      "before_stat": [
+        860461,
+        2768,
+        1796508020911065824,
+        33188
+      ],
+      "after_stat": [
+        862388,
+        2768,
+        1796509581119806876,
+        33188
+      ],
+      "sha256_after": "f48da0590c80a958689c783fa74eb37895b6a179f2c179f3bcefed2736844787",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862395,
+        16,
+        1796509581240018426,
+        33188
+      ],
+      "sha256_after": "b90c342349ff4d67689d13a08c64f0dbda9cc52e701695ce49c57d45ed564eb2",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.trace": {
+      "before_stat": null,
+      "after_stat": [
+        862401,
+        3905,
+        1796509581240737792,
+        33188
+      ],
+      "sha256_after": "de407f4488a4246f05fecf63ea037f76bebefdba72853bcdb9f4e360091954db",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/LpSpace/InfiniteSum.trace",
+    "sha256": "de407f4488a4246f05fecf63ea037f76bebefdba72853bcdb9f4e360091954db",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "cbfabadc1d6f0fac.ir.sig",
+      "r": "d15059e7a34d2085.ir",
+      "o": [
+        "d8ff38ccb6974495.olean",
+        "ec894ac6772f4bf4.olean.server",
+        "eecebe14fc26c595.olean.private"
+      ],
+      "m": true,
+      "i": "f5a5db185bc1b5ff.ilean",
+      "c": "7d717b60b4ff3765.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 547753984,
+  "space_after_tmp": 2098143232,
+  "lock_elapsed_seconds": 4.637628347991267,
+  "finished_utc": "2026-12-05T22:26:21.700984+00:00"
+}

@@ -1,0 +1,2 @@
+'GlobalEmbedding.Paper.free_finite_product_isManifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.free_finite_product_model_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

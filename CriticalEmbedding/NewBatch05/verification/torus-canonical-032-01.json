@@ -1,0 +1,388 @@
+{
+  "plan_seq": 32,
+  "module": "Mathlib.MeasureTheory.Measure.Complex",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Complex.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "25fcdd70c94672c868af6e135371ba3745e4c2a9cf536944d4750562abff1921",
+  "queued_utc": "2026-12-05T22:27:00.477606+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:27:00.477638+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "25fcdd70c94672c868af6e135371ba3745e4c2a9cf536944d4750562abff1921",
+  "space_before_workspace": 531017728,
+  "space_before_tmp": 2097860608,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ilean": {
+      "sha256": "0a61d057707f024afadd4d59441ad5376bbdac136c3daa510e757899f4a24c42",
+      "bytes": 12831
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ir": {
+      "sha256": "8f817a0b3fb2314b8bf4c2569e1c819446c3790b25546aaf69cfea7be1148041",
+      "bytes": 3560
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ir.sig": {
+      "sha256": "d3194cf979de80916cd19ae1d63b2e35a065144a4c5331460b15ecc18a933fbd",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean": {
+      "sha256": "874025ee2ec99e55227934977d991ba3d0b4ac13ee0d5fb4bf529c5a2e8da73f",
+      "bytes": 107768
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.private": {
+      "sha256": "174fc534b503550d655d9ac25feed78b718737d587e7e1ddff41de151933bdb5",
+      "bytes": 68008
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.server": {
+      "sha256": "2622ed98adb2473b520f0fe1c5a5b503974b05400d06ef045356d2829a1ea745",
+      "bytes": 6328
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/Complex.c": {
+      "sha256": "4222ebf4f9c4cbe7967d20356141c34448067b889530eb6c27e85ae0d911866b",
+      "bytes": 5175
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/Complex.setup.json": {
+      "sha256": "10debfde78b60c663a256e43283793f9e8cc745c36d8c4adebd8c0fd3bcb9e1f",
+      "bytes": 557
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.Measure.Complex:leanArts"
+  ],
+  "global_files_before": 63538,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 4.203280800997163,
+  "source_sha256_after": "25fcdd70c94672c868af6e135371ba3745e4c2a9cf536944d4750562abff1921",
+  "global_files_after": 63546,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ilean": {
+      "sha256": "0a61d057707f024afadd4d59441ad5376bbdac136c3daa510e757899f4a24c42",
+      "bytes": 12831
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ilean.hash": {
+      "sha256": "8080ce5ce37587e381b43d0e4c4cc49e27d06a785a036508adffddc63bb158ea",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ir": {
+      "sha256": "8f817a0b3fb2314b8bf4c2569e1c819446c3790b25546aaf69cfea7be1148041",
+      "bytes": 3560
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ir.hash": {
+      "sha256": "bcf6b4fe1d9738abdb3287f2c7f423f6c59033645c151898dc245faed4fe1ac0",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ir.sig": {
+      "sha256": "d3194cf979de80916cd19ae1d63b2e35a065144a4c5331460b15ecc18a933fbd",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ir.sig.hash": {
+      "sha256": "3a1dde3f242e47b2569bcb4a03bf5d1b862221a08e105a02022f052556bd6235",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean": {
+      "sha256": "874025ee2ec99e55227934977d991ba3d0b4ac13ee0d5fb4bf529c5a2e8da73f",
+      "bytes": 107768
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.hash": {
+      "sha256": "2918d6c5646067956aa73b4031ab3b165520876da14a89a3dc3b9fa78643a7d1",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.private": {
+      "sha256": "174fc534b503550d655d9ac25feed78b718737d587e7e1ddff41de151933bdb5",
+      "bytes": 68008
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.private.hash": {
+      "sha256": "5a0cb1f945a0bd2ba54972d2c289d13048a711b58b5c604a56d65b598f943493",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.server": {
+      "sha256": "2622ed98adb2473b520f0fe1c5a5b503974b05400d06ef045356d2829a1ea745",
+      "bytes": 6328
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.server.hash": {
+      "sha256": "3d02dc42f8542abb9f522809a17819349b44a91d9dd0e66a7c65668d6f3ad09d",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.trace": {
+      "sha256": "863e7b79d365eb612859772f03e0c9bfe036b7d9c0e5a9adfbf011b4fb6a8478",
+      "bytes": 3762
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/Complex.c": {
+      "sha256": "4222ebf4f9c4cbe7967d20356141c34448067b889530eb6c27e85ae0d911866b",
+      "bytes": 5175
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/Complex.c.hash": {
+      "sha256": "03d759d6f1576c47c4dcfade448a66c2bf4f4ace4bfca784e2238281f53aa3de",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/Complex.setup.json": {
+      "sha256": "3e3662bc42e3a0b207612efb12334822d960770ed446dc4504e6a1d16f5b807a",
+      "bytes": 1074700
+    }
+  },
+  "raw_log_sha256": "b13be07873549cab322ad0635cbc3d2cc45a4a60dd751fae490cb6e86d281e33",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/Complex.c": {
+      "before_stat": [
+        861572,
+        5175,
+        1796508115910321288,
+        33188
+      ],
+      "after_stat": [
+        862546,
+        5175,
+        1796509624719459869,
+        33188
+      ],
+      "sha256_after": "4222ebf4f9c4cbe7967d20356141c34448067b889530eb6c27e85ae0d911866b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/Complex.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862553,
+        16,
+        1796509624783285429,
+        33188
+      ],
+      "sha256_after": "03d759d6f1576c47c4dcfade448a66c2bf4f4ace4bfca784e2238281f53aa3de",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Measure/Complex.setup.json": {
+      "before_stat": [
+        861513,
+        557,
+        1796508113632539581,
+        33188
+      ],
+      "after_stat": [
+        861513,
+        1074700,
+        1796509622200825101,
+        33188
+      ],
+      "sha256_after": "3e3662bc42e3a0b207612efb12334822d960770ed446dc4504e6a1d16f5b807a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ilean": {
+      "before_stat": [
+        861571,
+        12831,
+        1796508115909967564,
+        33188
+      ],
+      "after_stat": [
+        862545,
+        12831,
+        1796509624716826398,
+        33188
+      ],
+      "sha256_after": "0a61d057707f024afadd4d59441ad5376bbdac136c3daa510e757899f4a24c42",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862550,
+        16,
+        1796509624783203738,
+        33188
+      ],
+      "sha256_after": "8080ce5ce37587e381b43d0e4c4cc49e27d06a785a036508adffddc63bb158ea",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ir": {
+      "before_stat": [
+        861560,
+        3560,
+        1796508115896365469,
+        33188
+      ],
+      "after_stat": [
+        862544,
+        3560,
+        1796509624693650315,
+        33188
+      ],
+      "sha256_after": "8f817a0b3fb2314b8bf4c2569e1c819446c3790b25546aaf69cfea7be1148041",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862552,
+        16,
+        1796509624783257938,
+        33188
+      ],
+      "sha256_after": "bcf6b4fe1d9738abdb3287f2c7f423f6c59033645c151898dc245faed4fe1ac0",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ir.sig": {
+      "before_stat": [
+        861534,
+        176,
+        1796508115896315786,
+        33188
+      ],
+      "after_stat": [
+        862543,
+        176,
+        1796509624693366725,
+        33188
+      ],
+      "sha256_after": "d3194cf979de80916cd19ae1d63b2e35a065144a4c5331460b15ecc18a933fbd",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862551,
+        16,
+        1796509624783230387,
+        33188
+      ],
+      "sha256_after": "3a1dde3f242e47b2569bcb4a03bf5d1b862221a08e105a02022f052556bd6235",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean": {
+      "before_stat": [
+        861524,
+        107768,
+        1796508115893680491,
+        33188
+      ],
+      "after_stat": [
+        862540,
+        107768,
+        1796509624690120406,
+        33188
+      ],
+      "sha256_after": "874025ee2ec99e55227934977d991ba3d0b4ac13ee0d5fb4bf529c5a2e8da73f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862547,
+        16,
+        1796509624782920148,
+        33188
+      ],
+      "sha256_after": "2918d6c5646067956aa73b4031ab3b165520876da14a89a3dc3b9fa78643a7d1",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.private": {
+      "before_stat": [
+        861530,
+        68008,
+        1796508115895773612,
+        33188
+      ],
+      "after_stat": [
+        862542,
+        68008,
+        1796509624692663944,
+        33188
+      ],
+      "sha256_after": "174fc534b503550d655d9ac25feed78b718737d587e7e1ddff41de151933bdb5",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862549,
+        16,
+        1796509624783160494,
+        33188
+      ],
+      "sha256_after": "5a0cb1f945a0bd2ba54972d2c289d13048a711b58b5c604a56d65b598f943493",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.server": {
+      "before_stat": [
+        861527,
+        6328,
+        1796508115894112931,
+        33188
+      ],
+      "after_stat": [
+        862541,
+        6328,
+        1796509624691244601,
+        33188
+      ],
+      "sha256_after": "2622ed98adb2473b520f0fe1c5a5b503974b05400d06ef045356d2829a1ea745",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862548,
+        16,
+        1796509624782972505,
+        33188
+      ],
+      "sha256_after": "3d02dc42f8542abb9f522809a17819349b44a91d9dd0e66a7c65668d6f3ad09d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.trace": {
+      "before_stat": null,
+      "after_stat": [
+        862554,
+        3762,
+        1796509624783628928,
+        33188
+      ],
+      "sha256_after": "863e7b79d365eb612859772f03e0c9bfe036b7d9c0e5a9adfbf011b4fb6a8478",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Measure/Complex.trace",
+    "sha256": "863e7b79d365eb612859772f03e0c9bfe036b7d9c0e5a9adfbf011b4fb6a8478",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "216840cbbaa7d6a0.ir.sig",
+      "r": "72231d1615a79181.ir",
+      "o": [
+        "5884b6fb7be9fd7a.olean",
+        "5345261a209f49f0.olean.server",
+        "a876b0ca9751858c.olean.private"
+      ],
+      "m": true,
+      "i": "c80f468001a864b0.ilean",
+      "c": "4f88f2b1c92f872c.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 526430208,
+  "space_after_tmp": 2097860608,
+  "lock_elapsed_seconds": 4.766415406993474,
+  "finished_utc": "2026-12-05T22:27:05.244056+00:00"
+}

@@ -1,0 +1,71 @@
+{
+  "module": "Mathlib.Analysis.Normed.Module.Ball.Action",
+  "started_utc": "2026-12-05T21:23:37.355591+00:00",
+  "source_path": "Mathlib/Analysis/Normed/Module/Ball/Action.lean",
+  "source_sha256": "3e230ef304075fd05e1014b38aed3419bea4c6572307ca58eed33cc323351fed",
+  "source_matches_pin": true,
+  "mathlib_git_head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "before": {},
+  "lean_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "runtime": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/Analysis/Normed/Module/Ball/Action.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Analysis/Normed/Module/Ball/Action.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Analysis/Normed/Module/Ball/Action.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Analysis/Normed/Module/Ball/Action.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Analysis/Normed/Module/Ball/Action.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 4.638079517993901,
+  "raw_log": "mathlib-angle-dependencies-module-05-01.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "setup": {
+    "plugins": [],
+    "package": "mathlib",
+    "options": {
+      "weak.linter.unreachableTactic": false,
+      "weak.linter.unnecessarySeqFocus": false,
+      "weak.linter.style.longFile": 1500,
+      "weak.linter.style.header": true,
+      "weak.linter.mathlibStandardSet": true,
+      "weak.linter.checkInitImports": true,
+      "weak.linter.allScriptsDocumented": true,
+      "pp.unicode.fun": true,
+      "maxSynthPendingDepth": 3,
+      "autoImplicit": false
+    },
+    "isModule": true,
+    "dynlibs": [],
+    "name": "Mathlib.Analysis.Normed.Module.Ball.Action",
+    "importArts": {}
+  },
+  "source_after": "3e230ef304075fd05e1014b38aed3419bea4c6572307ca58eed33cc323351fed",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.olean": "d8d248e6a750b765f9cd47ed465fee9e4b0b8e73d3b12ba64a45861e04e2b8d6",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.olean.private": "7da68d4e7d1af7e0b04e2631dae20f640dcadf994d0e2062d5c19cc38ad21ed9",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.olean.server": "080e209f60e1f680997218301a6287088686eabf689c7f2b854ef253ba4f8f59",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.ir": "45a5aafcf3febc0f8ea54e12a6c3b98a272e295e63c2de6137282396f8e1e995",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.ir.sig": "8758784eb3643714ea7750c65a768c08159b376a39cc695a85b552723787234c",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Ball/Action.ilean": "ba471fdd32d5bae7c465c8bd0420b15442355bb66f24b62ee733c99cce8b588f",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Normed/Module/Ball/Action.c": "22aae9275067bb007384b221d7829b8bab1578b8d296ecb8d32096d24f285eb3",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/Normed/Module/Ball/Action.setup.json": "37d102aac4369cb86c55cc13f0b4ead4a30fe9fb34d9ae4909b427b4bd5362b6"
+  },
+  "staged": {
+    "Action.c": "22aae9275067bb007384b221d7829b8bab1578b8d296ecb8d32096d24f285eb3",
+    "Action.ilean": "ba471fdd32d5bae7c465c8bd0420b15442355bb66f24b62ee733c99cce8b588f",
+    "Action.ir": "45a5aafcf3febc0f8ea54e12a6c3b98a272e295e63c2de6137282396f8e1e995",
+    "Action.ir.sig": "8758784eb3643714ea7750c65a768c08159b376a39cc695a85b552723787234c",
+    "Action.olean": "d8d248e6a750b765f9cd47ed465fee9e4b0b8e73d3b12ba64a45861e04e2b8d6",
+    "Action.olean.private": "7da68d4e7d1af7e0b04e2631dae20f640dcadf994d0e2062d5c19cc38ad21ed9",
+    "Action.olean.server": "080e209f60e1f680997218301a6287088686eabf689c7f2b854ef253ba4f8f59",
+    "Action.setup.json": "37d102aac4369cb86c55cc13f0b4ead4a30fe9fb34d9ae4909b427b4bd5362b6"
+  },
+  "finished_utc": "2026-12-05T21:23:41.995796+00:00"
+}

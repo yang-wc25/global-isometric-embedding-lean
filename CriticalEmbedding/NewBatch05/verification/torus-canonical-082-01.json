@@ -1,0 +1,388 @@
+{
+  "plan_seq": 82,
+  "module": "Mathlib.Analysis.RCLike.BoundedContinuous",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/RCLike/BoundedContinuous.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "ecddf3bab76306f2c8e1e2c53d7a18f5941666a7c49917c9366e8eba5c8b6b91",
+  "queued_utc": "2026-12-05T22:35:48.883742+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:35:48.883773+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "ecddf3bab76306f2c8e1e2c53d7a18f5941666a7c49917c9366e8eba5c8b6b91",
+  "space_before_workspace": 394694656,
+  "space_before_tmp": 2081599488,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ilean": {
+      "sha256": "16d51e8bde1225ebac7b20df14f6ba96ae16e6f6b00cdeccb3e8398689436af1",
+      "bytes": 8307
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ir": {
+      "sha256": "ff0fd10276ad4e26f04932ac8382e141a186a79602d1990e2db08960aee9cb32",
+      "bytes": 2448
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ir.sig": {
+      "sha256": "10ff282674bbe218450f8ff1e9e6f3fbd53ffd3688780f75f578d8ae8d85191c",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean": {
+      "sha256": "1f2ecb0e33805956561e531d6f16473158723f9a69c0d722df44c723c3ffed22",
+      "bytes": 122600
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean.private": {
+      "sha256": "5716624caf348a07696f480e745afeb1bbbe9d5b46efff178f9197d3adea5f0f",
+      "bytes": 367232
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean.server": {
+      "sha256": "70591a0dcb9c8ebfd585aa039124cff5ecc11b4c0b46dcf90bacec224f3f1f65",
+      "bytes": 1528
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/RCLike/BoundedContinuous.c": {
+      "sha256": "46ea6630547dc08c19f72976087b7510b1a6f8ea5f144cf4243f34be8206efc0",
+      "bytes": 4553
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/RCLike/BoundedContinuous.setup.json": {
+      "sha256": "cbd24ffb7607a37889ce65834233b2beba70124c71763358b71f5b355d88c742",
+      "bytes": 561
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Analysis.RCLike.BoundedContinuous:leanArts"
+  ],
+  "global_files_before": 63952,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 3.9959905829891795,
+  "source_sha256_after": "ecddf3bab76306f2c8e1e2c53d7a18f5941666a7c49917c9366e8eba5c8b6b91",
+  "global_files_after": 63960,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ilean": {
+      "sha256": "16d51e8bde1225ebac7b20df14f6ba96ae16e6f6b00cdeccb3e8398689436af1",
+      "bytes": 8307
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ilean.hash": {
+      "sha256": "89e559fa97de6ad0b80f55525bb3e92e781cccac65e2b425582900c38c84263c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ir": {
+      "sha256": "ff0fd10276ad4e26f04932ac8382e141a186a79602d1990e2db08960aee9cb32",
+      "bytes": 2448
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ir.hash": {
+      "sha256": "a2d44c8a3a6ee0ea096b6ea054d7972a39110ef7143a96151b66a634c31b9217",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ir.sig": {
+      "sha256": "10ff282674bbe218450f8ff1e9e6f3fbd53ffd3688780f75f578d8ae8d85191c",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ir.sig.hash": {
+      "sha256": "41bc91654393345053e04251c7712cbc0a12d30f7f96b745b91510cc56b862e1",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean": {
+      "sha256": "1f2ecb0e33805956561e531d6f16473158723f9a69c0d722df44c723c3ffed22",
+      "bytes": 122600
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean.hash": {
+      "sha256": "39dd2fd8918d9dcc9b03887474d265db74e6716df21081603d6331a883e07ea1",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean.private": {
+      "sha256": "5716624caf348a07696f480e745afeb1bbbe9d5b46efff178f9197d3adea5f0f",
+      "bytes": 367232
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean.private.hash": {
+      "sha256": "585231c1a5beebed836fd746fafed7263e6e9143bbd79431d738500b7ff85ba6",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean.server": {
+      "sha256": "70591a0dcb9c8ebfd585aa039124cff5ecc11b4c0b46dcf90bacec224f3f1f65",
+      "bytes": 1528
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean.server.hash": {
+      "sha256": "314f9f3826677f1795f8331cde022e9cfd08d14ec88a5780f54ff46c70e1b7ec",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.trace": {
+      "sha256": "43a2b0959bedf22dec4aed317d1ed5372ff4608bd2686732770788aa48e5fa1b",
+      "bytes": 4179
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/RCLike/BoundedContinuous.c": {
+      "sha256": "46ea6630547dc08c19f72976087b7510b1a6f8ea5f144cf4243f34be8206efc0",
+      "bytes": 4553
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/RCLike/BoundedContinuous.c.hash": {
+      "sha256": "87da6d52599d8bd552b2ac79d70cc4e933dca9f96e1a252a3756a1a2c82ec55b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/RCLike/BoundedContinuous.setup.json": {
+      "sha256": "0d25d41a0f05d1ea9f7311a32d9e4396cbcd17b463167fe88043b83700c1f0fc",
+      "bytes": 1075309
+    }
+  },
+  "raw_log_sha256": "092ac0a52d56f2c1fb81508cb7fac39f60e37dd1d8afafb42ca972be16b03b43",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/RCLike/BoundedContinuous.c": {
+      "before_stat": [
+        1080410,
+        4553,
+        1796508735032764298,
+        33188
+      ],
+      "after_stat": [
+        596234,
+        4553,
+        1796510152887996328,
+        33188
+      ],
+      "sha256_after": "46ea6630547dc08c19f72976087b7510b1a6f8ea5f144cf4243f34be8206efc0",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/RCLike/BoundedContinuous.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        596241,
+        16,
+        1796510152949940309,
+        33188
+      ],
+      "sha256_after": "87da6d52599d8bd552b2ac79d70cc4e933dca9f96e1a252a3756a1a2c82ec55b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/RCLike/BoundedContinuous.setup.json": {
+      "before_stat": [
+        1080403,
+        561,
+        1796508732540973959,
+        33188
+      ],
+      "after_stat": [
+        1080403,
+        1075309,
+        1796510150700947236,
+        33188
+      ],
+      "sha256_after": "0d25d41a0f05d1ea9f7311a32d9e4396cbcd17b463167fe88043b83700c1f0fc",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ilean": {
+      "before_stat": [
+        1080409,
+        8307,
+        1796508735032529651,
+        33188
+      ],
+      "after_stat": [
+        596233,
+        8307,
+        1796510152887781710,
+        33188
+      ],
+      "sha256_after": "16d51e8bde1225ebac7b20df14f6ba96ae16e6f6b00cdeccb3e8398689436af1",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        596238,
+        16,
+        1796510152949843656,
+        33188
+      ],
+      "sha256_after": "89e559fa97de6ad0b80f55525bb3e92e781cccac65e2b425582900c38c84263c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ir": {
+      "before_stat": [
+        1080408,
+        2448,
+        1796508735021669543,
+        33188
+      ],
+      "after_stat": [
+        596232,
+        2448,
+        1796510152879844889,
+        33188
+      ],
+      "sha256_after": "ff0fd10276ad4e26f04932ac8382e141a186a79602d1990e2db08960aee9cb32",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        596240,
+        16,
+        1796510152949902203,
+        33188
+      ],
+      "sha256_after": "a2d44c8a3a6ee0ea096b6ea054d7972a39110ef7143a96151b66a634c31b9217",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ir.sig": {
+      "before_stat": [
+        1080407,
+        176,
+        1796508735021632608,
+        33188
+      ],
+      "after_stat": [
+        596231,
+        176,
+        1796510152879810057,
+        33188
+      ],
+      "sha256_after": "10ff282674bbe218450f8ff1e9e6f3fbd53ffd3688780f75f578d8ae8d85191c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        596239,
+        16,
+        1796510152949871347,
+        33188
+      ],
+      "sha256_after": "41bc91654393345053e04251c7712cbc0a12d30f7f96b745b91510cc56b862e1",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean": {
+      "before_stat": [
+        1080404,
+        122600,
+        1796508735012359667,
+        33188
+      ],
+      "after_stat": [
+        596228,
+        122600,
+        1796510152874043970,
+        33188
+      ],
+      "sha256_after": "1f2ecb0e33805956561e531d6f16473158723f9a69c0d722df44c723c3ffed22",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        596235,
+        16,
+        1796510152949449332,
+        33188
+      ],
+      "sha256_after": "39dd2fd8918d9dcc9b03887474d265db74e6716df21081603d6331a883e07ea1",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean.private": {
+      "before_stat": [
+        1080406,
+        367232,
+        1796508735016359669,
+        33188
+      ],
+      "after_stat": [
+        596230,
+        367232,
+        1796510152878467269,
+        33188
+      ],
+      "sha256_after": "5716624caf348a07696f480e745afeb1bbbe9d5b46efff178f9197d3adea5f0f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        596237,
+        16,
+        1796510152949801183,
+        33188
+      ],
+      "sha256_after": "585231c1a5beebed836fd746fafed7263e6e9143bbd79431d738500b7ff85ba6",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean.server": {
+      "before_stat": [
+        1080405,
+        1528,
+        1796508735015311584,
+        33188
+      ],
+      "after_stat": [
+        596229,
+        1528,
+        1796510152874355431,
+        33188
+      ],
+      "sha256_after": "70591a0dcb9c8ebfd585aa039124cff5ecc11b4c0b46dcf90bacec224f3f1f65",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        596236,
+        16,
+        1796510152949498785,
+        33188
+      ],
+      "sha256_after": "314f9f3826677f1795f8331cde022e9cfd08d14ec88a5780f54ff46c70e1b7ec",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.trace": {
+      "before_stat": null,
+      "after_stat": [
+        596242,
+        4179,
+        1796510152950195066,
+        33188
+      ],
+      "sha256_after": "43a2b0959bedf22dec4aed317d1ed5372ff4608bd2686732770788aa48e5fa1b",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/RCLike/BoundedContinuous.trace",
+    "sha256": "43a2b0959bedf22dec4aed317d1ed5372ff4608bd2686732770788aa48e5fa1b",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "fafd22b30b8156c3.ir.sig",
+      "r": "087bab0ae5f9f29a.ir",
+      "o": [
+        "67f42a6be06b7c3d.olean",
+        "3ac757c66a22955c.olean.server",
+        "16634d0009ee8a77.olean.private"
+      ],
+      "m": true,
+      "i": "4d3bf3f066cab88a.ilean",
+      "c": "98e3f34460498760.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 393056256,
+  "space_after_tmp": 2081599488,
+  "lock_elapsed_seconds": 4.582797773007769,
+  "finished_utc": "2026-12-05T22:35:53.466573+00:00"
+}

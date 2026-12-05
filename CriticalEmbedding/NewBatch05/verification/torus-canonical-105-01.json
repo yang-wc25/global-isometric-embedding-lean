@@ -1,0 +1,388 @@
+{
+  "plan_seq": 105,
+  "module": "CriticalEmbedding.Coefficients.Continuation.FullSparkDensity",
+  "package": "CriticalEmbedding",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.lean",
+  "source_pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "source_sha256_pinned": "bbe6f1e07f9dff32f910a278bf1855a1e2afab171274d98ea3bbc7cd34790f08",
+  "queued_utc": "2026-12-05T22:38:06.829601+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:38:06.829658+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "bbe6f1e07f9dff32f910a278bf1855a1e2afab171274d98ea3bbc7cd34790f08",
+  "space_before_workspace": 527335424,
+  "space_before_tmp": 2061856768,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ilean": {
+      "sha256": "fd482c242b56e19e0e6018de79cf6f1f1b96e696117218e6add3ff49eb9a0283",
+      "bytes": 16084
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir": {
+      "sha256": "6f473645572c7be40298c87a1dd3d7cd635d5029d43260a4d749c3a30b50cf03",
+      "bytes": 2456
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir.sig": {
+      "sha256": "1befb3feb599759c687b47bc9e0b772d8ea1c5d01d57eb8897391c7a84df7b44",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean": {
+      "sha256": "d86ec5436dfcac41b4bb84d2805f3bbab74775cced0f1a9aa77dca4162704ed1",
+      "bytes": 13560
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.private": {
+      "sha256": "f8d0521954cf9ad6687e328679a26071720b67ffb54d42c76e43613bf9eb6988",
+      "bytes": 99504
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.server": {
+      "sha256": "78d2eca9a932c76df603edf65e5dce5baad55ade0de8cc5755f46c5e6a5b02e0",
+      "bytes": 2304
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.c": {
+      "sha256": "b5c6bd327f4d51821e54553c12fe7636b9807da8bb53c5eb0d3eeaf947735855",
+      "bytes": 5208
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.setup.json": {
+      "sha256": "c096ac0e8185240f8db64540008fc967baa86360c586efcaf5b343199bd87856",
+      "bytes": 202
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+CriticalEmbedding.Coefficients.Continuation.FullSparkDensity:leanArts"
+  ],
+  "global_files_before": 64136,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 3.5372564990102546,
+  "source_sha256_after": "bbe6f1e07f9dff32f910a278bf1855a1e2afab171274d98ea3bbc7cd34790f08",
+  "global_files_after": 64144,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ilean": {
+      "sha256": "fd482c242b56e19e0e6018de79cf6f1f1b96e696117218e6add3ff49eb9a0283",
+      "bytes": 16084
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ilean.hash": {
+      "sha256": "a175a04973a6ac9ac1b9a09b07d2c07c2f0f9af84be5ba96034ddaa685f21ba5",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir": {
+      "sha256": "6f473645572c7be40298c87a1dd3d7cd635d5029d43260a4d749c3a30b50cf03",
+      "bytes": 2456
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir.hash": {
+      "sha256": "5e9d3b9b0c10b8b61883cd02bc7c767b3e7db4518ea343213445269d9b5e772a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir.sig": {
+      "sha256": "1befb3feb599759c687b47bc9e0b772d8ea1c5d01d57eb8897391c7a84df7b44",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir.sig.hash": {
+      "sha256": "35baf06ad457c744efc86ca12a35eddbd9904373599280fe8c72238b2a60efba",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean": {
+      "sha256": "d86ec5436dfcac41b4bb84d2805f3bbab74775cced0f1a9aa77dca4162704ed1",
+      "bytes": 13560
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.hash": {
+      "sha256": "e5c69a72f282c49a18b4e20d63e733adaef3b1aa66eec5fb01a8147a6d72edb5",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.private": {
+      "sha256": "f8d0521954cf9ad6687e328679a26071720b67ffb54d42c76e43613bf9eb6988",
+      "bytes": 99504
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.private.hash": {
+      "sha256": "dfd5848dd23912c4bbbe4e5c541a6f527e8a8db27c118ec3a77fe0c9301a1283",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.server": {
+      "sha256": "78d2eca9a932c76df603edf65e5dce5baad55ade0de8cc5755f46c5e6a5b02e0",
+      "bytes": 2304
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.server.hash": {
+      "sha256": "63922d6b23cc4e07d09bbd92e6deae3527e194f77618453a4c170c0002972d55",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.trace": {
+      "sha256": "21ede75eb6e3ff71581ec91703c774d86fd9701b9297bf4f708da530eae42bdf",
+      "bytes": 4505
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.c": {
+      "sha256": "b5c6bd327f4d51821e54553c12fe7636b9807da8bb53c5eb0d3eeaf947735855",
+      "bytes": 5208
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.c.hash": {
+      "sha256": "411755f76e1c2228e44d8783ebaf6caa23215d251be944975279fe16150bfa1d",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.setup.json": {
+      "sha256": "fe0f54020199f49ea2039bfd44647632ed3ece33a0656adae36d2ff86a886ed2",
+      "bytes": 1110958
+    }
+  },
+  "raw_log_sha256": "973534364101876e2131a2ca45be7265bf318e7a4e7b6243cf4240ddae937edf",
+  "all_changed_build_files": {
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.c": {
+      "before_stat": [
+        20855,
+        5208,
+        1796508831629983697,
+        33188
+      ],
+      "after_stat": [
+        22190,
+        5208,
+        1796510290354376624,
+        33188
+      ],
+      "sha256_after": "b5c6bd327f4d51821e54553c12fe7636b9807da8bb53c5eb0d3eeaf947735855",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22197,
+        16,
+        1796510290440257186,
+        33188
+      ],
+      "sha256_after": "411755f76e1c2228e44d8783ebaf6caa23215d251be944975279fe16150bfa1d",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.setup.json": {
+      "before_stat": [
+        20848,
+        202,
+        1796508829938027649,
+        33188
+      ],
+      "after_stat": [
+        20848,
+        1110958,
+        1796510288623069922,
+        33188
+      ],
+      "sha256_after": "fe0f54020199f49ea2039bfd44647632ed3ece33a0656adae36d2ff86a886ed2",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ilean": {
+      "before_stat": [
+        20854,
+        16084,
+        1796508831629805954,
+        33188
+      ],
+      "after_stat": [
+        22189,
+        16084,
+        1796510290353490001,
+        33188
+      ],
+      "sha256_after": "fd482c242b56e19e0e6018de79cf6f1f1b96e696117218e6add3ff49eb9a0283",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22194,
+        16,
+        1796510290440166993,
+        33188
+      ],
+      "sha256_after": "a175a04973a6ac9ac1b9a09b07d2c07c2f0f9af84be5ba96034ddaa685f21ba5",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir": {
+      "before_stat": [
+        20853,
+        2456,
+        1796508831612284157,
+        33188
+      ],
+      "after_stat": [
+        22188,
+        2456,
+        1796510290313334263,
+        33188
+      ],
+      "sha256_after": "6f473645572c7be40298c87a1dd3d7cd635d5029d43260a4d749c3a30b50cf03",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22196,
+        16,
+        1796510290440228494,
+        33188
+      ],
+      "sha256_after": "5e9d3b9b0c10b8b61883cd02bc7c767b3e7db4518ea343213445269d9b5e772a",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir.sig": {
+      "before_stat": [
+        20852,
+        176,
+        1796508831612261504,
+        33188
+      ],
+      "after_stat": [
+        22187,
+        176,
+        1796510290313294665,
+        33188
+      ],
+      "sha256_after": "1befb3feb599759c687b47bc9e0b772d8ea1c5d01d57eb8897391c7a84df7b44",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22195,
+        16,
+        1796510290440204378,
+        33188
+      ],
+      "sha256_after": "35baf06ad457c744efc86ca12a35eddbd9904373599280fe8c72238b2a60efba",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean": {
+      "before_stat": [
+        20849,
+        13560,
+        1796508831611247572,
+        33188
+      ],
+      "after_stat": [
+        22184,
+        13560,
+        1796510290310384445,
+        33188
+      ],
+      "sha256_after": "d86ec5436dfcac41b4bb84d2805f3bbab74775cced0f1a9aa77dca4162704ed1",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22191,
+        16,
+        1796510290439693011,
+        33188
+      ],
+      "sha256_after": "e5c69a72f282c49a18b4e20d63e733adaef3b1aa66eec5fb01a8147a6d72edb5",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.private": {
+      "before_stat": [
+        20851,
+        99504,
+        1796508831612055509,
+        33188
+      ],
+      "after_stat": [
+        22186,
+        99504,
+        1796510290312499888,
+        33188
+      ],
+      "sha256_after": "f8d0521954cf9ad6687e328679a26071720b67ffb54d42c76e43613bf9eb6988",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22193,
+        16,
+        1796510290439946276,
+        33188
+      ],
+      "sha256_after": "dfd5848dd23912c4bbbe4e5c541a6f527e8a8db27c118ec3a77fe0c9301a1283",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.server": {
+      "before_stat": [
+        20850,
+        2304,
+        1796508831611304256,
+        33188
+      ],
+      "after_stat": [
+        22185,
+        2304,
+        1796510290310645812,
+        33188
+      ],
+      "sha256_after": "78d2eca9a932c76df603edf65e5dce5baad55ade0de8cc5755f46c5e6a5b02e0",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22192,
+        16,
+        1796510290439729625,
+        33188
+      ],
+      "sha256_after": "63922d6b23cc4e07d09bbd92e6deae3527e194f77618453a4c170c0002972d55",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.trace": {
+      "before_stat": null,
+      "after_stat": [
+        22198,
+        4505,
+        1796510290440818047,
+        33188
+      ],
+      "sha256_after": "21ede75eb6e3ff71581ec91703c774d86fd9701b9297bf4f708da530eae42bdf",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/FullSparkDensity.trace",
+    "sha256": "21ede75eb6e3ff71581ec91703c774d86fd9701b9297bf4f708da530eae42bdf",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "61d509105947897f.ir.sig",
+      "r": "cc6d14d08e923508.ir",
+      "o": [
+        "fab07fc882dfa619.olean",
+        "ad11cbdb9e576c30.olean.server",
+        "bf3289010e473330.olean.private"
+      ],
+      "m": true,
+      "i": "200e5b2cba23fd7c.ilean",
+      "c": "4cf9d69ae46e9079.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 527331328,
+  "space_after_tmp": 2060554240,
+  "lock_elapsed_seconds": 4.168368561993702,
+  "finished_utc": "2026-12-05T22:38:10.998029+00:00"
+}

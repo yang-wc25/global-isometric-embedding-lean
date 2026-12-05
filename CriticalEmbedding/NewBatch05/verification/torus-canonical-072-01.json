@@ -1,0 +1,388 @@
+{
+  "plan_seq": 72,
+  "module": "Mathlib.MeasureTheory.Group.IntegralConvolution",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Group/IntegralConvolution.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "046cce7906832f655bfba37ed2f207494c036688551fc60661ebee8246aac27d",
+  "queued_utc": "2026-12-05T22:34:52.521129+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:34:52.521163+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "046cce7906832f655bfba37ed2f207494c036688551fc60661ebee8246aac27d",
+  "space_before_workspace": 414273536,
+  "space_before_tmp": 2082873344,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ilean": {
+      "sha256": "e29bc2f713b95f377df51a5eb345def197087f0786b50e832bec5ffe5f5e299a",
+      "bytes": 4286
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ir": {
+      "sha256": "07d84bb4022589fec49d62bd0ccd2352b01a7ef1fb153a09790659e1e90e5054",
+      "bytes": 1576
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ir.sig": {
+      "sha256": "e50aaa82f615fa41ec15b6d6049473e738384c57f5d98a1abebc17c204fc4d0b",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean": {
+      "sha256": "91eb8269f7f6ef3a5372c2e3aa37ab4825b5127972ff17b9ee47808792098429",
+      "bytes": 27320
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.private": {
+      "sha256": "7c4743a1c4be9f643df5e4d7037db4b64f42154c9c349d1f87d6033a3891b297",
+      "bytes": 33448
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.server": {
+      "sha256": "b6b54999836dd7824d1758134d71450cb0ebdffcc36e7dd2a93606729fc6f01b",
+      "bytes": 2328
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Group/IntegralConvolution.c": {
+      "sha256": "22cf99786ce34ac072c2213d67a3b2bfe2f82d6926ca9e20076850cd35735b2d",
+      "bytes": 3017
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Group/IntegralConvolution.setup.json": {
+      "sha256": "d1ca6e267504df7a7c551700259704f88f503e5d6f9a6d2acb85d5962bb1c8ff",
+      "bytes": 567
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.Group.IntegralConvolution:leanArts"
+  ],
+  "global_files_before": 63872,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 4.409047488996293,
+  "source_sha256_after": "046cce7906832f655bfba37ed2f207494c036688551fc60661ebee8246aac27d",
+  "global_files_after": 63880,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ilean": {
+      "sha256": "e29bc2f713b95f377df51a5eb345def197087f0786b50e832bec5ffe5f5e299a",
+      "bytes": 4286
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ilean.hash": {
+      "sha256": "9b5b6028eb7f13661cc836466e559b3d7f555b90085616d76457d20281b83d37",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ir": {
+      "sha256": "07d84bb4022589fec49d62bd0ccd2352b01a7ef1fb153a09790659e1e90e5054",
+      "bytes": 1576
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ir.hash": {
+      "sha256": "0145e53c7cd23da646d8d9a381fe793457f99b05c584fab62102f1ba62eab52b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ir.sig": {
+      "sha256": "e50aaa82f615fa41ec15b6d6049473e738384c57f5d98a1abebc17c204fc4d0b",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ir.sig.hash": {
+      "sha256": "9d64774c10da83977820416b953713ea1d8966ed65c1c249cd718f20f17cb592",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean": {
+      "sha256": "91eb8269f7f6ef3a5372c2e3aa37ab4825b5127972ff17b9ee47808792098429",
+      "bytes": 27320
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.hash": {
+      "sha256": "862e36671a6df4a014526e60547bf65f31a0e06bbed2f647cf85c68bd0cec50d",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.private": {
+      "sha256": "7c4743a1c4be9f643df5e4d7037db4b64f42154c9c349d1f87d6033a3891b297",
+      "bytes": 33448
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.private.hash": {
+      "sha256": "22b2c21186dc9b1647af8dc1245a25605287ee13151f8c7500180673da615daa",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.server": {
+      "sha256": "b6b54999836dd7824d1758134d71450cb0ebdffcc36e7dd2a93606729fc6f01b",
+      "bytes": 2328
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.server.hash": {
+      "sha256": "0d70b56498c900e9614d91f16f8962cc626c77a5aa2f21108e9a87baacb89651",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.trace": {
+      "sha256": "b389c678edfbc5a6619d6471594ac8bd7946927f092eeb6d4442c51d25e659c4",
+      "bytes": 3645
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Group/IntegralConvolution.c": {
+      "sha256": "22cf99786ce34ac072c2213d67a3b2bfe2f82d6926ca9e20076850cd35735b2d",
+      "bytes": 3017
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Group/IntegralConvolution.c.hash": {
+      "sha256": "c4c55a638ce0a0401a860b1a72c5853aa7bef9635172f9fc5d531824e9b37028",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Group/IntegralConvolution.setup.json": {
+      "sha256": "8be5c08bbcf0071b4697b026cdaed3dcb14b43641934fc69f658784d6f9f0787",
+      "bytes": 1472152
+    }
+  },
+  "raw_log_sha256": "22a7579496affb7db1575feaec10ace3a235bbfc6da2972684ced38293a81c17",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Group/IntegralConvolution.c": {
+      "before_stat": [
+        1080002,
+        3017,
+        1796508604740682087,
+        33188
+      ],
+      "after_stat": [
+        862874,
+        3017,
+        1796510096995998210,
+        33188
+      ],
+      "sha256_after": "22cf99786ce34ac072c2213d67a3b2bfe2f82d6926ca9e20076850cd35735b2d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Group/IntegralConvolution.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862881,
+        16,
+        1796510097070481771,
+        33188
+      ],
+      "sha256_after": "c4c55a638ce0a0401a860b1a72c5853aa7bef9635172f9fc5d531824e9b37028",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Group/IntegralConvolution.setup.json": {
+      "before_stat": [
+        1079995,
+        567,
+        1796508602829795175,
+        33188
+      ],
+      "after_stat": [
+        1079995,
+        1472152,
+        1796510094812536842,
+        33188
+      ],
+      "sha256_after": "8be5c08bbcf0071b4697b026cdaed3dcb14b43641934fc69f658784d6f9f0787",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ilean": {
+      "before_stat": [
+        1080001,
+        4286,
+        1796508604740524504,
+        33188
+      ],
+      "after_stat": [
+        862873,
+        4286,
+        1796510096995818153,
+        33188
+      ],
+      "sha256_after": "e29bc2f713b95f377df51a5eb345def197087f0786b50e832bec5ffe5f5e299a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862878,
+        16,
+        1796510097070347832,
+        33188
+      ],
+      "sha256_after": "9b5b6028eb7f13661cc836466e559b3d7f555b90085616d76457d20281b83d37",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ir": {
+      "before_stat": [
+        1080000,
+        1576,
+        1796508604733494029,
+        33188
+      ],
+      "after_stat": [
+        862872,
+        1576,
+        1796510096988357948,
+        33188
+      ],
+      "sha256_after": "07d84bb4022589fec49d62bd0ccd2352b01a7ef1fb153a09790659e1e90e5054",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862880,
+        16,
+        1796510097070438446,
+        33188
+      ],
+      "sha256_after": "0145e53c7cd23da646d8d9a381fe793457f99b05c584fab62102f1ba62eab52b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ir.sig": {
+      "before_stat": [
+        1079999,
+        176,
+        1796508604733454210,
+        33188
+      ],
+      "after_stat": [
+        862871,
+        176,
+        1796510096988329796,
+        33188
+      ],
+      "sha256_after": "e50aaa82f615fa41ec15b6d6049473e738384c57f5d98a1abebc17c204fc4d0b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862879,
+        16,
+        1796510097070374452,
+        33188
+      ],
+      "sha256_after": "9d64774c10da83977820416b953713ea1d8966ed65c1c249cd718f20f17cb592",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean": {
+      "before_stat": [
+        1079996,
+        27320,
+        1796508604732750798,
+        33188
+      ],
+      "after_stat": [
+        862868,
+        27320,
+        1796510096986878127,
+        33188
+      ],
+      "sha256_after": "91eb8269f7f6ef3a5372c2e3aa37ab4825b5127972ff17b9ee47808792098429",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862875,
+        16,
+        1796510097070171010,
+        33188
+      ],
+      "sha256_after": "862e36671a6df4a014526e60547bf65f31a0e06bbed2f647cf85c68bd0cec50d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.private": {
+      "before_stat": [
+        1079998,
+        33448,
+        1796508604733230609,
+        33188
+      ],
+      "after_stat": [
+        862870,
+        33448,
+        1796510096988069741,
+        33188
+      ],
+      "sha256_after": "7c4743a1c4be9f643df5e4d7037db4b64f42154c9c349d1f87d6033a3891b297",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862877,
+        16,
+        1796510097070316506,
+        33188
+      ],
+      "sha256_after": "22b2c21186dc9b1647af8dc1245a25605287ee13151f8c7500180673da615daa",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.server": {
+      "before_stat": [
+        1079997,
+        2328,
+        1796508604732847051,
+        33188
+      ],
+      "after_stat": [
+        862869,
+        2328,
+        1796510096987526527,
+        33188
+      ],
+      "sha256_after": "b6b54999836dd7824d1758134d71450cb0ebdffcc36e7dd2a93606729fc6f01b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862876,
+        16,
+        1796510097070261044,
+        33188
+      ],
+      "sha256_after": "0d70b56498c900e9614d91f16f8962cc626c77a5aa2f21108e9a87baacb89651",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.trace": {
+      "before_stat": null,
+      "after_stat": [
+        862882,
+        3645,
+        1796510097070807603,
+        33188
+      ],
+      "sha256_after": "b389c678edfbc5a6619d6471594ac8bd7946927f092eeb6d4442c51d25e659c4",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Group/IntegralConvolution.trace",
+    "sha256": "b389c678edfbc5a6619d6471594ac8bd7946927f092eeb6d4442c51d25e659c4",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "ed5fb209da77c144.ir.sig",
+      "r": "3952bd44b14d196d.ir",
+      "o": [
+        "6cdc34ec0d67de4e.olean",
+        "f49ee480733ad94f.olean.server",
+        "aa8e364254dd2b27.olean.private"
+      ],
+      "m": true,
+      "i": "df46a83bc30b3f69.ilean",
+      "c": "e1cde840a2b36e68.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 412659712,
+  "space_after_tmp": 2082873344,
+  "lock_elapsed_seconds": 5.02765940700192,
+  "finished_utc": "2026-12-05T22:34:57.548825+00:00"
+}

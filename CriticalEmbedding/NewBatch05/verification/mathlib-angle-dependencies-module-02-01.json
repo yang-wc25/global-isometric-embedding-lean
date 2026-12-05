@@ -1,0 +1,71 @@
+{
+  "module": "Mathlib.Topology.Covering.Quotient",
+  "started_utc": "2026-12-05T21:23:23.246136+00:00",
+  "source_path": "Mathlib/Topology/Covering/Quotient.lean",
+  "source_sha256": "ae832160d43d002fd749cbd6e9f9b800aa85b5ce72bf2b6fd71dad2fc95ffb3d",
+  "source_matches_pin": true,
+  "mathlib_git_head": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "before": {},
+  "lean_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "runtime": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "Mathlib/Topology/Covering/Quotient.lean",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Topology/Covering/Quotient.olean",
+    "-i",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Topology/Covering/Quotient.ilean",
+    "-c",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Topology/Covering/Quotient.c",
+    "--setup",
+    "/workspace/scratch/b3e2c98215a8/agent_reuse_bridge/mathlib-angle-stage-01/Mathlib/Topology/Covering/Quotient.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib",
+  "exit_code": 0,
+  "elapsed_seconds": 4.442301606002729,
+  "raw_log": "mathlib-angle-dependencies-module-02-01.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "setup": {
+    "plugins": [],
+    "package": "mathlib",
+    "options": {
+      "weak.linter.unreachableTactic": false,
+      "weak.linter.unnecessarySeqFocus": false,
+      "weak.linter.style.longFile": 1500,
+      "weak.linter.style.header": true,
+      "weak.linter.mathlibStandardSet": true,
+      "weak.linter.checkInitImports": true,
+      "weak.linter.allScriptsDocumented": true,
+      "pp.unicode.fun": true,
+      "maxSynthPendingDepth": 3,
+      "autoImplicit": false
+    },
+    "isModule": true,
+    "dynlibs": [],
+    "name": "Mathlib.Topology.Covering.Quotient",
+    "importArts": {}
+  },
+  "source_after": "ae832160d43d002fd749cbd6e9f9b800aa85b5ce72bf2b6fd71dad2fc95ffb3d",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean": "5e756aa5696fcdfa36ade0a090c745b7c6debc180f3d8b79ec0b2f73e8b6e828",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.private": "f1ddc8d8aeef0009973d0115ed061656fc8732b27f72e16cb55887eb96f0bc25",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.olean.server": "ba8b0a48d92a5c7dbdb17fd6a6280677bd077c0a272e220e484e8f771f4faafa",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir": "b7268570ba0b5ba48fc1b4e7d108428113ad4ca0f317e57c4107781d3b94c4e3",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ir.sig": "9e3c27d4591257488154debc4dec76bbb378ac6abdae8d625f11c998177fc717",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Covering/Quotient.ilean": "b0fdb3f2eaf061ad21cfcbc0b94d1f159ed9fe7863e1db693448d418a4895532",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.c": "58cc621460a2ae133fd5bc08254169174c96d635dd6e5496e755888d178c3d6d",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Topology/Covering/Quotient.setup.json": "710312e22adc1cd2fe1c27280d450a8e5bd14e667bfecb1020c0b91cb71b4418"
+  },
+  "staged": {
+    "Quotient.c": "58cc621460a2ae133fd5bc08254169174c96d635dd6e5496e755888d178c3d6d",
+    "Quotient.ilean": "b0fdb3f2eaf061ad21cfcbc0b94d1f159ed9fe7863e1db693448d418a4895532",
+    "Quotient.ir": "b7268570ba0b5ba48fc1b4e7d108428113ad4ca0f317e57c4107781d3b94c4e3",
+    "Quotient.ir.sig": "9e3c27d4591257488154debc4dec76bbb378ac6abdae8d625f11c998177fc717",
+    "Quotient.olean": "5e756aa5696fcdfa36ade0a090c745b7c6debc180f3d8b79ec0b2f73e8b6e828",
+    "Quotient.olean.private": "f1ddc8d8aeef0009973d0115ed061656fc8732b27f72e16cb55887eb96f0bc25",
+    "Quotient.olean.server": "ba8b0a48d92a5c7dbdb17fd6a6280677bd077c0a272e220e484e8f771f4faafa",
+    "Quotient.setup.json": "710312e22adc1cd2fe1c27280d450a8e5bd14e667bfecb1020c0b91cb71b4418"
+  },
+  "finished_utc": "2026-12-05T21:23:27.692585+00:00"
+}

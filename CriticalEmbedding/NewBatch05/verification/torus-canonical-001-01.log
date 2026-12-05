@@ -1,0 +1,5 @@
+⚠ [2479/2479] Built GlobalEmbedding.Paper.FreeFiniteProductManifold (3.7s)
+warning: src/Foundations/GlobalEmbedding/Paper/FreeFiniteProductManifold.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Constructions` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: src/Foundations/GlobalEmbedding/Paper/FreeFiniteProductManifold.lean:62:0: 'GlobalEmbedding.Paper.free_finite_product_isManifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: src/Foundations/GlobalEmbedding/Paper/FreeFiniteProductManifold.lean:63:0: 'GlobalEmbedding.Paper.free_finite_product_model_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2479 jobs).

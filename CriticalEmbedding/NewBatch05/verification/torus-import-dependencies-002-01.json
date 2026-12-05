@@ -1,0 +1,213 @@
+{
+  "module": "CriticalEmbedding.Installation.Bridges",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/Bridges.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+  "source_git_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+  "queued_utc": "2026-12-05T21:44:26.735461+00:00",
+  "locked_utc": "2026-12-05T21:45:19.371046+00:00",
+  "block_slot": 1,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 1003962368,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2394202112,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "CriticalEmbedding.Installation.Bridges",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/Bridges.lean",
+    "source_git_blob": "b167aff72aa62aafe6e96b0430229a7e6eaa5da5",
+    "source_sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+    "source_pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "criticalEmbedding/CriticalEmbedding:extraDep",
+          [
+            [
+              "@criticalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "CriticalEmbedding.Foundations.Target transitive imports (legacy)",
+              "95ced54587de721a"
+            ],
+            [
+              "CriticalEmbedding.Foundations.Target:importAllArts",
+              "1916a57e5c72f23d"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries transitive imports (legacy)",
+              "3dde5bae5c3b900e"
+            ],
+            [
+              "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries:importAllArts",
+              "ef6c508c6f567487"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/Bridges.lean": "cb4f84d2909c4400",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: CriticalEmbedding.Installation.Bridges": "4cd0ce3099ab961e",
+      "Package.id?: (some criticalEmbedding)": "f154153451573a91",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/Bridges.lean -o /workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean -i /workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.c --setup /workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean",
+        "sha256": "dcf2eb8995d52980377d22d1e43f78f3a69d5d5f38208dd6adc44f270d13d435",
+        "bytes": 102728
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean.hash",
+        "sha256": "cd22c2f82d0ca1252a590d95604b3b258419485a9f3b7825f222ea9c6f86b338",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.ilean",
+        "sha256": "ae7c3bba9f9d562ce31696e8627ba2058eb855c181dd82428ed0c290fd06c9d0",
+        "bytes": 5342
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.ilean.hash",
+        "sha256": "a62626966e86adb0ed52abc14d06bd4ce57cac4aafd8b5782e010b3c45044e19",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.c",
+        "sha256": "2451bb6cfca4587912d850566db266a17bd4bb4db77751664289ce17f329b1d1",
+        "bytes": 1756
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.c.hash",
+        "sha256": "58c7e85c4cc135876aae3c3248a6133b7e79577b4b18ff644e9499a3f5bfff88",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.setup.json",
+        "sha256": "48f58ad645abcc02164980fcb9ffea21a9c424dc196b3a10c2fa0890521f76f5",
+        "bytes": 1788442
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.trace",
+        "sha256": "95cfb4d170500e4ea1ce56e1f23cdb046416ebb92474691a45d0f2a2e111ecec",
+        "bytes": 2972
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-002-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean.hash",
+      "sha256": "cd22c2f82d0ca1252a590d95604b3b258419485a9f3b7825f222ea9c6f86b338",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.ilean",
+      "sha256": "ae7c3bba9f9d562ce31696e8627ba2058eb855c181dd82428ed0c290fd06c9d0",
+      "bytes": 5342
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.ilean.hash",
+      "sha256": "a62626966e86adb0ed52abc14d06bd4ce57cac4aafd8b5782e010b3c45044e19",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.c",
+      "sha256": "2451bb6cfca4587912d850566db266a17bd4bb4db77751664289ce17f329b1d1",
+      "bytes": 1756
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.c.hash",
+      "sha256": "58c7e85c4cc135876aae3c3248a6133b7e79577b4b18ff644e9499a3f5bfff88",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/ir/CriticalEmbedding/Installation/Bridges.setup.json",
+      "sha256": "48f58ad645abcc02164980fcb9ffea21a9c424dc196b3a10c2fa0890521f76f5",
+      "bytes": 1788442
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.trace",
+      "sha256": "95cfb4d170500e4ea1ce56e1f23cdb046416ebb92474691a45d0f2a2e111ecec",
+      "bytes": 2972
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean",
+      "sha256": "dcf2eb8995d52980377d22d1e43f78f3a69d5d5f38208dd6adc44f270d13d435",
+      "bytes": 102728
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 1003958272,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2394075136,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:45:19.392524+00:00"
+}

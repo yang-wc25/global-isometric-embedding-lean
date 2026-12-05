@@ -1,0 +1,13 @@
+'CriticalEmbedding.Installation.TerminalHaar.exists_half_period_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.row_haar_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.family_eq_terminal_integrals' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.physical_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.TerminalHaar.torusPolynomial_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

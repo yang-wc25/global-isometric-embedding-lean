@@ -1,0 +1,104 @@
+{
+  "module": "CriticalEmbedding.Installation.FourPartDebit",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/FourPartDebit.lean",
+  "pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "package": "CriticalEmbedding",
+  "expected_source_sha256": "65121fd0cfc8d51264e15aac72f1a751074f6fa9071364f7d520b336c5adb523",
+  "source_git_blob": "1c69197df2c0994a5b2553be667e91df597126ec",
+  "queued_utc": "2026-12-05T21:52:18.192474+00:00",
+  "locked_utc": "2026-12-05T21:52:18.192483+00:00",
+  "block_slot": 1,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "65121fd0cfc8d51264e15aac72f1a751074f6fa9071364f7d520b336c5adb523",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 886534144,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2345918464,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "direct pinned Lean with original package options / isolated outputs",
+  "original_options_reference": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/PulsePrimitive.setup.json",
+    "sha256": "835197c1893757f1c96a22a035b60a78bcbd1684d9bba2ae762f04f855566d56"
+  },
+  "staged_setup": {
+    "path": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Installation/FourPartDebit.setup.json",
+    "sha256": "582c7c2d5f577f19bebb0de0aced10c32b86f394a151038e28d7cf4614d7b376",
+    "contents": {
+      "plugins": [],
+      "package": "criticalEmbedding",
+      "options": {},
+      "isModule": false,
+      "dynlibs": [],
+      "name": "CriticalEmbedding.Installation.FourPartDebit",
+      "importArts": {}
+    }
+  },
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "CriticalEmbedding/Installation/FourPartDebit.lean",
+    "-o",
+    "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Installation/FourPartDebit.olean",
+    "-i",
+    "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Installation/FourPartDebit.ilean",
+    "-c",
+    "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Installation/FourPartDebit.c",
+    "--setup",
+    "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Installation/FourPartDebit.setup.json"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "exit_code": 0,
+  "elapsed_seconds": 17.14491971299867,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-038-01.log",
+  "raw_log_sha256": "b5e1acbf6a021531dac43d7998ed9f703499f80668d9eac7931f1f13eb91b727",
+  "source_after": "65121fd0cfc8d51264e15aac72f1a751074f6fa9071364f7d520b336c5adb523",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartDebit.ilean": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Installation/FourPartDebit.ilean",
+      "sha256": "35eb7058914f9e9ff4b87ff2587caa7232afce81e38ffbbf482ffb6c07bebd19",
+      "bytes": 47656
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/FourPartDebit.c": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Installation/FourPartDebit.c",
+      "sha256": "39c64d6dd295a1904ed40dde7d2ba12c2b71bd0566f003d1ee82441fbc0b1fd7",
+      "bytes": 15658
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/FourPartDebit.setup.json": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Installation/FourPartDebit.setup.json",
+      "sha256": "582c7c2d5f577f19bebb0de0aced10c32b86f394a151038e28d7cf4614d7b376",
+      "bytes": 187
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/FourPartDebit.olean": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Installation/FourPartDebit.olean",
+      "sha256": "e023837ab77b059bf54a7254b363be8d6302a88d3c289cfe1ea3f0634153527a",
+      "bytes": 962560
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 880041984,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2344882176,
+      "total_bytes": 5225701376
+    }
+  ],
+  "finished_utc": "2026-12-05T21:52:35.351455+00:00"
+}

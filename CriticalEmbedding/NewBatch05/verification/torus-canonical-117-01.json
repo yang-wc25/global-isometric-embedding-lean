@@ -1,0 +1,388 @@
+{
+  "plan_seq": 117,
+  "module": "Mathlib.Analysis.SpecialFunctions.Complex.Circle",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Complex/Circle.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "cca0c5dcbf92996123948cbe3285fc118161525d2c5575f2878aaa0456ee99e1",
+  "queued_utc": "2026-12-05T22:40:23.639813+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:40:23.639871+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "cca0c5dcbf92996123948cbe3285fc118161525d2c5575f2878aaa0456ee99e1",
+  "space_before_workspace": 595091456,
+  "space_before_tmp": 2037755904,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ilean": {
+      "sha256": "d3c5bdce6067f3851b7d951c3639bf54c001142e75f467cf3892485c80ef3a5d",
+      "bytes": 97686
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir": {
+      "sha256": "a5c40d873ca7d72c2546220af00eb5f9f0e39f277f9397b923b4c30ae81abea9",
+      "bytes": 2248
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir.sig": {
+      "sha256": "3cb1efb50fb06832d4f9ad09a932b4ac66868ca712e07bd0a72b49912e0f3fc6",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean": {
+      "sha256": "ed09f222218099a066b7a33150fda9d9a5b92e33c9c5c886e73944ccd6034289",
+      "bytes": 159400
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.private": {
+      "sha256": "475cef687891d71f582e721b6c8e401b050d646c090d2d57b6199efe9a1de4e2",
+      "bytes": 1111128
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.server": {
+      "sha256": "108a7ae0106c9c609e22b07adc90c014e7ec44498ca5fd3128381503c2ca643d",
+      "bytes": 24256
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.c": {
+      "sha256": "6b82bcf748fd791f7f88ff88669b41e57b6572c5fbb63a6f1adeb000d8602518",
+      "bytes": 4594
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.setup.json": {
+      "sha256": "50c25818582ebfb62c10eff7c0640a9a5fc94fd71c611032c5d73864d01718e8",
+      "bytes": 568
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Analysis.SpecialFunctions.Complex.Circle:leanArts"
+  ],
+  "global_files_before": 64245,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 5.071735596007784,
+  "source_sha256_after": "cca0c5dcbf92996123948cbe3285fc118161525d2c5575f2878aaa0456ee99e1",
+  "global_files_after": 64253,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ilean": {
+      "sha256": "d3c5bdce6067f3851b7d951c3639bf54c001142e75f467cf3892485c80ef3a5d",
+      "bytes": 97686
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ilean.hash": {
+      "sha256": "c0ba5e7a9f4a916504a3ace0e2a5b823008b2162d310a0de3bd362e57b31a8c4",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir": {
+      "sha256": "a5c40d873ca7d72c2546220af00eb5f9f0e39f277f9397b923b4c30ae81abea9",
+      "bytes": 2248
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir.hash": {
+      "sha256": "05441c1f1ae78f6912d2989e56b2576de9d9b988f8ee28b9e3ae96b7a4cd1eb6",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir.sig": {
+      "sha256": "3cb1efb50fb06832d4f9ad09a932b4ac66868ca712e07bd0a72b49912e0f3fc6",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir.sig.hash": {
+      "sha256": "a4d7fe7b803cb9e55bbcc289193cff5239a9311e0454dfe71a595126c49e43da",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean": {
+      "sha256": "ed09f222218099a066b7a33150fda9d9a5b92e33c9c5c886e73944ccd6034289",
+      "bytes": 159400
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.hash": {
+      "sha256": "5cf01bbea8794f31484ad64d5426eeb2b05928c4b1747f12defc9c059474150f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.private": {
+      "sha256": "475cef687891d71f582e721b6c8e401b050d646c090d2d57b6199efe9a1de4e2",
+      "bytes": 1111128
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.private.hash": {
+      "sha256": "dbaa2e433e285614bcf5a04cf02d89e5b221ff0e8e97dda5a83d57757bc42d8c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.server": {
+      "sha256": "108a7ae0106c9c609e22b07adc90c014e7ec44498ca5fd3128381503c2ca643d",
+      "bytes": 24256
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.server.hash": {
+      "sha256": "3f4cdf7cdd9c00312de39535b53dd585f757353142ade5948d1763292df6a5d8",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.trace": {
+      "sha256": "58cf292ccd567a04590d7a44e6bb011af1aae0a04bea6528680a918bff12b781",
+      "bytes": 4215
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.c": {
+      "sha256": "6b82bcf748fd791f7f88ff88669b41e57b6572c5fbb63a6f1adeb000d8602518",
+      "bytes": 4594
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.c.hash": {
+      "sha256": "5a81011606aed8a77a32b91771c6f1468dc1334ee62aac2b8a65ea380ac9535a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.setup.json": {
+      "sha256": "002d16bc07e078d86d7f61fcf09bfed7b78f5f021c9dbd1bb7c77549447eece5",
+      "bytes": 1123479
+    }
+  },
+  "raw_log_sha256": "f84c5def0cca77b13532cf86743f77e5df64ede8a54a6464fdaec89e30567568",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.c": {
+      "before_stat": [
+        1076156,
+        4594,
+        1796505817265135190,
+        33188
+      ],
+      "after_stat": [
+        852002,
+        4594,
+        1796510428789372568,
+        33188
+      ],
+      "sha256_after": "6b82bcf748fd791f7f88ff88669b41e57b6572c5fbb63a6f1adeb000d8602518",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852015,
+        16,
+        1796510428844568970,
+        33188
+      ],
+      "sha256_after": "5a81011606aed8a77a32b91771c6f1468dc1334ee62aac2b8a65ea380ac9535a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Analysis/SpecialFunctions/Complex/Circle.setup.json": {
+      "before_stat": [
+        1076142,
+        568,
+        1796505809608584624,
+        33188
+      ],
+      "after_stat": [
+        1076142,
+        1123479,
+        1796510426213497789,
+        33188
+      ],
+      "sha256_after": "002d16bc07e078d86d7f61fcf09bfed7b78f5f021c9dbd1bb7c77549447eece5",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ilean": {
+      "before_stat": [
+        1076155,
+        97686,
+        1796505817264441532,
+        33188
+      ],
+      "after_stat": [
+        852001,
+        97686,
+        1796510428788965205,
+        33188
+      ],
+      "sha256_after": "d3c5bdce6067f3851b7d951c3639bf54c001142e75f467cf3892485c80ef3a5d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852008,
+        16,
+        1796510428844484786,
+        33188
+      ],
+      "sha256_after": "c0ba5e7a9f4a916504a3ace0e2a5b823008b2162d310a0de3bd362e57b31a8c4",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir": {
+      "before_stat": [
+        1076154,
+        2248,
+        1796505817123475672,
+        33188
+      ],
+      "after_stat": [
+        851999,
+        2248,
+        1796510428659253562,
+        33188
+      ],
+      "sha256_after": "a5c40d873ca7d72c2546220af00eb5f9f0e39f277f9397b923b4c30ae81abea9",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852014,
+        16,
+        1796510428844537884,
+        33188
+      ],
+      "sha256_after": "05441c1f1ae78f6912d2989e56b2576de9d9b988f8ee28b9e3ae96b7a4cd1eb6",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir.sig": {
+      "before_stat": [
+        1076153,
+        176,
+        1796505817123335314,
+        33188
+      ],
+      "after_stat": [
+        851998,
+        176,
+        1796510428659207474,
+        33188
+      ],
+      "sha256_after": "3cb1efb50fb06832d4f9ad09a932b4ac66868ca712e07bd0a72b49912e0f3fc6",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852012,
+        16,
+        1796510428844510634,
+        33188
+      ],
+      "sha256_after": "a4d7fe7b803cb9e55bbcc289193cff5239a9311e0454dfe71a595126c49e43da",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean": {
+      "before_stat": [
+        1076150,
+        159400,
+        1796505817082838254,
+        33188
+      ],
+      "after_stat": [
+        851993,
+        159400,
+        1796510428620549055,
+        33188
+      ],
+      "sha256_after": "ed09f222218099a066b7a33150fda9d9a5b92e33c9c5c886e73944ccd6034289",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852003,
+        16,
+        1796510428843791709,
+        33188
+      ],
+      "sha256_after": "5cf01bbea8794f31484ad64d5426eeb2b05928c4b1747f12defc9c059474150f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.private": {
+      "before_stat": [
+        1076152,
+        1111128,
+        1796505817114838266,
+        33188
+      ],
+      "after_stat": [
+        851996,
+        1111128,
+        1796510428652549063,
+        33188
+      ],
+      "sha256_after": "475cef687891d71f582e721b6c8e401b050d646c090d2d57b6199efe9a1de4e2",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852005,
+        16,
+        1796510428844432498,
+        33188
+      ],
+      "sha256_after": "dbaa2e433e285614bcf5a04cf02d89e5b221ff0e8e97dda5a83d57757bc42d8c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.server": {
+      "before_stat": [
+        1076151,
+        24256,
+        1796505817088614449,
+        33188
+      ],
+      "after_stat": [
+        851995,
+        24256,
+        1796510428626345061,
+        33188
+      ],
+      "sha256_after": "108a7ae0106c9c609e22b07adc90c014e7ec44498ca5fd3128381503c2ca643d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        852004,
+        16,
+        1796510428843851828,
+        33188
+      ],
+      "sha256_after": "3f4cdf7cdd9c00312de39535b53dd585f757353142ade5948d1763292df6a5d8",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.trace": {
+      "before_stat": null,
+      "after_stat": [
+        852018,
+        4215,
+        1796510428844819952,
+        33188
+      ],
+      "sha256_after": "58cf292ccd567a04590d7a44e6bb011af1aae0a04bea6528680a918bff12b781",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Complex/Circle.trace",
+    "sha256": "58cf292ccd567a04590d7a44e6bb011af1aae0a04bea6528680a918bff12b781",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "522cce1ef15db30f.ir.sig",
+      "r": "61ad5d562fc21ed8.ir",
+      "o": [
+        "d69601496f69c2cd.olean",
+        "920707268180b5dc.olean.server",
+        "499c4053e098639b.olean.private"
+      ],
+      "m": true,
+      "i": "b01d81dde911d5d7.ilean",
+      "c": "011d438f01941bd2.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 592515072,
+  "space_after_tmp": 2037739520,
+  "lock_elapsed_seconds": 6.071159408005769,
+  "finished_utc": "2026-12-05T22:40:29.711033+00:00"
+}

@@ -1,0 +1,388 @@
+{
+  "plan_seq": 60,
+  "module": "Mathlib.Probability.Martingale.Convergence",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Martingale/Convergence.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "56d9dd22d2f245307b2ca6e9f2f8d87d1189e589f84ed52bf62496c1e4ca749c",
+  "queued_utc": "2026-12-05T22:31:18.532160+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:31:18.532190+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "56d9dd22d2f245307b2ca6e9f2f8d87d1189e589f84ed52bf62496c1e4ca749c",
+  "space_before_workspace": 452530176,
+  "space_before_tmp": 2087137280,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ilean": {
+      "sha256": "f0cf2744cfa8789e7b54d2c90931e6cc0272f4ea0d17e30458030673887e6d87",
+      "bytes": 50825
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ir": {
+      "sha256": "ef83f2a7ccf99478d5c467057b0a7ef3c25b946fc809ca0f5a105b1a5ccd06cb",
+      "bytes": 1768
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ir.sig": {
+      "sha256": "20a48c16125b8b8f07f64781e81db315e06c4a165d9087e2a069819c71351da6",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean": {
+      "sha256": "619f5656a006d62483455aba690708fe5f0650f8b37681842f8d4218ee9df0c2",
+      "bytes": 67400
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean.private": {
+      "sha256": "8379d7d7181a3597d4184131ec664ff28dbebac07e771aebbde66b87f91b5d83",
+      "bytes": 375688
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean.server": {
+      "sha256": "0d3a2cd1181364ef2635f539478a963dbbefbe42c9834075667fb30c9a161a07",
+      "bytes": 17424
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Martingale/Convergence.c": {
+      "sha256": "8c3747f4b163d4345176c894b9d16946aa6888524e265ebd6db2d8186e47a169",
+      "bytes": 3547
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Martingale/Convergence.setup.json": {
+      "sha256": "8cf559982b828adbe4d84ed79b492d6ff264625e47bb326f651ce09d7d004738",
+      "bytes": 562
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Probability.Martingale.Convergence:leanArts"
+  ],
+  "global_files_before": 63776,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 3.8786800099915126,
+  "source_sha256_after": "56d9dd22d2f245307b2ca6e9f2f8d87d1189e589f84ed52bf62496c1e4ca749c",
+  "global_files_after": 63784,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ilean": {
+      "sha256": "f0cf2744cfa8789e7b54d2c90931e6cc0272f4ea0d17e30458030673887e6d87",
+      "bytes": 50825
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ilean.hash": {
+      "sha256": "51c88f70cc5c2e446c7d63820c58859f1cee627c5f5a8672dc86ed37893e1b3c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ir": {
+      "sha256": "ef83f2a7ccf99478d5c467057b0a7ef3c25b946fc809ca0f5a105b1a5ccd06cb",
+      "bytes": 1768
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ir.hash": {
+      "sha256": "b241869b6594de2fdf8b44543982ac4bf2467d237030fe5b076fd4a9af9fe91f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ir.sig": {
+      "sha256": "20a48c16125b8b8f07f64781e81db315e06c4a165d9087e2a069819c71351da6",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ir.sig.hash": {
+      "sha256": "98c5047200884d7a6bff9ba0d9e14937061c01c61fe458cfa344b5ec51f72219",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean": {
+      "sha256": "619f5656a006d62483455aba690708fe5f0650f8b37681842f8d4218ee9df0c2",
+      "bytes": 67400
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean.hash": {
+      "sha256": "3a53546edb708dcd35c2c5a7056b42c8125916b9ff008f4bf8c034f108167b5f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean.private": {
+      "sha256": "8379d7d7181a3597d4184131ec664ff28dbebac07e771aebbde66b87f91b5d83",
+      "bytes": 375688
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean.private.hash": {
+      "sha256": "baac95110ae5399fa367afad65390014e63c66efd52cae1126fb132268f30267",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean.server": {
+      "sha256": "0d3a2cd1181364ef2635f539478a963dbbefbe42c9834075667fb30c9a161a07",
+      "bytes": 17424
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean.server.hash": {
+      "sha256": "f8c3039e3aedaf143c772b5773e45f27d1aae55e4aabeb2506cbce82a82a5734",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.trace": {
+      "sha256": "1133ad942ecf02a0da875165c316be51360d924e2b29720ca9ca9bc7d34aee9e",
+      "bytes": 3819
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Martingale/Convergence.c": {
+      "sha256": "8c3747f4b163d4345176c894b9d16946aa6888524e265ebd6db2d8186e47a169",
+      "bytes": 3547
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Martingale/Convergence.c.hash": {
+      "sha256": "fc618aee151ffa18d0befa582319f68198a4c4b590f7800b9669e0405bf3f3cd",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Martingale/Convergence.setup.json": {
+      "sha256": "50bba897a46b2d0e63179928c5fba31c5299e96332e0e40953cde4f1f367ac82",
+      "bytes": 1511523
+    }
+  },
+  "raw_log_sha256": "cb73a0307a376c3ff9adbc980eac45dabe6eed9ba79354947f976dee241289b0",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Martingale/Convergence.c": {
+      "before_stat": [
+        1079887,
+        3547,
+        1796508517674568117,
+        33188
+      ],
+      "after_stat": [
+        1081425,
+        3547,
+        1796509882630703051,
+        33188
+      ],
+      "sha256_after": "8c3747f4b163d4345176c894b9d16946aa6888524e265ebd6db2d8186e47a169",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Martingale/Convergence.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081432,
+        16,
+        1796509882693290460,
+        33188
+      ],
+      "sha256_after": "fc618aee151ffa18d0befa582319f68198a4c4b590f7800b9669e0405bf3f3cd",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Martingale/Convergence.setup.json": {
+      "before_stat": [
+        1079880,
+        562,
+        1796508513852214579,
+        33188
+      ],
+      "after_stat": [
+        1079880,
+        1511523,
+        1796509880647116448,
+        33188
+      ],
+      "sha256_after": "50bba897a46b2d0e63179928c5fba31c5299e96332e0e40953cde4f1f367ac82",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ilean": {
+      "before_stat": [
+        1079886,
+        50825,
+        1796508517674324887,
+        33188
+      ],
+      "after_stat": [
+        1081424,
+        50825,
+        1796509882630338431,
+        33188
+      ],
+      "sha256_after": "f0cf2744cfa8789e7b54d2c90931e6cc0272f4ea0d17e30458030673887e6d87",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081429,
+        16,
+        1796509882693202229,
+        33188
+      ],
+      "sha256_after": "51c88f70cc5c2e446c7d63820c58859f1cee627c5f5a8672dc86ed37893e1b3c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ir": {
+      "before_stat": [
+        1079885,
+        1768,
+        1796508517533858283,
+        33188
+      ],
+      "after_stat": [
+        1081423,
+        1768,
+        1796509882505165827,
+        33188
+      ],
+      "sha256_after": "ef83f2a7ccf99478d5c467057b0a7ef3c25b946fc809ca0f5a105b1a5ccd06cb",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081431,
+        16,
+        1796509882693256379,
+        33188
+      ],
+      "sha256_after": "b241869b6594de2fdf8b44543982ac4bf2467d237030fe5b076fd4a9af9fe91f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ir.sig": {
+      "before_stat": [
+        1079884,
+        176,
+        1796508517533827127,
+        33188
+      ],
+      "after_stat": [
+        1081422,
+        176,
+        1796509882505134520,
+        33188
+      ],
+      "sha256_after": "20a48c16125b8b8f07f64781e81db315e06c4a165d9087e2a069819c71351da6",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081430,
+        16,
+        1796509882693228398,
+        33188
+      ],
+      "sha256_after": "98c5047200884d7a6bff9ba0d9e14937061c01c61fe458cfa344b5ec51f72219",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean": {
+      "before_stat": [
+        1079881,
+        67400,
+        1796508517529139251,
+        33188
+      ],
+      "after_stat": [
+        1081419,
+        67400,
+        1796509882499814149,
+        33188
+      ],
+      "sha256_after": "619f5656a006d62483455aba690708fe5f0650f8b37681842f8d4218ee9df0c2",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081426,
+        16,
+        1796509882692723970,
+        33188
+      ],
+      "sha256_after": "3a53546edb708dcd35c2c5a7056b42c8125916b9ff008f4bf8c034f108167b5f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean.private": {
+      "before_stat": [
+        1079883,
+        375688,
+        1796508517533312384,
+        33188
+      ],
+      "after_stat": [
+        1081421,
+        375688,
+        1796509882500957802,
+        33188
+      ],
+      "sha256_after": "8379d7d7181a3597d4184131ec664ff28dbebac07e771aebbde66b87f91b5d83",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081428,
+        16,
+        1796509882693016043,
+        33188
+      ],
+      "sha256_after": "baac95110ae5399fa367afad65390014e63c66efd52cae1126fb132268f30267",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean.server": {
+      "before_stat": [
+        1079882,
+        17424,
+        1796508517529597269,
+        33188
+      ],
+      "after_stat": [
+        1081420,
+        17424,
+        1796509882500064971,
+        33188
+      ],
+      "sha256_after": "0d3a2cd1181364ef2635f539478a963dbbefbe42c9834075667fb30c9a161a07",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081427,
+        16,
+        1796509882692782477,
+        33188
+      ],
+      "sha256_after": "f8c3039e3aedaf143c772b5773e45f27d1aae55e4aabeb2506cbce82a82a5734",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.trace": {
+      "before_stat": null,
+      "after_stat": [
+        1081433,
+        3819,
+        1796509882693539629,
+        33188
+      ],
+      "sha256_after": "1133ad942ecf02a0da875165c316be51360d924e2b29720ca9ca9bc7d34aee9e",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Martingale/Convergence.trace",
+    "sha256": "1133ad942ecf02a0da875165c316be51360d924e2b29720ca9ca9bc7d34aee9e",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "a62d9c3892f3d06e.ir.sig",
+      "r": "d80dc013a40f377f.ir",
+      "o": [
+        "73a5b9a5ddbf7f11.olean",
+        "d7a02cde997bbf44.olean.server",
+        "6b30c56d4ab85205.olean.private"
+      ],
+      "m": true,
+      "i": "29ca07ea2898f14d.ilean",
+      "c": "fd89f2dba35c663d.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 450449408,
+  "space_after_tmp": 2087137280,
+  "lock_elapsed_seconds": 4.979774366001948,
+  "finished_utc": "2026-12-05T22:31:23.511967+00:00"
+}

@@ -1,0 +1,388 @@
+{
+  "plan_seq": 15,
+  "module": "Mathlib.Probability.Kernel.Disintegration.CDFToKernel",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "849360d552757c37943a0f7b34e37fb172a4e82984327716da7b43eb6e5db4c0",
+  "queued_utc": "2026-12-05T22:25:30.676819+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:25:30.676860+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "849360d552757c37943a0f7b34e37fb172a4e82984327716da7b43eb6e5db4c0",
+  "space_before_workspace": 568004608,
+  "space_before_tmp": 2100060160,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ilean": {
+      "sha256": "44dfe2fb1aa6faddf0e015e364a683abb289c3445bd6c787f49f43f01053c0a2",
+      "bytes": 96668
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ir": {
+      "sha256": "25b5e9ed18fc0bfea7ca7bbcd8bec8c108895ed5e07645d439fd890574faf2c1",
+      "bytes": 2128
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ir.sig": {
+      "sha256": "18b7b3ca8647860f438d4b1b7ba55e71cb78271d317fb1817782d3e5643b3dfc",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean": {
+      "sha256": "6ec2421dd8f2993e06e88f91f689a950b785876f7fa36a6b9cca0fcd49c6bcbc",
+      "bytes": 202952
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean.private": {
+      "sha256": "5b9300f1e8995db01083f6ad2f0af1d75161d7b24c3bce53ae12ea3ac376c950",
+      "bytes": 588248
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean.server": {
+      "sha256": "73452fde72ce85021db2a7fb27eafde490736e9e9607c2d83447be5c5c8025c1",
+      "bytes": 18176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.c": {
+      "sha256": "d6094eb493e1196da837599ccf4060a3dcecceae6ea1c77d2b85ef7d93092f5e",
+      "bytes": 4319
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.setup.json": {
+      "sha256": "47bf607499d399990922b6d8a10b2706c94e7899bcf760d66bf22fa86ac60e9d",
+      "bytes": 573
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Probability.Kernel.Disintegration.CDFToKernel:leanArts"
+  ],
+  "global_files_before": 63402,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 4.68808601499768,
+  "source_sha256_after": "849360d552757c37943a0f7b34e37fb172a4e82984327716da7b43eb6e5db4c0",
+  "global_files_after": 63410,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ilean": {
+      "sha256": "44dfe2fb1aa6faddf0e015e364a683abb289c3445bd6c787f49f43f01053c0a2",
+      "bytes": 96668
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ilean.hash": {
+      "sha256": "8768be109d1cd8181906c60b1791cbb22769ca97e75b671141b4265dc8bd6408",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ir": {
+      "sha256": "25b5e9ed18fc0bfea7ca7bbcd8bec8c108895ed5e07645d439fd890574faf2c1",
+      "bytes": 2128
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ir.hash": {
+      "sha256": "d03f2d64629f79b477c1d8b24e8014521706a5e28213c75543ae1920cd2c97c9",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ir.sig": {
+      "sha256": "18b7b3ca8647860f438d4b1b7ba55e71cb78271d317fb1817782d3e5643b3dfc",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ir.sig.hash": {
+      "sha256": "2e90a39879858bd7f980c9e10499a1872384b634f683cdf5c30e0a6ae1c6088a",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean": {
+      "sha256": "6ec2421dd8f2993e06e88f91f689a950b785876f7fa36a6b9cca0fcd49c6bcbc",
+      "bytes": 202952
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean.hash": {
+      "sha256": "3b65bccbcad8dd7106761edd04bb98c6c3583894d1237605256a43e722348b41",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean.private": {
+      "sha256": "5b9300f1e8995db01083f6ad2f0af1d75161d7b24c3bce53ae12ea3ac376c950",
+      "bytes": 588248
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean.private.hash": {
+      "sha256": "d849d1a10323f27b1f3912dfc5c8e0e2897b1ca303bd3547ec2b914636c4978b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean.server": {
+      "sha256": "73452fde72ce85021db2a7fb27eafde490736e9e9607c2d83447be5c5c8025c1",
+      "bytes": 18176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean.server.hash": {
+      "sha256": "3e790badf6fa1e591a890d0773952a2f6f40d52bc988b6e33a18f004b16e9d56",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.trace": {
+      "sha256": "f689823499db88355b335ee52f062a531ba8197f0caaa9c13f91eb3017d99fbc",
+      "bytes": 4157
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.c": {
+      "sha256": "d6094eb493e1196da837599ccf4060a3dcecceae6ea1c77d2b85ef7d93092f5e",
+      "bytes": 4319
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.c.hash": {
+      "sha256": "f43910dd1843ec9c37caf12fb1607de94ddea35329db1757834d783436ee3668",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.setup.json": {
+      "sha256": "5851db095e09035c2ce9fd36fb29bd3ccd1500f3d4cc982129142e48b546c69e",
+      "bytes": 1457757
+    }
+  },
+  "raw_log_sha256": "917bd3707e84f60b09e3bec99cdc361a3b52b0b1b0d3be7d3ee1b0bd8792133f",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.c": {
+      "before_stat": [
+        859572,
+        4319,
+        1796507676526385152,
+        33188
+      ],
+      "after_stat": [
+        1081127,
+        4319,
+        1796509535364305986,
+        33188
+      ],
+      "sha256_after": "d6094eb493e1196da837599ccf4060a3dcecceae6ea1c77d2b85ef7d93092f5e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081134,
+        16,
+        1796509535457137578,
+        33188
+      ],
+      "sha256_after": "f43910dd1843ec9c37caf12fb1607de94ddea35329db1757834d783436ee3668",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.setup.json": {
+      "before_stat": [
+        859564,
+        573,
+        1796507670845438870,
+        33188
+      ],
+      "after_stat": [
+        859564,
+        1457757,
+        1796509532570835754,
+        33188
+      ],
+      "sha256_after": "5851db095e09035c2ce9fd36fb29bd3ccd1500f3d4cc982129142e48b546c69e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ilean": {
+      "before_stat": [
+        859571,
+        96668,
+        1796507676526035033,
+        33188
+      ],
+      "after_stat": [
+        1081126,
+        96668,
+        1796509535363885032,
+        33188
+      ],
+      "sha256_after": "44dfe2fb1aa6faddf0e015e364a683abb289c3445bd6c787f49f43f01053c0a2",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081131,
+        16,
+        1796509535456865746,
+        33188
+      ],
+      "sha256_after": "8768be109d1cd8181906c60b1791cbb22769ca97e75b671141b4265dc8bd6408",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ir": {
+      "before_stat": [
+        859570,
+        2128,
+        1796507676243245941,
+        33188
+      ],
+      "after_stat": [
+        1081125,
+        2128,
+        1796509535126597172,
+        33188
+      ],
+      "sha256_after": "25b5e9ed18fc0bfea7ca7bbcd8bec8c108895ed5e07645d439fd890574faf2c1",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081133,
+        16,
+        1796509535457022327,
+        33188
+      ],
+      "sha256_after": "d03f2d64629f79b477c1d8b24e8014521706a5e28213c75543ae1920cd2c97c9",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ir.sig": {
+      "before_stat": [
+        859569,
+        176,
+        1796507676243040907,
+        33188
+      ],
+      "after_stat": [
+        1081124,
+        176,
+        1796509535126561159,
+        33188
+      ],
+      "sha256_after": "18b7b3ca8647860f438d4b1b7ba55e71cb78271d317fb1817782d3e5643b3dfc",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081132,
+        16,
+        1796509535456941227,
+        33188
+      ],
+      "sha256_after": "2e90a39879858bd7f980c9e10499a1872384b634f683cdf5c30e0a6ae1c6088a",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean": {
+      "before_stat": [
+        859566,
+        202952,
+        1796507676219835635,
+        33188
+      ],
+      "after_stat": [
+        1081121,
+        202952,
+        1796509535112780934,
+        33188
+      ],
+      "sha256_after": "6ec2421dd8f2993e06e88f91f689a950b785876f7fa36a6b9cca0fcd49c6bcbc",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081128,
+        16,
+        1796509535455770243,
+        33188
+      ],
+      "sha256_after": "3b65bccbcad8dd7106761edd04bb98c6c3583894d1237605256a43e722348b41",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean.private": {
+      "before_stat": [
+        859568,
+        588248,
+        1796507676235835640,
+        33188
+      ],
+      "after_stat": [
+        1081123,
+        588248,
+        1796509535120780938,
+        33188
+      ],
+      "sha256_after": "5b9300f1e8995db01083f6ad2f0af1d75161d7b24c3bce53ae12ea3ac376c950",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081130,
+        16,
+        1796509535456644027,
+        33188
+      ],
+      "sha256_after": "d849d1a10323f27b1f3912dfc5c8e0e2897b1ca303bd3547ec2b914636c4978b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean.server": {
+      "before_stat": [
+        859567,
+        18176,
+        1796507676223983409,
+        33188
+      ],
+      "after_stat": [
+        1081122,
+        18176,
+        1796509535115451323,
+        33188
+      ],
+      "sha256_after": "73452fde72ce85021db2a7fb27eafde490736e9e9607c2d83447be5c5c8025c1",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081129,
+        16,
+        1796509535455859064,
+        33188
+      ],
+      "sha256_after": "3e790badf6fa1e591a890d0773952a2f6f40d52bc988b6e33a18f004b16e9d56",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.trace": {
+      "before_stat": null,
+      "after_stat": [
+        1081135,
+        4157,
+        1796509535457645671,
+        33188
+      ],
+      "sha256_after": "f689823499db88355b335ee52f062a531ba8197f0caaa9c13f91eb3017d99fbc",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.trace",
+    "sha256": "f689823499db88355b335ee52f062a531ba8197f0caaa9c13f91eb3017d99fbc",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "735485f1821e7311.ir.sig",
+      "r": "e2aeb66858d63836.ir",
+      "o": [
+        "84cd4df41399c8f7.olean",
+        "4c4789d112e29366.olean.server",
+        "bc7fab2265978998.olean.private"
+      ],
+      "m": true,
+      "i": "00cea2248e909be7.ilean",
+      "c": "15ecf30525be694a.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 565579776,
+  "space_after_tmp": 2100060160,
+  "lock_elapsed_seconds": 5.271725635000621,
+  "finished_utc": "2026-12-05T22:25:35.948589+00:00"
+}

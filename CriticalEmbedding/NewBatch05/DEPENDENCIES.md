@@ -69,7 +69,10 @@ The first packet was published at `f031f662a4ca2418646b3135811335f1051aa077`; al
 | UT24 | The same selected smooth fiberwise linear comparison over the original parameter order | `original-material-03` whole-file strict exit 0; one native standard-three query; one UT22 selection and the actual UT23/UT20 identifications, with the identical underlying equivalence retained across the proved model equality |
 | UT25 | Original Hom-section regularity iff the same actual linear total-space action is regular; both Hom sections of one specified equivalence from its actual diffeomorphism | `hom-evaluation-01` whole-file strict exit 0; two native standard-three queries; no smooth-bundle, compactness, metric or nonempty-base premise, and only the source model is assumed finite dimensional |
 | UT26 | Both original Hom sections and both total-space formulas of the same selected original-order material-kernel comparison | Registered 7445348458; first strict source and independent import both exited 0, one native standard-three query; consumes UT24 once and UT25 once, retaining that same S and diffeomorphism; separate from packet six |
-| UT27 | Analytic charts on the original period-2π angle and the same angle-to-Circle diffeomorphism at any order | Registered 7445414192 after five complete interfaces and exact chart-transition reuse were independently reviewed in `ANGLE_ATLAS_PLAN.md`, before `AngleAtlas.lean` existed; actual topology and both physical functions retained; original reuse agent owns implementation |
+| UT27 | Analytic charts on the original period-2π angle and the same angle-to-Circle diffeomorphism at any order | Registered 7445414192; `angle-atlas-03` whole-file strict exit 0, five native standard-three queries; original topology and both physical functions retained, with the exact open-partial chart-transition identity; separate from packet six |
+| UT28 | One actual restricted adjoint characterized in two independently prescribed metrics, with the existing compact-mark lower bound written in those same bilinear forms | Registered 7445959117; strict producer 02 and separate same-fiber/two-metric import reader 01 exited 0, both native queries standard three. Original Stress estimate reused once; the full public head matches its frozen plan. Separate from the seventh packet |
+| UT29 | The same given Euclidean-kernel Hom map extended by the original prescribed-metric projection, smooth on the actual ambient bundle with exact kernel restriction, metric orthogonality and onto transfer | Registered 7446104081; strict producer 02 exited 0 with one standard-three native query and its full public head unchanged. Root composes the original projection, KernelLift, Euclidean model change and Hom operation; no reference epimorphism or projection is supplied or newly elected. Separate from the seventh packet |
+| UT30 | One global positive lower bound in the two given metrics for the same adjoint on compact parameter and mark spaces | Registered 7446314325; complete strong-quantifier contract and UT28 -> compact-set induction graph frozen and independently approved before source creation; strict producer 02 and separate import 01 both actual exit 0, each sole native closure standard-three; one declaration in `CompactMetricFloor.lean`; no continuous conorm, Hausdorff or nonempty-base premise; outside the seventh and eighth packet scopes |
 
 UT6 takes a continuous stabilized `J_x : (U_x × ℝ) ≃L V_x`, its continuous inverse, a section `k`, and an actual continuous fiber isometry `Q` carrying normalized `J_x(0,1)` to `k_x`. It constructs `C_x : U_x ≃L k_xᗮ` and a base-preserving homeomorphism from `TotalSpace U` to the actual perpendicular total space. Its forward action is the projection of `Q J(w,0)` and its inverse is the first component of `J⁻¹ Q⁻¹`. The unit norm and continuity of `k` follow from these inputs. The rank-based producer supplies `Q` in the intended pulse application. The initial stabilized data, identifications of the remaining canonical summands and the full finite iteration remain separate obligations.
 
@@ -101,5 +104,108 @@ separate nodes.
 
 ## Existing work excluded
 
+### UT28 metric adapter: fixed before implementation
+
+The plan SHA256 is `fd5532eb5fab39ea74afc44b349e5770137a4fd4a9b8385b115d4b0d353f61e5`.
+The only proposed source is `PrescribedMetricFloor.lean`, exporting
+`exists_prescribed_metric_kernel_adjoint_floor`. Its only project import
+is the original `Stress.BundleKernelConorm`. UT18 supplies the already
+checked instance-registration pattern, while the proof directly reuses
+Mathlib's topology-preserving metric structures, finite-dimensional
+adjoint and norm/inner-product identity.
+
+The dependency edges are: the two given continuous metrics and original
+bundle atlases -> separate topology-preserving Hilbert structures -> the
+same restricted adjoint at every parameter -> its literal metric-pairing
+identity; then the original Stress compact-mark floor -> the lower bound
+in the same two prescribed bilinear forms. The adjoint is selected before
+all centers and slice hypotheses. Compactness is required only for the
+mark space. Empty bases, empty marks and zero-dimensional fibers remain
+allowed. The source and residual target have only their original
+topological real-module structures as inputs; neither an old norm nor an
+equality of old and prescribed norms is assumed.
+
+Only the existing theorem-proof agent may implement this leaf after its
+coordination registration. The original Stress estimate, ReferenceEpi,
+metric projection and physical endpoint application retain their owners.
+The current import object is missing; dependency recovery and its actual
+receipt must precede any producer compilation. No source or successful
+compiler receipt existed at this graph-registration stage.
+
 Original Stress moving-mark incidence and whole-coefficient submersion remain with original #5. Existing Installation.PulseRotation is imported, not reimplemented. B01's low-rank quadratic detection is disjoint. No root Lake, public Target, shared DAG, or another window's file will be edited.
 
+### UT29 original-projection composition: fixed before implementation
+
+`METRIC_KERNEL_EXTENSION_PLAN.md`, SHA256
+`663366a28dd3e832e11d2a0a2dab2ef5bdf8193e89af8822b1b9a6fddd8882e6`,
+fixes one declaration `smooth_metric_kernel_extension`. The root and
+independent reviewer read its complete typed contract and the four
+original APIs. For the actual onto held row and an independent smooth
+metric, first fix the original Euclidean kernel atlas and the literal
+codomain restriction of the existing metric projection. For every given
+smooth kernel Hom map `T`, form exactly `A := T.comp P`. The output uses
+that same `A` in its smoothness, full continuous-linear-map restriction
+identity and restricted surjectivity; the pairing tests the same `P,g`.
+The arbitrary residual target needs only its original topological module
+fibers and normed model, with no finite-dimensional target, smooth target
+bundle, compactness or nonempty-base premise. The candidate's only
+missing original dependency is `Foundations.Phase1.KernelLift`, disjoint
+from both existing recovery queues. The actual material retraction,
+projection proofs, ReferenceEpi and physical endpoint remain owned by
+their original teams. Root implements only this new adapter after its
+own registration, preserving the earlier packet scopes.
+
+### UT30 compact parameter product: fixed before implementation
+
+`COMPACT_METRIC_FLOOR_PLAN.md`, SHA256
+`eef359ce349e1abf0271f2396b47f622b44b731ef6221f8ba8b2cecd0c2a67ea`,
+fixes the sole declaration
+`exists_compact_prescribed_metric_kernel_adjoint_floor`. UT28 supplies
+one `D` and its unconditional metric pairing before the two global Hom
+continuity premises and pointwise held/restricted-row surjectivity are
+introduced. Every resulting neighborhood estimate refers to this same
+`D`. For sets in compact `P`, the predicate is existence of one positive
+constant controlling all marks and residual vectors. The existing
+`IsCompact.induction_on` combines it: empty set uses `1`, restriction
+keeps a constant, union uses `min`, and the UT28 neighborhood statement
+supplies the final premise. The square roots are nonnegative, so each
+smaller constant preserves its bound. Compactness of `K` is already
+used by UT28. Empty `P/K` and zero-dimensional fibers stay included.
+Only the existing theorem-proof agent implements this leaf after its
+coordination registration. The two earlier fixed reader scopes remain
+unchanged; the original physical reference and endpoint retain their
+owners. The plan is not a new general compactness theorem.
+
+
+
+### Independent material extension and global floor reader
+
+The plan `MATERIAL_FLOOR_PACKET_PLAN.md` fixes one ninth consumer of
+UT26 -> the given reference-row pullback/composition -> UT29 and UT30.
+It selects one original-order comparison S/Psi before all R, uses the
+literal prescribed projection P and A=(R compose S) compose P, and
+selects the same adjoint D and its unconditional physical pairing before
+R's smoothness and onto assumptions. Those assumptions yield the same
+A's native Hom smoothness, exact kernel reading, and one positive floor
+for D over all of (M × I) × Theta. Both fixed marks remain explicit.
+`ChecksMaterialFloor.lean` strict attempt 03 actually exited 0, with its
+own declaration and UT30 both returning the standard-three axiom closure.
+All seven inputs stayed unchanged. The earlier two whole-file failures
+are retained. This is a consumer of a given R, not its existence proof.
+It is outside the seventh and eighth implementation scopes; its intended
+ninth integration has 56 frozen source identities and eleven targets.
+
+
+### UT31 period-one Fourier to physical radians: fixed before implementation
+
+Registered 7447007607, one source FourierAngleBridge.lean and one theorem
+mFourier_eq_physical_integer_character. The direct edges are the pinned
+Mathlib AddCircleMulti monomials and original TerminalHaar integer angles.
+The existing period change 1 -> 2*pi and its product homeomorphism are
+typed let terms; the target is the original integer-row toCircle value
+for every frequency and every unit-torus point. Empty coordinate types
+and negative integer frequencies are included. Source creation and native
+checks follow the complete phase1 plan; no extra homeomorphism, character
+or public instance is introduced. Scalar uniform density and the later
+sampling estimate remain separately planned. Physical bundle estimates
+and the enlarged endpoint retain the original Stress owner.

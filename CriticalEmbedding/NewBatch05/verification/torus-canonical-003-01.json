@@ -1,0 +1,228 @@
+{
+  "plan_seq": 3,
+  "module": "CriticalEmbedding.Installation.SlowDebit",
+  "package": "CriticalEmbedding",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Installation/SlowDebit.lean",
+  "source_pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "source_sha256_pinned": "54e50766a2fefc77eaa3c28a2aa5bb7d8bb2e14ab085e1594edd3004ee96ae42",
+  "queued_utc": "2026-12-05T22:21:58.170472+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:22:28.289471+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "54e50766a2fefc77eaa3c28a2aa5bb7d8bb2e14ab085e1594edd3004ee96ae42",
+  "space_before_workspace": 559755264,
+  "space_before_tmp": 2118770688,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SlowDebit.ilean": {
+      "sha256": "79530296f543c12d89200f0962a76651980623f80cb7f8f073bffa0e1982755c",
+      "bytes": 27489
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SlowDebit.olean": {
+      "sha256": "adabe5fd8af5112eb5c1990c9d250a7a34da0bbd25df1b7549d95ea8b8f2aad4",
+      "bytes": 966280
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/SlowDebit.c": {
+      "sha256": "1773a03573e13b053254625233510adfbed80579ce5e728719d7757af81ef9bd",
+      "bytes": 1500
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/SlowDebit.setup.json": {
+      "sha256": "ac447474732d4cd729960247297fca0e75920a5274d23feb1a25fbd20232be0c",
+      "bytes": 183
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+CriticalEmbedding.Installation.SlowDebit:leanArts"
+  ],
+  "global_files_before": 63314,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 12.037930880003842,
+  "source_sha256_after": "54e50766a2fefc77eaa3c28a2aa5bb7d8bb2e14ab085e1594edd3004ee96ae42",
+  "global_files_after": 63318,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SlowDebit.ilean": {
+      "sha256": "79530296f543c12d89200f0962a76651980623f80cb7f8f073bffa0e1982755c",
+      "bytes": 27489
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SlowDebit.ilean.hash": {
+      "sha256": "232505acf81b030634b727c7949b13b2256dbd1574e3c58e6803cf923f7206b1",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SlowDebit.olean": {
+      "sha256": "adabe5fd8af5112eb5c1990c9d250a7a34da0bbd25df1b7549d95ea8b8f2aad4",
+      "bytes": 966280
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SlowDebit.olean.hash": {
+      "sha256": "7eea4e758a6bc6456ee8fb5c3a09547d0275ff49fe7772e06d2c93f319373fb1",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SlowDebit.trace": {
+      "sha256": "cd783c0076c8b0c294da93629e56e4b2ce28256458af7115d26bb1c5d8f0f14d",
+      "bytes": 4345
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/SlowDebit.c": {
+      "sha256": "1773a03573e13b053254625233510adfbed80579ce5e728719d7757af81ef9bd",
+      "bytes": 1500
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/SlowDebit.c.hash": {
+      "sha256": "a1a92d01045e08639e153797d686e8a2da02a609dba4dcc177cd786ede1f28fd",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Installation/SlowDebit.setup.json": {
+      "sha256": "e59f753a0aa7dfe01c1376f2a68b23356139b26a4159f73735b31e4fe32760ff",
+      "bytes": 1793260
+    }
+  },
+  "raw_log_sha256": "916da9c840f4348dc39685a091738a8b03a5fbdeb5e7637ddb043108baeaed9a",
+  "all_changed_build_files": {
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Installation/SlowDebit.c": {
+      "before_stat": [
+        20464,
+        1500,
+        1796507538010429071,
+        33188
+      ],
+      "after_stat": [
+        21472,
+        1500,
+        1796509360345655843,
+        33188
+      ],
+      "sha256_after": "1773a03573e13b053254625233510adfbed80579ce5e728719d7757af81ef9bd",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Installation/SlowDebit.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        21475,
+        16,
+        1796509360496449130,
+        33188
+      ],
+      "sha256_after": "a1a92d01045e08639e153797d686e8a2da02a609dba4dcc177cd786ede1f28fd",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Installation/SlowDebit.setup.json": {
+      "before_stat": [
+        20460,
+        183,
+        1796507515613280201,
+        33188
+      ],
+      "after_stat": [
+        20460,
+        1793260,
+        1796509350829603570,
+        33188
+      ],
+      "sha256_after": "e59f753a0aa7dfe01c1376f2a68b23356139b26a4159f73735b31e4fe32760ff",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Installation/SlowDebit.ilean": {
+      "before_stat": [
+        20463,
+        27489,
+        1796507538010210767,
+        33188
+      ],
+      "after_stat": [
+        21471,
+        27489,
+        1796509360345465591,
+        33188
+      ],
+      "sha256_after": "79530296f543c12d89200f0962a76651980623f80cb7f8f073bffa0e1982755c",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Installation/SlowDebit.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        21474,
+        16,
+        1796509360496415770,
+        33188
+      ],
+      "sha256_after": "232505acf81b030634b727c7949b13b2256dbd1574e3c58e6803cf923f7206b1",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Installation/SlowDebit.olean": {
+      "before_stat": [
+        20462,
+        966280,
+        1796507537899755499,
+        33188
+      ],
+      "after_stat": [
+        21470,
+        966280,
+        1796509360248689246,
+        33188
+      ],
+      "sha256_after": "adabe5fd8af5112eb5c1990c9d250a7a34da0bbd25df1b7549d95ea8b8f2aad4",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Installation/SlowDebit.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        21473,
+        16,
+        1796509360496325026,
+        33188
+      ],
+      "sha256_after": "7eea4e758a6bc6456ee8fb5c3a09547d0275ff49fe7772e06d2c93f319373fb1",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Installation/SlowDebit.trace": {
+      "before_stat": null,
+      "after_stat": [
+        21476,
+        4345,
+        1796509360496737998,
+        33188
+      ],
+      "sha256_after": "cd783c0076c8b0c294da93629e56e4b2ce28256458af7115d26bb1c5d8f0f14d",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/SlowDebit.trace",
+    "sha256": "cd783c0076c8b0c294da93629e56e4b2ce28256458af7115d26bb1c5d8f0f14d",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "o": [
+        "d99c9ceee9648928.olean"
+      ],
+      "m": false,
+      "i": "5ac940fadee98fd7.ilean",
+      "c": "525474064b1c6154.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 559714304,
+  "space_after_tmp": 2115956736,
+  "lock_elapsed_seconds": 12.627835764011252,
+  "finished_utc": "2026-12-05T22:22:40.917288+00:00"
+}

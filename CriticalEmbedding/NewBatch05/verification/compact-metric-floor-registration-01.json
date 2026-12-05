@@ -1,0 +1,15 @@
+{
+  "time_utc": "2026-12-05T22:05:04.889133+00:00",
+  "main": "8a4c0b1a1d7ecdc28aa4786ee68487f88543194b",
+  "claim_comment": 7446314325,
+  "claims_read_through_before_registration": 7446269960,
+  "plan_sha256": "eef359ce349e1abf0271f2396b47f622b44b731ef6221f8ba8b2cecd0c2a67ea",
+  "source_existed_at_registration": false,
+  "producer_compiled_at_registration": false,
+  "source": "CriticalEmbedding/NewBatch05/CompactMetricFloor.lean",
+  "public_declarations": [
+    "CriticalEmbedding.NewBatch05.exists_compact_prescribed_metric_kernel_adjoint_floor"
+  ],
+  "direct_project_import": "CriticalEmbedding.NewBatch05.PrescribedMetricFloor",
+  "assigned_existing_agent": "/root/theorem_proof"
+}

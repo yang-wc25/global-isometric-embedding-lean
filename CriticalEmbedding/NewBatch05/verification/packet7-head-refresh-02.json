@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-05T23:02:53.566877+00:00",
+  "previous_parent": "6c92a8c6bca8fa898948870f2af19b1ed4dad5ed",
+  "new_parent": "4a3b3b8ad43b76ff82176b7915f7fec29e2fd263",
+  "new_tree": "2388fa585e240667ad5bcc8e54f873dee21ff53c",
+  "previous_candidate_sha256": "5f922bc39d3ea15b5b4fd739572d200d055c2bd1243c3950fa7d22a2ceba749a",
+  "previous_manifest_sha256": "43ef6882959dc4da7ab1db89c8587683985402bd58cbe740c5e7290e2e67379d",
+  "external_changed_blobs": 62,
+  "all_previous_657_contents_equal": true,
+  "existing_lean_controls_pins_owned_changes": [],
+  "actual_sync_receipt_sha256": "5f386d02cf2637333eb115e6f39c8af18c2ccc9dc101575ad1adfc2871bd3789",
+  "independent_review_of_previous_657": "root mailbox independent_audit confirms 651 unchanged plus manifest parent-only and 5 audit/sync/history metadata files",
+  "scope": "49 source, 10 native queries and 9-target actual Lake evidence unchanged",
+  "future_UT32_UT33": "registered7447244013 after frozen candidates; implementation outside this packet",
+  "required_metadata_changes": [
+    "prepublication_parent",
+    "main-sync-40.json",
+    "packet7-head-refresh-02.json"
+  ]
+}

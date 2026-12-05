@@ -1,0 +1,221 @@
+{
+  "module": "Smoothing.WeightedCoerciveInverse",
+  "source": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedCoerciveInverse.lean",
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "package": "globalEmbedding",
+  "expected_source_sha256": "af9bd5ca3287e93bba83396b451b369a4adf932fed62fcd541572ecdf59b3caa",
+  "source_git_blob": "d611a604d7264c01dd864a83fd5ce5dae4727fe5",
+  "queued_utc": "2026-12-05T21:47:20.877487+00:00",
+  "locked_utc": "2026-12-05T21:47:55.030880+00:00",
+  "block_slot": 3,
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean",
+    "LEAN_NUM_THREADS": "1",
+    "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "runtime_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+    "lock": "/workspace/shared/critical-lean-build.lock"
+  },
+  "source_before": "af9bd5ca3287e93bba83396b451b369a4adf932fed62fcd541572ecdf59b3caa",
+  "space_before": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 940990464,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2391056384,
+      "total_bytes": 5225701376
+    }
+  ],
+  "targets_before": {},
+  "mode": "verified pinned producer",
+  "donor_identity": {
+    "module": "Smoothing.WeightedCoerciveInverse",
+    "source_path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedCoerciveInverse.lean",
+    "source_git_blob": "d611a604d7264c01dd864a83fd5ce5dae4727fe5",
+    "source_sha256": "af9bd5ca3287e93bba83396b451b369a4adf932fed62fcd541572ecdf59b3caa",
+    "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+    "runtime": "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "original_lake_inputs": {
+      "deps": [
+        [
+          "globalEmbedding/Smoothing:extraDep",
+          [
+            [
+              "@globalEmbedding:extraDep",
+              "00000000000006bb"
+            ]
+          ]
+        ],
+        [
+          "imports",
+          [
+            [
+              "Smoothing.WeightedActualInverse transitive imports (legacy)",
+              "ed137d456fee2391"
+            ],
+            [
+              "Smoothing.WeightedActualInverse:importAllArts",
+              "3145178ba7935812"
+            ],
+            [
+              "GlobalEmbedding.Paper.CoerciveInverseBounds transitive imports (legacy)",
+              "b5b02d7d1ed2369f"
+            ],
+            [
+              "GlobalEmbedding.Paper.CoerciveInverseBounds:importAllArts",
+              "4147a95244753a86"
+            ],
+            [
+              "Mathlib.Analysis.Normed.Operator.Banach transitive imports (legacy)",
+              "8b58339f8911cc2b"
+            ],
+            [
+              "Mathlib.Analysis.Normed.Operator.Banach:importAllArts",
+              "4aac753a846f5241"
+            ]
+          ]
+        ]
+      ],
+      "libs": [
+        [
+          "import dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "package external libraries",
+          "00000000000006bb"
+        ],
+        [
+          "module dynlibs",
+          "00000000000006bb"
+        ],
+        [
+          "module plugins",
+          "00000000000006bb"
+        ]
+      ],
+      "Lean 4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc": "407ce514b71d5a10",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedCoerciveInverse.lean": "b2d8b1366d74eab0",
+      "options": "00000000000006bb",
+      "isModule: false": "feefd2a0d3a1847e",
+      "Module.name: Smoothing.WeightedCoerciveInverse": "31a2c1ba4434871c",
+      "Package.id?: (some globalEmbedding)": "2c52ac3f4be1ecad",
+      "Module.leanArgs: #[]": "00000000000006bb"
+    },
+    "original_lake_command": ".> LEAN_PATH=/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedCoerciveInverse.lean -o /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean -i /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.ilean -c /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.c --setup /workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.setup.json --json",
+    "files": {
+      ".olean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean",
+        "sha256": "60feeb9cdb458dd51eca901aeb7efcf33c756d3b327f4161feec0d9d1d299012",
+        "bytes": 118744
+      },
+      ".olean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean.hash",
+        "sha256": "a077b3c5d1bf70a224774e6c1202454b51ade6da6eb8a605917fa4e20929afd0",
+        "bytes": 16
+      },
+      ".ilean": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.ilean",
+        "sha256": "3cc46618ac9d56b0c58c6d95f1aa41bcc7d22c33f0a109829f5a52d49f3d5bac",
+        "bytes": 7177
+      },
+      ".ilean.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.ilean.hash",
+        "sha256": "5427a06fd61f217220fcc0f440162beaead9277856ec6ecc2ba0bee297d6fb70",
+        "bytes": 16
+      },
+      ".c": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.c",
+        "sha256": "257112b8a2f166effaa75019557b7beb71c1166b448bc47d46e51bf777bbd600",
+        "bytes": 2046
+      },
+      ".c.hash": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.c.hash",
+        "sha256": "bcbab0890bb2a3a4fbde7e03df333986956e8dbdd8b38ece95ad28ba54821c2f",
+        "bytes": 16
+      },
+      ".setup.json": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.setup.json",
+        "sha256": "5bc60480b4d34799ad3e33d5805702182c2d0e146e16b971c64b70c1b60f77ac",
+        "bytes": 1703175
+      },
+      ".trace": {
+        "path": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.trace",
+        "sha256": "eb5485d95dd46b6f4a95733ab1b2d2fae2a0a69641a6bbc7f3d6762d6592f8cd",
+        "bytes": 3533
+      }
+    }
+  },
+  "command": [
+    "copy-exclusive",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.ilean",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.ilean.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.c",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.c.hash",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.setup.json",
+    "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.trace"
+  ],
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-016-01.log",
+  "raw_log_sha256": "eacb1fea3ea67745641881acf01d3e49ef6856bf4e4d5163a9d5651bf2041b7d",
+  "source_after": "af9bd5ca3287e93bba83396b451b369a4adf932fed62fcd541572ecdf59b3caa",
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean.hash",
+      "sha256": "a077b3c5d1bf70a224774e6c1202454b51ade6da6eb8a605917fa4e20929afd0",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.ilean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.ilean",
+      "sha256": "3cc46618ac9d56b0c58c6d95f1aa41bcc7d22c33f0a109829f5a52d49f3d5bac",
+      "bytes": 7177
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.ilean.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.ilean.hash",
+      "sha256": "5427a06fd61f217220fcc0f440162beaead9277856ec6ecc2ba0bee297d6fb70",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.c": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.c",
+      "sha256": "257112b8a2f166effaa75019557b7beb71c1166b448bc47d46e51bf777bbd600",
+      "bytes": 2046
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.c.hash": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.c.hash",
+      "sha256": "bcbab0890bb2a3a4fbde7e03df333986956e8dbdd8b38ece95ad28ba54821c2f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.setup.json": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/ir/Smoothing/WeightedCoerciveInverse.setup.json",
+      "sha256": "5bc60480b4d34799ad3e33d5805702182c2d0e146e16b971c64b70c1b60f77ac",
+      "bytes": 1703175
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.trace": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.trace",
+      "sha256": "eb5485d95dd46b6f4a95733ab1b2d2fae2a0a69641a6bbc7f3d6762d6592f8cd",
+      "bytes": 3533
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean": {
+      "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/Smoothing/WeightedCoerciveInverse.olean",
+      "sha256": "60feeb9cdb458dd51eca901aeb7efcf33c756d3b327f4161feec0d9d1d299012",
+      "bytes": 118744
+    }
+  },
+  "space_after": [
+    {
+      "path": "/workspace/scratch/b3e2c98215a8/repo",
+      "free_bytes": 940986368,
+      "total_bytes": 20957446144
+    },
+    {
+      "path": "/tmp/b05-torus-dependencies",
+      "free_bytes": 2391056384,
+      "total_bytes": 5225701376
+    }
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-12-05T21:47:55.107483+00:00"
+}

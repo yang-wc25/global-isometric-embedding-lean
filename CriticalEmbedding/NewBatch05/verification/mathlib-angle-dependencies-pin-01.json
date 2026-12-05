@@ -1,0 +1,37 @@
+{
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "sources": [
+    {
+      "path": "Mathlib/Topology/Covering/Basic.lean",
+      "sha256": "74c51cd2009aafd9f05889cf2c64966786126f5336172c92dbd33e1e259b9b51",
+      "exact_pinned_git_blob": true
+    },
+    {
+      "path": "Mathlib/Topology/Covering/Quotient.lean",
+      "sha256": "ae832160d43d002fd749cbd6e9f9b800aa85b5ce72bf2b6fd71dad2fc95ffb3d",
+      "exact_pinned_git_blob": true
+    },
+    {
+      "path": "Mathlib/Topology/Covering/AddCircle.lean",
+      "sha256": "ba2159ccbad1a253129a607eb3adb58c8db38853d9d63932f85368ce1ed2fec1",
+      "exact_pinned_git_blob": true
+    },
+    {
+      "path": "Mathlib/Analysis/SpecialFunctions/Complex/Circle.lean",
+      "sha256": "cca0c5dcbf92996123948cbe3285fc118161525d2c5575f2878aaa0456ee99e1",
+      "exact_pinned_git_blob": true
+    },
+    {
+      "path": "Mathlib/Analysis/Normed/Module/Ball/Action.lean",
+      "sha256": "3e230ef304075fd05e1014b38aed3419bea4c6572307ca58eed33cc323351fed",
+      "exact_pinned_git_blob": true
+    },
+    {
+      "path": "Mathlib/Geometry/Manifold/Instances/Sphere.lean",
+      "sha256": "7a7a42bb2f66a0d0240d5ffdfc5205a200c9458e588c2fa953cd4c042361f32e",
+      "exact_pinned_git_blob": true
+    }
+  ],
+  "source_count": 6,
+  "kind": "read-only source identity check; no compiler run"
+}

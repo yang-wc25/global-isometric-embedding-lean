@@ -1,0 +1,39 @@
+{
+  "check_utc": "2026-12-05T21:53:15.567754+00:00",
+  "module": "CriticalEmbedding.Coefficients.Continuation.TorsionCharacterDetection",
+  "source_sha256": "1b415cdbba1155ab81e27eb41bfbf8af3c1068013a818ef15879c565eae73731",
+  "producer_receipt": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-039-01.json",
+  "producer_receipt_sha256": "6355be138fef9d09fa1eb7c3294c77c43a44140343f205ec1f2b924b228254aa",
+  "mode": "Complete four missing output facets already emitted by the same original compiler invocation. Existing facets left intact.",
+  "installed_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.ilean": "f269624d18045ee805906a40489dad8b2396746c20271cb9d07a00ff5f9cf1e6",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.c": "48401f0c9536706de6edc58431cfa812ac12398aa8eafa80c6d3fba645e90832",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.setup.json": "c05159679ec49c6338d95203a5b41e84eb24ba3942483de61e81b1c03e0b16c1",
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean": "222961b2555680613fc5a5ff8c65795d7af4dc3585d55b221dd935ba6ff1591d"
+  },
+  "produced": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean.server": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean.server",
+      "sha256": "604e27eb6b9630b12914eafeaeab7653d1d1ea8ad504cb0242d1c3fc4982afcd",
+      "bytes": 4048
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean.private": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.olean.private",
+      "sha256": "5028c971f283590d7e9c376aacac5d478ef13e2fe51a7601d3eb498e5d0aa6ae",
+      "bytes": 158960
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.ir": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.ir",
+      "sha256": "a00adedb82ef78a072b4755f4f59b173f52d1b047f3bc21432a6e367b1fb017e",
+      "bytes": 5368
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.ir.sig": {
+      "source": "/tmp/b05-torus-dependencies/torus-import-stage-01/CriticalEmbedding/Coefficients/Continuation/TorsionCharacterDetection.ir.sig",
+      "sha256": "a240c7196272252726ed1a4c0c24fad987047d6dd1ed56bca12c78562fef84fb",
+      "bytes": 176
+    }
+  },
+  "exit_code": 0,
+  "raw_log": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch05/verification/torus-import-dependencies-039-extra-01.log",
+  "raw_log_sha256": "d96cc338e9530773aa9959315acdffe20a9b13ba0c14bc61b2ad7d7aebdb9fd5"
+}

@@ -1,0 +1,388 @@
+{
+  "plan_seq": 18,
+  "module": "Mathlib.MeasureTheory.Function.ConditionalExpectation.AEMeasurable",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "907eab65ef5a4000aa4b09c10f50e44b9e5ce2f10b70503acf5217351bf11032",
+  "queued_utc": "2026-12-05T22:25:44.106930+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:25:44.106966+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "907eab65ef5a4000aa4b09c10f50e44b9e5ce2f10b70503acf5217351bf11032",
+  "space_before_workspace": 561680384,
+  "space_before_tmp": 2100060160,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ilean": {
+      "sha256": "93cbeb2d7922778f0fb0e632a862e20fefae591cf9824dae82781779133478d3",
+      "bytes": 68205
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ir": {
+      "sha256": "420ee30600c39d892e2880fca6b05a67c3af70285dbc3560496b85bbc6ae7186",
+      "bytes": 5488
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ir.sig": {
+      "sha256": "9d3f21671bad8087cf3cf735f3032d4b3d74836a29da86cad216c690bf2af905",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean": {
+      "sha256": "606030b2a563c4265f14068955be8a6865b183c94563f6b952bbb2dfeadf7e8e",
+      "bytes": 339920
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean.private": {
+      "sha256": "51b202177bb818bbbde61c6e0e124a993279d1dc8974e451a3ab8d7d6f615b8e",
+      "bytes": 422736
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean.server": {
+      "sha256": "4d52f7ba16980ae27a4581453d85443059ea49e1c7cdc369b21102224d9b9545",
+      "bytes": 16208
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.c": {
+      "sha256": "7c915c652278cca032c70298b680721b807f310b1cbba3b91e52fe9937219515",
+      "bytes": 7528
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.setup.json": {
+      "sha256": "866c80d1f99b93eeee783a36ccf0721fe7ee0ecb988bd87737b0e694e5fee495",
+      "bytes": 586
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.MeasureTheory.Function.ConditionalExpectation.AEMeasurable:leanArts"
+  ],
+  "global_files_before": 63426,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 5.596618745999876,
+  "source_sha256_after": "907eab65ef5a4000aa4b09c10f50e44b9e5ce2f10b70503acf5217351bf11032",
+  "global_files_after": 63434,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ilean": {
+      "sha256": "93cbeb2d7922778f0fb0e632a862e20fefae591cf9824dae82781779133478d3",
+      "bytes": 68205
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ilean.hash": {
+      "sha256": "393fc34d919e3b763c7962d7600f5f6dc913819ce1f3d9e03e6b857bed333cf9",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ir": {
+      "sha256": "420ee30600c39d892e2880fca6b05a67c3af70285dbc3560496b85bbc6ae7186",
+      "bytes": 5488
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ir.hash": {
+      "sha256": "a39be1061d6712f211beae5fdd6080ea74f0cb8868c62cf70acb27eefc8fd1bb",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ir.sig": {
+      "sha256": "9d3f21671bad8087cf3cf735f3032d4b3d74836a29da86cad216c690bf2af905",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ir.sig.hash": {
+      "sha256": "43d69d89650c49d384b689b7d3b036243555a65744a56305ebf694b6887e337c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean": {
+      "sha256": "606030b2a563c4265f14068955be8a6865b183c94563f6b952bbb2dfeadf7e8e",
+      "bytes": 339920
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean.hash": {
+      "sha256": "803a8f48b5583ab56b87ced011424e52d7d25f14970bfbaa6d003c84a7af7c0d",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean.private": {
+      "sha256": "51b202177bb818bbbde61c6e0e124a993279d1dc8974e451a3ab8d7d6f615b8e",
+      "bytes": 422736
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean.private.hash": {
+      "sha256": "20542d2df9983dba2d865114bd70a37ad05c102599a79d81f4223a0fdbf452bd",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean.server": {
+      "sha256": "4d52f7ba16980ae27a4581453d85443059ea49e1c7cdc369b21102224d9b9545",
+      "bytes": 16208
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean.server.hash": {
+      "sha256": "ed719dc9bc161d49690d40002a25fc4766320ec63032856c162c7c825b6f9abd",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.trace": {
+      "sha256": "7aa5aafd4cbbcd21d2c1534ee10c41bb716014eb2d98f78cef1c9e041b0bad48",
+      "bytes": 4021
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.c": {
+      "sha256": "7c915c652278cca032c70298b680721b807f310b1cbba3b91e52fe9937219515",
+      "bytes": 7528
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.c.hash": {
+      "sha256": "d4cf24c634bd91d18aa7931478677cd014753cac9da99f207581df8d674cac9c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.setup.json": {
+      "sha256": "6d734d1b2a157d25aad084b5ea4dbbe74b6177f33644743bace9d05bda724592",
+      "bytes": 1412231
+    }
+  },
+  "raw_log_sha256": "f1902e803e2b3325129c5dc3c7fc2275baa65bfc22a3ddf7ec157ed0c1c09159",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.c": {
+      "before_stat": [
+        859776,
+        7528,
+        1796507932321760415,
+        33188
+      ],
+      "after_stat": [
+        862307,
+        7528,
+        1796509549683845663,
+        33188
+      ],
+      "sha256_after": "7c915c652278cca032c70298b680721b807f310b1cbba3b91e52fe9937219515",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862314,
+        16,
+        1796509549755006712,
+        33188
+      ],
+      "sha256_after": "d4cf24c634bd91d18aa7931478677cd014753cac9da99f207581df8d674cac9c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.setup.json": {
+      "before_stat": [
+        859664,
+        586,
+        1796507927256685974,
+        33188
+      ],
+      "after_stat": [
+        859664,
+        1412231,
+        1796509546171129542,
+        33188
+      ],
+      "sha256_after": "6d734d1b2a157d25aad084b5ea4dbbe74b6177f33644743bace9d05bda724592",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ilean": {
+      "before_stat": [
+        859769,
+        68205,
+        1796507932321114549,
+        33188
+      ],
+      "after_stat": [
+        862306,
+        68205,
+        1796509549683234738,
+        33188
+      ],
+      "sha256_after": "93cbeb2d7922778f0fb0e632a862e20fefae591cf9824dae82781779133478d3",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862311,
+        16,
+        1796509549754923719,
+        33188
+      ],
+      "sha256_after": "393fc34d919e3b763c7962d7600f5f6dc913819ce1f3d9e03e6b857bed333cf9",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ir": {
+      "before_stat": [
+        859768,
+        5488,
+        1796507932178566588,
+        33188
+      ],
+      "after_stat": [
+        862305,
+        5488,
+        1796509549543135252,
+        33188
+      ],
+      "sha256_after": "420ee30600c39d892e2880fca6b05a67c3af70285dbc3560496b85bbc6ae7186",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862313,
+        16,
+        1796509549754980052,
+        33188
+      ],
+      "sha256_after": "a39be1061d6712f211beae5fdd6080ea74f0cb8868c62cf70acb27eefc8fd1bb",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ir.sig": {
+      "before_stat": [
+        859767,
+        176,
+        1796507932178478107,
+        33188
+      ],
+      "after_stat": [
+        862304,
+        176,
+        1796509549543013452,
+        33188
+      ],
+      "sha256_after": "9d3f21671bad8087cf3cf735f3032d4b3d74836a29da86cad216c690bf2af905",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862312,
+        16,
+        1796509549754949828,
+        33188
+      ],
+      "sha256_after": "43d69d89650c49d384b689b7d3b036243555a65744a56305ebf694b6887e337c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean": {
+      "before_stat": [
+        859666,
+        339920,
+        1796507932167931239,
+        33188
+      ],
+      "after_stat": [
+        862301,
+        339920,
+        1796509549532786936,
+        33188
+      ],
+      "sha256_after": "606030b2a563c4265f14068955be8a6865b183c94563f6b952bbb2dfeadf7e8e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862308,
+        16,
+        1796509549754458089,
+        33188
+      ],
+      "sha256_after": "803a8f48b5583ab56b87ced011424e52d7d25f14970bfbaa6d003c84a7af7c0d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean.private": {
+      "before_stat": [
+        859764,
+        422736,
+        1796507932171931235,
+        33188
+      ],
+      "after_stat": [
+        862303,
+        422736,
+        1796509549536786938,
+        33188
+      ],
+      "sha256_after": "51b202177bb818bbbde61c6e0e124a993279d1dc8974e451a3ab8d7d6f615b8e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862310,
+        16,
+        1796509549754785114,
+        33188
+      ],
+      "sha256_after": "20542d2df9983dba2d865114bd70a37ad05c102599a79d81f4223a0fdbf452bd",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean.server": {
+      "before_stat": [
+        859667,
+        16208,
+        1796507932171169651,
+        33188
+      ],
+      "after_stat": [
+        862302,
+        16208,
+        1796509549534733576,
+        33188
+      ],
+      "sha256_after": "4d52f7ba16980ae27a4581453d85443059ea49e1c7cdc369b21102224d9b9545",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        862309,
+        16,
+        1796509549754546921,
+        33188
+      ],
+      "sha256_after": "ed719dc9bc161d49690d40002a25fc4766320ec63032856c162c7c825b6f9abd",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.trace": {
+      "before_stat": null,
+      "after_stat": [
+        862315,
+        4021,
+        1796509549755253497,
+        33188
+      ],
+      "sha256_after": "7aa5aafd4cbbcd21d2c1534ee10c41bb716014eb2d98f78cef1c9e041b0bad48",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/ConditionalExpectation/AEMeasurable.trace",
+    "sha256": "7aa5aafd4cbbcd21d2c1534ee10c41bb716014eb2d98f78cef1c9e041b0bad48",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "c078b73b66fc8445.ir.sig",
+      "r": "82bda4273dbff176.ir",
+      "o": [
+        "24d50a93311d587e.olean",
+        "62db39a44ca9fcdb.olean.server",
+        "555c057de9241ef8.olean.private"
+      ],
+      "m": true,
+      "i": "28bab12915e1b42b.ilean",
+      "c": "926f79a50ab32d32.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 559357952,
+  "space_after_tmp": 2100060160,
+  "lock_elapsed_seconds": 6.156411768999533,
+  "finished_utc": "2026-12-05T22:25:50.263381+00:00"
+}

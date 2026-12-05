@@ -1,0 +1,228 @@
+{
+  "plan_seq": 1,
+  "module": "GlobalEmbedding.Paper.FreeFiniteProductManifold",
+  "package": "globalEmbedding",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/FreeFiniteProductManifold.lean",
+  "source_pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "source_sha256_pinned": "10bbcf0a1496572fe680c8d7e25379d9709e12841a57ebfdf96860e4ca9d4ed0",
+  "queued_utc": "2026-12-05T22:21:22.949312+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:21:22.949427+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "10bbcf0a1496572fe680c8d7e25379d9709e12841a57ebfdf96860e4ca9d4ed0",
+  "space_before_workspace": 571215872,
+  "space_before_tmp": 2121539584,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.ilean": {
+      "sha256": "a1f32efcc493dad0abb20b30822f9ebf23dd380b59b9dbe450d1ea799ab993a6",
+      "bytes": 9165
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.olean": {
+      "sha256": "c2db68df0d7a5270da9a5b7d08a040aa371df3e368c6586f7f1350c971e2dcf2",
+      "bytes": 162832
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FreeFiniteProductManifold.c": {
+      "sha256": "bf423bf267d59d2f9d87fef8f3015893ef5b6b246dc57283411b8c5b0a3e6f1b",
+      "bytes": 3581
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FreeFiniteProductManifold.setup.json": {
+      "sha256": "91ce2f0496124768763544854d4d0b594880fb1119f9377fd4a1d8f116a848b3",
+      "bytes": 188
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+GlobalEmbedding.Paper.FreeFiniteProductManifold:leanArts"
+  ],
+  "global_files_before": 63306,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 6.779532417989685,
+  "source_sha256_after": "10bbcf0a1496572fe680c8d7e25379d9709e12841a57ebfdf96860e4ca9d4ed0",
+  "global_files_after": 63310,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.ilean": {
+      "sha256": "a1f32efcc493dad0abb20b30822f9ebf23dd380b59b9dbe450d1ea799ab993a6",
+      "bytes": 9165
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.ilean.hash": {
+      "sha256": "041cea79f141f390ba90c1874c71a79d9afad049ff1b32b62a6c25c5807d0f94",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.olean": {
+      "sha256": "c2db68df0d7a5270da9a5b7d08a040aa371df3e368c6586f7f1350c971e2dcf2",
+      "bytes": 162832
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.olean.hash": {
+      "sha256": "20c695e81d39f6187bc5008f8f2cd89378be902ea02e02cc287dc0a5df80d8e6",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.trace": {
+      "sha256": "b1a41b8d6cab03af5092381efdf15d39b9c256b5671372783a026774c3395846",
+      "bytes": 3516
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FreeFiniteProductManifold.c": {
+      "sha256": "bf423bf267d59d2f9d87fef8f3015893ef5b6b246dc57283411b8c5b0a3e6f1b",
+      "bytes": 3581
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FreeFiniteProductManifold.c.hash": {
+      "sha256": "6189a15c4c61057a0a4e1e0de532af57f0b5d569be24f4e2020661be633df131",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FreeFiniteProductManifold.setup.json": {
+      "sha256": "81b8213161efdfc5d7d4804c0be33a14fb8b19b361d06199b98977616c1e8d6d",
+      "bytes": 1696819
+    }
+  },
+  "raw_log_sha256": "55160a2bcaacaf3c8b2a38140a037b9d1ce76cd7991bade94d2feecd077e4f93",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FreeFiniteProductManifold.c": {
+      "before_stat": [
+        855555,
+        3581,
+        1796507063603358730,
+        33188
+      ],
+      "after_stat": [
+        991983,
+        3581,
+        1796509290166477210,
+        33188
+      ],
+      "sha256_after": "bf423bf267d59d2f9d87fef8f3015893ef5b6b246dc57283411b8c5b0a3e6f1b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FreeFiniteProductManifold.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        992002,
+        16,
+        1796509290299109483,
+        33188
+      ],
+      "sha256_after": "6189a15c4c61057a0a4e1e0de532af57f0b5d569be24f4e2020661be633df131",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/ir/GlobalEmbedding/Paper/FreeFiniteProductManifold.setup.json": {
+      "before_stat": [
+        855540,
+        188,
+        1796507061464727418,
+        33188
+      ],
+      "after_stat": [
+        855540,
+        1696819,
+        1796509286672654231,
+        33188
+      ],
+      "sha256_after": "81b8213161efdfc5d7d4804c0be33a14fb8b19b361d06199b98977616c1e8d6d",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.ilean": {
+      "before_stat": [
+        855548,
+        9165,
+        1796507063602557793,
+        33188
+      ],
+      "after_stat": [
+        991982,
+        9165,
+        1796509290166087492,
+        33188
+      ],
+      "sha256_after": "a1f32efcc493dad0abb20b30822f9ebf23dd380b59b9dbe450d1ea799ab993a6",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        991985,
+        16,
+        1796509290298667759,
+        33188
+      ],
+      "sha256_after": "041cea79f141f390ba90c1874c71a79d9afad049ff1b32b62a6c25c5807d0f94",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.olean": {
+      "before_stat": [
+        855545,
+        162832,
+        1796507063579492559,
+        33188
+      ],
+      "after_stat": [
+        991981,
+        162832,
+        1796509290133762085,
+        33188
+      ],
+      "sha256_after": "c2db68df0d7a5270da9a5b7d08a040aa371df3e368c6586f7f1350c971e2dcf2",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        991984,
+        16,
+        1796509290296656476,
+        33188
+      ],
+      "sha256_after": "20c695e81d39f6187bc5008f8f2cd89378be902ea02e02cc287dc0a5df80d8e6",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.trace": {
+      "before_stat": null,
+      "after_stat": [
+        992003,
+        3516,
+        1796509290299351532,
+        33188
+      ],
+      "sha256_after": "b1a41b8d6cab03af5092381efdf15d39b9c256b5671372783a026774c3395846",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FreeFiniteProductManifold.trace",
+    "sha256": "b1a41b8d6cab03af5092381efdf15d39b9c256b5671372783a026774c3395846",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "o": [
+        "b78b7ca209e9f311.olean"
+      ],
+      "m": false,
+      "i": "532d981564f6e705.ilean",
+      "c": "7d7f67ff2ae689d0.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 569319424,
+  "space_after_tmp": 2121539584,
+  "lock_elapsed_seconds": 7.828372197007411,
+  "finished_utc": "2026-12-05T22:21:30.777802+00:00"
+}

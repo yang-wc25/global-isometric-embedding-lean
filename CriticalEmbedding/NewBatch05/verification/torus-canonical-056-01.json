@@ -1,0 +1,388 @@
+{
+  "plan_seq": 56,
+  "module": "Mathlib.Probability.Process.HittingTime",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/Process/HittingTime.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "48a7b7f18dff4734230077c62ddc431a2f37165783ea81b6a35a2b601bffd36e",
+  "queued_utc": "2026-12-05T22:30:32.625129+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:30:32.625159+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "48a7b7f18dff4734230077c62ddc431a2f37165783ea81b6a35a2b601bffd36e",
+  "space_before_workspace": 461418496,
+  "space_before_tmp": 2090541056,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ilean": {
+      "sha256": "7358faa64dc2588c4951d80c900acea3e67f23e6eb3ab4fc272044aa83788d55",
+      "bytes": 52559
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ir": {
+      "sha256": "2b650afb8446aa589c74afc80d5c06372fd6530cf80d7584eacc502477c8a915",
+      "bytes": 1760
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ir.sig": {
+      "sha256": "32c0b158b1bcbfae72a3163ce809f1334bc7bf4d7c419a56be57a3c6def9e0b9",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean": {
+      "sha256": "312d5db381af9e8da10457a35bdecdfccbd72f92b07b91b3000bc486a40ca995",
+      "bytes": 116392
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean.private": {
+      "sha256": "30448f5fc032b744f5e6b7f80edc374f6c8883ac9b8d5d571dec3c931645f479",
+      "bytes": 604200
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean.server": {
+      "sha256": "7d2b86cb47e069e86007f76c7d8b13e37842a80e649b2abbf8a915d27e574858",
+      "bytes": 15008
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Process/HittingTime.c": {
+      "sha256": "33889b229caf7fba13b3a803eebe24822115569d7d3fd8486d6b8244b2772087",
+      "bytes": 3439
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Process/HittingTime.setup.json": {
+      "sha256": "c6eb40afe63f6c76d4cc9fe9e236a1b16453c07b96a23a85ae10a63bc9ebd923",
+      "bytes": 559
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Probability.Process.HittingTime:leanArts"
+  ],
+  "global_files_before": 63737,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 4.449594719000743,
+  "source_sha256_after": "48a7b7f18dff4734230077c62ddc431a2f37165783ea81b6a35a2b601bffd36e",
+  "global_files_after": 63745,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ilean": {
+      "sha256": "7358faa64dc2588c4951d80c900acea3e67f23e6eb3ab4fc272044aa83788d55",
+      "bytes": 52559
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ilean.hash": {
+      "sha256": "f62f365f68cf7f377060bb2e8da4cdac31c15fce265999797a3f60fbeaac41e1",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ir": {
+      "sha256": "2b650afb8446aa589c74afc80d5c06372fd6530cf80d7584eacc502477c8a915",
+      "bytes": 1760
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ir.hash": {
+      "sha256": "ddcac14eddb072f1326e9e24fe838c35c51939cb57b5e3192d5ccfa05bc2e849",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ir.sig": {
+      "sha256": "32c0b158b1bcbfae72a3163ce809f1334bc7bf4d7c419a56be57a3c6def9e0b9",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ir.sig.hash": {
+      "sha256": "08dc10ed6fe1f65f90e3b203bb2696be66e074a96a4e3c413ecaaba9408ed82f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean": {
+      "sha256": "312d5db381af9e8da10457a35bdecdfccbd72f92b07b91b3000bc486a40ca995",
+      "bytes": 116392
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean.hash": {
+      "sha256": "d4a69cc2115c0c8336bf91183c27271e2e73082231a674d393751ebf404ace64",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean.private": {
+      "sha256": "30448f5fc032b744f5e6b7f80edc374f6c8883ac9b8d5d571dec3c931645f479",
+      "bytes": 604200
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean.private.hash": {
+      "sha256": "28c7725e0d0fc255d8f3ec832a6502f187a54df234634eed1648caf61b65f688",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean.server": {
+      "sha256": "7d2b86cb47e069e86007f76c7d8b13e37842a80e649b2abbf8a915d27e574858",
+      "bytes": 15008
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean.server.hash": {
+      "sha256": "a36392638048e917200494a907f52331c291cc7a93d1d64a6db4a1ca4fef948f",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.trace": {
+      "sha256": "a1d238c628b3c474596b703083a988feccd456d22dab6f67c87c0ec25f40e229",
+      "bytes": 3749
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Process/HittingTime.c": {
+      "sha256": "33889b229caf7fba13b3a803eebe24822115569d7d3fd8486d6b8244b2772087",
+      "bytes": 3439
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Process/HittingTime.c.hash": {
+      "sha256": "0cdd2f1e653f762e0af8a548c42d63ceadca389918d018f1b034e0f1bda12506",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Process/HittingTime.setup.json": {
+      "sha256": "2a872eb361f73492137668118679a725e98e24989aa3d55887cb7c7c9ca17884",
+      "bytes": 1506723
+    }
+  },
+  "raw_log_sha256": "9a652ef338419da0147e6dbb70a6907985de5dd8cda51225da1538f98e86819c",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Process/HittingTime.c": {
+      "before_stat": [
+        1079853,
+        3439,
+        1796508477696151730,
+        33188
+      ],
+      "after_stat": [
+        1081365,
+        3439,
+        1796509837070811944,
+        33188
+      ],
+      "sha256_after": "33889b229caf7fba13b3a803eebe24822115569d7d3fd8486d6b8244b2772087",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Process/HittingTime.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081372,
+        16,
+        1796509837140006121,
+        33188
+      ],
+      "sha256_after": "0cdd2f1e653f762e0af8a548c42d63ceadca389918d018f1b034e0f1bda12506",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/Process/HittingTime.setup.json": {
+      "before_stat": [
+        1079846,
+        559,
+        1796508471956921465,
+        33188
+      ],
+      "after_stat": [
+        1079846,
+        1506723,
+        1796509834768933928,
+        33188
+      ],
+      "sha256_after": "2a872eb361f73492137668118679a725e98e24989aa3d55887cb7c7c9ca17884",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ilean": {
+      "before_stat": [
+        1079852,
+        52559,
+        1796508477695782313,
+        33188
+      ],
+      "after_stat": [
+        1081364,
+        52559,
+        1796509837070366535,
+        33188
+      ],
+      "sha256_after": "7358faa64dc2588c4951d80c900acea3e67f23e6eb3ab4fc272044aa83788d55",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081369,
+        16,
+        1796509837139928867,
+        33188
+      ],
+      "sha256_after": "f62f365f68cf7f377060bb2e8da4cdac31c15fce265999797a3f60fbeaac41e1",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ir": {
+      "before_stat": [
+        1079851,
+        1760,
+        1796508477522999551,
+        33188
+      ],
+      "after_stat": [
+        1081363,
+        1760,
+        1796509836922973399,
+        33188
+      ],
+      "sha256_after": "2b650afb8446aa589c74afc80d5c06372fd6530cf80d7584eacc502477c8a915",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081371,
+        16,
+        1796509837139980363,
+        33188
+      ],
+      "sha256_after": "ddcac14eddb072f1326e9e24fe838c35c51939cb57b5e3192d5ccfa05bc2e849",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ir.sig": {
+      "before_stat": [
+        1079850,
+        176,
+        1796508477522895998,
+        33188
+      ],
+      "after_stat": [
+        1081362,
+        176,
+        1796509836922940210,
+        33188
+      ],
+      "sha256_after": "32c0b158b1bcbfae72a3163ce809f1334bc7bf4d7c419a56be57a3c6def9e0b9",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081370,
+        16,
+        1796509837139951720,
+        33188
+      ],
+      "sha256_after": "08dc10ed6fe1f65f90e3b203bb2696be66e074a96a4e3c413ecaaba9408ed82f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean": {
+      "before_stat": [
+        1079847,
+        116392,
+        1796508477501876879,
+        33188
+      ],
+      "after_stat": [
+        1081359,
+        116392,
+        1796509836908935025,
+        33188
+      ],
+      "sha256_after": "312d5db381af9e8da10457a35bdecdfccbd72f92b07b91b3000bc486a40ca995",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081366,
+        16,
+        1796509837139451900,
+        33188
+      ],
+      "sha256_after": "d4a69cc2115c0c8336bf91183c27271e2e73082231a674d393751ebf404ace64",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean.private": {
+      "before_stat": [
+        1079849,
+        604200,
+        1796508477516201650,
+        33188
+      ],
+      "after_stat": [
+        1081361,
+        604200,
+        1796509836916935030,
+        33188
+      ],
+      "sha256_after": "30448f5fc032b744f5e6b7f80edc374f6c8883ac9b8d5d571dec3c931645f479",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081368,
+        16,
+        1796509837139870921,
+        33188
+      ],
+      "sha256_after": "28c7725e0d0fc255d8f3ec832a6502f187a54df234634eed1648caf61b65f688",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean.server": {
+      "before_stat": [
+        1079848,
+        15008,
+        1796508477502879384,
+        33188
+      ],
+      "after_stat": [
+        1081360,
+        15008,
+        1796509836912774431,
+        33188
+      ],
+      "sha256_after": "7d2b86cb47e069e86007f76c7d8b13e37842a80e649b2abbf8a915d27e574858",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        1081367,
+        16,
+        1796509837139503767,
+        33188
+      ],
+      "sha256_after": "a36392638048e917200494a907f52331c291cc7a93d1d64a6db4a1ca4fef948f",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.trace": {
+      "before_stat": null,
+      "after_stat": [
+        1081373,
+        3749,
+        1796509837140235381,
+        33188
+      ],
+      "sha256_after": "a1d238c628b3c474596b703083a988feccd456d22dab6f67c87c0ec25f40e229",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/Process/HittingTime.trace",
+    "sha256": "a1d238c628b3c474596b703083a988feccd456d22dab6f67c87c0ec25f40e229",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "063a0ab1db21e25a.ir.sig",
+      "r": "b195cb75c5115e64.ir",
+      "o": [
+        "9cb928848916528b.olean",
+        "1f69c424584bcee6.olean.server",
+        "a2384bafb41e968e.olean.private"
+      ],
+      "m": true,
+      "i": "060813d8d99534d0.ilean",
+      "c": "4933e55b4cdcae3b.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 459071488,
+  "space_after_tmp": 2090541056,
+  "lock_elapsed_seconds": 5.005823574989336,
+  "finished_utc": "2026-12-05T22:30:37.630986+00:00"
+}

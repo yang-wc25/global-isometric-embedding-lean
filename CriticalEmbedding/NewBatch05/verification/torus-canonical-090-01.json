@@ -1,0 +1,388 @@
+{
+  "plan_seq": 90,
+  "module": "Mathlib.Probability.IdentDistrib",
+  "package": "mathlib",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/Mathlib/Probability/IdentDistrib.lean",
+  "source_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256_pinned": "6b570dd12c3fb9fb6adf0b9fd77189a1b6cd5e6c2648f4005f8dd9e82f3cd227",
+  "queued_utc": "2026-12-05T22:36:33.109145+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:36:33.109176+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "6b570dd12c3fb9fb6adf0b9fd77189a1b6cd5e6c2648f4005f8dd9e82f3cd227",
+  "space_before_workspace": 376098816,
+  "space_before_tmp": 2081599488,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ilean": {
+      "sha256": "2d29ee08a3309e75e444d387a4e73d1ecf1aacbb7a48df8eac7822407df1cb9c",
+      "bytes": 53959
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ir": {
+      "sha256": "6d9aa9e8a5a783c2b6698c156d25618abf1004ed3881e62846426d32c49f04af",
+      "bytes": 10536
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ir.sig": {
+      "sha256": "a38bce6d133bc866428192f4ff4c4eeead6c6bfd002d7bfc3176135edb52e5b8",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean": {
+      "sha256": "9c09db57785b577d64ab187a6a923cf22580bcb44691a60ecc5bd244782ba96b",
+      "bytes": 142072
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean.private": {
+      "sha256": "10c30aea2afec984377d44699dd64039cedadbfc1184635fb9ba791bf0096c27",
+      "bytes": 318016
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean.server": {
+      "sha256": "cde3a95706454dcae9cb2cdbc3ca9e0a381addd9d1cc48432f8fcbdeb2e6dda5",
+      "bytes": 15392
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/IdentDistrib.c": {
+      "sha256": "75e8151cbb93bb9ce89b50e83a746079524db17b7b045456851ecb39009d6d1c",
+      "bytes": 22644
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/IdentDistrib.setup.json": {
+      "sha256": "a72d4532ab5bf7aa78e8c34837550a48a5cf97af0f48708385040dc08638db0c",
+      "bytes": 552
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+Mathlib.Probability.IdentDistrib:leanArts"
+  ],
+  "global_files_before": 64016,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 3.675153000993305,
+  "source_sha256_after": "6b570dd12c3fb9fb6adf0b9fd77189a1b6cd5e6c2648f4005f8dd9e82f3cd227",
+  "global_files_after": 64024,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ilean": {
+      "sha256": "2d29ee08a3309e75e444d387a4e73d1ecf1aacbb7a48df8eac7822407df1cb9c",
+      "bytes": 53959
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ilean.hash": {
+      "sha256": "fcfd4964bcb575c515009f6f117db665e6d873e31a2629f3956591dc390188df",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ir": {
+      "sha256": "6d9aa9e8a5a783c2b6698c156d25618abf1004ed3881e62846426d32c49f04af",
+      "bytes": 10536
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ir.hash": {
+      "sha256": "182d7501716f197e75bf41333f9c00068e494ad71667b025dcc71bc7bd979177",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ir.sig": {
+      "sha256": "a38bce6d133bc866428192f4ff4c4eeead6c6bfd002d7bfc3176135edb52e5b8",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ir.sig.hash": {
+      "sha256": "b9622cc2e9fbe229c4658ab3857a05de9f5c25cf23f4840bc3bc40cf9b8b5f6b",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean": {
+      "sha256": "9c09db57785b577d64ab187a6a923cf22580bcb44691a60ecc5bd244782ba96b",
+      "bytes": 142072
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean.hash": {
+      "sha256": "d515fa8a213310078d409fc01983031820f521773c341e342483cd8bd54cd617",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean.private": {
+      "sha256": "10c30aea2afec984377d44699dd64039cedadbfc1184635fb9ba791bf0096c27",
+      "bytes": 318016
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean.private.hash": {
+      "sha256": "3a0ad3fff97b95610700f4bab356305ea14bd8a37ea4c1e56e461f4305483336",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean.server": {
+      "sha256": "cde3a95706454dcae9cb2cdbc3ca9e0a381addd9d1cc48432f8fcbdeb2e6dda5",
+      "bytes": 15392
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean.server.hash": {
+      "sha256": "d6ae7b2e07a83aab3c7ba19f93e5da6abe89201e9792e1debc5e204555e4dd00",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.trace": {
+      "sha256": "f8d02dd8ec03933dce6c27c144ade21359d12f502ba810db1521def63156d9fe",
+      "bytes": 3725
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/IdentDistrib.c": {
+      "sha256": "75e8151cbb93bb9ce89b50e83a746079524db17b7b045456851ecb39009d6d1c",
+      "bytes": 22644
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/IdentDistrib.c.hash": {
+      "sha256": "72de37c9269963235a9e99bae82a933471610add45324f2b38c788a86af24513",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/IdentDistrib.setup.json": {
+      "sha256": "4b1871b99634b5d7e80134ef7947cf352bf596aec7141888666516570beac15e",
+      "bytes": 1508642
+    }
+  },
+  "raw_log_sha256": "31ec834315c8b181e035d7442f2c2ce3d65563341ff353807a2756d5e0b8aa3a",
+  "all_changed_build_files": {
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/IdentDistrib.c": {
+      "before_stat": [
+        862105,
+        22644,
+        1796508770849656672,
+        33188
+      ],
+      "after_stat": [
+        863019,
+        22644,
+        1796510197052185155,
+        33188
+      ],
+      "sha256_after": "75e8151cbb93bb9ce89b50e83a746079524db17b7b045456851ecb39009d6d1c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/IdentDistrib.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        863026,
+        16,
+        1796510197118412848,
+        33188
+      ],
+      "sha256_after": "72de37c9269963235a9e99bae82a933471610add45324f2b38c788a86af24513",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/ir/Mathlib/Probability/IdentDistrib.setup.json": {
+      "before_stat": [
+        862094,
+        552,
+        1796508767677809407,
+        33188
+      ],
+      "after_stat": [
+        862094,
+        1508642,
+        1796510195092513342,
+        33188
+      ],
+      "sha256_after": "4b1871b99634b5d7e80134ef7947cf352bf596aec7141888666516570beac15e",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ilean": {
+      "before_stat": [
+        862104,
+        53959,
+        1796508770845425164,
+        33188
+      ],
+      "after_stat": [
+        863018,
+        53959,
+        1796510197051384249,
+        33188
+      ],
+      "sha256_after": "2d29ee08a3309e75e444d387a4e73d1ecf1aacbb7a48df8eac7822407df1cb9c",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        863023,
+        16,
+        1796510197118276486,
+        33188
+      ],
+      "sha256_after": "fcfd4964bcb575c515009f6f117db665e6d873e31a2629f3956591dc390188df",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ir": {
+      "before_stat": [
+        862103,
+        10536,
+        1796508770684166604,
+        33188
+      ],
+      "after_stat": [
+        863017,
+        10536,
+        1796510196961521474,
+        33188
+      ],
+      "sha256_after": "6d9aa9e8a5a783c2b6698c156d25618abf1004ed3881e62846426d32c49f04af",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        863025,
+        16,
+        1796510197118348883,
+        33188
+      ],
+      "sha256_after": "182d7501716f197e75bf41333f9c00068e494ad71667b025dcc71bc7bd979177",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ir.sig": {
+      "before_stat": [
+        862102,
+        176,
+        1796508770684082129,
+        33188
+      ],
+      "after_stat": [
+        863016,
+        176,
+        1796510196961421296,
+        33188
+      ],
+      "sha256_after": "a38bce6d133bc866428192f4ff4c4eeead6c6bfd002d7bfc3176135edb52e5b8",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        863024,
+        16,
+        1796510197118309374,
+        33188
+      ],
+      "sha256_after": "b9622cc2e9fbe229c4658ab3857a05de9f5c25cf23f4840bc3bc40cf9b8b5f6b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean": {
+      "before_stat": [
+        862099,
+        142072,
+        1796508770676374389,
+        33188
+      ],
+      "after_stat": [
+        863013,
+        142072,
+        1796510196952513146,
+        33188
+      ],
+      "sha256_after": "9c09db57785b577d64ab187a6a923cf22580bcb44691a60ecc5bd244782ba96b",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        863020,
+        16,
+        1796510197117719231,
+        33188
+      ],
+      "sha256_after": "d515fa8a213310078d409fc01983031820f521773c341e342483cd8bd54cd617",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean.private": {
+      "before_stat": [
+        862101,
+        318016,
+        1796508770680374391,
+        33188
+      ],
+      "after_stat": [
+        863015,
+        318016,
+        1796510196960242150,
+        33188
+      ],
+      "sha256_after": "10c30aea2afec984377d44699dd64039cedadbfc1184635fb9ba791bf0096c27",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        863022,
+        16,
+        1796510197118059554,
+        33188
+      ],
+      "sha256_after": "3a0ad3fff97b95610700f4bab356305ea14bd8a37ea4c1e56e461f4305483336",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean.server": {
+      "before_stat": [
+        862100,
+        15392,
+        1796508770679941154,
+        33188
+      ],
+      "after_stat": [
+        863014,
+        15392,
+        1796510196956971026,
+        33188
+      ],
+      "sha256_after": "cde3a95706454dcae9cb2cdbc3ca9e0a381addd9d1cc48432f8fcbdeb2e6dda5",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        863021,
+        16,
+        1796510197117778759,
+        33188
+      ],
+      "sha256_after": "d6ae7b2e07a83aab3c7ba19f93e5da6abe89201e9792e1debc5e204555e4dd00",
+      "target_module_file": true
+    },
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.trace": {
+      "before_stat": null,
+      "after_stat": [
+        863027,
+        3725,
+        1796510197118757648,
+        33188
+      ],
+      "sha256_after": "f8d02dd8ec03933dce6c27c144ade21359d12f502ba810db1521def63156d9fe",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Probability/IdentDistrib.trace",
+    "sha256": "f8d02dd8ec03933dce6c27c144ade21359d12f502ba810db1521def63156d9fe",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "11bec3f754ce57ff.ir.sig",
+      "r": "84e54d8c05427ea1.ir",
+      "o": [
+        "8ab54bfa17c5214c.olean",
+        "678775e1bc9ee539.olean.server",
+        "f081e6de9f1f3edb.olean.private"
+      ],
+      "m": true,
+      "i": "d7bc20d48e9ff6bf.ilean",
+      "c": "c97afaad271b82e7.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 373977088,
+  "space_after_tmp": 2081599488,
+  "lock_elapsed_seconds": 4.803144912002608,
+  "finished_utc": "2026-12-05T22:36:37.912324+00:00"
+}

@@ -1,0 +1,305 @@
+{
+  "from_commit": "8baf34cc64f130b669be3ecf58c183cb5f5efed0",
+  "to_commit": "29da96685ab360ed5a10128910627abda3fbb113",
+  "tree": "2005ad0712cd6a01ae0ff284e3d41df950be88fb",
+  "utc": "2026-12-05T21:43:52.127640+00:00",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+      "sha": "212e2f2ad8f541f1104412279e68a9869463b9d7",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/HISTORY_CROSS_PLAN.md",
+      "sha": "f8cfcbcfbf617ace1b1a8e92bffd7367683ec6db",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/HISTORY_CROSS_PLAN.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-516.json",
+      "sha": "4c82bb8f4e2f9e82c44078fbd62c0dd7f4a0d497",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/main-sync-516.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-8baf.json",
+      "sha": "96e18ec8cddcf189da6ff65f1c6249ead4cbad95",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/main-sync-8baf.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-f725.json",
+      "sha": "9d4bf4281de7e05941091da6f341355930cc2604",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/main-sync-f725.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-audit.json",
+      "sha": "4d8e02653be411cc13fb0e9be8b201be807cd43f",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-audit.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/lake.log",
+      "sha": "23470cabf5f72418a0c60eaf4d120b3092c05c10",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-first/lake.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/receipts.json",
+      "sha": "4aaa0cefb11df45cdb2f6da60d47a8ab92cea492",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-first/receipts.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/runner.py",
+      "sha": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-first/runner.py"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/source-snapshots.json",
+      "sha": "da1d723c5a257c0dc687c3dd7b1683936f58aca3",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-first/source-snapshots.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/FrameMetricUpdateBudget.lean.txt",
+      "sha": "b7f8da31ed3cfe9b576dfab8c83a3526884e560e",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/FrameMetricUpdateBudget.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/OriginalMetricUpdate.lean.txt",
+      "sha": "41045df7327ded29ed7a101ed0a4c5b07977bb2c",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/OriginalMetricUpdate.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/OriginalMetricUpdateBudget.lean.txt",
+      "sha": "2477335b1bcd60cea6d60a7ddbb56878cfa45721",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/OriginalMetricUpdateBudget.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/OriginalMetricUpdateChecks.lean.txt",
+      "sha": "98f77934d62826f496bfc787e94c1faad2a5c670",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-first/sources/OriginalMetricUpdateChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/lake.log",
+      "sha": "0c4b8222f6814af49d22e26c49d5ef8b30c4a85e",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/lake.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/receipts.json",
+      "sha": "c6067985bbf4cf1828248f07635ceb9a3b1b47ee",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/receipts.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/runner.py",
+      "sha": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/runner.py"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/source-snapshots.json",
+      "sha": "657a2a773fd6c848f170b15a5a417f3f675039d1",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/source-snapshots.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/FrameMetricUpdateBudget.lean.txt",
+      "sha": "d65867a1bf2063d3a639ccb26aa095fafae646b1",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/FrameMetricUpdateBudget.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/OriginalMetricUpdate.lean.txt",
+      "sha": "18cc6f284e5524ab3bbf4d5ec8975a9c3cfed0e5",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/OriginalMetricUpdate.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/OriginalMetricUpdateBudget.lean.txt",
+      "sha": "84f8207aa4c523101d31cce9d64addab4be562a0",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/OriginalMetricUpdateBudget.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/OriginalMetricUpdateChecks.lean.txt",
+      "sha": "f7b930788937dad33193358ff3bff62e33baf5da",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/sources/OriginalMetricUpdateChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-FrameMetricUpdateBudget.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-FrameMetricUpdateBudget.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdate.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdate.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdateBudget.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdateBudget.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdateChecks.log",
+      "sha": "f45989fc4722feb6bd67c61ce5aebb9cff310ad3",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-fourth/strict-OriginalMetricUpdateChecks.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/lake.log",
+      "sha": "081cc62b30af9558634dbc1cb2fc0cc900b53b36",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-second/lake.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/receipts.json",
+      "sha": "b60e36bd9791042f2cd8d1df501fbd36ccb16639",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-second/receipts.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/runner.py",
+      "sha": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-second/runner.py"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/source-snapshots.json",
+      "sha": "77db2182cbf9e6e950d4f05ed5e9ee44b2bf4191",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-second/source-snapshots.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/FrameMetricUpdateBudget.lean.txt",
+      "sha": "d65867a1bf2063d3a639ccb26aa095fafae646b1",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/FrameMetricUpdateBudget.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdate.lean.txt",
+      "sha": "18cc6f284e5524ab3bbf4d5ec8975a9c3cfed0e5",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdate.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdateBudget.lean.txt",
+      "sha": "2477335b1bcd60cea6d60a7ddbb56878cfa45721",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdateBudget.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdateChecks.lean.txt",
+      "sha": "98f77934d62826f496bfc787e94c1faad2a5c670",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-second/sources/OriginalMetricUpdateChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-source-scan.json",
+      "sha": "a5a938905a20bcc5bc5bb46961c87df41d4f4c51",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-source-scan.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/lake.log",
+      "sha": "7d50dffedb0e998f34766fa0c6bba9c35a15695b",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-third/lake.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/receipts.json",
+      "sha": "1b7d618e3f6974235b1c38f4077d18896522ecf8",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-third/receipts.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/runner.py",
+      "sha": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-third/runner.py"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/source-snapshots.json",
+      "sha": "65b861927833016edb764d8bdc3ae099968a62d4",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-third/source-snapshots.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/FrameMetricUpdateBudget.lean.txt",
+      "sha": "d65867a1bf2063d3a639ccb26aa095fafae646b1",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/FrameMetricUpdateBudget.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/OriginalMetricUpdate.lean.txt",
+      "sha": "18cc6f284e5524ab3bbf4d5ec8975a9c3cfed0e5",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/OriginalMetricUpdate.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/OriginalMetricUpdateBudget.lean.txt",
+      "sha": "84f8207aa4c523101d31cce9d64addab4be562a0",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/OriginalMetricUpdateBudget.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/OriginalMetricUpdateChecks.lean.txt",
+      "sha": "98f77934d62826f496bfc787e94c1faad2a5c670",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-third/sources/OriginalMetricUpdateChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-FrameMetricUpdateBudget.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-FrameMetricUpdateBudget.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-OriginalMetricUpdate.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-OriginalMetricUpdate.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-OriginalMetricUpdateBudget.log",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-OriginalMetricUpdateBudget.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-OriginalMetricUpdateChecks.log",
+      "sha": "64e5cfc78d63f2df7402c3771cd14b9020cbf921",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/metric-effect-third/strict-OriginalMetricUpdateChecks.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-ninth-audit.json",
+      "sha": "dc890e5382795dd0f8b224e7870505d35a9391d7",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/publication-ninth-audit.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-ninth-preflight.json",
+      "sha": "6d153a8315d93f84ef157690316bd22680ca7398",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/publication-ninth-preflight.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-readback-eighth.json",
+      "sha": "d1a1544fdb0628bae6888eb7ddc1dc715c6d28cc",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Logs/publication-readback-eighth.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/METRIC_EFFECT_AUDIT.md",
+      "sha": "4971b8804c57008df25271188dc09d99fa3ae486",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/METRIC_EFFECT_AUDIT.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/FrameMetricUpdateBudget.lean",
+      "sha": "d65867a1bf2063d3a639ccb26aa095fafae646b1",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Normal/FrameMetricUpdateBudget.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdate.lean",
+      "sha": "18cc6f284e5524ab3bbf4d5ec8975a9c3cfed0e5",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdate.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateBudget.lean",
+      "sha": "84f8207aa4c523101d31cce9d64addab4be562a0",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateBudget.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateChecks.lean",
+      "sha": "f7b930788937dad33193358ff3bff62e33baf5da",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Normal/OriginalMetricUpdateChecks.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/README.md",
+      "sha": "65d86e8528caae78a37fea145d503ce117e05b1d",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/README.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/METRIC_EFFECT_BUILD_REPORT.md",
+      "sha": "ef1cc6081a2ef02eb623f45c04a24a239ba2f069",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Verification/METRIC_EFFECT_BUILD_REPORT.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/validate_metric_effect.py",
+      "sha": "571c7cf8a8d8f5feeb74ef09b28e77a99273bc20",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Verification/validate_metric_effect.py"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/verify_metric_effect.py",
+      "sha": "76916aa0d3cc33d563bac7fec364e9e1211d1185",
+      "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch09/Verification/verify_metric_effect.py"
+    }
+  ],
+  "all_git_blobs_match": true,
+  "own_subtree_untouched": true
+}

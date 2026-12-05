@@ -1,0 +1,388 @@
+{
+  "plan_seq": 107,
+  "module": "CriticalEmbedding.Coefficients.Continuation.PrimeMinorDetection",
+  "package": "CriticalEmbedding",
+  "source_path": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.lean",
+  "source_pin": "733bfa5bdec9e204b0dea2564f4fed6877e9a47b",
+  "source_sha256_pinned": "7873bad37e7ce67d3ee32bd685f0db3bd0a7d3b920a1280888a844c4f90b1216",
+  "queued_utc": "2026-12-05T22:38:15.051965+00:00",
+  "single_lock": "/workspace/shared/critical-lean-build.lock",
+  "LEAN_NUM_THREADS": "1",
+  "runtime_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "build_roots": [
+    "/tmp/critical-b05-build-b3e2c98215a8",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build",
+    "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build"
+  ],
+  "locked_utc": "2026-12-05T22:38:15.051996+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "source_sha256_before": "7873bad37e7ce67d3ee32bd685f0db3bd0a7d3b920a1280888a844c4f90b1216",
+  "space_before_workspace": 527294464,
+  "space_before_tmp": 2059214848,
+  "target_before": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ilean": {
+      "sha256": "7e2a438291cb3f575119d39ce7c1b553cf88a352b16ab3ab3513e554c39a950e",
+      "bytes": 15708
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir": {
+      "sha256": "ba87a306669cfd1716e94acaaaaa5c1170970d914e502a2a6add6c09ef81d9d6",
+      "bytes": 2104
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir.sig": {
+      "sha256": "758cf6da7935c6d79f81fcac674b7cac05c49f7638785783855c8c6a131dc03b",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean": {
+      "sha256": "4b024b35694d8e746496e84474d80bcc864ebe13eb27193d58d5261f15042f4d",
+      "bytes": 29800
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.private": {
+      "sha256": "1474ac8375dbd95c05582e8333936a07d9c13f8afe0e6488d44b6ce0f7486a34",
+      "bytes": 54936
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.server": {
+      "sha256": "583751cbf7770dd33618aebd64e334c3bc03fe576bcfada08f08e3565c4bb2bd",
+      "bytes": 3008
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.c": {
+      "sha256": "3592c27f9a1660cd637864283134889e2624b561db34cf05d80f21a00656780d",
+      "bytes": 4174
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.setup.json": {
+      "sha256": "f0fe0cb2ea203fbf45a769fd3ace5cf2dca2a70554dfdde9fd1e736846ea9b4f",
+      "bytes": 205
+    }
+  },
+  "trace_present_before": false,
+  "command": [
+    "/usr/bin/timeout",
+    "--kill-after=2s",
+    "40s",
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "--no-cache",
+    "build",
+    "+CriticalEmbedding.Coefficients.Continuation.PrimeMinorDetection:leanArts"
+  ],
+  "global_files_before": 64152,
+  "command_exit_code": 0,
+  "lake_elapsed_seconds": 2.820558188002906,
+  "source_sha256_after": "7873bad37e7ce67d3ee32bd685f0db3bd0a7d3b920a1280888a844c4f90b1216",
+  "global_files_after": 64160,
+  "target_after": {
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ilean": {
+      "sha256": "7e2a438291cb3f575119d39ce7c1b553cf88a352b16ab3ab3513e554c39a950e",
+      "bytes": 15708
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ilean.hash": {
+      "sha256": "25a6aca043815bfaa4af03503274dbf0b9d94e5af1ba3610837c9a3433e048a1",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir": {
+      "sha256": "ba87a306669cfd1716e94acaaaaa5c1170970d914e502a2a6add6c09ef81d9d6",
+      "bytes": 2104
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir.hash": {
+      "sha256": "44925de37c7ef01035b2c4a6ae8e0f62e1f834d8a65fbe5f31928338d14ee67c",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir.sig": {
+      "sha256": "758cf6da7935c6d79f81fcac674b7cac05c49f7638785783855c8c6a131dc03b",
+      "bytes": 176
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir.sig.hash": {
+      "sha256": "9597727745dbb5f0e40b1eb903d8d6786a44be26862c72ce997758346a4c7550",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean": {
+      "sha256": "4b024b35694d8e746496e84474d80bcc864ebe13eb27193d58d5261f15042f4d",
+      "bytes": 29800
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.hash": {
+      "sha256": "8996b79293fb89b230cacefa7fc700f7402e4ec4be0c7e751b8d8bc831e3d996",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.private": {
+      "sha256": "1474ac8375dbd95c05582e8333936a07d9c13f8afe0e6488d44b6ce0f7486a34",
+      "bytes": 54936
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.private.hash": {
+      "sha256": "91a0e61a6af6131dc98a4a0ab3b2399c56814d3e6ce8687000a725ea145f90a8",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.server": {
+      "sha256": "583751cbf7770dd33618aebd64e334c3bc03fe576bcfada08f08e3565c4bb2bd",
+      "bytes": 3008
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.server.hash": {
+      "sha256": "4ce1bcceaf714c51355032a6e62efedbf0799734f629a4ae4704ff991701df06",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.trace": {
+      "sha256": "ec3a0005f01a97ef55fc5c4db9a990854439140c97f36d5729a3f9786c5a70ec",
+      "bytes": 4413
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.c": {
+      "sha256": "3592c27f9a1660cd637864283134889e2624b561db34cf05d80f21a00656780d",
+      "bytes": 4174
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.c.hash": {
+      "sha256": "0b81d68d7ef360ee5601d837b735826e253472da394b847d6494052407d8cb73",
+      "bytes": 16
+    },
+    "/workspace/scratch/b3e2c98215a8/repo/.lake/build/ir/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.setup.json": {
+      "sha256": "94e17464e8a7a8afdb770fbd27bc4cbe3c504a85eafb9789da54c3c443d37011",
+      "bytes": 955281
+    }
+  },
+  "raw_log_sha256": "bc9aee4a0709b6d5c0f926ec9ac70c3dc6272ccbec4b07840c2e2876810d2016",
+  "all_changed_build_files": {
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.c": {
+      "before_stat": [
+        20871,
+        4174,
+        1796508834592204407,
+        33188
+      ],
+      "after_stat": [
+        22220,
+        4174,
+        1796510297983043483,
+        33188
+      ],
+      "sha256_after": "3592c27f9a1660cd637864283134889e2624b561db34cf05d80f21a00656780d",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.c.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22227,
+        16,
+        1796510298037954709,
+        33188
+      ],
+      "sha256_after": "0b81d68d7ef360ee5601d837b735826e253472da394b847d6494052407d8cb73",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/ir/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.setup.json": {
+      "before_stat": [
+        20864,
+        205,
+        1796508833146978981,
+        33188
+      ],
+      "after_stat": [
+        20864,
+        955281,
+        1796510296722103177,
+        33188
+      ],
+      "sha256_after": "94e17464e8a7a8afdb770fbd27bc4cbe3c504a85eafb9789da54c3c443d37011",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ilean": {
+      "before_stat": [
+        20870,
+        15708,
+        1796508834592031040,
+        33188
+      ],
+      "after_stat": [
+        22219,
+        15708,
+        1796510297982855454,
+        33188
+      ],
+      "sha256_after": "7e2a438291cb3f575119d39ce7c1b553cf88a352b16ab3ab3513e554c39a950e",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ilean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22224,
+        16,
+        1796510298037879528,
+        33188
+      ],
+      "sha256_after": "25a6aca043815bfaa4af03503274dbf0b9d94e5af1ba3610837c9a3433e048a1",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir": {
+      "before_stat": [
+        20869,
+        2104,
+        1796508834579382853,
+        33188
+      ],
+      "after_stat": [
+        22218,
+        2104,
+        1796510297968426315,
+        33188
+      ],
+      "sha256_after": "ba87a306669cfd1716e94acaaaaa5c1170970d914e502a2a6add6c09ef81d9d6",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22226,
+        16,
+        1796510298037928140,
+        33188
+      ],
+      "sha256_after": "44925de37c7ef01035b2c4a6ae8e0f62e1f834d8a65fbe5f31928338d14ee67c",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir.sig": {
+      "before_stat": [
+        20868,
+        176,
+        1796508834579354081,
+        33188
+      ],
+      "after_stat": [
+        22217,
+        176,
+        1796510297968376642,
+        33188
+      ],
+      "sha256_after": "758cf6da7935c6d79f81fcac674b7cac05c49f7638785783855c8c6a131dc03b",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.ir.sig.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22225,
+        16,
+        1796510298037905005,
+        33188
+      ],
+      "sha256_after": "9597727745dbb5f0e40b1eb903d8d6786a44be26862c72ce997758346a4c7550",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean": {
+      "before_stat": [
+        20865,
+        29800,
+        1796508834576407582,
+        33188
+      ],
+      "after_stat": [
+        22214,
+        29800,
+        1796510297967579601,
+        33188
+      ],
+      "sha256_after": "4b024b35694d8e746496e84474d80bcc864ebe13eb27193d58d5261f15042f4d",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22221,
+        16,
+        1796510298037550721,
+        33188
+      ],
+      "sha256_after": "8996b79293fb89b230cacefa7fc700f7402e4ec4be0c7e751b8d8bc831e3d996",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.private": {
+      "before_stat": [
+        20867,
+        54936,
+        1796508834579118973,
+        33188
+      ],
+      "after_stat": [
+        22216,
+        54936,
+        1796510297968139130,
+        33188
+      ],
+      "sha256_after": "1474ac8375dbd95c05582e8333936a07d9c13f8afe0e6488d44b6ce0f7486a34",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.private.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22223,
+        16,
+        1796510298037814081,
+        33188
+      ],
+      "sha256_after": "91a0e61a6af6131dc98a4a0ab3b2399c56814d3e6ce8687000a725ea145f90a8",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.server": {
+      "before_stat": [
+        20866,
+        3008,
+        1796508834578684599,
+        33188
+      ],
+      "after_stat": [
+        22215,
+        3008,
+        1796510297967667191,
+        33188
+      ],
+      "sha256_after": "583751cbf7770dd33618aebd64e334c3bc03fe576bcfada08f08e3565c4bb2bd",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.olean.server.hash": {
+      "before_stat": null,
+      "after_stat": [
+        22222,
+        16,
+        1796510298037582818,
+        33188
+      ],
+      "sha256_after": "4ce1bcceaf714c51355032a6e62efedbf0799734f629a4ae4704ff991701df06",
+      "target_module_file": true
+    },
+    "/tmp/critical-b05-build-b3e2c98215a8/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.trace": {
+      "before_stat": null,
+      "after_stat": [
+        22228,
+        4413,
+        1796510298038218890,
+        33188
+      ],
+      "sha256_after": "ec3a0005f01a97ef55fc5c4db9a990854439140c97f36d5729a3f9786c5a70ec",
+      "target_module_file": true
+    }
+  },
+  "changed_outside_requested_module": [],
+  "real_trace_after": {
+    "path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build/lib/lean/CriticalEmbedding/Coefficients/Continuation/PrimeMinorDetection.trace",
+    "sha256": "ec3a0005f01a97ef55fc5c4db9a990854439140c97f36d5729a3f9786c5a70ec",
+    "synthetic": false,
+    "schemaVersion": "2025-09-10",
+    "outputs": {
+      "rs": "108c578078176254.ir.sig",
+      "r": "ff20bd89566b31ea.ir",
+      "o": [
+        "79dcf910d8494946.olean",
+        "ec13583297dabee2.olean.server",
+        "1a6cf99c8c556578.olean.private"
+      ],
+      "m": true,
+      "i": "9e0cc9b1affe5338.ilean",
+      "c": "8740c998d6fac066.c"
+    }
+  },
+  "completion_verified": true,
+  "exit_code": 0,
+  "space_after_workspace": 527216640,
+  "space_after_tmp": 2058096640,
+  "lock_elapsed_seconds": 3.415305703994818,
+  "finished_utc": "2026-12-05T22:38:18.467304+00:00"
+}
