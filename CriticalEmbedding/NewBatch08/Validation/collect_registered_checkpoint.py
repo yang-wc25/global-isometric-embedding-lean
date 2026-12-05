@@ -21,6 +21,12 @@ SCOPES = {
     'forcing': (2, ['ForcingSupportedCutoffChecks']),
     'kernel': (1, ['ObservationKernelCutoffChecks']),
     'hermitian': (1, ['HermitianKernelCutoffChecks']),
+    'center': (2, ['ContinuousCenterEnvelopeChecks']),
+    'moving': (3, ['ForcingSupportedCutoffJetsChecks']),
+    'centerkernel': (1, ['HermitianCenterIntegralChecks']),
+    'observer': (1, ['ObserverCenterDerivativeChecks']),
+    'annulus': (2, ['ForcingSupportedCutoffAnnulusChecks']),
+    'mapped': (3, ['MappedGridCountingChecks']),
 }
 parser = argparse.ArgumentParser()
 parser.add_argument('scopes', nargs='+', choices=SCOPES)

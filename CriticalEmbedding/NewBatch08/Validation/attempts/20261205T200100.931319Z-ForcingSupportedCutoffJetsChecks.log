@@ -1,0 +1,76 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/ForcingSupportedCutoffJetsChecks.olean CriticalEmbedding/NewBatch08/ForcingSupportedCutoffJetsChecks.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/ForcingSupportedCutoffJetsChecks.lean:41:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  projectedCovectorCoefficient H (ContinuousLinearMap.id ℝ S) j' id (fun y => id y • dt) 0 t -
+    id t • projectedCovectorCoefficient H (ContinuousLinearMap.id ℝ S) j' id (fun x => dt) 0 t
+in the target expression
+  (projectedCovectorCoefficient H (ContinuousLinearMap.id ℝ S) j' id (fun y => y • dt) 0 t -
+        t • projectedCovectorCoefficient H (ContinuousLinearMap.id ℝ S) j' id (fun x => dt) 0 t)
+      q =
+    ((contractionKernelCovectorOperator ↑j') dt) q
+
+S : Type u_1
+inst✝² : NormedAddCommGroup S
+inst✝¹ : NormedSpace ℝ S
+inst✝ : FiniteDimensional ℝ S
+j₀ : S ≃ₗ[ℝ] SymmetricSquare ℝ
+H : S ≃L[ℝ] StrongDual ℝ S
+hpos : ∀ (v : S), v ≠ 0 → 0 < (H v) v
+j : ℝ → S ≃ₗ[ℝ] SymmetricSquare ℝ := fun t => LinearEquiv.smulOfNeZero ℝ S (Real.exp t) ⋯ ≪≫ₗ j₀
+q : S := j₀.symm (((symmetricSquareProduct ℝ) 1) 1)
+j' : S ≃ₗ[ℝ] SymmetricSquare ℝ
+t : ℝ
+h :
+  projectedCovectorCoefficient H (ContinuousLinearMap.id ℝ S) j' id (fun y => id y • dt) 0 t -
+      id t • projectedCovectorCoefficient H (ContinuousLinearMap.id ℝ S) j' id (fun x => dt) 0 t =
+    metricRowCoefficient H (ContinuousLinearMap.id ℝ S) (mixedStressCovector j' (fderiv ℝ id t) dt)
+hR : (metricRowRightInverse H (ContinuousLinearMap.id ℝ S)) q = q
+⊢ (projectedCovectorCoefficient H (ContinuousLinearMap.id ℝ S) j' id (fun y => y • dt) 0 t -
+        t • projectedCovectorCoefficient H (ContinuousLinearMap.id ℝ S) j' id (fun x => dt) 0 t)
+      q =
+    ((contractionKernelCovectorOperator ↑j') dt) q
+@relativeStressChart : {S : Type u_1} →
+  {E : Type u_2} →
+    [inst : NormedAddCommGroup S] →
+      [inst_1 : NormedSpace ℝ S] →
+        [FiniteDimensional ℝ S] →
+          [inst_3 : NormedAddCommGroup E] →
+            [inst_4 : InnerProductSpace ℝ E] → (S ≃ₗ[ℝ] SymmetricSquare E) → (S ≃ₗ[ℝ] SymmetricSquare E) → S →L[ℝ] S
+@contractionKernelCovectorOperator_relativeStressChart : ∀ {S : Type u_1} {E : Type u_2} [inst : NormedAddCommGroup S]
+  [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : InnerProductSpace ℝ E] [inst_5 : FiniteDimensional ℝ E] (j₀ j : S ≃ₗ[ℝ] SymmetricSquare E)
+  (b : StrongDual ℝ E),
+  (contractionKernelCovectorOperator ↑j) b = (contractionKernelCovectorOperator ↑j₀) b ∘SL relativeStressChart j₀ j
+@projectedCovectorCoefficient_cutoff_jetBudget_of_forcing_support : ∀ {S : Type u_1} {E : Type u_2} {V : Type u_3}
+  {W : Type u_4} [inst : NormedAddCommGroup S] [inst_1 : NormedSpace ℝ S] [inst_2 : FiniteDimensional ℝ S]
+  [inst_3 : NormedAddCommGroup E] [inst_4 : InnerProductSpace ℝ E] [inst_5 : FiniteDimensional ℝ E]
+  [inst_6 : NormedAddCommGroup V] [inst_7 : InnerProductSpace ℝ V] [inst_8 : CompleteSpace V]
+  [inst_9 : NormedAddCommGroup W] [inst_10 : NormedSpace ℝ W] (H : E → S ≃L[ℝ] StrongDual ℝ S) (B : E → S →L[ℝ] W)
+  (j₀ : S ≃ₗ[ℝ] SymmetricSquare E) (j : E → S ≃ₗ[ℝ] SymmetricSquare E) (P : E → V) (c : E → StrongDual ℝ E)
+  (T : E → StrongDual ℝ S) (χ : E → ℝ) (k : ℕ) (r : { t // 0 < t }) {O U : Set E},
+  IsOpen O →
+    U ⊆ O →
+      (∀ x ∈ O, ContDiffAt ℝ 2 P x) →
+        (∀ x ∈ O, Function.Injective ⇑(fderiv ℝ P x)) →
+          (∀ x ∈ O, DifferentiableAt ℝ c x) →
+            (∀ x ∈ tsupport T, χ x = 1) →
+              ∀ {AR AJ Ac Aχ : ℝ},
+                JetBudget k r O U (fun x => metricRowRightInverse (H x) (B x)) AR →
+                  JetBudget k r O U (fun x => relativeStressChart j₀ (j x)) AJ →
+                    JetBudget k r O U c Ac →
+                      JetBudget (k + 1) r O U χ Aχ →
+                        JetBudget k r O U
+                          (fun x =>
+                            projectedCovectorCoefficient (H x) (B x) (j x) P (fun y => χ y • c y) (T x) x -
+                              χ x • projectedCovectorCoefficient (H x) (B x) (j x) P c (T x) x)
+                          (8 ^ k * ‖contractionKernelCovectorOperator ↑j₀‖ * AR * AJ * Ac * (Aχ / ↑r))
+'CriticalEmbedding.NewBatch08.relativeStressChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.contractionKernelCovectorOperator_relativeStressChart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.projectedCovectorCoefficient_cutoff_jetBudget_of_forcing_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

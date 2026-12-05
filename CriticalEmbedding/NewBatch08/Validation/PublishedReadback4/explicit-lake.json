@@ -1,0 +1,26 @@
+{
+  "tag": "explicit-lake",
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch08.CovectorCutoffChecks",
+    "CriticalEmbedding.NewBatch08.NativeGridCountingChecks",
+    "CriticalEmbedding.NewBatch08.ForcingSupportedCutoffChecks",
+    "CriticalEmbedding.NewBatch08.ObservationKernelCutoffChecks",
+    "CriticalEmbedding.NewBatch08.HermitianKernelCutoffChecks",
+    "CriticalEmbedding.NewBatch08.MultiplierChecks",
+    "CriticalEmbedding.NewBatch08.MultiplierFamilyChecks",
+    "CriticalEmbedding.NewBatch08.GuardedSqrtChecks",
+    "CriticalEmbedding.NewBatch08.Checks",
+    "CriticalEmbedding"
+  ],
+  "started_utc": "2026-12-05T20:11:06.477363+00:00",
+  "cwd": "/workspace/scratch/e5761c82051c/readback4/repo",
+  "snapshot_hashes_before_match": true,
+  "LEAN_PATH": "/workspace/scratch/e5761c82051c/readback4/repo/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "exit_code": 0,
+  "seconds": 440.969,
+  "completed_utc": "2026-12-05T20:18:27.446380+00:00",
+  "log_sha256": "8838b2647b9a4de67fdb9f2d1a93b2fe812a5c29d8d6a2b5f3663e68d1437f3c",
+  "snapshot_hashes_after_match": true
+}

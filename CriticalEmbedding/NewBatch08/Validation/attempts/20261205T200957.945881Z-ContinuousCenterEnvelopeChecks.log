@@ -1,0 +1,29 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/ContinuousCenterEnvelopeChecks.olean CriticalEmbedding/NewBatch08/ContinuousCenterEnvelopeChecks.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+@packetWeight_normalized_center_integral : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] {d : ℝ},
+  0 < d →
+    ∀ (x : E) (K : ℕ),
+      Module.finrank ℝ E < K →
+        Integrable (fun p => (packetWeight d x p ^ K)⁻¹) μ ∧
+          (d ^ Module.finrank ℝ E)⁻¹ * ∫ (p : E), (packetWeight d x p ^ K)⁻¹ ∂μ = ∫ (y : E), ((1 + ‖y‖) ^ K)⁻¹ ∂μ
+@normalized_center_integral_norm_le : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [inst_3 : MeasurableSpace E] [BorelSpace E] {V : Type u_2} [inst_5 : NormedAddCommGroup V]
+  [inst_6 : NormedSpace ℝ V] [CompleteSpace V] (μ : Measure E) [μ.IsAddHaarMeasure] {d : ℝ},
+  0 < d →
+    ∀ (x : E) (K : ℕ),
+      Module.finrank ℝ E < K →
+        ∀ (F : E → V),
+          AEStronglyMeasurable F μ →
+            ∀ {B : ℝ},
+              (∀ᵐ (p : E) ∂μ, packetWeight d x p ^ K * ‖F p‖ ≤ B) →
+                Integrable F μ ∧ (d ^ Module.finrank ℝ E)⁻¹ * ‖∫ (p : E), F p ∂μ‖ ≤ B * ∫ (y : E), ((1 + ‖y‖) ^ K)⁻¹ ∂μ
+'CriticalEmbedding.NewBatch08.packetWeight_normalized_center_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.normalized_center_integral_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

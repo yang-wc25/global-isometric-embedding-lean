@@ -1,0 +1,11 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/ContinuousCenterEnvelope.olean CriticalEmbedding/NewBatch08/ContinuousCenterEnvelope.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+'CriticalEmbedding.NewBatch08.packetWeight_normalized_center_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.normalized_center_integral_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

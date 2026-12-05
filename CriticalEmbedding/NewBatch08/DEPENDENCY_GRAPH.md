@@ -181,6 +181,16 @@ jobs. The frozen submission is `Validation/cutoff-grid-gate-plan.json`;
 the actual collection is `Validation/cutoff-grid-checkpoint.json`.
 No later scope enters its count.
 
+This fourth aggregate is now published at
+`65098f81cc11a8cfa7ca03aca12137fb846bb605`, with all 118 changed files read
+back in full and checked against their exact UTF-8 bytes and Git blobs.
+The fixed 1,434-file snapshot passed nine actual post-publication commands:
+the 3,988-job explicit rebuild, the 2,608-job default build, five fresh strict
+check modules with fifteen disjoint queries, a fresh strict public entry,
+and the toolchain version check. The complete immutable-snapshot evidence
+is in `Validation/PublishedReadback4/` and
+`POST_PUBLICATION_CUTOFF_GRID_AUDIT.md`.
+
 ## Subsequent registered consumers
 
 `CONTINUOUS_CENTER_ENVELOPE_PLAN.md` fixes two declarations for one actual
@@ -200,6 +210,53 @@ measurable center set using a single fixed outer cutoff and uniform original
 profile prices. The absolute integrability of that jet is an output. Its
 identification with a derivative of the integrated field requires a later
 local domination argument.
+
+All six declarations in these center, moving-chart and Hermitian-center
+plans have both production and independent strict successful commands.
+The combined thirteen-target Lake gate returned zero with 3,994 jobs in
+22.620 seconds. Its source hashes and six exact standard-only query sets
+are frozen in `Validation/center-moving-checkpoint.json`; the independent
+report is `CENTER_MOVING_INDEPENDENT_AUDIT.md`. This six-declaration scope
+excludes the following registered leaves.
+
+`OBSERVER_CENTER_DERIVATIVE_PLAN.md` fixes one first-derivative interchange
+for the same normalized spatial mean. A common almost-everywhere event
+contains every nearby observer and its actual derivative price. A local
+weight comparison supplies an integrable dominating envelope; the endpoint
+price does not inherit that comparison's factor. The production command
+has returned zero. Its independent actual nonzero derivative consumer is
+separate from the preceding six-declaration scope.
+
+`FORCING_SUPPORTED_CUTOFF_ANNULUS_PLAN.md` fixes two actual support/annulus
+leaves. The derivative of the cutoff vanishes on its open plateau. The
+weighted moving-row cutoff jets consume covector decay only on the closed
+support of that derivative; actual coefficient jets vanish off that
+support. Both production queries have a strict zero exit after a retained
+failed API/type-inference attempt. Independent consumers remain separate.
+
+`MAPPED_GRID_COUNT_PLAN.md` fixes three leaves for the image of the same
+native lattice on a source patch with an anti-Lipschitz bound. An arbitrary
+ambient observer requires no preimage: a selected source anchor bounds the
+image-ball population, then the unchanged dyadic summation consumes it.
+The constants are `(4*C*R/a+1)^n`, `(8*C+1)^n` and `2*(8*C+1)^n`.
+Here `n` is the source dimension, not the ambient dimension. The ball,
+shell and sum signatures were registered before the first source command.
+They do not produce a change-of-variables Jacobian or physical transport.
+
+Two downstream consumers have separately frozen one-declaration contracts.
+`HERMITIAN_CENTER_DERIVATIVE_PLAN.md` feeds W6h's grades zero and one into
+the actual ObserverCenterDerivative theorem. It constructs the derivative
+of the same fixed-set half-Hermitian center mean, with raw section
+measurability and a single common a.e. center event. It retains the same
+cutoff, profiles, normalization, tail exponent and half factor.
+`MAPPED_GRID_DIAGONAL_PLAN.md` feeds G5's actual shell map into W7 with
+`p b = φ (nativeGridCenter o a b)`. This same point samples the raw
+guarded intensity and centers the actual Schwartz position. The candidate
+bucket set, including empty angular fibers, lies in the same anti-Lipschitz
+source patch. A real normed observation space is explicit at this derivative
+consumer; it was not required by the geometric counting theorem.
+Both plans were independently reviewed before implementation and are
+excluded from the six-declaration center/moving publication scope.
 
 W8 preserves the complete cutoff identity before any physical normal-field
 identification. B09 retains the actual normalized normal shape rows and

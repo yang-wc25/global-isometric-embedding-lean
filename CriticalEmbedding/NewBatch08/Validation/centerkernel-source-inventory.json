@@ -1,0 +1,80 @@
+{
+  "scope": "centerkernel",
+  "verification_scope": "Source inventory only; use actual strict compiler and axiom receipts for proof status.",
+  "modules": [
+    {
+      "module": "CriticalEmbedding.NewBatch08.HermitianCenterIntegral",
+      "path": "CriticalEmbedding/NewBatch08/HermitianCenterIntegral.lean",
+      "sha256": "d56478284c5164dd2316e9284e0b930467e33cebfc304ab29b1170573cc88cf8",
+      "git_blob": "af370b827b53968759503ccebc7ec39c291211bc",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.ContinuousCenterEnvelope",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ContinuousCenterEnvelope.lean",
+            "git_blob": "a4150da93099341650681d7aaadb610fc253fc00"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.HermitianKernelCutoff",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/HermitianKernelCutoff.lean",
+            "git_blob": "d63ba3f3cfe6bf8459a14faf80ca214397f32e3d"
+          }
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Integral.Bochner.Set",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/Bochner/Set.lean",
+            "git_blob": "b73074a2184a11cc434ed87802f9ca7b38c1f4ed"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "halfHermitianKernel_centerIntegral_cutoff_jet_le"
+        }
+      ],
+      "axiom_queries": [
+        "halfHermitianKernel_centerIntegral_cutoff_jet_le"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.HermitianCenterIntegralChecks",
+      "path": "CriticalEmbedding/NewBatch08/HermitianCenterIntegralChecks.lean",
+      "sha256": "77883c8d4f41a4b84cc2ffd97fb56f841fbcc5290345ded4a6496941946e212e",
+      "git_blob": "af21dc916d7958f74c7719e8e0051b1a2e307a18",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.HermitianCenterIntegral",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/HermitianCenterIntegral.lean",
+            "git_blob": "af370b827b53968759503ccebc7ec39c291211bc"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/BumpFunction/InnerProduct.lean",
+            "git_blob": "6506fdd39a9983eb1fbfdcd55663ce28eb0aa254"
+          }
+        },
+        {
+          "module": "Mathlib.MeasureTheory.Measure.Lebesgue.Basic",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean",
+            "git_blob": "a3b647cb2528d026c2be78882fc226b9d7720f75"
+          }
+        }
+      ],
+      "public_declarations": [],
+      "axiom_queries": [
+        "halfHermitianKernel_centerIntegral_cutoff_jet_le"
+      ],
+      "findings": []
+    }
+  ],
+  "forbidden_source_tokens": []
+}

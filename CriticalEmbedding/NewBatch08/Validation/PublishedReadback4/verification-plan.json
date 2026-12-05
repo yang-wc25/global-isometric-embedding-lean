@@ -1,0 +1,24 @@
+{
+  "commit": "65098f81cc11a8cfa7ca03aca12137fb846bb605",
+  "parent": "c3d6c9fa51784459d99e52f9c9dc6fd025bea538",
+  "tree": "7747c9743ff6a2816c7163c43b859406fe8d4ab6",
+  "snapshot_files": 1434,
+  "lean_sources": 1083,
+  "snapshot_bytes": 9346348,
+  "first_party_build_initially_absent": true,
+  "all_source_blobs_match_fixed_commit": true,
+  "new_check_counts": [
+    7,
+    4,
+    2,
+    1,
+    1
+  ],
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "recorded_utc": "2026-12-05T20:06:01.711811+00:00",
+  "scope": "Only fifteen published covector/grid/kernel declarations. Exact Theorem1 remains open."
+}

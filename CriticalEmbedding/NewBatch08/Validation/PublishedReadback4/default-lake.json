@@ -1,0 +1,16 @@
+{
+  "tag": "default-lake",
+  "command": [
+    "lake",
+    "build"
+  ],
+  "started_utc": "2026-12-05T20:18:27.514633+00:00",
+  "cwd": "/workspace/scratch/e5761c82051c/readback4/repo",
+  "snapshot_hashes_before_match": true,
+  "LEAN_PATH": "/workspace/scratch/e5761c82051c/readback4/repo/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/readback4/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "exit_code": 0,
+  "seconds": 2.582,
+  "completed_utc": "2026-12-05T20:18:30.096846+00:00",
+  "log_sha256": "d7b5d61a4037f2f96f6c56873c492fcda9397c3baa12b7582102fc0c23d5692a",
+  "snapshot_hashes_after_match": true
+}

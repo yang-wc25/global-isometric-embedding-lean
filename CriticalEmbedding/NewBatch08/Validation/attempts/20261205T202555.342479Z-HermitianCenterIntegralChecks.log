@@ -1,0 +1,54 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/HermitianCenterIntegralChecks.olean CriticalEmbedding/NewBatch08/HermitianCenterIntegralChecks.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+@halfHermitianKernel_centerIntegral_cutoff_jet_le : ∀ {ι : Type u_1} {E : Type u_2} [inst : Fintype ι]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_4 : MeasurableSpace E]
+  [BorelSpace E] (μ : Measure E) [μ.IsAddHaarMeasure] {O S : Set E},
+  IsOpen O →
+    MeasurableSet S →
+      ∀ {x : E},
+        x ∈ O →
+          ∀ {d ell R A Af Ag : ℝ},
+            0 < d →
+              d ≤ ell →
+                0 < R →
+                  0 ≤ A →
+                    0 ≤ Af →
+                      0 ≤ Ag →
+                        ∀ (χ : E → ℝ) (f g : E → 𝓢(E, EuclideanSpace ℂ ι)) (K N J j : ℕ),
+                          Module.finrank ℝ E < K →
+                            j ≤ J →
+                              ContDiffOn ℝ (↑J) χ O →
+                                (∀ p ∈ S, EqOn χ (fun x => 1) (O ∩ Metric.ball p R)) →
+                                  (∀ p ∈ S,
+                                      x ∉ Metric.ball p R →
+                                        ∀ i ≤ J, ell ^ i * ‖iteratedFDeriv ℝ i (fun y => χ y - 1) x‖ ≤ A) →
+                                    (∀ p ∈ S, schwartzPacketPrice (K + N) J (f p) ≤ Af) →
+                                      (∀ p ∈ S, schwartzPacketPrice 0 J (g p) ≤ Ag) →
+                                        AEStronglyMeasurable
+                                            (fun p =>
+                                              iteratedFDeriv ℝ j
+                                                (fun y =>
+                                                  (χ y - 1) *
+                                                    (1 / 2 *
+                                                      hermitianReal (centeredProfile d p (f p) y)
+                                                        (centeredProfile d p (g p) y)))
+                                                x)
+                                            (μ.restrict S) →
+                                          have Q := fun p =>
+                                            iteratedFDeriv ℝ j
+                                              (fun y =>
+                                                (χ y - 1) *
+                                                  (1 / 2 *
+                                                    hermitianReal (centeredProfile d p (f p) y)
+                                                      (centeredProfile d p (g p) y)))
+                                              x;
+                                          IntegrableOn Q S μ ∧
+                                            (d ^ Module.finrank ℝ E)⁻¹ * (d ^ j * ‖∫ (p : E) in S, Q p ∂μ‖) ≤
+                                              (d / R) ^ N * (2 ^ J * A * (2 ^ J * (Af * Ag) / 2)) *
+                                                ∫ (y : E), ((1 + ‖y‖) ^ K)⁻¹ ∂μ
+'CriticalEmbedding.NewBatch08.halfHermitianKernel_centerIntegral_cutoff_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

@@ -1,0 +1,79 @@
+{
+  "scope": "center",
+  "verification_scope": "Source inventory only; use actual strict compiler and axiom receipts for proof status.",
+  "modules": [
+    {
+      "module": "CriticalEmbedding.NewBatch08.ContinuousCenterEnvelope",
+      "path": "CriticalEmbedding/NewBatch08/ContinuousCenterEnvelope.lean",
+      "sha256": "fd103ec1b45c50425d3f351c080216c161724236d415418f9cc394f710b99b41",
+      "git_blob": "a4150da93099341650681d7aaadb610fc253fc00",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.PacketWeights",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/PacketWeights.lean",
+            "git_blob": "32dde9b9d2cae49628f1d5e4805654d19bb94f28"
+          }
+        },
+        {
+          "module": "GlobalEmbedding.Offline.MomentKernel",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean",
+            "git_blob": "241438d4ae1923a84c2420952f9640d0973c51d6"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.JapaneseBracket",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/JapaneseBracket.lean",
+            "git_blob": "a42b5f51bde71d017536fbe00029fba1ad3813a4"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "packetWeight_normalized_center_integral"
+        },
+        {
+          "kind": "theorem",
+          "name": "normalized_center_integral_norm_le"
+        }
+      ],
+      "axiom_queries": [
+        "packetWeight_normalized_center_integral",
+        "normalized_center_integral_norm_le"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.ContinuousCenterEnvelopeChecks",
+      "path": "CriticalEmbedding/NewBatch08/ContinuousCenterEnvelopeChecks.lean",
+      "sha256": "fff871cb6e73b76c2c78379180b9924bc7eff574a8db7b6fea844677c7a45dd4",
+      "git_blob": "f55cf6f615a5d118f08bd49438c8353dc2f78799",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.ContinuousCenterEnvelope",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ContinuousCenterEnvelope.lean",
+            "git_blob": "a4150da93099341650681d7aaadb610fc253fc00"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.InnerProductSpace.PiL2",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+            "git_blob": "faca794e57c6dbf186f94af4036b58d449d0d0d9"
+          }
+        }
+      ],
+      "public_declarations": [],
+      "axiom_queries": [
+        "packetWeight_normalized_center_integral",
+        "normalized_center_integral_norm_le"
+      ],
+      "findings": []
+    }
+  ],
+  "forbidden_source_tokens": []
+}

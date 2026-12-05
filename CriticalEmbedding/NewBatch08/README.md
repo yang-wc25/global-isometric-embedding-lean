@@ -133,6 +133,16 @@ build completed 3,887 jobs in 190.585 seconds; the default build completed
 8 distinct declarations, all with only standard Lean axioms. See
 `POST_PUBLICATION_CONTINUATION_AUDIT.md` and `Validation/PublishedReadback3/`.
 
+The fourth packet is published at
+[`65098f81cc11a8cfa7ca03aca12137fb846bb605`](https://github.com/yang-wc25/global-isometric-embedding-lean/commit/65098f81cc11a8cfa7ca03aca12137fb846bb605).
+All 118 changed files were read back in full with exact bytes, SHA-256 and
+Git blobs. The isolated 1,434-file snapshot passed all nine actual commands,
+including the 3,988-job explicit rebuild, the 2,608-job default build, and
+five fresh strict check modules querying exactly fifteen distinct new
+declarations. Only the three standard Lean axioms occur. All source hashes
+and ten package revisions matched before and after the run. See
+`POST_PUBLICATION_CUTOFF_GRID_AUDIT.md` and `Validation/PublishedReadback4/`.
+
 ## Registered continuation and remaining producers
 
 The W6 and W7 contracts in `SAMPLING_MULTIPLIER_PLAN.md`,
@@ -185,7 +195,7 @@ two actual centered Schwartz profiles, retaining the half-Hermitian factor
 and the complete doubled-carrier subtraction. Its one-theorem source and
 independent check remain outside the W6/W7 publication scope.
 
-The next intake is `239525aa85eddb4a3c1dcd0d220c53b2c5295433`;
+An earlier intake was `239525aa85eddb4a3c1dcd0d220c53b2c5295433`;
 341 Issue comments through 7444341971 were reviewed. Its 28 external
 source/document changes since `eba67350` were synchronized by exact Git blob,
 with no change to existing Lean sources, the public root, package pins,
@@ -204,6 +214,32 @@ the actual moving row inverse and relative stress chart, and the same fixed
 outer cutoff inside one spatial integral. These future Lean scopes are
 excluded from the fifteen-declaration cutoff/grid gate. Integrating a fixed
 observer jet and differentiating the integral remain separate statements.
+
+The fifth publication baseline is `d72d50c1e0dbab451d9f6cdaeb0eae8a5c752aee`,
+with 377 claim comments reviewed through 7444943238. The mapped-grid and
+two direct-consumer registrations are comments 7444738948 and 7444853368.
+Successive immutable-tree comparisons and exact file reads preserved all
+other owners' new files. The 262 changed blobs after the tested `50c28530`
+contain no modified existing Lean source, root control or owned path.
+All 57 foreign sources in the fifth gate's actual import closure still
+match their published Git blobs; the ten package pins and compiler hash
+also match. `Validation/center-moving-publication-baseline.json` records
+these provenance checks separately from the actual Lake result.
+
+The center-envelope, moving-cutoff and Hermitian-center integral scopes
+now have six independently checked declarations: five theorems and one
+definition in three production files and three independent consumers.
+All six strict source commands returned zero. Their actual combined
+thirteen-target Lake command returned zero with 3,994 jobs in 22.620 seconds.
+`CENTER_MOVING_INDEPENDENT_AUDIT.md` and
+`Validation/center-moving-checkpoint.json` retain the exact six-query scope,
+five concrete consumers and genuine failed attempts. The separately registered
+`OBSERVER_CENTER_DERIVATIVE_PLAN.md`,
+`FORCING_SUPPORTED_CUTOFF_ANNULUS_PLAN.md` and `MAPPED_GRID_COUNT_PLAN.md`
+cover respectively one true derivative interchange, two actual annulus
+leaves, and three mapped-lattice population/summation leaves. They have
+their own signatures, dependencies and independent consumer scopes and
+are not included in the six-declaration center/moving count.
 
 Production of the global mean, actual positive kernel entries, attained
 coefficient budgets, physical carrier and the common installed map remains

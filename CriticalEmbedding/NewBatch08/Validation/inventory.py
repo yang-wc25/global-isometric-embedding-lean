@@ -36,6 +36,12 @@ SCOPES = {
     'forcing': ['ForcingSupportedCutoff', 'ForcingSupportedCutoffChecks'],
     'kernel': ['ObservationKernelCutoff', 'ObservationKernelCutoffChecks'],
     'hermitian': ['HermitianKernelCutoff', 'HermitianKernelCutoffChecks'],
+    'center': ['ContinuousCenterEnvelope', 'ContinuousCenterEnvelopeChecks'],
+    'moving': ['ForcingSupportedCutoffJets', 'ForcingSupportedCutoffJetsChecks'],
+    'centerkernel': ['HermitianCenterIntegral', 'HermitianCenterIntegralChecks'],
+    'observer': ['ObserverCenterDerivative', 'ObserverCenterDerivativeChecks'],
+    'annulus': ['ForcingSupportedCutoffAnnulus', 'ForcingSupportedCutoffAnnulusChecks'],
+    'mapped': ['MappedGridCounting', 'MappedGridCountingChecks'],
 }
 
 

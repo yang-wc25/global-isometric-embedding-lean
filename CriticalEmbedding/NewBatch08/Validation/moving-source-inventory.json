@@ -1,0 +1,78 @@
+{
+  "scope": "moving",
+  "verification_scope": "Source inventory only; use actual strict compiler and axiom receipts for proof status.",
+  "modules": [
+    {
+      "module": "CriticalEmbedding.NewBatch08.ForcingSupportedCutoffJets",
+      "path": "CriticalEmbedding/NewBatch08/ForcingSupportedCutoffJets.lean",
+      "sha256": "87fd435348d9023f90fbea5f65dca9850dc641d2056e46dcdf6df62273259850",
+      "git_blob": "c8308ce69ace8b98a74199aa23004d637846b956",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.ForcingSupportedCutoff",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ForcingSupportedCutoff.lean",
+            "git_blob": "d6ea2dbf8f51b7296febebaf45a972271129332e"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.Installation.NativeAccelerationJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+            "git_blob": "ee71b7160c7c263dea1551c6d3897382b15b3701"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "def",
+          "name": "relativeStressChart"
+        },
+        {
+          "kind": "theorem",
+          "name": "contractionKernelCovectorOperator_relativeStressChart"
+        },
+        {
+          "kind": "theorem",
+          "name": "projectedCovectorCoefficient_cutoff_jetBudget_of_forcing_support"
+        }
+      ],
+      "axiom_queries": [
+        "relativeStressChart",
+        "contractionKernelCovectorOperator_relativeStressChart",
+        "projectedCovectorCoefficient_cutoff_jetBudget_of_forcing_support"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.ForcingSupportedCutoffJetsChecks",
+      "path": "CriticalEmbedding/NewBatch08/ForcingSupportedCutoffJetsChecks.lean",
+      "sha256": "1fdc5ad209aa9830bd829c818cd4998ad475f150eeba16b2f1da1958a34a2da0",
+      "git_blob": "1ab5ca4fe53a1d8f452e1db7b57454327aed89b0",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.ForcingSupportedCutoffJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/ForcingSupportedCutoffJets.lean",
+            "git_blob": "c8308ce69ace8b98a74199aa23004d637846b956"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/ExpDeriv.lean",
+            "git_blob": "0e7b213f75cfc303f632a5c4096a132a3e4386a0"
+          }
+        }
+      ],
+      "public_declarations": [],
+      "axiom_queries": [
+        "relativeStressChart",
+        "contractionKernelCovectorOperator_relativeStressChart",
+        "projectedCovectorCoefficient_cutoff_jetBudget_of_forcing_support"
+      ],
+      "findings": []
+    }
+  ],
+  "forbidden_source_tokens": []
+}
