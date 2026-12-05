@@ -1,0 +1,179 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalCompatibilityChart.lean": "c22c03a9ac76fe2953a767ad7412f9a510a86d4254a8e55a2cac3e18a110737f",
+    "CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.lean": "e2915595adb92708df84f5e16aad3deb73f74a6c543d580d9d3b75e00b7c683b",
+    "CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean": "366e83975401405e15072f4390c8e129e1d82f1a8543681531b9e7a735fc3451",
+    "CriticalEmbedding/NewBatch06/PhysicalPlaneElection.lean": "24a200194cea904813d541a4df7d249e27d5d9e9ed4862d4aee6c3a32bd61c18",
+    "CriticalEmbedding/NewBatch06/PhysicalElectionChecks.lean": "54ca01fb80ff7e14fcc41aa3dd2cb26c980e3398f8f109bea87fa6fb37c98950"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalCompatibilityChart.lean": "c22c03a9ac76fe2953a767ad7412f9a510a86d4254a8e55a2cac3e18a110737f",
+    "CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.lean": "e2915595adb92708df84f5e16aad3deb73f74a6c543d580d9d3b75e00b7c683b",
+    "CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean": "366e83975401405e15072f4390c8e129e1d82f1a8543681531b9e7a735fc3451",
+    "CriticalEmbedding/NewBatch06/PhysicalPlaneElection.lean": "24a200194cea904813d541a4df7d249e27d5d9e9ed4862d4aee6c3a32bd61c18",
+    "CriticalEmbedding/NewBatch06/PhysicalElectionChecks.lean": "54ca01fb80ff7e14fcc41aa3dd2cb26c980e3398f8f109bea87fa6fb37c98950"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.065,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.PhysicalElectionChecks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 10.014,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 1.879,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/PhysicalElectionChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.73,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T182217.500196Z-physical-election-prepublication/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 20,
+    "signature_count": 20,
+    "declarations": {
+      "CriticalEmbedding.NewBatch06.PhysicalElectionChecks.imaginary_hessian_compatibility_chart": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.rightChartColumns": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.physicalCompatibilityCurve": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.physicalRightColumns": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.rightPhysicalTable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.compatibilityChart_eq_physicalCurve": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.hermitianOffDiagonal_eq_phaseRowGram": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.physicalCompatibility_simple_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.phaseCompatibilityMatrix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.physicalCompatibilityRealForm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.physicalCompatibilityImagForm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.physicalReadingForms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.phaseCompatibilityMatrix_realPair_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.physicalReadingForms_isAlt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.phaseCompatibilityMatrix_realPair_eq_zero_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.physicalCompatibilityForms_conjugate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.physicalReadingForms_conjugate_independent_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_physical_plane_election": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.restrictPhysicalLeftPair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.physicalRightColumns_restrictPhysicalLeftPair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_axiom_names": [],
+    "unexpected_axiom_names": [],
+    "missing_signature_names": [],
+    "unexpected_signature_names": [],
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "exit_status": 0,
+  "scope": "Physical compatibility, right and left restrictions, and the same-table plane election."
+}

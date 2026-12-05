@@ -1,0 +1,35 @@
+QUEUED_UTC: 20261205T172122.582277Z
+START_UTC: 2026-12-05T17:29:27.333488+00:00
+SOURCE: CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.lean
+SHA256: 5277d6439c6f92c0bef1f06f47e7e8da5d9b95257fcea59b3dae3f7810a81fec
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.olean CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.lean
+
+CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.lean:108:73: error: Application type mismatch: The argument
+  hΩ
+has type
+  phaseCompatibilityMatrix (X.map ⇑(starRingEnd ℂ)) (F.map ⇑(starRingEnd ℂ)) =
+    (phaseCompatibilityMatrix X F).map ⇑(starRingEnd ℂ)
+but is expected to have type
+  phaseCompatibilityMatrix (X.map ⇑(starRingEnd ℂ)) (F.map ⇑(starRingEnd ℂ)) = phaseCompatibilityMatrix X F
+in the application
+  congrArg (fun M => toBilin' (M.map Complex.re)) hΩ
+CriticalEmbedding/NewBatch06/PhysicalCompatibilityForms.lean:120:57: error: unsolved goals
+case «1»
+ι : Type u_1
+κ : Type u_2
+inst✝² : Fintype ι
+inst✝¹ : Fintype κ
+inst✝ : DecidableEq κ
+X F : Matrix ι κ ℂ
+a : κ → ℝ
+hA : physicalCompatibilityRealForm (X.map ⇑(starRingEnd ℂ)) (F.map ⇑(starRingEnd ℂ)) = physicalCompatibilityRealForm X F
+hB :
+  physicalCompatibilityImagForm (X.map ⇑(starRingEnd ℂ)) (F.map ⇑(starRingEnd ℂ)) = -physicalCompatibilityImagForm X F
+hJ : physicalImagForm (X.map ⇑(starRingEnd ℂ)) (F.map ⇑(starRingEnd ℂ)) = physicalImagForm X F
+signs : Fin 3 → ℝˣ := ![1, -1, 1]
+⊢ -(physicalCompatibilityImagForm X F) a = -1 • (physicalCompatibilityImagForm X F) a
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=3.94
+FINAL_SOURCE_SHA256: 5277d6439c6f92c0bef1f06f47e7e8da5d9b95257fcea59b3dae3f7810a81fec

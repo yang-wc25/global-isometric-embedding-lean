@@ -75,3 +75,25 @@ The second six-source group has actual explicit Lake, default Lake and strict
 35-declaration checks, documented in CONTINUATION_VERIFICATION.md. Further
 G1e/G7b/R1/R2/E1/R3 nodes are separately planned in NEXT.md and must retain
 their individual proof, build and publication status.
+
+## Physical continuation DAG
+
+The exact contracts were frozen in NEXT.md before their implementation.
+
+| Node | Exact obligation | Dependencies | Source |
+|---|---|---|---|
+| R1 | Identify the actual right chart and its finite simple root | Original BinaryCompatibility, G1c | PhysicalCompatibilityChart.lean |
+| R2 | Actual alternating compatibility forms and conjugate independence | G1c, I2, real/imaginary parts | PhysicalCompatibilityForms.lean |
+| R3 | Same right columns commute with real left restriction | R1, finite matrix products | PhysicalLeftRestriction.lean |
+| E1 | One actual table choice and frame with common center and physical interval | I2, R2, original frame, G7/G7b | PhysicalPlaneElection.lean |
+| R4 | Positive real Gram rank forces independence of the supplied right pair | Actual real-linear maps and proportional columns | PhysicalRightIndependence.lean |
+| E2 | One right sign and the actual simple root at every elected real parameter | E1, R1, R3 | PhysicalRightElection.lean |
+| R5 | Smooth physical contraction tables and local unique compatibility root | R1, original CompatibilityNeighborhood | PhysicalCompatibilityContinuation.lean |
+| H1/H2 | Produce an actual positive interpolating Hessian, also in smooth families | Original MarkedPhasePivots/Neighborhood, R2, G1c | PhysicalHessian.lean |
+| H3 | Same produced local Hessian realizes the selected plane's actual signed spectrum and ratio germ | H2, G1e | PhysicalSpectralRealization.lean |
+| H4 | Shrink a closed bracket into a neighborhood of the same center, producing new positive margins | Mathlib neighborhood and mean-value APIs | InnerSpectralBracket.lean |
+| H5 | One Hessian and actual spectral ratio on one inner closed interval, keeping the original center and quadratic value | H3, H4, G7b | PhysicalSpectralWindow.lean |
+
+R1/R2/R3/E1 are the fourth verified group. R4/E2/R5/H1-H2/H3 are a separate
+fifth verification group. H4/H5 are later consumers and their success is
+never inferred from a previous group's completed audit.

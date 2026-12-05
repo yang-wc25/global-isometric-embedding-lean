@@ -226,3 +226,85 @@ their Git blob hashes: MarkedPhasePivots
 7a432327faeec1db1096be6dc5d3f1ab386a0cc5. The existing reuse_bridge
 agent may implement these two owned adapters. Their local implementation
 and verification are separate from the already checked third source group.
+
+## H3: realize the spectrum on the same already elected interval
+
+PhysicalSpectralRealization.lean consumes H2 and PhysicalPairSpectrum.
+It does not rerun E1 or E2. Fix the same X,F,a,c₀,c₁ and an interior
+point t of the same [l,r]. The input is the actual E1 interval conclusion:
+for every s in [l,r], Ω(XP(s),FP(s))=0 and phaseRowGram(XP(s),FP(s)).PosDef,
+where P(s)=realPairColumns a(c₀+s c₁). Derive nearby compatibility/positivity
+from interior membership and prove actual C∞ of XP(s),FP(s) by their
+finite affine entries. H2 then PRODUCES one smooth local H(s), with symmetry,
+H(s)XP(s)=FP(s), and positive definite imaginary weight; H is not an input.
+For the very same H, use PhysicalPairSpectrum to obtain the actual weighted
+operator's positive and negative spectral values throughout a neighborhood,
+and the equality of its ratio germ and derivative with the SAME plane ratio.
+The pre-existing center equation, margins and derivative floor can therefore
+be transported without any new frame or center choice. The output remains
+a central left-plane realization; the physical Schur opening and spatial
+Gaussian identities stay with the original producers. The root owns this
+one-theorem consumer, to be checked after H2 actually compiles.
+
+## H4: shrink the closed bracket around the same center and local realization
+
+InnerSpectralBracket.lean consumes an actual derivative floor on [l,r]
+and a neighborhood property at the already fixed t in (l,r). For any
+f : ℝ → ℝ, μ>0, μ≤deriv f on [l,r], and ∀ᶠs in 𝓝 t, P(s), produce
+l<L<t<R<r and η>0 with f(L)+η<f(t), f(t)+η<f(R), and P on ALL of [L,R].
+Use Mathlib exists_Icc_mem_subset_of_mem_nhds and Icc_mem_nhds_iff for
+the genuine inner closed interval, then the existing convex mean-value
+bound. The margin may be μ*min(t-L,R-t)/2. This keeps the same function,
+the same center and the same irrational f(t); only endpoints and margin
+are replaced to fit the neighborhood where H3's actual H is valid.
+It does not assume that H3's neighborhood covers the old endpoints and
+does not redo the parameter-dependent geometric center or Diophantine
+estimates owned by Installation. The proof agent owns this scalar leaf.
+
+## H5: one actual Hessian and one closed physical spectral bracket
+
+PhysicalSpectralWindow.lean composes H3 and H4 for the SAME supplied
+X,F,a,c₀,c₁,l,r,t,q and positive derivative floor μ. Inputs are t in (l,r),
+the fixed center equation planeRatio(t)=quadraticSurd(q), and on [l,r]
+the actual Ω=0, T.PosDef and μ≤deriv planeRatio conditions. H3 produces H
+near t. Transport its ratio germ to nearby derivative germs using Mathlib's
+neighborhood filter API; combine that event with H3's actual smooth/phase/
+positivity/spectral event. H4 selects L,R strictly inside l,r with t fixed,
+puts this event on ALL of [L,R], and creates a NEW positive endpoint margin.
+Transfer this bracket to the actual weighted ratio. Its derivative floor
+holds on the new closed interval. Consume SpectralCenter's existing scalar
+uniqueness/inverse-bound theorem, and identify its witness with the already
+fixed t by the actual center equation, before returning the conclusions.
+Return the SAME H, actual signed spectral values, ratio, center, uniform
+floor, positive margins and inverse bound on this one common new interval.
+H, a new frame or a new irrational value is not an input or a second choice.
+No assertion is made about the old endpoints or about a Schur-opened family.
+The reuse_bridge agent owns this consumer, after H3/H4 are actually checked;
+it is outside the frozen fifth-group seven-declaration audit.
+
+## H6: one elected physical right chart and the same realized spectral window
+
+ElectedPhysicalSpectralChart.lean will consume the same real-linear X,F,
+the supplied b1,b2, rank(Re T0)>=9, independent actual readings at one g,
+and delta>0. These are exactly the upstream election inputs, not an assumed
+Hessian, bracket, derivative estimate or right basis. R4 recovers independence
+of the original right pair. E2 is called once, keeping its one d=b2 or -b2,
+one a,c0,c1, one rational q and one center t. The selected right pair stays
+independent by the same sign change. At every old interval point R3 identifies
+the actual right-restricted columns with X'P,F'P. The same tests and derivative
+floor then feed H5 once to PRODUCE H and an inner closed interval L,R.
+
+The result keeps 0<l<L<t<R<r<delta, the same positive quadraticSurd q,
+positive discriminant D and mu=1/sqrt D. It returns one H on the new closed
+interval, actual positive/negative spectral values of its weighted operator,
+the actual ratio with strict endpoint margins, the same center equation,
+uniqueness and inverse bound, and the actual complex right chart's simple
+finite root at every real parameter in that same interval. Neither the
+frame nor the quadratic value nor the center is selected a second time.
+
+The proof agent's read-only cross-check covered Issue #1 through 7443171380
+and the original SignedPencils/Installation boundaries before this contract.
+The original owners still produce the initial physical rank/readings,
+Schur-opened family, moving-center geometry and Diophantine estimates.
+This is a single consumer in the existing owned directory, after H5 succeeds;
+it is outside the fourth and fifth frozen publication groups.

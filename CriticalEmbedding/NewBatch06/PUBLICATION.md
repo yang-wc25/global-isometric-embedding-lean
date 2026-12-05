@@ -68,3 +68,29 @@ and Quot.sound. See second-publication-readback.json and the complete
 logs/20261205T174147.014378Z-postpublication-af9b4fe/ outputs.
 Further spectral, compatibility and physical-election consumers continue
 with their separate actual checks; this checkpoint is not the global theorem.
+
+## Third group: published, fully read back and rebuilt
+
+The third commit is `6956dcbb70a8aac73a281b83a940c283be57aab1`, parent and
+expected_sha `b4664b32c378f24a97842aee77c39a096b313f22`, tree
+`55f9519da245a5583e14fcb8a39ceb44c6cc174b`. The force=false update succeeded.
+Its 26 changed files were read back in full and match the submitted bytes
+and Git blob hashes. The parent/child compare is exactly the owned allowlist.
+
+The actual downloaded snapshot has 995 verified public baseline files and
+120 cumulative owned files, with an initially empty local build directory.
+The downloaded verifier completed all four postpublication commands:
+
+| Command | Exit | Elapsed |
+|---|---:|---:|
+| lean --version | 0 | 0.064 s |
+| lake build CriticalEmbedding.NewBatch06.SpectralConsumersChecks | 0 | 40.299 s |
+| lake build | 0 | 7.026 s |
+| strict Lean SpectralConsumersChecks | 0 | 2.236 s |
+
+All three source hashes stayed fixed, and the fresh audit has exactly six
+expected signatures and six standard-three-axiom reports. Complete evidence
+is in third-publication-readback.json and
+logs/20261205T181130.460156Z-postpublication-6956dcb/.
+This publication does not include the later compatibility/election or
+Hessian-realization adapters. Their verification continues separately.

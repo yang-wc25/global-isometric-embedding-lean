@@ -1,0 +1,26 @@
+{
+  "queued_utc": "20261205T172143.159062Z",
+  "initial_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalCompatibilityChart.lean": "c22c03a9ac76fe2953a767ad7412f9a510a86d4254a8e55a2cac3e18a110737f",
+    "CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean": "1d5851e1b8dfa870f1b25fa67de83ab88e6bd91c83ae981df3c7097e4ab155ba"
+  },
+  "commands": [
+    {
+      "label": "physical-chart-lake",
+      "exit_status": 0,
+      "elapsed_seconds": 6.545,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T172143.159062Z-physical-compatibility-chart/physical-chart-lake.log"
+    },
+    {
+      "label": "physical-chart-strict",
+      "exit_status": 0,
+      "elapsed_seconds": 2.524,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T172143.159062Z-physical-compatibility-chart/physical-chart-strict.log"
+    }
+  ],
+  "start_utc": "2026-12-05T17:30:08.509050+00:00",
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalCompatibilityChart.lean": "c22c03a9ac76fe2953a767ad7412f9a510a86d4254a8e55a2cac3e18a110737f",
+    "CriticalEmbedding/SignedPencils/P04/BinaryCompatibility.lean": "1d5851e1b8dfa870f1b25fa67de83ab88e6bd91c83ae981df3c7097e4ab155ba"
+  }
+}

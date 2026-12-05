@@ -1,0 +1,48 @@
+QUEUED_UTC: 20261205T175547.677616Z
+START_UTC: 2026-12-05T18:06:22.334008+00:00
+SOURCE: CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean
+SHA256: 7aa3c3067ae5736e4cf470b157487a583166412417461b7894a2871a681a7ced
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.olean CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean
+
+CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean:28:69: error: unsolved goals
+case a
+ι : Type u_1
+κ : Type u_2
+W : Type u_3
+inst✝² : Fintype κ
+inst✝¹ : AddCommGroup W
+inst✝ : Module ℝ W
+M : W →ₗ[ℝ] Matrix ι κ ℝ
+b : Fin 2 → W
+a c : κ → ℝ
+k : ι
+j : Fin 2
+⊢ (mulRightLinearMap ι ℝ fun k j => vecCons (a k) (fun i => c k) j) (M (b 0)) k j =
+    ∑ x, M (b 0) k x * vecCons (a x) (fun i => c x) j
+
+case a
+ι : Type u_1
+κ : Type u_2
+W : Type u_3
+inst✝² : Fintype κ
+inst✝¹ : AddCommGroup W
+inst✝ : Module ℝ W
+M : W →ₗ[ℝ] Matrix ι κ ℝ
+b : Fin 2 → W
+a c : κ → ℝ
+k : ι
+j : Fin 2
+⊢ (mulRightLinearMap ι ℝ fun k j => vecCons (a k) (fun i => c k) j) (M (b 1)) k j =
+    ∑ x, M (b 1) k x * vecCons (a x) (fun i => c x) j
+CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean:32:6: error: This simp argument is unused:
+  mulRightLinearMap_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [restrictPhysicalLeftPair, physicalRightColumns, columnsOfRealImag, realPairColumns, Matrix.mul_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.529
+FINAL_SOURCE_SHA256: 7aa3c3067ae5736e4cf470b157487a583166412417461b7894a2871a681a7ced

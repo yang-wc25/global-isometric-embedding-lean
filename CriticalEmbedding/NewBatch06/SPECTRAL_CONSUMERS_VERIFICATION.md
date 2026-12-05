@@ -37,3 +37,14 @@ derivative floor and endpoint bracket, and its plane specialization uses
 the already proved G7 producer. These are distinct from proving the
 existence of a physical Hessian, a Schur opening or the unrestricted
 global embedding theorem.
+
+## Immutable publication and postpublication reconstruction
+
+The group was published in 6956dcbb70a8aac73a281b83a940c283be57aab1.
+All 26 changed files were fully read back with matching contents and Git
+blobs. A fresh snapshot built from those downloaded bytes completed the
+same four-command sequence with exits 0/0/0/0 and actual times
+0.064/40.299/7.026/2.236 seconds. The three source hashes and six exact
+signature/axiom names match the prepublication records. PUBLICATION.md,
+third-publication-readback.json and the complete postpublication-6956dcb
+logs hold the immutable commit, parent, snapshot scope and raw evidence.

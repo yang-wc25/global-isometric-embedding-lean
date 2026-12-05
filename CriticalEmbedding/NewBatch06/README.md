@@ -108,3 +108,27 @@ explicit Lake, default Lake and fresh strict check all exited 0 with
 unchanged source hashes and exact six-name matches. See
 SPECTRAL_CONSUMERS_VERIFICATION.md and its complete raw logs. No pending
 compatibility, frame-election or Hessian adapter enters these counts.
+
+## Fourth source group: physical compatibility and the same elected plane
+
+| Source | Result |
+|---|---|
+| PhysicalCompatibilityChart | Identify the actual complex right chart from the original real-linear position and covector maps; derive its -4 Im T01 slope and unique finite root |
+| PhysicalCompatibilityForms | Construct the actual alternating compatibility forms and transfer their independent readings under simultaneous conjugation |
+| PhysicalLeftRestriction | Show real left restriction commutes with forming the same complex right columns |
+| PhysicalPlaneElection | Select one original or conjugate table and one frame, retaining a quadratic center, uniform spectral floor and actual compatibility on the same interval |
+| PhysicalElectionChecks | Independently verify a complete -4z physical example and all twenty public signatures and axiom lists |
+
+This group has nine definitions and eleven theorems. Its explicit Lake,
+default Lake and fresh strict process all actually exited 0. All twenty
+printed signatures and axiom lists match the exact public names; only the
+three standard axioms occur. `PHYSICAL_ELECTION_VERIFICATION.md` records
+the commands and preserved diagnostics, and `PHYSICAL_ELECTION_AUDIT.md`
+records the mathematical and independent kernel checks. Reproduction uses
+`verify_physical_election.py`.
+
+Right-pair independence, the final right election, smooth physical-root
+continuation and Hessian interpolation have their own later source group.
+The production of the initial physical rank and independent readings,
+the Schur-opened family and the unrestricted global theorem remain separate
+obligations. The shared target proposition is still not a proof.

@@ -1,0 +1,38 @@
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-o", ".lake/build/lib/lean/CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.olean", "CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean"]
+LEAN_NUM_THREADS=1
+
+CriticalEmbedding/NewBatch06/PhysicalLeftRestriction.lean:28:69: error: unsolved goals
+case a
+ι : Type u_1
+κ : Type u_2
+W : Type u_3
+inst✝² : Fintype κ
+inst✝¹ : AddCommGroup W
+inst✝ : Module ℝ W
+M : W →ₗ[ℝ] Matrix ι κ ℝ
+b : Fin 2 → W
+a c : κ → ℝ
+L : Matrix κ (Fin 2) ℝ := fun k j => ![a, c] j k
+happly : ∀ (w : W), (restrictPhysicalLeftPair M a c) w = M w * L
+k : ι
+j : Fin 2
+⊢ (M (b 0) * fun k j => vecCons (a k) (fun i => c k) j) k j = ∑ x, M (b 0) k x * vecCons (a x) (fun i => c x) j
+
+case a
+ι : Type u_1
+κ : Type u_2
+W : Type u_3
+inst✝² : Fintype κ
+inst✝¹ : AddCommGroup W
+inst✝ : Module ℝ W
+M : W →ₗ[ℝ] Matrix ι κ ℝ
+b : Fin 2 → W
+a c : κ → ℝ
+L : Matrix κ (Fin 2) ℝ := fun k j => ![a, c] j k
+happly : ∀ (w : W), (restrictPhysicalLeftPair M a c) w = M w * L
+k : ι
+j : Fin 2
+⊢ (M (b 1) * fun k j => vecCons (a k) (fun i => c k) j) k j = ∑ x, M (b 1) k x * vecCons (a x) (fun i => c x) j
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.428
