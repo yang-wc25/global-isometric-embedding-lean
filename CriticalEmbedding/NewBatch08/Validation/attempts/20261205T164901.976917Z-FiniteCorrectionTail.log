@@ -1,0 +1,19 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/FiniteCorrectionTail.olean CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:3:0: warning: 
+'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
+
+import Mathlib.Basic.Real.Basic
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:47:14: error(lean.unknownIdentifier): Unknown constant `Finset.mul_sum`
+'CriticalEmbedding.NewBatch08.finite_positive_degree_tail_abs_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_correction_preserves_margin' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_correction_pos' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+PROCESS_EXIT=1

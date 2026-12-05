@@ -1,0 +1,6 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/GuardedSqrtJets.olean CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean:1:0: error: object file '/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/Mathlib/Analysis/SpecialFunctions/Sqrt.olean' of module Mathlib.Analysis.SpecialFunctions.Sqrt does not exist
+
+PROCESS_EXIT=1

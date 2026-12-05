@@ -1,0 +1,230 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/GuardedSqrtChecks.olean CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+finite_guarded_sqrt_scaled_jets : ∀ (j : ℕ) (m Z A B : ℝ),
+  0 < m →
+    0 ≤ Z →
+      ∃ R,
+        0 ≤ R ∧
+          ∀ {D : Type u_1} {ι : Type u_2} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] (I : Finset ι)
+            (degree : ι → ℕ) (C : ι → ℝ),
+            (∀ a ∈ I, 1 ≤ degree a) →
+              ∀ (O S : Set D),
+                IsOpen O →
+                  S ⊆ O →
+                    ∀ (ζ Q e0 : D → ℝ) (r : ι → D → ℝ),
+                      ContDiffOn ℝ ∞ ζ O →
+                        ContDiffOn ℝ ∞ Q O →
+                          ContDiffOn ℝ ∞ e0 O →
+                            (∀ a ∈ I, ContDiffOn ℝ ∞ (r a) O) →
+                              (∀ x ∈ O, 0 ≤ ζ x) →
+                                (∀ x ∈ O, e0 x ≠ 0 → ζ x = 1) →
+                                  (∀ a ∈ I, ∀ x ∈ O, r a x ≠ 0 → ζ x = 1) →
+                                    ∀ (ell d : ℝ),
+                                      0 < ell →
+                                        0 ≤ d →
+                                          d / ell ≤ 1 →
+                                            d / ell * ∑ a ∈ I, C a ≤ m / 2 →
+                                              (∀ x ∈ S ∩ tsupport ζ, m ≤ Q x + e0 x) →
+                                                (∀ i ≤ j, ∀ x ∈ S, ell ^ i * ‖iteratedFDeriv ℝ i ζ x‖ ≤ Z) →
+                                                  (∀ i ≤ j, ∀ x ∈ S, ell ^ i * ‖iteratedFDeriv ℝ i Q x‖ ≤ A) →
+                                                    (∀ i ≤ j, ∀ x ∈ S, ell ^ i * ‖iteratedFDeriv ℝ i e0 x‖ ≤ B) →
+                                                      (∀ a ∈ I,
+                                                          ∀ i ≤ j,
+                                                            ∀ x ∈ S,
+                                                              ell ^ degree a *
+                                                                  (ell ^ i * ‖iteratedFDeriv ℝ i (r a) x‖) ≤
+                                                                C a) →
+                                                        ∀ k ≤ j,
+                                                          ∀ x ∈ S,
+                                                            ell ^ k *
+                                                                ‖iteratedFDeriv ℝ k
+                                                                    (fun y =>
+                                                                      √(guardedIntensity ζ Q
+                                                                          (finiteInnerCorrection I degree d e0 r) y))
+                                                                    x‖ ≤
+                                                              R
+finite_guarded_sqrt_scaled_jets_of_localQ : ∀ (j : ℕ) (m Z A B : ℝ),
+  0 < m →
+    0 ≤ Z →
+      ∃ R,
+        0 ≤ R ∧
+          ∀ {D : Type u_1} {ι : Type u_2} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] (I : Finset ι)
+            (degree : ι → ℕ) (C : ι → ℝ),
+            (∀ a ∈ I, 1 ≤ degree a) →
+              ∀ (O U S : Set D),
+                IsOpen O →
+                  IsOpen U →
+                    S ⊆ O →
+                      ∀ (ζ Q e0 : D → ℝ) (r : ι → D → ℝ),
+                        O ∩ tsupport ζ ⊆ U →
+                          ContDiffOn ℝ ∞ ζ O →
+                            ContDiffOn ℝ ∞ Q (O ∩ U) →
+                              ContDiffOn ℝ ∞ e0 (O ∩ U) →
+                                (∀ a ∈ I, ContDiffOn ℝ ∞ (r a) (O ∩ U)) →
+                                  (∀ x ∈ O, 0 ≤ ζ x) →
+                                    (∀ x ∈ O, e0 x ≠ 0 → ζ x = 1) →
+                                      (∀ a ∈ I, ∀ x ∈ O, r a x ≠ 0 → ζ x = 1) →
+                                        ∀ (ell d : ℝ),
+                                          0 < ell →
+                                            0 ≤ d →
+                                              d / ell ≤ 1 →
+                                                d / ell * ∑ a ∈ I, C a ≤ m / 2 →
+                                                  (∀ x ∈ S ∩ tsupport ζ, m ≤ Q x + e0 x) →
+                                                    (∀ i ≤ j,
+                                                        ∀ x ∈ S ∩ tsupport ζ, ell ^ i * ‖iteratedFDeriv ℝ i ζ x‖ ≤ Z) →
+                                                      (∀ i ≤ j,
+                                                          ∀ x ∈ S ∩ tsupport ζ,
+                                                            ell ^ i * ‖iteratedFDeriv ℝ i Q x‖ ≤ A) →
+                                                        (∀ i ≤ j,
+                                                            ∀ x ∈ S ∩ tsupport ζ,
+                                                              ell ^ i * ‖iteratedFDeriv ℝ i e0 x‖ ≤ B) →
+                                                          (∀ a ∈ I,
+                                                              ∀ i ≤ j,
+                                                                ∀ x ∈ S ∩ tsupport ζ,
+                                                                  ell ^ degree a *
+                                                                      (ell ^ i * ‖iteratedFDeriv ℝ i (r a) x‖) ≤
+                                                                    C a) →
+                                                            ∀ k ≤ j,
+                                                              ∀ x ∈ S,
+                                                                ell ^ k *
+                                                                    ‖iteratedFDeriv ℝ k
+                                                                        (fun y =>
+                                                                          √(guardedIntensity ζ Q
+                                                                              (finiteInnerCorrection I degree d e0 r)
+                                                                              y))
+                                                                        x‖ ≤
+                                                                  R
+@finite_guarded_sqrt_contMDiffOn : ∀ {ι : Type u_1} {E : Type u_2} {H : Type u_3} {M : Type u_4}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {J : ModelWithCorners ℝ E H}
+  [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M] {k : ℕ∞ω} {S : Set M} (I : Finset ι) (degree : ι → ℕ)
+  (ζ Q e0 : M → ℝ) (r : ι → M → ℝ) (C : ι → ℝ) {d ell m : ℝ},
+  0 < ell →
+    0 ≤ d →
+      d / ell ≤ 1 →
+        0 < m →
+          (∀ a ∈ I, 1 ≤ degree a) →
+            ContMDiffOn J 𝓘(ℝ, ℝ) k ζ S →
+              ContMDiffOn J 𝓘(ℝ, ℝ) k e0 S →
+                (∀ a ∈ I, ContMDiffOn J 𝓘(ℝ, ℝ) k (r a) S) →
+                  (∀ x ∈ S, x ∈ tsupport ζ → ContMDiffWithinAt J 𝓘(ℝ, ℝ) k Q S x) →
+                    (∀ x ∈ S, 0 ≤ ζ x) →
+                      (∀ x ∈ S, e0 x ≠ 0 → ζ x = 1) →
+                        (∀ a ∈ I, ∀ x ∈ S, r a x ≠ 0 → ζ x = 1) →
+                          (∀ x ∈ S ∩ tsupport ζ, m ≤ Q x + e0 x) →
+                            (∀ a ∈ I, ∀ x ∈ S ∩ tsupport ζ, ell ^ degree a * |r a x| ≤ C a) →
+                              d / ell * ∑ a ∈ I, C a ≤ m / 2 →
+                                ContMDiffOn J 𝓘(ℝ, ℝ) k
+                                  (fun x => √(guardedIntensity ζ Q (finiteInnerCorrection I degree d e0 r) x)) S
+@finite_guarded_sqrt_recoverOn : ∀ {X : Type u_1} {ι : Type u_2} [inst : TopologicalSpace X] (I : Finset ι)
+  (degree : ι → ℕ) (ζ Q e0 : X → ℝ) (r : ι → X → ℝ) (C : ι → ℝ) {S : Set X} {d ell m : ℝ},
+  0 < ell →
+    0 ≤ d →
+      d / ell ≤ 1 →
+        0 < m →
+          (∀ a ∈ I, 1 ≤ degree a) →
+            (∀ x ∈ S, e0 x ≠ 0 → ζ x = 1) →
+              (∀ a ∈ I, ∀ x ∈ S, r a x ≠ 0 → ζ x = 1) →
+                (∀ x ∈ S ∩ tsupport ζ, m ≤ Q x + e0 x) →
+                  (∀ a ∈ I, ∀ x ∈ S ∩ tsupport ζ, ell ^ degree a * |r a x| ≤ C a) →
+                    d / ell * ∑ a ∈ I, C a ≤ m / 2 →
+                      ∀ x ∈ S,
+                        0 ≤ √(guardedIntensity ζ Q (finiteInnerCorrection I degree d e0 r) x) ∧
+                          √(guardedIntensity ζ Q (finiteInnerCorrection I degree d e0 r) x) ^ 2 =
+                              guardedIntensity ζ Q (finiteInnerCorrection I degree d e0 r) x ∧
+                            (ζ x = 1 → m / 2 ≤ guardedIntensity ζ Q (finiteInnerCorrection I degree d e0 r) x)
+guardedSqrt_scaled_jets_of_localQ : ∀ (j : ℕ) (c Z A B : ℝ),
+  0 < c →
+    0 ≤ Z →
+      ∃ C,
+        0 ≤ C ∧
+          ∀ {D : Type u_1} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] (O U S : Set D),
+            IsOpen O →
+              IsOpen U →
+                S ⊆ O →
+                  ∀ (ζ Q e : D → ℝ),
+                    O ∩ tsupport ζ ⊆ U →
+                      ContDiffOn ℝ ∞ ζ O →
+                        ContDiffOn ℝ ∞ Q (O ∩ U) →
+                          ContDiffOn ℝ ∞ e (O ∩ U) →
+                            (∀ y ∈ O, 0 ≤ ζ y) →
+                              (∀ y ∈ O, e y ≠ 0 → ζ y = 1) →
+                                ∀ (ell : ℝ),
+                                  0 < ell →
+                                    (∀ y ∈ S ∩ tsupport ζ, c ≤ Q y + e y) →
+                                      (∀ i ≤ j, ∀ y ∈ S ∩ tsupport ζ, ell ^ i * ‖iteratedFDeriv ℝ i ζ y‖ ≤ Z) →
+                                        (∀ i ≤ j, ∀ y ∈ S ∩ tsupport ζ, ell ^ i * ‖iteratedFDeriv ℝ i Q y‖ ≤ A) →
+                                          (∀ i ≤ j, ∀ y ∈ S ∩ tsupport ζ, ell ^ i * ‖iteratedFDeriv ℝ i e y‖ ≤ B) →
+                                            ∀ k ≤ j,
+                                              ∀ x ∈ S,
+                                                ell ^ k *
+                                                    ‖iteratedFDeriv ℝ k (fun y => √(guardedIntensity ζ Q e y)) x‖ ≤
+                                                  C
+@guardedSqrt_contMDiff_of_openBaseline : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] {I : ModelWithCorners ℝ E H} [inst_3 : TopologicalSpace M]
+  [inst_4 : ChartedSpace H M] {k : ℕ∞ω} {ζ e : M → ℝ} (U : TopologicalSpace.Opens M) (QO : ↥U → ℝ),
+  tsupport ζ ⊆ ↑U →
+    (∀ (x : M), e x ≠ 0 → ζ x = 1) →
+      ContMDiff I 𝓘(ℝ, ℝ) k ζ →
+        ContMDiff I 𝓘(ℝ, ℝ) k e →
+          ContMDiff I 𝓘(ℝ, ℝ) k QO →
+            (∀ (x : M), 0 ≤ ζ x) →
+              (∀ (x : ↥U), ↑x ∉ tsupport e → 0 < QO x) →
+                (∀ (x : ↥U), ↑x ∈ tsupport e → 0 < ζ ↑x ^ 2 * QO x + e ↑x) →
+                  ContMDiff I 𝓘(ℝ, ℝ) k fun x => √(guardedIntensity ζ (Function.extend Subtype.val QO 0) e x)
+'CriticalEmbedding.NewBatch08.guardedIntensity_eqOn_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedSqrt_eqOn_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedSqrt_eventuallyEq_shoulder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedSqrt_recoverOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedSqrt_contMDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedSqrt_contMDiffOn_of_localQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedSqrt_recoverOn_of_localQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedSqrt_scaled_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedSqrt_scaled_jets_of_localQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedSqrt_contMDiff_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedSqrt_contMDiff_of_openBaseline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedIntensity_and_sqrt_congr_of_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedSqrt_tsupport_subset_guard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedSqrt_hasCompactSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedSqrt_tsupport_eq_guard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_positive_degree_tail_abs_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_correction_preserves_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_correction_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_correction_tail_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.finiteInnerCorrection_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.finiteInnerCorrection_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_recoverOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.finiteInnerCorrection_contMDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_contMDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_scaled_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_scaled_jets_of_localQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.guardedIntensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.finiteInnerCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PROCESS_EXIT=0

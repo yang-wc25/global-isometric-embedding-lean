@@ -1,0 +1,80 @@
+{
+  "commit": "6cfacc55d54803ceacdced0d56c8413a591d3cc0",
+  "full_readback_byte_verified": 76,
+  "completed_direct_source_checks": [
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T162908.895247Z-PacketWeights.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketWeights.olean",
+        "CriticalEmbedding/NewBatch08/PacketWeights.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T163053.430742Z-PacketShellSum.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketShellSum.olean",
+        "CriticalEmbedding/NewBatch08/PacketShellSum.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T163202.596819Z-PacketShellPairSum.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketShellPairSum.olean",
+        "CriticalEmbedding/NewBatch08/PacketShellPairSum.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T164313.235324Z-PacketPairJets.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketPairJets.olean",
+        "CriticalEmbedding/NewBatch08/PacketPairJets.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T165512.832951Z-PacketFamilyJets.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketFamilyJets.olean",
+        "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T170031.186338Z-NativePacketFamily.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/NativePacketFamily.olean",
+        "CriticalEmbedding/NewBatch08/NativePacketFamily.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "cancelled_queued_receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T170948.571557Z-SchwartzPacketJets.json",
+  "final_gate": "Actual Lake build of both the complete packet Checks target and the unchanged public entry, then direct strict Checks with all43 axiom queries. All source bytes remain exact remote readback."
+}

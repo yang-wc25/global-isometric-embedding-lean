@@ -1,0 +1,323 @@
+{
+  "scope": "W5 scalar shoulders and actual finite corrected intensity only. Theorem1 remains open.",
+  "recorded_utc": "2026-12-05T18:15:06.946588+00:00",
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch08/GuardedSqrt.lean": "06fda1d13ec911567a4d59492a8437bb3cf439c6496d0c0f0e5de4b92ce81b0d",
+    "CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean": "3892fe8c21a44780051f4fc0432cab478dd8f281d2c48731cc84e79f84ab89ed",
+    "CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean": "8db66f68e089332a0d4134051d040cf9c6ef468814369f920811bd19c0d61402",
+    "CriticalEmbedding/NewBatch08/GuardedSqrtLocalJets.lean": "e7c99009edcd44ede458753b1e0450b98b994f59f55df10f6f820d2dd21e2b23",
+    "CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean": "85a865c03dac3e0b6e489abeb30a5db0fa6571733056f0ab317bad15404c42cb",
+    "CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.lean": "71c2b0b9e3ba9bf82c3f5a0f692b745eb7b9dbc9a402829e28e6206d4f8da522",
+    "CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean": "0e1a7d03ea8bc39b829a93af29bbd998eef729b7a52d919e312e1802e2dfe045",
+    "CriticalEmbedding/NewBatch08/FiniteGuardedSqrtLocalJets.lean": "7f2b135835450912ff52d3d875543912bbd7f1e9d31ae2621edce39b95d619b3",
+    "CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean": "1e40dba2f4c304257b6f6e7890f650c0bd310e6e5be2f3e5771fd636340c6b95"
+  },
+  "public_theorems": 26,
+  "public_definitions": 2,
+  "queried_declarations": [
+    "CriticalEmbedding.NewBatch08.guardedIntensity_eqOn_plateau",
+    "CriticalEmbedding.NewBatch08.guardedSqrt_eqOn_plateau",
+    "CriticalEmbedding.NewBatch08.guardedSqrt_eventuallyEq_shoulder",
+    "CriticalEmbedding.NewBatch08.guardedSqrt_recoverOn",
+    "CriticalEmbedding.NewBatch08.guardedSqrt_contMDiffOn",
+    "CriticalEmbedding.NewBatch08.guardedSqrt_contMDiffOn_of_localQ",
+    "CriticalEmbedding.NewBatch08.guardedSqrt_recoverOn_of_localQ",
+    "CriticalEmbedding.NewBatch08.guardedSqrt_scaled_jets",
+    "CriticalEmbedding.NewBatch08.guardedSqrt_scaled_jets_of_localQ",
+    "CriticalEmbedding.NewBatch08.guardedSqrt_contMDiff_of_chart",
+    "CriticalEmbedding.NewBatch08.guardedSqrt_contMDiff_of_openBaseline",
+    "CriticalEmbedding.NewBatch08.guardedIntensity_and_sqrt_congr_of_chart",
+    "CriticalEmbedding.NewBatch08.guardedSqrt_tsupport_subset_guard",
+    "CriticalEmbedding.NewBatch08.guardedSqrt_hasCompactSupport",
+    "CriticalEmbedding.NewBatch08.guardedSqrt_tsupport_eq_guard",
+    "CriticalEmbedding.NewBatch08.finite_positive_degree_tail_abs_le",
+    "CriticalEmbedding.NewBatch08.finite_correction_preserves_margin",
+    "CriticalEmbedding.NewBatch08.finite_correction_pos",
+    "CriticalEmbedding.NewBatch08.finite_correction_tail_jet_le",
+    "CriticalEmbedding.NewBatch08.finiteInnerCorrection_plateau",
+    "CriticalEmbedding.NewBatch08.finiteInnerCorrection_floor",
+    "CriticalEmbedding.NewBatch08.finite_guarded_sqrt_recoverOn",
+    "CriticalEmbedding.NewBatch08.finiteInnerCorrection_contMDiffOn",
+    "CriticalEmbedding.NewBatch08.finite_guarded_sqrt_contMDiffOn",
+    "CriticalEmbedding.NewBatch08.finite_guarded_sqrt_scaled_jets",
+    "CriticalEmbedding.NewBatch08.finite_guarded_sqrt_scaled_jets_of_localQ",
+    "CriticalEmbedding.NewBatch08.guardedIntensity",
+    "CriticalEmbedding.NewBatch08.finiteInnerCorrection"
+  ],
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "strict_source_receipts": [
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T164336.718678Z-GuardedSqrt.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/GuardedSqrt.olean",
+        "CriticalEmbedding/NewBatch08/GuardedSqrt.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "a2f578d2be85b8be80ebede0082e59888d8889553865b400ec84bcb7c7a1fca6",
+      "seconds": 2.766,
+      "queued_utc": "20261205T164336.718678Z",
+      "started_utc": null
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T165527.491511Z-GuardedSqrtChart.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/GuardedSqrtChart.olean",
+        "CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "6a35ca4a081add6eb54cadbb3345917ca72028e8990f6c55a84b55b8faee291e",
+      "seconds": 2.565,
+      "queued_utc": "20261205T165527.491511Z",
+      "started_utc": "2026-12-05T17:00:31.152676+00:00"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T163251.165676Z-GuardedSqrtJets.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/GuardedSqrtJets.olean",
+        "CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "d0c45de935273c31578fb00159a6d55128358ad472d643acfcf9b6f72c8c9a7f",
+      "seconds": 2.811,
+      "queued_utc": "20261205T163251.165676Z",
+      "started_utc": null
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T165700.601778Z-GuardedSqrtLocalJets.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/GuardedSqrtLocalJets.olean",
+        "CriticalEmbedding/NewBatch08/GuardedSqrtLocalJets.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "d904d70ee866f43f903edc0a26407ca2bbe92a31adac7e983f3af43abc906049",
+      "seconds": 2.76,
+      "queued_utc": "20261205T165700.601778Z",
+      "started_utc": "2026-12-05T17:03:22.639529+00:00"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T165849.341276Z-FiniteCorrectionTail.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/FiniteCorrectionTail.olean",
+        "CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "7fbc7247a57f1c373129ba80f47dc8435d86a3b5cf98cec311593f5cc213025d",
+      "seconds": 1.932,
+      "queued_utc": "20261205T165849.341276Z",
+      "started_utc": "2026-12-05T17:06:19.385975+00:00"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T171912.716886Z-FiniteCorrectionTailJets.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.olean",
+        "CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "3315095137523de4912dd4b66ab4232dc348660735fe73d0a54089ecfc9e9202",
+      "seconds": 2.536,
+      "queued_utc": "20261205T171912.716886Z",
+      "started_utc": "2026-12-05T17:28:08.348152+00:00"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T174244.277960Z-FiniteGuardedSqrt.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.olean",
+        "CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "087c2372f1d577b42987ac0ef2f7807a2e762bcd83c5e8f425a19ac6e5110f13",
+      "seconds": 3.707,
+      "queued_utc": "20261205T174244.277960Z",
+      "started_utc": "2026-12-05T17:51:39.212950+00:00"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T175142.953498Z-FiniteGuardedSqrtLocalJets.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/FiniteGuardedSqrtLocalJets.olean",
+        "CriticalEmbedding/NewBatch08/FiniteGuardedSqrtLocalJets.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ae020a253f9699251f88101aa7b3545630e04bd770577c101da1de8ba5f3e88a",
+      "seconds": 2.548,
+      "queued_utc": "20261205T175142.953498Z",
+      "started_utc": "2026-12-05T18:04:07.624116+00:00"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T180450.530224Z-batch0-GuardedSqrtChecks.json",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/GuardedSqrtChecks.olean",
+        "CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean"
+      ],
+      "exit_code": 0,
+      "log_sha256": "cd4aa2b74fc95652466b94153dcb3ba5649a55e7c40b22199dd4cb2c815c642b",
+      "seconds": 3.734,
+      "queued_utc": "20261205T180450.530224Z",
+      "started_utc": "2026-12-05T18:13:34.198853+00:00"
+    }
+  ],
+  "actual_lake_receipt": {
+    "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T180450.530224Z-batch1-lake-build.json",
+    "command": [
+      "lake",
+      "build",
+      "CriticalEmbedding.NewBatch08.GuardedSqrtChecks",
+      "CriticalEmbedding.NewBatch08.Checks",
+      "CriticalEmbedding"
+    ],
+    "exit_code": 0,
+    "log_sha256": "9445b509ea8db6d62eee49fdfed3d272bc58032c98b06715ec0eace4ec29135c",
+    "seconds": 41.041,
+    "queued_utc": "20261205T180450.530224Z",
+    "started_utc": "2026-12-05T18:13:37.940907+00:00"
+  },
+  "actual_lake_jobs": 3172,
+  "actual_scoped_attempts_including_failures": [
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T162741.906059Z-GuardedSqrt.json",
+      "exit_code": 1,
+      "log_sha256": "32a2fdc73a5dd7ffc57ee07a744f0d98d83c50f03e72c7bb76677dfb7a1c657b"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T162912.888301Z-GuardedSqrt.json",
+      "exit_code": 0,
+      "log_sha256": "c242b36d6f81a832a9f3996a31b4ac8dcf2101c9eff20c5749c0d3e1342ae589"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T162948.890898Z-GuardedSqrtJets.json",
+      "exit_code": 1,
+      "log_sha256": "d75e9389263ef11f7d89f9a708458fcfca8b21476afab6f998fe382bbe5b66be"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T163041.455489Z-FiniteCorrectionTail.json",
+      "exit_code": 1,
+      "log_sha256": "7018154f3e54dd6aa73d0a3399e471e61c0c6a02cac12320690c787aa750489d"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T163121.759818Z-GuardedSqrtJets.json",
+      "exit_code": 1,
+      "log_sha256": "510056e10e13d86a3e60e798a2d857de42bb569947f534c04a6ede2f5a740c83"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T163212.506572Z-GuardedSqrt.json",
+      "exit_code": 1,
+      "log_sha256": "18044ba8c52d78e56c346ed43c66ef59f38d384fef3df499d85fbea19cb2ea04"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T163251.165676Z-GuardedSqrtJets.json",
+      "exit_code": 0,
+      "log_sha256": "d0c45de935273c31578fb00159a6d55128358ad472d643acfcf9b6f72c8c9a7f"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T163254.862129Z-FiniteCorrectionTail.json",
+      "exit_code": 1,
+      "log_sha256": "88baad6820b7d8305fb752ea3afd74d8cf2564afa2bf54fc50c6e95c1830cf24"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T164336.718678Z-GuardedSqrt.json",
+      "exit_code": 0,
+      "log_sha256": "a2f578d2be85b8be80ebede0082e59888d8889553865b400ec84bcb7c7a1fca6"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T164835.876006Z-GuardedSqrtLocalJets.json",
+      "exit_code": 1,
+      "log_sha256": "e4ea7e61a601af3dd82a3bfca63d231cea21d9ddd52f36efbdf3a4e64c802e8e"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T164901.976917Z-FiniteCorrectionTail.json",
+      "exit_code": 1,
+      "log_sha256": "42482f9e3de271f17206d1e6346e943b8822fbb42491eef41f9fc8b0ba62c6d3"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T165527.491511Z-GuardedSqrtChart.json",
+      "exit_code": 0,
+      "log_sha256": "6a35ca4a081add6eb54cadbb3345917ca72028e8990f6c55a84b55b8faee291e"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T165700.601778Z-GuardedSqrtLocalJets.json",
+      "exit_code": 0,
+      "log_sha256": "d904d70ee866f43f903edc0a26407ca2bbe92a31adac7e983f3af43abc906049"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T165849.341276Z-FiniteCorrectionTail.json",
+      "exit_code": 0,
+      "log_sha256": "7fbc7247a57f1c373129ba80f47dc8435d86a3b5cf98cec311593f5cc213025d"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T170718.766077Z-FiniteCorrectionTailJets.json",
+      "exit_code": 1,
+      "log_sha256": "b9cb5e50eff6fb373dcccb47bb7349d6569405fcb1227295ac4283171bd2bce0"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T171912.716886Z-FiniteCorrectionTailJets.json",
+      "exit_code": 0,
+      "log_sha256": "3315095137523de4912dd4b66ab4232dc348660735fe73d0a54089ecfc9e9202"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T172810.922384Z-FiniteGuardedSqrt.json",
+      "exit_code": 1,
+      "log_sha256": "fa3d2cb8d7dddb5250f5299e6892937b83c9ecfecc049b4ebd4c12d5225b80aa"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T173305.836240Z-FiniteGuardedSqrt.json",
+      "exit_code": 1,
+      "log_sha256": "8f5223da5715f8c09d797d58edfe3b4c36c60bcfa645a37d3f4962b39c38e7b6"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T174244.277960Z-FiniteGuardedSqrt.json",
+      "exit_code": 0,
+      "log_sha256": "087c2372f1d577b42987ac0ef2f7807a2e762bcd83c5e8f425a19ac6e5110f13"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T175142.953498Z-FiniteGuardedSqrtLocalJets.json",
+      "exit_code": 0,
+      "log_sha256": "ae020a253f9699251f88101aa7b3545630e04bd770577c101da1de8ba5f3e88a"
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T180450.530224Z-batch0-GuardedSqrtChecks.json",
+      "exit_code": 0,
+      "log_sha256": "cd4aa2b74fc95652466b94153dcb3ba5649a55e7c40b22199dd4cb2c815c642b"
+    }
+  ],
+  "unrelated_drafts": "Other owned W6 drafts are excluded from this checkpoint and its success count.",
+  "timing": "queued_utc is submission time; started_utc is absent in older original receipts."
+}

@@ -1,0 +1,219 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/FiniteCorrectionTail.olean CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:23:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LT ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:23:53: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:24:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv ℝ ℝ ?m.14
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:25:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Lattice ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:25:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HPow ℝ ℕ ?m.34
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:26:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HPow ℝ ℕ ?m.46
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:26:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:26:37: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv ℝ ℝ ?m.56
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:23:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℝ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:23:53: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℝ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:26:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:26:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Lattice ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:26:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddGroup ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:27:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv ℝ ℝ ?m.64
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:27:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℝ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:50:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LT ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:50:64: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:51:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv ℝ ℝ ?m.14
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:52:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Lattice ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:52:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HPow ℝ ℕ ?m.34
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:53:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:53:54: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:53:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv ℝ ℝ ?m.48
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:54:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HPow ℝ ℕ ?m.59
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:50:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℝ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:50:64: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℝ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:54:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv ℝ ℕ ?m.69
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:54:54: error: unsolved goals
+ι : Type u_1
+ℝ : Type u_2
+I : Finset ι
+degree : ι → ℕ
+r C : ι → ℝ
+d ell baseline m : ℝ
+hell : sorry
+hd : sorry
+hsmall : sorry
+hdegree : ∀ a ∈ I, 1 ≤ degree a
+hprice : (a : ι) → a ∈ I → sorry
+hbaseline : sorry
+hbudget : sorry
+⊢ m / 2 ≤ baseline + ∑ a ∈ I, sorry
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:62:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LT ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:62:64: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:63:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv ℝ ℝ ?m.14
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:64:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Lattice ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:64:23: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HPow ℝ ℕ ?m.34
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:65:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LT ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:65:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LE ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:66:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommMonoid ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:66:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HDiv ℝ ℝ ?m.52
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:67:28: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HPow ℝ ℕ ?m.63
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:67:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LT ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:62:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℝ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:62:64: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℝ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:65:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℝ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:67:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat ℝ 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  ℝ
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:68:3: error(lean.unknownIdentifier): Unknown identifier `half_pos`
+'CriticalEmbedding.NewBatch08.finite_positive_degree_tail_abs_le' does not depend on any axioms
+CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean:72:14: error(lean.unknownIdentifier): Unknown constant `finite_correction_preserves_margin`
+'CriticalEmbedding.NewBatch08.finite_correction_pos' does not depend on any axioms
+
+PROCESS_EXIT=1

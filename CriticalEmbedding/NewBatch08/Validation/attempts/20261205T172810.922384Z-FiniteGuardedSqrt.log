@@ -1,0 +1,43 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.olean CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean:91:69: error: Expected type must not contain metavariables
+  ?m.256 ≠ 0
+CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean:91:6: error: Type mismatch: After simplification, term
+  le_rfl
+ has type
+  0 ≤ 0
+but is expected to have type
+  0 ≤ 0 ^ 2 * (Q x + finiteInnerCorrection I degree d e0 r x)
+CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean:141:6: error: Type mismatch
+  ContDiffAt.comp_contMDiffWithinAt (Real.contDiffAt_sqrt (LT.lt.ne' hpositive)) ?m.449
+has type
+  ContMDiffWithinAt.{0, ?u.313, ?u.312, 0, 0, 0, 0} ?m.407 𝓘(ℝ, ℝ) ?m.417 ((fun x => √x) ∘ HAdd.hAdd (Q x)) ?m.420 (e x)
+but is expected to have type
+  ContMDiffWithinAt.{0, u_3, u_4, u_5, 0, 0, 0} J 𝓘(ℝ, ℝ) k (fun y => √(Q y + e y)) S x
+CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean:217:15: error: Type mismatch
+  add_le_add_left hbudget B
+has type
+  d / ell * ∑ a ∈ I, C a + B ≤ m / 2 + B
+but is expected to have type
+  B + d / ell * ∑ a ∈ I, C a ≤ B + m / 2
+'CriticalEmbedding.NewBatch08.finiteInnerCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.finiteInnerCorrection_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.finiteInnerCorrection_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_recoverOn' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.finiteInnerCorrection_contMDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_contMDiffOn' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_scaled_jets' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

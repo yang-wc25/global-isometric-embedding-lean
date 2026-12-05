@@ -1,0 +1,56 @@
+{
+  "batch_id": "20261205T180450.530224Z",
+  "queued_utc": "20261205T180450.530224Z",
+  "lock_path": "/workspace/shared/critical-lean-build.lock",
+  "lock_acquisitions": 1,
+  "nested_locks": 0,
+  "commands": [
+    [
+      "GuardedSqrtChecks",
+      [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/GuardedSqrtChecks.olean",
+        "CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean"
+      ]
+    ],
+    [
+      "lake-build",
+      [
+        "lake",
+        "build",
+        "CriticalEmbedding.NewBatch08.GuardedSqrtChecks",
+        "CriticalEmbedding.NewBatch08.Checks",
+        "CriticalEmbedding"
+      ]
+    ]
+  ],
+  "script_sha256": "50530a1b81e06707c76fde7332e79a97be85c01e8f892635537c6a8a8ea8fe8f",
+  "inventory_sha256": "47bcf309a5c8dbc0a7b1ce5fb0be7da89542580a9e5196ed8df0d1aeee711bed",
+  "frozen_source_sha256": {
+    "CriticalEmbedding/NewBatch08/GuardedSqrt.lean": "06fda1d13ec911567a4d59492a8437bb3cf439c6496d0c0f0e5de4b92ce81b0d",
+    "CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean": "3892fe8c21a44780051f4fc0432cab478dd8f281d2c48731cc84e79f84ab89ed",
+    "CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean": "8db66f68e089332a0d4134051d040cf9c6ef468814369f920811bd19c0d61402",
+    "CriticalEmbedding/NewBatch08/GuardedSqrtLocalJets.lean": "e7c99009edcd44ede458753b1e0450b98b994f59f55df10f6f820d2dd21e2b23",
+    "CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean": "85a865c03dac3e0b6e489abeb30a5db0fa6571733056f0ab317bad15404c42cb",
+    "CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.lean": "71c2b0b9e3ba9bf82c3f5a0f692b745eb7b9dbc9a402829e28e6206d4f8da522",
+    "CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean": "0e1a7d03ea8bc39b829a93af29bbd998eef729b7a52d919e312e1802e2dfe045",
+    "CriticalEmbedding/NewBatch08/FiniteGuardedSqrtLocalJets.lean": "7f2b135835450912ff52d3d875543912bbd7f1e9d31ae2621edce39b95d619b3",
+    "CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean": "1e40dba2f4c304257b6f6e7890f650c0bd310e6e5be2f3e5771fd636340c6b95"
+  },
+  "results": [
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T180450.530224Z-batch0-GuardedSqrtChecks.json",
+      "exit_code": 0
+    },
+    {
+      "receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T180450.530224Z-batch1-lake-build.json",
+      "exit_code": 0
+    }
+  ],
+  "started_utc": "2026-12-05T18:13:34.197835+00:00",
+  "completed_utc": "2026-12-05T18:14:18.992179+00:00",
+  "exit_code": 0
+}

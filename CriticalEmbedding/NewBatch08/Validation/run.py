@@ -55,10 +55,14 @@ log = logs / (stamp + '-' + tag + '.log')
 receipt = log.with_suffix('.json')
 before = hashes()
 data = {'utc': stamp, 'cwd': str(ROOT), 'command': cmd,
-        'LEAN_PATH': env['LEAN_PATH'], 'lock_path': str(lock_path), 'source_sha256_before': before}
+        'LEAN_PATH': env['LEAN_PATH'], 'lock_path': str(lock_path),
+        'queued_source_sha256': before, 'runner_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
 receipt.write_text(json.dumps(data, indent=2) + '\n')
-with lock_path.open('w') as lock:
+with lock_path.open('a') as lock:
     fcntl.flock(lock, fcntl.LOCK_EX)
+    data.update(started_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                source_sha256_before=hashes())
+    receipt.write_text(json.dumps(data, indent=2) + '\n')
     start = time.monotonic()
     with log.open('w') as stream:
         stream.write('COMMAND: ' + ' '.join(cmd) + '\nCWD: ' + str(ROOT) + '\n\n')

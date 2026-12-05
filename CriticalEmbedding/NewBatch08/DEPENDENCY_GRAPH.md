@@ -108,6 +108,27 @@ Its source reuse, precise intended hypotheses, ownership and dependency order
 are frozen separately in `SHOULDER_PLAN.md`. It is not part of the first
 packet checkpoint's 43 verified declarations.
 
+The second W5 checkpoint contains eight production modules and
+`GuardedSqrtChecks.lean`: 26 theorems, two definitions, 28 exact public
+axiom queries, six signature checks and eleven independent consumers.
+All nine source files have matching strict successful receipts. The actual
+combined Lake target for W5, the first packet and the unchanged public root
+returned zero with 3172 jobs. Its exact source hashes, commands, failures
+and successful results are indexed in `Validation/shoulder-checkpoint.json`.
+
+| W5 path | Existing edge consumed | Result |
+| --- | --- | --- |
+| GuardedSqrt / GuardedSqrtChart | Exact plateau identities, Mathlib smooth sqrt and open-subtype calculus | The canonical root is smooth across zeros; local representatives give the same actual global intensity and support |
+| GuardedSqrtJets / GuardedSqrtLocalJets | Pinned positive-reserve export and actual scalar product jets | Uniform finite derivative prices with local broad-patch inputs |
+| FiniteCorrectionTail / FiniteCorrectionTailJets | Positive degrees, actual scalar and derivative prices, published finite-sum derivative rule | Bounds on the same actual finite signed tail and a surviving half-margin |
+| FiniteGuardedSqrt / FiniteGuardedSqrtLocalJets | The preceding values, derivatives and positive reserve | Canonical square recovery, smoothness and a constant chosen before the finite menu, scales and functions |
+
+The W6/W7 continuations have separate pre-implementation contracts in
+`SAMPLING_MULTIPLIER_PLAN.md`, `OBSERVATION_TAIL_PLAN.md`,
+`OBSERVATION_FAMILY_PLAN.md` and `W7_PLAN.md`. Their declarations do not
+enter the completed W5 count. The first packet's isolated post-publication
+verification is recorded in `POST_PUBLICATION_AUDIT.md`.
+
 ## Open external edges
 
 W1–W4 → Q04.02 requires the actual response profiles' weighted seminorm prices,

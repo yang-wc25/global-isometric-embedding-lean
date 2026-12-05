@@ -21,3 +21,37 @@ For the shell estimate, Mathlib supplies `Finset.sum_fiberwise_of_maps_to`, `sum
 `packetWeight_shell_pair_sum_le` applies `packetWeight_shell_sum_le_twice` first to the second family about each selected first center and then to the first family about the observation point. It charges the two independently normalized bounds $M_A,M_B$ to obtain $4M_AM_B$ for the full ordered pair sum. Positive width and nonnegative masses suffice, including zero masses and empty site sets. [Single-population estimate](PacketShellSum.lean) · [Two-population estimate](PacketShellPairSum.lean)
 
 For that upstream input, `ZLattice.summable_norm_sub_rpow` deals with a fixed translate of a discrete lattice in a finite-dimensional real space when the exponent is less than minus its integer rank. A mesh-uniform estimate at spacing `h^δ` still needs a uniform constant after multiplication by `h^(nδ)`. [Pinned lattice estimates](https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Algebra/Module/ZLattice/Summable.lean#L214-L246)
+
+## Scalar shoulders and finite intensity assembly
+
+W5 imports
+`GlobalEmbedding.Paper.increments_sqrt_reserve_scaled_jets` from the same
+pinned public export, file `IncrementsPositiveReserveAmplitude.lean`, blob
+`106110bd86a6dc4f21eafe158e45ab0c2d6a7d12`. This already chooses a positive
+square-root derivative constant before the domain, scale and actual input
+function. The six required existing export modules were compiled into the
+private package output with actual exit zero; the source-pinned command
+record is `Validation/attempts/20261205T162754.056342Z-positive-reserve-overlay.json`.
+W5 does not reprove the positive-reserve theorem.
+
+`GuardedSqrtJets` combines that producer with the actual guard through the
+existing scalar product estimate. `GuardedSqrtLocalJets` restricts the input
+data to an open broad patch and uses the true zero germ elsewhere.
+`FiniteCorrectionTailJets` consumes the already-published B08
+`weighted_finset_sum_jet_le` and Mathlib's constant-scalar derivative rule;
+the desired derivative bound on the assembled tail is an output.
+`FiniteGuardedSqrt` and its local wrapper then use the same smallness budget
+for both the positive reserve and the assembled correction's derivative
+price. The final constant is independent of the selected finite menu.
+
+The qualitative chart wrapper directly uses `Function.extend Subtype.val`
+and `contMDiffAt_subtype_iff`. It imposes no smooth positive extension away
+from the actual broad patch. Existing native selector/mask producers remain
+the upstream source of the guards; no new mask construction is introduced.
+
+The mathematical main file was rechecked at its live `main` on
+2026-12-05 at 18:07:48 UTC; its full Git blob is still the pinned
+`c823daa54a9eac94ac2c2fc5926082c84ab415ab`. The current executable hash and
+all ten unchanged package pins are recorded in
+`Validation/shoulder-provenance.json`. The local source inventory records
+the precise imported source blobs; it does not serve as compilation evidence.

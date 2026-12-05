@@ -1,0 +1,71 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/GuardedSqrtLocalJets.olean CriticalEmbedding/NewBatch08/GuardedSqrtLocalJets.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/GuardedSqrtLocalJets.lean:47:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun x => √(guardedIntensity ζ Q e x)) y
+in the target expression
+  √(guardedIntensity ζ Q e y) = 0
+
+j : ℕ
+c Z A B : ℝ
+hc : 0 < c
+hZ : 0 ≤ Z
+C : ℝ
+hC : 0 ≤ C
+hbound :
+  ∀ {D : Type u_1} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] (O S : Set D),
+    IsOpen O →
+      S ⊆ O →
+        ∀ (ζ Q e : D → ℝ),
+          ContDiffOn ℝ ∞ ζ O →
+            ContDiffOn ℝ ∞ Q O →
+              ContDiffOn ℝ ∞ e O →
+                (∀ y ∈ O, 0 ≤ ζ y) →
+                  (∀ y ∈ O, e y ≠ 0 → ζ y = 1) →
+                    ∀ (ell : ℝ),
+                      0 < ell →
+                        (∀ y ∈ S ∩ tsupport ζ, c ≤ Q y + e y) →
+                          (∀ i ≤ j, ∀ y ∈ S, ell ^ i * ‖iteratedFDeriv ℝ i ζ y‖ ≤ Z) →
+                            (∀ i ≤ j, ∀ y ∈ S, ell ^ i * ‖iteratedFDeriv ℝ i Q y‖ ≤ A) →
+                              (∀ i ≤ j, ∀ y ∈ S, ell ^ i * ‖iteratedFDeriv ℝ i e y‖ ≤ B) →
+                                ∀ k ≤ j,
+                                  ∀ x ∈ S, ell ^ k * ‖iteratedFDeriv ℝ k (fun y => √(guardedIntensity ζ Q e y)) x‖ ≤ C
+D : Type u_1
+inst✝¹ : NormedAddCommGroup D
+inst✝ : NormedSpace ℝ D
+O U S : Set D
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+hU : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] U
+hSO : S ⊆ O
+ζ Q e : D → ℝ
+hcover : O ∩ tsupport ζ ⊆ U
+hζ : ContDiffOn ℝ ∞ ζ O
+hQ : ContDiffOn ℝ ∞ Q (O ∩ U)
+he : ContDiffOn ℝ ∞ e (O ∩ U)
+hnonneg : ∀ y ∈ O, 0 ≤ ζ y
+hplateau : ∀ y ∈ O, e y ≠ 0 → ζ y = 1
+ell : ℝ
+hell : 0 < ell
+hfloor : ∀ y ∈ S ∩ tsupport ζ, c ≤ Q y + e y
+hζb : ∀ i ≤ j, ∀ y ∈ S ∩ tsupport ζ, ell ^ i * ‖iteratedFDeriv ℝ i ζ y‖ ≤ Z
+hQb : ∀ i ≤ j, ∀ y ∈ S ∩ tsupport ζ, ell ^ i * ‖iteratedFDeriv ℝ i Q y‖ ≤ A
+heb : ∀ i ≤ j, ∀ y ∈ S ∩ tsupport ζ, ell ^ i * ‖iteratedFDeriv ℝ i e y‖ ≤ B
+hsub : S ∩ tsupport ζ ⊆ O ∩ U
+hlocal : ∀ k ≤ j, ∀ x ∈ S ∩ tsupport ζ, ell ^ k * ‖iteratedFDeriv ℝ k (fun y => √(guardedIntensity ζ Q e y)) x‖ ≤ C
+k : ℕ
+hk : k ≤ j
+x : D
+hx : x ∈ S
+hxζ : x ∉ tsupport ζ
+hz : ζ =ᶠ[𝓝 x] 0
+hfactor : EqOn (fun x => √(guardedIntensity ζ Q e x)) (fun x => ζ x * √(Q x + e x)) O
+y : D
+hy : y ∈ O
+hyz : ζ y = 0 y
+⊢ √(guardedIntensity ζ Q e y) = 0
+'CriticalEmbedding.NewBatch08.guardedSqrt_scaled_jets_of_localQ' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

@@ -34,6 +34,8 @@ statement and does not give the shoulder value below.
 | W5c | reuse_bridge / GuardedSqrtJets.lean | Reuse the export's positive sqrt estimate and weighted Leibniz to turn input finite jet tables and actual positive floors into a uniform finite table for sqrt t. Constants are selected before the scale, chart and functions. |
 | W5d | root / FiniteCorrectionTail.lean | For a finite family of positive integer degrees a, derive the actual absolute tail bound from ell^a*abs(r_a)<=C_a and 0<=d/ell<=1; preserve half a positive baseline margin when (d/ell)*sum C_a<=m/2. |
 | W5e | independent_audit / GuardedSqrtChecks.lean | Independent consumers at zeta=0, empty tail, and nontrivial plateau; query every new public declaration. Audit the need for nonnegative zeta and local positive margins. |
+| W5f | root / FiniteCorrectionTailJets.lean | Reuse W3's actual finite-sum derivative rule and W5d to price every genuine derivative of the same finite tail from scaled input derivatives. |
+| W5g | root / FiniteGuardedSqrt.lean | Assemble actual finite correction functions with W5b: smooth canonical root, actual square recovery and a surviving margin for the same displayed finite intensity. |
 
 ## Qualitative signature contract
 
@@ -53,6 +55,14 @@ The plateau factorization gives an alternative particularly suited to the
 paper: if e(x)!=0 implies zeta(x)=1 and the active baseline dominates e,
 then `Q+e` is strictly positive and the same root equals `zeta*sqrt(Q+e)`.
 Nonnegative zeta is essential: zeta(x)=x, Q=1, e=0 would give abs(x).
+
+The localized qualitative signature requires Q to be smooth within S only
+at x in S intersect tsupport(zeta), and positive there off tsupport(e).
+No assumption on Q is required outside that closed support; the product with
+zeta squared vanishes on a neighborhood there. The quantitative broad-patch
+variant is frozen in `SHOULDER_API.md`: it uses an actual open neighborhood U
+of the active guard support, not a presumed common neighborhood from isolated
+infinite-order germs.
 
 ## Quantitative signature contract
 
@@ -74,6 +84,82 @@ If the baseline is at least m>0 and the right side is at most m/2, the
 assembled baseline plus the actual tail is at least m/2. Empty I is allowed.
 This provides the positive margin used by W5b/W5c; the hypotheses never
 contain the desired derivative bound or smoothness of the square root.
+
+## Finite actual assembly signatures
+
+For the same finite degrees and scale assumptions, an open set O, x in O,
+and r(a):E->R of class k on O, suppose
+`ell^degree(a) * (ell^k * norm(iteratedFDeriv R k (r a) x)) <= C(a)`.
+W5f concludes
+
+`ell^k * norm(iteratedFDeriv R k (fun y => sum a in I, d^degree(a)*r(a,y)) x)
+ <= (d/ell) * sum a in I, C(a)`.
+
+The derivative is of the actual finite sum; no derivative table for that
+output is a premise. The proof consumes the already-published finite-sum
+jet lemma, the constant scalar derivative rule, and the scalar small-tail
+bound. All finite k and empty families are allowed.
+
+For W5g let e0 be a smooth signed base correction and r(a) smooth signed
+higher corrections on S. Their nonzero values lie where zeta=1. Assume
+zeta>=0 on S, Q>0 on S, and Q+e0>=m on the relevant support, with m>0.
+Assume the actual coefficient prices and smallness above at every relevant
+point. Put e=e0+sum d^degree(a)*r(a) and t=zeta^2*Q+e. The theorem proves
+the actual intensity is nonnegative, its canonical sqrt is smooth on S,
+and the square recovers t; on the active inner support the m/2 reserve is
+retained. Support conditions must include the closed support when invoking
+the qualitative theorem, or be handled through the exact plateau
+factorization. The same r(a), e0 and zeta occur in every conclusion.
+
+W5g also has a quantitative consumer in the same source. Fix grade j,
+positive baseline margin m, guard budget Z>=0, Q budget A and base-correction
+budget B. Select the output constant before the finite family, its degrees
+and prices C(a), as well as before O,S, functions and scales. From actual
+`ell^degree(a)*ell^k` coefficient derivative prices, derive every derivative
+of the inner correction at budget `B+(d/ell)*sum C <= B+m/2`, using the same
+smallness premise that funds the positive margin. Its zeroth grade supplies
+W5d's value prices, so the real m/2 floor is derived for that same correction.
+Then call `guardedSqrt_scaled_jets` with floor m/2 and input budget B+m/2.
+No separate sign assumption on the prices is needed. The constant is also
+independent of the family cardinality and degrees. No output-floor or
+output-derivative premise is added. This strengthened quantifier order was
+recorded before implementation after the independent audit pointed out the
+same-budget improvement.
+
+The chart/compact-support handoff and the support-local quantitative wrapper
+are specified in `SHOULDER_CHART_PLAN.md` and `SHOULDER_API.md`; their new
+files preserve the queued core sources while shared compilation proceeds.
+
+### W5g2: support-local finite quantitative assembly
+
+This refinement was reviewed independently before implementation. Its only
+new file is `FiniteGuardedSqrtLocalJets.lean`, owned by root. The public
+endpoint is `finite_guarded_sqrt_scaled_jets_of_localQ`.
+
+It chooses the same constant R from `finite_guarded_sqrt_scaled_jets` before
+the finite menu, prices, domains, scales and functions. Let O,U be open,
+S be a subset of O and `O intersect tsupport zeta` be a subset of U.
+Require zeta smooth and nonnegative on O; require Q,e0,r(a) smooth only on
+`O intersect U`. The plateau conditions for e0 and each selected r(a)
+hold on O. All derivative tables, including the guard table, are required
+only on `S intersect tsupport zeta`. The same positive baseline, positive
+integer degrees and small finite-tail budget apply there.
+
+Apply the existing finite quantitative theorem with observation set
+`S intersect tsupport zeta` and open domain `O intersect U`. At every
+other point of S, the guard vanishes on a neighborhood. Its plateau
+conditions then force e0 and every actual selected coefficient to vanish
+there, so the same displayed canonical root has zero germ and every
+derivative, including grade zero, vanishes. No new square-root or finite-sum
+calculus is proved. The dependency edge is W5g -> W5g2, with the existing
+support/germ lemmas from W5a.
+
+These are total representatives with local smoothness: Q can be arbitrary
+off U; e0 and r(a) have no smoothness assumption there, but their values on
+O outside U are forced to zero by the plateau hypotheses. This is distinct
+from the genuine subtype-valued baseline supplied by the already specified
+qualitative chart theorem. The wrapper adds no smooth positive extension
+assumption and does not produce geometric guards or coefficient prices.
 
 ## Verification and integration
 

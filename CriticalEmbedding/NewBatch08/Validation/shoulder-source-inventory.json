@@ -1,0 +1,507 @@
+{
+  "scope": "shoulder",
+  "verification_scope": "Source inventory only; use actual strict compiler and axiom receipts for proof status.",
+  "modules": [
+    {
+      "module": "CriticalEmbedding.NewBatch08.GuardedSqrt",
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrt.lean",
+      "sha256": "06fda1d13ec911567a4d59492a8437bb3cf439c6496d0c0f0e5de4b92ce81b0d",
+      "git_blob": "35b4d6c570ed89861b71600b825c9805f4e080f1",
+      "imports": [
+        {
+          "module": "Mathlib.Analysis.SpecialFunctions.Sqrt",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Analysis/SpecialFunctions/Sqrt.lean",
+            "git_blob": "97eb457d12cd8d572257fca6f330c5b3788f7dd9"
+          }
+        },
+        {
+          "module": "Mathlib.Geometry.Manifold.Algebra.Structures",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/Algebra/Structures.lean",
+            "git_blob": "caef5f202561703302b7ef5cafc9f7ccfdfc7b7a"
+          }
+        },
+        {
+          "module": "Mathlib.Topology.Algebra.Support",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Topology/Algebra/Support.lean",
+            "git_blob": "625feb94ff61e386cc2fd2e8b68a72f448cc3051"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "def",
+          "name": "guardedIntensity"
+        },
+        {
+          "kind": "theorem",
+          "name": "guardedIntensity_eqOn_plateau"
+        },
+        {
+          "kind": "theorem",
+          "name": "guardedSqrt_eqOn_plateau"
+        },
+        {
+          "kind": "theorem",
+          "name": "guardedSqrt_eventuallyEq_shoulder"
+        },
+        {
+          "kind": "theorem",
+          "name": "guardedSqrt_recoverOn_of_localQ"
+        },
+        {
+          "kind": "theorem",
+          "name": "guardedSqrt_recoverOn"
+        },
+        {
+          "kind": "theorem",
+          "name": "guardedSqrt_contMDiffOn_of_localQ"
+        },
+        {
+          "kind": "theorem",
+          "name": "guardedSqrt_contMDiffOn"
+        }
+      ],
+      "axiom_queries": [
+        "guardedSqrt_recoverOn_of_localQ",
+        "guardedSqrt_contMDiffOn_of_localQ",
+        "guardedIntensity_eqOn_plateau",
+        "guardedSqrt_eqOn_plateau",
+        "guardedSqrt_eventuallyEq_shoulder",
+        "guardedSqrt_recoverOn",
+        "guardedSqrt_contMDiffOn"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.GuardedSqrtChart",
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean",
+      "sha256": "3892fe8c21a44780051f4fc0432cab478dd8f281d2c48731cc84e79f84ab89ed",
+      "git_blob": "13c3213beb1a7dbaabd1e3cd6710bd3e4d4c494a",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.GuardedSqrt",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/GuardedSqrt.lean",
+            "git_blob": "35b4d6c570ed89861b71600b825c9805f4e080f1"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "guardedSqrt_contMDiff_of_chart"
+        },
+        {
+          "kind": "theorem",
+          "name": "guardedSqrt_contMDiff_of_openBaseline"
+        },
+        {
+          "kind": "theorem",
+          "name": "guardedIntensity_and_sqrt_congr_of_chart"
+        },
+        {
+          "kind": "theorem",
+          "name": "guardedSqrt_tsupport_subset_guard"
+        },
+        {
+          "kind": "theorem",
+          "name": "guardedSqrt_hasCompactSupport"
+        },
+        {
+          "kind": "theorem",
+          "name": "guardedSqrt_tsupport_eq_guard"
+        }
+      ],
+      "axiom_queries": [
+        "guardedSqrt_contMDiff_of_openBaseline",
+        "guardedIntensity_and_sqrt_congr_of_chart",
+        "guardedSqrt_contMDiff_of_chart",
+        "guardedSqrt_tsupport_subset_guard",
+        "guardedSqrt_hasCompactSupport",
+        "guardedSqrt_tsupport_eq_guard"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.GuardedSqrtJets",
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean",
+      "sha256": "8db66f68e089332a0d4134051d040cf9c6ef468814369f920811bd19c0d61402",
+      "git_blob": "54ec896f992fc2fc4514f54b5b1ce7ea2c5dbeb7",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.GuardedSqrt",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/GuardedSqrt.lean",
+            "git_blob": "35b4d6c570ed89861b71600b825c9805f4e080f1"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean",
+            "git_blob": "fe61fe37738f8cba097be203bc3d8fd817b5cf47"
+          }
+        },
+        {
+          "module": "GlobalEmbedding.Paper.IncrementsPositiveReserveAmplitude",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean",
+            "git_blob": "106110bd86a6dc4f21eafe158e45ab0c2d6a7d12"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "guardedSqrt_scaled_jets"
+        }
+      ],
+      "axiom_queries": [
+        "guardedSqrt_scaled_jets"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.GuardedSqrtLocalJets",
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrtLocalJets.lean",
+      "sha256": "e7c99009edcd44ede458753b1e0450b98b994f59f55df10f6f820d2dd21e2b23",
+      "git_blob": "00814a0de2c831937522d0782b4eea4c86d4c52c",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.GuardedSqrtJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean",
+            "git_blob": "54ec896f992fc2fc4514f54b5b1ce7ea2c5dbeb7"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "guardedSqrt_scaled_jets_of_localQ"
+        }
+      ],
+      "axiom_queries": [
+        "guardedSqrt_scaled_jets_of_localQ"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.FiniteCorrectionTail",
+      "path": "CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean",
+      "sha256": "85a865c03dac3e0b6e489abeb30a5db0fa6571733056f0ab317bad15404c42cb",
+      "git_blob": "644540785c293413d1be0898fab23ee544f6ecdc",
+      "imports": [
+        {
+          "module": "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Algebra/Order/BigOperators/Group/Finset.lean",
+            "git_blob": "3d48bbb33a2d57e1a56372ef4d3dc4cd659bf4f6"
+          }
+        },
+        {
+          "module": "Mathlib.Algebra.Order.Field.Power",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Algebra/Order/Field/Power.lean",
+            "git_blob": "f548974fd8bbc39ab810971edf71ed63a1b3bdfb"
+          }
+        },
+        {
+          "module": "Mathlib.Basic.Real.Basic",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Basic/Real/Basic.lean",
+            "git_blob": "0ecdc2aca32e50f6f09fb0566e8346fd951a5319"
+          }
+        },
+        {
+          "module": "Mathlib.Algebra.BigOperators.Ring.Finset",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Algebra/BigOperators/Ring/Finset.lean",
+            "git_blob": "3d16836d0f38338b46fa2ed5878831b01fa8bba4"
+          }
+        },
+        {
+          "module": "Mathlib.Tactic.Linarith",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Tactic/Linarith.lean",
+            "git_blob": "8cf3ec37fc80830c8af828638c75ff84f1282697"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "finite_positive_degree_tail_abs_le"
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_correction_preserves_margin"
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_correction_pos"
+        }
+      ],
+      "axiom_queries": [
+        "finite_positive_degree_tail_abs_le",
+        "finite_correction_preserves_margin",
+        "finite_correction_pos"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.FiniteCorrectionTailJets",
+      "path": "CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.lean",
+      "sha256": "71c2b0b9e3ba9bf82c3f5a0f692b745eb7b9dbc9a402829e28e6206d4f8da522",
+      "git_blob": "e057a9f70f2a3dab855a158a97b4874a8b7e1d3f",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.FiniteCorrectionTail",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean",
+            "git_blob": "644540785c293413d1be0898fab23ee544f6ecdc"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.PacketFamilyJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/PacketFamilyJets.lean",
+            "git_blob": "3e85dcd8156a4a22fc6d3f263970bd0701024540"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "finite_correction_tail_jet_le"
+        }
+      ],
+      "axiom_queries": [
+        "finite_correction_tail_jet_le"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.FiniteGuardedSqrt",
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean",
+      "sha256": "0e1a7d03ea8bc39b829a93af29bbd998eef729b7a52d919e312e1802e2dfe045",
+      "git_blob": "108f997c5552566cd3d7ff4961b1db9928fedf11",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.GuardedSqrt",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/GuardedSqrt.lean",
+            "git_blob": "35b4d6c570ed89861b71600b825c9805f4e080f1"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.FiniteCorrectionTail",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean",
+            "git_blob": "644540785c293413d1be0898fab23ee544f6ecdc"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.FiniteCorrectionTailJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.lean",
+            "git_blob": "e057a9f70f2a3dab855a158a97b4874a8b7e1d3f"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.GuardedSqrtJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean",
+            "git_blob": "54ec896f992fc2fc4514f54b5b1ce7ea2c5dbeb7"
+          }
+        },
+        {
+          "module": "Mathlib.Geometry.Manifold.Algebra.Monoid",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/Algebra/Monoid.lean",
+            "git_blob": "cffdd30407857f918b89b2f1a65fc6809a3af8e8"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "def",
+          "name": "finiteInnerCorrection"
+        },
+        {
+          "kind": "theorem",
+          "name": "finiteInnerCorrection_plateau"
+        },
+        {
+          "kind": "theorem",
+          "name": "finiteInnerCorrection_floor"
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_guarded_sqrt_recoverOn"
+        },
+        {
+          "kind": "theorem",
+          "name": "finiteInnerCorrection_contMDiffOn"
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_guarded_sqrt_contMDiffOn"
+        },
+        {
+          "kind": "theorem",
+          "name": "finite_guarded_sqrt_scaled_jets"
+        }
+      ],
+      "axiom_queries": [
+        "finiteInnerCorrection",
+        "finiteInnerCorrection_plateau",
+        "finiteInnerCorrection_floor",
+        "finite_guarded_sqrt_recoverOn",
+        "finiteInnerCorrection_contMDiffOn",
+        "finite_guarded_sqrt_contMDiffOn",
+        "finite_guarded_sqrt_scaled_jets"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.FiniteGuardedSqrtLocalJets",
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedSqrtLocalJets.lean",
+      "sha256": "7f2b135835450912ff52d3d875543912bbd7f1e9d31ae2621edce39b95d619b3",
+      "git_blob": "f1f603107eea1a6c7c3fc5abb8e6eb2d8a0ad21f",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.FiniteGuardedSqrt",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean",
+            "git_blob": "108f997c5552566cd3d7ff4961b1db9928fedf11"
+          }
+        }
+      ],
+      "public_declarations": [
+        {
+          "kind": "theorem",
+          "name": "finite_guarded_sqrt_scaled_jets_of_localQ"
+        }
+      ],
+      "axiom_queries": [
+        "finite_guarded_sqrt_scaled_jets_of_localQ"
+      ],
+      "findings": []
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.GuardedSqrtChecks",
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean",
+      "sha256": "1e40dba2f4c304257b6f6e7890f650c0bd310e6e5be2f3e5771fd636340c6b95",
+      "git_blob": "bbffbb153295009d58ab5a316dbd782b9194bf9e",
+      "imports": [
+        {
+          "module": "CriticalEmbedding.NewBatch08.GuardedSqrt",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/GuardedSqrt.lean",
+            "git_blob": "35b4d6c570ed89861b71600b825c9805f4e080f1"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.GuardedSqrtChart",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean",
+            "git_blob": "13c3213beb1a7dbaabd1e3cd6710bd3e4d4c494a"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.GuardedSqrtJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean",
+            "git_blob": "54ec896f992fc2fc4514f54b5b1ce7ea2c5dbeb7"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.GuardedSqrtLocalJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/GuardedSqrtLocalJets.lean",
+            "git_blob": "00814a0de2c831937522d0782b4eea4c86d4c52c"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.FiniteCorrectionTail",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean",
+            "git_blob": "644540785c293413d1be0898fab23ee544f6ecdc"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.FiniteCorrectionTailJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.lean",
+            "git_blob": "e057a9f70f2a3dab855a158a97b4874a8b7e1d3f"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.FiniteGuardedSqrt",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean",
+            "git_blob": "108f997c5552566cd3d7ff4961b1db9928fedf11"
+          }
+        },
+        {
+          "module": "CriticalEmbedding.NewBatch08.FiniteGuardedSqrtLocalJets",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/CriticalEmbedding/NewBatch08/FiniteGuardedSqrtLocalJets.lean",
+            "git_blob": "f1f603107eea1a6c7c3fc5abb8e6eb2d8a0ad21f"
+          }
+        },
+        {
+          "module": "Mathlib.Analysis.Calculus.Deriv.Add",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Add.lean",
+            "git_blob": "b1150cfcf54801bb39462fba066219824afd062f"
+          }
+        },
+        {
+          "module": "Mathlib.Tactic.NormNum",
+          "resolved": {
+            "source": "/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/Mathlib/Tactic/NormNum.lean",
+            "git_blob": "7a839bb5977144ed76659766bc6df8ca25d27ba6"
+          }
+        }
+      ],
+      "public_declarations": [],
+      "axiom_queries": [
+        "guardedIntensity_eqOn_plateau",
+        "guardedSqrt_eqOn_plateau",
+        "guardedSqrt_eventuallyEq_shoulder",
+        "guardedSqrt_recoverOn",
+        "guardedSqrt_contMDiffOn",
+        "guardedSqrt_contMDiffOn_of_localQ",
+        "guardedSqrt_recoverOn_of_localQ",
+        "guardedSqrt_scaled_jets",
+        "guardedSqrt_scaled_jets_of_localQ",
+        "guardedSqrt_contMDiff_of_chart",
+        "guardedSqrt_contMDiff_of_openBaseline",
+        "guardedIntensity_and_sqrt_congr_of_chart",
+        "guardedSqrt_tsupport_subset_guard",
+        "guardedSqrt_hasCompactSupport",
+        "guardedSqrt_tsupport_eq_guard",
+        "finite_positive_degree_tail_abs_le",
+        "finite_correction_preserves_margin",
+        "finite_correction_pos",
+        "finite_correction_tail_jet_le",
+        "finiteInnerCorrection_plateau",
+        "finiteInnerCorrection_floor",
+        "finite_guarded_sqrt_recoverOn",
+        "finiteInnerCorrection_contMDiffOn",
+        "finite_guarded_sqrt_contMDiffOn",
+        "finite_guarded_sqrt_scaled_jets",
+        "finite_guarded_sqrt_scaled_jets_of_localQ",
+        "guardedIntensity",
+        "finiteInnerCorrection"
+      ],
+      "findings": []
+    }
+  ],
+  "forbidden_source_tokens": []
+}

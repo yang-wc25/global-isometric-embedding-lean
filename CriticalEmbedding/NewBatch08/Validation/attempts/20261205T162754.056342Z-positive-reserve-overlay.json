@@ -1,0 +1,92 @@
+{
+  "pin": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b",
+  "cwd": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding/src/Foundations",
+  "LEAN_PATH": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "globalOverlay": "/workspace/scratch/e5761c82051c/vendor/globalEmbedding",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-o",
+        "/workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean",
+        "GlobalEmbedding/Paper/FiniteCjNorm.lean"
+      ],
+      "source": "GlobalEmbedding/Paper/FiniteCjNorm.lean",
+      "git_blob": "2b18040e84b519e2570d99e7f5ec7c3eac89724b",
+      "source_sha256": "1e49311fb45b04b94654ec6598f45e8b42a15d032f9372dace8a7fcfb150de62",
+      "exit": 0,
+      "seconds": 1.789
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-o",
+        "/workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNormSpecification.olean",
+        "GlobalEmbedding/Paper/FiniteCjNormSpecification.lean"
+      ],
+      "source": "GlobalEmbedding/Paper/FiniteCjNormSpecification.lean",
+      "git_blob": "26f3d9dafc8eda26cf94a6d09e66cd3db6307036",
+      "source_sha256": "0b081e5be2663caa2d67117bf6dcef46587f3ce7aa4b195aceff0671225ce954",
+      "exit": 0,
+      "seconds": 1.88
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-o",
+        "/workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/IncrementsOscillatoryFirstJet.olean",
+        "GlobalEmbedding/Paper/IncrementsOscillatoryFirstJet.lean"
+      ],
+      "source": "GlobalEmbedding/Paper/IncrementsOscillatoryFirstJet.lean",
+      "git_blob": "632c7459b9243c083ec3cda6eba000c509fec325",
+      "source_sha256": "28e01c4c6dcebd5689e99c00e04e33c383803b12fc162d78fe180ba13f725822",
+      "exit": 0,
+      "seconds": 3.739
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-o",
+        "/workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.olean",
+        "GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean"
+      ],
+      "source": "GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean",
+      "git_blob": "c80d991f4a520979192e92a915b4c5f0f932e378",
+      "source_sha256": "416b1355c09bb802f75ec8156598178fefb7e5d9ac6e041617891e7258e75481",
+      "exit": 0,
+      "seconds": 4.8
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-o",
+        "/workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/IncrementsPrimaryWaveFirstJet.olean",
+        "GlobalEmbedding/Paper/IncrementsPrimaryWaveFirstJet.lean"
+      ],
+      "source": "GlobalEmbedding/Paper/IncrementsPrimaryWaveFirstJet.lean",
+      "git_blob": "cf7ac0b4d832c7120e569d2d0a8790fb49be036c",
+      "source_sha256": "4aa4af35b4f03ff6b0d0fa189b27e1feef79d463128489f31471f810f5d550b7",
+      "exit": 0,
+      "seconds": 5.587
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-o",
+        "/workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.olean",
+        "GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean"
+      ],
+      "source": "GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean",
+      "git_blob": "106110bd86a6dc4f21eafe158e45ab0c2d6a7d12",
+      "source_sha256": "368e4fa5c96c23c8c3846bd22d88cd6a8e76ec56a0570239a019dbbbd7613318",
+      "exit": 0,
+      "seconds": 9.069
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "recorded_utc": "2026-12-05T18:24:46.627832+00:00",
+  "publication_base_main": "2a5ffede6cbd84f8ec5c9e2e9f3b40401895845a",
+  "publication_base_tree": "d3b15212750c43247675aca0e0e16bd9d95fd153",
+  "tested_source_main": "85d84da3cae1060f00e0c2e48a00d1539e2d54ba",
+  "main_delta_blobs": 464,
+  "source_and_document_sync": "121 exact Git blobs; 73 are Lean sources.",
+  "all_76_previously_published_owned_blobs_unchanged": true,
+  "claim_count_read": 249,
+  "claims_through": 7443051248,
+  "W7_plan_claim": 7442999049,
+  "first_party_import_closure": [
+    {
+      "path": "CriticalEmbedding.lean",
+      "size": 44,
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+      "git_sha": "d7b2493ce2fe760d1fb1ff320162a4323aa50853"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean",
+      "size": 7704,
+      "sha256": "f1a7912e70436f50f30641d70e0e52bf76b1a5df4f0517db1be01562adfd2641",
+      "git_sha": "266d4c71af33aa8118347f771544cc6be841b191"
+    },
+    {
+      "path": "CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean",
+      "size": 7131,
+      "sha256": "3d2d57835d3a8d21560ba0aa470606cab315935ba3c2835012741afe9e903024",
+      "git_sha": "fe61fe37738f8cba097be203bc3d8fd817b5cf47"
+    },
+    {
+      "path": "CriticalEmbedding/Foundations/Target.lean",
+      "size": 1675,
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+      "git_sha": "ed0881b479ad7be23df395174b1b3fe962363e71"
+    }
+  ],
+  "owned_import_closure": [
+    {
+      "path": "CriticalEmbedding/NewBatch08/Checks.lean",
+      "size": 6878,
+      "sha256": "0a283ec3655916718b3a9bb7fd696da4f9a51f6125d7134a91affa9f62b618b7",
+      "git_sha": "2f3d821bd7df15c7649221bd789009748c16db7d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean",
+      "size": 3417,
+      "sha256": "7d1f9a6c3bd48688e7815eb51c1a98d315347a119571bf55730cdf9ff9877ed4",
+      "git_sha": "b02f6ac0483c5ad1f12f8cc011601353e2d9311e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteCorrectionTail.lean",
+      "size": 3871,
+      "sha256": "85a865c03dac3e0b6e489abeb30a5db0fa6571733056f0ab317bad15404c42cb",
+      "git_sha": "644540785c293413d1be0898fab23ee544f6ecdc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.lean",
+      "size": 2882,
+      "sha256": "71c2b0b9e3ba9bf82c3f5a0f692b745eb7b9dbc9a402829e28e6206d4f8da522",
+      "git_sha": "e057a9f70f2a3dab855a158a97b4874a8b7e1d3f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedSqrt.lean",
+      "size": 12652,
+      "sha256": "0e1a7d03ea8bc39b829a93af29bbd998eef729b7a52d919e312e1802e2dfe045",
+      "git_sha": "108f997c5552566cd3d7ff4961b1db9928fedf11"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteGuardedSqrtLocalJets.lean",
+      "size": 4163,
+      "sha256": "7f2b135835450912ff52d3d875543912bbd7f1e9d31ae2621edce39b95d619b3",
+      "git_sha": "f1f603107eea1a6c7c3fc5abb8e6eb2d8a0ad21f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FiniteSchwartzOverlap.lean",
+      "size": 4643,
+      "sha256": "d674a62cbec6048d89a50e05beb96bc5412eb6de3b2fc947c2fbd82e7adc6fb8",
+      "git_sha": "4fc005ae2a028474745590dcbe8fe10424347923"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrt.lean",
+      "size": 7390,
+      "sha256": "06fda1d13ec911567a4d59492a8437bb3cf439c6496d0c0f0e5de4b92ce81b0d",
+      "git_sha": "35b4d6c570ed89861b71600b825c9805f4e080f1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrtChart.lean",
+      "size": 6618,
+      "sha256": "3892fe8c21a44780051f4fc0432cab478dd8f281d2c48731cc84e79f84ab89ed",
+      "git_sha": "13c3213beb1a7dbaabd1e3cd6710bd3e4d4c494a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrtChecks.lean",
+      "size": 9760,
+      "sha256": "1e40dba2f4c304257b6f6e7890f650c0bd310e6e5be2f3e5771fd636340c6b95",
+      "git_sha": "bbffbb153295009d58ab5a316dbd782b9194bf9e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrtJets.lean",
+      "size": 5156,
+      "sha256": "8db66f68e089332a0d4134051d040cf9c6ef468814369f920811bd19c0d61402",
+      "git_sha": "54ec896f992fc2fc4514f54b5b1ce7ea2c5dbeb7"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/GuardedSqrtLocalJets.lean",
+      "size": 2956,
+      "sha256": "e7c99009edcd44ede458753b1e0450b98b994f59f55df10f6f820d2dd21e2b23",
+      "git_sha": "00814a0de2c831937522d0782b4eea4c86d4c52c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/NativePacketFamily.lean",
+      "size": 3739,
+      "sha256": "041d4a269fd5ac1a249fbb690793be3d26e157fa9faf9aab9ad68cc40b258d68",
+      "git_sha": "007709ca42aaf068a01bbf6c7520cdaa4be8f64a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/NeutralPacketJets.lean",
+      "size": 4504,
+      "sha256": "13eda0b437783920cf9b3fa15c391c260612bb452202f89e9186ae1e01d7830a",
+      "git_sha": "d9013ad2190330abddc4d437544626fe2a575014"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean",
+      "size": 7021,
+      "sha256": "b6193e9786c97b073fd1394d1a4f45fe0c2536c819963e724ab4967c4d580486",
+      "git_sha": "3e85dcd8156a4a22fc6d3f263970bd0701024540"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/PacketPairJets.lean",
+      "size": 5747,
+      "sha256": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+      "git_sha": "e1bbcb02428826aec8106eb3bb2ecbc47a3fa049"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/PacketShellPairSum.lean",
+      "size": 2820,
+      "sha256": "0d1b9507815e44de85e7f6281665b7db9b93ce6b3e3e4a9c0c4f09d789d1f01f",
+      "git_sha": "a7737b0313202ff9ced6cab77e0cfbf282d46441"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/PacketShellSum.lean",
+      "size": 4489,
+      "sha256": "aac0025ec48a47a80a31b197c705bcbb79f98a16cc10e88f91842f039fee9540",
+      "git_sha": "048c38e889fad2624d53ace649ae9ccb0ad9f89c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/PacketWeights.lean",
+      "size": 5121,
+      "sha256": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+      "git_sha": "32dde9b9d2cae49628f1d5e4805654d19bb94f28"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean",
+      "size": 8039,
+      "sha256": "a159b16fecc805a03f8a0691003165024dfef972482061cbb94aa4e844632382",
+      "git_sha": "1847e9616f63450db5e92b2bd33b15f81ccca5da"
+    }
+  ],
+  "external_import_roots": [
+    "GlobalEmbedding.Paper.IncrementsPositiveReserveAmplitude",
+    "GlobalEmbedding.Paper.InducedMetric",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+    "Mathlib.Algebra.Order.Field.Power",
+    "Mathlib.Analysis.Calculus.ContDiff.Basic",
+    "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+    "Mathlib.Analysis.Calculus.ContDiff.Operations",
+    "Mathlib.Analysis.Calculus.Deriv.Add",
+    "Mathlib.Analysis.Complex.Basic",
+    "Mathlib.Analysis.Distribution.SchwartzSpace.Basic",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.Analysis.Normed.Group.Basic",
+    "Mathlib.Analysis.Normed.Group.Real",
+    "Mathlib.Analysis.SpecialFunctions.Sqrt",
+    "Mathlib.Analysis.SpecificLimits.Basic",
+    "Mathlib.Basic.Complex.BigOperators",
+    "Mathlib.Basic.Real.Basic",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Nat.Choose.Sum",
+    "Mathlib.Geometry.Manifold.Algebra.Monoid",
+    "Mathlib.Geometry.Manifold.Algebra.Structures",
+    "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary",
+    "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.NormNum",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Algebra.Support"
+  ],
+  "new_main_changes_intersect_checked_import_closure": false,
+  "root_files_unchanged_from_completed_build": {
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "COORDINATION.md": "933299ea920f41b025a1f60ccc6fa272e6aa41699d7fcd9469eaad9a237e82d2",
+    "DEPENDENCY_GRAPH.md": "f938f5baf8e6106b3120a9a43f71a199c03d047d58b97bf9d0c2e6ddc0abca20",
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "scope": "W5 and the frozen first packet; W6/W7 plans are staged, their Lean drafts are excluded."
+}

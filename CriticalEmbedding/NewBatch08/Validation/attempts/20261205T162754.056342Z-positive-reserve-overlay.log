@@ -1,0 +1,58 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNorm.olean GlobalEmbedding/Paper/FiniteCjNorm.lean
+PROCESS_EXIT=0
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/FiniteCjNormSpecification.olean GlobalEmbedding/Paper/FiniteCjNormSpecification.lean
+PROCESS_EXIT=0
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/IncrementsOscillatoryFirstJet.olean GlobalEmbedding/Paper/IncrementsOscillatoryFirstJet.lean
+PROCESS_EXIT=0
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.olean GlobalEmbedding/Paper/IncrementsWeightedFirstOrder.lean
+'GlobalEmbedding.Paper.increments_first_order_scaled_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.increments_first_order_weighted_finiteCj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.scaled_finiteCj_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.scaled_clm_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.scaled_finiteCj_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+PROCESS_EXIT=0
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/IncrementsPrimaryWaveFirstJet.olean GlobalEmbedding/Paper/IncrementsPrimaryWaveFirstJet.lean
+PROCESS_EXIT=0
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -o /workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean/GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.olean GlobalEmbedding/Paper/IncrementsPositiveReserveAmplitude.lean
+'GlobalEmbedding.Paper.incrementsSqrtDifferenceFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.incrementsSqrtDifferenceFactor_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.incrementsSqrtDifferenceFactor_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.increments_sqrt_reserve_operation_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.increments_sqrt_difference_operation_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.increments_sqrt_reserve_scaled_jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.increments_sqrt_difference_factor_scaled_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.increments_sqrt_difference_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.increments_fixed_linear_coefficient_scaled_jet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.increments_positive_reserve_amplitude_contDiffAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.increments_positive_reserve_amplitude_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.increments_sqrt_reserve_difference_scaled_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.increments_positive_reserve_amplitude_scaled_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.increments_positive_reserve_amplitude_difference_scaled_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Paper.increments_primary_free_amplitude_scaled_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PROCESS_EXIT=0

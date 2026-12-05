@@ -80,13 +80,47 @@ lock without stopping any other team.
 The default root target is a proposition interface. Its successful build alone
 would not prove the main theorem.
 
-## Next registered leaf
+## Scalar shoulder checkpoint
 
 The [W5 amendment](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7441287282)
 covers scalar square roots across nonnegative guard shoulders at manuscript
-lines 3072–3075. Its fine graph and frozen intended signatures are in
-`SHOULDER_PLAN.md`. This first packet checkpoint does not claim those future
-modules have compiled. Positive-branch quantitative square-root estimates
-already exist in the pinned export and will be imported. Production of the
-global mean, the actual positive kernel entries, and the common installed
-map remains with the original Correction owners.
+lines 3072–3075. Its fine graph and exact signatures are in
+`SHOULDER_PLAN.md`, with entrywise manuscript correspondence in
+`SHOULDER_PAPER_MAP.md`. The eight production modules and one independent
+check entry now have actual strict successful receipts for 26 theorems and
+two definitions. The final check contains all 28 axiom queries, six complete
+inferred signatures and eleven independent consumers. Its axiom union is
+the same three standard Lean axioms.
+
+The actual combined command
+`lake build CriticalEmbedding.NewBatch08.GuardedSqrtChecks CriticalEmbedding.NewBatch08.Checks CriticalEmbedding`
+completed with exit 0 and 3172 jobs. The final strict entry and this build
+ran consecutively under one shared lock, with separate raw logs and actual
+exit receipts. See `SHOULDER_AUDIT.md` and
+`Validation/shoulder-checkpoint.json`; all earlier failures remain recorded.
+
+The positive branch directly imports the pinned export's existing
+`increments_sqrt_reserve_scaled_jets`. The finite assembly derives its
+positive reserve and output derivative budget from the same actual signed
+coefficients. Its uniform constant is chosen before the correction menu,
+domains, scales and functions. The local quantitative wrapper needs input
+regularity only on the broad open patch and prices only the closed guard
+support. The qualitative chart wrapper accepts a genuine open-subtype
+baseline and preserves the actual intensity under a change of representative.
+
+The first packet at `6cfacc55d54803ceacdced0d56c8413a591d3cc0` has also
+completed 76-file full remote readback and actual isolated recompilation.
+Its post-publication Lake and final strict 43-query entry both returned zero;
+the complete evidence is in `POST_PUBLICATION_AUDIT.md` and
+`Validation/PublishedReadback1/`.
+
+## Registered continuation and remaining producers
+
+The W6 and W7 contracts in `SAMPLING_MULTIPLIER_PLAN.md`,
+`OBSERVATION_TAIL_PLAN.md`, `OBSERVATION_FAMILY_PLAN.md` and `W7_PLAN.md`
+remain separately staged. They distinguish fixed-site sampled intensities,
+actual observation-variable multipliers, diagonal sums and full metrics.
+Their future-source names are not included in this W5 checkpoint's count.
+Production of the global mean, actual positive kernel entries, attained
+coefficient budgets, physical carrier and the common installed map remains
+with the original Correction owners. Theorem 1 remains unproved.

@@ -1,0 +1,41 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.olean CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/FiniteCorrectionTailJets.lean:40:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedFDerivWithin ℝ k (?m.295 • r a) O x
+in the target expression
+  ell ^ k * ‖iteratedFDerivWithin ℝ k (fun y => d ^ degree a • r a y) O x‖ ≤ d ^ degree a * price a
+
+E : Type u_1
+ι : Type u_2
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+I : Finset ι
+degree : ι → ℕ
+r : ι → E → ℝ
+C : ι → ℝ
+O : Set E
+x : E
+k : ℕ
+hO : IsOpen O
+hx : x ∈ O
+d ell : ℝ
+hell : 0 < ell
+hd : 0 ≤ d
+hsmall : d / ell ≤ 1
+hdegree : ∀ a ∈ I, 1 ≤ degree a
+hr : ∀ a ∈ I, ContDiffOn ℝ (↑k) (r a) O
+hprice : ∀ a ∈ I, ell ^ degree a * (ell ^ k * ‖iteratedFDeriv ℝ k (r a) x‖) ≤ C a
+price : ι → ℝ := fun a => ell ^ k * ‖iteratedFDeriv ℝ k (r a) x‖
+hprice_nonneg : ∀ (a : ι), 0 ≤ price a
+hscaled : ∑ a ∈ I, d ^ degree a * price a ≤ d / ell * ∑ a ∈ I, C a
+hsum_nonneg : 0 ≤ ∑ a ∈ I, d ^ degree a * price a
+a : ι
+ha : a ∈ I
+⊢ ell ^ k * ‖iteratedFDerivWithin ℝ k (fun y => d ^ degree a • r a y) O x‖ ≤ d ^ degree a * price a
+'CriticalEmbedding.NewBatch08.finite_correction_tail_jet_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

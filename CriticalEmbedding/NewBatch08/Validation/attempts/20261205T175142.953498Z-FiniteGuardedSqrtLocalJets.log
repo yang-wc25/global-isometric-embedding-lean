@@ -1,0 +1,8 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/FiniteGuardedSqrtLocalJets.olean CriticalEmbedding/NewBatch08/FiniteGuardedSqrtLocalJets.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+'CriticalEmbedding.NewBatch08.finite_guarded_sqrt_scaled_jets_of_localQ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0
