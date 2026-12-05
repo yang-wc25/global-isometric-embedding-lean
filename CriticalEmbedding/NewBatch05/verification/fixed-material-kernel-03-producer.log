@@ -1,0 +1,10 @@
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:194:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (ModelProd (ModelProd (GM × GT) (EuclideanHalfSpace 1)) Q)
+    (TotalSpace Q (CriticalEmbedding.NewBatch05.smoothHeldPulse✝ fun a => ↥(↑(fixedReferenceRow H d₀ θ₀ a)).ker))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:200:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (ModelProd (ModelProd (GM × GT) (EuclideanHalfSpace 1)) Q)
+    (TotalSpace Q (CriticalEmbedding.NewBatch05.smoothHeldPulse✝ fun a => ↥(↑(fixedReferenceRow H d₀ θ₀ a)).ker))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

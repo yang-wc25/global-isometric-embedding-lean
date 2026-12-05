@@ -1,0 +1,43 @@
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullback_param_contMDiff_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_fixed_material_kernel_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_original_material_kernel_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMaterialComparison.iterated_material_kernel_curve_iff_ambient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMaterialComparison.material_order_commutes_with_kernel_inclusion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMaterialComparison.original_material_curves_and_reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

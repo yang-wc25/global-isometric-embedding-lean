@@ -1,0 +1,86 @@
+{
+  "only_completed_own_api_tree_downloads": true,
+  "active_remote_current_tree_unchanged": true,
+  "sources_logs_receipts_builds_and_shared_packages_untouched": true,
+  "historical_files": [
+    {
+      "path": "remote_packet2_latest_tree.json",
+      "sha256": "2cf68c252a28b48692397d4a717b8a35b6576c0d79b6f568f5d7586d3e9c86d6",
+      "original_bytes": 1287734,
+      "gzip_bytes": 171809,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "remote_packet2_prepub_tree.json",
+      "sha256": "38e80c21e83f3c951690419fd0de0a0daa99af22be9a92555bb75a4c3fc77deb",
+      "original_bytes": 1344221,
+      "gzip_bytes": 178068,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "remote_packet2_retry_tree.json",
+      "sha256": "38e80c21e83f3c951690419fd0de0a0daa99af22be9a92555bb75a4c3fc77deb",
+      "original_bytes": 1344221,
+      "gzip_bytes": 178068,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "remote_packet2_tree.json",
+      "sha256": "6b32155b5dea097da4a6e4a27a231dc88768cc6f75cefb4066eeaa40a313022e",
+      "original_bytes": 1163010,
+      "gzip_bytes": 155182,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "remote_packet3_latest_tree.json",
+      "sha256": "1cd137b72f02d81d4a654a87c4dd19039f7a0f714435e88c1b9a31ad09628a51",
+      "original_bytes": 1584716,
+      "gzip_bytes": 210296,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "remote_packet3_new_tree.json",
+      "sha256": "23cdcdd28f1b5d25db94d77da6912ef11a736f652332e366fec82754800ff047",
+      "original_bytes": 1675582,
+      "gzip_bytes": 221457,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "remote_packet3_parent7bc_tree.json",
+      "sha256": "1697882bf58dd3c15b6735ec597f6b6d6bba75a2b8d667a7316b55fa36c5a6ee",
+      "original_bytes": 1612753,
+      "gzip_bytes": 214149,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "remote_packet3_prepub_tree.json",
+      "sha256": "23cdcdd28f1b5d25db94d77da6912ef11a736f652332e366fec82754800ff047",
+      "original_bytes": 1675582,
+      "gzip_bytes": 221457,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "remote_publish_tree.json",
+      "sha256": "d5216ec39bb28c4ae7938c6c61ae3fe744d6d340eb9a76abec4127ac2d8aacbe",
+      "original_bytes": 964936,
+      "gzip_bytes": 132525,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "remote_sync11_tree.json",
+      "sha256": "dd0f0b1efd42261891ceab776afe7a88c3b63c9ae529f040d370b25d6017de2f",
+      "original_bytes": 1728509,
+      "gzip_bytes": 228609,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "remote_tree.json",
+      "sha256": "0263bca00f134ad93a4f3ff6edc16cb0e1e00db86f6ff40e5ee62e640834556e",
+      "original_bytes": 899392,
+      "gzip_bytes": 123401,
+      "roundtrip_exact": true
+    }
+  ],
+  "before_free_bytes": 43515904,
+  "after_free_bytes": 56664064
+}

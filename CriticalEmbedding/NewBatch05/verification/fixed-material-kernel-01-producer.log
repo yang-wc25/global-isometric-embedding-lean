@@ -1,0 +1,107 @@
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:110:40: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  a.1
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:111:41: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  b.1.1
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:118:47: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.FixedMaterialKernelComparison.0.CriticalEmbedding.NewBatch05.termR` has not been implemented
+  R
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:120:47: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.FixedMaterialKernelComparison.0.CriticalEmbedding.NewBatch05.termHm` has not been implemented
+  Hm
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:122:43: error(lean.unknownIdentifier): Unknown identifier `H`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:122:48: error(lean.unknownIdentifier): Unknown identifier `d₀`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:122:51: error(lean.unknownIdentifier): Unknown identifier `θ₀`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:19: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:19: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:38: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:18: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:18: error(lean.unknownIdentifier): Unknown constant `GT✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:44: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:44: error(lean.unknownIdentifier): Unknown constant `GT✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:52: error(lean.unknownIdentifier): Unknown constant `F✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:52: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `GT✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `V✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:29: error(lean.unknownIdentifier): Unknown constant `F✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:29: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:129:38: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:19: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:19: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:38: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:18: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:18: error(lean.unknownIdentifier): Unknown constant `GT✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:44: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:44: error(lean.unknownIdentifier): Unknown constant `GT✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:52: error(lean.unknownIdentifier): Unknown constant `F✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:52: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `GT✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `V✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:29: error(lean.unknownIdentifier): Unknown constant `F✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:29: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:129:38: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:19: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:19: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:38: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:18: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:18: error(lean.unknownIdentifier): Unknown constant `GT✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:44: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:44: error(lean.unknownIdentifier): Unknown constant `GT✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:52: error(lean.unknownIdentifier): Unknown constant `F✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:52: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `GT✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `V✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:29: error(lean.unknownIdentifier): Unknown constant `F✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:29: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:129:38: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:19: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:19: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:38: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:18: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:18: error(lean.unknownIdentifier): Unknown constant `GT✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:44: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:44: error(lean.unknownIdentifier): Unknown constant `GT✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:52: error(lean.unknownIdentifier): Unknown constant `F✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:105:52: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `GT✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `V✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `Θ✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:38: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:29: error(lean.unknownIdentifier): Unknown constant `F✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:106:29: error(lean.unknownIdentifier): Unknown constant `q✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:129:38: error(lean.unknownIdentifier): Unknown constant `GM✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:19: error(lean.unknownIdentifier): Unknown constant `M✝`
+CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean:104:19: error: maximum number of errors (100; from option `maxErrors`) reached, exiting

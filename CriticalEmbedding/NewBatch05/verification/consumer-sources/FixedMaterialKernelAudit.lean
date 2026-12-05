@@ -1,0 +1,5 @@
+import CriticalEmbedding.NewBatch05.FixedMaterialKernelComparison
+
+open CriticalEmbedding.NewBatch05
+#check @exists_fixed_material_kernel_comparison
+#print axioms exists_fixed_material_kernel_comparison

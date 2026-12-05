@@ -379,3 +379,122 @@ independent validation. Other registered draft files are outside this
 scope and do not enter its producer import.
 The initial geometric held epimorphism, original S04a ReferenceEpi and
 the prescribed-metric main theorem remain open.
+
+## Fifth-packet immutable readback and actual follow-up build
+
+The fifth packet was published at
+`d72d50c1e0dbab451d9f6cdaeb0eae8a5c752aee`, with parent/expected SHA
+`8b64fcae5097893c918758075c4a1e99a55d1535` and `force=false`.
+All 107 complete UTF-8 contents and Git blobs matched. The immutable
+commit metadata and complete trees give exactly 107 changed owned paths,
+with no deletions or changes to other owners. The independent reviewer
+also reconstructed the Git root tree from the parent and the 107 blobs,
+obtaining `3a67640c7c71cccbc076ed00b491831801c47330` exactly.
+
+The final 119 upload batches contain 1,722,836 bytes. Candidate SHA256 is
+`7a3ebfb325a288b48bbe74db8b9cfa2fac7b44326dc70c8d858958ed0c5cd734`;
+manifest SHA256 is
+`01ebc76123496543335aefbc297dbd102c758701f64e7043b10f94232214e1b8`.
+Two preparation head advances occurred before any Git write. Relative
+to the first independently frozen candidate, they added only the two
+synchronization receipts and changed the manifest's parent field.
+
+All seven downloaded Lean files were actually materialized at their
+source paths, and all 38 frozen sources matched. The same seven-target
+follow-up Lake command actually exited 0: 3,276 jobs in 2.155943459
+seconds. Raw stdout SHA256 is
+`44335591798217d5fae0734f1183e5ba5bbf7cbae1642f80b85afe37e6e970ff`.
+The 38 before/after/current hashes remained equal. This is a real build
+using valid existing artifacts, not a forced clean rebuild. Evidence is
+in `packet5-readback.json`, `packet5-post-readback-lake.json`, its log,
+and its `-scope.json` companion; these post-publication records are
+retained for the next checkpoint.
+
+
+## Sixth packet: original-order material kernel and independent consumers
+
+The sixth scope contains four producers and two import/check modules. The
+38 previously published source hashes remain frozen; the six additions
+bring the integration scope to 44 sources. UT25, UT26 and UT27 are excluded
+from this source scope and its declaration count, even if their separate
+producer receipts have succeeded.
+
+| Producer | Actual strict success | Public query count |
+| --- | --- | --- |
+| `IteratedMaterialKernelPullback.lean` | `IteratedMaterialKernelPullback-receipt-01.json`, source and import both 0 | 4 |
+| `FixedMaterialKernelComparison.lean` | `FixedMaterialKernelComparison-receipt-04.json`, source and import both 0 | 1 |
+| `MaterialOrderTransport.lean` | `material-order-06.json`, whole strict file 0 | 6 |
+| `OriginalMaterialKernelComparison.lean` | `original-material-03.json`, whole strict file 0 | 1 |
+
+UT24's successful strict run took 52.892638211 seconds. Its source SHA-256
+is `5525b0b4e56625adbc1767d3855777edd27eee1e105aa906eb11f98c0eeaada5`
+and its raw output SHA-256 is
+`fcb7114c543fc607ed1881cbef46838d526f3249ddcf3e78647a6e18bc349d2a`.
+Its first two attempts really exited 1. The first attempted to simplify
+inside an existential witness type without changing its product model.
+The second proved the model equality but field access on a private-family
+witness triggered chart-instance synthesis timeouts. The successful proof
+first ascribes the same witness to the literal old-model source and target,
+then rewrites only its two smoothness fields by the proved model equality.
+Its underlying equivalence and the selected fiber family remain unchanged.
+All three exact sources, receipts and raw outputs are retained.
+
+`ChecksMaterialComparison.lean` passed whole-file strict attempt 05. Its
+source SHA-256 is
+`1b2acda4f38ab9a3c3e7aebe86fd2c46775de7fab3aa6df4c8ed580f62c64be0`,
+the raw SHA-256 is
+`af69b76c6fd9f13e1f312fc109d35a0820807a929d852adadca2ac0954069ed6`,
+and the receipt SHA-256 is
+`d358b781b07f34adab30583a9497455b2bba86cd7f4efa80f3b3041ff6736c61`.
+All twelve producer names and three substantive consumers printed exactly
+`propext`, `Classical.choice`, `Quot.sound`. The four producer sources,
+four imported objects and reader source stayed equal before and after.
+The independent object SHA-256 is
+`02a5c7a44ccbb6a3d53d191566c7cdcad2e688fb9bbf3a9d31d266a57f3d1eb6`.
+The frozen mathematical audit has SHA-256
+`7bf30e629d743d89a5d630c8e22bdbf9cda769eabe8ec9b888abe0941424394c`.
+The first four failed reader runs retain their exact sources, raw outputs
+and actual nonzero exits. A `sorryAx` printed by error recovery in those
+failed files is not counted as proof evidence.
+
+The three consumers check smoothness of an iterated kernel pullback by
+its actual base curve and physical ambient vector, both ambient/kernel
+order-change squares, and smooth transport of arbitrary real-parameter
+curves and material scalar readings through one selected family and one
+selected diffeomorphism. The same pulse and angle are fixed throughout.
+The reader does not assume the still-unconstructed ReferenceEpi exists.
+The six independent scopes contain 161 native query occurrences.
+
+The exact integration command is:
+
+```sh
+lake build CriticalEmbedding.NewBatch05.AllMaterialComparison CriticalEmbedding.NewBatch05.ChecksMaterialComparison CriticalEmbedding.NewBatch05.ChecksFullKernelComparison CriticalEmbedding.NewBatch05.ChecksKernelChain CriticalEmbedding.NewBatch05.ChecksCancellation CriticalEmbedding.NewBatch05.ChecksNext CriticalEmbedding.NewBatch05.Checks CriticalEmbedding
+```
+
+`packet6-lake-01` actually exited 0: 3,282 jobs in 191.817015317 seconds.
+Its raw output SHA-256 is
+`ea0a737647d201cee6ed9da638ef2ec20ea205e87902a87b1d9d63df44337a20`.
+Every one of the 44 scope source hashes matched before, after and at
+packaging. Existing upstream module-system import warnings remain in the
+raw output. The distinct strict producer and independent reader successes
+are the warning-as-error checks. The unchanged default root entry still
+only defines the main proposition, so this build does not close Theorem 1.
+
+## Workspace-capacity recovery during the sixth scope
+
+A private snapshot write failed with ENOSPC before the first material
+reader Lean process started. Its operational receipt explicitly records
+`lean_started=false`, a null Lean exit, and a retrospective description of
+the observed launcher failure; it does not fabricate Lean output. Separate
+actual Lean attempts begin at reader 01.
+
+Completed private reader objects and historical API tree JSON were archived
+losslessly with matching round-trip hashes. Under the original shared
+build lock, the complete owned build cache was copied to an independent
+tmpfs directory: 613 files, 239,523,100 regular-file bytes. Every file hash
+and symlink target matched before switching the original logical build
+path to a symlink. All 43 then-frozen sources matched before and after.
+The full inventory is `build-storage-migration-01.json`. This operation
+is a storage migration, not a Lean validation; the pinned dependencies,
+toolchain and other windows were untouched. Later compiler runs retain
+the same complete module namespace through the original build path.

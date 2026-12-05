@@ -1,0 +1,82 @@
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:211:52: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  b.1.1
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:221:51: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.0.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.termABord` has not been implemented
+  ABord
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:222:33: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.0.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.termABord` has not been implemented
+  ABord
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:224:49: error: Type mismatch
+  materialOrderKernelDiffeomorph F W V H hH ho
+has type
+  @Diffeomorph ℝ DenselyNormedField.toNontriviallyNormedField (((EM × ED) × ET) × K₂) Prod.normedAddCommGroup
+    Prod.normedSpace (((EM × ET) × ED) × K₂) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd (ModelProd (ModelProd HM HD) HT) K₂) (instTopologicalSpaceModelProd (ModelProd (ModelProd HM HD) HT) K₂)
+    (ModelProd (ModelProd (ModelProd HM HT) HD) K₂) (instTopologicalSpaceModelProd (ModelProd (ModelProd HM HT) HD) K₂)
+    (((IM.prod ID).prod IT).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W))
+    ((IA.prod ID).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W))
+    (TotalSpace K₂ (CriticalEmbedding.NewBatch05.originalOrderKernel✝ W V H))
+    (euclideanModelPrebundle
+        (bundleKernelPrebundle F W ((IM.prod ID).prod IT)
+          (⇑((CriticalEmbedding.NewBatch05.orderFirst✝ IM ID).comp
+                (CriticalEmbedding.NewBatch05.orderFirst✝ (IM.prod ID) IT)) *ᵖ
+            V)
+          (Trivial ((M × D) × Θ) W) H hH ho)).totalSpaceTopology
+    FiberBundle.chartedSpace (TotalSpace K₂ (CriticalEmbedding.NewBatch05.movingOrderKernel✝ W V H))
+    (euclideanModelPrebundle
+        (bundleKernelPrebundle F W (IA.prod ID)
+          (⇑(CriticalEmbedding.NewBatch05.orderFirst✝ IA ID) *ᵖ
+            (⇑(CriticalEmbedding.NewBatch05.orderFirst✝ IM IT) *ᵖ V))
+          (Trivial ((M × Θ) × D) W) (CriticalEmbedding.NewBatch05.orderRow✝ W V H) ⋯ ⋯)).totalSpaceTopology
+    FiberBundle.chartedSpace ∞
+but is expected to have type
+  @Diffeomorph ℝ DenselyNormedField.toNontriviallyNormedField (((EM × ED) × ET) × K₂) Prod.normedAddCommGroup
+    Prod.normedSpace (((EM × ET) × ED) × K₂) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd (ModelProd (ModelProd HM HD) HT) K₂) (instTopologicalSpaceModelProd (ModelProd (ModelProd HM HD) HT) K₂)
+    (ModelProd (ModelProd (ModelProd HM HT) HD) K₂) (instTopologicalSpaceModelProd (ModelProd (ModelProd HM HT) HD) K₂)
+    (((IM.prod ID).prod IT).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W))
+    ((IA.prod ID).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)) (TotalSpace K₂ Kz) this✝² FiberBundle.chartedSpace
+    (TotalSpace K₂ (NestedRows.kernelFiber Hm)) this✝ FiberBundle.chartedSpace ∞
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullback_param_contMDiff_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_fixed_material_kernel_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_original_material_kernel_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMaterialComparison.iterated_material_kernel_curve_iff_ambient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMaterialComparison.material_order_commutes_with_kernel_inclusion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMaterialComparison.original_material_curves_and_reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

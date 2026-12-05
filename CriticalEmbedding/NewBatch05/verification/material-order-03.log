@@ -1,0 +1,84 @@
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:179:15: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:189:42: error: typeclass instance problem is stuck
+  ChartedSpace ?m.454 ?m.455
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, third, and fourth type arguments to `ChartedSpace` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:193:24: error: Unknown identifier `orderMovingSmooth` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:195:24: error: Unknown identifier `orderRowOnto` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:198:15: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:199:55: error: typeclass instance problem is stuck
+  ChartedSpace ?m.289 ?m.290
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, third, and fourth type arguments to `ChartedSpace` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:208:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHmv` has not been implemented
+  hmv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:209:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHmv` has not been implemented
+  hmv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:210:90: error: Function expected at
+  movingOrderKernel ?m.1014
+but this term has type
+  Type ?u.645
+
+Note: Expected a function because this term is being applied to the argument
+  V✝
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:210:90: error: Application type mismatch: The argument
+  W
+has type
+  Type u_11
+but is expected to have type
+  (?m.1011 × ?m.1013) × ?m.1012
+in the application
+  movingOrderKernel W
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:227:22: error: Unknown identifier `materialOrderKernelDiffeomorph` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:230:4: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termκ` has not been implemented
+  κ
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:230:34: error: Function expected at
+  movingOrderKernel ?m.305
+but this term has type
+  Type ?u.262
+
+Note: Expected a function because this term is being applied to the argument
+  V✝
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:230:34: error: Application type mismatch: The argument
+  W
+has type
+  Type u_11
+but is expected to have type
+  (?m.302 × ?m.304) × ?m.303
+in the application
+  movingOrderKernel W
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:232:69: error: Function expected at
+  movingOrderKernel ?m.296
+but this term has type
+  Type ?u.249
+
+Note: Expected a function because this term is being applied to the argument
+  V✝
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:235:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHmv` has not been implemented
+  hmv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:236:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHmv` has not been implemented
+  hmv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:237:5: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termκ` has not been implemented
+  κ
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:244:14: error(lean.unknownIdentifier): Unknown constant `materialOrderKernelDiffeomorph`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:245:14: error(lean.unknownIdentifier): Unknown constant `materialOrderKernelDiffeomorph_apply`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:246:14: error(lean.unknownIdentifier): Unknown constant `materialOrderKernelDiffeomorph_symm_apply`

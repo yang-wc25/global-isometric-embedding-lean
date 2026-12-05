@@ -1,0 +1,36 @@
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:198:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.orderRowOnto`:
+  [TopologicalSpace M]
+  [TopologicalSpace D]
+  [TopologicalSpace Θ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace M] [TopologicalSpace D] [TopologicalSpace Θ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:214:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace K₂ Kz)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:222:2: error: No goals to be solved
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:233:8: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:236:8: error: declaration uses `sorry`
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph_symm_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

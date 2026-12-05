@@ -1,0 +1,156 @@
+@iteratedMaterialKernelPullback_param_contMDiff_iff : ∀ {EM : Type u_1} {HM : Type u_2} {M : Type u_3} {EX : Type u_4}
+  {HX : Type u_5} {X : Type u_6} [inst : NormedAddCommGroup EM] [inst_1 : NormedSpace ℝ EM]
+  [inst_2 : TopologicalSpace HM] [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace HM M]
+  {IM : ModelWithCorners ℝ EM HM} [inst_5 : NormedAddCommGroup EX] [inst_6 : NormedSpace ℝ EX]
+  [inst_7 : TopologicalSpace HX] [inst_8 : TopologicalSpace X] [inst_9 : ChartedSpace HX X]
+  {IX : ModelWithCorners ℝ EX HX} (F : Type u_7) (W : Type u_8) [inst_10 : NormedAddCommGroup F]
+  [inst_11 : InnerProductSpace ℝ F] [inst_12 : FiniteDimensional ℝ F] [inst_13 : NormedAddCommGroup W]
+  [inst_14 : InnerProductSpace ℝ W] (V : M → Type u_9) [inst_15 : (m : M) → NormedAddCommGroup (V m)]
+  [inst_16 : (m : M) → NormedSpace ℝ (V m)] [inst_17 : TopologicalSpace (Bundle.TotalSpace F V)]
+  [inst_18 : FiberBundle F V] [inst_19 : VectorBundle ℝ F V] [inst_20 : ContMDiffVectorBundle (↑⊤) F V IM]
+  (L : (m : M) → V m →L[ℝ] W) (hL : ContMDiff IM (IM.prod (modelWithCornersSelf ℝ (F →L[ℝ] W))) ↑⊤ fun m => ⟨m, L m⟩)
+  (ho : ∀ (m : M), Function.Surjective ⇑(L m)) (p : ContMDiffMap IX IM X M ↑⊤) {EB : Type u_10} {HB : Type u_11}
+  {B : Type u_12} [inst_21 : NormedAddCommGroup EB] [inst_22 : NormedSpace ℝ EB] [inst_23 : TopologicalSpace HB]
+  [inst_24 : TopologicalSpace B] [inst_25 : ChartedSpace HB B] {IB : ModelWithCorners ℝ EB HB}
+  (s : ContMDiffMap IB IX B X ↑⊤) {EY : Type u_13} {HY : Type u_14} {Y : Type u_15} [inst_26 : NormedAddCommGroup EY]
+  [inst_27 : NormedSpace ℝ EY], ⋯
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullback_param_contMDiff_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@iteratedMaterialKernelPullbackDiffeomorph : {EM : Type u_1} →
+  {HM : Type u_2} →
+    {M : Type u_3} →
+      {EX : Type u_4} →
+        {HX : Type u_5} →
+          {X : Type u_6} →
+            [inst : NormedAddCommGroup EM] →
+              [inst_1 : NormedSpace ℝ EM] →
+                [inst_2 : TopologicalSpace HM] →
+                  [inst_3 : TopologicalSpace M] →
+                    [inst_4 : ChartedSpace HM M] →
+                      {IM : ModelWithCorners ℝ EM HM} →
+                        [inst_5 : NormedAddCommGroup EX] →
+                          [inst_6 : NormedSpace ℝ EX] →
+                            [inst_7 : TopologicalSpace HX] →
+                              [inst_8 : TopologicalSpace X] →
+                                [inst_9 : ChartedSpace HX X] →
+                                  {IX : ModelWithCorners ℝ EX HX} →
+                                    (F : Type u_7) →
+                                      (W : Type u_8) →
+                                        [inst_10 : NormedAddCommGroup F] →
+                                          [inst_11 : InnerProductSpace ℝ F] →
+                                            [inst_12 : FiniteDimensional ℝ F] →
+                                              [inst_13 : NormedAddCommGroup W] →
+                                                [inst_14 : InnerProductSpace ℝ W] →
+                                                  (V : M → Type u_9) →
+                                                    [inst_15 : (m : M) → NormedAddCommGroup (V m)] →
+                                                      [inst_16 : (m : M) → NormedSpace ℝ (V m)] →
+                                                        [inst_17 : TopologicalSpace (Bundle.TotalSpace F V)] →
+                                                          [inst_18 : FiberBundle F V] →
+                                                            [inst_19 : VectorBundle ℝ F V] →
+                                                              [inst_20 : ContMDiffVectorBundle (↑⊤) F V IM] →
+                                                                (L : (m : M) → V m →L[ℝ] W) →
+                                                                  (hL :
+                                                                      ContMDiff IM
+                                                                        (IM.prod (modelWithCornersSelf ℝ (F →L[ℝ] W)))
+                                                                        ↑⊤ fun m => ⟨m, L m⟩) →
+                                                                    (ho : ∀ (m : M), Function.Surjective ⇑(L m)) →
+                                                                      (p : ContMDiffMap IX IM X M ↑⊤) →
+                                                                        {EB : Type u_10} →
+                                                                          {HB : Type u_11} →
+                                                                            {B : Type u_12} →
+                                                                              [inst_21 : NormedAddCommGroup EB] →
+                                                                                [inst_22 : NormedSpace ℝ EB] →
+                                                                                  [inst_23 : TopologicalSpace HB] →
+                                                                                    [inst_24 : TopologicalSpace B] →
+                                                                                      [inst_25 : ChartedSpace HB B] →
+                                                                                        {IB :
+                                                                                            ModelWithCorners ℝ EB HB} →
+                                                                                          (s :
+                                                                                              ContMDiffMap IB IX B X
+                                                                                                ↑⊤) →
+                                                                                            Diffeomorph
+                                                                                              (IB.prod
+                                                                                                (modelWithCornersSelf ℝ
+                                                                                                  (EuclideanSpace ℝ
+                                                                                                    (Fin
+                                                                                                      (Module.finrank ℝ
+                                                                                                          F -
+                                                                                                        Module.finrank ℝ
+                                                                                                          W)))))
+                                                                                              (IB.prod
+                                                                                                (modelWithCornersSelf ℝ
+                                                                                                  (EuclideanSpace ℝ
+                                                                                                    (Fin
+                                                                                                      (Module.finrank ℝ
+                                                                                                          F -
+                                                                                                        Module.finrank ℝ
+                                                                                                          W)))))
+                                                                                              (Bundle.TotalSpace
+                                                                                                (EuclideanSpace ℝ
+                                                                                                  (Fin
+                                                                                                    (Module.finrank ℝ
+                                                                                                        F -
+                                                                                                      Module.finrank ℝ
+                                                                                                        W)))
+                                                                                                (⇑s *ᵖ
+                                                                                                  (CriticalEmbedding.NewBatch05.iteratedPulledKernel✝
+                                                                                                    W V L p)))
+                                                                                              (Bundle.TotalSpace
+                                                                                                (EuclideanSpace ℝ
+                                                                                                  (Fin
+                                                                                                    (Module.finrank ℝ
+                                                                                                        F -
+                                                                                                      Module.finrank ℝ
+                                                                                                        W)))
+                                                                                                (⇑(p.comp s) *ᵖ
+                                                                                                  (CriticalEmbedding.NewBatch05.iteratedFixedKernel✝
+                                                                                                    W V L)))
+                                                                                              ↑⊤
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@iteratedMaterialKernelPullbackDiffeomorph_apply : ∀ {EM : Type u_1} {HM : Type u_2} {M : Type u_3} {EX : Type u_4}
+  {HX : Type u_5} {X : Type u_6} [inst : NormedAddCommGroup EM] [inst_1 : NormedSpace ℝ EM]
+  [inst_2 : TopologicalSpace HM] [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace HM M]
+  {IM : ModelWithCorners ℝ EM HM} [inst_5 : NormedAddCommGroup EX] [inst_6 : NormedSpace ℝ EX]
+  [inst_7 : TopologicalSpace HX] [inst_8 : TopologicalSpace X] [inst_9 : ChartedSpace HX X]
+  {IX : ModelWithCorners ℝ EX HX} (F : Type u_7) (W : Type u_8) [inst_10 : NormedAddCommGroup F]
+  [inst_11 : InnerProductSpace ℝ F] [inst_12 : FiniteDimensional ℝ F] [inst_13 : NormedAddCommGroup W]
+  [inst_14 : InnerProductSpace ℝ W] (V : M → Type u_9) [inst_15 : (m : M) → NormedAddCommGroup (V m)]
+  [inst_16 : (m : M) → NormedSpace ℝ (V m)] [inst_17 : TopologicalSpace (Bundle.TotalSpace F V)]
+  [inst_18 : FiberBundle F V] [inst_19 : VectorBundle ℝ F V] [inst_20 : ContMDiffVectorBundle (↑⊤) F V IM]
+  (L : (m : M) → V m →L[ℝ] W) (hL : ContMDiff IM (IM.prod (modelWithCornersSelf ℝ (F →L[ℝ] W))) ↑⊤ fun m => ⟨m, L m⟩)
+  (ho : ∀ (m : M), Function.Surjective ⇑(L m)) (p : ContMDiffMap IX IM X M ↑⊤) {EB : Type u_10} {HB : Type u_11}
+  {B : Type u_12} [inst_21 : NormedAddCommGroup EB] [inst_22 : NormedSpace ℝ EB] [inst_23 : TopologicalSpace HB]
+  [inst_24 : TopologicalSpace B] [inst_25 : ChartedSpace HB B] {IB : ModelWithCorners ℝ EB HB}
+  (s : ContMDiffMap IB IX B X ↑⊤)
+  (u :
+    Bundle.TotalSpace (EuclideanSpace ℝ (Fin (Module.finrank ℝ F - Module.finrank ℝ W)))
+      (⇑s *ᵖ (CriticalEmbedding.NewBatch05.iteratedPulledKernel✝ W V L p))),
+  (iteratedMaterialKernelPullbackDiffeomorph F W V L hL ho p s) u = ⟨u.proj, u.snd⟩
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@iteratedMaterialKernelPullbackDiffeomorph_symm_apply : ∀ {EM : Type u_1} {HM : Type u_2} {M : Type u_3} {EX : Type u_4}
+  {HX : Type u_5} {X : Type u_6} [inst : NormedAddCommGroup EM] [inst_1 : NormedSpace ℝ EM]
+  [inst_2 : TopologicalSpace HM] [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace HM M]
+  {IM : ModelWithCorners ℝ EM HM} [inst_5 : NormedAddCommGroup EX] [inst_6 : NormedSpace ℝ EX]
+  [inst_7 : TopologicalSpace HX] [inst_8 : TopologicalSpace X] [inst_9 : ChartedSpace HX X]
+  {IX : ModelWithCorners ℝ EX HX} (F : Type u_7) (W : Type u_8) [inst_10 : NormedAddCommGroup F]
+  [inst_11 : InnerProductSpace ℝ F] [inst_12 : FiniteDimensional ℝ F] [inst_13 : NormedAddCommGroup W]
+  [inst_14 : InnerProductSpace ℝ W] (V : M → Type u_9) [inst_15 : (m : M) → NormedAddCommGroup (V m)]
+  [inst_16 : (m : M) → NormedSpace ℝ (V m)] [inst_17 : TopologicalSpace (Bundle.TotalSpace F V)]
+  [inst_18 : FiberBundle F V] [inst_19 : VectorBundle ℝ F V] [inst_20 : ContMDiffVectorBundle (↑⊤) F V IM]
+  (L : (m : M) → V m →L[ℝ] W) (hL : ContMDiff IM (IM.prod (modelWithCornersSelf ℝ (F →L[ℝ] W))) ↑⊤ fun m => ⟨m, L m⟩)
+  (ho : ∀ (m : M), Function.Surjective ⇑(L m)) (p : ContMDiffMap IX IM X M ↑⊤) {EB : Type u_10} {HB : Type u_11}
+  {B : Type u_12} [inst_21 : NormedAddCommGroup EB] [inst_22 : NormedSpace ℝ EB] [inst_23 : TopologicalSpace HB]
+  [inst_24 : TopologicalSpace B] [inst_25 : ChartedSpace HB B] {IB : ModelWithCorners ℝ EB HB}
+  (s : ContMDiffMap IB IX B X ↑⊤)
+  (u :
+    Bundle.TotalSpace (EuclideanSpace ℝ (Fin (Module.finrank ℝ F - Module.finrank ℝ W)))
+      (⇑(p.comp s) *ᵖ (CriticalEmbedding.NewBatch05.iteratedFixedKernel✝ W V L))),
+  (iteratedMaterialKernelPullbackDiffeomorph F W V L hL ho p s).symm u = ⟨u.proj, u.snd⟩
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

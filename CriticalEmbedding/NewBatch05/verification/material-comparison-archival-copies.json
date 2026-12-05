@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-05T21:07:44.937952+00:00",
+  "copies": [
+    {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/FixedMaterialKernelAudit.lean",
+      "archive": "CriticalEmbedding/NewBatch05/verification/consumer-sources/FixedMaterialKernelAudit.lean",
+      "sha256": "20e55db9885a6e9f552e26ef6297b670d7b439fdf07743c0fe391a5a26dc02b2"
+    },
+    {
+      "source": "/workspace/scratch/b3e2c98215a8/agent_theorem_proof/IteratedMaterialKernelAudit.lean",
+      "archive": "CriticalEmbedding/NewBatch05/verification/consumer-sources/IteratedMaterialKernelAudit.lean",
+      "sha256": "ce09a5fc46b2e30598292889d5b5000ebf5b8ff2c55d701117d859a2debcbec7"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch05/IteratedMaterialKernelPullback.lean",
+      "archive": "CriticalEmbedding/NewBatch05/verification/attempt-sources/IteratedMaterialKernelPullback-01.lean",
+      "sha256": "5ab31824971661c13d0efbe64c86ff26d957e60a7097e3336d0ad683d0e86364",
+      "method": "Post-run copy of frozen source; hash exactly equals original producer receipt. Not represented as a pre-launch snapshot."
+    }
+  ]
+}

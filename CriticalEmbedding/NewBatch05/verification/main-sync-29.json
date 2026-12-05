@@ -1,0 +1,160 @@
+{
+  "from_commit": "51681b9c78719bddd0a582f88438f776152a0541",
+  "to_commit": "68fdb24509ff610194b2356d2b1e81c59b97f8b8",
+  "tree": "228caaff7b597e2752fbe0832d1de1c571ca2642",
+  "utc": "2026-12-05T21:21:45.557880+00:00",
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "sha": "e4b76246efc101748c8168ee84e404c65e7abf35",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/BLUEPRINT.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "sha": "e881ec985565dd2c2fa269332de2ffb2a05528ba",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/BUILD_STATUS.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegree.lean",
+      "sha": "38456fc8ef2ad28c810041d2d6bfda429ce9b6be",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegree.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreeAudit.md",
+      "sha": "6bc9555109e979258667f153b936b425de47dc20",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreeAudit.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreeChecks.lean",
+      "sha": "d8de32a37bfdcd0dbca388479958d17c8fee11f5",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreeChecks.lean"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreePlan.md",
+      "sha": "f2fa0eb4d77a0250d83248d6ddf7a24fc2c52274",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreePlan.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SUBSTITUTION_DEGREE_RELEASE.md",
+      "sha": "e7b8dba2099ebecd0b1d66403c0b7bdb188e061a",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/SUBSTITUTION_DEGREE_RELEASE.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/SignedMenuReuseReview.md",
+      "sha": "0effe424e644940a2190c3e68bc46cb6f2668dcb",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/SignedMenuReuseReview.md"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-publication-readback.json",
+      "sha": "21f22ef9c4a9f8c85b5cb74d3a8b6bf46f7d6700",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/factorial-pairing-publication-readback.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/local-ir-relocation.json",
+      "sha": "92763a2bd4107e7f777efaf09df54fcadbf121b0",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/local-ir-relocation.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-7170.json",
+      "sha": "d236f6811be4a80a5b1720918e3be2f6dbf1df62",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/main-source-sync-7170.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-799d.json",
+      "sha": "345877bb594d25fa3bc4d7802ecb0872ccf0df72",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/main-source-sync-799d.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-a789.json",
+      "sha": "344fdab31fb0a3b9155762651ba351e68c4faab6",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/main-source-sync-a789.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-1/PolynomialSubstitutionDegree-strict.log",
+      "sha": "4ebf620c918f79f92e6145b1f0c6d0ca7d97c3d3",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-1/PolynomialSubstitutionDegree-strict.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-1/PolynomialSubstitutionDegree.lean.txt",
+      "sha": "38456fc8ef2ad28c810041d2d6bfda429ce9b6be",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-1/PolynomialSubstitutionDegree.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-1/PolynomialSubstitutionDegreeChecks-strict.log",
+      "sha": "5b50abe18f389f36187546a3d51db4b4b59646fe",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-1/PolynomialSubstitutionDegreeChecks-strict.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-1/PolynomialSubstitutionDegreeChecks.lean.txt",
+      "sha": "341d02043e353350e43ebed1d6883a80123bc888",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-1/PolynomialSubstitutionDegreeChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-1/published-dependencies.log",
+      "sha": "75233dc059f153b7ff7497db06b88b8223555c7e",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-1/published-dependencies.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-1/receipt.json",
+      "sha": "3cb2915eb2b1d09471e144b2e0e4d5a84a112e47",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-1/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/PolynomialSubstitutionDegree-strict.log",
+      "sha": "4ebf620c918f79f92e6145b1f0c6d0ca7d97c3d3",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/PolynomialSubstitutionDegree-strict.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/PolynomialSubstitutionDegree.lean.txt",
+      "sha": "38456fc8ef2ad28c810041d2d6bfda429ce9b6be",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/PolynomialSubstitutionDegree.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/PolynomialSubstitutionDegreeChecks-strict.log",
+      "sha": "48ea4de841e20763c09c28ae168e2ceb39a8c1f2",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/PolynomialSubstitutionDegreeChecks-strict.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/PolynomialSubstitutionDegreeChecks.lean.txt",
+      "sha": "d8de32a37bfdcd0dbca388479958d17c8fee11f5",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/PolynomialSubstitutionDegreeChecks.lean.txt"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/lake-build.log",
+      "sha": "877a346a7171b4ecd515be75470e32c88d72292b",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/lake-build.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/published-dependencies.log",
+      "sha": "75233dc059f153b7ff7497db06b88b8223555c7e",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/published-dependencies.log"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/receipt.json",
+      "sha": "43a820d57d754ddce6a09ccd11380a2335e5d4b5",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-2026-12-05/round-2/receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-audit.json",
+      "sha": "500d920a35ecb4f9cb954616d2b793813a85d878",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-audit.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-publication-preflight.json",
+      "sha": "1dfaf93a0a4e42fcede6e4d669f07c8d09cc4dc2",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-publication-preflight.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-degree-reuse.json",
+      "sha": "a2c52fe2e62133a9c06622d0127c0efc0359221f",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verification/substitution-degree-reuse.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verify_substitution_degree.py",
+      "sha": "2c90a04178c7ed12954da136fe1aae2a5d5981a1",
+      "source": "/workspace/scratch/b4ae3891f810/repo/CriticalEmbedding/NewBatch10/verify_substitution_degree.py"
+    }
+  ],
+  "all_git_blobs_match": true,
+  "own_subtree_untouched": true
+}

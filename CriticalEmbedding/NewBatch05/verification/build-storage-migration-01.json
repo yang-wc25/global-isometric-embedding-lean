@@ -1,0 +1,3131 @@
+{
+  "utc": "2026-12-05T21:00:09.428177+00:00",
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "kind": "storage migration of complete owned reproducible build cache; not a Lean validation run",
+  "original_path": "/workspace/scratch/b3e2c98215a8/repo/.lake/build",
+  "new_storage": "/tmp/critical-b05-build-b3e2c98215a8",
+  "original_path_retained_as_symlink": true,
+  "all_cached_bytes_and_symlink_targets_exact": true,
+  "file_count": 613,
+  "regular_file_bytes": 239523100,
+  "frozen_source_count": 43,
+  "frozen_sources_before_after_equal": true,
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch05/All.lean": "903cf58f8fd29c1587a3d6a11ae13c538c450e0e0f938156c7db3e5792f7296c",
+    "CriticalEmbedding/NewBatch05/Checks.lean": "dcc78d4c07f1f9b4812b23fc69d2f9dd6e0f9ce019dab038eaa9357c56549482",
+    "CriticalEmbedding/NewBatch05/UnitSubdivision.lean": "7f431af5bb8a32e3ca032164a40e7952c8f5aa98204a4832c1a46a00565689c2",
+    "CriticalEmbedding/NewBatch05/FiniteTransport.lean": "062dfc99e18c4ba1319c6df56a771a38176b158d469fb3fed24cbc02c1a7986a",
+    "CriticalEmbedding/NewBatch05/BundleTransport.lean": "9091110c10334e3b9db1e7fe31be0a40c04953b1f4aac8360c373265ccd677e7",
+    "CriticalEmbedding/NewBatch05/TwoStepBridge.lean": "c19bba3df7e735e171bc724a7ab9d3c9f3c636b9b204a4a20000301c881dde69",
+    "CriticalEmbedding/NewBatch05/PullbackInterval.lean": "e21e9499cbf3a0daf3dd1491b886b35a1bc0be4c6df484361415d7b51fe19e47",
+    "CriticalEmbedding/NewBatch05/TwoLineElection.lean": "d6bce400939fe969d4bdeeac34377c473a398fac9f56c474184e1e74de3b2db5",
+    "CriticalEmbedding/NewBatch05/HemisphereApproximation.lean": "fbeac72ed25c18a679675770ec69409d9db8b68728aa603caa58754553685001",
+    "CriticalEmbedding/NewBatch05/PullbackTransport.lean": "26c12adff0104679ede57d6f4a9f93f7d4c87334beba78886a297d678e0649de",
+    "CriticalEmbedding/NewBatch05/RelativePullbackTransport.lean": "3d54cd319ae782063f1b97bdd8c232b968198cd57d3371660d324c0474956f4e",
+    "CriticalEmbedding/NewBatch05/ContinuousUnitTransport.lean": "9243a2000647c85d5c6e2cafb1bab0bc244e0727b33c016a74856241774ac105",
+    "CriticalEmbedding/NewBatch05/DimensionPulseTransport.lean": "e0cc4df49eac162216a85d985e5cd0a4daaff97d40a59b1e0e5c8fe0f98fe47e",
+    "CriticalEmbedding/NewBatch05/PositivePairingSelection.lean": "d4963f1d7788e6e5683c8d2edf7dcd2bad236a12063bb4a3fc6107ef56682f43",
+    "CriticalEmbedding/NewBatch05/SmoothBundleIsomorphism.lean": "050e082339c067012a9744a68398d52d8a7928a839be253f07b202b69d4d827a",
+    "CriticalEmbedding/NewBatch05/AllNext.lean": "9e62084ae03d487b7024e70a70aadf40e63ea9d15b1dc53de87f4b5bfd775c13",
+    "CriticalEmbedding/NewBatch05/ChecksNext.lean": "1da64a5afb55b2ad7da7d7f75e5e2d0a4d3a3b18fa076fc56a7706e24fdd9020",
+    "CriticalEmbedding/NewBatch05/NamedLineCancellation.lean": "581c1edea66f1213814745d15588c5dcd05d2ced7fbd34a63875fe30a26eb29f",
+    "CriticalEmbedding/NewBatch05/ElectedLineCancellation.lean": "6b4b84ffddee752c72bcb22b3c65cc57ffd3b2ee251bcbdbd4927fa9d185c63d",
+    "CriticalEmbedding/NewBatch05/RieszRowSplitting.lean": "0e28e558afa67efea86eba130e4d0db1b5015ddcfa00ecfab82d8debbc8a73b0",
+    "CriticalEmbedding/NewBatch05/HeldRowPrefixes.lean": "38d57fd9737b1c50ea96cdee7a2b7c727c89c3aa0defa942b58f2a8dad8a1394",
+    "CriticalEmbedding/NewBatch05/ChecksCancellation.lean": "9ec714dddb16ee403da78cb2323edb17f30909828aa7f52c375b1f830218b556",
+    "CriticalEmbedding/NewBatch05/AllCancellation.lean": "d4b496a3d374718bc95796aa38fa380f36bd40bd414eeee1b3fe32c6e2942519",
+    "CriticalEmbedding/NewBatch05/KernelRiemannianStructure.lean": "3408be4d7e1ffe52e9e15429f7ea30e6a09a69c8e6848448b30393e30dbfa4eb",
+    "CriticalEmbedding/NewBatch05/PullbackKernelAtlas.lean": "1d2bbded657696edc23f8015b4efb417f670d9c6b7a42c1930a2d3d701085321",
+    "CriticalEmbedding/NewBatch05/HeldPrefixAtlas.lean": "4019a743de97b84554b2206b51c81389f7731b812953b881e530cc00af5b3bfa",
+    "CriticalEmbedding/NewBatch05/PullbackStableEquivalence.lean": "fe8714982b94c6da62270d6b95df017f501df96a2f90acc6bc19e6aa3f01a461",
+    "CriticalEmbedding/NewBatch05/FiniteLineCancellation.lean": "a37f38a9f541d14a3f0df3c8c93cf3986298b6ab560d1e797e6fb9c26c054100",
+    "CriticalEmbedding/NewBatch05/HeldPrefixStableSplitting.lean": "bd40618bb70f131ee7836624ff9ea8dff2d4a1a2a37258e59536e6e0ec1813e3",
+    "CriticalEmbedding/NewBatch05/ChecksKernelChain.lean": "60f565e67de64553eae68f76fc5d71de3334ed760865b5896b02e4f937eb630f",
+    "CriticalEmbedding/NewBatch05/AllKernelChain.lean": "d0d80086b6162e4847da843e6b35de49e606e74450ddec4bab3e51cc56e648b4",
+    "CriticalEmbedding/NewBatch05/HeldKernelComparison.lean": "2c6a6032e862ddaf21a9dcc6453f69f3453e3408788079fe413c348e174eb0f2",
+    "CriticalEmbedding/NewBatch05/MaterialRowPullback.lean": "75f8fb2789e9e0d40a15faa2a55feddc39dde78d3003a45b3ffbea093659be9d",
+    "CriticalEmbedding/NewBatch05/MetricBundleSmoothing.lean": "6e01871aacfdd400503322091a989ae96bd77a0fe126879267a66b0b93f57855",
+    "CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.lean": "299cbd6c0637118154269858627ea7248ddb2ec8e28d98e6d8a2928f8c04609b",
+    "CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean": "190d552ea2b844dc9f08432a67d4b8acd6f47111ac03b3d6b5929cef5c12935a",
+    "CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean": "c2c929ef1f823561006d2b6e7af8fa73e5753af3916c12eab390a5b6593ac8b6",
+    "CriticalEmbedding/NewBatch05/AllFullKernelComparison.lean": "7da671f595f430e54212d5b4e9622c1f44b6a74fb8550d74e05b4a9767715910",
+    "CriticalEmbedding/NewBatch05/IteratedMaterialKernelPullback.lean": "5ab31824971661c13d0efbe64c86ff26d957e60a7097e3336d0ad683d0e86364",
+    "CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean": "6a93cc3acdea687e4a643a2453c3a5c0df5e68f4459801486e13063f593dc460",
+    "CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean": "062aaba023d67487a757bbe8711e82b8eb374e4f6537c64a2cff6c9471cbc488",
+    "CriticalEmbedding/NewBatch05/OriginalMaterialKernelComparison.lean": "5525b0b4e56625adbc1767d3855777edd27eee1e105aa906eb11f98c0eeaada5",
+    "CriticalEmbedding/NewBatch05/HomEvaluation.lean": "7ccccc7c9c1d126947a71a937d305e6e2a67317789ab83a7e5e334bee39768bf"
+  },
+  "build_files": {
+    "lib/lean/CriticalEmbedding.ilean": {
+      "kind": "file",
+      "bytes": 146,
+      "sha256": "9ae3ff23a712d71af45389d525ecef2f3fa8b6babdd33967ec4358f474a9493a"
+    },
+    "lib/lean/CriticalEmbedding.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "c66d1343c5bec6c74106f63a7a88a7fda4ec93f478ec32fc8fe229b99d15bcc1"
+    },
+    "lib/lean/CriticalEmbedding.olean": {
+      "kind": "file",
+      "bytes": 1408,
+      "sha256": "09a0b485eb06c59ba65413980f62011cde321ccf85e06faf3240a4c245d3ace2"
+    },
+    "lib/lean/CriticalEmbedding.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "0a80d30cf2efe25ad798bd56f640a04eeaea45db0e057740c7277fdc5d6d790c"
+    },
+    "lib/lean/CriticalEmbedding.trace": {
+      "kind": "file",
+      "bytes": 2609,
+      "sha256": "cc044e4284b6e6cf8a39943b3da90dc09034432c415b902b023e4c8385ee5488"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Target.ilean": {
+      "kind": "file",
+      "bytes": 5835,
+      "sha256": "ba6849c9eda4a3ddb7cc743a9796427e0435da6622c6541709fc1bf2f67b8aa1"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Target.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "e6824652ae4c41f3115b0bbd5e1a18b3a4512183ba15186b93e085851ca63046"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Target.olean": {
+      "kind": "file",
+      "bytes": 100256,
+      "sha256": "4acdb1988d109d31f173f5840d936b21c50dd623c81ae47022c38f7b36cd9dee"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Target.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "9b986070477c8eea1a3e2142da0f23855cfe4b2f6c2035df2d09ef2d1dfdd38e"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Target.trace": {
+      "kind": "file",
+      "bytes": 3177,
+      "sha256": "df7d78ed2fd6a8a381281fd44f78410fefa8539035f6223774f4dad14fccc8a9"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleHomOperations.ilean": {
+      "kind": "file",
+      "bytes": 16403,
+      "sha256": "4d28bd579445662080ff82f806aae9750759f362b73f2b153fb4e8e190d6faae"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleHomOperations.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "b9898b80245e7dbcbc9a30324cb7d7d29927b8507c3ca4369044c18b3c9cd5b8"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleHomOperations.olean": {
+      "kind": "file",
+      "bytes": 367688,
+      "sha256": "e1bad00254f43006752bf03ea6c432a70b1316e8f6b2682c2dbaeff4b52c847c"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleHomOperations.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "cceb58d4b7ee81ec6b02f41dbb6c58573143a9ba615c3a5349209685a6c0637a"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleHomOperations.trace": {
+      "kind": "file",
+      "bytes": 3553,
+      "sha256": "fa458769610c564bf01d60038723387bb6733f3c05a4aa8bc5691ca539bbe089"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleKernel.ilean": {
+      "kind": "file",
+      "bytes": 55909,
+      "sha256": "0cb51c01ecae6dc1f7b581d39ce8e0aac607f89407cd06ae77b512f9e90df9c3"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleKernel.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "65660f46652c0c29a2d2f130c3a6a598c635632645489a343f1447300bde3908"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleKernel.olean": {
+      "kind": "file",
+      "bytes": 2842984,
+      "sha256": "f2aa5f9980d2792f2aa6871d04a56845f4af6eb2c402d66f4647e6fec136ff26"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleKernel.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "bdb2e0035ecd8d0413032be0a179c65bc989b7c6c8bf5fdaec1f8e3e5bdd996f"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleKernel.trace": {
+      "kind": "file",
+      "bytes": 8362,
+      "sha256": "761a34543948653e942d995aec168420430a73387439277f7d84d3553ba66614"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.ilean": {
+      "kind": "file",
+      "bytes": 13797,
+      "sha256": "72a070ef88b9c9cb482e7d660394de4bfbc66b09beeda99dfca85278d99005b8"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "9f975a6d5eea121c151b4317dfbbc2ebd668cf4d79079ec8eb6cfd7e31d02a65"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.olean": {
+      "kind": "file",
+      "bytes": 219496,
+      "sha256": "fd29659678b6f2a1045d2a80b9cefe0f65465638007717eacdffd636b910ed53"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "44576034e7cf8b7070b92591a00a3303eb6c6d39f815ba088ccd9a18c314fe6e"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.trace": {
+      "kind": "file",
+      "bytes": 3584,
+      "sha256": "64973e86211ffabe2bbbcd092e46c4d064f4755bc4043fb65a8ead43423600d1"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.ilean": {
+      "kind": "file",
+      "bytes": 65712,
+      "sha256": "ff7c762b323f6db702b5b1fa8eaf6a4b7af77e16f271239881e55cbf1f6fd3ec"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "67d2c116d432a3e26e2199e7bfd951b8414d2d05d03cfc895559ced5919e4b8d"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.olean": {
+      "kind": "file",
+      "bytes": 1481576,
+      "sha256": "4bc983c4274129cc6099e65b1005994bccb16b5ad1cb31bd8f829ad5a17ba34b"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "403d3ade55963133114abf4c968938b44b3ca4167eb625e1d3ff043aef72ebd0"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.trace": {
+      "kind": "file",
+      "bytes": 9160,
+      "sha256": "7cd4e7395e1f5ce08d7ef2320e68e10cc87701a6d46f7959defaae1ee44cf7fd"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleSmooth.ilean": {
+      "kind": "file",
+      "bytes": 10516,
+      "sha256": "e332a58b73697b60537a3894af48f04046e37628ef91c0790481b2b8e39e14e1"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleSmooth.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "eb65adbc0572c684c1b147b3b11c18cec736f467f2e00c64bb136149d5616073"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleSmooth.olean": {
+      "kind": "file",
+      "bytes": 254264,
+      "sha256": "9ed69de3ab86b120af5560fb6d3265f49727e2058d2e80bade9b185b93588172"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleSmooth.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "69523e5faeb0e74d5b89c64a9df82e645e974e33a05da57e25a070184cc4bc9c"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/BundleSmooth.trace": {
+      "kind": "file",
+      "bytes": 4414,
+      "sha256": "339c530822a71e90e49177336c808df515f5ce82e6a79a6c3488af21a28ae470"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/JointRowBundle.ilean": {
+      "kind": "file",
+      "bytes": 25421,
+      "sha256": "b4b322d2b1a51d6420c55798e6a8078c00acc4323a7d99103f3ef06955a1ab05"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/JointRowBundle.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "75964829e43d6d3f6d10b6230c217b006dd5b65a9d2a5d72fdb62335a87dc6d2"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/JointRowBundle.olean": {
+      "kind": "file",
+      "bytes": 1392080,
+      "sha256": "e045830b223241f90ed0947831bd475f8f7dd27472d45175b41c904604a05021"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/JointRowBundle.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "2920995121a2c5c03f467cf70ed73aefb1e4081846165713d85c8604fc000c41"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/JointRowBundle.trace": {
+      "kind": "file",
+      "bytes": 7232,
+      "sha256": "a862ca153139926859105163bb44e78ca52403bc4fa29ce108b3664734698ce1"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelAtlas.ilean": {
+      "kind": "file",
+      "bytes": 34066,
+      "sha256": "5accf536e26354fa396bc00629f8812fffb25643588d9e7045773b8d9db92d08"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelAtlas.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "41e232a6ec416b2323bd805f2176ac13e1073d408067d79452b03a963de7c8d7"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelAtlas.olean": {
+      "kind": "file",
+      "bytes": 1304856,
+      "sha256": "07a6ec83024e6e867a5c3b4f8f5a78be3d1c609282142a2d46d80557a4ddaf41"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelAtlas.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "90eef4b9953341069154865fe6e902e3425d9301f15f354e9821d83e6a54306c"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelAtlas.trace": {
+      "kind": "file",
+      "bytes": 5608,
+      "sha256": "b0bffe25d8c7fe2f6728c6a6bb258e9410b59ca675a94e291d7e3cda1cf162db"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelBundle.ilean": {
+      "kind": "file",
+      "bytes": 27415,
+      "sha256": "da3dede51706ee27f5420371a217fc7e2bdeb509efcc87ef14707f34c64158b0"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelBundle.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "1fb67378b9d4e2ca893f0d7c140ed2b8fc3e78a071025a5daaf1c244e085b9dd"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelBundle.olean": {
+      "kind": "file",
+      "bytes": 934328,
+      "sha256": "e70f2073a2eeebf559e4cf5a3da61fd6331355bf4d7930328aa8708bfb52a860"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelBundle.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "6fba2869495be735d690d84d2e1a3c6cbef4ec717c52ed35833569a5a8829abe"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelBundle.trace": {
+      "kind": "file",
+      "bytes": 2868,
+      "sha256": "fd71ca47289ab648ce1960f5961fc3519c79ff1b7f9a0f58cefe043d3cca08f9"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelMetric.ilean": {
+      "kind": "file",
+      "bytes": 16612,
+      "sha256": "1d62c27cdd5324119815ededc4f0d7f719e8119126af0455ff5f53e4abce7dc5"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelMetric.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "0e1dcb5a76a0a765eba8dd0d34b433117c10c10937d46d612d6026a5756fb478"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelMetric.olean": {
+      "kind": "file",
+      "bytes": 1120640,
+      "sha256": "cc15505895f96a8f419413fa6cd1569cbc3ef6dea792f3050ac09f0f7b80786e"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelMetric.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "f7da31f229a99b89e6d782711e987239980cef73b51a83de1223723fe3828578"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelMetric.trace": {
+      "kind": "file",
+      "bytes": 3669,
+      "sha256": "76db0e08ed9028340c48563ea0ab66f508526f836f3da7541a85f3c84219c311"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelSubbundle.ilean": {
+      "kind": "file",
+      "bytes": 19041,
+      "sha256": "dc848b7ba3526c3042cb75d612734bc718f300a64edea939307be4d3391bef5d"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelSubbundle.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "0388bf38bbe369409fa91f86559e8cc1426b7b2adfef983e36deca5dafdf611a"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelSubbundle.olean": {
+      "kind": "file",
+      "bytes": 687288,
+      "sha256": "af126832afc3f0a8bafa5b366c58cea70791736d1d93144bc3d121b37a1f0891"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelSubbundle.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "7927bb0bcf89082e25fb9290570ead3f14a584a7f28c8f6af8a37954ba51e583"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/KernelSubbundle.trace": {
+      "kind": "file",
+      "bytes": 8343,
+      "sha256": "45d35b891f4057cd4db2d73f8261f3f94d57228b524060934740d887b40bc0cf"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/MetricProjection.ilean": {
+      "kind": "file",
+      "bytes": 44055,
+      "sha256": "11979db948ce34c600c10b4a572b236a843d04572c68a0dac191a4a81fc148aa"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/MetricProjection.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "2799ba2a426933efb58da81f895e37e6a798566e1fdef77fbde2f467861753e7"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/MetricProjection.olean": {
+      "kind": "file",
+      "bytes": 655000,
+      "sha256": "f44bd1f9789cdde4b47a16ddb8bc6f7f604647146592cdef8c5ec562a5440410"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/MetricProjection.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "64e769c1ae930c324dc5ed7d664875cfd19aadc71cd8baacc41e065fd4186e12"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/MetricProjection.trace": {
+      "kind": "file",
+      "bytes": 4851,
+      "sha256": "cfe6d36e36ed43cea6c6df43c0ad783e39883faa90213beff4ddd782501fc845"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ModelTransport.ilean": {
+      "kind": "file",
+      "bytes": 62662,
+      "sha256": "db7113e28c735e6999fcfef4e66382057e1b18a33278208d45cc8d669d834b0c"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ModelTransport.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "5aadc30b668a34b9521988c4e4fa1a027796cd3e19a203cb99347817b10fcbc3"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ModelTransport.olean": {
+      "kind": "file",
+      "bytes": 1288624,
+      "sha256": "7eab4737e26c133d16b6dad4cb1bd92ba3c459a6d9b46ae4eb9fc218a679f5e5"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ModelTransport.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "ee9e75c41ac428717d3353f92a55ba01b135d0fe09749d95d7e70cf6214ee3a1"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ModelTransport.trace": {
+      "kind": "file",
+      "bytes": 21001,
+      "sha256": "a864bc906c9810ad5bf7971b2624a5761d0400d6b046645797f6f907a475f851"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernel.ilean": {
+      "kind": "file",
+      "bytes": 49658,
+      "sha256": "a4fe2ad4c63b8599244d629446883bee4b98cf71b629e8e567448f535917a20e"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernel.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "195af3c89f3449c560a6e4b9c75cd16048a4fcb41b10ddb0d3b9a1391a0a2a1a"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernel.olean": {
+      "kind": "file",
+      "bytes": 2488248,
+      "sha256": "1208d8c5879e96a6fe53d7a88865945a517006ea8ecf3eee9b84ef13a9e08a96"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernel.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "82b9e23f9b3f405a8eda5555f4d58e644fa4e1aa5c86a3beee29cd40681233a3"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernel.trace": {
+      "kind": "file",
+      "bytes": 14536,
+      "sha256": "d3cea4da59c5298b74e96893e8d02774c4bd8f659eedb8d464b8a612a74b1d6f"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernelComparison.ilean": {
+      "kind": "file",
+      "bytes": 29674,
+      "sha256": "555718d17983d7c6f23e4412fcab2188f76bf1958a0493aa097bf1965213dfc2"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernelComparison.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "e7ec7cd9f27d7bc767d796470ff6b7cd737e2365fab45474d38694005eb36f46"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernelComparison.olean": {
+      "kind": "file",
+      "bytes": 2657624,
+      "sha256": "4ef94da35376e0d40b7c1299484aeb1075192b617b7f9d3ae726dee72caded7e"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernelComparison.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "b3a1ac320418616e35dd352d09b91eb1dd67635ce378ee2ed3849962885ca226"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernelComparison.trace": {
+      "kind": "file",
+      "bytes": 9753,
+      "sha256": "b9de6e5ccbb6b871d0f388e184ce45a5e698823bf3277c2887992a20d389d05e"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernelMetric.ilean": {
+      "kind": "file",
+      "bytes": 21308,
+      "sha256": "526c354d8c8129cbfe4c766ddd83dfa8101332fabd3fadd7334be418752ef0f4"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernelMetric.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "ac27b7240620398e95e1ed559e8b21f86e35ae5c65d2fd35bf82d15799810957"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernelMetric.olean": {
+      "kind": "file",
+      "bytes": 1468608,
+      "sha256": "313a3d2c2d09d3b8f686684282798958164dc7a849c371e17a91525af2238b6b"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernelMetric.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "5f66ecca9a8b0e381d2a5113029d32e6b1341e0b4315732aeba7ea96cd6e624b"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/NestedKernelMetric.trace": {
+      "kind": "file",
+      "bytes": 3124,
+      "sha256": "77f6e4a074fa317040244afe18db93df5f814c44215c552055cb0eb6f2935c3e"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.ilean": {
+      "kind": "file",
+      "bytes": 29220,
+      "sha256": "be3c9a8f5a1309f6070fe41c7d2813fda2b470b1958044fe225e9a465b201551"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "ee54fb28b7795f2dc7f596ffa7af710842df5c9fc204123253b555b08d6f6cbe"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.olean": {
+      "kind": "file",
+      "bytes": 566752,
+      "sha256": "4cc7685476c45b748a1cff103018a652beb5d0d6d4409d2fe166e499c16085f8"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "d623828cefea2f73b011dccf2ba85f8cd55d2f1c888b0851fa8d9d8694ba148a"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.trace": {
+      "kind": "file",
+      "bytes": 4233,
+      "sha256": "f0328cf9ff99e1b80c8d012495bbf1e7f585247badb7c4541d1b9edd02d69505"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.ilean": {
+      "kind": "file",
+      "bytes": 10179,
+      "sha256": "fa8e1570557ad8ece233c5cd68c54e5effc92914bafa082d6863cffb61105b34"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "4a624160126af6058a709682fd3a8731d62af7a6bc3607a42a6e9eaa2deb941f"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.olean": {
+      "kind": "file",
+      "bytes": 251640,
+      "sha256": "71856c20c6db20dbd4b56f91963faa7353a54f4a5626e42a1e2cc7379c46ed97"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "a259e54725274447b52c4b02f498e5398a5d6ee800b3bdad7138bf79d5f22797"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.trace": {
+      "kind": "file",
+      "bytes": 3138,
+      "sha256": "e3effb742a62a9c5e17be914a1d69fbea12e32fe92f8f40c3680b9e43c5e874e"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/PullbackMetric.ilean": {
+      "kind": "file",
+      "bytes": 14967,
+      "sha256": "bccf94700c12df73c092ed6b762210909715a7f15df5efcf17cccca3c1d2867a"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/PullbackMetric.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "04c972d085589b6d3450173023ff28d16565c90135e064ec1036c2d530199fe8"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/PullbackMetric.olean": {
+      "kind": "file",
+      "bytes": 580208,
+      "sha256": "9bf3ca01b95c6815e583c47d01bba3a23c026b0d2869d4f7d96a7510cab5d77b"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/PullbackMetric.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "162694f1a180be30f7937316e35590df00bf83018e98b9a49adcdcdb723ed10f"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/PullbackMetric.trace": {
+      "kind": "file",
+      "bytes": 3090,
+      "sha256": "607e0dcb0ae657d2a000572a47a3d8b503bf577c08b3af0597432deffba1252a"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/RecoordMetric.ilean": {
+      "kind": "file",
+      "bytes": 12597,
+      "sha256": "8281c215e9be69bd4e996e50d017681f8025c864df842d3647fa21829e157812"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/RecoordMetric.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "b368b7dec3f34ac8eb53b4325d029d43e97fe9ee43468693217a1b4b11745db8"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/RecoordMetric.olean": {
+      "kind": "file",
+      "bytes": 404176,
+      "sha256": "6b94d7f29ca6bb1f298f61c7b5f752a48e90a8e2cd411d4d32e086c548ca24a6"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/RecoordMetric.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "168bd7ed827d23e0ac3378c91d0e6470b74314f5acb22a4c188aa404e6493647"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/RecoordMetric.trace": {
+      "kind": "file",
+      "bytes": 3091,
+      "sha256": "4e947c17721f61b8309414576fde3ce4e54e5a42aa80f04f396e271539ecf768"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/StressBundleCore.ilean": {
+      "kind": "file",
+      "bytes": 18729,
+      "sha256": "6a1b61829313028a5cea15c0a242c3673e8184d452e5fcacf6fb4d9dc9b6101c"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/StressBundleCore.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "bf0669d2f1a3df91ec82f8f940f069eddaf458311970aa2ce9a9aba62adf0f79"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/StressBundleCore.olean": {
+      "kind": "file",
+      "bytes": 184912,
+      "sha256": "f02fd32ba537a86505f937c09a93277a6991a86b030a5ffcb6d3312a76b91e1e"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/StressBundleCore.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "60d20176b0efdfdb5fe166a4497d3d16fec0c14a55814d6cd78dcae02d3ec743"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/StressBundleCore.trace": {
+      "kind": "file",
+      "bytes": 3760,
+      "sha256": "8f431ba5b8c1ac0a30af99f2083abe9afdab16dc492ecdf50c3e4c5308c73205"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/StressMetric.ilean": {
+      "kind": "file",
+      "bytes": 64312,
+      "sha256": "2d62220a41e602e464875e89a0b77350bdfad9353cc80067164b229eeb8d173f"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/StressMetric.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "8b8dd7a87ca200b7e649a318108e7eda07fba35a453f8210e511a529f201f514"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/StressMetric.olean": {
+      "kind": "file",
+      "bytes": 1174560,
+      "sha256": "474c4797a9e6b9d3ce066a0e8693e16ea257ec5024570d74ea5454ad49297189"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/StressMetric.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "87c4dba0b632502fe38aea53f6130ff320b9291c94f2f02dd5a23447ebd2eaea"
+    },
+    "lib/lean/CriticalEmbedding/Foundations/Phase1/StressMetric.trace": {
+      "kind": "file",
+      "bytes": 3938,
+      "sha256": "d35375d15520ddc81893f5afe4d10e1c3fdee908810dcfecb53ecbd209e569b0"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulsePrimitive.ilean": {
+      "kind": "file",
+      "bytes": 33185,
+      "sha256": "49fa88574de82321f47372172e6adb7d6b20cd71cd3fccc2972d0322007b2549"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulsePrimitive.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "7957b2ac9089a710e00e6b5b4826748cea314c92cd60818fd77619a4b87a972f"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulsePrimitive.olean": {
+      "kind": "file",
+      "bytes": 253416,
+      "sha256": "c884b151ac7b599396141917d789d4861518ec823aaed1cbc3850f1ccc788c5f"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulsePrimitive.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "4409464c79401ddf7000ba0f6cf070fe23086c51540e8fa1a77be9b375690e22"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulsePrimitive.trace": {
+      "kind": "file",
+      "bytes": 4716,
+      "sha256": "3c56e0fb8d6096d0e3817850a9c71097de8fbf88a9e06176651af64b6de0b3ba"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseRotation.ilean": {
+      "kind": "file",
+      "bytes": 31019,
+      "sha256": "da3904dbe520e8a91e2381d2d5776feef5d167f6ea1d56be19c0752c10f7d930"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseRotation.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "80812ace5b4c7c3ae5365311dca991d51643042c9d77db8264277c1483011523"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseRotation.olean": {
+      "kind": "file",
+      "bytes": 615712,
+      "sha256": "565f7746a47185cf6ef821332f00cac7776a5d5f9f133965ad789a23c0e31b5c"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseRotation.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "e1591b9f042a8241cde66912fa3473652abfeb05f14c89dfa8c13cdd9a6a6ce8"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseRotation.trace": {
+      "kind": "file",
+      "bytes": 4861,
+      "sha256": "2f6f606fda344616cd79f2b0f9847f104045729f44be9dbf94a8e4bbfc7b4348"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindowAcceleration.ilean": {
+      "kind": "file",
+      "bytes": 35590,
+      "sha256": "f841ede5ffd00a7d50091879fa1faaa85862b325a8e7a233c6dc970ae6384685"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindowAcceleration.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "6362d0ed87bfce0beb954de72a57fdb511816d95bd3dc87e498d2ea511ff1ea4"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindowAcceleration.olean": {
+      "kind": "file",
+      "bytes": 257448,
+      "sha256": "f47e67a2cdd7cbd76dd1cba3bfc1980bf128dee4fa68fc6face4085597420422"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindowAcceleration.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "50b35a3f1f17e3c35e4621fa8ea9ff2f3fb435f2e192e0739d43840be4fd3029"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindowAcceleration.trace": {
+      "kind": "file",
+      "bytes": 4850,
+      "sha256": "6269ceda744682cbad3aaa22af1bb76e462e1d16da13f35381686ec6cfffa4f0"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindowReserve.ilean": {
+      "kind": "file",
+      "bytes": 32530,
+      "sha256": "53960376ec1a5fc655d470f8e95943e25f48ad2113809275dd553dd1ca8d5cdb"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindowReserve.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "0d2a33e9404ee49317f5eec3d4a6915865d1084a1914e1c75a424e1a757b75ed"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindowReserve.olean": {
+      "kind": "file",
+      "bytes": 509120,
+      "sha256": "77f5ea95cdb47400ca964a8e6345492fd225af292790bbd1151dba287f9960b8"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindowReserve.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "dd131d0ede69f898504e34aa3ece04a6c5455b23126050c4e5c9e19be6085837"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindowReserve.trace": {
+      "kind": "file",
+      "bytes": 3595,
+      "sha256": "fe314a3118bb5a3d55ca4493a964ec1f32e96cd3a8f3c859403f39d35f2eeda6"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindows.ilean": {
+      "kind": "file",
+      "bytes": 33174,
+      "sha256": "74ecaa063230768ae57db05e8eb03e8fcde5354e82bc6092f6f69b5bf9399f8b"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindows.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "83c44672ecf7a8215ce3d9ea9d9a0eb10fb32b285bcfae6f15f1494c436f3019"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindows.olean": {
+      "kind": "file",
+      "bytes": 636560,
+      "sha256": "5823cedbffeb0b9cb210a3e031c71ce657d0bf1e3af700b1447dfab190852465"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindows.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "c5ca1ce8f971b8934e9fc992bf26d1b772513fb9c790dbb93f09a93af6990111"
+    },
+    "lib/lean/CriticalEmbedding/Installation/PulseWindows.trace": {
+      "kind": "file",
+      "bytes": 5038,
+      "sha256": "f2c62ac2367d0e46901989cc0a0c6f299f7b33a99686d841fb649d7bb8293b27"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/All.ilean": {
+      "kind": "file",
+      "bytes": 235,
+      "sha256": "f1c9e2a91cd27a89cb27319a1650db260ac7549e7a8289a630ddf277c70844ce"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/All.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "e5ca8948b8e2e672d55f7187407bbf242bb1ec2e2a9921cf25ba12fa8f101b7b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/All.olean": {
+      "kind": "file",
+      "bytes": 2312,
+      "sha256": "6a441c265ffdea4021f2a5b42d65848f9f020fb80083d8f5918c12951fd04ba7"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/All.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "d39fdebd50d40329ade211f5c412a84100c12fbea58581c9c9e80651a0caa676"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/All.trace": {
+      "kind": "file",
+      "bytes": 2936,
+      "sha256": "95135ca6a0c9cde0711c06c2f8b83bd6f9c91eee857c37cb8ea47b9020409631"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllCancellation.ilean": {
+      "kind": "file",
+      "bytes": 325,
+      "sha256": "e946a7e1a3ef7a35abcfaa42a1446169cae3304f05002288c906d841a182ae50"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllCancellation.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "d2418c0a98c54ddcd0965b409646282698770682d2c83916540d02daab6dad74"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllCancellation.olean": {
+      "kind": "file",
+      "bytes": 2384,
+      "sha256": "66e21929b78256e2e7b2979ef3b047b1a3a46f52a8d152ce6b8a5fd524197d89"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllCancellation.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "1292efb025ebbabfe34645ef98a3369f4c004100920af631ffded3fe1ef549ca"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllCancellation.trace": {
+      "kind": "file",
+      "bytes": 3253,
+      "sha256": "c69cafc74236243f3dce00e5828a106b98795cf3da65803f8a440248c7479533"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllFullKernelComparison.ilean": {
+      "kind": "file",
+      "bytes": 556,
+      "sha256": "83947d7606d55aa6bd245996366f7d92e7fd560cd73c2d1725175c9ac2f4a88e"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllFullKernelComparison.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "2bf8ed08c9f9f6244713ea37ac6549e3213d821a8c7818655b254015c6133273"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllFullKernelComparison.olean": {
+      "kind": "file",
+      "bytes": 2024,
+      "sha256": "e08d3a2af841634885e73825d5e37b5b7ee5862af3172234905876fbd7768535"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllFullKernelComparison.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "ed23c35363fd6a5ad8aee7d22373034b9e63fed08bc1cb805b89f4e21717919b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllFullKernelComparison.trace": {
+      "kind": "file",
+      "bytes": 3977,
+      "sha256": "3a6261562be7db2c9acc5a52cbf31ab47de55ce102245639f81cedc08d197dc2"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllKernelChain.ilean": {
+      "kind": "file",
+      "bytes": 412,
+      "sha256": "a3857674c307c1c1c64a8bd65f6656418f300fe94f4f0b0dfe69a66c190f9c81"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllKernelChain.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "7a8f77e94f530f0d344da0f506144951c21d69a28b1510052b0943100413be6f"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllKernelChain.olean": {
+      "kind": "file",
+      "bytes": 1800,
+      "sha256": "64ab575cffa64f13c3d4463845584494223869f83936f6583c17e939db264d71"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllKernelChain.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "490b79fd2568e85ee67def2977c4ef38eb08694db68a231577a5fb814c32a788"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllKernelChain.trace": {
+      "kind": "file",
+      "bytes": 3496,
+      "sha256": "d442e7a62fd9ceb5f01b3bb1ef308d4798b3199641da2c3a42230f1e3929bd20"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllNext.ilean": {
+      "kind": "file",
+      "bytes": 256,
+      "sha256": "bf21fb7bbbb2e1ee080324fb60e353971ab4a3dfb7e0e6ca8ae90418b13f1f1d"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllNext.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "d250b1b55162d25f9f7518931bf179793953c73bb4fea2b2dcf83408d99c106b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllNext.olean": {
+      "kind": "file",
+      "bytes": 2352,
+      "sha256": "0bc5d5d33b432139832f4311780e5e06f25d33a032dde28ceaf2aac9bfc03a44"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllNext.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "87b3fdbdfaee1492b0018257a9b4373c0ac06077f0598e1f1b6c9a253d412687"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/AllNext.trace": {
+      "kind": "file",
+      "bytes": 2998,
+      "sha256": "fbd454f80882223cdd8397dfcfd232ce1d9cc49091a5390ee0ee387e9679fc51"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/BundleTransport.ilean": {
+      "kind": "file",
+      "bytes": 42485,
+      "sha256": "5a03e23632c593ec56322f909427d431647538bf48109b76342d4e8993192897"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/BundleTransport.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "9e7de47b239b9b93ad69cd35ce7d98d172bce2f74dc0bf92487de9327bd20743"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/BundleTransport.olean": {
+      "kind": "file",
+      "bytes": 569720,
+      "sha256": "2a37017f33366c2a1b58b6752355d3d48e316d9a051918c5e5abf41e43588271"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/BundleTransport.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "83e0a77e3017140b2f3df88be8c536cc8c3cb57c49d5f96b9afe933b97bc1d8f"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/BundleTransport.trace": {
+      "kind": "file",
+      "bytes": 3225,
+      "sha256": "48093cf1f28750d973ba74d66ecf5abbbeaaa10f157bf8c04d0ffed549d11bed"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/Checks.ilean": {
+      "kind": "file",
+      "bytes": 35128,
+      "sha256": "31d5f71788af08a9a086ed9c706900282096b640c71d3a703f5b083d3dcd882d"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/Checks.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "cca7c20ac86bf5c3dfb5b820e98765f9d62acd25be244696d13726caefa88661"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/Checks.olean": {
+      "kind": "file",
+      "bytes": 480696,
+      "sha256": "02c4f35feffaeb487bb347b8f530d2941688db9c1f277a788884e0d04f7a6612"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/Checks.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "56b54e2610675b25cbabd414e7f71b11bb05f6dbad59deef90175a89b7ede7b4"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/Checks.trace": {
+      "kind": "file",
+      "bytes": 10901,
+      "sha256": "675c1ca0fca1bbbd49c8d8591fc9e32321e7487f373226c18c5cfbe03840209d"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksCancellation.ilean": {
+      "kind": "file",
+      "bytes": 36208,
+      "sha256": "94714d749e6b47fc9339cd0c6fceed8356bd2e1726bd35d69e0fc95b4fafe185"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksCancellation.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "bd89ee7e7eb458318f7ed323a27e5da05f1cee5d8a072245338dfb3f96443f71"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksCancellation.olean": {
+      "kind": "file",
+      "bytes": 839800,
+      "sha256": "93f78fc87031c39f958a5ef1e09a3381d05786249458ff7a3d21db8b1293123f"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksCancellation.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "a7160ef64a3424f8f7b920d776651dcfbb408dc01845cb2f68a2b61af175b6ae"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksCancellation.trace": {
+      "kind": "file",
+      "bytes": 11357,
+      "sha256": "a20c678c10a97ae59d8515ced4e976227f702bb7ab25c6604c00a319d161980c"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.ilean": {
+      "kind": "file",
+      "bytes": 57832,
+      "sha256": "eddba00a1b8cfc7323ae9aebd7f6e0e3aebfbec56cf1128df80133af6cb39923"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "b15d3b4ecbcfdfc5b5e87ed816e7ba2e0b7b54a7d7d278abcfb9940663106d82"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.olean": {
+      "kind": "file",
+      "bytes": 2192784,
+      "sha256": "4ef11b051ef3b23d03c94f672425474f314af9701b882c7cafb6bd77c94ce565"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "a745f3707666fdec3cd0d6856c4947e2834bc6f4c0b0f5ae863b46b18afa3529"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.trace": {
+      "kind": "file",
+      "bytes": 8421,
+      "sha256": "0d0298fb7502cd8d7ca86d0583857b50d55cae854ec32648198ed35aa91cd43c"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksKernelChain.ilean": {
+      "kind": "file",
+      "bytes": 30160,
+      "sha256": "e1bd24e403fff66ae2872e11644629faef18e47d0146b9d419c866b2bae63375"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksKernelChain.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "eb9b5ddc42270b48296d8a394be66ffca1c72912dddd11844265171bc11acd62"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksKernelChain.olean": {
+      "kind": "file",
+      "bytes": 899832,
+      "sha256": "678b37beceb4d69b1f133b378c70ef55714605d663d0be044664956a707b0eba"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksKernelChain.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "6fd9ac14fd128a39a9fd8b51c159fb8f75eab3da1a8662af8e56335c83705b69"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksKernelChain.trace": {
+      "kind": "file",
+      "bytes": 10961,
+      "sha256": "24372272a29c0daaa53574612f2bd485c59a6f19eca010d223f26e323e697d6e"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksNext.ilean": {
+      "kind": "file",
+      "bytes": 27496,
+      "sha256": "d26a1e883c3343dc31fee902b343cd07f55bc0e3bac673a850152a4990e0e6b8"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksNext.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "915b01b5d53fb6f47e90d5b8a5f8ac3a79ebc28d827b030bdf3f084d01e6c6f9"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksNext.olean": {
+      "kind": "file",
+      "bytes": 505768,
+      "sha256": "6f7386d5c1e846abca7551beb2ef04df1ce75a32406bb61a308cba41e7cfacb6"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksNext.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "4f517ef994bf9e37cb5aff2c961ac8a14d97ee199d33989602a0c56f534f7458"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ChecksNext.trace": {
+      "kind": "file",
+      "bytes": 9544,
+      "sha256": "03795963cc8af4ed663c82513ed8715bb7dd3058f3081d29a06b6223ce285cc1"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ContinuousUnitTransport.ilean": {
+      "kind": "file",
+      "bytes": 12977,
+      "sha256": "ad449313bf668cc2b15a6bdb69f97f7478bcc7c4dbb743409484a751228e8878"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ContinuousUnitTransport.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "be0a1c293e81fcbc386247496ce5dda52e40d7cb02dd1de49a46a158e4ceb293"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ContinuousUnitTransport.olean": {
+      "kind": "file",
+      "bytes": 732976,
+      "sha256": "76dd8645b93fd98a2f78efbbe7a185780c3aa624af64d15bed04695658b4b015"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ContinuousUnitTransport.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "6eb261e3a8889cef392bfee701726ba014cfb68031ec5613cc122c2d73ed3d36"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ContinuousUnitTransport.trace": {
+      "kind": "file",
+      "bytes": 3544,
+      "sha256": "38237e3be6f1824c0131ee7ff5113df86973810c7d8332b2434cf041a62fb5c2"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/DimensionPulseTransport.ilean": {
+      "kind": "file",
+      "bytes": 14430,
+      "sha256": "f15da23d23ceee56d6f474e61d6db07fdf64ffb15f1fcdfe0a17d586c1079e2f"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/DimensionPulseTransport.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "f7cc06aa5a714456b887d73637b839aec8f9455d08055faf9c25a0dd6448671b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/DimensionPulseTransport.olean": {
+      "kind": "file",
+      "bytes": 620608,
+      "sha256": "3f713c687fb769ddd02818db93567c3c98572770aa8bd81a9f29eea2be596f31"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/DimensionPulseTransport.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "74e4f4450d9fb9aa920889253fa3080326f974e454e76213d3bd97c05cb85c16"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/DimensionPulseTransport.trace": {
+      "kind": "file",
+      "bytes": 3360,
+      "sha256": "a81611b9e19b4e157ab88f485a37d0a6e96fc932b74dcd2e9040168af273bdf2"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ElectedLineCancellation.ilean": {
+      "kind": "file",
+      "bytes": 46104,
+      "sha256": "c3cbe2d9c260899dc25256132365652797a488790907a8ace556d7e62575dc86"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ElectedLineCancellation.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "2e307888266bcbb7fe98c0d61c5a6f315c79932229e61733a3dc10b0a71e4ef0"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ElectedLineCancellation.olean": {
+      "kind": "file",
+      "bytes": 2109240,
+      "sha256": "4251a1021a7ef78dec44733e6f933e0760a2966da2d158c43eb348a4dd3fdbab"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ElectedLineCancellation.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "a3b456a845aa08832994a91eb691dab61f2c14500d4331864ec62249a596305b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/ElectedLineCancellation.trace": {
+      "kind": "file",
+      "bytes": 3342,
+      "sha256": "0ef93fc1d5609b549f625bfbe73a4caff9d453e4974bfcc6d471902436d63478"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/FiniteLineCancellation.ilean": {
+      "kind": "file",
+      "bytes": 32144,
+      "sha256": "0e816e6b785102f350e64eb8d80314b0f35b6e6ee287768ce31ee7ecf6eafb80"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/FiniteLineCancellation.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "eab64864a898b8c02e95de6fc54530f4b7d2039789b1904e5869995ba49e3c5a"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/FiniteLineCancellation.olean": {
+      "kind": "file",
+      "bytes": 565288,
+      "sha256": "c05d080152e9ad102268d27b21e98de049729bcb68dbe1254cada47a0a057f9b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/FiniteLineCancellation.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "5f0d120bebf0de5b6fff6306926717c7b72a14f61f5cb2313cbec5901ec93af7"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/FiniteLineCancellation.trace": {
+      "kind": "file",
+      "bytes": 3341,
+      "sha256": "0a16b2e154712b5de94bec01eee8dc5673532dcfd0dbdbd14d23b95a969f69b2"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/FiniteTransport.ilean": {
+      "kind": "file",
+      "bytes": 26172,
+      "sha256": "d0bbe9ff3caee3a616911458f5c77f2e2cb5bd4ecfdf50ab2971ac2e3f95e27d"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/FiniteTransport.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "7c4c2f1835d19a5fbf4e6cd44d687aa460efcf440d17d9cb03deadcdebe3ba1d"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/FiniteTransport.olean": {
+      "kind": "file",
+      "bytes": 295536,
+      "sha256": "b1b108bfb2bc553d6b1ab1b6c5ba564ebb1223abd41d54c580b2fe0b960a2f46"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/FiniteTransport.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "aaaaa11caf390b1a9e6d15efb490d39cf586594f2a15ab55f8d51fc1a743af66"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/FiniteTransport.trace": {
+      "kind": "file",
+      "bytes": 2817,
+      "sha256": "e74b3c1451035d22ae146bd66ccf1c9a592ff8906fa459d842180882add13f85"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.olean": {
+      "kind": "file",
+      "bytes": 5232152,
+      "sha256": "c48d07fe1f345cbb05e0247f7c264c914a4525eddbc1b9aaeb4f932467028a8b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldKernelComparison.ilean": {
+      "kind": "file",
+      "bytes": 98905,
+      "sha256": "fcbba52f5f981ea5521f1c2d0a31c342c4fb5d6028070c9be71f6d13d9a6f496"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldKernelComparison.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "210556fc654ef749b727d45a07747176b0fc9f3f015b37ac2b6e4e5dae7bd76c"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldKernelComparison.olean": {
+      "kind": "file",
+      "bytes": 2759304,
+      "sha256": "2a17e20fa8a4e83d522dd7c9c43524a0468288856b3755f27651507e4587cc2f"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldKernelComparison.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "e7c5acb4504f5f237f111fec4f6fd05f247c85b4353180176015b5b30c2ec96a"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldKernelComparison.trace": {
+      "kind": "file",
+      "bytes": 3955,
+      "sha256": "9f51ae1c6280288b27e67b5c460b327375dd19f6a1181845768efdfca8fab8f1"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldPrefixAtlas.ilean": {
+      "kind": "file",
+      "bytes": 67875,
+      "sha256": "ede6453db7b51bc4e5d4f4052e4bb06f42e8dd40ef8656fcbe816b4436909429"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldPrefixAtlas.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "f8ab2723ff77fdcedbb27b5c0219b10fe1bb74891b9228fbdf2a84a23d62daa4"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldPrefixAtlas.olean": {
+      "kind": "file",
+      "bytes": 4361120,
+      "sha256": "c3b1de0ccea83f7240e951476c96018c43a82c4f0a4022bfc93583fcdbb54419"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldPrefixAtlas.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "f944b8657dc347180b1308164837c5c575763436614705a8d976aed49f9b90b7"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldPrefixAtlas.trace": {
+      "kind": "file",
+      "bytes": 5501,
+      "sha256": "20f9a2a03aabf99a7309c8a1fe5ffd7091061007126b870559a14b2b6ccd00c1"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldPrefixStableSplitting.ilean": {
+      "kind": "file",
+      "bytes": 50133,
+      "sha256": "17064ac26981790106be920d4d6e5327bceddbf70ac934673d2f772bc5eb91ae"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldPrefixStableSplitting.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "d9207273a381c62b1080163f9f825132f6333eb4b2c35b3a0ce55f243ed8ea4e"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldPrefixStableSplitting.olean": {
+      "kind": "file",
+      "bytes": 2800840,
+      "sha256": "b18e97d4b77f68c128336bfc71d042af15378ebe22d08fdcd79bb84fecdc2012"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldPrefixStableSplitting.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "35f52c260b6bb4b581771534d9829587c394b7ebd1c8bbbe1966cc8d4e751b22"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldPrefixStableSplitting.trace": {
+      "kind": "file",
+      "bytes": 3329,
+      "sha256": "34e252840618aae5e8b1a500eb48165ae475ff3f8700bb2a89a001275c37d93f"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldRowPrefixes.ilean": {
+      "kind": "file",
+      "bytes": 34878,
+      "sha256": "1af5789dc582f9556cf53e14e8e39401cfb7d788e862f08a9a9b12804826f9cd"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldRowPrefixes.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "c2595c4f7c51e858c50f56a535755ffe3403f2ea9cb5f2a9cb33a5d2ce40c442"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldRowPrefixes.olean": {
+      "kind": "file",
+      "bytes": 503160,
+      "sha256": "13a9f026bbdb4cdf5ec096c4dce623460a6bacb55a8c5e56cf25604d018704b1"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldRowPrefixes.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "03f57a5ed5349bbdcc70ecdd59b591e8512cc3c588f3e0818e347466264dd501"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HeldRowPrefixes.trace": {
+      "kind": "file",
+      "bytes": 8078,
+      "sha256": "fef4dcaa92e8f228d9c7fb855c6bf23245badbef03c4f635c056ec0917f9b010"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HemisphereApproximation.ilean": {
+      "kind": "file",
+      "bytes": 17353,
+      "sha256": "6663194e42952f3d78df5eac77ae1f355f02fad28ddde75fba2f38ec7ccf1361"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HemisphereApproximation.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "d5b8fb4e58807556c1e8e46104dc85409cbd00f1c6a90ed554107711de616552"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HemisphereApproximation.olean": {
+      "kind": "file",
+      "bytes": 337912,
+      "sha256": "f429fc518ddddd7191aee7d23763e7fe69569eeb922d8ad729c9a24e6641bddb"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HemisphereApproximation.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "c2d45973b9d8a2319734804231cc3d8c5b52bf8697d579ba905820886c6d2923"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HemisphereApproximation.trace": {
+      "kind": "file",
+      "bytes": 4577,
+      "sha256": "65df7a3a2a7cecd868b1200aeef61cfe863dac094f8e401bbb5f4bb24bbabe9f"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/HomEvaluation.olean": {
+      "kind": "file",
+      "bytes": 213752,
+      "sha256": "fe6a1a490a18d7ddc4b120503f16062c25112c6860d3535a93205ed372812578"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/IteratedMaterialKernelPullback.olean": {
+      "kind": "file",
+      "bytes": 2297296,
+      "sha256": "146aedab290a5d9ae844159c4c53402d9bbc49b9a8ab7f4c41653c7efaba8b78"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/KernelRiemannianStructure.ilean": {
+      "kind": "file",
+      "bytes": 14712,
+      "sha256": "641b9e041cd1036b19d6af59395564a1673d54be3a820c948d2968790ef55d14"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/KernelRiemannianStructure.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "ed5f51ef03d2520cb1675f9c2c807113db343713aab303b17e373d6f7f20218f"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/KernelRiemannianStructure.olean": {
+      "kind": "file",
+      "bytes": 971504,
+      "sha256": "23f81ae375019676e36a70e7697ae7824d3ef0ea26b1131b7be8fbc3a84114c1"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/KernelRiemannianStructure.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "2327633914597b04a9e2dfeed99aec22e41c6fc6514d195fcf35a08dc85a0503"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/KernelRiemannianStructure.trace": {
+      "kind": "file",
+      "bytes": 3595,
+      "sha256": "dfd4bb29f28e0963bc7c634bc11870ca71d91882839282e92026689613f20daf"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MaterialKernelPullback.ilean": {
+      "kind": "file",
+      "bytes": 42674,
+      "sha256": "1c48d03a517be1aea5371a8f31bda6adabde01048f116468e672d822ca988ea7"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MaterialKernelPullback.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "ffe8a11e68fe3240f507fccd5fd45762cd5246f899162d7598bf415dfdcfc313"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MaterialKernelPullback.olean": {
+      "kind": "file",
+      "bytes": 2453776,
+      "sha256": "e55c83806750b00255ded69ea7f944f2715db3874bb0b8317232205485088e98"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MaterialKernelPullback.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "4b4bd83d8d195885f3725b2df81b08255816347f48a83566daad7a0ae1cb175d"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MaterialKernelPullback.trace": {
+      "kind": "file",
+      "bytes": 2874,
+      "sha256": "9adbabafbda30dd30214c15cadb7f43bd70771338e692dec4a0aa44c5043b262"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MaterialOrderTransport.olean": {
+      "kind": "file",
+      "bytes": 3334216,
+      "sha256": "40cc1142548281a2265794574ba09d7dd0d333372aaf170b720e0abedc1139ff"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MaterialRowPullback.ilean": {
+      "kind": "file",
+      "bytes": 41032,
+      "sha256": "2036d306ce24a0762eb429ac4209318553f6856fdf11bdce8b70b00bb43b44d6"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MaterialRowPullback.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "96fba5a936164cf532b90f7124778ed19ca7c116b4d4ccbd7a210dd1c6ad2fb2"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MaterialRowPullback.olean": {
+      "kind": "file",
+      "bytes": 2192952,
+      "sha256": "8ad40388c6c52b3c5fc675ada1d3843f97009efeb6da120557d337a7118f9651"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MaterialRowPullback.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "c93417344ae4f2971f67c016eeab754fbd0049cf91b4ea120008efc2e763ba3b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MaterialRowPullback.trace": {
+      "kind": "file",
+      "bytes": 2853,
+      "sha256": "80015f41bbf2f931a8a4acc8f16f4629a0dc40478e20a3ef37512cf889c34292"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MetricBundleSmoothing.ilean": {
+      "kind": "file",
+      "bytes": 20162,
+      "sha256": "2484a3d76763806b51eea7283eb9c3f34b92661de8044ae90027ae8cda20c1e8"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MetricBundleSmoothing.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "832bc85d581f15aa027e00abb6648dc048ab0da2da9570aa5b255b830ff09a3f"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MetricBundleSmoothing.olean": {
+      "kind": "file",
+      "bytes": 537896,
+      "sha256": "bf9016ee68bb28649616056a3ca004779733ef2afbd4ddb1202e47f31e6e14d4"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MetricBundleSmoothing.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "edd0c48de744c1a8a5e493f27269b360e140e40785e2884d1e1c58aa1229bafc"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/MetricBundleSmoothing.trace": {
+      "kind": "file",
+      "bytes": 3550,
+      "sha256": "9020c56de6a2feb7b7a1bdc299e31ba96669f97d777e8922f6a1423817f80831"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/NamedLineCancellation.ilean": {
+      "kind": "file",
+      "bytes": 30138,
+      "sha256": "06334f9ea3fc4ec6e6de1058b155119a793b6ec4a7ccc994c0220ed03c49696f"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/NamedLineCancellation.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "ae97f1f5ad59cd19d859ca25989d219416d86c5b20fb1eef56381bde3e3d4786"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/NamedLineCancellation.olean": {
+      "kind": "file",
+      "bytes": 732176,
+      "sha256": "a4035534ae3a109c2760290c72368a27ce199786c7a66fe16c2a7de74de6d96c"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/NamedLineCancellation.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "3e93ff5f1e2b54b956ac6f491453d34943f150b4a5527720010514e9fbfffa7a"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/NamedLineCancellation.trace": {
+      "kind": "file",
+      "bytes": 3287,
+      "sha256": "b9b157a0363e85dff202f6216bb8b786a31e550f9896d22211cc46de045de328"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/OriginalMaterialKernelComparison.olean": {
+      "kind": "file",
+      "bytes": 4823312,
+      "sha256": "9f4bfa973e72920ad54178f99a9909501fc5ce5ccdebe7ed0aed5452b8e50fd4"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PositivePairingSelection.ilean": {
+      "kind": "file",
+      "bytes": 18731,
+      "sha256": "2362e9e37801d1a5b6b66bf793c52b30349ab6c935c0deb48cbe10e5ee25e917"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PositivePairingSelection.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "90400bd762b3aba7f249f55a5bb1c7c15cf554e220304c02f5bf1e828f70d8a2"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PositivePairingSelection.olean": {
+      "kind": "file",
+      "bytes": 276320,
+      "sha256": "004091e0c0b54927580167235a117fe5054b3fd50bcb86f09f9c4b3698effe42"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PositivePairingSelection.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "118f8eb2c50804a53582f99e5228b6a1caad714998da5c171d01ffc98792bf48"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PositivePairingSelection.trace": {
+      "kind": "file",
+      "bytes": 4397,
+      "sha256": "a765233358752b5c6ac4fad1eda58e4d692569a702d29748fb6be5bb99ac3f2e"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackInterval.ilean": {
+      "kind": "file",
+      "bytes": 28705,
+      "sha256": "8e7691433c3ed145e38b6f16f1f886ea1e3a29a632bf802319a85ea2d0b6f2d7"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackInterval.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "4ca775013c790f234b63fd9f44302770188e89ad2ee19798642564ab8c10c6f4"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackInterval.olean": {
+      "kind": "file",
+      "bytes": 207760,
+      "sha256": "8970279bbd47855f30a2fbcf30fe4b249bc6d6f9081bcdf4226465586b8a9b5b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackInterval.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "900ad11c7ba73fe265f9225113dd8e0180cf39a09d4e3a7cc1483cf776979d92"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackInterval.trace": {
+      "kind": "file",
+      "bytes": 3354,
+      "sha256": "db73cb1f23ae8e7d6df2bbeac98879791479a34e4e8effccc23d49155fdf13ca"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackKernelAtlas.ilean": {
+      "kind": "file",
+      "bytes": 32932,
+      "sha256": "fe803c7e9151f3393dd7fea07a608381feced205c3d190e16266ccfa51737af3"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackKernelAtlas.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "a90f13d8cd0d3c57e45c6f8628946cce3af2498e49e13c95acc5b782d5f361ea"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackKernelAtlas.olean": {
+      "kind": "file",
+      "bytes": 2084296,
+      "sha256": "8b8cca522e19edc7979659f48c35fad1b635d322ce31e0ac57e0448e97b5c336"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackKernelAtlas.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "c3016783fd25c2c18018a0c0612f33f0337014f56ceee72f089276bf5a6864a3"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackKernelAtlas.trace": {
+      "kind": "file",
+      "bytes": 3287,
+      "sha256": "014c9ea6f4049e9a11e1637219d11e5f0dd8db3db3ce118e892ad36f8568bc65"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackStableEquivalence.ilean": {
+      "kind": "file",
+      "bytes": 15785,
+      "sha256": "e48b3f4cb7255eb9d257a77cd1b2fd00a7ab592db01c5137ebb14cbf18a47ff7"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackStableEquivalence.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "bc5365c212da7c56327abf0864421862fc37fb87765536db290ad018f01165d2"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackStableEquivalence.olean": {
+      "kind": "file",
+      "bytes": 155448,
+      "sha256": "4154bf5b5394015c2b047e59f3529d6352c42a0e99a4b805f66629dec79c958d"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackStableEquivalence.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "a87ae9e50f68eecfb471f46ebebd66c847cab6f93c7e757d24aa710637e5a8a1"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackStableEquivalence.trace": {
+      "kind": "file",
+      "bytes": 3125,
+      "sha256": "57aaaf2aa921703a66bd74a78a086f253763040b1415ce37e23760ff43653cd9"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackTransport.ilean": {
+      "kind": "file",
+      "bytes": 25999,
+      "sha256": "8c9aecdac77ce0bd21f3fc916213e993b9fdb0e6b5e8250c97f50248db7b9243"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackTransport.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "45be06a157a0b1c43926990b7a9b246c435693b530dbe37e12034cf41a8cab42"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackTransport.olean": {
+      "kind": "file",
+      "bytes": 510928,
+      "sha256": "b1a126a76fcf9bba20da7f42e72aa468cc778fefc5911929e2bb94cce083f70f"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackTransport.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "2ebc41f0004947b343322b3eddf7639b210596850c0277ba2572d24ecb4180f4"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/PullbackTransport.trace": {
+      "kind": "file",
+      "bytes": 3041,
+      "sha256": "50689946e5cc2ddf392b189a7a0d4b6bdc0dcc1c2626b825eb2940e4495c6c02"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/RelativePullbackTransport.ilean": {
+      "kind": "file",
+      "bytes": 29397,
+      "sha256": "78a58c89de553178e0ff32fe097a7f0afc0107764b5be701d9e59f6f1b6636d4"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/RelativePullbackTransport.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "f1d71229f4f268ff4344c86e4365d9da1167177da7f73511daa88ef73fa4b55a"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/RelativePullbackTransport.olean": {
+      "kind": "file",
+      "bytes": 315544,
+      "sha256": "32d9b6bd4dbffbd41a7672663eea53862dd34306776b8f5a2cfe1c6fea2c211c"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/RelativePullbackTransport.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "18101afff247136c08151e38fe514f1593a833300d4f15dc3e88ad0ffd269518"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/RelativePullbackTransport.trace": {
+      "kind": "file",
+      "bytes": 2891,
+      "sha256": "459fb2e5590227a165ecc9e038aceaf204d3bfbea5bebee4ca87244a9cc2bce5"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/RieszRowSplitting.ilean": {
+      "kind": "file",
+      "bytes": 42896,
+      "sha256": "6fbf11144c1d3982ff879ed8abe5de36127b963e33956402bc4564513d48221c"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/RieszRowSplitting.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "70fffbc21fc4c601624241366d31f921ab6e82c2b321677c92b899554f45617c"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/RieszRowSplitting.olean": {
+      "kind": "file",
+      "bytes": 1210960,
+      "sha256": "82699b3dff3795c182005290df618239cebc2467c8acabd5f35ee501b9493495"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/RieszRowSplitting.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "0bbf800ffd16db90c1597a5ab6c63c868ad4471f98a7c83f4365486d3721812d"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/RieszRowSplitting.trace": {
+      "kind": "file",
+      "bytes": 3503,
+      "sha256": "fd38e1d4a5bf5b493d954bceab337c68511dd2cf42ac582102effaeb51133a47"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/SmoothBundleIsomorphism.ilean": {
+      "kind": "file",
+      "bytes": 34281,
+      "sha256": "ee409059f812d00aade3cb9b2554ed5da5e497af52b05d885cc8a758d098ca89"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/SmoothBundleIsomorphism.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "36500e7c0f4dafcee718802fde29abc12b6c8bd00b56ae57a432f20b3df9a78f"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/SmoothBundleIsomorphism.olean": {
+      "kind": "file",
+      "bytes": 679456,
+      "sha256": "f9d158f7c032c210d8b9e7b81e2bc63b85ddb790c3ffaa132b806c4b237c2445"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/SmoothBundleIsomorphism.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "df730778fa3b02dca40ff7fa788644dfe43b41f94b4e55f105b70599710c6f7e"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/SmoothBundleIsomorphism.trace": {
+      "kind": "file",
+      "bytes": 4861,
+      "sha256": "59a3cd7389fbb6a20a9427eff92c0f33a763eefef76599566776c32cdd344e42"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.ilean": {
+      "kind": "file",
+      "bytes": 29556,
+      "sha256": "2fa92066c5d8e6b4ce7cf83b7eec676ee6272722c71f4ff93866a86064ccf714"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "1390ee462836f53df0bd69f53d99b5763bb9a439a6842e466bd16d54c6b29afe"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.olean": {
+      "kind": "file",
+      "bytes": 2761576,
+      "sha256": "7e640dc97a688360f2a09444b802a526eda56c32d3bfb718e20bfabbeca6ac28"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "ed40114d61ca014297d0c079f38f60bfb829ac95c7493f8937138c2714de4852"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.trace": {
+      "kind": "file",
+      "bytes": 3364,
+      "sha256": "de58a8c5d2a6329c8c234887c1ec83e3d683507773914d3ce544b73cb62064c9"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/TwoLineElection.ilean": {
+      "kind": "file",
+      "bytes": 57691,
+      "sha256": "e9b41fbdb908f202ffc243ae8681cda31cf07299618d753253d8c3af9ec00b63"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/TwoLineElection.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "39425128815997b1a18ba633b36574b02c9cc60d0d94ae51a13ab190ed15e30a"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/TwoLineElection.olean": {
+      "kind": "file",
+      "bytes": 637856,
+      "sha256": "8f762c48710dd1c27a16503b18e82c0eb5809d9316c8522c4739d07bec5c5fa9"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/TwoLineElection.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "d972f6f5bcbd259e71087612ae71e3661a168d720ab8e52639a2f42323f1ad9b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/TwoLineElection.trace": {
+      "kind": "file",
+      "bytes": 5931,
+      "sha256": "85676a6792b8ee7dc27d00abf9482af2ad4410abf23a5fd8ecf8783b84e31b96"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/TwoStepBridge.ilean": {
+      "kind": "file",
+      "bytes": 21384,
+      "sha256": "8a363c7ac7d11486f5fdf7a909a9837ebe89be243a45cd5e8bf19215a61f0450"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/TwoStepBridge.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "7874387f4a0d782f67733ef3d2d0c21557dd51b6442ab8dc22a91fe74b062c7b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/TwoStepBridge.olean": {
+      "kind": "file",
+      "bytes": 318872,
+      "sha256": "d77695197ceeb24cb27d0f6d9bee801d16c337eed4a7526ea0a51c7e98b8baa0"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/TwoStepBridge.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "6c0d0f5cfd8aa2e16fe28c91e76de4f0aedbfdcd1dc24c326bd239e3fef22e53"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/TwoStepBridge.trace": {
+      "kind": "file",
+      "bytes": 2803,
+      "sha256": "ccddc180402d7fc99880b40dd5d874c06bcb2962b06bb25be61fc19cee2834ca"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/UnitSubdivision.ilean": {
+      "kind": "file",
+      "bytes": 15615,
+      "sha256": "38c22fad3c59f9ae83c42202716c036f65681750fe00ad86cb22aa9ce88157ce"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/UnitSubdivision.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "2e535d8764423cda3ccd881882eed59a1b4b454ce17fdbbfd02d8a912ea75e07"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/UnitSubdivision.olean": {
+      "kind": "file",
+      "bytes": 132800,
+      "sha256": "2af43955e80e91c8f79102b3cfc08cd364d9ce8ba062ca34cdb3e4261eb3cc21"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/UnitSubdivision.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "578cbc338dc19e79fdcc513bc9583a9b37faaaf07b69845f170ddd631c0d66e3"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch05/UnitSubdivision.trace": {
+      "kind": "file",
+      "bytes": 2980,
+      "sha256": "a899d7ff1b15a0eefd4b9b079af836d8ea2405adaa3f47255dfae426b3e3974e"
+    },
+    "lib/lean/CriticalEmbedding/Stress/BundleSupportedVariations.ilean": {
+      "kind": "file",
+      "bytes": 18616,
+      "sha256": "4e01567f6ab41e0bf41c85dca0533b2ccd47ad007475df0dc6878c5e53fb1323"
+    },
+    "lib/lean/CriticalEmbedding/Stress/BundleSupportedVariations.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "0e8d4bfab61aef0cf8ebeeb1dd2348e9eb32d8f78ddccea726110f0c348a12ac"
+    },
+    "lib/lean/CriticalEmbedding/Stress/BundleSupportedVariations.olean": {
+      "kind": "file",
+      "bytes": 231696,
+      "sha256": "43c4c6996c5eac8c51c5ca465d50fee16e62faa6b3d83ca74fc34feba320e3e7"
+    },
+    "lib/lean/CriticalEmbedding/Stress/BundleSupportedVariations.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "a6cee97c4213954b20f2dfc0d461e678d68b2934eada202032728d7fa74412be"
+    },
+    "lib/lean/CriticalEmbedding/Stress/BundleSupportedVariations.trace": {
+      "kind": "file",
+      "bytes": 4151,
+      "sha256": "9d6cbad1ba492e54d1bc16ce7635f2930496ac682690d0c896bd1d881b40f076"
+    },
+    "lib/lean/CriticalEmbedding/Stress/KernelSurjectivity.ilean": {
+      "kind": "file",
+      "bytes": 7498,
+      "sha256": "c9b8e385844a308223c8768b2e6ad1855d9871a232b6ea79c89f3ce5f993570e"
+    },
+    "lib/lean/CriticalEmbedding/Stress/KernelSurjectivity.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "2d7c74665c3c673a8f2f45a1cf9298f4430ce50f4a6fba8eacf8cbf0841ba98b"
+    },
+    "lib/lean/CriticalEmbedding/Stress/KernelSurjectivity.olean": {
+      "kind": "file",
+      "bytes": 211344,
+      "sha256": "b383e936f9b5840da9c439ea7c6b82b2ab1321a36bdefcb5290f76c5374c3d52"
+    },
+    "lib/lean/CriticalEmbedding/Stress/KernelSurjectivity.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "07a3c0e0ccdb095f5a692ec68eff615fcef7d75012dd2b1cf7da409197dbf864"
+    },
+    "lib/lean/CriticalEmbedding/Stress/KernelSurjectivity.trace": {
+      "kind": "file",
+      "bytes": 3639,
+      "sha256": "aec9dc5d11212ae6105208b2cbdbcb93299dfffecce4efbb5f72f24109ad163e"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceNormalVariations.ilean": {
+      "kind": "file",
+      "bytes": 16546,
+      "sha256": "2498b56e62cded00273833dcb0aee158377b7f521a69545964b01ee6fb35bf35"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceNormalVariations.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "0623298fa75c82d9fc5f51622f6f8d01d4afaaf1a5e5288c995e3e2cfb0d0001"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceNormalVariations.olean": {
+      "kind": "file",
+      "bytes": 325192,
+      "sha256": "21282c37cd3aa87a7132c27b067e742b92b426c2e46c97bf8294e540db0b7c39"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceNormalVariations.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "3fff54d3abadcd669b69ff059161d086cf6fac0d99c01f0972f1f4a2f6ae85f6"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceNormalVariations.trace": {
+      "kind": "file",
+      "bytes": 4852,
+      "sha256": "aa8aff796a26b4ca93a1db37ec0aacb1277b842bf1e20b1aa15be252b17d5a2e"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceRankSeed.ilean": {
+      "kind": "file",
+      "bytes": 23394,
+      "sha256": "e666762b94f85372cead2150ab4080f2477c76666f7907899c2bf02b7f998837"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceRankSeed.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "d450c0ebae4b41f4d05c408cb199d7c988872831c77ec4be9a8f1db18a01600a"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceRankSeed.olean": {
+      "kind": "file",
+      "bytes": 390648,
+      "sha256": "e37b9dfb7f108fabbcfc80ae352f04671596f668621b557bdd82ad5a39d111e1"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceRankSeed.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "21f5806ddbc1d6df812316b810d086795cde59af3202043f98a6868b47e2b1a2"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceRankSeed.trace": {
+      "kind": "file",
+      "bytes": 4901,
+      "sha256": "c963d286cc8b8d1d8e2eef48b161d43be0f689374fc7227335d1319a0ae1d248"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceSeedAvoidance.ilean": {
+      "kind": "file",
+      "bytes": 49268,
+      "sha256": "8e8db994d5351b6f7a90f1ec8dcddb149a4355584866108f7e0ceeba2a44af73"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceSeedAvoidance.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "5a8659c402ea1b0744c5ee4eca00b4109558170a47d56584eb725ee9805af824"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceSeedAvoidance.olean": {
+      "kind": "file",
+      "bytes": 731848,
+      "sha256": "c886c8067a163e2b28671a88270f1ed76b9571aa2ac835c84aff094788650eb3"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceSeedAvoidance.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "86ad6440687afed8a657e03a229c9f51424a3b2993675b711edf72bfa23225a2"
+    },
+    "lib/lean/CriticalEmbedding/Stress/ReferenceSeedAvoidance.trace": {
+      "kind": "file",
+      "bytes": 3971,
+      "sha256": "bd523ce7e87784125ffb765be288fddccc402b4aff2bbb86b82090e064892b71"
+    },
+    "lib/lean/CriticalEmbedding/Stress/Phase1/FiberInterface.ilean": {
+      "kind": "file",
+      "bytes": 7123,
+      "sha256": "9d7870b73c58fc48c71193084b343027b7664324334dc25ce1248304cce0b9ef"
+    },
+    "lib/lean/CriticalEmbedding/Stress/Phase1/FiberInterface.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "4ce4a1ab0b2f3397a9952a88599a630ca0d4d3f3b82fb84b206ca58115a48480"
+    },
+    "lib/lean/CriticalEmbedding/Stress/Phase1/FiberInterface.olean": {
+      "kind": "file",
+      "bytes": 145224,
+      "sha256": "064638f62b2f6a0d37db7892518f43673a096f82e0238fe554deedc28e5bc706"
+    },
+    "lib/lean/CriticalEmbedding/Stress/Phase1/FiberInterface.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "4a3c31c1c8815465c7818aea74db9d8e3ec8db7aaa9be674639c7b4716f314b4"
+    },
+    "lib/lean/CriticalEmbedding/Stress/Phase1/FiberInterface.trace": {
+      "kind": "file",
+      "bytes": 4278,
+      "sha256": "7d40ae6894b6c0126d11d74b345bc01a9aa0c09ea1ebaeffbe929377fd1b5ca7"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/ProjectedStableInverse.ilean": {
+      "kind": "file",
+      "bytes": 20124,
+      "sha256": "b6cc107911d66570aabe86fed842de602f7dbad72bece54b6f9d9e03d8104beb"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/ProjectedStableInverse.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "ed013cf9680f5beb86e07be0f7af1f3ba67781d7ee28c489582b7ceed770bb57"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/ProjectedStableInverse.ir": {
+      "kind": "file",
+      "bytes": 1968,
+      "sha256": "7a233e3d58a3e311d7b633bb253137b5468b294b88e26eec8130d3cbe5cd211b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/ProjectedStableInverse.ir.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "6ccb74001c9b84f082936ad0060370a548b4583bc88ac1cf7f7de655de06e88e"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/ProjectedStableInverse.ir.sig": {
+      "kind": "file",
+      "bytes": 176,
+      "sha256": "c86a81d56db60c44cd3accc536f5832c8c8055bc833ba77e4f2a8708d018fae6"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/ProjectedStableInverse.ir.sig.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "d456f72fb4b30806506e0f6cfdce5ea1829157fff8f99259ed2a8a3fe9efda3e"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/ProjectedStableInverse.olean": {
+      "kind": "file",
+      "bytes": 105296,
+      "sha256": "a6a051d9fe5429d3c52229a6dbb7f074cf75e08b730c5670fb41834ffeec5ab0"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/ProjectedStableInverse.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "6d2f87d23eefd86c58f43ae9ddfd881eae7763bc351268a5fed0780323b43f12"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/ProjectedStableInverse.olean.private": {
+      "kind": "file",
+      "bytes": 157224,
+      "sha256": "f69c6b478d2f4f9077475ce165aadbfdff2038562c6fde0cef2e813359ca3194"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/ProjectedStableInverse.olean.private.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "62904e1f60a6c04e4e726fc6f1efeaadeec8a3a2f8c15d943892e140f4b78aa0"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/ProjectedStableInverse.olean.server": {
+      "kind": "file",
+      "bytes": 3248,
+      "sha256": "7d3d3d8d45a4bf47f17ed79dacaf70fc7910c28505d0797dff6a96e2d5013eba"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/ProjectedStableInverse.olean.server.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "10e60abbef3d1f14a04dca9de1b2cacf89c09b1f8df9b9bd768eba06368ec1ea"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/ProjectedStableInverse.trace": {
+      "kind": "file",
+      "bytes": 3218,
+      "sha256": "d9aac5001fcf5d34b1ecc47d30fb77111c9fd3ecd44a1edbff2008e7bc16af6e"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/TransverseComplement.ilean": {
+      "kind": "file",
+      "bytes": 26550,
+      "sha256": "aa42c5db1586720983232b5634b0ee34712717a455b383a23766fc97e1b0d253"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/TransverseComplement.ilean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "e239a88d2f74f3f9813811ddbb09290d1c61e4a45ba1bc27edc267a09cacfd3b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/TransverseComplement.ir": {
+      "kind": "file",
+      "bytes": 2040,
+      "sha256": "f4c14aee45856ce20575ed0fc7e0fe5a6fd6f15da44def0010729a6e6c0d499f"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/TransverseComplement.ir.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "1016eb56d93c9be74b7a89cb59319fdc3418880fe95a808687924b227e9a875b"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/TransverseComplement.ir.sig": {
+      "kind": "file",
+      "bytes": 176,
+      "sha256": "38e911992ae984ea2d27077ab25374278c467ae239106982f85b3255d017ee5e"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/TransverseComplement.ir.sig.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "22af9ffce18af90364734e7428b147cfbf0fef23d7d3d48613fc895505e2656a"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/TransverseComplement.olean": {
+      "kind": "file",
+      "bytes": 130712,
+      "sha256": "fd44a51eba26ff693809bacbd84aedbad906021befe87ed4e7aa02892091fda4"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/TransverseComplement.olean.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "df0960e0b4a94f44be7dbd06fd3adb85c4fab484a924b55512804b69b3deb821"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/TransverseComplement.olean.private": {
+      "kind": "file",
+      "bytes": 317976,
+      "sha256": "0c0a8a120c01f251189accf40feedd270cfc5af539c028046d233f6315a25edb"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/TransverseComplement.olean.private.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "0e362d51c12b1e3faffd685a991c717b12292b3006f4de53857ee2b3fdc9df01"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/TransverseComplement.olean.server": {
+      "kind": "file",
+      "bytes": 5648,
+      "sha256": "ff829219cda72af8a86966eda7ce9c9f86808b456b36df60f772010b941a6b99"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/TransverseComplement.olean.server.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "daca70728227eb3fdea293bfc93e5306f361b4b16a52f6a95d2ff002fc8c4e35"
+    },
+    "lib/lean/CriticalEmbedding/NewBatch10/TransverseComplement.trace": {
+      "kind": "file",
+      "bytes": 3220,
+      "sha256": "3296c3ff31683de774c50a5bdc7bb39191e144efeafeb5cf94399d29fa3d626f"
+    },
+    "ir/CriticalEmbedding.c": {
+      "kind": "file",
+      "bytes": 1439,
+      "sha256": "0efbb9b14aa74bf350be86e5a513eb9f7a921da51423c84e0dac49eb0719d715"
+    },
+    "ir/CriticalEmbedding.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "0f506d4a8cc9e2097c9b54b0fc206bbaa66532fae40c5982c99d2eed97f2986d"
+    },
+    "ir/CriticalEmbedding.setup.json": {
+      "kind": "file",
+      "bytes": 1788421,
+      "sha256": "331d0d674b1ba3cbe25f387e79c924cf0f97998b382c8ca0b9ebaee86345d662"
+    },
+    "ir/CriticalEmbedding/Foundations/Target.c": {
+      "kind": "file",
+      "bytes": 3151,
+      "sha256": "cee449bdd34f9f34c6108fb693cbdb875c7f7f41ff17e3fd6b9284025dbba608"
+    },
+    "ir/CriticalEmbedding/Foundations/Target.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "d7528a141fce18c99e0e331957290f3c62c98beecec958fc5dcf2452787f6fad"
+    },
+    "ir/CriticalEmbedding/Foundations/Target.setup.json": {
+      "kind": "file",
+      "bytes": 1788288,
+      "sha256": "7473f4c412d39b689fa08037597f72d3a2ae144be705b670d3fc5b14cca1fa8f"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleHomOperations.c": {
+      "kind": "file",
+      "bytes": 1556,
+      "sha256": "3ceaf73e6941773824d86ae168f93b427fcfb4184d97af0009d666fb265c7c8c"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleHomOperations.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "69045dd74e8e26ec5a3dff9abf836cb061c7c91f3a18a6a514171af2d8c74b35"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleHomOperations.setup.json": {
+      "kind": "file",
+      "bytes": 1731129,
+      "sha256": "dd1e00bd1e3d5172239271665a77444ed2c3a073eba54503c8cd757d84448850"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleKernel.c": {
+      "kind": "file",
+      "bytes": 4938,
+      "sha256": "7aa87a4b4860d2f6e89cdbd28890fc1eaed5dfffc2a8bdc5fc2c9b7db29fc41c"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleKernel.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "06b2ffd2c6f63c5d28e61f43365887ba12b9f59767e8cb2ef7046d89b43b4697"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleKernel.setup.json": {
+      "kind": "file",
+      "bytes": 1789379,
+      "sha256": "c621b66cd64030bfab8ce0cd3f53f71cb8927d7df801a26bfe2de741473cfaa6"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.c": {
+      "kind": "file",
+      "bytes": 1816,
+      "sha256": "65513357bfabb97143fddf7e85dc21d6c1248b331a4f6cb3ac255f4af7fa2365"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "3bef7f15fbc4235bba4da5975f7ad10d0df8d38f82c5d4030e6269c9e1ca6322"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleMetricFlat.setup.json": {
+      "kind": "file",
+      "bytes": 1981274,
+      "sha256": "a681c087d00c1b40950c75cb132a75269c6c306b02e0196ac9f0f9436b97769b"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.c": {
+      "kind": "file",
+      "bytes": 26369,
+      "sha256": "39cca6ec01417ffcd16ccff6b1a6d5f6597de69fcf05b72bf8c3d0ff05321d70"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "50d7c0f83c47b9d76db2874efcaf76def6404bc612f2e0d556b629200cc22d20"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleMetricProjection.setup.json": {
+      "kind": "file",
+      "bytes": 1985068,
+      "sha256": "3a3d28797774d628834559be4adff4a896f7384bfa5ab9164423c9ab641e46a8"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleSmooth.c": {
+      "kind": "file",
+      "bytes": 1867,
+      "sha256": "cf4d37519b947ff867360c4710f102215c00c6c831517b3df0b79b604a82c2eb"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleSmooth.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "0e3aa09ec857cd97ccc6225cbf391d551b4e42e10bce108e9cd84951b0a52a33"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/BundleSmooth.setup.json": {
+      "kind": "file",
+      "bytes": 1730944,
+      "sha256": "a8fb333be085c639e93e99e89ebc96609a76f35bba13b37c4aad7dd967bd8a18"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/JointRowBundle.c": {
+      "kind": "file",
+      "bytes": 287734,
+      "sha256": "edf9d57eaa4943dded2f6c249c71005caac01f0ad8c0a74d573ce2cf40d0902e"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/JointRowBundle.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "2642cc2cec7dba643ab0373ae9a5f351ebffac9b9140daa7b3c82592dcf9f2ef"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/JointRowBundle.setup.json": {
+      "kind": "file",
+      "bytes": 1790484,
+      "sha256": "acd686149b109a64360ef8f9bc435a48462a2c1cd8a25edfb6a049b66e6dcf27"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/KernelAtlas.c": {
+      "kind": "file",
+      "bytes": 5639,
+      "sha256": "9c8cc95c74d6baf7b47fe2d96ccd4516bdef88f3f6c99d1bdaacfe595cbd9959"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/KernelAtlas.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "e9bdf3b03b177d0727be0141e1188dbb38a0c5e2231b8fa09dcf1a77386f3c27"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/KernelAtlas.setup.json": {
+      "kind": "file",
+      "bytes": 1776439,
+      "sha256": "454bb967609dab3562856a52d128edd986d0e9683e80d31c97bcb4e9ebfe2f3b"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/KernelBundle.c": {
+      "kind": "file",
+      "bytes": 1547,
+      "sha256": "903868887ef23c300aab0b74a7dd8397d4a02318c19443adde05dcba7460c939"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/KernelBundle.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "a2207c0f73b306e9bc36c660dc1bf71eb619f2f143162d7b9d8a82f8d3f11ec9"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/KernelBundle.setup.json": {
+      "kind": "file",
+      "bytes": 1755482,
+      "sha256": "f0588720db4bca41d6253f1b714425f3c37f71e95bca09b5b3ff0641b2c0168d"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/KernelMetric.c": {
+      "kind": "file",
+      "bytes": 346846,
+      "sha256": "51b3c1490eec35f9bdc85d1142451cb67b995dbb951f35a0e8f384592d80046a"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/KernelMetric.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "a21a3b8fed0dfbc0c363ab6274764f9f6a20fe9e37f0c700150acab571a03fab"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/KernelMetric.setup.json": {
+      "kind": "file",
+      "bytes": 1792463,
+      "sha256": "24214c38b6bbde8e713c78d44ce8bc1e038d0cbd251473a216ef47aebdde3158"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/KernelSubbundle.c": {
+      "kind": "file",
+      "bytes": 366057,
+      "sha256": "2ff8d564e74b6a18789d36447d6439e7df47deebcdd5339a527c7b5d216966c6"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/KernelSubbundle.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "12dff36f6fd7f387f51878912c6606f2d96d8e06730bca20211610c5de8aee8d"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/KernelSubbundle.setup.json": {
+      "kind": "file",
+      "bytes": 1789560,
+      "sha256": "a18870549a7b8b128991c6cfaf426e8a1b2d113f453565b7de59a3e72b4d288a"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/MetricProjection.c": {
+      "kind": "file",
+      "bytes": 3685,
+      "sha256": "604943fd034bee2d4c4153941fab9ae7996139ae0de796d3fc92d3169b61b264"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/MetricProjection.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "45c19a99d079aed65d8324981c255d377c81b09c71717692bf070dd18750df5a"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/MetricProjection.setup.json": {
+      "kind": "file",
+      "bytes": 1775759,
+      "sha256": "249de95b230be519a766d21df45f725991041e3ac92846d7defd7fcc2d01631b"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/ModelTransport.c": {
+      "kind": "file",
+      "bytes": 49289,
+      "sha256": "7823ff36242950311f4f6f13e3b947e5bd01ff6553daa7993c6e04829edf19bd"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/ModelTransport.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "035830b15d80a16e080fb3387dce82ea9ebb98da903b8dfeb261651ba60a26ac"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/ModelTransport.setup.json": {
+      "kind": "file",
+      "bytes": 1789559,
+      "sha256": "92fa611a37c01d194ec7891c45d8faaae7ec20b39aa271eddee20761651d27d9"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/NestedKernel.c": {
+      "kind": "file",
+      "bytes": 1271234,
+      "sha256": "163a0cb23252b032080612ddb0d06da3a83376913925b642423a292ef7f2e402"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/NestedKernel.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "d8252b43d8cce4d4b9a464d2d1c6be0e21afdba50010622de63b6d7b7614ce46"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/NestedKernel.setup.json": {
+      "kind": "file",
+      "bytes": 1790261,
+      "sha256": "e0e8d018303e0324ef78be2ea7d98e221a2eb4b8aebbfcbce686b4d18159c2d7"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/NestedKernelComparison.c": {
+      "kind": "file",
+      "bytes": 1228574,
+      "sha256": "cc54358b4a051e4e2caa4ac51d34d2777d9464d37554ab4cd507dbe5b1731cf1"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/NestedKernelComparison.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "e254b82e3cf5d90e4080a36c993bc46ecc25f48a8bf3eae01bf9ec6465dcade3"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/NestedKernelComparison.setup.json": {
+      "kind": "file",
+      "bytes": 1791374,
+      "sha256": "23eefe8dd242828293cf1adc9d4433aa63fd8bfccf75a5f99ad6bc829cd9845d"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/NestedKernelMetric.c": {
+      "kind": "file",
+      "bytes": 1078826,
+      "sha256": "364b4d51304dbdcb24c0dd4a1a03eeadebed95d9a9fa816209e4dd5a5fcaac89"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/NestedKernelMetric.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "d7fd7a2171738cbff98c1cbe60e228450e052330e76061e9ac694b0839031c2e"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/NestedKernelMetric.setup.json": {
+      "kind": "file",
+      "bytes": 1793525,
+      "sha256": "9f0e84867d210731c95d75828a7511884762b179ddc42226bd6a9d35f9ac9711"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.c": {
+      "kind": "file",
+      "bytes": 2178,
+      "sha256": "9c3114e2208f428013411df52747c3168ffdf1fb7decafaf2469d69322b177d3"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "53629adf22800e3161659438146c7a24db8224e6881866ab11352289d26d9983"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/ProjectionDerivative.setup.json": {
+      "kind": "file",
+      "bytes": 1771081,
+      "sha256": "3e2c34c50e34aa4f05f01524ecb8a71940d09d87174fb48aa99a214e477b337e"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.c": {
+      "kind": "file",
+      "bytes": 1887,
+      "sha256": "0dfe27f95d36b3e6cee5b3b89f1e5089ee2eecedc46ee984f3e43f8737bdb738"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "cc9d1ae8f6b1aa45b28a40fc3fff2d9b250b6032c08c0c78f29e1d37641ddfd3"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/ProjectionInterfaces.setup.json": {
+      "kind": "file",
+      "bytes": 1770692,
+      "sha256": "e340580314c3060f80799e010aef9031cb7537fed9f7391eaa71ce196814be55"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/PullbackMetric.c": {
+      "kind": "file",
+      "bytes": 17302,
+      "sha256": "f8285a3a8b1a29cb45612f05ef95b85d4f5b83f071b9e906118830f101d37828"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/PullbackMetric.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "bbe03c5506f0d3f4edb72feff2982f96c77bac25bbfcc1010ebd0385cac644f0"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/PullbackMetric.setup.json": {
+      "kind": "file",
+      "bytes": 1731903,
+      "sha256": "d46788c03737eb3bebafe7ee6852256b0db67b8ebd003f47b01843cb2811f01f"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/RecoordMetric.c": {
+      "kind": "file",
+      "bytes": 5650,
+      "sha256": "c2fd6a73f3c91e192571bc61919c1e6cb42a946eb81c600ba1a1c8ee8e04d208"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/RecoordMetric.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "7e0681a3dc9ac906fa59efa69b9f65bac445f938185071874d9017d935b196e5"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/RecoordMetric.setup.json": {
+      "kind": "file",
+      "bytes": 1792824,
+      "sha256": "ff15820185eb2f76cb5fdc21438dcdef5134891aca5b3cd80da308f3dbed759b"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/StressBundleCore.c": {
+      "kind": "file",
+      "bytes": 2847,
+      "sha256": "d761dba2a09f554878a575e52668574165e781edb0e1e9bb8ec90cf50ca8c7b7"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/StressBundleCore.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "19a863b79ea9d854b1c6c01e8b348dbf1b3e9946f603844f5808e395f2f47822"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/StressBundleCore.setup.json": {
+      "kind": "file",
+      "bytes": 1964796,
+      "sha256": "55030c6c4abbf980f3969d2eca689e921b528545a55ae452edc6eb6bbd981fdf"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/StressMetric.c": {
+      "kind": "file",
+      "bytes": 3107,
+      "sha256": "fdfca390a8d925b1e5d7c98142e91c591a344207ac2f2608bc2a9e8049aac554"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/StressMetric.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "dedd5b5e2e3eaec4e972468d883d8c4d2338c7b9dcf6ee573272a546836f547e"
+    },
+    "ir/CriticalEmbedding/Foundations/Phase1/StressMetric.setup.json": {
+      "kind": "file",
+      "bytes": 1981092,
+      "sha256": "32d653e6548a71945fcbf15fd7694148490d09c76509429f6e116ecfc8daecbf"
+    },
+    "ir/CriticalEmbedding/Installation/PulsePrimitive.c": {
+      "kind": "file",
+      "bytes": 1509,
+      "sha256": "a65eab6536962e5f50dd2058768e84d3b53853c6936dba851208ac4601c03120"
+    },
+    "ir/CriticalEmbedding/Installation/PulsePrimitive.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "363cf42c02c0ffe6035776e772b112fb9541d2fe1d36e74d085b1f0ccefc092e"
+    },
+    "ir/CriticalEmbedding/Installation/PulsePrimitive.setup.json": {
+      "kind": "file",
+      "bytes": 1966412,
+      "sha256": "835197c1893757f1c96a22a035b60a78bcbd1684d9bba2ae762f04f855566d56"
+    },
+    "ir/CriticalEmbedding/Installation/PulseRotation.c": {
+      "kind": "file",
+      "bytes": 2462,
+      "sha256": "bab34f22b8dbbd150d6d24b01aba9cb8af975f0eeb6213ae3ca470fe2f831b1e"
+    },
+    "ir/CriticalEmbedding/Installation/PulseRotation.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "a41a124c3daab40ccfbe15ddc583f792434f5f87f1a6b2a0cd67e900485db253"
+    },
+    "ir/CriticalEmbedding/Installation/PulseRotation.setup.json": {
+      "kind": "file",
+      "bytes": 1989163,
+      "sha256": "126999a8f2bdc1a0a2ac3fbcc5911326919cb9cbb6f6571be4c45a29de5c4aa3"
+    },
+    "ir/CriticalEmbedding/Installation/PulseWindowAcceleration.c": {
+      "kind": "file",
+      "bytes": 1821,
+      "sha256": "e7faba4b3551b34db9142bf4b178623aa4270853d2dda53a7840e0a16c853dd0"
+    },
+    "ir/CriticalEmbedding/Installation/PulseWindowAcceleration.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "c7e15fe982fd31ef014cf1e7a1186aa80855d1092c593802e3eca8eb87cf7fa3"
+    },
+    "ir/CriticalEmbedding/Installation/PulseWindowAcceleration.setup.json": {
+      "kind": "file",
+      "bytes": 1985823,
+      "sha256": "ac701ea2ff72cf6cabd82a19a59d6f1b875acb4fb60aaf2d23184d639022b4bb"
+    },
+    "ir/CriticalEmbedding/Installation/PulseWindowReserve.c": {
+      "kind": "file",
+      "bytes": 1557,
+      "sha256": "972ff688eec120e0162136fc5557f5d7dcf1840e1fba4852edf31372f476a849"
+    },
+    "ir/CriticalEmbedding/Installation/PulseWindowReserve.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "f300ca85d5a5277b0887f413f1520bbd1ff8a4d9eafeef896b075f3cbcf3f291"
+    },
+    "ir/CriticalEmbedding/Installation/PulseWindowReserve.setup.json": {
+      "kind": "file",
+      "bytes": 1986006,
+      "sha256": "9944d704669010a6ae02a9f73893b2fee1ef55233e801a383fd104e2def8a6df"
+    },
+    "ir/CriticalEmbedding/Installation/PulseWindows.c": {
+      "kind": "file",
+      "bytes": 18230,
+      "sha256": "1decc3dd7137d72fbb8b4a68cb19f408891d946f764d8bc793482b1efb33bee8"
+    },
+    "ir/CriticalEmbedding/Installation/PulseWindows.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "21432695d562b582f36f07be59a6759893d5534e89f0c076ba433c0a9b05d11e"
+    },
+    "ir/CriticalEmbedding/Installation/PulseWindows.setup.json": {
+      "kind": "file",
+      "bytes": 1985646,
+      "sha256": "387bc6e10abb955f941bd33545150a596864ef1d49c20de0fb3e53e97eb8d93e"
+    },
+    "ir/CriticalEmbedding/NewBatch05/All.c": {
+      "kind": "file",
+      "bytes": 1809,
+      "sha256": "014b4f894b118f8387eb3dff98787e77a738cacf9ab107e4d88f5f73ff14285a"
+    },
+    "ir/CriticalEmbedding/NewBatch05/All.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "e7c0ba2d327736fa1aa74543bc13b66216eb158f81c9d63c7ddbcb7e9e1333b1"
+    },
+    "ir/CriticalEmbedding/NewBatch05/All.setup.json": {
+      "kind": "file",
+      "bytes": 1991589,
+      "sha256": "7c919845c670948f66264f482dc15d10bf10a688729d06b2b3d1970e60000984"
+    },
+    "ir/CriticalEmbedding/NewBatch05/AllCancellation.c": {
+      "kind": "file",
+      "bytes": 2185,
+      "sha256": "23401a64868b39d07c84aa96d3899ff42e3e9057610f3dda187660c3661b7094"
+    },
+    "ir/CriticalEmbedding/NewBatch05/AllCancellation.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "e8c4d36cf79c125c5cef88792029de99f6f9c7308403e6905ee6a8ed65d117a5"
+    },
+    "ir/CriticalEmbedding/NewBatch05/AllCancellation.setup.json": {
+      "kind": "file",
+      "bytes": 2214037,
+      "sha256": "dbb0f4abe1031fbc6477a9350f57f018d5729ed178c8bd95e225025e5fd231ea"
+    },
+    "ir/CriticalEmbedding/NewBatch05/AllFullKernelComparison.c": {
+      "kind": "file",
+      "bytes": 3224,
+      "sha256": "a728f5733edb82bdc2f01924fcb2847b1e56cc3217c6fa611af32742561960c0"
+    },
+    "ir/CriticalEmbedding/NewBatch05/AllFullKernelComparison.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "241206d7709973901fafa5fc406502dbd5ba3be7d242907f5c0d6cbb0be428b7"
+    },
+    "ir/CriticalEmbedding/NewBatch05/AllFullKernelComparison.setup.json": {
+      "kind": "file",
+      "bytes": 2220070,
+      "sha256": "4344509dd399e43e04c610b00bf002fc941d047e33925aae9f0f33d7c950ce09"
+    },
+    "ir/CriticalEmbedding/NewBatch05/AllKernelChain.c": {
+      "kind": "file",
+      "bytes": 2565,
+      "sha256": "06f15b86d15cf4eb72a35183ae7e2ddd8b65ea1133bc3033b2ce429b3f0fea11"
+    },
+    "ir/CriticalEmbedding/NewBatch05/AllKernelChain.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "1894416ede1b03778506ae355726a597ffa56ff24c68f04c07b5920038d3c366"
+    },
+    "ir/CriticalEmbedding/NewBatch05/AllKernelChain.setup.json": {
+      "kind": "file",
+      "bytes": 2218619,
+      "sha256": "9b5a16c50ab4904e7e33ffbc76daeb161e1c33918a2f41d9e1a75e465a4892cd"
+    },
+    "ir/CriticalEmbedding/NewBatch05/AllNext.c": {
+      "kind": "file",
+      "bytes": 1868,
+      "sha256": "5afb42396304c355d86337f1a543c956f6323782d65ab980cbcb8531c2758860"
+    },
+    "ir/CriticalEmbedding/NewBatch05/AllNext.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "02d91f5e83190a026376c0f068d36473073c84867c5a2de4629d89cff810e741"
+    },
+    "ir/CriticalEmbedding/NewBatch05/AllNext.setup.json": {
+      "kind": "file",
+      "bytes": 2208714,
+      "sha256": "ec9fcbfc558013367e321ed5349e42d1c5fa5f855cc6838be8e7533900a71dfd"
+    },
+    "ir/CriticalEmbedding/NewBatch05/BundleTransport.c": {
+      "kind": "file",
+      "bytes": 8353,
+      "sha256": "765ae2d895a28366307eab300cec97708bd5cbc9738a8d967df35c19eb44d751"
+    },
+    "ir/CriticalEmbedding/NewBatch05/BundleTransport.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "cfa639b7e1484e625e2e8c57e21119e7f83bfb0c739a92df9f58eeef01733a98"
+    },
+    "ir/CriticalEmbedding/NewBatch05/BundleTransport.setup.json": {
+      "kind": "file",
+      "bytes": 1991099,
+      "sha256": "2388ca5cdf85d3b545e3b33425a650fac74bab3f61ace4883a5edeecbb97eb83"
+    },
+    "ir/CriticalEmbedding/NewBatch05/Checks.c": {
+      "kind": "file",
+      "bytes": 2099,
+      "sha256": "6bf5bd2d542a4799f5b91587955b283a7f9f299709cb26d40be65f5ceff7a7f7"
+    },
+    "ir/CriticalEmbedding/NewBatch05/Checks.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "410a22c65b3bc89018317fa7d63f90d989747d4d99854aaaaea023d0c1cb8528"
+    },
+    "ir/CriticalEmbedding/NewBatch05/Checks.setup.json": {
+      "kind": "file",
+      "bytes": 1991592,
+      "sha256": "dbc0f80b58778e09fc8cc91a9d5e32c878b1e24927c49e9cf389b2a7ec803c29"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ChecksCancellation.c": {
+      "kind": "file",
+      "bytes": 338459,
+      "sha256": "8a8631592def236c09ec52b432cc2bf90e28b5bc838f4f911729e425fd643b63"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ChecksCancellation.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "69439577a34a397f51fa7072719520705468b8fdb5b6c35c297b77053fd39ed4"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ChecksCancellation.setup.json": {
+      "kind": "file",
+      "bytes": 2214040,
+      "sha256": "f37a162d96c633e03519964f01e1c39ca446390a5e43fe7c455a92790e503b69"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.c": {
+      "kind": "file",
+      "bytes": 1198679,
+      "sha256": "bbec5ff8e8c247709197905b978d4996d403bdafeeb802ff144f6ca8fcca9b2e"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "7ccadbf7fe403d40f38163258a24c74f605ea634e37641092cb8a18c6c0d8a28"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.setup.json": {
+      "kind": "file",
+      "bytes": 2219719,
+      "sha256": "710a34e310742087208da9b75c66117c07372da83bd1e5ef2c96dc2556751275"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ChecksKernelChain.c": {
+      "kind": "file",
+      "bytes": 323100,
+      "sha256": "d4f82a671e9ed904ec9826c2aef8cc8318ea04daadbd122b2501d05d834455ea"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ChecksKernelChain.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "201305d2fe82ba55fd631e98088050e41d69a721d6e53d4d785ab01e3c4a2204"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ChecksKernelChain.setup.json": {
+      "kind": "file",
+      "bytes": 2218622,
+      "sha256": "459cec1c62f4455f72787a3b0201bed20b9d60c50b3d69b7213c3aabae3d3a64"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ChecksNext.c": {
+      "kind": "file",
+      "bytes": 3899,
+      "sha256": "af0b1beef110e946fa45bff6d2ecbacdbb669e3ad2d089d524cd285c668d98db"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ChecksNext.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "220ac2dba4b7b0fb78b610a508cb149639a3d2d3c205f65a3f927f60ef59378e"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ChecksNext.setup.json": {
+      "kind": "file",
+      "bytes": 2208717,
+      "sha256": "13c28c319e960243ea5ef2a110777a2eafdd02a319ade64a7004c977a9723545"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ContinuousUnitTransport.c": {
+      "kind": "file",
+      "bytes": 2189,
+      "sha256": "4cb752d886e67255e039df1bfdc6256b4ef3f00b7fa19f40dfb36af8697a122f"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ContinuousUnitTransport.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "dee137440da640041b56f2a4e03d755c8e9f764a332b77217d3e706304c0f21f"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ContinuousUnitTransport.setup.json": {
+      "kind": "file",
+      "bytes": 2047609,
+      "sha256": "3bba92c43b219800598a84ab1b38ba548836dd5e89073987fbdb8cc077e0b159"
+    },
+    "ir/CriticalEmbedding/NewBatch05/DimensionPulseTransport.c": {
+      "kind": "file",
+      "bytes": 20104,
+      "sha256": "bd1bbfc3198beeac91255da3dff04bad9e6ab94a54dc69afdacdcf1264b0a61b"
+    },
+    "ir/CriticalEmbedding/NewBatch05/DimensionPulseTransport.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "0104e5283ce3c502276b5879f149b9380bcf5f69d019f67a5c621867f262e1a2"
+    },
+    "ir/CriticalEmbedding/NewBatch05/DimensionPulseTransport.setup.json": {
+      "kind": "file",
+      "bytes": 2048323,
+      "sha256": "a27e97ce4dde85c8aa314dec16e048bf0e00c00955bf071971f6e7be7cdc5c12"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ElectedLineCancellation.c": {
+      "kind": "file",
+      "bytes": 370357,
+      "sha256": "b54804d7c4acffc043005d5d508aa936baef84b2cf0bc55ba4b598a79dbe2158"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ElectedLineCancellation.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "2f7f5c3f02fb579761c4c018342b6c51200c7c02718d882da0756e4606e8fcb5"
+    },
+    "ir/CriticalEmbedding/NewBatch05/ElectedLineCancellation.setup.json": {
+      "kind": "file",
+      "bytes": 2050051,
+      "sha256": "0d165a47e2a7d491a17b6a9cb1401e38bd81c9864b9a3b8bccd52c3bd3906979"
+    },
+    "ir/CriticalEmbedding/NewBatch05/FiniteLineCancellation.c": {
+      "kind": "file",
+      "bytes": 29767,
+      "sha256": "c6be5f75cfeddafdfc9433bbe7736caee5e65c8b5c0cdb3ceab221070a0bb353"
+    },
+    "ir/CriticalEmbedding/NewBatch05/FiniteLineCancellation.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "770e4585648708d70eef524fae1f33b595728a678d46d38c8a11ecfe89065001"
+    },
+    "ir/CriticalEmbedding/NewBatch05/FiniteLineCancellation.setup.json": {
+      "kind": "file",
+      "bytes": 2050422,
+      "sha256": "333634d6b6e1aae3d10330497814f05dd9f0d2d3d00073e556583e45a9d5268a"
+    },
+    "ir/CriticalEmbedding/NewBatch05/FiniteTransport.c": {
+      "kind": "file",
+      "bytes": 1517,
+      "sha256": "28a8df6af6456ba742a1532f61e4604f3e944fc1dada070051b6eb92a0d65e41"
+    },
+    "ir/CriticalEmbedding/NewBatch05/FiniteTransport.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "602f2eff6f0a4492dda6b7b3356b804907c18b3245b3ec9c49651dfa33592eae"
+    },
+    "ir/CriticalEmbedding/NewBatch05/FiniteTransport.setup.json": {
+      "kind": "file",
+      "bytes": 1989331,
+      "sha256": "05036c1d7a40d402710b3af7eaef3605ed65d05b1eb4780b7b646f2e72f6ff68"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HeldKernelComparison.c": {
+      "kind": "file",
+      "bytes": 369688,
+      "sha256": "2fb7ec1b7fb0202c4c85808e67477209b7aa949d215ded7f7295a65d84f1b146"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HeldKernelComparison.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "1b331ae3ef1db552eb5cf30b47b3c10e5b8c73f1a4d7e8d801482ec41b652830"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HeldKernelComparison.setup.json": {
+      "kind": "file",
+      "bytes": 2218437,
+      "sha256": "e991d7477a10e60c7edb0e2be57422add53a2d85103f16cc6e8e99ecfffa532b"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HeldPrefixAtlas.c": {
+      "kind": "file",
+      "bytes": 2504281,
+      "sha256": "d4e56900c59aba0998494798df400ca4388d079f9549676b208bc7d3f0c5a75d"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HeldPrefixAtlas.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "5e2e6a6ba41f223f99ddf861d12eb656c2d020aa9072d3a11a4e2ad3e6c7e4fa"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HeldPrefixAtlas.setup.json": {
+      "kind": "file",
+      "bytes": 1794639,
+      "sha256": "0b9cc44c6c4e176d891728cbbaa077c54b7e2cc74b34c00db572362780e232f3"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HeldPrefixStableSplitting.c": {
+      "kind": "file",
+      "bytes": 1442104,
+      "sha256": "7e3113ad0e46defecbca49f28460b9497c4f45b3f29bfa9f68e6d2f32dd4a235"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HeldPrefixStableSplitting.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "b96e03d3a729f1c99e99c64d2906e0c7e2597daa22e5ea8fc32b615b6626ceac"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HeldPrefixStableSplitting.setup.json": {
+      "kind": "file",
+      "bytes": 1987567,
+      "sha256": "4c209f47eb99052308d0858722a5f51a4d626ac4d4306f3b8fb085d19e22962e"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HeldRowPrefixes.c": {
+      "kind": "file",
+      "bytes": 40769,
+      "sha256": "f5fcb1153439bf00cf2ca5d3cce7b4d3f36feddce7c6d712c03978a85162886a"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HeldRowPrefixes.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "7e08ea8276a23dded24249e54fc677ffb6b9b455e93ae5af10d18b74976a15a9"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HeldRowPrefixes.setup.json": {
+      "kind": "file",
+      "bytes": 1793348,
+      "sha256": "691667cfffb8a61ecb8270bce4d5949b067c85da9a44c5d88fb8a6cdbab1e08c"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HemisphereApproximation.c": {
+      "kind": "file",
+      "bytes": 3294,
+      "sha256": "8a8fdc9765fc864c02fb16c03a421e14f818537b95f3e3b4260c658e3e74fcaa"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HemisphereApproximation.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "6114ace1cf319feee1ea8a60f4c002dcd0f53b7787f5f784b7bd8af7f564e026"
+    },
+    "ir/CriticalEmbedding/NewBatch05/HemisphereApproximation.setup.json": {
+      "kind": "file",
+      "bytes": 1992282,
+      "sha256": "2023a07becca1d8b2cbca7a3b4e71179d61b4a41b2541f1fb18413d2e56d6d97"
+    },
+    "ir/CriticalEmbedding/NewBatch05/KernelRiemannianStructure.c": {
+      "kind": "file",
+      "bytes": 502887,
+      "sha256": "2c76501868a3d343f2d6fbd2cc9657e5a6a5a42c33f63f62e11a61429357703a"
+    },
+    "ir/CriticalEmbedding/NewBatch05/KernelRiemannianStructure.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "0976d2c139f69da940f103ab4cc014c86cf3e7d00ff1ccded439bb350a057ed8"
+    },
+    "ir/CriticalEmbedding/NewBatch05/KernelRiemannianStructure.setup.json": {
+      "kind": "file",
+      "bytes": 1793714,
+      "sha256": "46542c0ca1daaf69aeca7b4aa46ad788a1e0094f856f95b8f1903820254142d3"
+    },
+    "ir/CriticalEmbedding/NewBatch05/MaterialKernelPullback.c": {
+      "kind": "file",
+      "bytes": 1098144,
+      "sha256": "4f4c4c30ef42efb9b5641b6359fc3db520aa797e47b7db836aeebff44c9713fe"
+    },
+    "ir/CriticalEmbedding/NewBatch05/MaterialKernelPullback.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "67d1226ce4b8220ebba1717006e6902f485122d3437921cb3a9dc64decb85b40"
+    },
+    "ir/CriticalEmbedding/NewBatch05/MaterialKernelPullback.setup.json": {
+      "kind": "file",
+      "bytes": 1988444,
+      "sha256": "5b752e50718ab4b6d5274ae845dd27ccbd2350c9127f8369d6a5b4337de61d03"
+    },
+    "ir/CriticalEmbedding/NewBatch05/MaterialRowPullback.c": {
+      "kind": "file",
+      "bytes": 1188321,
+      "sha256": "0319af44ddeb5768a5a2893fec71b8d0f95c978fd428af281795005903416446"
+    },
+    "ir/CriticalEmbedding/NewBatch05/MaterialRowPullback.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "1c5b0adf58021389d806a804dd4eda24702c6c81551ecd5fd809be6c74c0db3d"
+    },
+    "ir/CriticalEmbedding/NewBatch05/MaterialRowPullback.setup.json": {
+      "kind": "file",
+      "bytes": 1988265,
+      "sha256": "4906fd9cfff6b8c68d3d7936184694eaee212112d73a9277043739ce98dd8920"
+    },
+    "ir/CriticalEmbedding/NewBatch05/MetricBundleSmoothing.c": {
+      "kind": "file",
+      "bytes": 1831,
+      "sha256": "f50f2415e07ec4e1021f6d7e6fd10ac19d2a35e0c526ca3968625c13170bb2fa"
+    },
+    "ir/CriticalEmbedding/NewBatch05/MetricBundleSmoothing.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "1dcb2d5cb97c504974524fa8ed145694c71119d243af7c9f3b7fef099a9a21e0"
+    },
+    "ir/CriticalEmbedding/NewBatch05/MetricBundleSmoothing.setup.json": {
+      "kind": "file",
+      "bytes": 2162474,
+      "sha256": "a9469af8ccb0a29f2bbde5c804801978447eaf58196b517eb5037d7bcc3b9eda"
+    },
+    "ir/CriticalEmbedding/NewBatch05/NamedLineCancellation.c": {
+      "kind": "file",
+      "bytes": 230330,
+      "sha256": "f8370c6eb6b8feb659b3bb8d28fefa230808bb0d3853207fb9278ccef8358a06"
+    },
+    "ir/CriticalEmbedding/NewBatch05/NamedLineCancellation.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "eb20237d5101e681f16578384b6cf0f7cd669f587f66590c7de1d3a3e26d966d"
+    },
+    "ir/CriticalEmbedding/NewBatch05/NamedLineCancellation.setup.json": {
+      "kind": "file",
+      "bytes": 1992637,
+      "sha256": "eefca172802d1fd0b9355c5dfe512ca7c599a0b335be97ea7f78bcd610c4ad64"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PositivePairingSelection.c": {
+      "kind": "file",
+      "bytes": 2062,
+      "sha256": "a1464caa39a1db4e49b14d55dc313d4c0ef1d722467e00aaca3246ee6b3b7f6a"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PositivePairingSelection.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "0a61c85a83aa8c0f941b307226b5c6e4c8dafa852f620e1452fe97c397f50ba5"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PositivePairingSelection.setup.json": {
+      "kind": "file",
+      "bytes": 1660348,
+      "sha256": "5ac9201851f3b60dd070bcbd757d6890bb9465f2fb99bc04c1a9e585a62ca662"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PullbackInterval.c": {
+      "kind": "file",
+      "bytes": 3482,
+      "sha256": "0ca7c3eddbc4b9c00805265db4be59b52a187f4975d24933b27f98650d7d0591"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PullbackInterval.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "bbc398b4894bb82a4af4e6aabe2d885986e4dca83f83768437054d877b6941ed"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PullbackInterval.setup.json": {
+      "kind": "file",
+      "bytes": 1005008,
+      "sha256": "bf34589ab2a24ae0cb42cdb13d5d2591a10348ce39c088d4b57ec13aa1e1b107"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PullbackKernelAtlas.c": {
+      "kind": "file",
+      "bytes": 967013,
+      "sha256": "0334134c7eef75d85e3a7c84947297edbb3a4b552dfbc36db8063026f8316d0d"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PullbackKernelAtlas.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "3a578bc399cb0fece2261f2a3b905cf5eabfae1e3853889b049e0a5fb7e00743"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PullbackKernelAtlas.setup.json": {
+      "kind": "file",
+      "bytes": 1988089,
+      "sha256": "e89bd8bce4c955ce16704a09c1007f1445aadfccc2203c14da15eeeea307fc66"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PullbackStableEquivalence.c": {
+      "kind": "file",
+      "bytes": 1514,
+      "sha256": "449ac87dee8ee4ae607452da25ebd957b0f0987222dc1f65f79ba1ac06d5a8bd"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PullbackStableEquivalence.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "07af51797305967f3010b352ff5e3dcb5f6f579dc6d35009c3e267ba94f57bcb"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PullbackStableEquivalence.setup.json": {
+      "kind": "file",
+      "bytes": 1365452,
+      "sha256": "cfb7cc0403679c75112cda5cbb2ede97269c2db620ee54980a409b87af41f27c"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PullbackTransport.c": {
+      "kind": "file",
+      "bytes": 20360,
+      "sha256": "6d1cf126ba7cfc81dced354e9ee6455d8b37bee0d2bc585ff8ae03016884a0a5"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PullbackTransport.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "2c649772c856119707bc1ccfd3c36a9b4212993909502f29a8ca293602e93ad3"
+    },
+    "ir/CriticalEmbedding/NewBatch05/PullbackTransport.setup.json": {
+      "kind": "file",
+      "bytes": 1991439,
+      "sha256": "01f737572b276d8352646bffbfd0b7f61f6d3cd5bc11659572a4562c2503e185"
+    },
+    "ir/CriticalEmbedding/NewBatch05/RelativePullbackTransport.c": {
+      "kind": "file",
+      "bytes": 1543,
+      "sha256": "fa43c62aba18a9c0cc9f795da18438f6b23b430b44d2cb6a20bdb674661eeb07"
+    },
+    "ir/CriticalEmbedding/NewBatch05/RelativePullbackTransport.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "2b55895b1b34b50b7daa7d87aa8a75bc13aa07d5c34b568f738122665459a976"
+    },
+    "ir/CriticalEmbedding/NewBatch05/RelativePullbackTransport.setup.json": {
+      "kind": "file",
+      "bytes": 1991619,
+      "sha256": "4705bd092adc2b2cd834c202087799a6f01a9bf9cbd2504b3b484f0ce1d5fdf7"
+    },
+    "ir/CriticalEmbedding/NewBatch05/RieszRowSplitting.c": {
+      "kind": "file",
+      "bytes": 500788,
+      "sha256": "9f525bf93b344d72b011d29e803eae6f275c373464121e15d490c22500dd20f7"
+    },
+    "ir/CriticalEmbedding/NewBatch05/RieszRowSplitting.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "53057382f5d410868aeb18ca8d7fed24cff2189dbb2cb8a3aa3f2d2fba34eb1f"
+    },
+    "ir/CriticalEmbedding/NewBatch05/RieszRowSplitting.setup.json": {
+      "kind": "file",
+      "bytes": 1985534,
+      "sha256": "a661f347b17270dd1183553c6dd726df53b85a47989d427c0e1413c3b755e9ca"
+    },
+    "ir/CriticalEmbedding/NewBatch05/SmoothBundleIsomorphism.c": {
+      "kind": "file",
+      "bytes": 3729,
+      "sha256": "154590368f3878caa1d4e9ee4724954e1c64602d5ce571c537d39563e47d9de2"
+    },
+    "ir/CriticalEmbedding/NewBatch05/SmoothBundleIsomorphism.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "29278f76f9fb96c13686a0b9897c7697eefe9409f285bd6a890133ad58c8eccb"
+    },
+    "ir/CriticalEmbedding/NewBatch05/SmoothBundleIsomorphism.setup.json": {
+      "kind": "file",
+      "bytes": 2162292,
+      "sha256": "6f9ba8dc16dc9a8f3300183bb4c688b61af460b211fa778a20e3fad28601d824"
+    },
+    "ir/CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.c": {
+      "kind": "file",
+      "bytes": 359761,
+      "sha256": "dc765eb588d164eee155521f79f821c7e26815f00eae9bd6cfc8b3b724e21dcf"
+    },
+    "ir/CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "620f51d53f861a853326f77fa36c643acc047f16dfcb84ad6a01052f2fb56db2"
+    },
+    "ir/CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.setup.json": {
+      "kind": "file",
+      "bytes": 2219171,
+      "sha256": "bd8eb8f9819c83058c5603afb9fc1be3986627b3d3523be599435b8bbce1a1cf"
+    },
+    "ir/CriticalEmbedding/NewBatch05/TwoLineElection.c": {
+      "kind": "file",
+      "bytes": 4406,
+      "sha256": "52ca9a6f69d530b8973bb457c64ca6647876310c6c94e4480845e41bdae826bf"
+    },
+    "ir/CriticalEmbedding/NewBatch05/TwoLineElection.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "77c096afe1a8d312e92e1868083be96605dee62cf9b42116deedc31d258c3788"
+    },
+    "ir/CriticalEmbedding/NewBatch05/TwoLineElection.setup.json": {
+      "kind": "file",
+      "bytes": 2018821,
+      "sha256": "5e44fa0e9950e374781be6dcb88b6adb51ef0ce0dbeb28f81dbc6ed0bd6daee4"
+    },
+    "ir/CriticalEmbedding/NewBatch05/TwoStepBridge.c": {
+      "kind": "file",
+      "bytes": 4612,
+      "sha256": "d3bb4b2a4ea476a0f3e5f5ccef53426b3f0bf23763df304fd4dd04db8e144b62"
+    },
+    "ir/CriticalEmbedding/NewBatch05/TwoStepBridge.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "615bbd703e26d51ca5f05e5edf16f591c5fb7773edc9751a2a362511c630777f"
+    },
+    "ir/CriticalEmbedding/NewBatch05/TwoStepBridge.setup.json": {
+      "kind": "file",
+      "bytes": 1991265,
+      "sha256": "8662182b5dfaa9f57e394115b1ef13250f694e87aff61c265ac9cb6f6caf15a8"
+    },
+    "ir/CriticalEmbedding/NewBatch05/UnitSubdivision.c": {
+      "kind": "file",
+      "bytes": 1739,
+      "sha256": "3252ca2cc3e8d13274188f3bd2f00cc45a0337054cfa811a27319e23d4a6d6b6"
+    },
+    "ir/CriticalEmbedding/NewBatch05/UnitSubdivision.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "8538e26a9e5dae14f1ff361dfed393736c6265ab5af4f287dd5c2c56f48211bf"
+    },
+    "ir/CriticalEmbedding/NewBatch05/UnitSubdivision.setup.json": {
+      "kind": "file",
+      "bytes": 1424319,
+      "sha256": "5767e725498c67b9404d3209f5b67233ec80c4b41c3bcbdcc9f8b445d891a5fd"
+    },
+    "ir/CriticalEmbedding/Stress/BundleSupportedVariations.c": {
+      "kind": "file",
+      "bytes": 2092,
+      "sha256": "504fe759c2fc548c8c28e89a1036236821ac1d0682af49e2b6be34e29a055b17"
+    },
+    "ir/CriticalEmbedding/Stress/BundleSupportedVariations.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "7b12d520f8e5a7b62f878540187b2cf8b00f7d4fab1f7440069a9bb6c02e7aa8"
+    },
+    "ir/CriticalEmbedding/Stress/BundleSupportedVariations.setup.json": {
+      "kind": "file",
+      "bytes": 1989128,
+      "sha256": "93bca4434a114d6f27d91fd4bfeb453865fed19db6c38ddb907aa0ddd7cdc8c5"
+    },
+    "ir/CriticalEmbedding/Stress/KernelSurjectivity.c": {
+      "kind": "file",
+      "bytes": 7154,
+      "sha256": "cfac942b0a4010be9be5e66c8e52f21d1e0597c2ca2b3b9b340a26cd509523ae"
+    },
+    "ir/CriticalEmbedding/Stress/KernelSurjectivity.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "e815ab548e77a8cd839d87eb2e11674441cf62a3bbcb3d76b9342bfedd60ae81"
+    },
+    "ir/CriticalEmbedding/Stress/KernelSurjectivity.setup.json": {
+      "kind": "file",
+      "bytes": 1698941,
+      "sha256": "67e7a29413e0301ef27471bc2d2e509be184fff39a089c6162df14e465334c69"
+    },
+    "ir/CriticalEmbedding/Stress/ReferenceNormalVariations.c": {
+      "kind": "file",
+      "bytes": 2133,
+      "sha256": "fa36ea2c29e9b4a7d3a6003bf389c5dae929e2346de257308c1124e0b72260be"
+    },
+    "ir/CriticalEmbedding/Stress/ReferenceNormalVariations.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "eeb31aae52047f03fa30924d6d211ffd15328b4cde960aef52848e0f1c802d40"
+    },
+    "ir/CriticalEmbedding/Stress/ReferenceNormalVariations.setup.json": {
+      "kind": "file",
+      "bytes": 1798899,
+      "sha256": "6a823f11ecb362670878a0fc0d7f876584c61f627fffce544bbb792c562e1b21"
+    },
+    "ir/CriticalEmbedding/Stress/ReferenceRankSeed.c": {
+      "kind": "file",
+      "bytes": 2398,
+      "sha256": "411d87a3394b5172b9f53cee7c45f08d1c7d5047c0283223f335898bacdfd3b5"
+    },
+    "ir/CriticalEmbedding/Stress/ReferenceRankSeed.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "59d71bcf03dcc55a489e55f0f5627244016aba5c747e4202713bb203529e2bac"
+    },
+    "ir/CriticalEmbedding/Stress/ReferenceRankSeed.setup.json": {
+      "kind": "file",
+      "bytes": 1799071,
+      "sha256": "dcbad45e9581b6c0f7549fedfea2eaa39964ca5f2c54f8603be8141053394c7d"
+    },
+    "ir/CriticalEmbedding/Stress/ReferenceSeedAvoidance.c": {
+      "kind": "file",
+      "bytes": 2174,
+      "sha256": "150b9db8265520ccb2aeccecaadb1ee43383e3e41e0b73e016b2f00a250ea967"
+    },
+    "ir/CriticalEmbedding/Stress/ReferenceSeedAvoidance.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "a294c6ad201cba1c56aa572548d6aa4e3e400c47029d1051f14281baeb4c855c"
+    },
+    "ir/CriticalEmbedding/Stress/ReferenceSeedAvoidance.setup.json": {
+      "kind": "file",
+      "bytes": 1907110,
+      "sha256": "5a3dee7209770bc24617bd08ff1d3f765b2f17232cc9eef535b6e94bdac8e8f3"
+    },
+    "ir/CriticalEmbedding/Stress/Phase1/FiberInterface.c": {
+      "kind": "file",
+      "bytes": 13939,
+      "sha256": "31c44e696ca1fd046ed595da96a50a9f11534d61e8a52ba625f6c9deb0d5bde9"
+    },
+    "ir/CriticalEmbedding/Stress/Phase1/FiberInterface.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "f320b87e2abeff70caa9fc7835579a9ba66dd0851bb2c44bb26d034c6bb08dc1"
+    },
+    "ir/CriticalEmbedding/Stress/Phase1/FiberInterface.setup.json": {
+      "kind": "file",
+      "bytes": 1698772,
+      "sha256": "0f1948991bf36b0c2a717dafcb37962ca313162fab6080d740554ae45c441648"
+    },
+    "ir/CriticalEmbedding/NewBatch10/ProjectedStableInverse.c": {
+      "kind": "file",
+      "bytes": 3775,
+      "sha256": "c2f324a4a3d78498e173602511aa83af09f66a7b5096e9638f171c7d0769aeec"
+    },
+    "ir/CriticalEmbedding/NewBatch10/ProjectedStableInverse.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "26560d706714551d727a9f175b3c32c2e66706ac4b5a205fcf53acfca8e2e392"
+    },
+    "ir/CriticalEmbedding/NewBatch10/ProjectedStableInverse.setup.json": {
+      "kind": "file",
+      "bytes": 1359159,
+      "sha256": "4396adbc1dafc190dffa48972452ecac079976d066a6aec76a34640808510d13"
+    },
+    "ir/CriticalEmbedding/NewBatch10/TransverseComplement.c": {
+      "kind": "file",
+      "bytes": 3761,
+      "sha256": "c908c2dbe99ae7eb9f6e6d3c7b315fe39aba40fd528ed51a46dedc7cc475391f"
+    },
+    "ir/CriticalEmbedding/NewBatch10/TransverseComplement.c.hash": {
+      "kind": "file",
+      "bytes": 16,
+      "sha256": "51209c64748c9890f666006ebcbec046b85b2028d6608eb655b060315b2bdf86"
+    },
+    "ir/CriticalEmbedding/NewBatch10/TransverseComplement.setup.json": {
+      "kind": "file",
+      "bytes": 1358610,
+      "sha256": "005d7b40f1e10abda782d7fef85549a19db815d7e2b9c52e1b73140d2560efe5"
+    }
+  },
+  "shared_packages_toolchain_other_windows_untouched": true,
+  "before_workspace_free_bytes": 1294860288,
+  "before_tmp_free_bytes": 2860056576,
+  "after_workspace_free_bytes": 1536167936,
+  "after_tmp_free_bytes": 2618691584,
+  "elapsed_seconds": 1.5267057950040908
+}

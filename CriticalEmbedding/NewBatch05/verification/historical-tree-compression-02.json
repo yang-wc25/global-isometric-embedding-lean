@@ -1,0 +1,57 @@
+{
+  "historical_files": [
+    {
+      "path": "main-sync-19_tree.json",
+      "source_sha256": "ceddf0f9c6f0b458cc1a0995f344b6ebaf6251b75d6e1c252dc155d7a3a626e4",
+      "original_bytes": 2445771,
+      "gzip_bytes": 272595,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "main-sync-20_tree.json",
+      "source_sha256": "e3a50b5c6a63662e258d268aea39123ea275bb6ef06bdfd4e5b8ccbeb152513a",
+      "original_bytes": 2561027,
+      "gzip_bytes": 285132,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "main-sync-21_tree.json",
+      "source_sha256": "533fbf21eef25393f6f3a1a4226518e4fb1cd9fd232efd74c98b163af4d0f8b0",
+      "original_bytes": 2612468,
+      "gzip_bytes": 290877,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "main-sync-22_tree.json",
+      "source_sha256": "94e6652f00f4af6d6afef8f5b9ac9cbcb0682bb9860f3d50c8b248ae7f2ad9db",
+      "original_bytes": 2633552,
+      "gzip_bytes": 293288,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "main-sync-23_tree.json",
+      "source_sha256": "3a75ffed656f7004633497460f5a4ef314b3f3c46b4de23766df176852751341",
+      "original_bytes": 2656609,
+      "gzip_bytes": 295489,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "packet5_published_tree.json",
+      "source_sha256": "740c5a76e16a076c39c6df37d085b19691e973f6c2cb1770980cbd61216e2472",
+      "original_bytes": 2693926,
+      "gzip_bytes": 299532,
+      "roundtrip_exact": true
+    },
+    {
+      "path": "remote_packet3_sync_tree.json",
+      "source_sha256": "cae6d0b35ae83895ec425164a56b59b9581edddf0c8d58f380e95f5c4cf67083",
+      "original_bytes": 1458643,
+      "gzip_bytes": 193548,
+      "roundtrip_exact": true
+    }
+  ],
+  "only_completed_own_api_tree_downloads": true,
+  "all_source_logs_receipts_and_active_builds_untouched": true,
+  "before_free_bytes": 80822272,
+  "after_free_bytes": 95940608
+}

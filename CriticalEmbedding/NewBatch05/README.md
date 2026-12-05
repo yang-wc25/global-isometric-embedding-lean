@@ -6,14 +6,14 @@ The mathematical source remains 60a95780c6dbbfca98a43b67b6837965cf17ff1d, TeX bl
 
 ## Current integration boundary
 
-Four packets are published and independently checked. The latest is
-`5141253d4fad314a0e434eb17ea376110eb2055b`, with expected parent
-`078f11997b6a2493f372d446d44d1f9b1c704a0b` and `force=false`.
-All 75 full submitted contents and Git blobs were read back at that
-immutable commit; the tree change was exactly the 75 owned paths.
-After eight downloaded Lean files were materialized, the same six-target
-Lake command actually passed again: 3,269 jobs in 2.937378 seconds.
-All 31 published source hashes remained unchanged. This follow-up uses
+Five packets are published and independently checked. The latest is
+`d72d50c1e0dbab451d9f6cdaeb0eae8a5c752aee`, with expected parent
+`8b64fcae5097893c918758075c4a1e99a55d1535` and `force=false`.
+All 107 full submitted contents and Git blobs were read back at that
+immutable commit; the tree change was exactly the 107 owned paths.
+After seven downloaded Lean files were materialized, the same seven-target
+Lake command actually passed again: 3,276 jobs in 2.155943 seconds.
+All 38 published source hashes remained unchanged. This follow-up uses
 valid build artifacts and is not a forced clean source rebuild.
 
 The four published independent scopes contain 127 axiom queries.
@@ -27,8 +27,18 @@ The fifth packet's seven-target Lake integration exited 0: 3,276 jobs in
 UT21 has separately passed its first strict source and four-query
 import check. UT23 passed strict attempt 06 and all six native queries.
 UT22 has also passed strict source and independent import attempt 04.
-These three remain outside the fifth packet, together with the subsequent
-registered UT24 consumer.
+UT24 passed strict attempt 03, retaining the same underlying equivalence
+across the proved product-model equality. The four-module material reader
+passed whole-file strict attempt 05: twelve producer names and three
+substantive consumers, all fifteen native closures exactly the standard
+three axioms. Its nine source/object inputs remained unchanged. These
+six independently checked scopes contain 161 native queries. The sixth
+packet's 44-source, eight-target Lake run exited 0: 3,282 jobs in
+191.817015 seconds, with all 44 before/after/current hashes equal.
+UT25 and UT26 have separate strict successes for the original Hom-section
+criterion and the same original-order comparison's two Hom sections;
+they are excluded from the sixth packet. UT27's five angle-atlas interfaces
+were registered after independent plan review and await strict validation.
 The original smooth onto geometric held table and the global theorem
 remain open; the root entry still defines the target proposition
 without a proof term.

@@ -1,0 +1,11 @@
+{
+  "from_commit": "db3a1cfb7ea284317f7ef3f8c1497778f1bf0f51",
+  "to_commit": "dba769b24b3f0da4dfdc4e3f36ea91ba9aaad533",
+  "path": "CriticalEmbedding/NewBatch06/PhysicalPlaneElection.lean",
+  "complete_public_header_exactly_unchanged": true,
+  "old_sha256": "24a200194cea904813d541a4df7d249e27d5d9e9ed4862d4aee6c3a32bd61c18",
+  "new_sha256": "93fb09ee078d867cb60b41c87cabd9afc929409570403b6579b3bdf4158bde31",
+  "proof_review": "Original frame extraction is replaced by the same physical crossing certificate; public signature byte-equal. Source excluded from all present NewBatch05 project import closures.",
+  "own_project_import_closure_count": 79,
+  "in_own_import_closure": false
+}

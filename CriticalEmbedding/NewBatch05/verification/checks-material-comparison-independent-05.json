@@ -1,0 +1,107 @@
+{
+  "start_utc": "2026-12-05T21:05:26.119975+00:00",
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/b3e2c98215a8/independent_review/build/CriticalEmbedding/NewBatch05/ChecksMaterialComparison.olean",
+    "CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean"
+  ],
+  "lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": "1b2acda4f38ab9a3c3e7aebe86fd2c46775de7fab3aa6df4c8ed580f62c64be0",
+  "exit_code": 0,
+  "inputs_sha256": {
+    "CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean": "1b2acda4f38ab9a3c3e7aebe86fd2c46775de7fab3aa6df4c8ed580f62c64be0",
+    "CriticalEmbedding/NewBatch05/IteratedMaterialKernelPullback.lean": "5ab31824971661c13d0efbe64c86ff26d957e60a7097e3336d0ad683d0e86364",
+    "CriticalEmbedding/NewBatch05/IteratedMaterialKernelPullback.olean": "146aedab290a5d9ae844159c4c53402d9bbc49b9a8ab7f4c41653c7efaba8b78",
+    "CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.lean": "6a93cc3acdea687e4a643a2453c3a5c0df5e68f4459801486e13063f593dc460",
+    "CriticalEmbedding/NewBatch05/FixedMaterialKernelComparison.olean": "c48d07fe1f345cbb05e0247f7c264c914a4525eddbc1b9aaeb4f932467028a8b",
+    "CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean": "062aaba023d67487a757bbe8711e82b8eb374e4f6537c64a2cff6c9471cbc488",
+    "CriticalEmbedding/NewBatch05/MaterialOrderTransport.olean": "40cc1142548281a2265794574ba09d7dd0d333372aaf170b720e0abedc1139ff",
+    "CriticalEmbedding/NewBatch05/OriginalMaterialKernelComparison.lean": "5525b0b4e56625adbc1767d3855777edd27eee1e105aa906eb11f98c0eeaada5",
+    "CriticalEmbedding/NewBatch05/OriginalMaterialKernelComparison.olean": "9f4bfa973e72920ad54178f99a9909501fc5ce5ccdebe7ed0aed5452b8e50fd4"
+  },
+  "inputs_unchanged": true,
+  "log_sha256": "af69b76c6fd9f13e1f312fc109d35a0820807a929d852adadca2ac0954069ed6",
+  "axioms": {
+    "CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullback_param_contMDiff_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.exists_fixed_material_kernel_comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.exists_original_material_kernel_comparison": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksMaterialComparison.iterated_material_kernel_curve_iff_ambient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksMaterialComparison.material_order_commutes_with_kernel_inclusion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch05.ChecksMaterialComparison.original_material_curves_and_reading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "all_queries_verified": true,
+  "consumer_object_sha256": "02a5c7a44ccbb6a3d53d191566c7cdcad2e688fb9bbf3a9d31d266a57f3d1eb6"
+}

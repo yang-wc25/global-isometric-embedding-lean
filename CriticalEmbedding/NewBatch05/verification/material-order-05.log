@@ -1,0 +1,36 @@
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:223:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace K₂ fun x => ↥(↑(H x)).ker)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:227:16: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace K₂ fun x => ↥(↑(HMv x)).ker)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:235:4: error: Function expected at
+  κ
+but this term has type
+  TotalSpace K₂ Kz ≃ₘ⟮((IM.prod ID).prod IT).prod 𝓘(ℝ, K₂), (IA.prod ID).prod 𝓘(ℝ, K₂)⟯ TotalSpace K₂ Kb
+
+Note: Expected a function because this term is being applied to the argument
+  u
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph_symm_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

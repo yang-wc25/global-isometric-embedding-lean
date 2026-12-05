@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-05T21:19:45.558603+00:00",
+  "candidate_parent": "799d5b714f471e911dccd84754a02b352d8ce600",
+  "observed_main": "51681b9c78719bddd0a582f88438f776152a0541",
+  "git_write_attempted": false,
+  "kind": "second read-only preflight detected main advance; no CAS attempted",
+  "original_candidate_sha256": "b040a4cd73191598ad67899c0b4e35273fec1ac70a456760f6c1eac486f657f2",
+  "original_manifest_sha256": "cb399a41b523da3901f89f3bf09134320a63feadcae56b1bd7ab474fbcadcb73",
+  "sync_receipt": "main-sync-28.json",
+  "changed_external_blobs": 186,
+  "existing_Lean_root_control_pin_owned_changes": [],
+  "source_scope_unchanged": true
+}

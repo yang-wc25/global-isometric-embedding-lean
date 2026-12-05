@@ -1,0 +1,187 @@
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:53:26: error: Application type mismatch: The argument
+  contMDiff_fst
+has type
+  ContMDiff (ModelWithCorners.prod ?m.616 ?m.625) ?m.616 ?m.629 Prod.fst
+but is expected to have type
+  ContMDiff (IA.prod ID) (ModelWithCorners.prod ?m.644 IT) ∞ fun x =>
+    (((Equiv.refl M).prodCongr (Diffeomorph.prodComm ID IT D Θ ∞).toEquiv).symm ((Equiv.prodAssoc M Θ D).symm.symm x)).2
+in the application
+  ContMDiff.comp contMDiff_snd contMDiff_fst
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:85:25: error: Application type mismatch: The argument
+  u.snd
+has type
+  (⇑(ContMDiffMap.comp.{0, max (max u_1 u_4) u_7, max u_1 u_4, max (max u_2 u_5) u_8, max u_2 u_5,
+            max (max u_3 u_6) u_9, max u_3 u_6, u_1, u_2, u_3}
+          (orderFirst IM ID) (orderFirst (IM.prod ID) IT)) *ᵖ
+      V)
+    u.proj
+but is expected to have type
+  (⇑(ContMDiffMap.comp.{0, max (max u_1 u_4) u_7, max u_1 u_7, max (max u_2 u_5) u_8, max u_2 u_8,
+            max (max u_3 u_6) u_9, max u_3 u_9, u_1, u_2, u_3}
+          (orderFirst IM IT) (orderFirst IA ID)) *ᵖ
+      V)
+    (materialOrder u.proj)
+in the application
+  ⟨materialOrder u.proj, u.snd⟩
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:85:60: error: Application type mismatch: The argument
+  v.snd
+has type
+  (⇑(ContMDiffMap.comp.{0, max (max u_1 u_4) u_7, max u_1 u_7, max (max u_2 u_5) u_8, max u_2 u_8,
+            max (max u_3 u_6) u_9, max u_3 u_9, u_1, u_2, u_3}
+          (orderFirst IM IT) (orderFirst IA ID)) *ᵖ
+      V)
+    v.proj
+but is expected to have type
+  (⇑(ContMDiffMap.comp.{0, max (max u_1 u_4) u_7, max u_1 u_4, max (max u_2 u_5) u_8, max u_2 u_5,
+            max (max u_3 u_6) u_9, max u_3 u_6, u_1, u_2, u_3}
+          (orderFirst IM ID) (orderFirst (IM.prod ID) IT)) *ᵖ
+      V)
+    (materialOrder.symm v.proj)
+in the application
+  ⟨materialOrder.symm v.proj, v.snd⟩
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:102:0: error: Not a definitional equality: the left-hand side
+  (materialOrderAmbientDiffeomorph F V) u
+is not definitionally equal to the right-hand side
+  ⟨((u.proj.1.1, u.proj.2), u.proj.1.2), u.snd⟩
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:103:85: error: Type mismatch
+  rfl
+has type
+  ?m.213 = ?m.213
+but is expected to have type
+  (materialOrderAmbientDiffeomorph F V) u = ⟨((u.proj.1.1, u.proj.2), u.proj.1.2), u.snd⟩
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:105:0: error: Not a definitional equality: the left-hand side
+  (materialOrderAmbientDiffeomorph F V).symm v
+is not definitionally equal to the right-hand side
+  ⟨((v.proj.1.1, v.proj.2), v.proj.1.2), v.snd⟩
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:106:92: error: Type mismatch
+  rfl
+has type
+  ?m.234 = ?m.234
+but is expected to have type
+  (materialOrderAmbientDiffeomorph F V).symm v = ⟨((v.proj.1.1, v.proj.2), v.proj.1.2), v.snd⟩
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:150:41: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  b.1.1
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:158:42: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHMv` has not been implemented
+  HMv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:160:4: error(lean.unknownIdentifier): Unknown identifier `H`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:160:6: error(lean.unknownIdentifier): Unknown identifier `hH`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:163:42: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  b.1.1
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:166:36: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (H z).ker
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:167:36: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  ((HMv) b).ker
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:172:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑((orderFirst IM ID).comp (orderFirst (IM.prod ID) IT)) *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:173:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑((orderFirst IM ID).comp (orderFirst (IM.prod ID) IT)) *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:174:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHMv` has not been implemented
+  HMv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:175:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHMv` has not been implemented
+  HMv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:176:71: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termKz` has not been implemented
+  Kz
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:176:90: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termKb` has not been implemented
+  Kb
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:177:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑((orderFirst IM ID).comp (orderFirst (IM.prod ID) IT)) *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:178:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑((orderFirst IM ID).comp (orderFirst (IM.prod ID) IT)) *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:179:11: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHMv` has not been implemented
+  HMv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:176:99: error: unsolved goals
+EM : Type u_1
+HM : Type u_2
+M : Type u_3
+ED : Type u_4
+HD : Type u_5
+D : Type u_6
+ET : Type u_7
+HT : Type u_8
+Θ : Type u_9
+inst✝²⁵ : NormedAddCommGroup EM
+inst✝²⁴ : NormedSpace ℝ EM
+inst✝²³ : TopologicalSpace HM
+inst✝²² : TopologicalSpace M
+inst✝²¹ : ChartedSpace HM M
+IM : ModelWithCorners ℝ EM HM
+inst✝²⁰ : NormedAddCommGroup ED
+inst✝¹⁹ : NormedSpace ℝ ED
+inst✝¹⁸ : TopologicalSpace HD
+inst✝¹⁷ : TopologicalSpace D
+inst✝¹⁶ : ChartedSpace HD D
+ID : ModelWithCorners ℝ ED HD
+inst✝¹⁵ : NormedAddCommGroup ET
+inst✝¹⁴ : NormedSpace ℝ ET
+inst✝¹³ : TopologicalSpace HT
+inst✝¹² : TopologicalSpace Θ
+inst✝¹¹ : ChartedSpace HT Θ
+IT : ModelWithCorners ℝ ET HT
+F : Type u_10
+W : Type u_11
+inst✝¹⁰ : NormedAddCommGroup F
+inst✝⁹ : InnerProductSpace ℝ F
+inst✝⁸ : FiniteDimensional ℝ F
+inst✝⁷ : NormedAddCommGroup W
+inst✝⁶ : InnerProductSpace ℝ W
+V : M → Type u_12
+inst✝⁵ : (m : M) → NormedAddCommGroup (V m)
+inst✝⁴ : (m : M) → NormedSpace ℝ (V m)
+inst✝³ : TopologicalSpace (TotalSpace F V)
+inst✝² : FiberBundle F V
+inst✝¹ : VectorBundle ℝ F V
+inst✝ : ContMDiffVectorBundle ∞ F V IM
+H : (sorry × sorry) × sorry → V sorry →L[ℝ] W
+hH : sorry
+ho : ∀ (z : (sorry × sorry) × sorry), Function.Surjective ⇑(H z)
+this✝ : TopologicalSpace (TotalSpace K₂ fun x => ↥(↑(sorry x)).ker) :=
+  (euclideanModelPrebundle sorry).totalSpaceTopology
+this : FiberBundle K₂ fun x => ↥(↑(sorry x)).ker := (euclideanModelPrebundle sorry).toFiberBundle
+⊢ sorry
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:195:64: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termKz` has not been implemented
+  Kz
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:196:34: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termKb` has not been implemented
+  Kb
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:198:69: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termKb` has not been implemented
+  Kb
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:199:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑((orderFirst IM ID).comp (orderFirst (IM.prod ID) IT)) *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:200:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑((orderFirst IM ID).comp (orderFirst (IM.prod ID) IT)) *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:201:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHMv` has not been implemented
+  HMv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:202:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHMv` has not been implemented
+  HMv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:203:41: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termKz` has not been implemented
+  Kz
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_symm_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph' depends on axioms: [sorryAx]
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:211:14: error(lean.unknownIdentifier): Unknown constant `materialOrderKernelDiffeomorph_apply`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:212:14: error(lean.unknownIdentifier): Unknown constant `materialOrderKernelDiffeomorph_symm_apply`

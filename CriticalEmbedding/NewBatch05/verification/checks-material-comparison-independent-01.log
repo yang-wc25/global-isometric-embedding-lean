@@ -1,0 +1,163 @@
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:107:50: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:108:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:113:49: error: unknown free variable `_fvar.1036103`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:113:49: error: unknown free variable `_fvar.1036178`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:113:49: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:114:31: error: unknown free variable `_fvar.1036103`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:114:31: error: unknown free variable `_fvar.1036178`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:114:31: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑p *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:115:49: error: unknown free variable `_fvar.1036103`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:115:49: error: unknown free variable `_fvar.1036178`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:116:31: error: unknown free variable `_fvar.1036103`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:116:31: error: unknown free variable `_fvar.1036178`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:118:72: error(lean.unknownIdentifier): Unknown identifier `hL`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:118:75: error(lean.unknownIdentifier): Unknown identifier `ho`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:120:63: error(lean.unknownIdentifier): Unknown identifier `hL`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:120:66: error(lean.unknownIdentifier): Unknown identifier `ho`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:136:28: error: unexpected token 'I'; expected '_' or identifier
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:145:42: error: Unknown identifier `readerFirst` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:147:23: error: Unknown identifier `readerFirst` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:148:23: error: Unknown identifier `readerFirst` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:159:63: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.0.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.termPZ` has not been implemented
+  pZ
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:160:61: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.0.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.termPZ` has not been implemented
+  pZ
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:164:46: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.0.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.termPZ` has not been implemented
+  pZ
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:167:15: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:168:15: error: declaration uses `sorry`
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:177:60: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.0.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.termPZ` has not been implemented
+  pZ
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:178:60: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.0.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.termPB` has not been implemented
+  pB
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:178:60: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.0.CriticalEmbedding.NewBatch05.ChecksMaterialComparison.termPA` has not been implemented
+  pA
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:259:35: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑readerCompareProjection *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:260:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑readerCompareProjection *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:280:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑readerCompareProjection *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:281:31: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiberBundle F (⇑readerCompareProjection *ᵖ V)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:286:39: error: Type mismatch
+  raw
+has type
+  @Diffeomorph ℝ DenselyNormedField.toNontriviallyNormedField (((GM × EuclideanSpace ℝ (Fin 1)) × GT) × Q)
+    Prod.normedAddCommGroup Prod.normedSpace (((GM × EuclideanSpace ℝ (Fin 1)) × GT) × Q) Prod.normedAddCommGroup
+    Prod.normedSpace (ModelProd (ModelProd (ModelProd GM (EuclideanHalfSpace 1)) GT) Q)
+    (instTopologicalSpaceModelProd (ModelProd (ModelProd GM (EuclideanHalfSpace 1)) GT) Q)
+    (ModelProd (ModelProd (ModelProd GM (EuclideanHalfSpace 1)) GT) Q)
+    (instTopologicalSpaceModelProd (ModelProd (ModelProd GM (EuclideanHalfSpace 1)) GT) Q)
+    (((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W))
+    (((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)) TS
+    (euclideanModelPrebundle
+        (bundleKernelPrebundle F W ((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT))
+          (⇑CriticalEmbedding.NewBatch05.originalComparisonProjection✝ *ᵖ V) (Trivial ((M × ↑I) × Θ) W) H hH
+          ho)).totalSpaceTopology
+    FiberBundle.chartedSpace
+    (TotalSpace Q
+      (⇑CriticalEmbedding.NewBatch05.originalComparisonProjection✝ *ᵖ
+        (NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.originalComparisonBaseRow✝ H d₀ θ₀))))
+    (Pullback.TotalSpace.topologicalSpace Q
+      (NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.originalComparisonBaseRow✝ H d₀ θ₀))
+      ⇑CriticalEmbedding.NewBatch05.originalComparisonProjection✝)
+    FiberBundle.chartedSpace ∞
+but is expected to have type
+  @Diffeomorph ℝ DenselyNormedField.toNontriviallyNormedField (((GM × EuclideanSpace ℝ (Fin 1)) × GT) × Q)
+    Prod.normedAddCommGroup Prod.normedSpace (((GM × EuclideanSpace ℝ (Fin 1)) × GT) × Q) Prod.normedAddCommGroup
+    Prod.normedSpace (ModelProd (ModelProd (ModelProd GM (EuclideanHalfSpace 1)) GT) Q)
+    (instTopologicalSpaceModelProd (ModelProd (ModelProd GM (EuclideanHalfSpace 1)) GT) Q)
+    (ModelProd (ModelProd (ModelProd GM (EuclideanHalfSpace 1)) GT) Q)
+    (instTopologicalSpaceModelProd (ModelProd (ModelProd GM (EuclideanHalfSpace 1)) GT) Q)
+    (((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W))
+    (((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)) TS x✝³
+    FiberBundle.chartedSpace (TotalSpace Q (⇑readerCompareProjection *ᵖ K₀))
+    (Pullback.TotalSpace.topologicalSpace Q K₀ ⇑readerCompareProjection) FiberBundle.chartedSpace ∞
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:287:81: error: Type mismatch
+  h u
+has type
+  raw u = ⟨u.proj, (S u.proj) u.snd⟩
+but is expected to have type
+  Ψ u = ⟨u.proj, (S u.proj) u.snd⟩
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:288:94: error: Type mismatch
+  hi v
+has type
+  raw.symm v = ⟨v.proj, (S v.proj).symm v.snd⟩
+but is expected to have type
+  Ψ.symm v = ⟨v.proj, (S v.proj).symm v.snd⟩
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:301:8: error: Type mismatch: After simplification, term
+  ContMDiff.comp hr hl
+ has type
+  ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ fun x => r ⟨readerCompareProjection (Ψ (c x)).proj, (Ψ (c x)).snd⟩
+but is expected to have type
+  ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ fun t => r ⟨(c t).proj.1.1, (S (c t).proj) (c t).snd⟩
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullback_param_contMDiff_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.iteratedMaterialKernelPullbackDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_fixed_material_kernel_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_original_material_kernel_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.ChecksMaterialComparison.iterated_material_kernel_curve_iff_ambient' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/NewBatch05/ChecksMaterialComparison.lean:324:14: error(lean.unknownIdentifier): Unknown constant `material_order_commutes_with_kernel_inclusion`
+'CriticalEmbedding.NewBatch05.ChecksMaterialComparison.original_material_curves_and_reading' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

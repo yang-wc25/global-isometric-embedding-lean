@@ -1,0 +1,25 @@
+{
+  "phase": "shared-lock launcher, before spawning Lean and before native queries",
+  "attempt_number": null,
+  "lean_started": false,
+  "lean_exit_code": null,
+  "launcher_exit_code": 1,
+  "launcher_session": 81829,
+  "runner": "independent_review/checks_next_runner.py",
+  "exception": "OSError: [Errno 28] No space left on device",
+  "operation": "snapshot.write_bytes(source.read_bytes())",
+  "snapshot_bytes_after_error": 0,
+  "filesystem": {
+    "mount": "/workspace",
+    "available_bytes_reported_by_df": 0,
+    "inodes_full": false
+  },
+  "source_sha256_rechecked_on_real_run_01": "5d9f070855855072600fd798f6b5d9de5beb9f9f015efea39493fbec8294eb24",
+  "recovery": {
+    "private_previous_olean_count": 6,
+    "source_bytes_minus_gzip_bytes": 3336051,
+    "all_six_roundtripped_to_original_bytes": true,
+    "fresh_reader_snapshot_before_real_lean_run_01": true
+  },
+  "evidence_scope": "Launcher observations transcribed after the filesystem recovered. No native Lean stdout or axiom result exists for this prelaunch exception."
+}

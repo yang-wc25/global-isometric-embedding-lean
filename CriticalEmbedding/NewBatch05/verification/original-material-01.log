@@ -1,0 +1,314 @@
+CriticalEmbedding/NewBatch05/OriginalMaterialKernelComparison.lean:208:46: error: Type mismatch
+  Ψraw
+has type
+  TotalSpace Q
+      (NestedRows.kernelFiber
+        (CriticalEmbedding.NewBatch05.reorderedMovingRow✝
+          H)) ≃ₘ⟮(𝓘(ℝ, GM × GT).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+    (𝓘(ℝ, GM × GT).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+    TotalSpace Q
+      (⇑(CriticalEmbedding.NewBatch05.fixedMaterialProjection✝.comp
+            CriticalEmbedding.NewBatch05.fixedPulseProjection✝) *ᵖ
+        (NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.fixedBaseRow✝ H d₀ θ₀)))
+but is expected to have type
+  TotalSpace Q
+      (NestedRows.kernelFiber
+        (originalComparisonMovingRow
+          H)) ≃ₘ⟮((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+    ((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+    TotalSpace Q (⇑(originalComparisonMaterialProjection.comp originalComparisonPulseProjection) *ᵖ K₀)
+CriticalEmbedding/NewBatch05/OriginalMaterialKernelComparison.lean:227:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ψraw ?z
+in the target expression
+  C₀.symm (Ψ ⟨((z.proj.1.1, z.proj.2), z.proj.1.2), z.snd⟩) = ⟨z.proj, (S₀ z.proj) z.snd⟩
+
+case refine_1
+GM : Type u_1
+GT : Type u_2
+M : Type u_3
+Θ : Type u_4
+F : Type u_5
+inst✝²⁴ : NormedAddCommGroup GM
+inst✝²³ : NormedSpace ℝ GM
+inst✝²² : TopologicalSpace M
+inst✝²¹ : ChartedSpace GM M
+inst✝²⁰ : NormedAddCommGroup GT
+inst✝¹⁹ : NormedSpace ℝ GT
+inst✝¹⁸ : TopologicalSpace Θ
+inst✝¹⁷ : ChartedSpace GT Θ
+inst✝¹⁶ : NormedAddCommGroup F
+inst✝¹⁵ : InnerProductSpace ℝ F
+V : M → Type u_6
+inst✝¹⁴ : (m : M) → NormedAddCommGroup (V m)
+inst✝¹³ : (m : M) → NormedSpace ℝ (V m)
+inst✝¹² : TopologicalSpace (TotalSpace F V)
+inst✝¹¹ : FiberBundle F V
+inst✝¹⁰ : VectorBundle ℝ F V
+q : ℕ
+H : (z : (M × ↑I) × Θ) → V z.1.1 →L[ℝ] W
+hH : originalComparisonRowSmooth H
+ho : ∀ (z : (M × ↑I) × Θ), Function.Surjective ⇑(H z)
+d₀ : ↑I
+θ₀ : Θ
+inst✝⁹ : ContMDiffVectorBundle ∞ F V 𝓘(ℝ, GM)
+inst✝⁸ : FiniteDimensional ℝ GM
+inst✝⁷ : IsManifold 𝓘(ℝ, GM) ∞ M
+inst✝⁶ : T2Space M
+inst✝⁵ : CompactSpace M
+inst✝⁴ : FiniteDimensional ℝ GT
+inst✝³ : IsManifold 𝓘(ℝ, GT) ∞ Θ
+inst✝² : T2Space Θ
+inst✝¹ : CompactSpace Θ
+inst✝ : FiniteDimensional ℝ F
+g : ContMDiffRiemannianMetric 𝓘(ℝ, GM) ∞ F V
+hdim : Module.finrank ℝ GM + Module.finrank ℝ GT < Module.finrank ℝ F - q
+originalAtlas : VectorPrebundle ℝ Q fun x => ↥(↑(H x)).ker :=
+  euclideanModelPrebundle
+    (bundleKernelPrebundle F W ((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)) (⇑originalComparisonProjection *ᵖ V)
+      (Trivial ((M × ↑I) × Θ) W) H hH ho)
+materialAtlas : VectorPrebundle ℝ Q fun x => ↥(↑(L₀ x)).ker :=
+  euclideanModelPrebundle (bundleKernelPrebundle F W 𝓘(ℝ, GM) V (Trivial M W) L₀ ⋯ ⋯)
+movingAtlas : VectorPrebundle ℝ Q fun x => ↥(↑(originalComparisonMovingRow H x)).ker :=
+  euclideanModelPrebundle
+    (bundleKernelPrebundle F W ((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1))
+      (⇑originalComparisonPulseProjection *ᵖ (⇑originalComparisonMaterialProjection *ᵖ V)) (Trivial ((M × Θ) × ↑I) W)
+      (originalComparisonMovingRow H) ⋯ ⋯)
+x✝⁸ : TopologicalSpace (TotalSpace Q UZ) := originalAtlas.totalSpaceTopology
+x✝⁷ : FiberBundle Q UZ := originalAtlas.toFiberBundle
+x✝⁶ : TopologicalSpace (TotalSpace Q K₀) := materialAtlas.totalSpaceTopology
+x✝⁵ : FiberBundle Q K₀ := materialAtlas.toFiberBundle
+x✝⁴ : TopologicalSpace (TotalSpace Q (NestedRows.kernelFiber (originalComparisonMovingRow H))) :=
+  movingAtlas.totalSpaceTopology
+x✝³ : FiberBundle Q (NestedRows.kernelFiber (originalComparisonMovingRow H)) := movingAtlas.toFiberBundle
+x✝² : FiberBundle Q (⇑originalComparisonMaterialProjection *ᵖ K₀) :=
+  FiberBundle.pullback originalComparisonMaterialProjection
+x✝¹ : FiberBundle Q (⇑originalComparisonPulseProjection *ᵖ (⇑originalComparisonMaterialProjection *ᵖ K₀)) :=
+  FiberBundle.pullback originalComparisonPulseProjection
+x✝ : FiberBundle Q (⇑(originalComparisonMaterialProjection.comp originalComparisonPulseProjection) *ᵖ K₀) :=
+  FiberBundle.pullback (originalComparisonMaterialProjection.comp originalComparisonPulseProjection)
+S :
+  (b : (M × Θ) × ↑I) →
+    NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.reorderedMovingRow✝ H) b ≃L[ℝ]
+      NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.fixedBaseRow✝ H d₀ θ₀) b.1.1
+Ψraw :
+  TotalSpace Q
+      (NestedRows.kernelFiber
+        (CriticalEmbedding.NewBatch05.reorderedMovingRow✝
+          H)) ≃ₘ⟮(𝓘(ℝ, GM × GT).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+    (𝓘(ℝ, GM × GT).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+    TotalSpace Q
+      (⇑(CriticalEmbedding.NewBatch05.fixedMaterialProjection✝.comp
+            CriticalEmbedding.NewBatch05.fixedPulseProjection✝) *ᵖ
+        (NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.fixedBaseRow✝ H d₀ θ₀)))
+hΨ :
+  ∀ (z : TotalSpace Q (NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.reorderedMovingRow✝ H))),
+    Ψraw z = ⟨z.proj, (S z.proj) z.snd⟩
+hΨi :
+  ∀
+    (z :
+      TotalSpace Q
+        (⇑(CriticalEmbedding.NewBatch05.fixedMaterialProjection✝.comp
+              CriticalEmbedding.NewBatch05.fixedPulseProjection✝) *ᵖ
+          (NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.fixedBaseRow✝ H d₀ θ₀)))),
+    Ψraw.symm z = ⟨z.proj, (S z.proj).symm z.snd⟩
+Ψ : TotalSpace Q
+    (NestedRows.kernelFiber
+      (originalComparisonMovingRow
+        H)) ≃ₘ⟮((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+  ((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+  TotalSpace Q (⇑(originalComparisonMaterialProjection.comp originalComparisonPulseProjection) *ᵖ K₀) :=
+  sorry
+Ksigma : TotalSpace Q UZ ≃ₘ⟮((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+  ((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+  TotalSpace Q (NestedRows.kernelFiber (originalComparisonMovingRow H)) :=
+  materialOrderKernelDiffeomorph F W V H hH ho
+Cambient : TotalSpace Q
+    (⇑originalComparisonProjection *ᵖ
+      K₀) ≃ₘ⟮((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+  ((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+  TotalSpace Q (⇑originalComparisonPulseProjection *ᵖ (⇑originalComparisonMaterialProjection *ᵖ K₀)) :=
+  materialOrderAmbientDiffeomorph Q K₀
+Ccompose : TotalSpace Q
+    (⇑originalComparisonPulseProjection *ᵖ
+      (⇑originalComparisonMaterialProjection *ᵖ
+        K₀)) ≃ₘ⟮((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+  ((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+  TotalSpace Q (⇑(originalComparisonMaterialProjection.comp originalComparisonPulseProjection) *ᵖ K₀) :=
+  pullbackCompositionDiffeomorph Q K₀ originalComparisonMaterialProjection originalComparisonPulseProjection
+C₀ : TotalSpace Q
+    (⇑originalComparisonProjection *ᵖ
+      K₀) ≃ₘ⟮((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+  ((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+  TotalSpace Q (⇑(originalComparisonMaterialProjection.comp originalComparisonPulseProjection) *ᵖ K₀) :=
+  Cambient.trans Ccompose
+S₀ : (z : (M × ↑I) × Θ) → UZ z ≃L[ℝ] K₀ z.1.1 := fun z => S ((z.1.1, z.2), z.1.2)
+z : TotalSpace Q UZ
+⊢ C₀.symm (Ψ ⟨((z.proj.1.1, z.proj.2), z.proj.1.2), z.snd⟩) = ⟨z.proj, (S₀ z.proj) z.snd⟩
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun x => inst✝¹⁴ (originalComparisonMaterialProjection (originalComparisonPulseProjection x))
+  has type
+    (x : (M × Θ) × ↑I) →
+      NormedAddCommGroup (V (originalComparisonMaterialProjection (originalComparisonPulseProjection x)))
+  but is expected to have type
+    (x : (M × Θ) × ↑I) →
+      NormedAddCommGroup ((⇑originalComparisonPulseProjection *ᵖ (⇑originalComparisonMaterialProjection *ᵖ V)) x)
+  in the application
+    @NestedRows.kernelFiber ((M × Θ) × ↑I)
+      (⇑originalComparisonPulseProjection *ᵖ (⇑originalComparisonMaterialProjection *ᵖ V)) (fun x => W) fun x =>
+      inst✝¹⁴ (originalComparisonMaterialProjection (originalComparisonPulseProjection x))
+CriticalEmbedding/NewBatch05/OriginalMaterialKernelComparison.lean:233:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ψraw.symm ?z
+in the target expression
+  Ksigma.symm (Ψ.symm ⟨((z.proj.1.1, z.proj.2), z.proj.1.2), z.snd⟩) = ⟨z.proj, (S₀ z.proj).symm z.snd⟩
+
+case refine_2
+GM : Type u_1
+GT : Type u_2
+M : Type u_3
+Θ : Type u_4
+F : Type u_5
+inst✝²⁴ : NormedAddCommGroup GM
+inst✝²³ : NormedSpace ℝ GM
+inst✝²² : TopologicalSpace M
+inst✝²¹ : ChartedSpace GM M
+inst✝²⁰ : NormedAddCommGroup GT
+inst✝¹⁹ : NormedSpace ℝ GT
+inst✝¹⁸ : TopologicalSpace Θ
+inst✝¹⁷ : ChartedSpace GT Θ
+inst✝¹⁶ : NormedAddCommGroup F
+inst✝¹⁵ : InnerProductSpace ℝ F
+V : M → Type u_6
+inst✝¹⁴ : (m : M) → NormedAddCommGroup (V m)
+inst✝¹³ : (m : M) → NormedSpace ℝ (V m)
+inst✝¹² : TopologicalSpace (TotalSpace F V)
+inst✝¹¹ : FiberBundle F V
+inst✝¹⁰ : VectorBundle ℝ F V
+q : ℕ
+H : (z : (M × ↑I) × Θ) → V z.1.1 →L[ℝ] W
+hH : originalComparisonRowSmooth H
+ho : ∀ (z : (M × ↑I) × Θ), Function.Surjective ⇑(H z)
+d₀ : ↑I
+θ₀ : Θ
+inst✝⁹ : ContMDiffVectorBundle ∞ F V 𝓘(ℝ, GM)
+inst✝⁸ : FiniteDimensional ℝ GM
+inst✝⁷ : IsManifold 𝓘(ℝ, GM) ∞ M
+inst✝⁶ : T2Space M
+inst✝⁵ : CompactSpace M
+inst✝⁴ : FiniteDimensional ℝ GT
+inst✝³ : IsManifold 𝓘(ℝ, GT) ∞ Θ
+inst✝² : T2Space Θ
+inst✝¹ : CompactSpace Θ
+inst✝ : FiniteDimensional ℝ F
+g : ContMDiffRiemannianMetric 𝓘(ℝ, GM) ∞ F V
+hdim : Module.finrank ℝ GM + Module.finrank ℝ GT < Module.finrank ℝ F - q
+originalAtlas : VectorPrebundle ℝ Q fun x => ↥(↑(H x)).ker :=
+  euclideanModelPrebundle
+    (bundleKernelPrebundle F W ((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)) (⇑originalComparisonProjection *ᵖ V)
+      (Trivial ((M × ↑I) × Θ) W) H hH ho)
+materialAtlas : VectorPrebundle ℝ Q fun x => ↥(↑(L₀ x)).ker :=
+  euclideanModelPrebundle (bundleKernelPrebundle F W 𝓘(ℝ, GM) V (Trivial M W) L₀ ⋯ ⋯)
+movingAtlas : VectorPrebundle ℝ Q fun x => ↥(↑(originalComparisonMovingRow H x)).ker :=
+  euclideanModelPrebundle
+    (bundleKernelPrebundle F W ((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1))
+      (⇑originalComparisonPulseProjection *ᵖ (⇑originalComparisonMaterialProjection *ᵖ V)) (Trivial ((M × Θ) × ↑I) W)
+      (originalComparisonMovingRow H) ⋯ ⋯)
+x✝⁸ : TopologicalSpace (TotalSpace Q UZ) := originalAtlas.totalSpaceTopology
+x✝⁷ : FiberBundle Q UZ := originalAtlas.toFiberBundle
+x✝⁶ : TopologicalSpace (TotalSpace Q K₀) := materialAtlas.totalSpaceTopology
+x✝⁵ : FiberBundle Q K₀ := materialAtlas.toFiberBundle
+x✝⁴ : TopologicalSpace (TotalSpace Q (NestedRows.kernelFiber (originalComparisonMovingRow H))) :=
+  movingAtlas.totalSpaceTopology
+x✝³ : FiberBundle Q (NestedRows.kernelFiber (originalComparisonMovingRow H)) := movingAtlas.toFiberBundle
+x✝² : FiberBundle Q (⇑originalComparisonMaterialProjection *ᵖ K₀) :=
+  FiberBundle.pullback originalComparisonMaterialProjection
+x✝¹ : FiberBundle Q (⇑originalComparisonPulseProjection *ᵖ (⇑originalComparisonMaterialProjection *ᵖ K₀)) :=
+  FiberBundle.pullback originalComparisonPulseProjection
+x✝ : FiberBundle Q (⇑(originalComparisonMaterialProjection.comp originalComparisonPulseProjection) *ᵖ K₀) :=
+  FiberBundle.pullback (originalComparisonMaterialProjection.comp originalComparisonPulseProjection)
+S :
+  (b : (M × Θ) × ↑I) →
+    NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.reorderedMovingRow✝ H) b ≃L[ℝ]
+      NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.fixedBaseRow✝ H d₀ θ₀) b.1.1
+Ψraw :
+  TotalSpace Q
+      (NestedRows.kernelFiber
+        (CriticalEmbedding.NewBatch05.reorderedMovingRow✝
+          H)) ≃ₘ⟮(𝓘(ℝ, GM × GT).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+    (𝓘(ℝ, GM × GT).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+    TotalSpace Q
+      (⇑(CriticalEmbedding.NewBatch05.fixedMaterialProjection✝.comp
+            CriticalEmbedding.NewBatch05.fixedPulseProjection✝) *ᵖ
+        (NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.fixedBaseRow✝ H d₀ θ₀)))
+hΨ :
+  ∀ (z : TotalSpace Q (NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.reorderedMovingRow✝ H))),
+    Ψraw z = ⟨z.proj, (S z.proj) z.snd⟩
+hΨi :
+  ∀
+    (z :
+      TotalSpace Q
+        (⇑(CriticalEmbedding.NewBatch05.fixedMaterialProjection✝.comp
+              CriticalEmbedding.NewBatch05.fixedPulseProjection✝) *ᵖ
+          (NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.fixedBaseRow✝ H d₀ θ₀)))),
+    Ψraw.symm z = ⟨z.proj, (S z.proj).symm z.snd⟩
+Ψ : TotalSpace Q
+    (NestedRows.kernelFiber
+      (originalComparisonMovingRow
+        H)) ≃ₘ⟮((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+  ((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+  TotalSpace Q (⇑(originalComparisonMaterialProjection.comp originalComparisonPulseProjection) *ᵖ K₀) :=
+  sorry
+Ksigma : TotalSpace Q UZ ≃ₘ⟮((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+  ((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+  TotalSpace Q (NestedRows.kernelFiber (originalComparisonMovingRow H)) :=
+  materialOrderKernelDiffeomorph F W V H hH ho
+Cambient : TotalSpace Q
+    (⇑originalComparisonProjection *ᵖ
+      K₀) ≃ₘ⟮((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+  ((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+  TotalSpace Q (⇑originalComparisonPulseProjection *ᵖ (⇑originalComparisonMaterialProjection *ᵖ K₀)) :=
+  materialOrderAmbientDiffeomorph Q K₀
+Ccompose : TotalSpace Q
+    (⇑originalComparisonPulseProjection *ᵖ
+      (⇑originalComparisonMaterialProjection *ᵖ
+        K₀)) ≃ₘ⟮((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+  ((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+  TotalSpace Q (⇑(originalComparisonMaterialProjection.comp originalComparisonPulseProjection) *ᵖ K₀) :=
+  pullbackCompositionDiffeomorph Q K₀ originalComparisonMaterialProjection originalComparisonPulseProjection
+C₀ : TotalSpace Q
+    (⇑originalComparisonProjection *ᵖ
+      K₀) ≃ₘ⟮((𝓘(ℝ, GM).prod (𝓡∂ 1)).prod 𝓘(ℝ, GT)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W),
+  ((𝓘(ℝ, GM).prod 𝓘(ℝ, GT)).prod (𝓡∂ 1)).prod (𝓡 Module.finrank ℝ F - Module.finrank ℝ W)⟯
+  TotalSpace Q (⇑(originalComparisonMaterialProjection.comp originalComparisonPulseProjection) *ᵖ K₀) :=
+  Cambient.trans Ccompose
+S₀ : (z : (M × ↑I) × Θ) → UZ z ≃L[ℝ] K₀ z.1.1 := fun z => S ((z.1.1, z.2), z.1.2)
+z : TotalSpace Q (⇑originalComparisonProjection *ᵖ K₀)
+⊢ Ksigma.symm (Ψ.symm ⟨((z.proj.1.1, z.proj.2), z.proj.1.2), z.snd⟩) = ⟨z.proj, (S₀ z.proj).symm z.snd⟩
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun x => inst✝¹⁴ (originalComparisonMaterialProjection (originalComparisonPulseProjection x))
+  has type
+    (x : (M × Θ) × ↑I) →
+      NormedAddCommGroup (V (originalComparisonMaterialProjection (originalComparisonPulseProjection x)))
+  but is expected to have type
+    (x : (M × Θ) × ↑I) →
+      NormedAddCommGroup ((⇑originalComparisonPulseProjection *ᵖ (⇑originalComparisonMaterialProjection *ᵖ V)) x)
+  in the application
+    @NestedRows.kernelFiber ((M × Θ) × ↑I)
+      (⇑originalComparisonPulseProjection *ᵖ (⇑originalComparisonMaterialProjection *ᵖ V)) (fun x => W) fun x =>
+      inst✝¹⁴ (originalComparisonMaterialProjection (originalComparisonPulseProjection x))
+CriticalEmbedding/NewBatch05/OriginalMaterialKernelComparison.lean:205:13: error: This simp argument is unused:
+  modelWithCornersSelf_prod (𝕜 := ℝ) (E := GM) (F := GT)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hfixed
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'CriticalEmbedding.NewBatch05.exists_original_material_kernel_comparison' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,170 @@
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:45:32: error: Application type mismatch: The argument
+  IT
+has type
+  ModelWithCorners.{0, u_7, u_8} ℝ ET HT
+but is expected to have type
+  ModelWithCorners.{0, u_4, ?u.101} ℝ ED ?m.103
+in the application
+  Diffeomorph.prodAssoc IM ID IT
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:47:35: error: Application type mismatch: The argument
+  ID
+has type
+  ModelWithCorners.{0, u_4, u_5} ℝ ED HD
+but is expected to have type
+  ModelWithCorners.{0, u_7, ?u.165} ℝ ET ?m.250
+in the application
+  Diffeomorph.prodAssoc IM IT ID
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:64:39: error: Unknown identifier `V` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:65:39: error: Unknown identifier `V` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:67:39: error: Unknown identifier `V` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:76:17: error(lean.unknownIdentifier): Unknown identifier `«IZ».prod`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:76:35: error(lean.unknownIdentifier): Unknown identifier `«IB».prod`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:76:66: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVZ` has not been implemented
+  VZ
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:76:84: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVA` has not been implemented
+  VA
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:78:23: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVZ` has not been implemented
+  VZ
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:78:41: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVC` has not been implemented
+  VC
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:96:64: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVZ` has not been implemented
+  VZ
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:97:35: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVA` has not been implemented
+  VA
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:97:4: error: Invalid argument name `IM` for function `materialOrderAmbientDiffeomorph`
+
+Hint: Perhaps you meant one of the following parameter names: `M`, `F`, or `V`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:99:69: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVA` has not been implemented
+  VA
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:100:42: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVZ` has not been implemented
+  VZ
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:100:5: error: Invalid argument name `IM` for function `materialOrderAmbientDiffeomorph`
+
+Hint: Perhaps you meant one of the following parameter names: `M`, `F`, or `V`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:133:22: error(lean.unknownIdentifier): Unknown identifier `«IZ».prod`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:134:19: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVZ` has not been implemented
+  VZ
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:137:41: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  b.1.1
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:144:18: error(lean.unknownIdentifier): Unknown identifier `«IB».prod`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:145:42: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHMv` has not been implemented
+  HMv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:145:21: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVA` has not been implemented
+  VA
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:149:24: error: Unknown identifier `orderMovingSmooth` at quotation precheck
+
+Note: You can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:150:42: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  b.1.1
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:153:36: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  (H z).ker
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:154:36: error: no macro or `[quot_precheck]` instance for syntax kind `Lean.Parser.Term.proj` found
+  ((HMv) b).ker
+This means we cannot eagerly check your notation/quotation for unbound identifiers; you can use `set_option quotPrecheck false` to disable this check.
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:159:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVZ` has not been implemented
+  VZ
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:160:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVZ` has not been implemented
+  VZ
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:161:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVA` has not been implemented
+  VA
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:161:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHMv` has not been implemented
+  HMv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:162:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVA` has not been implemented
+  VA
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:162:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHMv` has not been implemented
+  HMv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:163:17: error(lean.unknownIdentifier): Unknown identifier `«IZ».prod`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:163:35: error(lean.unknownIdentifier): Unknown identifier `«IB».prod`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:163:67: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termKz` has not been implemented
+  Kz
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:163:86: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termKb` has not been implemented
+  Kb
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:164:11: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVZ` has not been implemented
+  VZ
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:163:95: error: unsolved goals
+EM : Type u_1
+HM : Type u_2
+M : Type u_3
+ED : Type u_4
+HD : Type u_5
+D : Type u_6
+ET : Type u_7
+HT : Type u_8
+Θ : Type u_9
+inst✝²⁵ : NormedAddCommGroup EM
+inst✝²⁴ : NormedSpace ℝ EM
+inst✝²³ : TopologicalSpace HM
+inst✝²² : TopologicalSpace M
+inst✝²¹ : ChartedSpace HM M
+IM : ModelWithCorners ℝ EM HM
+inst✝²⁰ : NormedAddCommGroup ED
+inst✝¹⁹ : NormedSpace ℝ ED
+inst✝¹⁸ : TopologicalSpace HD
+inst✝¹⁷ : TopologicalSpace D
+inst✝¹⁶ : ChartedSpace HD D
+ID : ModelWithCorners ℝ ED HD
+inst✝¹⁵ : NormedAddCommGroup ET
+inst✝¹⁴ : NormedSpace ℝ ET
+inst✝¹³ : TopologicalSpace HT
+inst✝¹² : TopologicalSpace Θ
+inst✝¹¹ : ChartedSpace HT Θ
+IT : ModelWithCorners ℝ ET HT
+F : Type u_10
+W : Type u_11
+inst✝¹⁰ : NormedAddCommGroup F
+inst✝⁹ : InnerProductSpace ℝ F
+inst✝⁸ : FiniteDimensional ℝ F
+inst✝⁷ : NormedAddCommGroup W
+inst✝⁶ : InnerProductSpace ℝ W
+V : M → Type u_12
+inst✝⁵ : (m : M) → NormedAddCommGroup (V m)
+inst✝⁴ : (m : M) → NormedSpace ℝ (V m)
+inst✝³ : TopologicalSpace (TotalSpace F V)
+inst✝² : FiberBundle F V
+inst✝¹ : VectorBundle ℝ F V
+inst✝ : ContMDiffVectorBundle ∞ F V IM
+H : (sorry × sorry) × sorry → V sorry →L[ℝ] W
+hH : sorry
+ho : ∀ (z : (sorry × sorry) × sorry), Function.Surjective ⇑(H z)
+⊢ sorry
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:182:64: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termKz` has not been implemented
+  Kz
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:183:34: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termKb` has not been implemented
+  Kb
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:185:69: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termKb` has not been implemented
+  Kb
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:186:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVZ` has not been implemented
+  VZ
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:187:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVZ` has not been implemented
+  VZ
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:188:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVA` has not been implemented
+  VA
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:188:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHMv` has not been implemented
+  HMv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:189:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termVA` has not been implemented
+  VA
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:189:13: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termHMv` has not been implemented
+  HMv
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:190:41: error: elaboration function for `_private.CriticalEmbedding.NewBatch05.MaterialOrderTransport.0.CriticalEmbedding.NewBatch05.termKz` has not been implemented
+  Kz
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.materialOrderAmbientDiffeomorph_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:196:14: error(lean.unknownIdentifier): Unknown constant `materialOrderAmbientDiffeomorph_symm_apply`
+'CriticalEmbedding.NewBatch05.materialOrderKernelDiffeomorph' depends on axioms: [sorryAx]
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:198:14: error(lean.unknownIdentifier): Unknown constant `materialOrderKernelDiffeomorph_apply`
+CriticalEmbedding/NewBatch05/MaterialOrderTransport.lean:199:14: error(lean.unknownIdentifier): Unknown constant `materialOrderKernelDiffeomorph_symm_apply`

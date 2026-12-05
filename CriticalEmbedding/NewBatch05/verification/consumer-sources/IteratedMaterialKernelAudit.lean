@@ -1,0 +1,11 @@
+import CriticalEmbedding.NewBatch05.IteratedMaterialKernelPullback
+
+open CriticalEmbedding.NewBatch05
+#check @iteratedMaterialKernelPullback_param_contMDiff_iff
+#print axioms iteratedMaterialKernelPullback_param_contMDiff_iff
+#check @iteratedMaterialKernelPullbackDiffeomorph
+#print axioms iteratedMaterialKernelPullbackDiffeomorph
+#check @iteratedMaterialKernelPullbackDiffeomorph_apply
+#print axioms iteratedMaterialKernelPullbackDiffeomorph_apply
+#check @iteratedMaterialKernelPullbackDiffeomorph_symm_apply
+#print axioms iteratedMaterialKernelPullbackDiffeomorph_symm_apply

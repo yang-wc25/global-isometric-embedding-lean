@@ -1,0 +1,46 @@
+@exists_fixed_material_kernel_comparison : ∀ {GM : Type u_1} {GT : Type u_2} {M : Type u_3} {Θ : Type u_4}
+  {F : Type u_5} [inst : NormedAddCommGroup GM] [inst_1 : NormedSpace ℝ GM] [inst_2 : TopologicalSpace M]
+  [inst_3 : ChartedSpace GM M] [inst_4 : NormedAddCommGroup GT] [inst_5 : NormedSpace ℝ GT]
+  [inst_6 : TopologicalSpace Θ] [inst_7 : ChartedSpace GT Θ] [inst_8 : NormedAddCommGroup F]
+  [inst_9 : InnerProductSpace ℝ F] {V : M → Type u_6} [inst_10 : (m : M) → NormedAddCommGroup (V m)]
+  [inst_11 : (m : M) → NormedSpace ℝ (V m)] [inst_12 : TopologicalSpace (Bundle.TotalSpace F V)]
+  [inst_13 : FiberBundle F V] [inst_14 : VectorBundle ℝ F V] {q : ℕ}
+  (H : (z : (M × ↑unitInterval) × Θ) → V z.1.1 →L[ℝ] EuclideanSpace ℝ (Fin q))
+  (hH : CriticalEmbedding.NewBatch05.originalMaterialRowSmooth✝ H)
+  (ho : ∀ (z : (M × ↑unitInterval) × Θ), Function.Surjective ⇑(H z)) (d₀ : ↑unitInterval) (θ₀ : Θ)
+  [inst_15 : ContMDiffVectorBundle (↑⊤) F V (modelWithCornersSelf ℝ GM)] [FiniteDimensional ℝ GM]
+  [IsManifold (modelWithCornersSelf ℝ GM) (↑⊤) M] [T2Space M] [CompactSpace M] [FiniteDimensional ℝ GT]
+  [IsManifold (modelWithCornersSelf ℝ GT) (↑⊤) Θ] [T2Space Θ] [CompactSpace Θ] [inst_24 : FiniteDimensional ℝ F]
+  (g : Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ GM) (↑⊤) F V),
+  Module.finrank ℝ GM + Module.finrank ℝ GT < Module.finrank ℝ F - q →
+    have movingAtlas :=
+      CriticalEmbedding.Phase1.euclideanModelPrebundle
+        (CriticalEmbedding.Phase1.bundleKernelPrebundle F (EuclideanSpace ℝ (Fin q))
+          ((modelWithCornersSelf ℝ (GM × GT)).prod (modelWithCornersEuclideanHalfSpace 1))
+          (⇑CriticalEmbedding.NewBatch05.fixedPulseProjection✝ *ᵖ
+            (⇑CriticalEmbedding.NewBatch05.fixedMaterialProjection✝ *ᵖ V))
+          (Bundle.Trivial ((M × Θ) × ↑unitInterval) (EuclideanSpace ℝ (Fin q)))
+          (CriticalEmbedding.NewBatch05.reorderedMovingRow✝ H) ⋯ ⋯);
+    have materialAtlas :=
+      CriticalEmbedding.Phase1.euclideanModelPrebundle
+        (CriticalEmbedding.Phase1.bundleKernelPrebundle F (EuclideanSpace ℝ (Fin q)) (modelWithCornersSelf ℝ GM) V
+          (Bundle.Trivial M (EuclideanSpace ℝ (Fin q))) (CriticalEmbedding.NewBatch05.fixedBaseRow✝ H d₀ θ₀) ⋯ ⋯);
+    ∃ S Ψ,
+      (∀
+          (z :
+            Bundle.TotalSpace
+              (EuclideanSpace ℝ (Fin (Module.finrank ℝ F - Module.finrank ℝ (EuclideanSpace ℝ (Fin q)))))
+              (CriticalEmbedding.Phase1.NestedRows.kernelFiber (CriticalEmbedding.NewBatch05.reorderedMovingRow✝ H))),
+          Ψ z = ⟨z.proj, (S z.proj) z.snd⟩) ∧
+        ∀
+          (z :
+            Bundle.TotalSpace
+              (EuclideanSpace ℝ (Fin (Module.finrank ℝ F - Module.finrank ℝ (EuclideanSpace ℝ (Fin q)))))
+              (⇑(CriticalEmbedding.NewBatch05.fixedMaterialProjection✝.comp
+                    CriticalEmbedding.NewBatch05.fixedPulseProjection✝) *ᵖ
+                (CriticalEmbedding.Phase1.NestedRows.kernelFiber
+                  (CriticalEmbedding.NewBatch05.fixedBaseRow✝ H d₀ θ₀)))),
+          Ψ.symm z = ⟨z.proj, (S z.proj).symm z.snd⟩
+'CriticalEmbedding.NewBatch05.exists_fixed_material_kernel_comparison' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

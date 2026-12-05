@@ -1,0 +1,5 @@
+import CriticalEmbedding.NewBatch05.AllFullKernelComparison
+import CriticalEmbedding.NewBatch05.IteratedMaterialKernelPullback
+import CriticalEmbedding.NewBatch05.FixedMaterialKernelComparison
+import CriticalEmbedding.NewBatch05.MaterialOrderTransport
+import CriticalEmbedding.NewBatch05.OriginalMaterialKernelComparison
