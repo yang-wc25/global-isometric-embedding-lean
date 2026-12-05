@@ -1,0 +1,30 @@
+import CriticalEmbedding.NewBatch06.ElectedPhysicalSpectralChart
+import CriticalEmbedding.NewBatch06.PhysicalRootDivisors
+
+/-! Check the physical crossing certificates, the original consumers, the hitting time and the shifted divisors together. -/
+
+namespace CriticalEmbedding.NewBatch06
+
+#check exists_physical_crossing_certificate
+#check exists_physical_right_crossing_certificate
+#check exists_physical_plane_election
+#check exists_physical_right_election
+#check exists_elected_physical_spectral_chart
+#check exists_contDiffOn_bracket_time_of_residual
+#check exists_smooth_continued_physical_spectral_time
+#check exists_quadraticSurd_diophantine_bound
+#check exists_uniform_quadratic_shifted_floor
+#check exists_uniform_physical_shifted_divisor_reserve
+
+#print axioms exists_physical_crossing_certificate
+#print axioms exists_physical_right_crossing_certificate
+#print axioms exists_physical_plane_election
+#print axioms exists_physical_right_election
+#print axioms exists_elected_physical_spectral_chart
+#print axioms exists_contDiffOn_bracket_time_of_residual
+#print axioms exists_smooth_continued_physical_spectral_time
+#print axioms exists_quadraticSurd_diophantine_bound
+#print axioms exists_uniform_quadratic_shifted_floor
+#print axioms exists_uniform_physical_shifted_divisor_reserve
+
+end CriticalEmbedding.NewBatch06

@@ -1,0 +1,128 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalCrossingCertificate.lean": "3ff8d166774fbb90c8879d567b9be6993941d6f385084cd0fba7211ab17f73df",
+    "CriticalEmbedding/NewBatch06/PhysicalPlaneElection.lean": "93fb09ee078d867cb60b41c87cabd9afc929409570403b6579b3bdf4158bde31",
+    "CriticalEmbedding/NewBatch06/PhysicalRightElection.lean": "8a32b569554fa45b46814c67fcc33e6a251a8800f93ff08028285b7cd28de14e",
+    "CriticalEmbedding/NewBatch06/ElectedPhysicalSpectralChart.lean": "2261ab7ca4c1cdae151a8b0f10250dea41bbbb280ff39ed55a80e8bd201bcf6d",
+    "CriticalEmbedding/NewBatch06/PhysicalCrossingCertificateChecks.lean": "5f45e6cd8e191eb6c08f8913a3dfd897a21b76263cabd8bf43253682c0547c5a"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalCrossingCertificate.lean": "3ff8d166774fbb90c8879d567b9be6993941d6f385084cd0fba7211ab17f73df",
+    "CriticalEmbedding/NewBatch06/PhysicalPlaneElection.lean": "93fb09ee078d867cb60b41c87cabd9afc929409570403b6579b3bdf4158bde31",
+    "CriticalEmbedding/NewBatch06/PhysicalRightElection.lean": "8a32b569554fa45b46814c67fcc33e6a251a8800f93ff08028285b7cd28de14e",
+    "CriticalEmbedding/NewBatch06/ElectedPhysicalSpectralChart.lean": "2261ab7ca4c1cdae151a8b0f10250dea41bbbb280ff39ed55a80e8bd201bcf6d",
+    "CriticalEmbedding/NewBatch06/PhysicalCrossingCertificateChecks.lean": "5f45e6cd8e191eb6c08f8913a3dfd897a21b76263cabd8bf43253682c0547c5a"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.064,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T201327.865727Z-physical-crossing-certificate-prepublication/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.PhysicalCrossingCertificateChecks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 14.859,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T201327.865727Z-physical-crossing-certificate-prepublication/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 1.822,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T201327.865727Z-physical-crossing-certificate-prepublication/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/PhysicalCrossingCertificateChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.122,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T201327.865727Z-physical-crossing-certificate-prepublication/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 5,
+    "signature_count": 5,
+    "declarations": {
+      "CriticalEmbedding.NewBatch06.exists_physical_crossing_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_physical_right_crossing_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_physical_plane_election": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_physical_right_election": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_elected_physical_spectral_chart": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_axiom_names": [],
+    "unexpected_axiom_names": [],
+    "missing_signature_names": [],
+    "unexpected_signature_names": [],
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "historical_contract_before": {
+    "sha256": {
+      "archived_E1": "24a200194cea904813d541a4df7d249e27d5d9e9ed4862d4aee6c3a32bd61c18",
+      "archived_statement": "ea1b1b4ee6f172354c118363153c4fe30f15bb90ce39107e83c9f418e84838bb",
+      "E2": "8a32b569554fa45b46814c67fcc33e6a251a8800f93ff08028285b7cd28de14e",
+      "H6": "2261ab7ca4c1cdae151a8b0f10250dea41bbbb280ff39ed55a80e8bd201bcf6d"
+    },
+    "statement_bytes": 1472,
+    "identical_E1_declaration": true,
+    "identical_E1_proof_suffix": true,
+    "passed": true
+  },
+  "historical_contract_after": {
+    "sha256": {
+      "archived_E1": "24a200194cea904813d541a4df7d249e27d5d9e9ed4862d4aee6c3a32bd61c18",
+      "archived_statement": "ea1b1b4ee6f172354c118363153c4fe30f15bb90ce39107e83c9f418e84838bb",
+      "E2": "8a32b569554fa45b46814c67fcc33e6a251a8800f93ff08028285b7cd28de14e",
+      "H6": "2261ab7ca4c1cdae151a8b0f10250dea41bbbb280ff39ed55a80e8bd201bcf6d"
+    },
+    "statement_bytes": 1472,
+    "identical_E1_declaration": true,
+    "identical_E1_proof_suffix": true,
+    "passed": true
+  },
+  "exit_status": 0,
+  "scope": "Two physical crossing certificates, the unchanged E1 declaration, and the original E2 and H6 consumers."
+}

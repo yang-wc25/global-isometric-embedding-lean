@@ -1,0 +1,552 @@
+{
+  "time_utc": "2026-12-05T20:42:20.423844+00:00",
+  "head": "db3a1cfb7ea284317f7ef3f8c1497778f1bf0f51",
+  "previous_external_count": 1446,
+  "verified_external_count": 1502,
+  "changed_external_blobs": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9abe03ebd8043c14665bde0b3273d68e39231e40",
+      "size": 25626,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/9abe03ebd8043c14665bde0b3273d68e39231e40"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjection.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1366d83184d172c390a7ed869e2ce01ce7057165",
+      "size": 1716,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/1366d83184d172c390a7ed869e2ce01ce7057165"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorGradingProjectionChecks.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7e49b40148fc3bbfa0413c0e8d843647ef71b90",
+      "size": 4828,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c7e49b40148fc3bbfa0413c0e8d843647ef71b90"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/GRADING_PROJECTION_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da0708b20741c4706f6c9a6ca13c5898a4dd02f2",
+      "size": 4679,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/da0708b20741c4706f6c9a6ca13c5898a4dd02f2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/GRADING_PROJECTION_REUSE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88a23fcb9b23bb2b9049a3c080aea4a2a3dc2d68",
+      "size": 4794,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/88a23fcb9b23bb2b9049a3c080aea4a2a3dc2d68"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/KOSZUL_KERNEL_INTERFACE_REVIEW.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b80ca0d74afccb4962adf4ee488270f7cecd233e",
+      "size": 11896,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/b80ca0d74afccb4962adf4ee488270f7cecd233e"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LP_GRADING_PACKET_AUDIT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ae68e6fd4538741d59cb7e7ad92e31620b2b6b2",
+      "size": 8347,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/8ae68e6fd4538741d59cb7e7ad92e31620b2b6b2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LP_MULTIPLIER_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dbc6a00b36dc2175c38c26d3cc968dd9c77ff300",
+      "size": 4279,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/dbc6a00b36dc2175c38c26d3cc968dd9c77ff300"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LP_MULTIPLIER_REUSE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a03a07fa012a3f439ea57d8b17a5173c4c80ae13",
+      "size": 6457,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/a03a07fa012a3f439ea57d8b17a5173c4c80ae13"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjoint.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c92f11e771071e5bcf9ba3817c8b6b28e71c19a",
+      "size": 1631,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/4c92f11e771071e5bcf9ba3817c8b6b28e71c19a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/LpMultiplierAdjointChecks.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43060abbb32f3a71b0e27a3a9fbdfe5fd10d30c4",
+      "size": 2661,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/43060abbb32f3a71b0e27a3a9fbdfe5fd10d30c4"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PUBLICATION_SCOPE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afb1432991a05fe6544ab74c7d4bd695139cab8e",
+      "size": 13046,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/afb1432991a05fe6544ab74c7d4bd695139cab8e"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "162adfba172c3c0d1df336c82dd6338c004cc0a0",
+      "size": 24736,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/162adfba172c3c0d1df336c82dd6338c004cc0a0"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TOEPLITZ_CONSUMER_HANDOFF.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20e10276196fd82afd6cd8c96b5fbc46747f3374",
+      "size": 9766,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/20e10276196fd82afd6cd8c96b5fbc46747f3374"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/AUDIT_FULL_KERNEL_COMPARISON.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8817b7cfa776d5ae713faed795859ae687a8c3e5",
+      "size": 8621,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/8817b7cfa776d5ae713faed795859ae687a8c3e5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/AllFullKernelComparison.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c015f0113bb53184ddaeb48437811b361eebb5ce",
+      "size": 344,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c015f0113bb53184ddaeb48437811b361eebb5ce"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/CLAIM.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1919ca181494e4885881bef9ec4e17808cdc44ca",
+      "size": 7087,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/1919ca181494e4885881bef9ec4e17808cdc44ca"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/ChecksFullKernelComparison.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29f9a8bdd53cb1d61179b7b1b52b47bac440107d",
+      "size": 11017,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/29f9a8bdd53cb1d61179b7b1b52b47bac440107d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/DEPENDENCIES.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4dc8377f8ab47319d00cd3f1252b4159aa7dd3f",
+      "size": 15863,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d4dc8377f8ab47319d00cd3f1252b4159aa7dd3f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/HeldKernelComparison.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c35a7bedc40144b0f879f0bc6e7b8945bcb33faf",
+      "size": 19387,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c35a7bedc40144b0f879f0bc6e7b8945bcb33faf"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/MATERIAL_COMPARISON_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "476619221585dda5f99339095c1096fe7a6076d3",
+      "size": 7430,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/476619221585dda5f99339095c1096fe7a6076d3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/MATERIAL_ORDER_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "763572130180a14da9ac41b0ebfea4cdba5684d3",
+      "size": 5886,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/763572130180a14da9ac41b0ebfea4cdba5684d3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/MaterialKernelPullback.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d9c11cd769eab927f34d6ebc6c3b59f1eca6c06",
+      "size": 9795,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/3d9c11cd769eab927f34d6ebc6c3b59f1eca6c06"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/MaterialRowPullback.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff7264e62dada3ebba155ef21de725b0a7e849d3",
+      "size": 10367,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/ff7264e62dada3ebba155ef21de725b0a7e849d3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/MetricBundleSmoothing.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "caaecd87a5e53bcab5bf841cd9fe33395aeac78e",
+      "size": 5138,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/caaecd87a5e53bcab5bf841cd9fe33395aeac78e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/ORIGINAL_MATERIAL_COMPARISON_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c920e11a216a588ec3968b92c27a8e759203d436",
+      "size": 5165,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c920e11a216a588ec3968b92c27a8e759203d436"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06213c9b4e207a0b776498fb4988f1a5a5482279",
+      "size": 16845,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/06213c9b4e207a0b776498fb4988f1a5a5482279"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/REFERENCE_EPI_REUSE_REVIEW.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9aff6df0ff17597eb2727d7a11fce5026b8f13a",
+      "size": 5429,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/b9aff6df0ff17597eb2727d7a11fce5026b8f13a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/ROW_CANCELLATION_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40f823bdc71464b89b9ba6a56f7083174cdb532f",
+      "size": 28346,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/40f823bdc71464b89b9ba6a56f7083174cdb532f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/SmoothHeldKernelComparison.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a933c5384e3865cce80515d9e95ff601c45ed7c0",
+      "size": 7105,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/a933c5384e3865cce80515d9e95ff601c45ed7c0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/VERIFICATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88421ed330c1bceeeef4e9ee45d92a533f7def23",
+      "size": 20843,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/88421ed330c1bceeeef4e9ee45d92a533f7def23"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksFullKernelComparison-01.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b7d380e374a105eb1adc9c0f67c4be429130182",
+      "size": 10381,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/6b7d380e374a105eb1adc9c0f67c4be429130182"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksFullKernelComparison-02.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64357c9dc1d789d459305198fe7459403dfdefcb",
+      "size": 10610,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/64357c9dc1d789d459305198fe7459403dfdefcb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/ChecksFullKernelComparison-03.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29f9a8bdd53cb1d61179b7b1b52b47bac440107d",
+      "size": 11017,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/29f9a8bdd53cb1d61179b7b1b52b47bac440107d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/HeldKernelComparison-04.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7da79eb0d101daafc3deccb0e42d4fbe1cf2f949",
+      "size": 17019,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/7da79eb0d101daafc3deccb0e42d4fbe1cf2f949"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/HeldKernelComparison-05.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "016dc084b72782d827c7e14d2aee9cf526ee9204",
+      "size": 19383,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/016dc084b72782d827c7e14d2aee9cf526ee9204"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/HeldKernelComparison-06.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c35a7bedc40144b0f879f0bc6e7b8945bcb33faf",
+      "size": 19387,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c35a7bedc40144b0f879f0bc6e7b8945bcb33faf"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/MaterialKernelPullback-01.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7371c09d7dc314be8ae25f0296c9b47c27a62d4",
+      "size": 9582,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/b7371c09d7dc314be8ae25f0296c9b47c27a62d4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/MaterialKernelPullback-02.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63025900e9e848db3c02861dba2c11ec97829d11",
+      "size": 9665,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/63025900e9e848db3c02861dba2c11ec97829d11"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/MaterialRowPullback-02.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "901043146aee7b2d3ba8014ee7732df3358e07ba",
+      "size": 10317,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/901043146aee7b2d3ba8014ee7732df3358e07ba"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/MetricBundleSmoothing-01.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3f717cc83e0ccd20670cd043f5c7491dcd83e29",
+      "size": 5142,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d3f717cc83e0ccd20670cd043f5c7491dcd83e29"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/MetricBundleSmoothing-02.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "caaecd87a5e53bcab5bf841cd9fe33395aeac78e",
+      "size": 5138,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/caaecd87a5e53bcab5bf841cd9fe33395aeac78e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/SmoothHeldKernelComparison-01.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29198e4aadd9d0e4d0c05891ee3b0c22aaf6da1b",
+      "size": 6933,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/29198e4aadd9d0e4d0c05891ee3b0c22aaf6da1b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/SmoothHeldKernelComparison-02.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fab94bc1640afb783bf14455944006e8c0136506",
+      "size": 6937,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/fab94bc1640afb783bf14455944006e8c0136506"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/SmoothHeldKernelComparison-03.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7ce66ee5c5b5d161324ea421379f3dcba46d0d1",
+      "size": 6941,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c7ce66ee5c5b5d161324ea421379f3dcba46d0d1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/attempt-sources/SmoothHeldKernelComparison-04.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a933c5384e3865cce80515d9e95ff601c45ed7c0",
+      "size": 7105,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/a933c5384e3865cce80515d9e95ff601c45ed7c0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/consumer-sources/IndependentMetricProbe04.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94e6781dd60c196b53cc0a96b938a5e376be34cb",
+      "size": 3458,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/94e6781dd60c196b53cc0a96b938a5e376be34cb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/consumer-sources/MaterialKernelAudit.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92e5ee5769036b83bdc0c1bc0897689238aa6e4e",
+      "size": 1039,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/92e5ee5769036b83bdc0c1bc0897689238aa6e4e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/consumer-sources/MaterialRowAudit.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a9c28899fbd9fe2685c0e3cf0c2340856c19d8c",
+      "size": 483,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/6a9c28899fbd9fe2685c0e3cf0c2340856c19d8c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/CENTER_MOVING_INDEPENDENT_AUDIT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bee689638fcfe56c89de2c02e90d7599780a8600",
+      "size": 5797,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/bee689638fcfe56c89de2c02e90d7599780a8600"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ContinuousCenterEnvelope.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4150da93099341650681d7aaadb610fc253fc00",
+      "size": 4138,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/a4150da93099341650681d7aaadb610fc253fc00"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ContinuousCenterEnvelopeChecks.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f55cf6f615a5d118f08bd49438c8353dc2f78799",
+      "size": 2524,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/f55cf6f615a5d118f08bd49438c8353dc2f78799"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/DEPENDENCY_GRAPH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b0d601c74d5b8a8a1ed83c34d20666ef4b6f82ec",
+      "size": 18550,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/b0d601c74d5b8a8a1ed83c34d20666ef4b6f82ec"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/DIRECT_CENTER_AND_DIAGONAL_CHECKS_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "539c8bb66c2728c96d65bf63c965510043c4b766",
+      "size": 1841,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/539c8bb66c2728c96d65bf63c965510043c4b766"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/FORCING_SUPPORTED_CUTOFF_ANNULUS_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1c0e52d8926dbf1d53ace75aca8bba610f157f2",
+      "size": 7801,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/f1c0e52d8926dbf1d53ace75aca8bba610f157f2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ForcingSupportedCutoffJets.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8308ce69ace8b98a74199aa23004d637846b956",
+      "size": 6605,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c8308ce69ace8b98a74199aa23004d637846b956"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/ForcingSupportedCutoffJetsChecks.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ab5ca4fe53a1d8f452e1db7b57454327aed89b0",
+      "size": 5118,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/1ab5ca4fe53a1d8f452e1db7b57454327aed89b0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/HERMITIAN_CENTER_DERIVATIVE_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eee710cdfddb640e8f57906f3ae2ab5ac37a4e2a",
+      "size": 4833,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/eee710cdfddb640e8f57906f3ae2ab5ac37a4e2a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/HermitianCenterIntegral.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af370b827b53968759503ccebc7ec39c291211bc",
+      "size": 5196,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/af370b827b53968759503ccebc7ec39c291211bc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/HermitianCenterIntegralChecks.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af21dc916d7958f74c7719e8e0051b1a2e307a18",
+      "size": 4053,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/af21dc916d7958f74c7719e8e0051b1a2e307a18"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/MAPPED_GRID_CHECKS_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9340f4a967cb52ca741dbc50a5b4095167a35c92",
+      "size": 1291,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/9340f4a967cb52ca741dbc50a5b4095167a35c92"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/MAPPED_GRID_COUNT_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6442f858e6048cbc0bec3c6255f6cfa6102571f2",
+      "size": 8077,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/6442f858e6048cbc0bec3c6255f6cfa6102571f2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/MAPPED_GRID_DIAGONAL_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "340e0eb46c5483ff2e4e5244990f01b039840fd2",
+      "size": 6670,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/340e0eb46c5483ff2e4e5244990f01b039840fd2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/OBSERVER_AND_ANNULUS_CHECKS_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83bc065f420212d96631d08161b194ec183e940a",
+      "size": 1943,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/83bc065f420212d96631d08161b194ec183e940a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/OBSERVER_CENTER_DERIVATIVE_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34a4b7a834f51552ecd882770766b9195cafdcba",
+      "size": 5521,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/34a4b7a834f51552ecd882770766b9195cafdcba"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/POST_PUBLICATION_CUTOFF_GRID_AUDIT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d03d8f6747c7a485d4d72a48ae1d07463eaaf465",
+      "size": 2109,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d03d8f6747c7a485d4d72a48ae1d07463eaaf465"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1211bd3a01e5afb2ddd9558b82c2713e796723b",
+      "size": 15150,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/e1211bd3a01e5afb2ddd9558b82c2713e796723b"
+    }
+  ],
+  "root_control_changes": [],
+  "owned_path_changes": [],
+  "removed_external_files": [],
+  "AGENTS_md_present": false,
+  "claims_directory_present": false,
+  "issue_comments_read": 382,
+  "issue_last_read": 7444999451,
+  "scope": "Published exact Git-blob synchronization only; no foreign source authorship."
+}

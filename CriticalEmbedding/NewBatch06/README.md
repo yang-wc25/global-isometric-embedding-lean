@@ -236,3 +236,15 @@ H15 and H16 once each, and places their unchanged witnesses and conclusions
 on one positive closed parameter ball. Its one-name/two-source complete
 gate and independent audit are in PHYSICAL_ROOT_RESERVE_VERIFICATION.md.
 Smooth time selection and arithmetic/nonresonance remain later consumers.
+
+## Twelfth source group: same-source certificates, time and divisors
+
+The two complete crossing certificates, same-statement E1 proof refactor,
+two smooth-time results, two arithmetic estimates and physical divisor
+consumer have each passed their separate full gates. The combined
+PhysicalClosureChecks target also passed actual explicit/default Lake and
+a fresh strict10-signature/10-axiom check, with only standard axioms and
+nine immutable source hashes. See PHYSICAL_CLOSURE_VERIFICATION.md and
+PHYSICAL_CLOSURE_AUDIT.md. Seven theorems are new; the three existing
+election names are rechecked, not recounted as new. H25/H26/H27 and the
+actual upstream geometric producer remain outside this verified group.

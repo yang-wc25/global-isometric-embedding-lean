@@ -1,0 +1,78 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalRootDivisors.lean": "9a68d58e1c038258f4b26cccae1ce73ebde05171cc337c69a8308e50f942f20c",
+    "CriticalEmbedding/NewBatch06/PhysicalRootDivisorsChecks.lean": "cd046f6bfdaac3de3ae0379f219dd3d5a846b7f0108fed60a29e614c5f262e17"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalRootDivisors.lean": "9a68d58e1c038258f4b26cccae1ce73ebde05171cc337c69a8308e50f942f20c",
+    "CriticalEmbedding/NewBatch06/PhysicalRootDivisorsChecks.lean": "cd046f6bfdaac3de3ae0379f219dd3d5a846b7f0108fed60a29e614c5f262e17"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.065,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T203434.528916Z-physical-root-divisors-prepublication/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.PhysicalRootDivisorsChecks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 7.568,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T203434.528916Z-physical-root-divisors-prepublication/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 1.73,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T203434.528916Z-physical-root-divisors-prepublication/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/PhysicalRootDivisorsChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.241,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T203434.528916Z-physical-root-divisors-prepublication/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 1,
+    "signature_count": 1,
+    "declarations": {
+      "CriticalEmbedding.NewBatch06.exists_uniform_physical_shifted_divisor_reserve": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_axiom_names": [],
+    "unexpected_axiom_names": [],
+    "missing_signature_names": [],
+    "unexpected_signature_names": [],
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "exit_status": 0,
+  "scope": "The same smooth physical hitting time and weighted signed spectrum with a common shifted divisor reserve."
+}

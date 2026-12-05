@@ -127,3 +127,7 @@ in NEXT.md and is blocked on their actual publication.
 | H23 | Uniform original shifted denominator floor from the same fixed ratio and negative magnitude reserve | H22 once, original shiftedCurlFloor_of_diophantine | QuadraticDiophantine.lean |
 
 | H24 | Actual same-operator shifted denominator reserve at the same smooth hitting time on one parameter ball | H21 once, H23 once, actual spectralRatio definition | PhysicalRootDivisors.lean |
+
+| H25 | Jointly smooth fixed-material position/covector tables from the same lifted frames and actual physical formulas | Public contraction/metric row coefficient, fixed kernel Riesz, Mathlib CLM calculus | FixedMaterialReadings.lean |
+| H26 | Actual central complex tables equal the reference tables times the same real left-pair columns | Physical primitive central germs, dual basis expansion, real linearity, R3 | FixedMaterialCentral.lean |
+| H27 | Jointly smooth moving-material tables from the original joint shape family and true material partial derivative | Mathlib parametric fderiv, original KernelUniform canonical inverse, CLM calculus | MovingMaterialReadings.lean |

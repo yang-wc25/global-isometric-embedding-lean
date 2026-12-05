@@ -1,0 +1,51 @@
+START_UTC: 2026-12-05T20:32:30.757006+00:00
+CWD: /workspace/scratch/331958c84fb6/repo
+COMMAND_JSON: ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake", "build", "CriticalEmbedding.NewBatch06.QuadraticDiophantineChecks"]
+LEAN_NUM_THREADS=1
+
+⚠ [2457/2521] Replayed CriticalEmbedding.NewBatch06.TransversePlane
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Analysis.Complex.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Analysis.Calculus.ContDiff.Operations` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.LinearAlgebra.Matrix.PosDef` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.FinCases` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/TransversePlane.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2458/2521] Replayed CriticalEmbedding.NewBatch06.TransversePlaneRestriction
+warning: CriticalEmbedding/NewBatch06/TransversePlaneRestriction.lean: imports `Mathlib.LinearAlgebra.LinearIndependent.Lemmas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2499/2521] Replayed CriticalEmbedding.NewBatch06.QuadraticRatioBracket
+warning: CriticalEmbedding/NewBatch06/QuadraticRatioBracket.lean: imports `Mathlib.Analysis.Calculus.Deriv.MeanValue` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/QuadraticRatioBracket.lean: imports `Mathlib.NumberTheory.Real.Irrational` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2500/2521] Replayed CriticalEmbedding.Correction.Phase1.AlgebraChecks
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:66:0: 'CriticalEmbedding.Correction.Phase1.shiftedCurlFloor_of_diophantine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Correction/Phase1/AlgebraChecks.lean:67:0: 'CriticalEmbedding.Correction.Phase1.finiteCorrection_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2520/2521] Replayed CriticalEmbedding.NewBatch06.QuadraticDiophantine
+warning: CriticalEmbedding/NewBatch06/QuadraticDiophantine.lean: imports `Mathlib.Algebra.Polynomial.Degree.SmallDegree` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch06/QuadraticDiophantine.lean: imports `Mathlib.NumberTheory.Transcendental.Liouville.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+ℹ [2521/2521] Built CriticalEmbedding.NewBatch06.QuadraticDiophantineChecks (2.3s)
+info: CriticalEmbedding/NewBatch06/QuadraticDiophantineChecks.lean:7:0: CriticalEmbedding.NewBatch06.exists_quadraticSurd_diophantine_bound (q : ℚ) :
+  ∃ ε, 0 < ε ∧ ∀ (j : ℕ), 0 < j → ∀ (i : ℤ), ε / ↑j ^ 2 ≤ |↑j * quadraticSurd q - ↑i|
+info: CriticalEmbedding/NewBatch06/QuadraticDiophantineChecks.lean:8:0: CriticalEmbedding.NewBatch06.exists_uniform_quadratic_shifted_floor.{u_1} {P : Type u_1}
+  (lambdaPlus lambdaMinus : P → ℝ) (q : ℚ) {S : Set P} {c : ℝ} (hc : 0 < c) (hminus : ∀ p ∈ S, lambdaMinus p < 0)
+  (hfloor : ∀ p ∈ S, c ≤ |lambdaMinus p|) (hratio : ∀ p ∈ S, quadraticSurd q = lambdaPlus p / |lambdaMinus p|) :
+  ∃ ε,
+    0 < ε ∧
+      (∀ (j : ℕ), 0 < j → ∀ (i : ℤ), ε / ↑j ^ 2 ≤ |↑j * quadraticSurd q - ↑i|) ∧
+        ∀ p ∈ S,
+          ∀ (a b : ℕ),
+            c * ε / (↑a + 1) ^ 2 ≤ |(↑a + 1) * lambdaPlus p + (↑b + 1) * lambdaMinus p| ∧
+              0 < |(↑a + 1) * lambdaPlus p + (↑b + 1) * lambdaMinus p|
+info: CriticalEmbedding/NewBatch06/QuadraticDiophantineChecks.lean:10:0: 'CriticalEmbedding.NewBatch06.exists_quadraticSurd_diophantine_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch06/QuadraticDiophantineChecks.lean:11:0: 'CriticalEmbedding.NewBatch06.exists_uniform_quadratic_shifted_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2521 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=4.109

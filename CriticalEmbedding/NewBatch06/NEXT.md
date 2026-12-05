@@ -671,3 +671,28 @@ PHYSICAL_DIVISOR_PLAN.md fixes the full signature for the sole
 PhysicalRootDivisors.lean theorem, owned by root. H21 once and H23 once
 retain all physical witnesses and add a uniform positive divisor reserve
 only at the same smooth hitting time. No new input is added to H21.
+
+## H25/H26/H27: actual four-table formulas and their central identification
+
+PHYSICAL_READINGS_PLAN.md freezes the complete signatures for H25 fixed
+material readings and H27 moving material readings. H25 belongs to the
+original reuse_bridge agent; H27 belongs to root. CENTRAL_READINGS_PLAN.md
+freezes H26, owned by the original proof agent. All three production paths
+were absent at plan freeze and independent pre-review. No new agents or
+producer ownership changes are involved.
+
+H25 uses the same fixed physical kernel, its Riesz inverse, actual contraction
+and canonical metric row coefficient. The supplied primitive angle, right
+frame and left frame are jointly smooth; the actual four matrices are outputs.
+H26 computes reference tables from the same prescribed Schur target basis
+and reduction, then uses three source central germs (angle, right pair, left
+rows) and real linearity/R3 to produce both true table matching identities.
+It never assumes those desired table identities or independently elects frames.
+
+H27 derives the true material derivative family from the joint raw shape
+B(p,x), keeping p fixed in fderiv with respect to x. Existing smooth canonical
+metricRowRightInverse plus the same actual primitive fields gives both
+physical tables on an open host. It assumes no derivative-family, row-coefficient
+or final-matrix smoothness. The geometric construction of the same ambient
+stresses and right-null vectors remains upstream, as do the precise metric,
+trivialization and reference-table identities needed by the global application.

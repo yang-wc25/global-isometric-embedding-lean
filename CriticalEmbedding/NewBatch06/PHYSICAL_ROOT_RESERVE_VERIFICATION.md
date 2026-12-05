@@ -55,3 +55,16 @@ Run verify_physical_root_reserve.py, with --toolchain-bin as needed.
 Publication CAS, full readback and downloaded rebuilding are documented
 only after they occur. All later complete-frame, smooth-time and arithmetic
 groups retain their own exact-name scopes and hypotheses.
+
+## Actual publication and downloaded verification
+
+The force=false CAS commit is e19957e9f5d92c1286939be12f3b3b935d4cffa4,
+with expected parent72b57b61356d763029a4da446841def3339f924e. All28 changed
+files passed full content/blob readback and exact changed-path comparison.
+In the initially empty-build downloaded snapshot, the downloaded verifier
+passed versions/explicit Lake/default Lake/strict axioms in
+0.064/110.080/6.399/2.022 seconds. The two checked source hashes stayed
+unchanged; one exact signature and one standard-only axiom report matched.
+Full raw output is logs/20261205T203513.108912Z-postpublication-e19957e/;
+result SHA-256 is `51c3b8123930c8d8e8bbfdd06d48544538b1093030107dc4696782b27853faa7`.
+The complete publication and build receipt is eleventh-publication-readback.json.

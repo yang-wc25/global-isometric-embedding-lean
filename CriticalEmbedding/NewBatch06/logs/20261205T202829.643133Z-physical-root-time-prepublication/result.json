@@ -1,0 +1,85 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/SmoothBracketTime.lean": "26de4ba9937ecede2657b15070f18ca32f46f02c1c89ee9b5f78e91783735128",
+    "CriticalEmbedding/NewBatch06/PhysicalRootTime.lean": "5fcc95a1295dd30ac3fe9fb61e5a34440e25dab95f469e88f22f3e91996f3c92",
+    "CriticalEmbedding/NewBatch06/PhysicalRootTimeChecks.lean": "45877036569be96c1e209e378d2547e9871e4eb1bebdc2a9b71c44ae2ff2fa75"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/SmoothBracketTime.lean": "26de4ba9937ecede2657b15070f18ca32f46f02c1c89ee9b5f78e91783735128",
+    "CriticalEmbedding/NewBatch06/PhysicalRootTime.lean": "5fcc95a1295dd30ac3fe9fb61e5a34440e25dab95f469e88f22f3e91996f3c92",
+    "CriticalEmbedding/NewBatch06/PhysicalRootTimeChecks.lean": "45877036569be96c1e209e378d2547e9871e4eb1bebdc2a9b71c44ae2ff2fa75"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.064,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T202829.643133Z-physical-root-time-prepublication/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.PhysicalRootTimeChecks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 9.412,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T202829.643133Z-physical-root-time-prepublication/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.034,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T202829.643133Z-physical-root-time-prepublication/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/PhysicalRootTimeChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.074,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T202829.643133Z-physical-root-time-prepublication/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 2,
+    "signature_count": 2,
+    "declarations": {
+      "CriticalEmbedding.NewBatch06.exists_contDiffOn_bracket_time_of_residual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_smooth_continued_physical_spectral_time": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_axiom_names": [],
+    "unexpected_axiom_names": [],
+    "missing_signature_names": [],
+    "unexpected_signature_names": [],
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "exit_status": 0,
+  "scope": "Smooth selection of time from the residual estimate, specialized to the same physical root and weighted spectrum."
+}

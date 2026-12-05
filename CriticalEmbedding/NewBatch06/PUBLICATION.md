@@ -295,3 +295,34 @@ SHA-256 is `ba0b963dbdf318fc0940da082b886f0578b4a96f23e75af99279fab3e092f06f`.
 This verifies H16 only. The root default build still defines the unrestricted
 main theorem proposition; it does not prove Theorem1. Later consumers retain
 separate exact-name verification scopes.
+
+## Eleventh group: published, fully read back and rebuilt
+
+Commit `e19957e9f5d92c1286939be12f3b3b935d4cffa4` has parent and
+expected_sha `72b57b61356d763029a4da446841def3339f924e` and tree
+`4a4d702055f3602e347d5b358580aef9dad9ab63`. The force=false update
+succeeded without a failed CAS attempt. All28 changed files were read back
+in complete UTF-8 with exact Git blob equality; compare equals the28 owned
+paths. Payload SHA-256 is
+`4609624e5c7d8a88550f43a693177715eab29943411cfcdcbf6ed2a2dbccd4a7`.
+
+The actual downloaded snapshot has1446 verified external baseline files
+and318 cumulative owned files and began without a build directory. The
+downloaded verifier executed all four commands:
+
+| Command | Exit | Elapsed |
+|---|---:|---:|
+| versions | 0 | 0.064 s |
+| lake-explicit | 0 | 110.080 s |
+| lake-default | 0 | 6.399 s |
+| strict-axioms | 0 | 2.022 s |
+
+Both frozen source hashes stayed unchanged. Exactly one full signature
+and one transitive axiom query matched H17, using only propext,
+Classical.choice and Quot.sound. Full raw evidence is preserved in
+eleventh-publication-readback.json and
+logs/20261205T203513.108912Z-postpublication-e19957e/. Result SHA-256:
+`51c3b8123930c8d8e8bbfdd06d48544538b1093030107dc4696782b27853faa7`.
+The root default target still only defines the unrestricted main theorem
+proposition. Later complete-frame, smooth-time and arithmetic consumers
+retain separate verified scopes; none is counted by this single H17 query.

@@ -1,0 +1,15 @@
+START_UTC: 2026-12-05T20:09:39.531984+00:00
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake exe cache get Mathlib.NumberTheory.Transcendental.Liouville.Basic
+SOURCE_SHA256: 12a3d667b63f70eb2b448f7bb3d90d7ca2afe6ca55b7ca5f16a16ab1f28b3fb1
+AVAILABLE_BYTES_BEFORE=376352768
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 2 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/2 = 50%, 3 KB/s][KDownloaded: 2 file(s) [attempted 2/2 = 100%, 3 KB/s][K
+Still decompressing downloaded files...
+Decompressed 2 file(s)
+Already decompressed 2289 file(s)
+
+AVAILABLE_BYTES_AFTER=375521280
+EXIT_STATUS=0
+ELAPSED_SECONDS=8.911

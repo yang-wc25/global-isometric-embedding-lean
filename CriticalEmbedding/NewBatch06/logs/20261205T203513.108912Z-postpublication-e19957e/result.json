@@ -1,0 +1,78 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalRootReserve.lean": "c0ab459c525096763b0611687b53272fe257396216152eb9e1fcddd52b513c35",
+    "CriticalEmbedding/NewBatch06/PhysicalRootReserveChecks.lean": "1c9f4e3314988b83268dd860eda785bb5dbc43037af6fb0cac5bd0de8fdde7bc"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/PhysicalRootReserve.lean": "c0ab459c525096763b0611687b53272fe257396216152eb9e1fcddd52b513c35",
+    "CriticalEmbedding/NewBatch06/PhysicalRootReserveChecks.lean": "1c9f4e3314988b83268dd860eda785bb5dbc43037af6fb0cac5bd0de8fdde7bc"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.064,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T203513.108912Z-postpublication-e19957e/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.PhysicalRootReserveChecks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 110.08,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T203513.108912Z-postpublication-e19957e/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 6.399,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T203513.108912Z-postpublication-e19957e/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/PhysicalRootReserveChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.022,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T203513.108912Z-postpublication-e19957e/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 1,
+    "signature_count": 1,
+    "declarations": {
+      "CriticalEmbedding.NewBatch06.exists_uniform_continued_physical_spectral_reserve": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_axiom_names": [],
+    "unexpected_axiom_names": [],
+    "missing_signature_names": [],
+    "unexpected_signature_names": [],
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "exit_status": 0,
+  "scope": "The continued physical root and its actual signed spectral bounds on a common closed parameter ball and time interval."
+}

@@ -208,3 +208,28 @@ logs/20261205T200125.289806Z-physical-root-reserve-prepublication. Two
 source hashes stayed fixed; exact one signature/axiom report matched with
 only standard axioms. Independent audit SHA
 0f1d7b1988c179a6af42000f990fd14c192d2b47ef594cfc49d16ab3711f1955.
+
+### H25/H26/H27 frozen before implementation, 2026-12-05T20:34:33.626839+00:00
+
+Fresh maine19957e9f5d92c1286939be12f3b3b935d4cffa4 retains all1446
+verified external baseline files. All375 Issue comments were read through
+7444901203. No root/Lake/pin changes, AGENTS.md or claims directory were
+present. H25 and H27 complete signatures are in PHYSICAL_READINGS_PLAN.md
+SHA dc12586b27fb6b577ace2697536cf626903d61c0bf52eee680462ed6869cc7dc;
+H26 is in CENTRAL_READINGS_PLAN.md SHA
+7fcb418f58c91444f098bfcf65b1d805c01f7bb3aa8dbb05f35e5a212c2771e4.
+Root and the original audit agent reviewed all three contracts while the
+three production files were absent. Owners are original reuse_bridge/H25,
+original proof/H26 and root/H27. Original opening/frame and all other
+owners' producers are retained. Issue registration precedes source creation.
+No new theorem/build success is claimed at this freeze.
+
+### Twelfth source group actual combined complete gate
+
+The four separate scopes are preserved. The shared release gate in
+logs/20261205T203718.399970Z-physical-closure-prepublication passed all
+four actual commands with9 source hashes unchanged and exact10 complete
+signatures/axiom queries (7 new,3 existing), all standard-only. Historical
+E1 declaration/suffix and complete E2/H6 files match before and after.
+Independent audit SHA2e7c7dc2c6415ee0f8c84ed56af5e6bafa0a82822fa7b2ab13d4e2ea80e1ff55.
+This is not the unrestricted Theorem1 or the H25/H26/H27 producer scope.

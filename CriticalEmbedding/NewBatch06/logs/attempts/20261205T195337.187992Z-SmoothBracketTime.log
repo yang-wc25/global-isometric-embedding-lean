@@ -1,0 +1,33 @@
+QUEUED_UTC: 20261205T195337.187992Z
+START_UTC: 2026-12-05T20:01:54.609607+00:00
+SOURCE: CriticalEmbedding/NewBatch06/SmoothBracketTime.lean
+SHA256: 48b2affc78e5b24a0238c9412a1120dcfb0c03a8e5bf502c1009eea5b14807a8
+LEAN_PATH: /workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/Cli/.lake/build/lib/lean
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch06/SmoothBracketTime.olean CriticalEmbedding/NewBatch06/SmoothBracketTime.lean
+
+CriticalEmbedding/NewBatch06/SmoothBracketTime.lean:24:8: error: `ext` did not consume the patterns `s`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+CriticalEmbedding/NewBatch06/SmoothBracketTime.lean:26:19: error(lean.unknownIdentifier): Unknown identifier `s`
+CriticalEmbedding/NewBatch06/SmoothBracketTime.lean:30:16: error: `ext` did not consume the patterns `s`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+CriticalEmbedding/NewBatch06/SmoothBracketTime.lean:30:16: error: `ext` did not consume the patterns `s`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+CriticalEmbedding/NewBatch06/SmoothBracketTime.lean:51:19: error: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CriticalEmbedding/NewBatch06/SmoothBracketTime.lean:58:30: error: Application type mismatch: The argument
+  hslice
+has type
+  ContinuousAt.{u_1, u_1} (fun v => (v, τ p)) p
+but is expected to have type
+  ContinuousAt.{0, u_1} (Prod.mk p) (τ p)
+in the application
+  ContinuousAt.comp (ContDiffAt.continuousAt hf) hslice
+
+EXIT_STATUS=1
+ELAPSED_SECONDS=2.536
+FINAL_SOURCE_SHA256: 48b2affc78e5b24a0238c9412a1120dcfb0c03a8e5bf502c1009eea5b14807a8

@@ -1,0 +1,83 @@
+{
+  "checked_source_sha256": {
+    "CriticalEmbedding/NewBatch06/QuadraticDiophantine.lean": "12a3d667b63f70eb2b448f7bb3d90d7ca2afe6ca55b7ca5f16a16ab1f28b3fb1",
+    "CriticalEmbedding/NewBatch06/QuadraticDiophantineChecks.lean": "383ec923ee7c4cece3d66f9980fc2f35dd24431e07171b95ca4ff32ad675be14"
+  },
+  "final_source_sha256": {
+    "CriticalEmbedding/NewBatch06/QuadraticDiophantine.lean": "12a3d667b63f70eb2b448f7bb3d90d7ca2afe6ca55b7ca5f16a16ab1f28b3fb1",
+    "CriticalEmbedding/NewBatch06/QuadraticDiophantineChecks.lean": "383ec923ee7c4cece3d66f9980fc2f35dd24431e07171b95ca4ff32ad675be14"
+  },
+  "commands": [
+    {
+      "label": "versions",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 0.065,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T202918.579154Z-quadratic-diophantine-prepublication/versions.log"
+    },
+    {
+      "label": "lake-explicit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch06.QuadraticDiophantineChecks"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 4.109,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T202918.579154Z-quadratic-diophantine-prepublication/lake-explicit.log"
+    },
+    {
+      "label": "lake-default",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 1.926,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T202918.579154Z-quadratic-diophantine-prepublication/lake-default.log"
+    },
+    {
+      "label": "strict-axioms",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch06/QuadraticDiophantineChecks.lean"
+      ],
+      "exit_status": 0,
+      "elapsed_seconds": 2.026,
+      "log": "CriticalEmbedding/NewBatch06/logs/20261205T202918.579154Z-quadratic-diophantine-prepublication/strict-axioms.log"
+    }
+  ],
+  "axioms": {
+    "declaration_count": 2,
+    "signature_count": 2,
+    "declarations": {
+      "CriticalEmbedding.NewBatch06.exists_quadraticSurd_diophantine_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CriticalEmbedding.NewBatch06.exists_uniform_quadratic_shifted_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "missing_axiom_names": [],
+    "unexpected_axiom_names": [],
+    "missing_signature_names": [],
+    "unexpected_signature_names": [],
+    "union": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "forbidden": []
+  },
+  "exit_status": 0,
+  "scope": "A Diophantine constant for each fixed rational translate of the square root of two and a common floor for all shifted occupations on its exact ratio locus."
+}

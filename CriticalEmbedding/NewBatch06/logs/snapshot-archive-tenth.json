@@ -1,0 +1,27 @@
+{
+  "time_utc": "2026-12-05T20:38:01.727675+00:00",
+  "source": "/workspace/scratch/331958c84fb6/intake/readback-f0f965ac118b",
+  "archive": "/workspace/scratch/331958c84fb6/intake/snapshot-archives/readback-f0f965ac118b.zip",
+  "archive_sha256": "27f5ce1f4dcd609894cdfceffba736a7e22bb7bf129cc85e9e05adfc5d1ff741",
+  "source_files": 1673,
+  "source_bytes": 12829903,
+  "archive_bytes": 4628237,
+  "all_files_verified_before_removing_expansion": true,
+  "symlinks_recorded": [
+    {
+      "path": "repo/.lake/packages",
+      "target": "/workspace/scratch/331958c84fb6/repo/.lake/packages"
+    }
+  ],
+  "successful_post_result_sha256": "ba0b963dbdf318fc0940da082b886f0578b4a96f23e75af99279fab3e092f06f",
+  "disk_before": {
+    "total": 20957446144,
+    "used": 19806769152,
+    "free": 60157952
+  },
+  "disk_after": {
+    "total": 20957446144,
+    "used": 19794853888,
+    "free": 72073216
+  }
+}
