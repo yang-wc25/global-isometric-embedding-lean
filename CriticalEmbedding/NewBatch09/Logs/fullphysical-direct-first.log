@@ -1,0 +1,10 @@
+CriticalEmbedding/NewBatch09/FullPhysicalGramSeries.lean:42:2: error: Type mismatch: After simplification, term
+  Eq.symm (gram_prefix_expansion 0 (fun j => fderiv ℝ (aug j) y) (Finset.range (l + 1)))
+ has type
+  0 + ∑ x ∈ Finset.range (l + 1), ((orderedGram 0) (fderiv ℝ (aug x) y) + 0) +
+      ∑ p ∈ Finset.range (l + 1) ×ˢ Finset.range (l + 1), (orderedGram (fderiv ℝ (aug p.1) y)) (fderiv ℝ (aug p.2) y) =
+    ∑ x ∈ Finset.range (l + 1), (orderedGram (∑ i ∈ Finset.range (l + 1), fderiv ℝ (aug i) y)) (fderiv ℝ (aug x) y)
+but is expected to have type
+  ∑ x ∈ Finset.range (l + 1) ×ˢ Finset.range (l + 1),
+      (orderedGram (fderiv ℝ (withReference ref u x.1) y)) (fderiv ℝ (withReference ref u x.2) y) =
+    ∑ x ∈ Finset.range (l + 1), (orderedGram (∑ i ∈ Finset.range (l + 1), fderiv ℝ (aug i) y)) (fderiv ℝ (aug x) y)

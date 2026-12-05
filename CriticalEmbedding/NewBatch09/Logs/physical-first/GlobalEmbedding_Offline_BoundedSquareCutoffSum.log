@@ -1,0 +1,14 @@
+'GlobalEmbedding.Offline.eventually_nonzero_mem_activeCutoffIndices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.eventually_nonzero_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.iteratedFDeriv_comp_eq_zero_off_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.norm_iteratedFDeriv_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.exists_squareCutoffSum_bounds_of_multiplicity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.exists_uniform_squareCutoffSum_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

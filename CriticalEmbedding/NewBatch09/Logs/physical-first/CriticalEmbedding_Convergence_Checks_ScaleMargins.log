@@ -1,0 +1,1 @@
+'CriticalEmbedding.Convergence.Checks.blockScaleMargins' depends on axioms: [propext, Classical.choice, Quot.sound]

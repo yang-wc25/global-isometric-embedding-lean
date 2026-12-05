@@ -1,0 +1,171 @@
+[
+  {
+    "module": "GlobalEmbedding.Offline.ImmersionRescaling",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ImmersionRescaling.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ImmersionRescaling.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean",
+    "source_sha256": "08996124db58659dba7499f2f88f80686de444223b3df2b7b9aad0c44029ff39",
+    "imports": [
+      "GlobalEmbedding.Paper.InducedMetric",
+      "GlobalEmbedding.Paper.PhaseRegular",
+      "GlobalEmbedding.Paper.TrueSecondFormEvaluation",
+      "Mathlib.Geometry.Manifold.Algebra.SMul",
+      "Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions",
+      "Mathlib.Analysis.Calculus.FDeriv.Add"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ImmersionRescaling.olean",
+    "started_unix": 1796487647.7135825,
+    "finished_unix": 1796487653.3465009,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/tensor-first/GlobalEmbedding_Offline_ImmersionRescaling.log",
+    "log_sha256": "4de3eb92f8bdcabf6bb44769582a0899e31c0044e6f4fb6285e81a900a53fc46"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.RepairMetricIdentity",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairMetricIdentity.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairMetricIdentity.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean",
+    "source_sha256": "c36f83b3b07afa2ac3a676206494d1c68cc3470e164b923c39d83ca6e0b71a5b",
+    "imports": [
+      "GlobalEmbedding.Offline.ImmersionRescaling",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairMetricIdentity.olean",
+    "started_unix": 1796487656.1272612,
+    "finished_unix": 1796487661.3002577,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/tensor-first/GlobalEmbedding_Offline_RepairMetricIdentity.log",
+    "log_sha256": "5e787fd2d54336648f44ba3fca54a7c0ca621634ab750c43feb02ceee82d90ae"
+  },
+  {
+    "module": "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean",
+    "source_sha256": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb",
+    "imports": [
+      "CriticalEmbedding.Installation.Bridges",
+      "GlobalEmbedding.Offline.RepairMetricIdentity",
+      "Mathlib.Data.Nat.Choose.Sum",
+      "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+      "Mathlib.Analysis.InnerProductSpace.Calculus"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.olean",
+    "started_unix": 1796487664.8663235,
+    "finished_unix": 1796487672.8099003,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/tensor-first/CriticalEmbedding_Convergence_Smoothing_PhysicalTransport.log",
+    "log_sha256": "2a53f4597b5502233cf3229f2034fdf14aa856e6cedaa5a8f0bfbaa6c5ec63f2"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch09.ChartGramSeries",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/ChartGramSeries.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/ChartGramSeries.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/ChartGramSeries.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/ChartGramSeries.lean",
+    "source_sha256": "d2d90bd6c775a72378eaf47deb8b77e52bcba4cc73c9d192e72f6b572eeac78e",
+    "imports": [
+      "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+      "GlobalEmbedding.Offline.SmoothSeries",
+      "CriticalEmbedding.NewBatch09.BilinearSeries",
+      "CriticalEmbedding.Convergence.Smoothing.RealGramSmooth",
+      "Mathlib.Analysis.Normed.Ring.InfiniteSum",
+      "Mathlib.Data.Nat.Pairing"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/ChartGramSeries.olean",
+    "started_unix": 1796487675.5396705,
+    "finished_unix": 1796487679.0892236,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/tensor-first/CriticalEmbedding_NewBatch09_ChartGramSeries.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch09.GramOperators",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/GramOperators.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/GramOperators.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/GramOperators.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/GramOperators.lean",
+    "source_sha256": "62dd69367dc052397132f671ac45757f6e7f86dd1bfa5a1fe755adc74d396591",
+    "imports": [
+      "CriticalEmbedding.NewBatch09.BilinearSeries",
+      "Mathlib.Analysis.InnerProductSpace.LinearMap"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/GramOperators.olean",
+    "started_unix": 1796487681.8845637,
+    "finished_unix": 1796487721.998649,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/tensor-first/CriticalEmbedding_NewBatch09_GramOperators.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch09.TensorGramSeries",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/TensorGramSeries.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/TensorGramSeries.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramSeries.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramSeries.lean",
+    "source_sha256": "c76d79fd35d0ea55fdb83b8fda192b3d4e4842173cee9071883c5d90033c7490",
+    "imports": [
+      "CriticalEmbedding.NewBatch09.ChartGramSeries",
+      "CriticalEmbedding.NewBatch09.GramOperators",
+      "CriticalEmbedding.NewBatch09.RectangularLimits"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/TensorGramSeries.olean",
+    "started_unix": 1796487725.104136,
+    "finished_unix": 1796487769.7979534,
+    "exit_code": 1,
+    "log": "CriticalEmbedding/NewBatch09/Logs/tensor-first/CriticalEmbedding_NewBatch09_TensorGramSeries.log",
+    "log_sha256": "48955b1c0f4b5a11cbbe38e5c940bae6b9122de546d5ce1002d1cf8657f184ff"
+  }
+]

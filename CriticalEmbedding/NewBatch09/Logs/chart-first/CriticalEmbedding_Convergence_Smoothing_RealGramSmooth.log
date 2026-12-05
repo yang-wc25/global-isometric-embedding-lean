@@ -1,0 +1,9 @@
+'CriticalEmbedding.Convergence.Smoothing.nativeRealInner_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.nativeGramPair_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.nativeGram_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

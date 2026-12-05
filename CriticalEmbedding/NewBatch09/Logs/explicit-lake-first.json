@@ -1,0 +1,20 @@
+{
+  "command": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch09.IndependentChecks",
+    "CriticalEmbedding"
+  ],
+  "cwd": "/workspace/scratch/844f8053dda8/repo",
+  "queued_unix": 1796488315.8506262,
+  "started_unix": 1796488409.9923298,
+  "finished_unix": 1796488811.3989766,
+  "exit_code": 0,
+  "environment": {
+    "LEAN_NUM_THREADS": "1"
+  },
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "base_main": "6cfacc55d54803ceacdced0d56c8413a591d3cc0",
+  "scope": "Explicit B09 IndependentChecks and unchanged default CriticalEmbedding proposition entry; not Theorem 1",
+  "log_sha256": "3c588e6557e4f49e5903461b1dc8da7fbfb8d756ebfddddf97e89503c35a682d"
+}

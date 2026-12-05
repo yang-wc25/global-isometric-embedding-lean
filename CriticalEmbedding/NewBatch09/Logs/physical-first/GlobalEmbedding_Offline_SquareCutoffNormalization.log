@@ -1,0 +1,25 @@
+'GlobalEmbedding.Offline.reciprocalSquareRoot_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.one_le_squareCutoffSum_of_plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.squareNormalizedCutoff_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.squareNormalizedCutoff_support_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.squareNormalizedCutoff_tsupport_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.exists_reciprocalSquareRoot_derivative_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.exists_reciprocalSquareRoot_composition_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.exists_squareNormalizedCutoff_derivative_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.squareNormalizedCutoff_contMDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Offline.squareNormalizedCutoff_hasCompactSupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'GlobalEmbedding.Offline.exists_uniform_squareNormalizedCutoffs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

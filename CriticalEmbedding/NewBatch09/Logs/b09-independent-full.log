@@ -1,0 +1,356 @@
+@bilinear_norm_summable : ∀ {ι : Type u_1} {κ : Type u_2} {E : Type u_3} {F : Type u_4} {G : Type u_5}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : NormedAddCommGroup G] [inst_5 : NormedSpace ℝ G] (B : E →L[ℝ] F →L[ℝ] G) (a : ι → E) (b : κ → F),
+  (Summable fun i => ‖a i‖) → (Summable fun j => ‖b j‖) → Summable fun p => ‖(B (a p.1)) (b p.2)‖
+@bilinear_tsum : ∀ {ι : Type u_1} {κ : Type u_2} {E : Type u_3} {F : Type u_4} {G : Type u_5}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : NormedAddCommGroup G] [inst_5 : NormedSpace ℝ G] [CompleteSpace E] [CompleteSpace F] [CompleteSpace G]
+  (B : E →L[ℝ] F →L[ℝ] G) (a : ι → E) (b : κ → F),
+  (Summable fun i => ‖a i‖) →
+    (Summable fun j => ‖b j‖) → ∑' (p : ι × κ), (B (a p.1)) (b p.2) = (B (∑' (i : ι), a i)) (∑' (j : κ), b j)
+@bilinear_rectangle : ∀ {ι : Type u_1} {κ : Type u_2} {E : Type u_3} {F : Type u_4} {G : Type u_5}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : NormedAddCommGroup G] [inst_5 : NormedSpace ℝ G] (B : E →L[ℝ] F →L[ℝ] G) (a : ι → E) (b : κ → F)
+  (s : Finset ι) (t : Finset κ), ∑ p ∈ s ×ˢ t, (B (a p.1)) (b p.2) = (B (∑ i ∈ s, a i)) (∑ j ∈ t, b j)
+@bilinear_rectangle_tail : ∀ {ι : Type u_1} {κ : Type u_2} {E : Type u_3} {F : Type u_4} {G : Type u_5}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : NormedAddCommGroup G] [inst_5 : NormedSpace ℝ G] [CompleteSpace E] [CompleteSpace F] [CompleteSpace G]
+  (B : E →L[ℝ] F →L[ℝ] G) (a : ι → E) (b : κ → F),
+  (Summable fun i => ‖a i‖) →
+    (Summable fun j => ‖b j‖) →
+      ∀ (s : Finset ι) (t : Finset κ),
+        ‖∑' (p : ι × κ), (B (a p.1)) (b p.2) - ∑ p ∈ s ×ˢ t, (B (a p.1)) (b p.2)‖ ≤
+          (‖B‖ * ∑' (i : { i // i ∉ s }), ‖a ↑i‖) * ∑' (j : κ), ‖b j‖ +
+            (‖B‖ * ∑ i ∈ s, ‖a i‖) * ∑' (j : { j // j ∉ t }), ‖b ↑j‖
+@bilinear_omitted_norms : ∀ {ι : Type u_1} {κ : Type u_2} {E : Type u_3} {F : Type u_4} {G : Type u_5}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [inst_4 : NormedAddCommGroup G] [inst_5 : NormedSpace ℝ G] (B : E →L[ℝ] F →L[ℝ] G) (a : ι → E) (b : κ → F),
+  (Summable fun i => ‖a i‖) →
+    (Summable fun j => ‖b j‖) →
+      ∀ (s : Finset ι) (t : Finset κ),
+        ∑' (p : { p // p ∉ s ×ˢ t }), ‖(B (a (↑p).1)) (b (↑p).2)‖ ≤
+          ‖B‖ *
+            ((∑' (i : { i // i ∉ s }), ‖a ↑i‖) * ∑' (j : κ), ‖b j‖ + (∑ i ∈ s, ‖a i‖) * ∑' (j : { j // j ∉ t }), ‖b ↑j‖)
+@gram_prefix_expansion : ∀ {ι : Type u_1} {X : Type u_2} {H : Type u_3} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] (A : X →L[ℝ] H)
+  (D : ι → X →L[ℝ] H) (s : Finset ι),
+  (orderedGram (A + ∑ i ∈ s, D i)) (A + ∑ i ∈ s, D i) =
+    (orderedGram A) A + ∑ i ∈ s, ((orderedGram A) (D i) + (orderedGram (D i)) A) +
+      ∑ p ∈ s ×ˢ s, (orderedGram (D p.1)) (D p.2)
+@gram_mixed_norm_summable : ∀ {ι : Type u_1} {X : Type u_2} {H : Type u_3} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] (A : X →L[ℝ] H)
+  (D : ι → X →L[ℝ] H), (Summable fun i => ‖D i‖) → Summable fun i => ‖(orderedGram A) (D i) + (orderedGram (D i)) A‖
+@gram_series_expansion : ∀ {ι : Type u_1} {X : Type u_2} {H : Type u_3} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] [CompleteSpace H]
+  (A : X →L[ℝ] H) (D : ι → X →L[ℝ] H),
+  (Summable fun i => ‖D i‖) →
+    (orderedGram (A + ∑' (i : ι), D i)) (A + ∑' (i : ι), D i) =
+      (orderedGram A) A + ∑' (i : ι), ((orderedGram A) (D i) + (orderedGram (D i)) A) +
+        ∑' (p : ι × ι), (orderedGram (D p.1)) (D p.2)
+@compactJetMajorant : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {O K : Set X},
+  IsOpen O →
+    IsCompact K →
+      K ⊆ O →
+        ∀ (u : ℕ → X → H),
+          (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (u j) O) →
+            ∀ (t : ℕ → ℝ),
+              Summable t →
+                0 ≤ t →
+                  (∀ (k : ℕ), ∃ C N, ∀ j ≥ N, ∀ y ∈ O, ‖iteratedFDerivWithin ℝ k (u j) O y‖ ≤ C * t j) →
+                    ∀ (k : ℕ), ∃ a, Summable a ∧ 0 ≤ a ∧ ∀ (j : ℕ), ∀ y ∈ K, ‖iteratedFDeriv ℝ k (u j) y‖ ≤ a j
+@orderedGramJetMajorant : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {O K : Set X},
+  IsOpen O →
+    K ⊆ O →
+      ∀ (u : ℕ → X → H),
+        (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (u j) O) →
+          ∀ (v w : X) (a : ℕ → ℕ → ℝ),
+            (∀ (k : ℕ), Summable (a k)) →
+              (∀ (k : ℕ), 0 ≤ a k) →
+                (∀ (k j : ℕ), ∀ y ∈ K, ‖iteratedFDeriv ℝ k (u j) y‖ ≤ a k j) →
+                  ∀ (k : ℕ),
+                    ∃ b, Summable b ∧ ∀ (p : ℕ × ℕ), ∀ y ∈ K, ‖iteratedFDeriv ℝ k (chartGramPair u v w p) y‖ ≤ b p
+@chartDerivativeSeries : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] [CompleteSpace H] {O : Set X},
+  IsOpen O →
+    ∀ (u : ℕ → X → H),
+      (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (u j) O) →
+        ∀ (t : ℕ → ℝ),
+          Summable t →
+            (∀ (k : ℕ), ∃ C J, ∀ j ≥ J, ∀ y ∈ O, ‖iteratedFDerivWithin ℝ k (u j) O y‖ ≤ C * t j) →
+              ∀ {y : X},
+                y ∈ O →
+                  (Summable fun j => ‖fderiv ℝ (u j) y‖) ∧
+                    fderiv ℝ (fun z => ∑' (j : ℕ), u j z) y = ∑' (j : ℕ), fderiv ℝ (u j) y
+@chartGramSeries_eq : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] [CompleteSpace H] {O : Set X},
+  IsOpen O →
+    ∀ (u : ℕ → X → H),
+      (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (u j) O) →
+        ∀ (t : ℕ → ℝ),
+          Summable t →
+            (∀ (k : ℕ), ∃ C J, ∀ j ≥ J, ∀ y ∈ O, ‖iteratedFDerivWithin ℝ k (u j) O y‖ ≤ C * t j) →
+              ∀ {y : X},
+                y ∈ O →
+                  ∀ (v w : X),
+                    ∑' (p : ℕ × ℕ), chartGramPair u v w p y =
+                      inner ℝ ((fderiv ℝ (fun z => ∑' (j : ℕ), u j z) y) v)
+                        ((fderiv ℝ (fun z => ∑' (j : ℕ), u j z) y) w)
+@chartGramTensor_jet_le : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {O : Set X},
+  IsOpen O →
+    ∀ (u : ℕ → X → H),
+      (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (u j) O) →
+        ∀ (p : ℕ × ℕ) {x : X},
+          x ∈ O →
+            ∀ (k : ℕ),
+              ‖iteratedFDeriv ℝ k (chartGramTensor u p) x‖ ≤
+                ∑ d ∈ Finset.range (k + 1),
+                  ↑(k.choose d) * ‖iteratedFDeriv ℝ (d + 1) (u p.1) x‖ * ‖iteratedFDeriv ℝ (k - d + 1) (u p.2) x‖
+@tensorGramJetMajorant : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {O K : Set X},
+  IsOpen O →
+    K ⊆ O →
+      ∀ (u : ℕ → X → H),
+        (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (u j) O) →
+          ∀ (a : ℕ → ℕ → ℝ),
+            (∀ (k : ℕ), Summable (a k)) →
+              (∀ (k : ℕ), 0 ≤ a k) →
+                (∀ (k j : ℕ), ∀ y ∈ K, ‖iteratedFDeriv ℝ k (u j) y‖ ≤ a k j) →
+                  ∀ (k : ℕ),
+                    ∃ b, Summable b ∧ 0 ≤ b ∧ ∀ (p : ℕ × ℕ), ∀ y ∈ K, ‖iteratedFDeriv ℝ k (chartGramTensor u p) y‖ ≤ b p
+@smooth_gramSubseries : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {O : Set X},
+  IsOpen O →
+    ∀ (u : ℕ → X → H),
+      (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (u j) O) →
+        ∀ (v w : X),
+          (∀ (k : ℕ), ∃ b, Summable b ∧ ∀ (p : ℕ × ℕ), ∀ y ∈ O, ‖iteratedFDeriv ℝ k (chartGramPair u v w p) y‖ ≤ b p) →
+            ∀ (row : ℕ → ℕ × ℕ),
+              Function.Injective row →
+                have f := fun j => chartGramPair u v w (row j);
+                ContDiffOn ℝ (↑⊤) (fun y => ∑' (j : ℕ), f j y) O ∧
+                  ∀ (k : ℕ),
+                    TendstoUniformlyOn (fun l => iteratedFDerivWithin ℝ k (fun y => ∑ j ∈ Finset.range l, f j y) O)
+                      (iteratedFDerivWithin ℝ k (fun y => ∑' (j : ℕ), f j y) O) Filter.atTop O
+@smooth_orderedGramSeries : ∀ {X : Type u_1} {H : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X]
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℝ H] {O : Set X},
+  IsOpen O →
+    ∀ (u : ℕ → X → H),
+      (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (u j) O) →
+        ∀ (v w : X),
+          (∀ (k : ℕ), ∃ b, Summable b ∧ ∀ (p : ℕ × ℕ), ∀ y ∈ O, ‖iteratedFDeriv ℝ k (chartGramPair u v w p) y‖ ≤ b p) →
+            ContDiffOn ℝ (↑⊤) (fun y => ∑' (p : ℕ × ℕ), chartGramPair u v w p y) O ∧
+              ∀ (k : ℕ),
+                TendstoUniformlyOn (fun s => iteratedFDerivWithin ℝ k (fun y => ∑ p ∈ s, chartGramPair u v w p y) O)
+                  (iteratedFDerivWithin ℝ k (fun y => ∑' (p : ℕ × ℕ), chartGramPair u v w p y) O) Filter.atTop O
+@finiteBlocks_chartGramSeries : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : ChartedSpace (E n) M]
+  [IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M] (F : M → E N),
+  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) F →
+    ∀ (U : ℕ → M → E N) (t quota : ℕ → ℝ) (B : ℕ → Finset ℕ) (grade : ℕ → ℕ),
+      Filter.Tendsto grade Filter.atTop Filter.atTop →
+        0 ≤ t →
+          Summable quota →
+            (∀ (j : ℕ), ∃! r, j ∈ B r) →
+              (∀ (r : ℕ), ∑ j ∈ B r, t j ≤ quota r) →
+                (∀ (x : M),
+                    ∃ O,
+                      IsOpen O ∧
+                        ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ O ∧
+                          (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O) ∧
+                            ∀ (k : ℕ),
+                              ∃ C,
+                                ∀ (r : ℕ),
+                                  k ≤ grade r →
+                                    ∀ j ∈ B r,
+                                      ∀ y ∈ O,
+                                        ‖iteratedFDerivWithin ℝ k
+                                              (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O y‖ ≤
+                                          C * t j) →
+                  ∀ (x : M),
+                    ∃ V,
+                      IsOpen V ∧
+                        ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ V ∧
+                          ∀ (v w : E n),
+                            have f :=
+                              chartGramPair (fun j => U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) v w;
+                            (ContDiffOn ℝ (↑⊤) (fun y => ∑' (p : ℕ × ℕ), f p y) V ∧
+                                ∀ (k : ℕ),
+                                  TendstoUniformlyOn (fun s => iteratedFDerivWithin ℝ k (fun y => ∑ p ∈ s, f p y) V)
+                                    (iteratedFDerivWithin ℝ k (fun y => ∑' (p : ℕ × ℕ), f p y) V) Filter.atTop V) ∧
+                              ∀ (row : ℕ → ℕ × ℕ),
+                                Function.Injective row →
+                                  have u :=
+                                    withReference (F ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) fun j =>
+                                      U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm;
+                                  have frow := fun j => chartGramPair u v w (row j);
+                                  ContDiffOn ℝ (↑⊤) (fun y => ∑' (j : ℕ), frow j y) V ∧
+                                    ∀ (k : ℕ),
+                                      TendstoUniformlyOn
+                                        (fun l => iteratedFDerivWithin ℝ k (fun y => ∑ j ∈ Finset.range l, frow j y) V)
+                                        (iteratedFDerivWithin ℝ k (fun y => ∑' (j : ℕ), frow j y) V) Filter.atTop V
+@physicalDerivativeSeries : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : ChartedSpace (E n) M]
+  (U : ℕ → M → E N) (t : ℕ → ℝ),
+  Summable t →
+    ∀ (x : M) {O : Set (E n)},
+      IsOpen O →
+        ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ O →
+          (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O) →
+            (∀ (k : ℕ),
+                ∃ C J,
+                  ∀ j ≥ J,
+                    ∀ y ∈ O,
+                      ‖iteratedFDerivWithin ℝ k (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O y‖ ≤
+                        C * t j) →
+              ∀ (v : TangentSpace (modelWithCornersSelf ℝ (E n)) x),
+                (Summable fun j => ‖(d% (U j) x) v‖) ∧
+                  ∑' (j : ℕ), (d% (U j) x) v = ((d% fun y => ∑' (j : ℕ), U j y) x) v
+@actualSeries_inducedMetric_expansion : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] (F : M → E N) (U : ℕ → M → E N) (t : ℕ → ℝ),
+  Summable t →
+    ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) F →
+      (∀ (x : M),
+          ∃ O,
+            IsOpen O ∧
+              ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ O ∧
+                (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O) ∧
+                  ∀ (k : ℕ),
+                    ∃ C J,
+                      ∀ j ≥ J,
+                        ∀ y ∈ O,
+                          ‖iteratedFDerivWithin ℝ k (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O y‖ ≤
+                            C * t j) →
+        ∀ (x : M) (v w : TangentSpace (modelWithCornersSelf ℝ (E n)) x),
+          ((GlobalEmbedding.Paper.inducedMetric (fun y => F y + ∑' (j : ℕ), U j y) x) v) w =
+            ((GlobalEmbedding.Paper.inducedMetric F x) v) w + ∑' (j : ℕ), inner ℝ ((d% F x) v) ((d% (U j) x) w) +
+                ∑' (j : ℕ), inner ℝ ((d% (U j) x) v) ((d% F x) w) +
+              ∑' (p : ℕ × ℕ), inner ℝ ((d% (U p.1) x) v) ((d% (U p.2) x) w)
+@finiteBlocks_tensorGramSeries : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M] [inst_1 : ChartedSpace (E n) M]
+  [IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M] (F : M → E N),
+  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) F →
+    ∀ (U : ℕ → M → E N) (t quota : ℕ → ℝ) (B : ℕ → Finset ℕ) (grade : ℕ → ℕ),
+      Filter.Tendsto grade Filter.atTop Filter.atTop →
+        0 ≤ t →
+          Summable quota →
+            (∀ (j : ℕ), ∃! r, j ∈ B r) →
+              (∀ (r : ℕ), ∑ j ∈ B r, t j ≤ quota r) →
+                (∀ (x : M),
+                    ∃ O,
+                      IsOpen O ∧
+                        ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ O ∧
+                          (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O) ∧
+                            ∀ (k : ℕ),
+                              ∃ C,
+                                ∀ (r : ℕ),
+                                  k ≤ grade r →
+                                    ∀ j ∈ B r,
+                                      ∀ y ∈ O,
+                                        ‖iteratedFDerivWithin ℝ k
+                                              (U j ∘ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x).symm) O y‖ ≤
+                                          C * t j) →
+                  ∀ (x : M),
+                    ∃ V, IsOpen V ∧ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ V ∧ PhysicalGramBuffer F U x V
+@nativeFiniteBlocks_tensorGramSeries : ∀ {n N : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M] (F : M → E N),
+  ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E N)) (↑⊤) F →
+    ∀ (U : ℕ → M → E N) (s : { r // 0 < r }) (μ : ℝ),
+      0 ≤ μ →
+        ∀ (t quota : ℕ → ℝ) (B : ℕ → Finset ℕ) (grade : ℕ → ℕ),
+          Filter.Tendsto grade Filter.atTop Filter.atTop →
+            0 ≤ t →
+              Summable quota →
+                (∀ (j : ℕ), ∃! r, j ∈ B r) →
+                  (∀ (r : ℕ), ∑ j ∈ B r, t j ≤ quota r) →
+                    (∀ (x : M),
+                        ∃ material ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+                          x ∈ material.source ∧
+                            ∃ c P O native,
+                              IsOpen P ∧
+                                ↑material x ∈ P ∧
+                                  IsOpen O ∧
+                                    Set.MapsTo (fun z => (↑s)⁻¹ • (z - c)) P O ∧
+                                      (∀ (j : ℕ), ContDiffOn ℝ (↑⊤) (native j) O) ∧
+                                        (∀ (j : ℕ),
+                                            Set.EqOn (U j ∘ ↑material.symm)
+                                              (fun z => (↑s * μ) • native j ((↑s)⁻¹ • (z - c))) P) ∧
+                                          ∀ (i : ℕ),
+                                            ∃ C,
+                                              ∀ (r : ℕ),
+                                                i ≤ grade r →
+                                                  ∀ j ∈ B r, ∀ z ∈ O, ‖iteratedFDeriv ℝ i (native j) z‖ ≤ C * t j) →
+                      ∀ (x : M),
+                        ∃ V,
+                          IsOpen V ∧ ↑(extChartAt (modelWithCornersSelf ℝ (E n)) x) x ∈ V ∧ PhysicalGramBuffer F U x V
+'CriticalEmbedding.NewBatch09.bilinear_norm_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.bilinear_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.bilinear_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.bilinear_rectangle_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.bilinear_omitted_norms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.orderedGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.orderedGram_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.norm_orderedGram_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.gram_mixed_norm_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.gram_prefix_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.gram_series_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartGramPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.withReference' does not depend on any axioms
+'CriticalEmbedding.NewBatch09.squarePrefixes_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.hasSum_squarePrefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.uniform_squarePrefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.compactJetMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.orderedGramJetMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartDerivativeSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartGramSeries_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartGramTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartGramTensor_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartGramTensor_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartGramTensor_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.tensorGramJetMajorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.smooth_tensorGramSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.smooth_tensorGramSubseries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.tensorGram_squarePrefix_convergence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.tensorGramSeries_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.smooth_gramSubseries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.smooth_productSubseries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.smooth_productSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.smooth_orderedGramSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.finiteBlocks_chartGramSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.PricedChartJets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.physicalChartPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.physicalDerivativeSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.actualSeries_inducedMetric_expansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.finiteBlocks_tensorGramSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.physicalPrefix_tensor_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.PhysicalGramBuffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.nativeFiniteBlocks_tensorGramSeries' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.orderedGram_coordinate_cross_terms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.orderedGram_coordinate_diagonal_insufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.mixed_rows_withReference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.augmented_prefix_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.symmetricGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.symmetricGram_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.symmetricGram_swap_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.symmetricGram_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.symmetricGram_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.symmetricGram_prefix_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.symmetricGram_tsum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.symmetricGram_series_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.prescribedGram_residual_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chart_prescribedGram_residual_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.symmetricGram_coordinate_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.zero_increment_residual_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

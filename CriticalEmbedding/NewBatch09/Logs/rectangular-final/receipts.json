@@ -1,0 +1,31 @@
+[
+  {
+    "module": "CriticalEmbedding.NewBatch09.RectangularLimits",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/RectangularLimits.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/RectangularLimits.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/RectangularLimits.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/RectangularLimits.lean",
+    "source_sha256": "242d98f588a381f5bcefd1751800fb615b007a55d8323a5ff1a24ba74fb23508",
+    "imports": [
+      "Mathlib.Data.Finset.Prod",
+      "Mathlib.Order.Filter.AtTopBot.Finset",
+      "Mathlib.Topology.Algebra.InfiniteSum.Defs",
+      "Mathlib.Topology.UniformSpace.UniformConvergence"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/RectangularLimits.olean",
+    "started_unix": 1796487559.5458412,
+    "finished_unix": 1796487561.0186408,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/rectangular-final/CriticalEmbedding_NewBatch09_RectangularLimits.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

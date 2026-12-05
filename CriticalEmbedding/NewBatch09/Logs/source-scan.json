@@ -1,0 +1,138 @@
+{
+  "scope": "Frozen first B09 package only; no assertion of Theorem 1",
+  "sources": [
+    {
+      "path": "CriticalEmbedding/NewBatch09/BilinearSeries.lean",
+      "bytes": 5938,
+      "sha256": "94928d1b5844d67641049b2959783595c6cbaa7f579a39eab0d10b9f19c9d681",
+      "git_blob_sha1": "520180cbc4e3d9dbfe4739bacf4204abe2b706d4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/GramOperators.lean",
+      "bytes": 5385,
+      "sha256": "62dd69367dc052397132f671ac45757f6e7f86dd1bfa5a1fe755adc74d396591",
+      "git_blob_sha1": "451a84118134958ab7d790fb54b216c3888a8750"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/ChartGramSeries.lean",
+      "bytes": 12295,
+      "sha256": "d2d90bd6c775a72378eaf47deb8b77e52bcba4cc73c9d192e72f6b572eeac78e",
+      "git_blob_sha1": "7f86cb755c78d0af2fad62436004fa7dc5422b71"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/PhysicalGramSeries.lean",
+      "bytes": 10858,
+      "sha256": "d19cfe1e8aa9130966c9450937eea1257220b407999aa174deeca4ad234104d4",
+      "git_blob_sha1": "92ca58166ef88bef3f4a34f6937120ef22b54790"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/RectangularLimits.lean",
+      "bytes": 2039,
+      "sha256": "242d98f588a381f5bcefd1751800fb615b007a55d8323a5ff1a24ba74fb23508",
+      "git_blob_sha1": "66f4732be74413acf868112354b9935752ee016d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/TensorGramSeries.lean",
+      "bytes": 8306,
+      "sha256": "382b5a5e1ef725b17d1ac4079e73fd0b1d0e9df0a91381c98f6a1fc72c6072ba",
+      "git_blob_sha1": "87de8ab64daa2734afa3252ccc8c8420750f4fab"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/FullPhysicalGramSeries.lean",
+      "bytes": 7648,
+      "sha256": "9b7652a69e5a16a78f4642f20b707db05fa2f05bff904fdeac6186b32c6b8bd6",
+      "git_blob_sha1": "d8637c078bd5b485dfef3e6d1d4a0c5e4850a52e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/NativePhysicalGramSeries.lean",
+      "bytes": 2362,
+      "sha256": "3f7cca6701997a213ce007580d398139fac2a5946a67042099ceb5c55bbaefcc",
+      "git_blob_sha1": "b26a0510c4b20fd659eeeb6c774f33e6dc6356de"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/SymmetricGramSeries.lean",
+      "bytes": 11245,
+      "sha256": "12a1f17674b9ecf64f878b2517d6b46e8be7dc6a281654cd72e4df9b7a6b77fb",
+      "git_blob_sha1": "2c4cace4d3e74ba52309215c3db3cb49381768ee"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/IndependentChecks.lean",
+      "bytes": 6598,
+      "sha256": "c44c42c2dbdd591bbd6b776b016b6353c21099641ea11d7826bb7bfc5202db8f",
+      "git_blob_sha1": "a3c82e4b4dcdfaa11a2160552a13106dd0f4e316"
+    }
+  ],
+  "public_declarations": [
+    "bilinear_norm_summable",
+    "bilinear_rectangle",
+    "bilinear_tsum",
+    "bilinear_rectangle_tail",
+    "bilinear_omitted_norms",
+    "orderedGram",
+    "orderedGram_apply",
+    "norm_orderedGram_le_one",
+    "gram_prefix_expansion",
+    "gram_mixed_norm_summable",
+    "gram_series_expansion",
+    "chartGramPair",
+    "compactJetMajorant",
+    "orderedGramJetMajorant",
+    "chartDerivativeSeries",
+    "chartGramSeries_eq",
+    "withReference",
+    "smooth_productSubseries",
+    "smooth_productSeries",
+    "smooth_gramSubseries",
+    "smooth_orderedGramSeries",
+    "PricedChartJets",
+    "physicalChartPrices",
+    "finiteBlocks_chartGramSeries",
+    "physicalDerivativeSeries",
+    "actualSeries_inducedMetric_expansion",
+    "squarePrefixes_tendsto",
+    "hasSum_squarePrefixes",
+    "uniform_squarePrefixes",
+    "chartGramTensor",
+    "chartGramTensor_apply",
+    "chartGramTensor_contDiffOn",
+    "chartGramTensor_jet_le",
+    "tensorGramJetMajorant",
+    "smooth_tensorGramSeries",
+    "smooth_tensorGramSubseries",
+    "tensorGram_squarePrefix_convergence",
+    "tensorGramSeries_eq",
+    "physicalPrefix_tensor_eq",
+    "PhysicalGramBuffer",
+    "finiteBlocks_tensorGramSeries",
+    "nativeFiniteBlocks_tensorGramSeries",
+    "symmetricGram",
+    "symmetricGram_apply",
+    "symmetricGram_swap_slots",
+    "symmetricGram_self",
+    "symmetricGram_square",
+    "symmetricGram_prefix_expansion",
+    "symmetricGram_tsum",
+    "symmetricGram_series_expansion",
+    "prescribedGram_residual_tail",
+    "chart_prescribedGram_residual_tail",
+    "orderedGram_coordinate_cross_terms",
+    "orderedGram_coordinate_diagonal_insufficient",
+    "symmetricGram_coordinate_half",
+    "zero_increment_residual_example",
+    "mixed_rows_withReference",
+    "augmented_prefix_eq"
+  ],
+  "public_declaration_count": 58,
+  "axiom_query_count": 58,
+  "axiom_result_count": 58,
+  "public_without_query": [],
+  "missing_results": [],
+  "extra_results": [],
+  "forbidden_tokens": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "passed": true
+}

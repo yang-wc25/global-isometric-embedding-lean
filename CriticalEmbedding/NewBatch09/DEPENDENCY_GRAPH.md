@@ -1,0 +1,84 @@
+# B09 local dependency graph and continuation signatures
+
+Owner: new batch B09, Issue #1 comments 7440966497 and 7441366443.
+Write boundary: `CriticalEmbedding/NewBatch09/` only.
+The original Convergence and Endpoint owners retain their paths and producers.
+This graph refines the local signatures registered in README before proof work;
+it does not claim that the repository-wide Phase 1 gate has been frozen.
+
+## Checked sources and reused interfaces
+
+The manuscript is fixed to repository `yang-wc25/global-isometric-embedding`,
+commit `60a95780c6dbbfca98a43b67b6837965cf17ff1d`, TeX blob
+`c823daa54a9eac94ac2c2fc5926082c84ab415ab`.
+The supplemental full Gram-series check is at lines 3662–3686.
+
+| Source | Existing input used without replacement | Purpose |
+|---|---|---|
+| Mathlib, locked revision | Continuous bilinear operators; unconditional sums; finite products; smooth finite sums | Algebra, absolute convergence and exact derivative operations |
+| `GlobalEmbedding.Offline.SmoothSeries` | `smooth_series_on_of_eventually`, derivative-of-sum statements | Smoothness of the same pointwise series and all derivative limits |
+| `Convergence.Smoothing.PhysicalTransport` | `gramPair_jet_le`, `nativeRealInner` | Original scalar Leibniz estimate and actual inner product |
+| `Endpoint.ChartSeriesLimit` and its dependencies | `chartControl_of_finiteBlocks` | Finite graded blocks produce one summable physical budget |
+| `Endpoint.ChartBuffer` | `chartJets_of_material_atlas` | Receiving chart buffer and actual transition estimates |
+| `Endpoint.PhysicalScaling` via chart transport | Actual affine rescaling of the same increment | Factor `(s * μ) * (s⁻¹)^k`, with the same scales and maps |
+| `GlobalEmbedding.Paper.InducedMetric` | Original `inducedMetric` | Identification with the actual manifold differential |
+| `Convergence.Smoothing.TensorSectionCoordinates` (continuation) | `chartTensorField_originalResidual_eqOn` | Pull the independent `g` and actual Gram back through the same real chart |
+
+The root lakefile already pins Lean-compatible Mathlib and the globalEmbedding
+export; no new dependency or public Lake change is needed. The repository's
+`REUSE.md` records the local Janet–Cartan, parallelization and other export
+audits. None is claimed to manufacture the missing global prescribed-metric
+correction. The present package directly imports only the checked exports it uses.
+
+## Finite proof nodes
+
+| Node | File and owner | Inputs | Exact output | Dependencies |
+|---|---|---|---|---|
+| GS1.1 | BilinearSeries, proof | Actual continuous bilinear B; absolute scalar norms | All ordered pairs are norm-summable | Mathlib infinite sums |
+| GS1.2 | BilinearSeries, proof | Same B and finite s,t | Exact finite rectangular identity | GS1.1 algebra |
+| GS1.3 | BilinearSeries, proof | Complete target and both absolute sums | Product-index sum equals B of the same vector sums | GS1.1 |
+| GS1.4 | BilinearSeries, proof | Same finite rectangle | Remainder norm and absolute omitted mass, including both infinite strips | GS1.1–3 |
+| GS2.1 | GramOperators, proof | Actual continuous linear A,D | Continuous bilinear ordered Gram with operator norm at most one | Mathlib inner-product operators |
+| GS2.2 | GramOperators, proof | Same initial A and increment operators D_j | Finite and infinite full tensor Gram, both mixed rows and all pairs | GS1, GS2.1 |
+| GS2.3 | SymmetricGramSeries, proof | Same ordered operators and absolute summability | Paper's symmetric G and justified (i,j) reindexing | GS2.2 |
+| GS2.4 | SymmetricGramSeries, proof | Same real functions and independently fixed coordinate g | Full operator-norm residual difference bounded by the actual derivative tail | GS2.2, GS3.2 |
+| GS3.1 | ChartGramSeries, bridge | Smooth terms, compact K inside open O, eventual derivative bounds | Nonnegative summable price for every term, including finitely many early terms | Compactness and actual derivatives |
+| GS3.2 | ChartGramSeries, bridge | Same chart increments and summable eventual budget | Norm-summable actual differentials; differential of that same sum | Pinned SmoothSeries |
+| GS3.3 | ChartGramSeries, bridge | Complete target and all-order product-index majorants | Smooth same sum; all finite-set and injective-subseries derivative limits | Pinned SmoothSeries, Nat.pairEquiv |
+| GS3.4 | RectangularLimits, coordinator | Full finite-set limit | Cofinal square-prefix limit, also uniformly on a set | Finset product cofinality |
+| GS3.5 | TensorGramSeries, coordinator | Actual differential operators and GS3.1 prices | Binomial bound for complete tensor jets, full smooth series and square limits | GS2.1, GS3.1–4 |
+| GS3.6 | PhysicalGramSeries, bridge | Actual global F,U and graded finite-block controls | One buffer for all k; original induced-metric expansion of same F+sum U | Existing chartControl, GS3.1–3 |
+| GS3.7 | FullPhysicalGramSeries, bridge | Same physical blocks and reference F | Complete tensor limit, same-map identity, actual stage l equals square l+1 | GS3.4–6 |
+| GS3.8 | NativePhysicalGramSeries, bridge | Same U represented by actual native maps at scales s,μ | GS3.7 on receiving buffer with exact physical scale factor | Existing chartJets_of_material_atlas, GS3.7 |
+| GS4.1 | IndependentChecks, auditor | The ten real files, no replacement imports | Independent strict compile and all 58 declared axiom queries | GS1–GS3 |
+| GS4.2 | AUDIT, auditor | Original manuscript and complete signatures | Ordered-pair, same-map, early-prefix, chart and endpoint review | GS4.1 and fixed source |
+
+Each proof node has an actual Lean statement. None takes a field asserting the
+desired global theorem. A theorem with explicit estimates is recorded as a
+consumer of those estimates, not as their producer.
+
+## Registered next nodes (before implementation)
+
+| Node | File / owner | Required signature and limit |
+|---|---|---|
+| GS3.9 | `OriginalMetricGramTail.lean` / proof | Given the actual independent metric g, one maximal chart e, an open observation set contained in e.target, and the same smooth reference/increments, bound the two actual `Installation.originalResidual g` coordinate tensors. Both slots of g and Gram use the same inverse chart differential. The physical finite-block consumer retains those exact entities. |
+| GS3.10 | `TargetRestrictedGram.lean` / bridge | Restrict an already proved `PhysicalGramBuffer` to a smaller open buffer containing the observation centre, with compact closure contained in the true chart target. Preserve every k, all finite subsets and subseries, and the same-map equality. |
+| GS3.11 | `TensorGramTails.lean` / coordinator | For explicit nonnegative summable all-order prices of the augmented reference-and-increments sequence, bound the complete tensor kth-derivative tail outside the same square. Let T be all prices, P the actual prefix, S the omitted tail. The bound is `Σ(d≤k) choose(k,d) * (S[d+1]*T[k-d+1] + P[d+1]*S[k-d+1])`. A physical stage l uses augmented length l+1. |
+| GS3.11b | `PhysicalTensorJetTails.lean` / bridge | Consume GS3.11, original finite-block budgets and the same smooth physical F,U. Choose one precompact true-chart buffer and one family of augmented prices. At every order and every actual physical prefix, bound the actual differential-Gram jet difference by those prices; record convergence of that scalar price to zero. Intersections of already constructed buffers may be used, with the same fixed maps throughout. |
+| GS3.11c | `OriginalMetricJetTails.lean` / proof | Consume GS3.9 and GS3.11b to bound every derivative of the difference of the two actual `originalResidual g` chart tensors. Cancel the same pulled-back g before differentiating; keep the reference and all cross-stage terms. No global atlas norm or residual-to-zero producer is inferred. |
+| GS4.3 | Separate continuation checks / auditor | Independent strict build, actual signatures, standard axiom closure, and a nonzero-reference check that detects lost linear terms. |
+
+The quantitative GS3.11 statement is uniform in the point of the chosen
+buffer. It is not labeled a global atlas norm until an actual fixed finite
+atlas and its price aggregation have been supplied. The elementary example
+`dF=1`, one tail `dU=ε` has Gram change `2ε+ε²`; omitting the reference would
+incorrectly give only `ε²`.
+
+## Remaining upstream obligations
+
+The original Q04 producer must construct one actual correction with the joint
+velocity and full tensor-defect bounds and the required uniform constants.
+The global endpoint additionally needs the actual prescribed residual to go
+to zero and its quantitative embedding separation to persist. Full Gram
+summability alone supplies neither assertion. The default target remains a
+proposition definition. No fatal counterexample to the manuscript is claimed.

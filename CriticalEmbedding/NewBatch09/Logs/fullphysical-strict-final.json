@@ -1,0 +1,15 @@
+{
+  "source": "CriticalEmbedding/NewBatch09/FullPhysicalGramSeries.lean",
+  "source_sha256": "9b7652a69e5a16a78f4642f20b707db05fa2f05bff904fdeac6186b32c6b8bd6",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "CriticalEmbedding/NewBatch09/FullPhysicalGramSeries.lean"
+  ],
+  "started_unix": 1796488079.9223814,
+  "finished_unix": 1796488093.0276265,
+  "exit_code": 0,
+  "log": "CriticalEmbedding/NewBatch09/Logs/fullphysical-strict-final.log",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

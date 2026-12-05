@@ -1,0 +1,10 @@
+/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramSeries.lean:68:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @LE.le ℝ Real.instLE ‖iteratedFDeriv ℝ k (fun y => (orderedGram (fderiv ℝ (u p.1) y)) (fderiv ℝ (u p.2) y)) x‖
+    (∑ x_1 ∈ Finset.range (k + 1),
+      ↑(k.choose x_1) * ‖iteratedFDeriv ℝ (x_1 + 1) (u p.1) x‖ * ‖iteratedFDeriv ℝ (k - x_1 + 1) (u p.2) x‖)
+but is expected to have type
+  @LE.le ℝ Real.instLE ‖iteratedFDeriv ℝ k (chartGramTensor u p) x‖
+    (∑ d ∈ Finset.range (k + 1),
+      ↑(k.choose d) * ‖iteratedFDeriv ℝ (d + 1) (u p.1) x‖ * ‖iteratedFDeriv ℝ (k - d + 1) (u p.2) x‖)

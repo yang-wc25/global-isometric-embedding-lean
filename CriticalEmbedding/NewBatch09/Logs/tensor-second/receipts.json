@@ -1,0 +1,30 @@
+[
+  {
+    "module": "CriticalEmbedding.NewBatch09.TensorGramSeries",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/TensorGramSeries.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/TensorGramSeries.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramSeries.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/TensorGramSeries.lean",
+    "source_sha256": "382b5a5e1ef725b17d1ac4079e73fd0b1d0e9df0a91381c98f6a1fc72c6072ba",
+    "imports": [
+      "CriticalEmbedding.NewBatch09.ChartGramSeries",
+      "CriticalEmbedding.NewBatch09.GramOperators",
+      "CriticalEmbedding.NewBatch09.RectangularLimits"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/TensorGramSeries.olean",
+    "started_unix": 1796487854.2362864,
+    "finished_unix": 1796487895.192735,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/tensor-second/CriticalEmbedding_NewBatch09_TensorGramSeries.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

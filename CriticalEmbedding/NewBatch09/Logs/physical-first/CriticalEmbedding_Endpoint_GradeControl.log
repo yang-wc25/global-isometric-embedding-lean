@@ -1,0 +1,4 @@
+'CriticalEmbedding.Endpoint.observedGrade_tendsto_of_blockScale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.chartControl_of_finiteBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]

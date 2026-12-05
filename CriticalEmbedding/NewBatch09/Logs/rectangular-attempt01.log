@@ -1,0 +1,4 @@
+CriticalEmbedding/NewBatch09/RectangularLimits.lean:46:4: error(lean.invalidField): Invalid field `comp_tendsto`: The environment does not contain `Function.comp_tendsto`, so it is not possible to project the field `comp_tendsto` from an expression
+  h
+of type
+  ∀ u ∈ uniformity V, ∀ᶠ (n : Finset (ℕ × ℕ)) in atTop, ∀ x ∈ O, (g x, f n x) ∈ u

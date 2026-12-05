@@ -1,0 +1,1638 @@
+[
+  {
+    "module": "CriticalEmbedding.Foundations.Target",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Target.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Target.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Foundations/Target.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Foundations/Target.lean",
+    "source_sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "imports": [
+      "GlobalEmbedding.Paper.InducedMetric",
+      "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+      "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Foundations/Target.olean",
+    "started_unix": 1796487623.7199926,
+    "finished_unix": 1796487626.4143076,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Foundations_Target.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "CriticalEmbedding.Installation.Bridges",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/Bridges.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Installation/Bridges.lean",
+    "source_sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b",
+    "imports": [
+      "CriticalEmbedding.Foundations.Target",
+      "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/Bridges.olean",
+    "started_unix": 1796487629.366578,
+    "finished_unix": 1796487637.0521047,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Installation_Bridges.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.ImmersionRescaling",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ImmersionRescaling.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ImmersionRescaling.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/ImmersionRescaling.lean",
+    "source_sha256": "08996124db58659dba7499f2f88f80686de444223b3df2b7b9aad0c44029ff39",
+    "imports": [
+      "GlobalEmbedding.Paper.InducedMetric",
+      "GlobalEmbedding.Paper.PhaseRegular",
+      "GlobalEmbedding.Paper.TrueSecondFormEvaluation",
+      "Mathlib.Geometry.Manifold.Algebra.SMul",
+      "Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions",
+      "Mathlib.Analysis.Calculus.FDeriv.Add"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ImmersionRescaling.olean",
+    "started_unix": 1796487644.922051,
+    "finished_unix": 1796487650.0988684,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_ImmersionRescaling.log",
+    "log_sha256": "4de3eb92f8bdcabf6bb44769582a0899e31c0044e6f4fb6285e81a900a53fc46"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.RepairMetricIdentity",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairMetricIdentity.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairMetricIdentity.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/RepairMetricIdentity.lean",
+    "source_sha256": "c36f83b3b07afa2ac3a676206494d1c68cc3470e164b923c39d83ca6e0b71a5b",
+    "imports": [
+      "GlobalEmbedding.Offline.ImmersionRescaling",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/RepairMetricIdentity.olean",
+    "started_unix": 1796487653.1678617,
+    "finished_unix": 1796487658.2781844,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_RepairMetricIdentity.log",
+    "log_sha256": "5e787fd2d54336648f44ba3fca54a7c0ca621634ab750c43feb02ceee82d90ae"
+  },
+  {
+    "module": "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.lean",
+    "source_sha256": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb",
+    "imports": [
+      "CriticalEmbedding.Installation.Bridges",
+      "GlobalEmbedding.Offline.RepairMetricIdentity",
+      "Mathlib.Data.Nat.Choose.Sum",
+      "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+      "Mathlib.Analysis.InnerProductSpace.Calculus"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Smoothing/PhysicalTransport.olean",
+    "started_unix": 1796487660.9233232,
+    "finished_unix": 1796487668.5003302,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Convergence_Smoothing_PhysicalTransport.log",
+    "log_sha256": "2a53f4597b5502233cf3229f2034fdf14aa856e6cedaa5a8f0bfbaa6c5ec63f2"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch09.ChartGramSeries",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/ChartGramSeries.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/ChartGramSeries.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/ChartGramSeries.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/ChartGramSeries.lean",
+    "source_sha256": "d2d90bd6c775a72378eaf47deb8b77e52bcba4cc73c9d192e72f6b572eeac78e",
+    "imports": [
+      "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+      "GlobalEmbedding.Offline.SmoothSeries",
+      "CriticalEmbedding.NewBatch09.BilinearSeries",
+      "CriticalEmbedding.Convergence.Smoothing.RealGramSmooth",
+      "Mathlib.Analysis.Normed.Ring.InfiniteSum",
+      "Mathlib.Data.Nat.Pairing"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/ChartGramSeries.olean",
+    "started_unix": 1796487673.3567202,
+    "finished_unix": 1796487677.1474905,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_NewBatch09_ChartGramSeries.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "CriticalEmbedding.Convergence.Checks.BlockBudget",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Checks/BlockBudget.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Checks/BlockBudget.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Convergence/Checks/BlockBudget.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Convergence/Checks/BlockBudget.lean",
+    "source_sha256": "5a5f881372050cc06137486cea9643155589e4c6abf06ca78a8905c571d704ff",
+    "imports": [
+      "Mathlib.Topology.Algebra.InfiniteSum.Real",
+      "Mathlib.Analysis.Normed.Module.Basic",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Analysis.SpecificLimits.Basic",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Algebra.Order.Ring.Pow",
+      "Mathlib.Tactic.Ring"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Checks/BlockBudget.olean",
+    "started_unix": 1796487680.067067,
+    "finished_unix": 1796487682.0768225,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Convergence_Checks_BlockBudget.log",
+    "log_sha256": "1ab21a42943805af0ba8d02d28a82acdc36ea98f985de0d6b22d76bc80a779e1"
+  },
+  {
+    "module": "CriticalEmbedding.Convergence.Checks.ScaleMargins",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Checks/ScaleMargins.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Checks/ScaleMargins.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Convergence/Checks/ScaleMargins.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Convergence/Checks/ScaleMargins.lean",
+    "source_sha256": "3176eb659becc858b969e177d547dac2ac6987d3b5b47c698be8c194f344985d",
+    "imports": [
+      "Mathlib.Algebra.Order.Floor.Ring",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+      "Mathlib.Tactic.Linarith",
+      "Mathlib.Tactic.NormNum",
+      "Mathlib.Tactic.Positivity"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Convergence/Checks/ScaleMargins.olean",
+    "started_unix": 1796487685.2294436,
+    "finished_unix": 1796487687.5721414,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Convergence_Checks_ScaleMargins.log",
+    "log_sha256": "c5da3b7b53c6a215289b107afb650d05ec7931cc4944d96e152ea529bd4c381e"
+  },
+  {
+    "module": "CriticalEmbedding.Endpoint.GradeControl",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/GradeControl.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/GradeControl.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Endpoint/GradeControl.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Endpoint/GradeControl.lean",
+    "source_sha256": "92b7f7bb2ecc351bc0074788f96c53e03c70c2b6767460221f266b16fa0e9af6",
+    "imports": [
+      "CriticalEmbedding.Convergence.Checks.BlockBudget",
+      "CriticalEmbedding.Convergence.Checks.ScaleMargins",
+      "CriticalEmbedding.Foundations.Target"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/GradeControl.olean",
+    "started_unix": 1796487690.5154552,
+    "finished_unix": 1796487693.5317087,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Endpoint_GradeControl.log",
+    "log_sha256": "6b070cc3dbaa97c9a9483e63213a916a42a7808a0ef214d1f16e33dc992e6fc1"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.MetricLimit",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MetricLimit.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MetricLimit.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/MetricLimit.lean",
+    "source_sha256": "9fffdff1ba6e95de57b3ffcd376fa063b1d57b6582941c0bbcd7fdeafbc76884",
+    "imports": [
+      "GlobalEmbedding.Paper.InducedMetric",
+      "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+      "Mathlib.Analysis.InnerProductSpace.Continuous",
+      "Mathlib.Analysis.Asymptotics.Lemmas"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MetricLimit.olean",
+    "started_unix": 1796487696.248661,
+    "finished_unix": 1796487699.2805488,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_MetricLimit.log",
+    "log_sha256": "5855e3c3bfc26c0aaf054838667cde277983a68123f7c69ffea874d44181d5a4"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.ChartSeriesLimit",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ChartSeriesLimit.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ChartSeriesLimit.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/ChartSeriesLimit.lean",
+    "source_sha256": "ff721105446c2df17310702bf760c5d72184e04e7f0a9bf3a9626d3f53af31fe",
+    "imports": [
+      "GlobalEmbedding.Offline.SmoothSeries",
+      "GlobalEmbedding.Offline.MetricLimit",
+      "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/ChartSeriesLimit.olean",
+    "started_unix": 1796487702.2172894,
+    "finished_unix": 1796487709.4608274,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_ChartSeriesLimit.log",
+    "log_sha256": "da7a260ea57f82149e4004e31d29502262b1c7d372143654dc6e836ce0b2f117"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch09.PhysicalGramSeries",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/PhysicalGramSeries.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/PhysicalGramSeries.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/PhysicalGramSeries.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/PhysicalGramSeries.lean",
+    "source_sha256": "d19cfe1e8aa9130966c9450937eea1257220b407999aa174deeca4ad234104d4",
+    "imports": [
+      "CriticalEmbedding.NewBatch09.ChartGramSeries",
+      "CriticalEmbedding.NewBatch09.BilinearSeries",
+      "CriticalEmbedding.Convergence.Smoothing.RealGramSmooth",
+      "CriticalEmbedding.Endpoint.GradeControl",
+      "GlobalEmbedding.Offline.ChartSeriesLimit"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/PhysicalGramSeries.olean",
+    "started_unix": 1796487717.5992327,
+    "finished_unix": 1796487723.722669,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_NewBatch09_PhysicalGramSeries.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Paper.InverseDerivativeBounds",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/InverseDerivativeBounds.lean",
+    "source_sha256": "aa18ca4caa4971bb8e19f7b7930a29d8dfdf3c5816a67ec1f7e630c28fc77608",
+    "imports": [
+      "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+      "Mathlib.Analysis.Calculus.FDeriv.Mul"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/InverseDerivativeBounds.olean",
+    "started_unix": 1796487727.021905,
+    "finished_unix": 1796487731.9910107,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Paper_InverseDerivativeBounds.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Smoothing.WeightedActualInverse",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Analysis",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Smoothing/WeightedActualInverse.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Smoothing/WeightedActualInverse.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedActualInverse.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Analysis/Smoothing/WeightedActualInverse.lean",
+    "source_sha256": "2cf58dcb064175ac796411cb4fec3f77c7ac5d3bdef9e2eeb1886a35ba2dc716",
+    "imports": [
+      "GlobalEmbedding.Paper.InverseDerivativeBounds",
+      "Mathlib.Analysis.Calculus.ContDiff.Operations"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Smoothing/WeightedActualInverse.olean",
+    "started_unix": 1796487734.6086729,
+    "finished_unix": 1796487737.3262222,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Smoothing_WeightedActualInverse.log",
+    "log_sha256": "b8a00e8484fec8091b796a46a4f32df157ee64b661e0d9ef2eed9108eb8b0536"
+  },
+  {
+    "module": "CriticalEmbedding.Endpoint.PhysicalScaling",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/PhysicalScaling.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/PhysicalScaling.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Endpoint/PhysicalScaling.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Endpoint/PhysicalScaling.lean",
+    "source_sha256": "a90a2c546631c0bf21be5f15e067064179f0cf50a39462a6f6c36e7af1d22a60",
+    "imports": [
+      "Smoothing.WeightedActualInverse"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/PhysicalScaling.olean",
+    "started_unix": 1796487740.158755,
+    "finished_unix": 1796487742.5776298,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Endpoint_PhysicalScaling.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Combinatorics.SimpleGraph.Init",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Init.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Init.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Combinatorics/SimpleGraph/Init.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Combinatorics/SimpleGraph/Init.lean",
+    "source_sha256": "03945c875f755682df4d7d88aaa05d13024713752e377541f8fcc1a2a5b2577b",
+    "imports": [
+      "Aesop",
+      "Mathlib.Init"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Init.olean",
+    "started_unix": 1796487745.3734627,
+    "finished_unix": 1796487745.9066298,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Init.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Combinatorics.SimpleGraph.Basic",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Basic.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Basic.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Combinatorics/SimpleGraph/Basic.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Combinatorics/SimpleGraph/Basic.lean",
+    "source_sha256": "0434ed450cc0b055d35e60c611a9cd6b13890686708a5c4f64551e362f461376",
+    "imports": [
+      "Mathlib.Basic.Finite.Prod",
+      "Mathlib.Basic.Rel",
+      "Mathlib.Combinatorics.SimpleGraph.Init",
+      "Mathlib.Data.Sym.Sym2",
+      "Mathlib.Order.CompleteBooleanAlgebra",
+      "Mathlib.Data.Set.Lattice.Disjoint"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Basic.olean",
+    "started_unix": 1796487748.562186,
+    "finished_unix": 1796487755.1472309,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Basic.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Combinatorics.SimpleGraph.Dart",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Dart.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Dart.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Combinatorics/SimpleGraph/Dart.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Combinatorics/SimpleGraph/Dart.lean",
+    "source_sha256": "c95a749c5a0830bfc51bd512d964733c23ac72670264269f603a2ff988509b99",
+    "imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Basic",
+      "Mathlib.Data.Fintype.Sigma"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Dart.olean",
+    "started_unix": 1796487758.440083,
+    "finished_unix": 1796487759.5503278,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Dart.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Data.FunLike.Fintype",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Data/FunLike/Fintype.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Data/FunLike/Fintype.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Data/FunLike/Fintype.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Data/FunLike/Fintype.lean",
+    "source_sha256": "190765f3416bce4ecdb60954f1732f14a3f199f78f796129ae9bccdf7a32202a",
+    "imports": [
+      "Mathlib.Basic.Finite.Prod"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Data/FunLike/Fintype.olean",
+    "started_unix": 1796487762.7196834,
+    "finished_unix": 1796487763.8379045,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Data_FunLike_Fintype.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Combinatorics.SimpleGraph.Maps",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Maps.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Maps.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Combinatorics/SimpleGraph/Maps.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Combinatorics/SimpleGraph/Maps.lean",
+    "source_sha256": "4ca03bcdbce93058ba64edafd9a6a9574a433468677bec165210a8eccb947a95",
+    "imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Dart",
+      "Mathlib.Data.FunLike.Fintype",
+      "Mathlib.Logic.Embedding.Set"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Maps.olean",
+    "started_unix": 1796487766.4366755,
+    "finished_unix": 1796487772.0271313,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Maps.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Data.Sym.Card",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Data/Sym/Card.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Data/Sym/Card.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Data/Sym/Card.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Data/Sym/Card.lean",
+    "source_sha256": "210130b6c8d04ae6d381cd041400cfe7f82230880a1ce299cd61e7819dff31bc",
+    "imports": [
+      "Mathlib.Data.Finset.Sym",
+      "Mathlib.Data.Fintype.Sum"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Data/Sym/Card.olean",
+    "started_unix": 1796487775.4567964,
+    "finished_unix": 1796487777.486006,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Data_Sym_Card.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Combinatorics.SimpleGraph.Finite",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Finite.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Finite.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Combinatorics/SimpleGraph/Finite.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Combinatorics/SimpleGraph/Finite.lean",
+    "source_sha256": "7829196536383a795171185be1b0098de8015651c4c43fcfd85d303287833b32",
+    "imports": [
+      "Mathlib.Combinatorics.SimpleGraph.Maps",
+      "Mathlib.Data.Finset.Max",
+      "Mathlib.Data.Set.Card",
+      "Mathlib.Data.Sym.Card"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Combinatorics/SimpleGraph/Finite.olean",
+    "started_unix": 1796487780.753948,
+    "finished_unix": 1796487787.833999,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Combinatorics_SimpleGraph_Finite.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Paper.BufferedAtlas",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/BufferedAtlas.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/BufferedAtlas.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/BufferedAtlas.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/BufferedAtlas.lean",
+    "source_sha256": "00c2d97a43e3fbc9992ac8a963ea08d5b6a1155e8bf644dbdcbcda4d5aa09636",
+    "imports": [
+      "Mathlib.Topology.OpenPartialHomeomorph.Defs",
+      "Mathlib.Topology.MetricSpace.Pseudo.Defs",
+      "Mathlib.Combinatorics.SimpleGraph.Finite",
+      "Mathlib.Data.Finset.Lattice.Fold",
+      "Mathlib.Geometry.Manifold.ContMDiff.Atlas"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/BufferedAtlas.olean",
+    "started_unix": 1796487791.1260393,
+    "finished_unix": 1796487793.2165613,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Paper_BufferedAtlas.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.MomentCoefficients",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentCoefficients.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentCoefficients.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/MomentCoefficients.lean",
+    "source_sha256": "eaee7588979bc220ea7a1d222d7d0d3e9e993fc03225e3900537cc08d02655c7",
+    "imports": [
+      "Mathlib.LinearAlgebra.Lagrange",
+      "Mathlib.Basic.Real.Basic",
+      "Mathlib.Tactic.Positivity",
+      "Mathlib.Tactic.Linarith"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentCoefficients.olean",
+    "started_unix": 1796487796.120254,
+    "finished_unix": 1796487797.9205518,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_MomentCoefficients.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Analysis.Calculus.BumpFunction.Normed",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/BumpFunction/Normed.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/BumpFunction/Normed.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/BumpFunction/Normed.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/BumpFunction/Normed.lean",
+    "source_sha256": "7d195d6e1db1024a3ac842f1d1c1188f37fb28636f6906f2b8104eaa355a8d8b",
+    "imports": [
+      "Mathlib.Analysis.Calculus.BumpFunction.Basic",
+      "Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/BumpFunction/Normed.olean",
+    "started_unix": 1796487800.555213,
+    "finished_unix": 1796487803.429478,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_Calculus_BumpFunction_Normed.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.MomentKernel",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentKernel.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentKernel.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/MomentKernel.lean",
+    "source_sha256": "db461d36a732e77bfd314892fca5e079bd193fdf4bc3b8a8b5f23426542c90e8",
+    "imports": [
+      "GlobalEmbedding.Offline.MomentCoefficients",
+      "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension",
+      "Mathlib.Analysis.Calculus.BumpFunction.Normed",
+      "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+      "Mathlib.Analysis.Calculus.ContDiff.WithLp",
+      "Mathlib.Tactic.FieldSimp",
+      "Mathlib.Tactic.Ring"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentKernel.olean",
+    "started_unix": 1796487806.0574386,
+    "finished_unix": 1796487809.2706773,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_MomentKernel.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.FixedSmoothingKernel",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/FixedSmoothingKernel.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/FixedSmoothingKernel.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/FixedSmoothingKernel.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/FixedSmoothingKernel.lean",
+    "source_sha256": "48663bd37795e0c85d810581615f795e07e3fb1a8e77f6e9cab9dd7c34270547",
+    "imports": [
+      "GlobalEmbedding.Offline.MomentKernel",
+      "Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/FixedSmoothingKernel.olean",
+    "started_unix": 1796487812.107838,
+    "finished_unix": 1796487814.7075343,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_FixedSmoothingKernel.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.MomentKernelExistence",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentKernelExistence.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentKernelExistence.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/MomentKernelExistence.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/MomentKernelExistence.lean",
+    "source_sha256": "7d4bf3bbbf5dcad289df58c45754411e9b7ac32cd81063a73c777224e5fc8698",
+    "imports": [
+      "GlobalEmbedding.Offline.MomentKernel",
+      "Mathlib.Analysis.InnerProductSpace.PiL2"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/MomentKernelExistence.olean",
+    "started_unix": 1796487817.4404292,
+    "finished_unix": 1796487819.8826632,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_MomentKernelExistence.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Covering.Vitali",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Covering/Vitali.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Covering/Vitali.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Covering/Vitali.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Covering/Vitali.lean",
+    "source_sha256": "04c3aee162869f89381f579fcf3ce81337d5d97698a4c81244dee4c52ce3746d",
+    "imports": [
+      "Mathlib.MeasureTheory.Constructions.BorelSpace.Basic",
+      "Mathlib.MeasureTheory.Covering.VitaliFamily"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Covering/Vitali.olean",
+    "started_unix": 1796487822.7200365,
+    "finished_unix": 1796487825.9551587,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Covering_Vitali.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Covering.DensityTheorem",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Covering/DensityTheorem.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Covering/DensityTheorem.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Covering/DensityTheorem.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Covering/DensityTheorem.lean",
+    "source_sha256": "b8cd8a6df6f1e2d1c1c8323ea600a4119429f15f048ea16fce11d23809db4194",
+    "imports": [
+      "Mathlib.MeasureTheory.Covering.Differentiation",
+      "Mathlib.MeasureTheory.Covering.Vitali"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Covering/DensityTheorem.olean",
+    "started_unix": 1796487828.6193328,
+    "finished_unix": 1796487831.1255841,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Covering_DensityTheorem.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Covering.OneDim",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Covering/OneDim.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Covering/OneDim.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Covering/OneDim.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Covering/OneDim.lean",
+    "source_sha256": "4dc8cbdda13dd66c6fd01c0ae738b0853be3fe2c1370940a1d31f2e403201cc7",
+    "imports": [
+      "Mathlib.MeasureTheory.Covering.DensityTheorem",
+      "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Covering/OneDim.olean",
+    "started_unix": 1796487833.8727853,
+    "finished_unix": 1796487835.629079,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Covering_OneDim.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Order.Monotone.Extension",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Order/Monotone/Extension.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Order/Monotone/Extension.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Order/Monotone/Extension.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Order/Monotone/Extension.lean",
+    "source_sha256": "ba179e7d3f44d920ac0155c6546f6a7ee45dbbb8550e31e7ad0be3e2b57d952f",
+    "imports": [
+      "Mathlib.Order.ConditionallyCompleteLattice.Basic",
+      "Mathlib.Data.Set.Monotone"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Order/Monotone/Extension.olean",
+    "started_unix": 1796487838.151984,
+    "finished_unix": 1796487839.08264,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Order_Monotone_Extension.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Analysis.Calculus.Monotone",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Monotone.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Monotone.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Monotone.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Monotone.lean",
+    "source_sha256": "75a960de4a20c6745d658ef0dea29edef1c8bcf86c9b253b5651ee88af675381",
+    "imports": [
+      "Mathlib.Analysis.Calculus.Deriv.Slope",
+      "Mathlib.MeasureTheory.Covering.OneDim",
+      "Mathlib.Order.Monotone.Extension"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Monotone.olean",
+    "started_unix": 1796487841.4632156,
+    "finished_unix": 1796487844.8932447,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_Calculus_Monotone.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Topology.EMetricSpace.BoundedVariation",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Topology/EMetricSpace/BoundedVariation.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Topology/EMetricSpace/BoundedVariation.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Topology/EMetricSpace/BoundedVariation.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Topology/EMetricSpace/BoundedVariation.lean",
+    "source_sha256": "a38d81730422c6673a0ebd7dd924b32449af1525c291691dc07b2e1cbbb89b8f",
+    "imports": [
+      "Mathlib.Data.Finset.Sort",
+      "Mathlib.Tactic.Bound",
+      "Mathlib.Topology.Instances.ENNReal.Lemmas",
+      "Mathlib.Topology.Order.LeftRightLim",
+      "Mathlib.Topology.Semicontinuity.Defs",
+      "Mathlib.Topology.UniformSpace.UniformConvergenceTopology",
+      "Mathlib.Order.Interval.Set.ProjIcc"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Topology/EMetricSpace/BoundedVariation.olean",
+    "started_unix": 1796487847.6816394,
+    "finished_unix": 1796487861.9151845,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Topology_EMetricSpace_BoundedVariation.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Topology.EMetricSpace.VariationOnFromTo",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Topology/EMetricSpace/VariationOnFromTo.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Topology/EMetricSpace/VariationOnFromTo.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Topology/EMetricSpace/VariationOnFromTo.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Topology/EMetricSpace/VariationOnFromTo.lean",
+    "source_sha256": "d3c7af9a617a16e6d8a99fe3ef5b4b9b6b3c4c0a44b5949c30249a9bb5487f9e",
+    "imports": [
+      "Mathlib.Analysis.Normed.Group.Real",
+      "Mathlib.Topology.EMetricSpace.BoundedVariation"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Topology/EMetricSpace/VariationOnFromTo.olean",
+    "started_unix": 1796487864.6468945,
+    "finished_unix": 1796487867.6135182,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Topology_EMetricSpace_VariationOnFromTo.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Analysis.BoundedVariation",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/BoundedVariation.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/BoundedVariation.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Analysis/BoundedVariation.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Analysis/BoundedVariation.lean",
+    "source_sha256": "3cee8d86c88bf8380ceea5a82c43a80e0681028c3e9a891ec3137e379d7f5466",
+    "imports": [
+      "Mathlib.Analysis.Calculus.Monotone",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.Topology.EMetricSpace.VariationOnFromTo",
+      "Mathlib.Analysis.Calculus.FDeriv.Equiv",
+      "Mathlib.Analysis.Calculus.FDeriv.Prod"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/BoundedVariation.olean",
+    "started_unix": 1796487870.2343295,
+    "finished_unix": 1796487876.0917923,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_BoundedVariation.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Order.SuccPred.IntervalSucc",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Order/SuccPred/IntervalSucc.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Order/SuccPred/IntervalSucc.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Order/SuccPred/IntervalSucc.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Order/SuccPred/IntervalSucc.lean",
+    "source_sha256": "4c5d0ae84870633e0c4720e6ccc5c2191fa81c5e4cc6e7f12bdbc54a060e7691",
+    "imports": [
+      "Mathlib.Order.SuccPred.Archimedean",
+      "Mathlib.Data.Set.Lattice.Bounded"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Order/SuccPred/IntervalSucc.olean",
+    "started_unix": 1796487878.8071675,
+    "finished_unix": 1796487880.7370014,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Order_SuccPred_IntervalSucc.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Function.AbsolutelyContinuous",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AbsolutelyContinuous.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AbsolutelyContinuous.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/AbsolutelyContinuous.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Function/AbsolutelyContinuous.lean",
+    "source_sha256": "149c98063ff49f242e80522dade9a62181d246b7d7873e793146ae867548d956",
+    "imports": [
+      "Mathlib.Analysis.BoundedVariation",
+      "Mathlib.Analysis.Calculus.ContDiff.RCLike",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.Order.SuccPred.IntervalSucc"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Function/AbsolutelyContinuous.olean",
+    "started_unix": 1796487883.5417948,
+    "finished_unix": 1796487890.139313,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Function_AbsolutelyContinuous.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Integral.IntervalIntegral.Slope",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/Slope.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/Slope.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/IntervalIntegral/Slope.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/IntervalIntegral/Slope.lean",
+    "source_sha256": "d941dc9e6aaeedaf3a124e66edf578c99cd94875039597be757f52e5e389d4e0",
+    "imports": [
+      "Mathlib.LinearAlgebra.AffineSpace.Slope",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/Slope.olean",
+    "started_unix": 1796487892.6383245,
+    "finished_unix": 1796487896.3941026,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Integral_IntervalIntegral_Slope.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/DerivIntegrable.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/DerivIntegrable.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/IntervalIntegral/DerivIntegrable.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/IntervalIntegral/DerivIntegrable.lean",
+    "source_sha256": "a06a861bdcdd2af325fad5919cc1fa421894c8f6d8dec4ad21915f6a61fae222",
+    "imports": [
+      "Mathlib.MeasureTheory.Function.AbsolutelyContinuous",
+      "Mathlib.Algebra.Order.Interval.Set.Group",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Slope"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/DerivIntegrable.olean",
+    "started_unix": 1796487899.2818785,
+    "finished_unix": 1796487902.203293,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Integral_IntervalIntegral_DerivIntegrable.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Order.Interval.Finset.Gaps",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Order/Interval/Finset/Gaps.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Order/Interval/Finset/Gaps.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Order/Interval/Finset/Gaps.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Order/Interval/Finset/Gaps.lean",
+    "source_sha256": "1fa4782b6a9a62a85fd025a07d5588a04e5e5cb417310a59eaa0653aaf88f700",
+    "imports": [
+      "Mathlib.Data.Finset.Sort",
+      "Mathlib.Order.Prod.Lex.Basic"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Order/Interval/Finset/Gaps.olean",
+    "started_unix": 1796487905.154381,
+    "finished_unix": 1796487907.9919589,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Order_Interval_Finset_Gaps.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Algebra.BigOperators.Group.Finset.Gaps",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Gaps.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Gaps.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Gaps.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Gaps.lean",
+    "source_sha256": "4b9091279dc1c72aca4689f1379efd8d172e5080a236ed9a9956f45081fc3d8b",
+    "imports": [
+      "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+      "Mathlib.Order.Interval.Finset.Gaps"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Algebra/BigOperators/Group/Finset/Gaps.olean",
+    "started_unix": 1796487910.5781803,
+    "finished_unix": 1796487911.8934817,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Algebra_BigOperators_Group_Finset_Gaps.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/LebesgueDifferentiationThm.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/LebesgueDifferentiationThm.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/IntervalIntegral/LebesgueDifferentiationThm.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/IntervalIntegral/LebesgueDifferentiationThm.lean",
+    "source_sha256": "335eaafbd4318762b752f4aeea69147869981e7397480b0e19487f53d31df7b7",
+    "imports": [
+      "Mathlib.Analysis.Calculus.Deriv.Slope",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic",
+      "Mathlib.MeasureTheory.Covering.OneDim"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/LebesgueDifferentiationThm.olean",
+    "started_unix": 1796487914.4690104,
+    "finished_unix": 1796487917.2604396,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Integral_IntervalIntegral_LebesgueDifferentiationThm.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.lean",
+    "source_sha256": "858ee51f8ad8ee8fa6c4c38af083904526c17d00ecfb03d9de4d18bb48a599ad",
+    "imports": [
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable",
+      "Mathlib.Algebra.BigOperators.Group.Finset.Gaps",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.olean",
+    "started_unix": 1796487920.1451151,
+    "finished_unix": 1796487929.3963668,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_MeasureTheory_Integral_IntervalIntegral_AbsolutelyContinuousFun.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Analysis.Calculus.Taylor",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Taylor.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Taylor.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Taylor.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/Taylor.lean",
+    "source_sha256": "0f7fcf88b80105d1feb289b6bb1a57dae73357bbf5e399be996af053e296abf7",
+    "imports": [
+      "Mathlib.Algebra.Polynomial.Module.Basic",
+      "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun",
+      "Mathlib.Analysis.Calculus.ContDiff.Operations",
+      "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+      "Mathlib.Analysis.Calculus.Deriv.Pow",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/Taylor.olean",
+    "started_unix": 1796487934.425875,
+    "finished_unix": 1796487943.9186432,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_Calculus_Taylor.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Analysis.Calculus.TaylorIntegral",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/TaylorIntegral.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/TaylorIntegral.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/TaylorIntegral.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Analysis/Calculus/TaylorIntegral.lean",
+    "source_sha256": "5ae12da29f5067440a78be0f48c6538af0229320162f09816bbfbfa64f4d529f",
+    "imports": [
+      "Mathlib.Analysis.Calculus.ContDiff.Comp",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+      "Mathlib.Analysis.Calculus.Deriv.Pow"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/TaylorIntegral.olean",
+    "started_unix": 1796487946.6167045,
+    "finished_unix": 1796487950.9937928,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Analysis_Calculus_TaylorIntegral.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.TaylorAlongLine",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/TaylorAlongLine.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/TaylorAlongLine.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/TaylorAlongLine.lean",
+    "source_sha256": "ac7e9fa9e2ead3162ee767396be68a534ff562c11554dedd8a489de03e22394e",
+    "imports": [
+      "Mathlib.Analysis.Calculus.Taylor",
+      "Mathlib.Analysis.Calculus.ContDiff.Operations",
+      "Mathlib.Analysis.Normed.Module.Multilinear.Basic",
+      "Mathlib.Analysis.Calculus.TaylorIntegral"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/TaylorAlongLine.olean",
+    "started_unix": 1796487953.9386714,
+    "finished_unix": 1796487957.4525561,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_TaylorAlongLine.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.SignedSmoothing",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/SignedSmoothing.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/SignedSmoothing.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/SignedSmoothing.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/SignedSmoothing.lean",
+    "source_sha256": "84065f27bcac91ec4d65f879f299237e1b06fd239961387a4fbc824651703cc0",
+    "imports": [
+      "GlobalEmbedding.Offline.MomentKernelExistence",
+      "GlobalEmbedding.Offline.TaylorAlongLine",
+      "Mathlib.Analysis.LocallyConvex.SeparatingDual"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/SignedSmoothing.olean",
+    "started_unix": 1796487959.9470317,
+    "finished_unix": 1796487965.0180304,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_SignedSmoothing.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.KernelDerivativeGain",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/KernelDerivativeGain.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/KernelDerivativeGain.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/KernelDerivativeGain.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/KernelDerivativeGain.lean",
+    "source_sha256": "7909d4731177c68c5532f71aa3267fd749884a808d3ac3e85c3e3afd92a16c36",
+    "imports": [
+      "GlobalEmbedding.Offline.SignedSmoothing",
+      "Mathlib.Analysis.Calculus.ContDiff.Convolution"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/KernelDerivativeGain.olean",
+    "started_unix": 1796487967.8452606,
+    "finished_unix": 1796487973.6788807,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_KernelDerivativeGain.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.CompactParametricIntegral",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/CompactParametricIntegral.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/CompactParametricIntegral.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/CompactParametricIntegral.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/CompactParametricIntegral.lean",
+    "source_sha256": "42132f9f76a02644d6a7635154110f7386a341109452c341703ca93659838712",
+    "imports": [
+      "Mathlib.Analysis.Calculus.ContDiff.Convolution",
+      "Mathlib.Analysis.Calculus.ContDiff.Operations"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/CompactParametricIntegral.olean",
+    "started_unix": 1796487976.3398147,
+    "finished_unix": 1796487980.9425662,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_CompactParametricIntegral.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.LocalSmoothingDerivatives",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/LocalSmoothingDerivatives.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/LocalSmoothingDerivatives.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/LocalSmoothingDerivatives.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/LocalSmoothingDerivatives.lean",
+    "source_sha256": "d27918e62d7505cceff9b8e4c19da7864f8b13546f7846b100279a11cf0b10c5",
+    "imports": [
+      "GlobalEmbedding.Offline.KernelDerivativeGain",
+      "GlobalEmbedding.Offline.CompactParametricIntegral"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/LocalSmoothingDerivatives.olean",
+    "started_unix": 1796487983.9702067,
+    "finished_unix": 1796487988.9942513,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_LocalSmoothingDerivatives.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.IteratedJetNorms",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/IteratedJetNorms.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/IteratedJetNorms.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/IteratedJetNorms.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/IteratedJetNorms.lean",
+    "source_sha256": "57d90b4c264eeedf21e79a0e5ef59ab7ee4a5a1fee700ac6089d0858878ba72d",
+    "imports": [
+      "Mathlib.Analysis.Calculus.ContDiff.Basic"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/IteratedJetNorms.olean",
+    "started_unix": 1796487991.6964912,
+    "finished_unix": 1796487994.1641183,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_IteratedJetNorms.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.LocalSmoothingEstimates",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/LocalSmoothingEstimates.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/LocalSmoothingEstimates.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/LocalSmoothingEstimates.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/LocalSmoothingEstimates.lean",
+    "source_sha256": "bdbb49662875bb0df4a1565f1ef62ee5342ca2fa10030ecc67cd69a196dfafbd",
+    "imports": [
+      "GlobalEmbedding.Offline.LocalSmoothingDerivatives",
+      "GlobalEmbedding.Offline.IteratedJetNorms"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/LocalSmoothingEstimates.olean",
+    "started_unix": 1796487997.2326117,
+    "finished_unix": 1796488001.364063,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_LocalSmoothingEstimates.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Geometry.Manifold.Algebra.SmoothFunctions",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Algebra/SmoothFunctions.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Algebra/SmoothFunctions.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/Algebra/SmoothFunctions.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/Algebra/SmoothFunctions.lean",
+    "source_sha256": "7464e3d74a98a0af5fbb6d9ddbe83b726e121782808d2913b1bc35fe613cb6a6",
+    "imports": [
+      "Mathlib.Geometry.Manifold.Algebra.SMul",
+      "Mathlib.Geometry.Manifold.Algebra.Structures"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Algebra/SmoothFunctions.olean",
+    "started_unix": 1796488004.0358791,
+    "finished_unix": 1796488009.8889909,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/Mathlib_Geometry_Manifold_Algebra_SmoothFunctions.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.BufferedSmoothing",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/BufferedSmoothing.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/BufferedSmoothing.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/BufferedSmoothing.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/BufferedSmoothing.lean",
+    "source_sha256": "3b69d551e4403bd9016f75976a89a7bec2d8af0f2dfba6d7a3ec6a0ce12fd0af",
+    "imports": [
+      "GlobalEmbedding.Paper.BufferedAtlas",
+      "GlobalEmbedding.Offline.FixedSmoothingKernel",
+      "GlobalEmbedding.Offline.LocalSmoothingEstimates",
+      "Mathlib.Geometry.Manifold.Algebra.SmoothFunctions"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/BufferedSmoothing.olean",
+    "started_unix": 1796488012.6116924,
+    "finished_unix": 1796488016.830667,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_BufferedSmoothing.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.SquareCutoffNormalization",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/SquareCutoffNormalization.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/SquareCutoffNormalization.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/SquareCutoffNormalization.lean",
+    "source_sha256": "794c3a6fa265463cf2bd9a4143544f7b04a70d519f3e963cb2b726934e799e6b",
+    "imports": [
+      "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+      "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+      "Mathlib.Geometry.Manifold.Algebra.LieGroup",
+      "Mathlib.Geometry.Manifold.Algebra.Structures",
+      "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+      "Mathlib.Geometry.Manifold.ContMDiff.Atlas",
+      "Mathlib.Topology.Order.Compact",
+      "Mathlib.Topology.Algebra.Support"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/SquareCutoffNormalization.olean",
+    "started_unix": 1796488019.5261405,
+    "finished_unix": 1796488022.990273,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_SquareCutoffNormalization.log",
+    "log_sha256": "6559cc53f214600d15a88a6ba252819642c8bd88e5dd0fde9d3d7f28e244049f"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.BoundedSquareCutoffSum",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/BoundedSquareCutoffSum.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/BoundedSquareCutoffSum.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/BoundedSquareCutoffSum.lean",
+    "source_sha256": "3f27cac29800a5665efea515d61ebcbff8bf841a182fa5250b1e4f31d21ff035",
+    "imports": [
+      "GlobalEmbedding.Offline.SquareCutoffNormalization"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/BoundedSquareCutoffSum.olean",
+    "started_unix": 1796488025.7408974,
+    "finished_unix": 1796488028.7775524,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_BoundedSquareCutoffSum.log",
+    "log_sha256": "1ac67e3e2aa38ddacbfe1cc90b67b288924d51037584466ef8dbb6ee90ac1081"
+  },
+  {
+    "module": "GlobalEmbedding.Offline.BufferedSmoothingJets",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/BufferedSmoothingJets.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/BufferedSmoothingJets.ilean",
+      "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/BufferedSmoothingJets.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Offline/BufferedSmoothingJets.lean",
+    "source_sha256": "60f3ab86cf225ab7ab34b81ce6d3e69038e12aa813f32851e1d42f064233e179",
+    "imports": [
+      "GlobalEmbedding.Offline.BufferedSmoothing",
+      "GlobalEmbedding.Offline.BoundedSquareCutoffSum"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/GlobalEmbedding/Offline/BufferedSmoothingJets.olean",
+    "started_unix": 1796488031.6846323,
+    "finished_unix": 1796488036.549228,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/GlobalEmbedding_Offline_BufferedSmoothingJets.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "CriticalEmbedding.Endpoint.ChartTransport",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/ChartTransport.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/ChartTransport.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Endpoint/ChartTransport.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Endpoint/ChartTransport.lean",
+    "source_sha256": "683ab725fa23958dc24aedebbd46819b083f13ffff485681124423f83ea09141",
+    "imports": [
+      "CriticalEmbedding.Endpoint.PhysicalScaling",
+      "GlobalEmbedding.Offline.BufferedSmoothingJets",
+      "Mathlib.Geometry.Manifold.IsManifold.ExtChartAt"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/ChartTransport.olean",
+    "started_unix": 1796488039.4277277,
+    "finished_unix": 1796488042.0901027,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Endpoint_ChartTransport.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "CriticalEmbedding.Endpoint.ChartBuffer",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j",
+      "1",
+      "--root=/workspace/scratch/844f8053dda8/repo",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/ChartBuffer.olean",
+      "-i",
+      "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/ChartBuffer.ilean",
+      "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Endpoint/ChartBuffer.lean"
+    ],
+    "source": "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/Endpoint/ChartBuffer.lean",
+    "source_sha256": "52fdd4078e75decca78c3a3acbb3b30f8bd600460801fffec20b09c0f2eeec8d",
+    "imports": [
+      "CriticalEmbedding.Endpoint.ChartTransport",
+      "Mathlib.Topology.Compactness.LocallyCompact"
+    ],
+    "output": "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/Endpoint/ChartBuffer.olean",
+    "started_unix": 1796488045.1323822,
+    "finished_unix": 1796488047.838664,
+    "exit_code": 0,
+    "log": "CriticalEmbedding/NewBatch09/Logs/physical-first/CriticalEmbedding_Endpoint_ChartBuffer.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

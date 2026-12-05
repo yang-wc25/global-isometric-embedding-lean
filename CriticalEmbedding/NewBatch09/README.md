@@ -1,0 +1,99 @@
+# New batch B09: the full Gram series of the same physical increments
+
+Claim: Issue #1, comment 7440966497. This is the new B09 window, not the
+original Convergence owner. Its sole write namespace is `CriticalEmbedding/NewBatch09/`.
+Baseline: `a862fc21c96dc7041e485a5c4f620df6d0a19391`.
+Source: `60a95780c6dbbfca98a43b67b6837965cf17ff1d`,
+`papers/sn-critical-global-r30/critical-dimension-prescribed-metric.tex`,
+TeX blob `c823daa54a9eac94ac2c2fc5926082c84ab415ab`, lines 3662–3686.
+
+## Local dependency graph and signatures (before implementation)
+
+The common project graph is not frozen. This local graph only organizes
+independently checkable statements; it changes no public assumption or entry point.
+
+| Node | Exact input | Output | Consumer |
+|---|---|---|---|
+| B09.GS1 | A continuous bilinear map B and two sequences a,b with summable norms | Absolute summability on the product index; the sum equals B applied to the two vector sums | GS2, GS3 |
+| B09.GS2 | Actual continuous linear derivative operators, an initial derivative, and the same finite prefix | Full ordered Gram identity, with both mixed terms; quantitative omitted-pair and prefix tails | GS3, explicit physical consumers |
+| B09.GS3a | Existing fixed-chart derivative bounds for the same increments, including the finite early prefix | A summable majorant for every fixed order of the ordered Gram pairs, using the existing binomial Leibniz estimate | GS3b |
+| B09.GS3b | GS3a and the original chartwise smooth series theorem | Convergence of each complete Gram series on that chart, and identification with the Gram of the same physical map | L04/L05 and original Endpoint owner |
+| B09.GS4 | All actual declarations and their transitive imports | Independent compilation, full signatures, standard-axiom-only checks, and precise remaining obligations | Review |
+
+## Division of work
+
+* `BilinearSeries.lean`, `GramOperators.lean`, `SymmetricGramSeries.lean`:
+  proof agent; abstract summation, actual operator Gram identities, and the
+  same prescribed coordinate tensor's residual tail.
+* `ChartGramSeries.lean`, `PhysicalGramSeries.lean`,
+  `FullPhysicalGramSeries.lean`, `NativePhysicalGramSeries.lean`:
+  reuse/bridge agent; consume the existing actual chart estimates and series
+  declarations, including the exact native-to-physical scale factors.
+* `IndependentChecks.lean`, `AUDIT.md`: independent reviewer.
+* `RectangularLimits.lean`, `TensorGramSeries.lean`, local graph, build runner,
+  receipts, and integration in this namespace: coordinator.
+  Additional ownership is recorded in `DEPENDENCY_GRAPH.md` before implementation.
+
+## Reuse and limits
+
+Lean 4.35.0, Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`, and
+globalEmbedding `3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b` are already pinned
+by the unchanged lakefile and manifest. Existing
+`Convergence.Smoothing.gramPair_jet_le`, `Endpoint.actualIterate_eq_partialSum`,
+`Endpoint.chartControl_of_finiteBlocks`, and the pinned actual smooth-series
+theorems are reuse candidates whose precise imports and signatures are checked
+before use. JanetCartan and sphere-eversion remain subject to the repository's
+existing license, signature, and build audit; neither is substituted for the
+global prescribed-metric construction.
+
+The full double-series check is the supplemental argument in TeX 3678–3686.
+It does not produce the missing Q04 joint correction, install the independent
+prescribed metric, or prove the full Theorem 1. No theorem may assume its own
+conclusion through a field, typeclass, axiom, or unverified external fact.
+All ordered cross-stage pairs are retained. No orthogonality hypothesis is added.
+
+## First verified package
+
+All ten Lean source files listed above, including `IndependentChecks.lean`,
+have passed actual Lean 4.35.0 compilation with `-j 1 -DwarningAsError=true`.
+The independent entry point has exactly 58 `#print axioms` requests, all present
+in the complete output and all using only `propext`, `Classical.choice`, and
+`Quot.sound`. The complete source hashes, invocation, output hash and name count
+are in `Logs/b09-independent-full.json`; the complete output is alongside it.
+The default `lake build` also exited zero, reporting 2608 jobs. Its unchanged
+root imports only the target proposition. That build is not a proof of Theorem 1.
+The explicit command `lake build CriticalEmbedding.NewBatch09.IndependentChecks
+CriticalEmbedding` also exited zero, reporting 3045 jobs. Its exact command,
+time and output hash are in `Logs/explicit-lake-first.json`; the full output is
+in the adjacent log. `Verification/validate_sources.py` independently matches
+all 58 public declarations to all 58 axiom-query results and finds no proof
+placeholder or custom axiom token in these ten sources.
+
+The package proves full bilinear-tensor convergence in every derivative order
+on a chosen chart buffer, for arbitrary finite subsets and actual square
+prefixes. It accounts for both reference rows and all ordered increment pairs,
+and identifies the limit with the derivative Gram of the same physical sum.
+The actual stage with `l` increments uses the augmented square of side `l+1`.
+The symmetric paper convention gives the same total sum after justified
+reindexing. A separate quantitative order-zero tail compares the residuals of
+the same independently specified coordinate tensor.
+
+This is a local chartwise convergence result. No global finite-atlas norm,
+actual Q04 correction, independently prescribed metric equality, retained
+embedding separation, or complete Theorem 1 is inferred merely from it.
+`AUDIT.md` records the precise open obligations and examples that expose
+insufficient endpoint assumptions without contradicting the manuscript.
+
+## Continuing work
+
+Issue #1 comment 7441366443 renews the same claim and registers three finer
+GS3 nodes: the actual manifold residual in a true maximal chart, a buffer with
+compact closure inside the chart target, and an explicit every-order tensor
+tail bound with the reference included in the prices. These do not change the
+public entry point or another owner's path. Publication of this package is
+not a stopping condition.
+
+New branches, force pushes, scheduled reports, wake-ups, and descendant agents
+are forbidden. The same three direct Astra Ultra agents continue. Subsequent
+heavy compiler commands voluntarily use the common
+`/workspace/shared/critical-lean-build.lock` without interrupting another window.

@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "--root=/workspace/scratch/844f8053dda8/repo",
+    "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/IndependentChecks.lean"
+  ],
+  "started_unix": 1796488129.1018612,
+  "exit": 0,
+  "seconds": 6.38,
+  "required": 58,
+  "observed": 58,
+  "missing": [],
+  "extra": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "source_sha256": "c44c42c2dbdd591bbd6b776b016b6353c21099641ea11d7826bb7bfc5202db8f",
+  "log_sha256": "ff5eb875b1307e8a4bf2e30dc42c3e2c560babd930241b52a730a4d671389214",
+  "modules_sha256": {
+    "ChartGramSeries.lean": "d2d90bd6c775a72378eaf47deb8b77e52bcba4cc73c9d192e72f6b572eeac78e",
+    "BilinearSeries.lean": "94928d1b5844d67641049b2959783595c6cbaa7f579a39eab0d10b9f19c9d681",
+    "NativePhysicalGramSeries.lean": "3f7cca6701997a213ce007580d398139fac2a5946a67042099ceb5c55bbaefcc",
+    "RectangularLimits.lean": "242d98f588a381f5bcefd1751800fb615b007a55d8323a5ff1a24ba74fb23508",
+    "TensorGramSeries.lean": "382b5a5e1ef725b17d1ac4079e73fd0b1d0e9df0a91381c98f6a1fc72c6072ba",
+    "GramOperators.lean": "62dd69367dc052397132f671ac45757f6e7f86dd1bfa5a1fe755adc74d396591",
+    "IndependentChecks.lean": "c44c42c2dbdd591bbd6b776b016b6353c21099641ea11d7826bb7bfc5202db8f",
+    "PhysicalGramSeries.lean": "d19cfe1e8aa9130966c9450937eea1257220b407999aa174deeca4ad234104d4",
+    "SymmetricGramSeries.lean": "12a1f17674b9ecf64f878b2517d6b46e8be7dc6a281654cd72e4df9b7a6b77fb",
+    "FullPhysicalGramSeries.lean": "9b7652a69e5a16a78f4642f20b707db05fa2f05bff904fdeac6186b32c6b8bd6"
+  }
+}

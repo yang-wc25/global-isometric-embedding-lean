@@ -1,0 +1,12 @@
+{
+  "command": [
+    "lake",
+    "build"
+  ],
+  "cwd": "/workspace/scratch/844f8053dda8/repo",
+  "started_unix": 1796487611.280105,
+  "finished_unix": 1796487624.5229125,
+  "exit_code": 0,
+  "scope": "Unchanged default target imports Foundations.Target proposition; not a proof of Theorem 1",
+  "log_sha256": "4fe6f9d2db20216374b2a6ec308bca94b441f37dcf5353d8538f7d03faa04801"
+}
