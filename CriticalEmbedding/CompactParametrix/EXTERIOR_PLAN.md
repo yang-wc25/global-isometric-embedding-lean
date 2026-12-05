@@ -55,6 +55,8 @@ Owner: root; file `ExteriorAdjoint.lean`. The main statement is the literal equa
 
 It consumes CP14a and CP14c through the actual Euclidean orthonormal basis and Mathlib's matrix/adjoint theorem. It must not assume this equality or substitute a formally defined adjoint for the given contraction.
 
+Before writing this assembly, its two intermediate signatures are fixed: `exteriorHilbertOperator_toMatrix A` identifies the actual transported operator's matrix in `EuclideanSpace.basisFun` with A's matrix in `exteriorBladeBasis`; `exteriorHilbertOperator_adjoint_of_toMatrix A B h` converts an actual equality `toMatrix b b B = (toMatrix b b A).conjTranspose` into the literal transported-operator adjoint equality. The concrete creation/contraction theorem must supply h from CP14c, not assume h as a geometric input.
+
 ## Degree compatibility and audit
 
 `ExteriorAlgebra.basis_eq_coe_basis` identifies the qth exterior-power basis, indexed by `Set.powersetCard (Fin m) q`, with the cardinality-q subset of the full blade basis. Orthogonality and the concrete degree inclusion will be specified as a separate fine interface before its implementation; no general completion or total-degree projection is claimed here. In particular B04's Hardy degree projectors remain its own producer.

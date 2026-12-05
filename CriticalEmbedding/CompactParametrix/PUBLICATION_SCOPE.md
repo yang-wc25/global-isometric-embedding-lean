@@ -23,3 +23,7 @@ CP12: `ProjectedMaps.lean` and `ProjectedCokernel.lean` are separately registere
 CP13 actual exterior-power character is frozen in INTERFACES.md and DAG.json under Issue comment 7441357131. Its sources are excluded from the first packet until independently verified.
 
 CP14's actual complex Euclidean blade model and creation/contraction adjoint are separately frozen in EXTERIOR_PLAN.md under Issue comment 7441537606. These drafts likewise remain outside the first source allowlist. All still-queued combined Lake and refreshed consumer checks are explicitly pending; previous successful runs retain their actual source hashes and are not relabeled as those pending runs.
+
+## Post-publication completion
+
+The combined explicit public-consumer and unchanged-root Lake invocation subsequently passed 2628 jobs after the exact published Lean files were materialized from remote readback. All 18 final-package axiom queries passed the allowed-standard-axiom check, with independent source/blob/log review. `READBACK_PACKET1.json`, `POST_PUBLICATION_VERIFICATION.json`, and `POST_PUBLICATION_AUDIT.md` preserve this evidence without rewriting the initial pending history. CP13 and CP14 drafts remain excluded from the first packet.

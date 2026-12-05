@@ -1,0 +1,61 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake build --fail-fast +CriticalEmbedding.CompactParametrix.CoreChecks:olean +CriticalEmbedding.CompactParametrix.ProjectedChecks:olean CriticalEmbedding
+CWD: /workspace/scratch/279a81981324/repo
+LEAN_NUM_THREADS=1
+SOURCE_SHA256=None
+✔ [2436/2509] Built CriticalEmbedding.CompactParametrix.ClosedRange (2.0s)
+✔ [2504/2510] Built CriticalEmbedding.CompactParametrix.ProjectedMaps (1.5s)
+✔ [2505/2510] Built CriticalEmbedding.CompactParametrix.ProjectedCokernel (1.3s)
+✔ [2506/2510] Built CriticalEmbedding.CompactParametrix.Adjoint (2.4s)
+ℹ [2508/2510] Built CriticalEmbedding.CompactParametrix.ProjectedChecks (1.5s)
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:51:0: 'CriticalEmbedding.CompactParametrix.rangeRestriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:52:0: 'CriticalEmbedding.CompactParametrix.rangeRestriction_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:53:0: 'CriticalEmbedding.CompactParametrix.kernelProjection' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:54:0: 'CriticalEmbedding.CompactParametrix.kernelProjection_apply' depends on axioms: [propext, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:55:0: 'CriticalEmbedding.CompactParametrix.quotientProjection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:56:0: 'CriticalEmbedding.CompactParametrix.quotientProjection_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:57:0: 'CriticalEmbedding.CompactParametrix.projectedKernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:58:0: 'CriticalEmbedding.CompactParametrix.projectedKernelEquiv_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:59:0: 'CriticalEmbedding.CompactParametrix.projectedKernelEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:60:0: 'CriticalEmbedding.CompactParametrix.ker_mkQ_comp_rangeSubtype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:61:0: 'CriticalEmbedding.CompactParametrix.range_mkQ_comp_rangeSubtype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:62:0: 'CriticalEmbedding.CompactParametrix.projectedCokernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/CompactParametrix/ProjectedChecks.lean:63:0: 'CriticalEmbedding.CompactParametrix.projectedCokernelEquiv_apply_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2510/2628] Built CriticalEmbedding.CompactParametrix.CoreChecks (2.7s)
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:39:0: 'CriticalEmbedding.CompactParametrix.finiteDimensional_ker_of_compact_leftError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:40:0: 'CriticalEmbedding.CompactParametrix.exists_antilipschitz_kerOrthogonal_of_compact_leftError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:41:0: 'CriticalEmbedding.CompactParametrix.isClosed_range_of_compact_leftError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:42:0: 'CriticalEmbedding.CompactParametrix.finiteDimensional_coker_of_compact_rightError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/CompactParametrix/CoreChecks.lean:43:0: 'CriticalEmbedding.CompactParametrix.finiteDimensional_adjoint_ker_of_compact_rightError' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2592/2628] Replayed GlobalEmbedding.Paper.InducedMetric
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Analysis.InnerProductSpace.PiL2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.Geometry.Manifold.MFDeriv.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Hom` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: src/Foundations/GlobalEmbedding/Paper/InducedMetric.lean: imports `Mathlib.LinearAlgebra.BilinearForm.Properties` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2626/2628] Replayed CriticalEmbedding.Foundations.Target
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/Foundations/Target.lean: imports `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (2628 jobs).
+
+EXIT_STATUS=0
+ELAPSED_SECONDS=14.963

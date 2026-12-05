@@ -1,0 +1,138 @@
+{
+  "published_commit": "719f2457637a27fa6349e88506932c879bfba1e3",
+  "combined_lake_exit": 0,
+  "combined_lake_jobs": 2628,
+  "combined_lake_seconds": 14.963278381997952,
+  "host_build_start": "2026-12-05T16:55:32.916103+00:00",
+  "all_source_hashes_match_readback": true,
+  "all_sources_materialized_before_build_start": true,
+  "source_records": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Kernel.lean",
+      "sha256": "38ed4d193f08a8d789bd0ffb6b2b68a1978e0456186dd3d3d730caa53053cbfb",
+      "materialized_before_build_start": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ClosedRange.lean",
+      "sha256": "a1a274ec0888e390fe4835db955709aa43c73a59b818bac5d2ec341846554e18",
+      "materialized_before_build_start": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Adjoint.lean",
+      "sha256": "7b721b51c920b83353b4fa3a0013b718c241db0f624a542a2d3f448bcdf7ab14",
+      "materialized_before_build_start": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CoreChecks.lean",
+      "sha256": "a59094cd2175c29c7f247a95d42714b99033740329ecd204461d6f6808565d32",
+      "materialized_before_build_start": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ProjectedMaps.lean",
+      "sha256": "eb0dd910934f9234d41bbcd7ffd21d74a094f95c74f2fa9dd1322c0159a1d33c",
+      "materialized_before_build_start": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ProjectedCokernel.lean",
+      "sha256": "d18fa4e0ea151c944964e870ae18759003f795667a73609315f02ee8e9418ea7",
+      "materialized_before_build_start": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ProjectedChecks.lean",
+      "sha256": "cdd6c98b39573b54997606aa14e526cf3fc44d9c981b0039b8c89869bda37989",
+      "materialized_before_build_start": true
+    }
+  ],
+  "axiom_queries": {
+    "CriticalEmbedding.CompactParametrix.rangeRestriction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.rangeRestriction_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.kernelProjection": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.kernelProjection_apply": [
+      "propext",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.quotientProjection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.quotientProjection_mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedKernelEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedKernelEquiv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedKernelEquiv_symm_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.ker_mkQ_comp_rangeSubtype": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.range_mkQ_comp_rangeSubtype": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedCokernelEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.projectedCokernelEquiv_apply_mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.finiteDimensional_ker_of_compact_leftError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.exists_antilipschitz_kerOrthogonal_of_compact_leftError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.isClosed_range_of_compact_leftError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.finiteDimensional_coker_of_compact_rightError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.CompactParametrix.finiteDimensional_adjoint_ker_of_compact_rightError": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope": "auxiliary modules plus unchanged root target definition; Theorem1 remains open",
+  "queued_tag_explanation": "prepublication01 was enqueued before publication; execution time is recorded separately after acquiring the shared lock"
+}
