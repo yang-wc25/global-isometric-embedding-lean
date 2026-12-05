@@ -1,0 +1,47 @@
+BEGIN 2026-12-05T00:24:41.236863+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-primitive-jets-consumer.lean"]
+source_sha256 d7f1e8db1ab6258dfe5aa86e2261cec93ca2b4a44b41c505cff4a0076aa86762
+source_blob cf05b87eedd7d02ae99632adaf66b0c89631e536
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-primitive-jets-consumer.lean:48:38: error: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-primitive-jets-consumer.lean:49:6: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.fst_apply`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-primitive-jets-consumer.lean:46:39: error: unsolved goals
+J : ℕ
+hbase : ContDiff ℝ ∞ smallRowBase
+hperiod : ∀ (x : ℝ), Function.Periodic (fun θ => smallRowBase (x, θ)) (2 * Real.pi)
+C : ℝ
+hC : C > 0
+hbudget : ∀ u ∈ Icc (-1) 1, ∀ (θ : ℝ), ∀ j ≤ J, ‖iteratedFDeriv ℝ j smallRowBase (u, θ)‖ ≤ C
+ε A : ℝ
+q : ℝ × ℝ
+hq : q ∈ Ioo (-1) 1 ×ˢ univ
+j : ℕ
+hj : j ≤ J
+hr : ContDiffOn ℝ ∞ movingRow (Ioo (-1) 1)
+hk : ContDiffOn ℝ ∞ (acceleration ε A) (Ioo (-1) 1 ×ˢ univ)
+hp : ∀ x ∈ Ioo (-1) 1, Function.Periodic (fun θ => acceleration ε A (x, θ)) (2 * Real.pi)
+z : ℝ × ℝ
+⊢ z.1 ^ 2 * (ContinuousLinearMap.fst ℝ ℝ ℝ) (ε * Real.cos z.2, A * Real.sin z.2) +
+      (ContinuousLinearMap.fst ℝ ℝ ℝ) (ε * Real.cos z.2, A * Real.sin z.2) =
+    z.1 ^ 2 * ε * Real.cos z.2 + ε * Real.cos z.2
+'InstallationPrimitiveJetsConsumer.moving_row_small_factor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveJets.periodicPrimitive_joint_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveJets.contracted_twicePrimitive_joint_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+END {"exit": 1, "source_unchanged": true, "seconds": 3.358}

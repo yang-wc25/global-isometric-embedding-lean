@@ -1,0 +1,8 @@
+BEGIN 2026-12-05T00:23:38.374093+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/compact-integral-jets-consumer.lean"]
+source_sha256 491892624f15564b0b62e3ea33f120891053901c00bb4fbcfcbc640c9eb5d8e7
+source_blob 8cc8740fb42c103d4a9330eb94c14e6086b44742
+'InstallationIntegralConsumer.nonlinear_actual_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstallationIntegralConsumer.nonlinear_average_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstallationIntegralConsumer.first_tensor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+END {"exit": 0, "source_unchanged": true, "seconds": 2.698}

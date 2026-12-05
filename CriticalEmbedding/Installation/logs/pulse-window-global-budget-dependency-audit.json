@@ -1,0 +1,56 @@
+{
+  "main": "7e54e3036b443a8f927c52ee6fd521ae9ee86bb1",
+  "start": "CriticalEmbedding.Endpoint.IntrinsicChartBudget",
+  "candidate_user": "CriticalEmbedding.Installation.PulseWindowGlobalBudget",
+  "reused_theorem": "CriticalEmbedding.Endpoint.exists_uniform_intrinsic_chart_budget",
+  "pending": "Public project DAG placement is owned by the coordinator.",
+  "scope": "Project-local transitive source imports of the reused published endpoint module. External package modules are omitted.",
+  "project_modules": {
+    "CriticalEmbedding.Endpoint.IntrinsicChartBudget": {
+      "source": "CriticalEmbedding/Endpoint/IntrinsicChartBudget.lean",
+      "blob": "fb714e6d1492fff06c391cce5b0696d380f6eb9d",
+      "matches_published_main": true,
+      "project_imports": [
+        "CriticalEmbedding.Reference.HeightPathControl",
+        "CriticalEmbedding.Convergence.Checks.ScaleMargins"
+      ]
+    },
+    "CriticalEmbedding.Convergence.Checks.ScaleMargins": {
+      "source": "CriticalEmbedding/Convergence/Checks/ScaleMargins.lean",
+      "blob": "240d00d13909ecc65112d74fdc2ec3fbcc325bfa",
+      "matches_published_main": true,
+      "project_imports": []
+    },
+    "CriticalEmbedding.Reference.HeightPathControl": {
+      "source": "CriticalEmbedding/Reference/HeightPathControl.lean",
+      "blob": "02f837a2ceb72818ff3dec1d3b9a3833ee3f7e91",
+      "matches_published_main": true,
+      "project_imports": [
+        "CriticalEmbedding.Reference.HeightStability"
+      ]
+    },
+    "CriticalEmbedding.Reference.HeightStability": {
+      "source": "CriticalEmbedding/Reference/HeightStability.lean",
+      "blob": "7f5720a8cd48776cc827ca07e6c99bbc865689a2",
+      "matches_published_main": true,
+      "project_imports": [
+        "CriticalEmbedding.Reference.InterfaceDraft"
+      ]
+    },
+    "CriticalEmbedding.Reference.InterfaceDraft": {
+      "source": "CriticalEmbedding/Reference/InterfaceDraft.lean",
+      "blob": "f87322759b8bb5121523bdc574a8dde7fd214a33",
+      "matches_published_main": true,
+      "project_imports": [
+        "CriticalEmbedding.Foundations.Target"
+      ]
+    },
+    "CriticalEmbedding.Foundations.Target": {
+      "source": "CriticalEmbedding/Foundations/Target.lean",
+      "blob": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "matches_published_main": true,
+      "project_imports": []
+    }
+  },
+  "installation_back_edges": []
+}

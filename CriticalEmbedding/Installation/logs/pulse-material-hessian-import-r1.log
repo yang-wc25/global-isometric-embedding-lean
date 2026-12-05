@@ -1,0 +1,16 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 7487d37242388c26808359f453599e7783457829e8eca5394418c7dc57d1414a /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseMaterialHessian.lean
+SHA256 dc17ce3eeb25048dcbf5f898bc6730ea2451602bcf359a19ddac62fb0b1a0fd4 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-material-hessian-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-material-hessian-consumer.lean']
+'CriticalEmbedding.Installation.PulseMaterialHessian.slow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseMaterialHessian.jointAtRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMaterialHessian.dilated_reading' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseMaterialHessian.native_normal_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

@@ -1,0 +1,60 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulsePrimitiveJets"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-05T00:22:16.852362+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulsePrimitiveJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveJets.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveJets.lean:23:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.Installation.PulsePrimitiveJets.0.CriticalEmbedding.Installation.PulsePrimitiveJets.weighted_integrand_smooth`:
+  [FiniteDimensional ℝ X]
+  [CompleteSpace W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ X] [CompleteSpace W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveJets.lean:54:79: error: unexpected token '|*'; expected '|' or '|ₘ'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveJets.lean:98:59: error: unexpected token '|*'; expected '|' or '|ₘ'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveJets.lean:94:85: error: unsolved goals
+X W : Type u
+inst✝⁵ : NormedAddCommGroup X
+inst✝⁴ : NormedSpace ℝ X
+inst✝³ : FiniteDimensional ℝ X
+inst✝² : NormedAddCommGroup W
+inst✝¹ : NormedSpace ℝ W
+inst✝ : CompleteSpace W
+j : ℕ
+T : ℝ
+hT : T ≠ 0
+F : X × ℝ → W
+O : Set X
+hO : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+hF : ContDiffOn ℝ ∞ F (O ×ˢ univ)
+C : ℝ
+hC : 0 ≤ C
+hbound : ∀ x ∈ O, ∀ (θ : ℝ), ‖iteratedFDeriv ℝ j F (x, θ)‖ ≤ C
+hfirst : ∀ q ∈ O ×ˢ univ, ‖iteratedFDeriv ℝ j (fun z => periodicPrimitive T (fun θ => F (z.1, θ)) z.2) q‖ ≤ |T|
+hsecond :
+  0 ≤ |T| →
+    (∀ x ∈ O, ∀ (θ : ℝ), ‖iteratedFDeriv ℝ j (fun z => periodicPrimitive T (fun θ => F (z.1, θ)) z.2) (x, θ)‖ ≤ |T|) →
+      ∀ q ∈ O ×ˢ univ,
+        ‖iteratedFDeriv ℝ j
+              (fun z =>
+                periodicPrimitive T (fun θ => periodicPrimitive T (fun θ_1 => F ((z.1, θ).1, θ_1)) (z.1, θ).2) z.2)
+              q‖ ≤
+          |T|
+⊢ ∀ q ∈ O ×ˢ univ, ‖iteratedFDeriv ℝ j (fun z => twicePrimitive T (fun θ => F (z.1, θ)) z.2) q‖ ≤ |T| ^ 2 * C
+'CriticalEmbedding.Installation.PulsePrimitiveJets.periodicPrimitive_joint_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveJets.periodicPrimitive_joint_jet_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveJets.twicePrimitive_joint_jet_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveJets.contracted_twicePrimitive_joint_jet_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulsePrimitiveJets", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveJets.lean", "source_blob": "41cbe2cce07793ba7363f403080adef47d8d7126", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulsePrimitiveJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulsePrimitiveJets.lean"], "exit": 1, "seconds": 3.337}

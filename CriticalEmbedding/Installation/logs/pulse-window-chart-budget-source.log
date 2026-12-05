@@ -1,0 +1,163 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseWindowChartBudget"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-05T00:15:06.621872+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowChartBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean:21:31: error: unexpected token 'X'; expected '_' or identifier
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean:49:37: error: Invalid argument name `b` for function `Tendsto.eventually_lt_const`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `α`: b̵α̲
+  • `γ`: b̵γ̲
+  • `l`: b̵l̲
+  • `f`: b̵f̲
+  • `u`: b̵u̲
+  • `v`: b̵v̲
+  • `hv`: b̵h̲v̲
+  • `h`: b̵h̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean:35:90: error: unsolved goals
+n N : ℕ
+G : Type u_1
+inst✝¹ : NormedAddCommGroup G
+inst✝ : NormedSpace ℝ G
+F : X → Y
+ψ : X → ℝ
+u : X → G
+x : X
+hF : ContDiffAt ℝ 2 F x
+hψ : ContDiffAt ℝ 2 ψ x
+hu : ContDiffAt ℝ 1 u x
+hi : Function.Injective ⇑(fderiv ℝ F x)
+A : X →L[ℝ] Y := fderiv ℝ F x
+K : NNReal
+hK : K > 0
+hlow : AntilipschitzWith K ⇑↑A
+a : ℝ := (↑K)⁻¹
+ha : 0 < a
+hc : A ∈ firstJets ‖A‖ a
+hcA : ContinuousAt (fun y => ‖A - fderiv ℝ F y‖) x
+⊢ ∃ B a R M H,
+    0 < a ∧
+      ∀ᶠ (y : X) in 𝓝 x,
+        fderiv ℝ F y ∈ firstJets B a ∧
+          ‖fderiv ℝ ψ y‖ ≤ R ∧
+            ‖u y‖ ≤ M ∧ ‖fderiv ℝ u y‖ ≤ H ∧ ‖iteratedFDeriv ℝ 2 F y‖ ≤ H ∧ ‖iteratedFDeriv ℝ 2 ψ y‖ ≤ H
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean:103:15: error: Application type mismatch: The argument
+  DifferentiableAt.div_const ?m.581 ?m.582
+has type
+  DifferentiableAt ?m.574 (fun (x : ?m.574) => ?m.580 x / ?m.582) ?m.576
+but is expected to have type
+  DifferentiableAt ℝ (fun (y : X) => ψ y / ↑r) x
+in the application
+  DifferentiableAt.prodMk hu (DifferentiableAt.div_const ?m.581 ?m.582)
+'CriticalEmbedding.Installation.PulseWindowChartBudget.exists_local_original_class' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowChartBudget.exists_chart_displacement_budget' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseWindowChartBudget", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean", "source_blob": "d573fbba8c196f8bf8811b3e1ccc6015a7a9f0cf", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowChartBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean"], "exit": 1, "seconds": 5.317}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseWindowChartBudget"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-05T00:15:53.524951+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowChartBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean:56:54: error: Invalid argument name `i` for function `ContDiffAt.continuousAt_iteratedFDeriv`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `𝕜`: i̵𝕜̲
+  • `E`: i̵E̲
+  • `F`: i̵F̲
+  • `f`: i̵f̲
+  • `x`: i̵x̲
+  • `n`: i̵n̲
+  • `k`: i̵k̲
+  • `hf`: i̵h̲f̲
+  • `hk`: i̵h̲k̲
+  • `U`: i̵U̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean:56:64: error: unsolved goals
+n N : ℕ
+G : Type u_1
+inst✝¹ : NormedAddCommGroup G
+inst✝ : NormedSpace ℝ G
+F : X → Y
+ψ : X → ℝ
+u : X → G
+x : X
+hF : ContDiffAt ℝ 2 F x
+hψ : ContDiffAt ℝ 2 ψ x
+hu : ContDiffAt ℝ 1 u x
+hi : Function.Injective ⇑(fderiv ℝ F x)
+A : X →L[ℝ] Y := fderiv ℝ F x
+K : NNReal
+hK : K > 0
+hlow : AntilipschitzWith K ⇑↑A
+a : ℝ := (↑K)⁻¹
+ha : 0 < a
+hc : A ∈ firstJets ‖A‖ a
+hcA : ContinuousAt (fun y => ‖A - fderiv ℝ F y‖) x
+hs : ∀ᶠ (y : X) in 𝓝 x, ‖A - fderiv ℝ F y‖ < a / 2
+H : ℝ := max (‖fderiv ℝ u x‖ + 1) (max (‖iteratedFDeriv ℝ 2 F x‖ + 1) (‖iteratedFDeriv ℝ 2 ψ x‖ + 1))
+⊢ ?m.562 ≤ 2
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean:55:54: error: Invalid argument name `i` for function `ContDiffAt.continuousAt_iteratedFDeriv`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `𝕜`: i̵𝕜̲
+  • `E`: i̵E̲
+  • `F`: i̵F̲
+  • `f`: i̵f̲
+  • `x`: i̵x̲
+  • `n`: i̵n̲
+  • `k`: i̵k̲
+  • `hf`: i̵h̲f̲
+  • `hk`: i̵h̲k̲
+  • `U`: i̵U̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean:55:64: error: unsolved goals
+n N : ℕ
+G : Type u_1
+inst✝¹ : NormedAddCommGroup G
+inst✝ : NormedSpace ℝ G
+F : X → Y
+ψ : X → ℝ
+u : X → G
+x : X
+hF : ContDiffAt ℝ 2 F x
+hψ : ContDiffAt ℝ 2 ψ x
+hu : ContDiffAt ℝ 1 u x
+hi : Function.Injective ⇑(fderiv ℝ F x)
+A : X →L[ℝ] Y := fderiv ℝ F x
+K : NNReal
+hK : K > 0
+hlow : AntilipschitzWith K ⇑↑A
+a : ℝ := (↑K)⁻¹
+ha : 0 < a
+hc : A ∈ firstJets ‖A‖ a
+hcA : ContinuousAt (fun y => ‖A - fderiv ℝ F y‖) x
+hs : ∀ᶠ (y : X) in 𝓝 x, ‖A - fderiv ℝ F y‖ < a / 2
+H : ℝ := max (‖fderiv ℝ u x‖ + 1) (max (‖iteratedFDeriv ℝ 2 F x‖ + 1) (‖iteratedFDeriv ℝ 2 ψ x‖ + 1))
+⊢ ?m.590 ≤ 2
+'CriticalEmbedding.Installation.PulseWindowChartBudget.exists_local_original_class' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowChartBudget.exists_chart_displacement_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseWindowChartBudget", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean", "source_blob": "85a32ebacc190ab8234b6ba35cebbf37a7249189", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowChartBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean"], "exit": 1, "seconds": 7.099}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseWindowChartBudget"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-05T00:17:07.477207+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowChartBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean"]
+'CriticalEmbedding.Installation.PulseWindowChartBudget.exists_local_original_class' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowChartBudget.exists_chart_displacement_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseWindowChartBudget", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean", "source_blob": "d5a8aa1d55711afb073bcf42bcf6a773ff7fe4b3", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowChartBudget.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseWindowChartBudget.lean"], "exit": 0, "seconds": 7.705}

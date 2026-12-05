@@ -1,0 +1,181 @@
+2026-12-05 00:22:47.613267+00:00 waiting
+2026-12-05 00:22:59.274835+00:00 acquired
+Original intrinsic metric, the same old map and negative scale on every shrinking radius and unbounded translated angle; arbitrary junk section at zero weight.
+PulseWindowOriginalJets ef91a3aca693f4ad14147772da69b891da996b0c20629546c1545a9a05e7fd24
+PulseWindowChartBudget decfce08ade0b30a2a0d407b4ae4aae55d7f8ace5c2011abf09ef9e3904af682
+PulseWindowGlobalBudget 51bdf2f2282523b00b6d1ad1f254c50e4aefeb68b1dcdd4d4b57cbde3e290214
+PulseWindowEmbedding 116b4fe95cc9993f0e501861040ba0de4b7998cbc0095c0f63f0b7c9790d798f
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseWindowEmbedding
+set_option autoImplicit false
+noncomputable section
+open Bundle Set Manifold Topology
+open scoped ContDiff Topology
+namespace CriticalEmbedding.Installation.GlobalWidthAudit
+open PulseGlobalRegularity PulseWindowEmbedding Reference
+variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M] [T2Space M]
+local notation "I" => 𝓘(ℝ,E n)
+local notation "IY" => 𝓘(ℝ,E N)
+local notation "IR" => 𝓘(ℝ,ℝ)
+private def r (j : ℕ) : {t : ℝ // 0<t} := ⟨1/((j:ℝ)+1),by positivity⟩
+
+/-- A single negative scale and differential floor work simultaneously along
+shrinking widths, quadratically growing angles, and arbitrary weak junk at
+an inactive label, on the same original prescribed metric and graph. -/
+theorem all_shrinking_widths (g : Draft.Metric n M) (F p q : M → E N) (junk : M → E N) (ψ : M → ℝ)
+    (hF : ContMDiff I IY ∞ F) (hp : ContMDiff I IY ∞ p) (hq : ContMDiff I IY ∞ q)
+    (hψ : ContMDiff I IR ∞ ψ) (hi : ∀ x, Function.Injective (mfderiv I IY F x)) :
+    letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let d := fun x y : M => (riemannianEDist I x y).toReal
+    let w := fun i : Fin 2 => if i=0 then (1:ℝ) else 0
+    let v := fun (i : Fin 2) y => if i=0 then q y else junk y
+    let K := fun z : M × ℝ => PulseWindowAcceleration.acceleration (p z.1) w (fun i => v i z.1) z.2
+    ∀ cb db : ℝ, Draft.heightMargins F d cb db → ∃ μ < (0:ℝ), ∃ b > (0:ℝ), ∀ j : ℕ,
+      let ψ₀ := fun y => ψ y+(r j:ℝ)*(j:ℝ)^2
+      let G := globalMap (n := n) F (2*Real.pi) K (fun _ => 3) ψ₀ (r j) μ
+      (∀ x, ψ₀ x/(r j:ℝ) = ψ x/(r j:ℝ)+(j:ℝ)^2) ∧
+        ContMDiff I IY ∞ G ∧ IsClosedEmbedding G ∧ Draft.heightMargins G d (cb/2) (db/2) ∧
+          (∀ x, Function.Injective (mfderiv I IY G x)) ∧ ∀ x v, b*‖v‖ ≤ ‖mvfderiv I G x v‖ := by
+  let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro d w v K cb db hm
+  have hwv (i : Fin 2) : ContMDiff I IY ∞ (fun y => w i • v i y) := by
+    by_cases h : i=0
+    · simpa [w,v,h] using hq
+    · simp only [w,v,h,if_false,zero_smul]
+      exact contMDiff_const
+  obtain ⟨δ,hδ,b,hb,hg⟩ := exists_uniform_width_embedding g F p (fun i _ => w i) v (fun _ => 3) ψ
+    hF hi hp (fun _ => contMDiff_const) hwv contMDiff_const hψ cb db hm
+  let μ := -(δ/2)
+  have hμ : μ<0 := neg_neg_of_pos (half_pos hδ)
+  have hs : |μ|<δ := by rw [abs_of_neg hμ]; dsimp [μ]; linarith
+  refine ⟨μ,hμ,b,hb,?_⟩
+  intro j ψ₀ G
+  have hrad : (r j:ℝ)≤1 := by
+    change 1/((j:ℝ)+1)≤1
+    exact (div_le_one (by positivity)).mpr (by positivity)
+  refine ⟨?_,hg (r j) μ ((j:ℝ)^2) hrad hs⟩
+  intro x
+  dsimp only [ψ₀]
+  field_simp [(r j).property.ne']
+
+/-- A physical shift by rθ leaves the entire coordinate field of the
+old dual lift unchanged on an arbitrary chart. -/
+omit [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M] [T2Space M] in
+theorem shifted_lift_in_every_chart (F : M → E N) (ψ : M → ℝ)
+    (e : OpenPartialHomeomorph M (E n)) (r θ : ℝ) :
+    TangentPrimitive.coefficient (F ∘ e.symm) (fderiv ℝ ((fun y => ψ y+r*θ) ∘ e.symm)) =
+      TangentPrimitive.coefficient (F ∘ e.symm) (fderiv ℝ (ψ ∘ e.symm)) := by
+  have h : fderiv ℝ ((fun y => ψ y+r*θ) ∘ e.symm) = fderiv ℝ (ψ ∘ e.symm) := by
+    funext y
+    exact fderiv_add_const (r*θ)
+  rw [h]
+
+#print axioms shifted_lift_in_every_chart
+#print axioms all_shrinking_widths
+end CriticalEmbedding.Installation.GlobalWidthAudit
+
+<stdin>:37:23: error: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+<stdin>:48:47: error: not a positivity goal
+<stdin>:55:49: error: unexpected token 'omit'; expected 'lemma'
+<stdin>:57:0: error: automatically included section variable(s) unused in theorem `CriticalEmbedding.Installation.GlobalWidthAudit.shifted_lift_in_every_chart`:
+  [ChartedSpace (E n) M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ChartedSpace (E n) M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.Installation.GlobalWidthAudit.shifted_lift_in_every_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.GlobalWidthAudit.all_shrinking_widths' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT 1 2026-12-05 00:23:03.570070+00:00
+2026-12-05 00:23:21.450370+00:00 waiting
+2026-12-05 00:23:34.165607+00:00 acquired
+Original intrinsic metric, the same old map and negative scale on every shrinking radius and unbounded translated angle; arbitrary junk section at zero weight.
+PulseWindowOriginalJets ef91a3aca693f4ad14147772da69b891da996b0c20629546c1545a9a05e7fd24
+PulseWindowChartBudget decfce08ade0b30a2a0d407b4ae4aae55d7f8ace5c2011abf09ef9e3904af682
+PulseWindowGlobalBudget 51bdf2f2282523b00b6d1ad1f254c50e4aefeb68b1dcdd4d4b57cbde3e290214
+PulseWindowEmbedding 116b4fe95cc9993f0e501861040ba0de4b7998cbc0095c0f63f0b7c9790d798f
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseWindowEmbedding
+set_option autoImplicit false
+noncomputable section
+open Bundle Set Manifold Topology
+open scoped ContDiff Topology
+namespace CriticalEmbedding.Installation.GlobalWidthAudit
+open PulseGlobalRegularity PulseWindowEmbedding Reference
+variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M] [T2Space M]
+local notation "I" => 𝓘(ℝ,E n)
+local notation "IY" => 𝓘(ℝ,E N)
+local notation "IR" => 𝓘(ℝ,ℝ)
+private def r (j : ℕ) : {t : ℝ // 0<t} := ⟨1/((j:ℝ)+1),by positivity⟩
+
+/-- A single negative scale and differential floor work simultaneously along
+shrinking widths, quadratically growing angles, and arbitrary weak junk at
+an inactive label, on the same original prescribed metric and graph. -/
+theorem all_shrinking_widths (g : Draft.Metric n M) (F p q : M → E N) (junk : M → E N) (ψ : M → ℝ)
+    (hF : ContMDiff I IY ∞ F) (hp : ContMDiff I IY ∞ p) (hq : ContMDiff I IY ∞ q)
+    (hψ : ContMDiff I IR ∞ ψ) (hi : ∀ x, Function.Injective (mfderiv I IY F x)) :
+    letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let d := fun x y : M => (riemannianEDist I x y).toReal
+    let w := fun i : Fin 2 => if i=0 then (1:ℝ) else 0
+    let v := fun (i : Fin 2) y => if i=0 then q y else junk y
+    let K := fun z : M × ℝ => PulseWindowAcceleration.acceleration (p z.1) w (fun i => v i z.1) z.2
+    ∀ cb db : ℝ, Draft.heightMargins F d cb db → ∃ μ < (0:ℝ), ∃ b > (0:ℝ), ∀ j : ℕ,
+      let ψ₀ := fun y => ψ y+(r j:ℝ)*(j:ℝ)^2
+      let G := globalMap (n := n) F (2*Real.pi) K (fun _ => 3) ψ₀ (r j) μ
+      (∀ x, ψ₀ x/(r j:ℝ) = ψ x/(r j:ℝ)+(j:ℝ)^2) ∧
+        ContMDiff I IY ∞ G ∧ IsClosedEmbedding G ∧ Draft.heightMargins G d (cb/2) (db/2) ∧
+          (∀ x, Function.Injective (mfderiv I IY G x)) ∧ ∀ x v, b*‖v‖ ≤ ‖mvfderiv I G x v‖ := by
+  let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro d w v K cb db hm
+  have hwv (i : Fin 2) : ContMDiff I IY ∞ (fun y => w i • v i y) := by
+    by_cases h : i=0
+    · simpa [w,v,h] using hq
+    · simp only [w,v,h,ite_false,zero_smul]
+      exact contMDiff_const
+  obtain ⟨δ,hδ,b,hb,hg⟩ := exists_uniform_width_embedding g F p (fun i _ => w i) v (fun _ => 3) ψ
+    hF hi hp (fun _ => contMDiff_const) hwv contMDiff_const hψ cb db hm
+  let μ := -(δ/2)
+  have hμ : μ<0 := neg_neg_of_pos (half_pos hδ)
+  have hs : |μ|<δ := by rw [abs_of_neg hμ]; dsimp [μ]; linarith
+  refine ⟨μ,hμ,b,hb,?_⟩
+  intro j ψ₀ G
+  have hrad : (r j:ℝ)≤1 := by
+    change 1/((j:ℝ)+1)≤1
+    exact (div_le_one (by positivity)).mpr (le_add_of_nonneg_left (Nat.cast_nonneg j))
+  refine ⟨?_,hg (r j) μ ((j:ℝ)^2) hrad hs⟩
+  intro x
+  dsimp only [ψ₀]
+  field_simp [(r j).property.ne']
+
+omit [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M] [T2Space M] [ChartedSpace (E n) M] in
+/-- A physical shift by rθ leaves the entire coordinate field of the
+old dual lift unchanged on an arbitrary chart. -/
+theorem shifted_lift_in_every_chart (F : M → E N) (ψ : M → ℝ)
+    (e : OpenPartialHomeomorph M (E n)) (r θ : ℝ) :
+    TangentPrimitive.coefficient (F ∘ e.symm) (fderiv ℝ ((fun y => ψ y+r*θ) ∘ e.symm)) =
+      TangentPrimitive.coefficient (F ∘ e.symm) (fderiv ℝ (ψ ∘ e.symm)) := by
+  have h : fderiv ℝ ((fun y => ψ y+r*θ) ∘ e.symm) = fderiv ℝ (ψ ∘ e.symm) := by
+    funext y
+    exact fderiv_add_const (r*θ)
+  rw [h]
+
+#print axioms shifted_lift_in_every_chart
+#print axioms all_shrinking_widths
+end CriticalEmbedding.Installation.GlobalWidthAudit
+
+'CriticalEmbedding.Installation.GlobalWidthAudit.shifted_lift_in_every_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.GlobalWidthAudit.all_shrinking_widths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0 2026-12-05 00:23:38.373452+00:00

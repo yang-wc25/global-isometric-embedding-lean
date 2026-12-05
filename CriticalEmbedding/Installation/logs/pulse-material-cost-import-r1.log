@@ -1,0 +1,10 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 c3e1f577b3dc08e6cf7cdb7e077aea26e2586aad9eb5206131c1891a9294bc6e /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseMaterialCost.lean
+SHA256 a8bfa5c50db4f3295d5986c90c9c24f93bbaed788f6c907e750d3e2d464734f5 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-material-cost-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-material-cost-consumer.lean']
+'CriticalEmbedding.Installation.PulseMaterialCost.slow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseMaterialCost.exists_normal_price' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

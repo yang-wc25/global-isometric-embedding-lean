@@ -1,0 +1,104 @@
+Uniform physical budgets for genuinely overlapping signed normal rows
+Fix one actual old normal patch with 2*k orthonormal columns, one prescribed metric, and actual smooth amplitudes and phases supported on it in the sense that every amplitude topological support lies in the patch. Their compact union supplies scalar bounds for the old derivative, the derivative of every amplitude and phase, and both actual moving columns of every row. The resulting C>0 is chosen before the frequency floor L>=1, all individual frequencies f_j>=L, signed multiplier ceiling rho in [0,1] and all |l_j|<=rho.
+The whole smooth horizontal sum obeys a C0 bound (rho/L)*C, unit-direction first-derivative displacement rho*C, and the actual two-unit-vector Gram residual relative to the summed squares is at most (rho/L)*C. Outside all supports the sum agrees locally with P. On the patch the three genuine mixed slow terms are bounded, including the slow-slow products of different rows. No disjointness of supports or phases is needed, and C may depend on the prescribed finite rows.
+The independent consumer constructs the actual four original normal columns from an immersion of codimension at least four, takes two copies of an identical supported amplitude and phase, chooses frequencies L and 2L, and opposite signed coefficients -rho and +rho. The measured slow debit is twice the same quadratic tensor even on the overlap.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1OrthogonalRows.lean
+3a956d9add1efd984aaf640ba17491eb59159a43
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1SignedBatch.lean
+8c13261585c3a3a630688f2c20be6a64017a1c94
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1PrimitiveTransport.lean
+8b801fef2a0669fa7569f98ad9ad0fdfc82d3fd4
+exit 0
+$ git hash-object CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean
+38ab39f6c58e7a02de7342bac4ec3dc55bff11a5
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Initialization/Initialization/Geometry/CoframeFreezing.lean src/Probes/NormalPolar/Smooth.lean src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob f1b958be48e7e66bd12c96620c8a38fa65f56d53	src/Initialization/Initialization/Geometry/CoframeFreezing.lean
+100644 blob 1a9d3ef19f1e9128cd6ad975f09c45e5c4e14de5	src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob 92d4949fa735267c96c5955de54804b6fff8ea81	src/Probes/NormalPolar/Smooth.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1OrthogonalBatch.lean
+c8aa60da6b0e762b183c81e37bc97b55c7fa4651
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/H1OrthogonalBatch.olean CriticalEmbedding/Installation/H1OrthogonalBatch.lean
+'CriticalEmbedding.Installation.exists_compact_row_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.primitiveRemainderBound_scaled' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.overlapping_batch_germ_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_overlapping_orthogonal_batch_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.H1OrthogonalBatch
+
+noncomputable section
+open Bundle Manifold Set Filter Topology GlobalEmbedding.Paper
+open scoped ContDiff Topology InnerProductSpace
+open CriticalEmbedding CriticalEmbedding.Installation
+
+-- Take two copies of the same supported amplitude and phase. Pick frequencies
+-- L and 2L and opposite signs. Their principal quadratic debits add even
+-- though their slow inputs coincide; one genuine compact price works for
+-- every later L>=1 and both signed amplitudes.
+example {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M] (P : M → E N)
+    (hP : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ P)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) P x)) (hk : 4 ≤ N-n)
+    (g : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    ∃ (s : Finset M) (U : s → Set M) (e : s → Fin 2 → Fin 2 → M → E N),
+      (univ : Set M) ⊆ ⋃ i, U i ∧ ∀ (i : s) (a φ : M → ℝ), tsupport a ⊆ U i →
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ a → ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ φ →
+      ∃ C > (0:ℝ), ∀ L ≥ (1:ℝ), ∀ ρ : ℝ, 0 ≤ ρ → ρ ≤ 1 →
+        let f := fun j : Fin 2 => if j=0 then L else 2*L
+        let l := fun j : Fin 2 => if j=0 then -ρ else ρ
+        let Q := horizontalH1Batch P f (fun j y => l j*a y) (fun _ => φ) (e i)
+        ∀ x (v w : TangentSpace 𝓘(ℝ,E n) x), ‖v‖ ≤ 1 → ‖w‖ ≤ 1 →
+          |inducedMetric (I := 𝓘(ℝ,E n)) Q x v w - inducedMetric (I := 𝓘(ℝ,E n)) P x v w -
+            2*(ρ*a x)^2 * mvfderiv 𝓘(ℝ,E n) φ x v * mvfderiv 𝓘(ℝ,E n) φ x w| ≤ (ρ/L)*C := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨s,U,e,ho,cov,hsm,hold⟩ := exists_paired_normal_cover P hP hi (k := 2) hk
+  refine ⟨s,U,e,cov,?_⟩
+  intro i a φ hs ha hφ
+  obtain ⟨C,hC,run⟩ := exists_overlapping_orthogonal_batch_budget g P hP (fun _ : Fin 2 => a) (fun _ => φ)
+    (e i) (U i) (ho i).1 (fun _ => hs) (fun _ => ha) (fun _ => hφ) (hsm i) (hold i)
+  refine ⟨C,hC,?_⟩
+  intro L hL ρ hρ hρ1 f l Q x v w hv hw
+  have hf (j) : L ≤ f j := by change L ≤ if j=0 then L else 2*L; split_ifs <;> linarith
+  have hl (j) : |l j| ≤ ρ := by change |if j=0 then -ρ else ρ| ≤ ρ; split_ifs <;> simp [abs_of_nonneg hρ]
+  have h := ((run L hL f hf ρ hρ hρ1 l hl).2 x v w hv hw).2.2
+  have paid : signedBatchSquareForm l (fun _ => a) (fun _ => φ) x v w =
+      2*(ρ*a x)^2 * mvfderiv 𝓘(ℝ,E n) φ x v * mvfderiv 𝓘(ℝ,E n) φ x w := by
+    simp [signedBatchSquareForm,l]
+    ring
+  rw [paid] at h
+  exact h
+
+#print axioms exists_overlapping_orthogonal_batch_budget
+#print axioms exists_compact_row_prices
+-- stdin ends
+'CriticalEmbedding.Installation.exists_overlapping_orthogonal_batch_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_compact_row_prices' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

@@ -1,0 +1,28 @@
+BEGIN 2026-12-05T00:22:20.193201+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/compact-integral-jets-consumer.lean"]
+source_sha256 1e5b2ac86a7a09f370821bcaabbfb0a668fb0c3eb77fc7050a03023f2f533cb7
+source_blob 59e1a8a37450b2ee2f971a9c2fdda3cb488c27fe
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/compact-integral-jets-consumer.lean:14:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/compact-integral-jets-consumer.lean:14:52: error: `fun_prop` was unable to prove `ContDiffOn ℝ ∞ ?m.120 (univ ×ˢ univ)`
+
+Issues:
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/compact-integral-jets-consumer.lean:27:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fun y => id y * t) x
+in the target expression
+  ‖fderiv ℝ (fun y => (y, t).1 * (y, t).2) x‖ ≤ 1
+
+x : ℝ
+a✝ : x ∈ univ
+t : ℝ
+ht : t ∈ Icc 0 1
+⊢ ‖fderiv ℝ (fun y => (y, t).1 * (y, t).2) x‖ ≤ 1
+'InstallationIntegralConsumer.nonlinear_actual_derivative' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'InstallationIntegralConsumer.nonlinear_average_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstallationIntegralConsumer.first_tensor_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+END {"exit": 1, "source_unchanged": true, "seconds": 2.524}

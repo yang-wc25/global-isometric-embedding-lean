@@ -1,0 +1,108 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseJointMaterialJets"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-05T00:15:02.309420+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseJointMaterialJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointMaterialJets.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointMaterialJets.lean:27:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  iteratedFDerivWithin ?m.217 ?m.227 ?m.226 O q.1
+in the target expression
+  iteratedFDeriv ℝ i (f ∘ ⇑L) q = (iteratedFDerivWithin ℝ i f O (L q)).compContinuousLinearMap fun x => L
+
+E : Type u_1
+Y : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup Y
+inst✝ : NormedSpace ℝ Y
+f : E → Y
+q : E × ℝ
+i : ℕ
+hf : ContDiffAt ℝ (↑i) f q.1
+L : E × ℝ →L[ℝ] E := ContinuousLinearMap.fst ℝ E ℝ
+T : Set E
+hT : T ∈ 𝓝 q.1
+hh : ContDiffOn ℝ (↑i) f T
+O : Set E
+hOT : O ⊆ T
+ho : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] O
+hy : q.1 ∈ O
+ho' : IsOpen[instTopologicalSpaceProd] (⇑L ⁻¹' O)
+eq : iteratedFDeriv ℝ i (f ∘ ⇑L) q = (iteratedFDerivWithin ℝ i f O (L q)).compContinuousLinearMap fun x => L
+⊢ ‖iteratedFDeriv ℝ i (fun t => f t.1) q‖ ≤ ‖iteratedFDeriv ℝ i f q.1‖
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointMaterialJets.lean:36:21: error: unexpected token ')'; expected term
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointMaterialJets.lean:82:28: error: unexpected token ')'; expected term
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointMaterialJets.lean:82:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Type ?u.315) 1
+numerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is
+  Type ?u.315
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointMaterialJets.lean:62:77: error: unsolved goals
+case hin
+n N m J : ℕ
+R H : ℝ
+hH : H > 0
+outer : ∀ (u : Raw V m), ‖u‖ ≤ R → ∀ (θ : ℝ), ∀ j ≤ J, ‖iteratedFDeriv ℝ j fields (u, θ)‖ ≤ H
+D : ℝ := max 1 R
+hd : 1 ≤ D
+hd0 : 0 ≤ D
+p : X → V
+w : Fin m → X → ℝ
+v : Fin m → X → V
+a : X → ℝ
+c : X
+r : { t // 0 < t }
+q : X × ℝ
+raw : X → V × (Fin m → ℝ) × (Fin m → V) × ℝ := fun x => (p x, fun i => w i x, fun i => w i x • v i x, a x)
+x : X := c + ↑r • q.1
+K : X × ℝ → V := fun z => PulseWindowAcceleration.acceleration (p z.1) (fun i => w i z.1) (fun i => v i z.1) z.2
+hraw : ContDiffAt ℝ ∞ raw x
+hb : ∀ i ≤ J, ↑r ^ i * ‖iteratedFDeriv ℝ i raw x‖ ≤ R
+j : ℕ
+hj : j ≤ J
+pt : X → X := fun z => c + ↑r • z
+mat : X → V × (Fin m → ℝ) × (Fin m → V) × ℝ := raw ∘ pt
+input : X × ℝ → (V × (Fin m → ℝ) × (Fin m → V) × ℝ) × ℝ := fun z => (mat z.1, z.2)
+reg : ContDiffAt ℝ ∞ mat q.1
+h1 : ContDiffAt ℝ ∞ (fun z => mat z.1) q
+hinput : ContDiffAt ℝ ∞ input q
+hv : ‖raw x‖ ≤ R
+hmat : ∀ i ≤ j, ‖iteratedFDeriv ℝ i mat q.1‖ ≤ R
+i : ℕ
+hi : InitialSeg (fun x1 x2 => sorry) fun x1 x2 => sorry
+⊢ ?m.507 i hi
+
+n N m J : ℕ
+R H : ℝ
+hH : H > 0
+outer : ∀ (u : Raw V m), ‖u‖ ≤ R → ∀ (θ : ℝ), ∀ j ≤ J, ‖iteratedFDeriv ℝ j fields (u, θ)‖ ≤ H
+D : ℝ := max 1 R
+hd : 1 ≤ D
+hd0 : 0 ≤ D
+p : X → V
+w : Fin m → X → ℝ
+v : Fin m → X → V
+a : X → ℝ
+c : X
+r : { t // 0 < t }
+q : X × ℝ
+raw : X → V × (Fin m → ℝ) × (Fin m → V) × ℝ := fun x => (p x, fun i => w i x, fun i => w i x • v i x, a x)
+x : X := c + ↑r • q.1
+K : X × ℝ → V := fun z => PulseWindowAcceleration.acceleration (p z.1) (fun i => w i z.1) (fun i => v i z.1) z.2
+hraw : ContDiffAt ℝ ∞ raw x
+hb : ∀ i ≤ J, ↑r ^ i * ‖iteratedFDeriv ℝ i raw x‖ ≤ R
+j : ℕ
+hj : j ≤ J
+pt : X → X := fun z => c + ↑r • z
+mat : X → V × (Fin m → ℝ) × (Fin m → V) × ℝ := raw ∘ pt
+input : X × ℝ → (V × (Fin m → ℝ) × (Fin m → V) × ℝ) × ℝ := fun z => (mat z.1, z.2)
+reg : ContDiffAt ℝ ∞ mat q.1
+h1 : ContDiffAt ℝ ∞ (fun z => mat z.1) q
+hinput : ContDiffAt ℝ ∞ input q
+hv : ‖raw x‖ ≤ R
+hmat : ∀ i ≤ j, ‖iteratedFDeriv ℝ i mat q.1‖ ≤ R
+hin : (i : ℕ) → (hi : InitialSeg (fun x1 x2 => sorry) fun x1 x2 => sorry) → ?m.507 i hi
+⊢ ‖iteratedFDeriv ℝ j (jointAtRadius (2 * Real.pi) K a c r) q‖ ≤ ↑J.factorial * H * D ^ J
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseJointMaterialJets", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointMaterialJets.lean", "source_blob": "b792f150eb24873388a8067983acb4e8762f1afe", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseJointMaterialJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointMaterialJets.lean"], "exit": 1, "seconds": 4.31}

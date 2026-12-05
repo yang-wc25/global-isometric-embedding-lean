@@ -1,0 +1,1362 @@
+{
+  "utc": "2026-12-05T00:18:10.775Z",
+  "commit": "ab0c4dd3d0481f25f55060186398f905d644fadd",
+  "parent": "7e54e3036b443a8f927c52ee6fd521ae9ee86bb1",
+  "tree": "22e4bd5cb20afa3b88ffcc76b84b83151af5c634",
+  "expected_sha": "7e54e3036b443a8f927c52ee6fd521ae9ee86bb1",
+  "force": false,
+  "file_count": 150,
+  "all_full_text_and_blobs_equal": true,
+  "files": [
+    {
+      "path": "CriticalEmbedding/Installation/H1FixedCoverTransport.lean",
+      "expected_blob": "be7f6c6c490800be18a9f2d15671583b559b16c4",
+      "remote_blob": "be7f6c6c490800be18a9f2d15671583b559b16c4",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 14702,
+      "sha256": "b5f19b6700135d58350a191c753a1b8c2c81ade9daab18c3d0e8f26afa32ee3c"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/H1PrimitiveTransport.lean",
+      "expected_blob": "8b801fef2a0669fa7569f98ad9ad0fdfc82d3fd4",
+      "remote_blob": "8b801fef2a0669fa7569f98ad9ad0fdfc82d3fd4",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 10933,
+      "sha256": "050dd499aad06b74086935962d797a6c8e467aab17f4408670057fe1ca195f26"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/H1SignedBatch.lean",
+      "expected_blob": "8c13261585c3a3a630688f2c20be6a64017a1c94",
+      "remote_blob": "8c13261585c3a3a630688f2c20be6a64017a1c94",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 11342,
+      "sha256": "e8e3c75cd588f2fefdb17f8d15dbe3ee3ce78e5ae1b44b1d5821d6fd887d30fd"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/H1SignedGramWindow.lean",
+      "expected_blob": "9a093b4a55c781851a5162ec54f5f0b45d708a39",
+      "remote_blob": "9a093b4a55c781851a5162ec54f5f0b45d708a39",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 14722,
+      "sha256": "a8deb793dfdea85bed1d1b490a7be72424489842130015c6acfc1cda21f96359"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeCircleProfilePrice.lean",
+      "expected_blob": "f0a1730c2b8e01976aaef0452a0ad70be93c32f1",
+      "remote_blob": "f0a1730c2b8e01976aaef0452a0ad70be93c32f1",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 7159,
+      "sha256": "a3968bb93e2203e8673da28ca062ce49869ae60319ea6a65c2813c29f78f02f4"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeIntrinsicShapeJets.lean",
+      "expected_blob": "5cc46ffda27b61764f746fd2057ce0be6636d4f6",
+      "remote_blob": "5cc46ffda27b61764f746fd2057ce0be6636d4f6",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 5849,
+      "sha256": "269bf3e8c4979e6e7374d525985c78385060b1b4de8a8529975d60ffa2b058ac"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativePhysicalShapeJets.lean",
+      "expected_blob": "5b07cd8175eb6a9c8c66f32dfa2e8e5f28e1daa6",
+      "remote_blob": "5b07cd8175eb6a9c8c66f32dfa2e8e5f28e1daa6",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 6764,
+      "sha256": "4d426b9998ed2e53e449320ce432a1f75e248131e5706e62c7f765f0e4786ec9"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativePhysicalShapePolar.lean",
+      "expected_blob": "7e2e94673061fede1689069d35bc6788b1e1ebe3",
+      "remote_blob": "7e2e94673061fede1689069d35bc6788b1e1ebe3",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4226,
+      "sha256": "24e3b97b9d2db13dcd2c81a4f93ea6bb2364f0d9d1351179908656c6b2fd2e5f"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeShapeJetAssembly.lean",
+      "expected_blob": "781cfb85e5089b70ecdf9fa2c9f370cf8ee3362b",
+      "remote_blob": "781cfb85e5089b70ecdf9fa2c9f370cf8ee3362b",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 5208,
+      "sha256": "327dd945f954fe10b9cc7d5146a76002663d8af5e58ee0ec9e61894aee5a9a7a"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeShapeJetIdentity.lean",
+      "expected_blob": "135c4f2dc08ddbd5804da2222ba30d232c03efce",
+      "remote_blob": "135c4f2dc08ddbd5804da2222ba30d232c03efce",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 7295,
+      "sha256": "8f9fab8533bced563a62cdb4a07944ad9d5da5569088b41a815fe6ca204457af"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/NativeShapePhysicalization.lean",
+      "expected_blob": "3066e8b2b962114e8970c8a2f297685cbb75c833",
+      "remote_blob": "3066e8b2b962114e8970c8a2f297685cbb75c833",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 5371,
+      "sha256": "a75045942319fde17da9bce481ca223719cf497987b9ee128a14220114de688d"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PeriodicJointJets.lean",
+      "expected_blob": "70c9fd986aa608b648d5e215bdb688ab0fb3d519",
+      "remote_blob": "70c9fd986aa608b648d5e215bdb688ab0fb3d519",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4604,
+      "sha256": "b160a38c5a156fbc8ce433fe01c3d342f77e5efed96e163bb86df4841c9ae932"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PeriodicNativeJets.lean",
+      "expected_blob": "c1eb93cee850d498274d42594f765a752d8206fa",
+      "remote_blob": "c1eb93cee850d498274d42594f765a752d8206fa",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 5124,
+      "sha256": "ea73f71c2a173ef9e8fcf5c5d06f702d4638d85305d39c6fda2db09c708d8038"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseAcceleration.lean",
+      "expected_blob": "8117e2682130eca48bfd4de1c6df2f578deb32c2",
+      "remote_blob": "8117e2682130eca48bfd4de1c6df2f578deb32c2",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3472,
+      "sha256": "07a9e57261f0bdc653b5d2eb484b7e182d5e36ebacf647fb249a43e879b9e99a"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseChartConsistency.lean",
+      "expected_blob": "f54fe209373712ee90d022e51f0163838d10e2f2",
+      "remote_blob": "f54fe209373712ee90d022e51f0163838d10e2f2",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 8711,
+      "sha256": "6a863bc104b115bd51119d589c2c6d6152cd0a986def87ec45076c5a0ab8c9a3"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseGlobalRegularity.lean",
+      "expected_blob": "4b1a8f65ab08dba113bcbe2c789e34349c2a8658",
+      "remote_blob": "4b1a8f65ab08dba113bcbe2c789e34349c2a8658",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 7073,
+      "sha256": "4dcc72bd09658494002b5330e2528643605b8b9a40dbc594c068a13c8846dd9f"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseGlobalStability.lean",
+      "expected_blob": "d40507cf51aeb317f6d154a18766ff92c0b19fe6",
+      "remote_blob": "d40507cf51aeb317f6d154a18766ff92c0b19fe6",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 12727,
+      "sha256": "8017018058cb5db82d311e672e41cd4e264cce5ae49851efab38afe09e4582a8"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseJointHessian.lean",
+      "expected_blob": "968a31b733283e1928e7146fc183ad4c72e46637",
+      "remote_blob": "968a31b733283e1928e7146fc183ad4c72e46637",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4545,
+      "sha256": "1b0f7b73c32bb02cb2e20eecc2e5f47f060409050b3b026d5d712a3fdf6fb757"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseNativeProfileJets.lean",
+      "expected_blob": "e190acf1ff106863e41ebd3b97389cdf9db4f7cb",
+      "remote_blob": "e190acf1ff106863e41ebd3b97389cdf9db4f7cb",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4275,
+      "sha256": "09c76d50a84055c48acf65bafd27b4384d45db53a7ecdcc296ff4244c2b46029"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseProfileBudget.lean",
+      "expected_blob": "01e88427a78d69229d48213c1699002c3311a25d",
+      "remote_blob": "01e88427a78d69229d48213c1699002c3311a25d",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 6734,
+      "sha256": "b68dd189441bd447f1484eadce667914a7988b7b6f9693dc461ec0a9176782c4"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseStageHessian.lean",
+      "expected_blob": "e8423ac6831008c18643469c3d2f172a6fc2fcb9",
+      "remote_blob": "e8423ac6831008c18643469c3d2f172a6fc2fcb9",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 5635,
+      "sha256": "719cf8131edf78ce6e11be75f7ab1924ef56969e3c5b94d3e54f75469d9ac6e3"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseWidthChain.lean",
+      "expected_blob": "b9316da6cfd4e43b89ecb42b58b3df7849ceb56f",
+      "remote_blob": "b9316da6cfd4e43b89ecb42b58b3df7849ceb56f",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4267,
+      "sha256": "cf7172886656187ab62fb8bb1d5a892fb9c60b0314a0a79484f8f8f601faa819"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/PulseWindowPhysicalBudget.lean",
+      "expected_blob": "99dd9a2bb44c305e46dd7941a828dd40e45409d8",
+      "remote_blob": "99dd9a2bb44c305e46dd7941a828dd40e45409d8",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3491,
+      "sha256": "f81c3f4786e68ac54da63e55a64307dcb8626209d86130e79c45f02eb15b5b28"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/README.md",
+      "expected_blob": "fedc6041c690157b619245e0c1158c0d71aa670a",
+      "remote_blob": "fedc6041c690157b619245e0c1158c0d71aa670a",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 11228,
+      "sha256": "a3bb6fc4c4fd8c729b96a5072f7a8ceffae3c25da8c6c0518211a974abe5029d"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Stability.md",
+      "expected_blob": "3f99b6a8e3e72040a2a6047b010ea2c655fac88d",
+      "remote_blob": "3f99b6a8e3e72040a2a6047b010ea2c655fac88d",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 16720,
+      "sha256": "d60ec88d25d9415564aee83eb30668cd7172cec356add33b89835f4b6c00f5d0"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/StabilityChecks.lean",
+      "expected_blob": "28d109b024a29e8883475740b5a0e7771130540a",
+      "remote_blob": "28d109b024a29e8883475740b5a0e7771130540a",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 15900,
+      "sha256": "0934aac5b4140a4da70b2307f3128e312ef4efe4fd27817b3befd0ade0bb99d5"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/StabilityValidation.json",
+      "expected_blob": "a36832163c9e8939dcb0950d2c041caae0a7af49",
+      "remote_blob": "a36832163c9e8939dcb0950d2c041caae0a7af49",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 38400,
+      "sha256": "d2e11a217f4bc92d67c7cadde73150a30ff5f42dc6b541540e9134a80849fef0"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Verification/audit_stability.py",
+      "expected_blob": "788de7ed9354e132f3f17994eb14d482d1b654a2",
+      "remote_blob": "788de7ed9354e132f3f17994eb14d482d1b654a2",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3291,
+      "sha256": "d4b07578d19536c05c73e5e56e15190d75f85aad45f002c83cee01ec835930e8"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/Verification/verify_stability.py",
+      "expected_blob": "50a0f68348434992affbc711377302906558420e",
+      "remote_blob": "50a0f68348434992affbc711377302906558420e",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4838,
+      "sha256": "999a7c0b1a20362bcd795193e2641a2ecfe839337d4f6395c26481d82eea0b08"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/h1-fixed-cover-transport-proof.log",
+      "expected_blob": "38ea3704c80c417e68e174c9bbe8d866ec8cd5b5",
+      "remote_blob": "38ea3704c80c417e68e174c9bbe8d866ec8cd5b5",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 8989,
+      "sha256": "386ed7706792a1b66b4f27e2f715841641b2e1681ca2895314df7198e3f59725"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/h1-primitive-transport-proof.log",
+      "expected_blob": "3f183f4dec2b8718b857037108a7bb8ac149e2ff",
+      "remote_blob": "3f183f4dec2b8718b857037108a7bb8ac149e2ff",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 7653,
+      "sha256": "2fbbfdda54f861562dfda95778559e0f1650bff082cff6d95bb905082f1ce5b0"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/h1-signed-batch-proof.log",
+      "expected_blob": "3339c864a5f36595c36fd38dc333755c9f5beeea",
+      "remote_blob": "3339c864a5f36595c36fd38dc333755c9f5beeea",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 8254,
+      "sha256": "754e5d218fe2cf30af855d2e307cf3c96fc20c666626a29f5cd57edf26f7a57f"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/h1-signed-gram-window-proof.log",
+      "expected_blob": "15c6b4c5f61ee8ae76c88e8a1165219474a5aacd",
+      "remote_blob": "15c6b4c5f61ee8ae76c88e8a1165219474a5aacd",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 8332,
+      "sha256": "149b352de946f14198e49cd8742208d3f0771e993125264073718d682e615a21"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-circle-profile-price-consumer.lean",
+      "expected_blob": "2d4bee83e06bedb462cd84885478460914fd0238",
+      "remote_blob": "2d4bee83e06bedb462cd84885478460914fd0238",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2509,
+      "sha256": "0820319fe72d0b5226f7bf1986c5c2efcffa61a04e557696c7684116d7859049"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-circle-profile-price-import-r1.log",
+      "expected_blob": "deca73846f69b04f4776d92d4f989d65bcf01330",
+      "remote_blob": "deca73846f69b04f4776d92d4f989d65bcf01330",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 979,
+      "sha256": "ca7b6b32fc0db6cb997f40df52af24e8dade6ba7835ba562b6129b2c9af1307d"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-circle-profile-price-r1.json",
+      "expected_blob": "aa582383aad0f0e02175d2610ce78c7d0222facb",
+      "remote_blob": "aa582383aad0f0e02175d2610ce78c7d0222facb",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2609,
+      "sha256": "aeee961a94513c8efbf58f1c21aa8ba68548bdf5fd1ca1120bad842c0608aa79"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-circle-profile-price-r1.log",
+      "expected_blob": "9de0e9df9e0948467b4f426161ff58c3bf7e18b1",
+      "remote_blob": "9de0e9df9e0948467b4f426161ff58c3bf7e18b1",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2986,
+      "sha256": "6e7719bb96c5aa59d193c629bf4220214bd97ed94e46cf362b1f5e8b05318b21"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-intrinsic-shape-jets-consumer.lean",
+      "expected_blob": "877d33d09e51eec6892a02a58229dbfe5e828980",
+      "remote_blob": "877d33d09e51eec6892a02a58229dbfe5e828980",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 5397,
+      "sha256": "5703841ce7b37bf7898ba4b1f3e629da81fd24e6371e4851333057f851d1f28e"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-intrinsic-shape-jets-import-r1.log",
+      "expected_blob": "eb31671262a62c8903d3d72162fdbeedb92402ae",
+      "remote_blob": "eb31671262a62c8903d3d72162fdbeedb92402ae",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 841,
+      "sha256": "4424c70d7a7dbbf83c73e46b0e0001b8cf9ab9707cba6d5c746edd5dc9e0e6f9"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-intrinsic-shape-jets-r1.json",
+      "expected_blob": "e15d6af4dbcc7d03af75817a36ac1ef707a82e8e",
+      "remote_blob": "e15d6af4dbcc7d03af75817a36ac1ef707a82e8e",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2608,
+      "sha256": "da023b9c328e65552e3f70b69b880b61f5d2ddfbbdf6800e26e355ba65d2aeaf"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-intrinsic-shape-jets-r1.log",
+      "expected_blob": "0cb6f8b8c626c3f8fe3fab0a9fffb125ddd7d6a0",
+      "remote_blob": "0cb6f8b8c626c3f8fe3fab0a9fffb125ddd7d6a0",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4341,
+      "sha256": "847cde2bdf15e7df9354d3772ac4a93a5194b870463c1368c8904df655332261"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-intrinsic-shape-jets-r2.json",
+      "expected_blob": "6bfc8c0f6ccc9e6fd85c0c08f11cedf26194eb4e",
+      "remote_blob": "6bfc8c0f6ccc9e6fd85c0c08f11cedf26194eb4e",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2609,
+      "sha256": "8f2bec5fc42970f86fbd8efe10ba14d95609abd7d6afe38b84e5f1393f282fb0"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-intrinsic-shape-jets-r2.log",
+      "expected_blob": "69398acacaee604db77d3f569cc2bb4c06bd8820",
+      "remote_blob": "69398acacaee604db77d3f569cc2bb4c06bd8820",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2986,
+      "sha256": "b48386a436e69283ee1e7e29d3f8edcfce2598c6391be5408883276a8b9b0dea"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-physical-shape-jets-consumer.lean",
+      "expected_blob": "7e1d3be76e3d80671f716b11c35930ca0d62d204",
+      "remote_blob": "7e1d3be76e3d80671f716b11c35930ca0d62d204",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4245,
+      "sha256": "7330bddc498c19fdcf7656f6c2e59f7fd362c617a04bfe8b7b7315a8d2d570df"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-physical-shape-jets-import-r1.log",
+      "expected_blob": "2a02e9060fc1446c6a83ab939cda03a4f4b8187e",
+      "remote_blob": "2a02e9060fc1446c6a83ab939cda03a4f4b8187e",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4890,
+      "sha256": "00378a3270d694e4bf873d988716813fa7fb8917265229b619e38d691c7dfe1c"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-physical-shape-jets-import-r2.log",
+      "expected_blob": "f9d6a211ecaa2684fe73f37897591fc6e2f9e37f",
+      "remote_blob": "f9d6a211ecaa2684fe73f37897591fc6e2f9e37f",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 836,
+      "sha256": "d9e90f365f78405a562d4582fbb0e529ad945af3fbb65438222508d4b55b5314"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-physical-shape-jets-r1.json",
+      "expected_blob": "9559f9facad88e347e7f58872e7cf4e69f7c3438",
+      "remote_blob": "9559f9facad88e347e7f58872e7cf4e69f7c3438",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3419,
+      "sha256": "095ee126bc1c57e26f07f0206e9ee62643e7ca34257497accd9539486aa60d95"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-physical-shape-jets-r1.log",
+      "expected_blob": "5cefc09c37dd0b433681a7ec174f66ae8045e30c",
+      "remote_blob": "5cefc09c37dd0b433681a7ec174f66ae8045e30c",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4166,
+      "sha256": "584a3431cb6f49896f36887038982f6e3008ee3b07a3501890a0817cc9d2b4b6"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-physical-shape-polar-consumer.lean",
+      "expected_blob": "bc3a19adca3d75766c8ee085f973a4858c6d1f8c",
+      "remote_blob": "bc3a19adca3d75766c8ee085f973a4858c6d1f8c",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1287,
+      "sha256": "43f60ff2f6a3d9c68801ef75b267cfe698bc14fd7ebbf37f0f087914fecfe5f0"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-physical-shape-polar-import-r1.log",
+      "expected_blob": "92e1081915fecb220263eb0e971e4420ebc5b29a",
+      "remote_blob": "92e1081915fecb220263eb0e971e4420ebc5b29a",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 968,
+      "sha256": "049f0b362db1db251b567de764d858ac5153579b3e9850dc9e63251b7ce25cd6"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-physical-shape-polar-r1.json",
+      "expected_blob": "a5d9cab4628d2bcde307bd681d606e89cf67be1c",
+      "remote_blob": "a5d9cab4628d2bcde307bd681d606e89cf67be1c",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2609,
+      "sha256": "f41665cf594d025a71976ec33c0fe9af487b7752c6dc4e7adbd9ee04f63de9f7"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-physical-shape-polar-r1.log",
+      "expected_blob": "e99d241d1a141d4d846dd3f1f584193b1fe25cfe",
+      "remote_blob": "e99d241d1a141d4d846dd3f1f584193b1fe25cfe",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3707,
+      "sha256": "c0ca922d288f47c479aef52af55af97b7652e829421af4f74d081a674d728b55"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-physical-shape-polar-r2.json",
+      "expected_blob": "d8936f192d08e5387138fd9fd54b814ef7d1c40b",
+      "remote_blob": "d8936f192d08e5387138fd9fd54b814ef7d1c40b",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2609,
+      "sha256": "15de1f3fecf82c496a7436085a6e318154e145df1fdda9177000d783c8a092c1"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-physical-shape-polar-r2.log",
+      "expected_blob": "c1ae0d99786cf97123a4508bcf2f7809e37e45aa",
+      "remote_blob": "c1ae0d99786cf97123a4508bcf2f7809e37e45aa",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2986,
+      "sha256": "9ae2e2aaa5d6730ca76daa0f7f21e02333593b5ad3b7241106c4e034d38aa106"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-jet-assembly-consumer.lean",
+      "expected_blob": "234f63e859da03f038bef869bbaa06def7caeffd",
+      "remote_blob": "234f63e859da03f038bef869bbaa06def7caeffd",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2071,
+      "sha256": "068f4bc8dd779639bdd2fb6d96a8b1c41244ac37bd7299d1f309d0a90e88a91d"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-jet-assembly-import-r1.log",
+      "expected_blob": "14aac2aa062392a0e61e149861ce49c6948c0770",
+      "remote_blob": "14aac2aa062392a0e61e149861ce49c6948c0770",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1637,
+      "sha256": "1ab42a1129d39fb85d57238182ee3cb32e16d7587876ecc5841416329f959423"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-jet-assembly-import-r2.log",
+      "expected_blob": "2bbcd9298695c5e4ee3d8e35df0ac471c4516e38",
+      "remote_blob": "2bbcd9298695c5e4ee3d8e35df0ac471c4516e38",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1089,
+      "sha256": "152b79d78fd1f518bf91f7a79aecfb8660bddd2fa1d77a49dfb1de7b892f6dbc"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-jet-assembly-r1.json",
+      "expected_blob": "7f8f55e4f540efe58a951d2474e1b566ae6e1a78",
+      "remote_blob": "7f8f55e4f540efe58a951d2474e1b566ae6e1a78",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2602,
+      "sha256": "b8239b67ebbfeb5603aab0b9f2ca8d5b5809f380908b59442f3659b12ac54c36"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-jet-assembly-r1.log",
+      "expected_blob": "b816f05efeebe93ee5db90859ff1d530c7916a3b",
+      "remote_blob": "b816f05efeebe93ee5db90859ff1d530c7916a3b",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4200,
+      "sha256": "2e9b23485132bd7f284e4808164c8b8ff3f3ed06a8d19b842b0f0a7df3fafb6b"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-jet-identity-consumer.lean",
+      "expected_blob": "313fc5eb9a08cae9b5afadd50c8e39605807e0f8",
+      "remote_blob": "313fc5eb9a08cae9b5afadd50c8e39605807e0f8",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1284,
+      "sha256": "1b59944f17e0ca1429a33058a54971be686db5bd5c429b6076ad30424cded723"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-jet-identity-import-r1.log",
+      "expected_blob": "a96a295bb4128e26a834271d1954840508d0ca74",
+      "remote_blob": "a96a295bb4128e26a834271d1954840508d0ca74",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1338,
+      "sha256": "2de69cdc865e02651acff3a3357911cc6e479b50c937dca1b80d8458cdc8ae92"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-jet-identity-r1.json",
+      "expected_blob": "59905369c6b5151534a38c8444ade5b74f56fbd8",
+      "remote_blob": "59905369c6b5151534a38c8444ade5b74f56fbd8",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2602,
+      "sha256": "72b816b8b0fd3c3e077797b6091a0fcb5c01bf77eb6cd3acfcf36488e59e9d72"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-jet-identity-r1.log",
+      "expected_blob": "ad81ac8fa84761a76a7524809a0023ebeeef50ee",
+      "remote_blob": "ad81ac8fa84761a76a7524809a0023ebeeef50ee",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2973,
+      "sha256": "6c59edfdb50ab0dae03d098e29b3adb5dd54bdf0b303972666adb09452fcde91"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-nonlinear-consumer.lean",
+      "expected_blob": "582eefdeca9bb59f9c333c2545742753cab0bda7",
+      "remote_blob": "582eefdeca9bb59f9c333c2545742753cab0bda7",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4299,
+      "sha256": "f8befc9a2cfed0846c4a66b6121119c2fc79571a2652c6246fb21acfab60a0ac"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-nonlinear-import-r1.log",
+      "expected_blob": "c4f866d974425f2a92d703496ac6ee7f8c086020",
+      "remote_blob": "c4f866d974425f2a92d703496ac6ee7f8c086020",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2874,
+      "sha256": "641c77da0f3eb4fb8191e3398f3f2ab0a85ef96b331f3e2fee7dfc48e5e3a3d7"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-nonlinear-import-r2.log",
+      "expected_blob": "5c53a9a8d5af3ba18f2ad34fcab86768a89fc030",
+      "remote_blob": "5c53a9a8d5af3ba18f2ad34fcab86768a89fc030",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 684,
+      "sha256": "4c23dac6d791b9c25791245bca6a61675bc534f4818bfe313c7ac3c88ececcd0"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-physicalization-consumer.lean",
+      "expected_blob": "5eb1f4b10324ca1bb8610fa8e63436ea079a8389",
+      "remote_blob": "5eb1f4b10324ca1bb8610fa8e63436ea079a8389",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2748,
+      "sha256": "16a77608aa4840ffed25c6be774df117bc4b0fc4159eb80718a43249713f8927"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-physicalization-import-r1.log",
+      "expected_blob": "85d1ed9504fbb2344212574ef77db3ec1550dfe7",
+      "remote_blob": "85d1ed9504fbb2344212574ef77db3ec1550dfe7",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1967,
+      "sha256": "c9a6e8e0631bfce2526c6f3278a014edf53490d65e8e349faf1a607695c5e89b"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-physicalization-import-r2.log",
+      "expected_blob": "0f7e127f2e903f041df3e61015111714dfe142de",
+      "remote_blob": "0f7e127f2e903f041df3e61015111714dfe142de",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1265,
+      "sha256": "e5ba706bc124149c97927f06260449b907070fa066c361040223e79b8109679f"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-physicalization-r1.json",
+      "expected_blob": "8f1279f6c7600ed206d5d056536466bdc2bc7a08",
+      "remote_blob": "8f1279f6c7600ed206d5d056536466bdc2bc7a08",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2618,
+      "sha256": "fd6e1df88e67744dfc45d90e22b4357a19616aa2d058492a250c5e5f51e5dcd4"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-physicalization-r1.log",
+      "expected_blob": "77a4354f2738d00874abf57eaa48db2322791880",
+      "remote_blob": "77a4354f2738d00874abf57eaa48db2322791880",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 6215,
+      "sha256": "e8bbe98355781e4487ca79232928e9555704e5861d2d42c23f3f808718ccf747"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-physicalization-r2.json",
+      "expected_blob": "1d2f6b44d3e0abc86b93dd7c3a2cf9e25d18576c",
+      "remote_blob": "1d2f6b44d3e0abc86b93dd7c3a2cf9e25d18576c",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2618,
+      "sha256": "6b15bdb9e6f203018fa55685f47a3c8863768c235305e51268ab5eb3b7f60265"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-physicalization-r2.log",
+      "expected_blob": "332436665275bf1dc45f3afa13c3ad2ae56c662d",
+      "remote_blob": "332436665275bf1dc45f3afa13c3ad2ae56c662d",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 6744,
+      "sha256": "4c5377b643186900d22d71787dcf984cef655702ef92c07f5b61509e255ad38c"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-physicalization-r3.json",
+      "expected_blob": "de0332eea1cb09dd98120c1ae4d8db3a8eadeb55",
+      "remote_blob": "de0332eea1cb09dd98120c1ae4d8db3a8eadeb55",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2617,
+      "sha256": "5a2cce3fb0073a3585ad5446ed03e6722baa23bdeb0d059d028132497d972076"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/native-shape-physicalization-r3.log",
+      "expected_blob": "690d951ea5580e1a0fe4a66f4a90bed65c0819d3",
+      "remote_blob": "690d951ea5580e1a0fe4a66f4a90bed65c0819d3",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3000,
+      "sha256": "3cf52fe138a913ee28c19c2f1780c642f98cb3bcf953866764119771ae5019cd"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-joint-jets-consumer-r1.log",
+      "expected_blob": "5d18abaab66f8ead45878c2f7fa9db75db059394",
+      "remote_blob": "5d18abaab66f8ead45878c2f7fa9db75db059394",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2474,
+      "sha256": "e176c3045315496fcca08cd2d3899e631a5a1552e2612f369022429814230ff4"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-joint-jets-consumer-r2.log",
+      "expected_blob": "33e49ffa43efc4ba9ef3bfd938e296e6fd67ea1e",
+      "remote_blob": "33e49ffa43efc4ba9ef3bfd938e296e6fd67ea1e",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1127,
+      "sha256": "0c721cc5b785467eac85cc660ef9a9e8a7a057a521710214869efdb0f7a09e96"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-joint-jets-consumer-r3.log",
+      "expected_blob": "2b31d62bde395ee5dea96f486289ea0cae5481b6",
+      "remote_blob": "2b31d62bde395ee5dea96f486289ea0cae5481b6",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 831,
+      "sha256": "54b0d07179ee1c7809cbd78067013c7f5d9e426af73d625e1fb4d0424ebadb08"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-joint-jets-consumer.lean",
+      "expected_blob": "9ab03392897c1aa45163560f0dcffebe66af6178",
+      "remote_blob": "9ab03392897c1aa45163560f0dcffebe66af6178",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1858,
+      "sha256": "1a653dd8eec2f4ebe158d4deb6a858a8f5fac7215a6a8b3c40f6907443e88276"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-joint-jets-r1.json",
+      "expected_blob": "9736a033687b5a124739c954d50286851a8c0339",
+      "remote_blob": "9736a033687b5a124739c954d50286851a8c0339",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2581,
+      "sha256": "7b8ec0ec937c2b9431e246c0649c2fa85fbd5ae3d3e947181712a30b9255146e"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-joint-jets-r1.log",
+      "expected_blob": "1d88b13e8e5b781b2d1770b6363a847e7f2387a5",
+      "remote_blob": "1d88b13e8e5b781b2d1770b6363a847e7f2387a5",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3534,
+      "sha256": "64bfe551161309c7d08cb70feb149120853cb7ac77f5e7b5350c0ac09c4f165e"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-joint-jets-r2.json",
+      "expected_blob": "3b2051d4f83873941f6936299cfb5ef2aa42557a",
+      "remote_blob": "3b2051d4f83873941f6936299cfb5ef2aa42557a",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2581,
+      "sha256": "b229728303567913c8ac3e36a50f5858fa2bbb512dff6248c17178c3f001f4b9"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-joint-jets-r2.log",
+      "expected_blob": "d9125e9ddfef141c135f4f434edf0cd161a738c2",
+      "remote_blob": "d9125e9ddfef141c135f4f434edf0cd161a738c2",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3219,
+      "sha256": "3173a48e23afb4b8d8e3721bf0b5cde23ee6488a715be6daceb020a24b3ff2c6"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-native-jets-consumer-r1.log",
+      "expected_blob": "1dde3f0ec6b12f7d39ad523b1cbb47ed6bcb0022",
+      "remote_blob": "1dde3f0ec6b12f7d39ad523b1cbb47ed6bcb0022",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1896,
+      "sha256": "c692763fa10653ca55f33d67c39eb62e46a2072f376584c8fb4384e06d867f0c"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-native-jets-consumer-r2.log",
+      "expected_blob": "f74b304ba5970bfd93346bdb3134f03ed3358ba3",
+      "remote_blob": "f74b304ba5970bfd93346bdb3134f03ed3358ba3",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1232,
+      "sha256": "85b5c8b0f306ab9db30408dc15c5cb34ed80ffd554d916d4b499fc39bb21de56"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-native-jets-consumer-r3.log",
+      "expected_blob": "4f604ce33bd64d8196b3c3a890e6ea98b7c10a04",
+      "remote_blob": "4f604ce33bd64d8196b3c3a890e6ea98b7c10a04",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 843,
+      "sha256": "d949bde22aa17fb9c8d45285e61312074edf46c244cef9da4888d23293828eec"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-native-jets-consumer.lean",
+      "expected_blob": "ed778c76d653343096469b4315995c5958363744",
+      "remote_blob": "ed778c76d653343096469b4315995c5958363744",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3446,
+      "sha256": "fd10c6bf0a88b29fdc5d775a0856e3ef863132c8d5b98862e3ba6c557f98532e"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-native-jets-r1.json",
+      "expected_blob": "ef0de7bb8aa7fbcb39888de16caf7c1f1984fcb0",
+      "remote_blob": "ef0de7bb8aa7fbcb39888de16caf7c1f1984fcb0",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2585,
+      "sha256": "f3e6795bc6a9cef178a0c597039cfccb4fa71e9f93515efb880999de00797e7f"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-native-jets-r1.log",
+      "expected_blob": "fc6b7084ce9b83dff6fb8d6bc95621877f02cca7",
+      "remote_blob": "fc6b7084ce9b83dff6fb8d6bc95621877f02cca7",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 5158,
+      "sha256": "6d5fab90526ad665e2ea5521ceb9e0323227e8aa381bbadbb720483e2d1a94bf"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-native-jets-r2.json",
+      "expected_blob": "092be7b357533817f3c2f6a0f52a3c1ea2cd2a3d",
+      "remote_blob": "092be7b357533817f3c2f6a0f52a3c1ea2cd2a3d",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2585,
+      "sha256": "a4588b396cedd816ebcca0a52b4895b4cd8d3a5ffada0daec3b24b8b4837ccae"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/periodic-native-jets-r2.log",
+      "expected_blob": "34dd4b5ffa25d93725c9bf8d7c5e094805963d16",
+      "remote_blob": "34dd4b5ffa25d93725c9bf8d7c5e094805963d16",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3085,
+      "sha256": "146a01cc2535282100fee85c57da305a03f07a3608419032dcb18ca551d42e32"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-acceleration-consumer.lean",
+      "expected_blob": "12df021e5546b6a3287ddbda14777a346f813558",
+      "remote_blob": "12df021e5546b6a3287ddbda14777a346f813558",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1170,
+      "sha256": "0ce5f5fb17bdd5646653c453ecc6f39f18536ac00ee28f2d004ef00654be82da"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-acceleration-import-r1.log",
+      "expected_blob": "03923bdea5d4530c01e91aaad42c834730fea70c",
+      "remote_blob": "03923bdea5d4530c01e91aaad42c834730fea70c",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1697,
+      "sha256": "a3c353db012dd795af4f1fd0e4f296fe2b7e19c372754137f21655fa4e5f2f69"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-acceleration-import-r2.log",
+      "expected_blob": "a9d007d8cef16c61af9b8771486d7b33f1e02238",
+      "remote_blob": "a9d007d8cef16c61af9b8771486d7b33f1e02238",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1186,
+      "sha256": "1181611313395d0c644ca4c74ed430df08ffea61d522f86a7f884c2a92d37e5a"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-acceleration-r1.json",
+      "expected_blob": "77764ebaeae3ff9449ef23bfd022669b5e36b28b",
+      "remote_blob": "77764ebaeae3ff9449ef23bfd022669b5e36b28b",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2581,
+      "sha256": "ff0df7701f70957a3f54d7f5a64f31f5a3ee7d972b768acda0164d14336e8813"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-acceleration-r1.log",
+      "expected_blob": "b66a3fc527554aaec9e30b9d6baa6abc9905f1b0",
+      "remote_blob": "b66a3fc527554aaec9e30b9d6baa6abc9905f1b0",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3081,
+      "sha256": "7550c6d6cfa49d15024dab2310220eb71d671bb4ae157e6afa917e7eb8a07c0d"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-acceleration-r2.json",
+      "expected_blob": "4c09bd15f5659900ddd0b243551dcb563696fc67",
+      "remote_blob": "4c09bd15f5659900ddd0b243551dcb563696fc67",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2581,
+      "sha256": "782aa37367f7f4644c548fd7b9f655c09b6051b1486c921a93b7f721b5d46eee"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-acceleration-r2.log",
+      "expected_blob": "28e4cf4d0096b40d4d5ec367edde5e9c97e67435",
+      "remote_blob": "28e4cf4d0096b40d4d5ec367edde5e9c97e67435",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2937,
+      "sha256": "323458367dcbac97651bca65a274604e2d729ade658f418eddfff32d655e0ec3"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-chart-consistency-import-audit.log",
+      "expected_blob": "3cf448a72f0d75e3125e77ed7a70416013b5ef3b",
+      "remote_blob": "3cf448a72f0d75e3125e77ed7a70416013b5ef3b",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 6685,
+      "sha256": "f1d19cc96aca560bae3772faa1fc45db8c762d67cc6e3cb364ab4aba735acfe4"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-chart-consistency-source.json",
+      "expected_blob": "0c5d580325da2f4e3716eb80bbba35aaf6d49844",
+      "remote_blob": "0c5d580325da2f4e3716eb80bbba35aaf6d49844",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2597,
+      "sha256": "d3493412e5eb37acac62e9c9008dccf75118992a3fd8381ba3573be5defda9ff"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-chart-consistency-source.log",
+      "expected_blob": "7289040ae07a03241629b7952372a04dce10d679",
+      "remote_blob": "7289040ae07a03241629b7952372a04dce10d679",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 17357,
+      "sha256": "21e1aff61cc98c365b47902e8476b4349213100a282e92df8f12f485324058bf"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-global-regularity-source.json",
+      "expected_blob": "8d1906c9c2a676b70418612f11ecbb3c9419d0c5",
+      "remote_blob": "8d1906c9c2a676b70418612f11ecbb3c9419d0c5",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2597,
+      "sha256": "5cc22b674661bc0d4d4136a9728e6d114937adce0c7f34261e634a7b4d4a1e63"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-global-regularity-source.log",
+      "expected_blob": "ae0946adbb0c189196f48bba6c454ae7387cb76f",
+      "remote_blob": "ae0946adbb0c189196f48bba6c454ae7387cb76f",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 29613,
+      "sha256": "3f0135ff997d749c49b255a57aaf5c2633fef5dbc88e72033f20fdb55a5e73c4"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-global-stability-import-audit.log",
+      "expected_blob": "79aa5388769e95d6212d40e3304842b5a302a093",
+      "remote_blob": "79aa5388769e95d6212d40e3304842b5a302a093",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3386,
+      "sha256": "9a1774cb89a6a95c9815c816243a2498de2935ac5e0efbb9cf12a801924ff390"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-global-stability-source.json",
+      "expected_blob": "b11e2a2828668d6f4d4a85b595a4fca671b5a43f",
+      "remote_blob": "b11e2a2828668d6f4d4a85b595a4fca671b5a43f",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2594,
+      "sha256": "d07d839c7c6c66981572a7d4b49b6c6c63d88c7057778be051c56c823e20680f"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-global-stability-source.log",
+      "expected_blob": "64562373f494d756bb1c417e79767e892d79c5a3",
+      "remote_blob": "64562373f494d756bb1c417e79767e892d79c5a3",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 40965,
+      "sha256": "e4d73966778693d4d15b2a662f167c2e4366e60b360f125b920e1402af15aa07"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-joint-hessian-consumer.lean",
+      "expected_blob": "ec89119925c3bc9b3a48ca589733cab0e9254d2e",
+      "remote_blob": "ec89119925c3bc9b3a48ca589733cab0e9254d2e",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1092,
+      "sha256": "8f1c0cd57275d2432436b196e9a1bd4b17101ad99b02344cfc8ce90e3e171917"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-joint-hessian-import-r1.log",
+      "expected_blob": "7d5ca4ae5660de12638af9e5523801a50ca34d4e",
+      "remote_blob": "7d5ca4ae5660de12638af9e5523801a50ca34d4e",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1291,
+      "sha256": "deb3e071db3054ac265d4d4cafbc501aea8a83f7c7ca4dbdf3da54300a83e551"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-joint-hessian-r1.json",
+      "expected_blob": "182e7e0f5aea7d05d9dcdff8f7a6ec4ad732a5d0",
+      "remote_blob": "182e7e0f5aea7d05d9dcdff8f7a6ec4ad732a5d0",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2581,
+      "sha256": "a66520cde89a61abdf0e043f8587d6c09ff5716365e27c785008aaf0e6266ee2"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-joint-hessian-r1.log",
+      "expected_blob": "f0651d438207aac993b8ea989969393942291a95",
+      "remote_blob": "f0651d438207aac993b8ea989969393942291a95",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 6868,
+      "sha256": "ec5f6af15f877ee4857b9bd1da66e6bd8cc0407d43b87e0c9381ce2776d38304"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-joint-hessian-r2.json",
+      "expected_blob": "4b6221aa51618871a97e7db4a1758f011110aaad",
+      "remote_blob": "4b6221aa51618871a97e7db4a1758f011110aaad",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2580,
+      "sha256": "4bb518b2527c83cab8ea816ce9111bc5498aede23788bb2f7978c65d46b6697d"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-joint-hessian-r2.log",
+      "expected_blob": "ca3be4952d4b57f5023c70928353a5158601a812",
+      "remote_blob": "ca3be4952d4b57f5023c70928353a5158601a812",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4664,
+      "sha256": "b9a66deedd8ceebe3d8d2a10502ddd5b648cc402362355dd966e078fbc864934"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-joint-hessian-r3.json",
+      "expected_blob": "2c2da1c514a0f54e44912309f1e8e942dea7e562",
+      "remote_blob": "2c2da1c514a0f54e44912309f1e8e942dea7e562",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2581,
+      "sha256": "ec39f1f8f5ff5127ebc1bdb4bb64ee2b393e85a1cb6d3c28c70e3f295fb780ba"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-joint-hessian-r3.log",
+      "expected_blob": "14cdf0b5ff963ca6ce4b0c9d4502238aeaa2b209",
+      "remote_blob": "14cdf0b5ff963ca6ce4b0c9d4502238aeaa2b209",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2937,
+      "sha256": "2bdf43d5cb10489a61668792dcbca11d89037b434344b26fbeb9c1df7eebb91c"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-native-profile-jets-consumer-r1.log",
+      "expected_blob": "0c6a0a7a4c6d054554c70cc1605a0e71d77748f3",
+      "remote_blob": "0c6a0a7a4c6d054554c70cc1605a0e71d77748f3",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1378,
+      "sha256": "350e4bb67ba3262ed718f390f5f873c250af6db6040388c89813c7db7d3dc3e5"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-native-profile-jets-consumer-r2.log",
+      "expected_blob": "d5aa2d6e1a4d260615a9b141f763c43cd5aac28d",
+      "remote_blob": "d5aa2d6e1a4d260615a9b141f763c43cd5aac28d",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1140,
+      "sha256": "014e26369a4123f062a42877b12e4a28f320c950314b0048c500a84b3608cef7"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-native-profile-jets-consumer-r3.log",
+      "expected_blob": "9e1068d52ddfc5e1150d6cd4fef53cd9b228bce6",
+      "remote_blob": "9e1068d52ddfc5e1150d6cd4fef53cd9b228bce6",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 863,
+      "sha256": "a5f181719577e4a5dc92048c2f71d5a67205a3b6adda3c5fbd09d6a7c6d29f36"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-native-profile-jets-consumer.lean",
+      "expected_blob": "b38fcd6b84e3c3fd64f05677ea977ecea73e42c6",
+      "remote_blob": "b38fcd6b84e3c3fd64f05677ea977ecea73e42c6",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3161,
+      "sha256": "9759694e95401f04d13744b19e7001e7ccf83d4cc760d995afcd7955a5df0c43"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-native-profile-jets-r1.json",
+      "expected_blob": "d8ef5e496d5a36505ca1c5ea96b2155990c7eaf9",
+      "remote_blob": "d8ef5e496d5a36505ca1c5ea96b2155990c7eaf9",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2601,
+      "sha256": "747b4d8a7b43a0facf1d86a4c411348fc278b6ecfbe158b025529054cd094a82"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-native-profile-jets-r1.log",
+      "expected_blob": "d156e7350d06dceb66189a5027e0c8463bbce42e",
+      "remote_blob": "d156e7350d06dceb66189a5027e0c8463bbce42e",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4368,
+      "sha256": "77133d0ade756d131ac03bc32e3b3a6ff8bdc82b5f0854507b79b2654a88c9a9"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-native-profile-jets-r2.json",
+      "expected_blob": "ddad20057f45e17a3ed7c05b249ca7c53db94776",
+      "remote_blob": "ddad20057f45e17a3ed7c05b249ca7c53db94776",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2601,
+      "sha256": "79439bac4e86977f064f18972c4fa94519f6398ae17993666b8b5cb80b61ec70"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-native-profile-jets-r2.log",
+      "expected_blob": "beb30cb0c97819eb27f608bc33519ced1ce131bd",
+      "remote_blob": "beb30cb0c97819eb27f608bc33519ced1ce131bd",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3255,
+      "sha256": "78feacfe995c1e5c94c4da1668f9fd61c36e90819e74f827f43f8014453497aa"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-profile-budget-consumer-r1.log",
+      "expected_blob": "7db9a97dab7aa8c89939b6ff0fe0a1c668034b01",
+      "remote_blob": "7db9a97dab7aa8c89939b6ff0fe0a1c668034b01",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3708,
+      "sha256": "a3385adc742e2acb02dbb6f14614f14afe0dcdddb1651c59920d28140edb7ef8"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-profile-budget-consumer-r2.log",
+      "expected_blob": "a6f5c897fb561236670a1a97845d679273670fc6",
+      "remote_blob": "a6f5c897fb561236670a1a97845d679273670fc6",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 864,
+      "sha256": "2dba2e8971c0afc2d7e92154a092ff563333a86e749d7aadad8103b6f9b13ba1"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-profile-budget-consumer.lean",
+      "expected_blob": "b30dc1802b71a3b11fd07fd79388124487b35032",
+      "remote_blob": "b30dc1802b71a3b11fd07fd79388124487b35032",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3659,
+      "sha256": "7b557ed0e5391f959db4d95d0ff1013eb6bf1a478213d5a73a6d5dd5a825b0fb"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-profile-budget-r1.json",
+      "expected_blob": "d288195fb0171e87b8e2cd9dcfe2031183228811",
+      "remote_blob": "d288195fb0171e87b8e2cd9dcfe2031183228811",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2585,
+      "sha256": "fcc7b820ee8591310e6be9fe6e8fa34ce9592fdd91d6fe10ff52963fafb7ca47"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-profile-budget-r1.log",
+      "expected_blob": "5f083fc0b62096d19b15e80a3f4842bd3b48f4ad",
+      "remote_blob": "5f083fc0b62096d19b15e80a3f4842bd3b48f4ad",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4255,
+      "sha256": "6dbada31b7894b6cfb30a3c25ed6b67900109c04cfe70163715d06a6124f6a1d"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-profile-budget-r2.json",
+      "expected_blob": "688f96bee4297a1a3769354209550b90cda4a5b1",
+      "remote_blob": "688f96bee4297a1a3769354209550b90cda4a5b1",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2585,
+      "sha256": "d77c808f9939228b6148e108b8c42d16c78af55f63b42d135556e7713a39bf58"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-profile-budget-r2.log",
+      "expected_blob": "233f85b508bace5b02c7c2904982ccde125e7846",
+      "remote_blob": "233f85b508bace5b02c7c2904982ccde125e7846",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3744,
+      "sha256": "7ad937319f6252f7664829808c090148dc0b359068e7a76c57437ac980662130"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-stage-hessian-consumer.lean",
+      "expected_blob": "9d4c18ef8143a3bd9f51bddb3b9c771f9631c0f7",
+      "remote_blob": "9d4c18ef8143a3bd9f51bddb3b9c771f9631c0f7",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2015,
+      "sha256": "a0603a83f89fc4174c625a1f96eec469f8480e06124fb5a49867d46a52eac5be"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-stage-hessian-import-r1.log",
+      "expected_blob": "5ed9fb51d21944cc15d15e850bef0ee58dd3413f",
+      "remote_blob": "5ed9fb51d21944cc15d15e850bef0ee58dd3413f",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1591,
+      "sha256": "cd868b7f2b9c9b3fe91f70bfd97d00bdbb9b7aadb87dac2cf9145e933ae97356"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-stage-hessian-import-r2.log",
+      "expected_blob": "c97a88036d7b1cecb3bf570792ca06c6bef9e450",
+      "remote_blob": "c97a88036d7b1cecb3bf570792ca06c6bef9e450",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 1052,
+      "sha256": "cc5b0fce7f4524a8fa0245f780fefd38636205255012b2da2e16e19fb53d4d87"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-stage-hessian-r1.json",
+      "expected_blob": "cccaf86629f2bb20c82004f2f0b8003d43f685af",
+      "remote_blob": "cccaf86629f2bb20c82004f2f0b8003d43f685af",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2581,
+      "sha256": "33bf73cf854eec31bc70e94ace3ea676f8c8f2cb6b042af45ff6ba8bf733e8f4"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-stage-hessian-r1.log",
+      "expected_blob": "2d6b3a39cf81db3aeaad33aae30262738f77d994",
+      "remote_blob": "2d6b3a39cf81db3aeaad33aae30262738f77d994",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 4622,
+      "sha256": "f72603bd1a3d2c1b22e8ca77007892d144876752c9ab7932c6b1be272a7455c5"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-stage-hessian-r2.json",
+      "expected_blob": "b85c2e6d68c935a5e9072733a5f634472e4f69e6",
+      "remote_blob": "b85c2e6d68c935a5e9072733a5f634472e4f69e6",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2581,
+      "sha256": "7133590a21400edb2779c78e31e91162d54bde141e0f3e6acdca83d33e4aea0f"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-stage-hessian-r2.log",
+      "expected_blob": "29158424a05bdd4e5a94310ea5e69f21c2cc2df5",
+      "remote_blob": "29158424a05bdd4e5a94310ea5e69f21c2cc2df5",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2937,
+      "sha256": "2eb497374594b9cf4b7200608bf853ce046b4ae6d0a10a2f83b8ca339d0b566b"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-width-chain-source.json",
+      "expected_blob": "3029f7c33db235be8a946ef069d437bc1e7bf402",
+      "remote_blob": "3029f7c33db235be8a946ef069d437bc1e7bf402",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2573,
+      "sha256": "9c98f4c88ca9e768c18dd0f2a16999aee8e7d95e95f28b76ad64f6129f8e20ef"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-width-chain-source.log",
+      "expected_blob": "a2f7786c160c0400b505d75b975fc25f0fd0f9d5",
+      "remote_blob": "a2f7786c160c0400b505d75b975fc25f0fd0f9d5",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 10528,
+      "sha256": "2c1cc5e117850f229ea406397be265b62e8a8793835f04678034802668fe76de"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-window-physical-budget-import-audit.log",
+      "expected_blob": "d0ceda1f6bf4c3c9ff32019d88d5c716f1847c12",
+      "remote_blob": "d0ceda1f6bf4c3c9ff32019d88d5c716f1847c12",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 19978,
+      "sha256": "199026d92f30b2868318b734477e739f8955ee90ce82745697bb952875ab6eac"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-window-physical-budget-source.json",
+      "expected_blob": "33736a62566b004071ce39e014b331e45ca884bc",
+      "remote_blob": "33736a62566b004071ce39e014b331e45ca884bc",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 2613,
+      "sha256": "03f4d0fb9e2c193cf045728f1201f9fe35e7cb1d7107edd1ce3670c6f4fd341f"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/pulse-window-physical-budget-source.log",
+      "expected_blob": "6d880ca9bec2d281c57e3373a9a98175e577bf17",
+      "remote_blob": "6d880ca9bec2d281c57e3373a9a98175e577bf17",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 3145,
+      "sha256": "e7c92cd96b002d1c6f5348f9b077772ee20827568c471c9c20c0afe504bccacb"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/stability-dependency-audit.json",
+      "expected_blob": "23033daa960a809d4a1048a44a91690d20a7a558",
+      "remote_blob": "23033daa960a809d4a1048a44a91690d20a7a558",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 239,
+      "sha256": "4c0463d6c58ea8e2d8edbe38c7f4f492d60b27fe8150a99c241ae3d004cc3975"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/stability-prepublication-validation.json",
+      "expected_blob": "05f75867c43e8833824065577d098b1b43bcc560",
+      "remote_blob": "05f75867c43e8833824065577d098b1b43bcc560",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 12636,
+      "sha256": "d31ff4a417e6cf9f5d1ec76178cf733de6fc1934dd15303f1c6c4978a61b427f"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/stability-prepublication.json",
+      "expected_blob": "81d7d49c21eee92ef8b4a42763dca67d9ce84e50",
+      "remote_blob": "81d7d49c21eee92ef8b4a42763dca67d9ce84e50",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 20815,
+      "sha256": "1bc7cae72d35e72195ccd06ba3f42b5d138836f05d447100778ac979b8741e50"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/stability-prepublication.log",
+      "expected_blob": "841dee355219207c3ed4217ba03530fbdb638b67",
+      "remote_blob": "841dee355219207c3ed4217ba03530fbdb638b67",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 375994,
+      "sha256": "a3c140a408822dd2860fd9f792202bff4935db7dbfc8f1bd3a942d03413e5408"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/stability-publication-preflight.json",
+      "expected_blob": "e733232d16c54d8aae24d7269ea8275ae2c9c0ee",
+      "remote_blob": "e733232d16c54d8aae24d7269ea8275ae2c9c0ee",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 526,
+      "sha256": "aed6a4f33f46ebbbd3447696db1bed6495e788088e196ad2847a9de76a271c2e"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/stage-postpublication-validation.json",
+      "expected_blob": "0d15c3ef416238d50438bfd167c90c00dfd607d3",
+      "remote_blob": "0d15c3ef416238d50438bfd167c90c00dfd607d3",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 21816,
+      "sha256": "94f4119f808c6860e9a2c3b7190701959ffaa7ca8c980cd8ca305398ee6a0734"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/stage-postpublication.json",
+      "expected_blob": "f72da521fcad32374d68fb6021f829d85d2bc8c6",
+      "remote_blob": "f72da521fcad32374d68fb6021f829d85d2bc8c6",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 21566,
+      "sha256": "6c2e1c8938de36223a1f998d4f4adce6726450167eb603368422ac0c5d12f9af"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/stage-postpublication.log",
+      "expected_blob": "6f67ed5c058ff7685bd1832026d696813550f353",
+      "remote_blob": "6f67ed5c058ff7685bd1832026d696813550f353",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 507941,
+      "sha256": "75a14643dd6df3d3953ee36e1dec0ae807e6e330def7e975446e549333d57028"
+    },
+    {
+      "path": "CriticalEmbedding/Installation/logs/stage-published-readback.json",
+      "expected_blob": "14fb720b13f6509a632c4e857c3fa2d4edef0e7d",
+      "remote_blob": "14fb720b13f6509a632c4e857c3fa2d4edef0e7d",
+      "full_text_equal": true,
+      "blob_equal": true,
+      "bytes": 65951,
+      "sha256": "39ec8256382210e31cef38866e467815d08ce619c6b06b71af01d70652a40513"
+    }
+  ]
+}

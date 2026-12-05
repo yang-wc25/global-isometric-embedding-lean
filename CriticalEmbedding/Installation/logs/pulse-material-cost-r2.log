@@ -1,0 +1,46 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseMaterialCost"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-05T00:08:23.330682+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseMaterialCost.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseMaterialCost.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseMaterialCost.lean:68:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?a • ?b‖
+in the target expression
+  ‖↑s • fderiv ℝ (fderiv ℝ φ) x‖ ≤ δ * D
+
+n N : ℕ
+B D : ℝ
+hB : 0 ≤ B
+hD : 0 ≤ D
+T : ℝ
+hT : T ≠ 0
+K : E × ℝ → V
+hK : ContDiff ℝ ∞ K
+a φ : E → ℝ
+ha : ContDiff ℝ ∞ a
+c : E
+s r : { t // 0 < t }
+hs : ↑s ≤ ↑r
+y : E
+δ : ℝ := ↑s / ↑r
+x : E := c + ↑s • y
+θ : E → ℝ := nativePhase φ c s
+q : E × ℝ := (δ • y, θ y)
+U : E × ℝ → V := jointAtRadius T K a c r
+k : E →L[ℝ] ℝ := fderiv ℝ φ x
+Z : E → V := PulseStage.normalPosition T (fun p => K (c + ↑s • p.1, p.2)) (fun z => a (c + ↑s • z)) θ
+hφ : ContDiffAt ℝ 2 φ x
+hp : Function.Periodic (fun t => K (x, t)) T
+hm : (periodMean T fun t => K (x, t)) = 0
+h1 : ‖fderiv ℝ U q‖ ≤ B
+h2 : ‖fderiv ℝ (fderiv ℝ U) q‖ ≤ B
+hk : ‖k‖ ≤ D
+hd : ↑r * ‖fderiv ℝ (fderiv ℝ φ) x‖ ≤ D
+hδ : 0 ≤ δ
+hδ1 : δ ≤ 1
+scale_norm :
+  ∀ {W : Type u_1} [inst : NormedAddCommGroup W] [inst_1 : NormedSpace ℝ W] (a : ℝ) (b : W), ‖a • b‖ = ‖a‖ * ‖b‖
+⊢ ‖↑s • fderiv ℝ (fderiv ℝ φ) x‖ ≤ δ * D
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseMaterialCost.lean:43:0: error: AddConstAsyncResult.commitConst: constant has level params [u_1] but expected []
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseMaterialCost", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseMaterialCost.lean", "source_blob": "1f0234e3e9c6b45dff4dec6533c76acac451b8d3", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseMaterialCost.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseMaterialCost.lean"], "exit": 1, "seconds": 6.147}

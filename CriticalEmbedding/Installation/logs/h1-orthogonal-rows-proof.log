@@ -1,0 +1,107 @@
+Overlapping horizontal primitives in actual disjoint normal row planes
+The source constructs finite open normal patches of one actual immersion before the row data. Exactly 2*k <= N-n is paid for the k ordered row pairs. At a single physical point each rotating tangent belongs to its own pair and all rotated tangents form an orthonormal family for arbitrary angles, including repeated angles. The principal Gram is the old mixed Gram plus the sum of squares even for identical supports.
+The actual derivative of the complete finite sum is computed with primitiveCorrection and mvfderiv. Every amplitude and column derivative in the slow remainder is retained. The three error terms are inner(Jv,Rw), inner(Rv,Jw) and inner(Rv,Rw). In particular no cross terms between different slow rows are silently discarded. The independent inverse-frequency prices bound these terms explicitly on arbitrary tangent arguments.
+Independent consumers test two actual distinct Euclidean coordinate planes at exactly the same angle. On an arbitrary actual compact-source immersion with codimension at least four, two rows have exactly the same supported amplitude, phase and frequency. The leading slow debit is twice the same square while the actual full mixed remainder is charged.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1SignedBatch.lean
+8c13261585c3a3a630688f2c20be6a64017a1c94
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1SimultaneousHeight.lean
+1c2a69e4c9d2a09d6ae23e16d4cdd11fe9c04e73
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1LocalNormalPair.lean
+1dfa1eff78afa6820411b14bcf0bf99a98deade6
+exit 0
+$ git hash-object CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean
+38ab39f6c58e7a02de7342bac4ec3dc55bff11a5
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Initialization/Initialization/Geometry/CoframeFreezing.lean src/Probes/NormalPolar/Smooth.lean src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob f1b958be48e7e66bd12c96620c8a38fa65f56d53	src/Initialization/Initialization/Geometry/CoframeFreezing.lean
+100644 blob 1a9d3ef19f1e9128cd6ad975f09c45e5c4e14de5	src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob 92d4949fa735267c96c5955de54804b6fff8ea81	src/Probes/NormalPolar/Smooth.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1OrthogonalRows.lean
+3a956d9add1efd984aaf640ba17491eb59159a43
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/H1OrthogonalRows.olean CriticalEmbedding/Installation/H1OrthogonalRows.lean
+'CriticalEmbedding.Installation.exists_paired_normal_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.orthonormal_primitive_tangents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.batchPrincipalJet_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.mvfderiv_horizontalH1Batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.norm_batchSlowJet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.overlapping_primitive_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.H1OrthogonalRows
+
+noncomputable section
+open Bundle Manifold Set Filter Topology GlobalEmbedding.Paper
+open scoped ContDiff Topology InnerProductSpace
+open CriticalEmbedding CriticalEmbedding.Installation
+
+-- Four actual Euclidean coordinate vectors implement two row planes. Both
+-- angles may be identical; the leading cross term still vanishes.
+example (θ : ℝ) :
+    let e := fun i j : Fin 2 => EuclideanSpace.basisFun (Fin 4) ℝ (finProdFinEquiv (i,j))
+    inner ℝ (Reference.primitiveTangent θ (e 0 0) (e 0 1))
+      (Reference.primitiveTangent θ (e 1 0) (e 1 1)) = 0 := by
+  intro e
+  have hb : Orthonormal ℝ (fun p : Fin 2 × Fin 2 => e p.1 p.2) :=
+    (EuclideanSpace.basisFun (Fin 4) ℝ).orthonormal.comp _ finProdFinEquiv.injective
+  exact (orthonormal_primitive_tangents e (fun _ => θ) hb).inner_eq_zero (by decide : (0:Fin 2) ≠ 1)
+
+-- One actual compact-source immersion produces the four old columns before
+-- the overlapping primitive data. Both rows use precisely the same amplitude,
+-- support, phase and frequency: the principal mixed debit is twice the same
+-- nonzero square. All slow cross terms remain in the actual estimate.
+example {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M] (P : M → E N)
+    (hP : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ P)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) P x)) (hk : 4 ≤ N-n) :
+    ∃ (s : Finset M) (U : s → Set M) (e : s → Fin 2 → Fin 2 → M → E N),
+      (univ : Set M) ⊆ ⋃ i, U i ∧ ∀ (i : s) (a φ : M → ℝ), tsupport a ⊆ U i →
+      ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ a → ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ φ →
+      ∀ (f : ℝ), 0 < f → ∀ x, x ∈ U i → ∀ v w : TangentSpace 𝓘(ℝ,E n) x,
+        let freq := fun _ : Fin 2 => f
+        let amp := fun _ : Fin 2 => a
+        let phase := fun _ : Fin 2 => φ
+        let Q := horizontalH1Batch P freq amp phase (e i)
+        let J := batchPrincipalJet P freq amp phase (e i) x
+        let B := batchSlowPrice freq amp (e i) x
+        |inducedMetric (I := 𝓘(ℝ,E n)) Q x v w - inducedMetric (I := 𝓘(ℝ,E n)) P x v w -
+          2 * (a x)^2 * mvfderiv 𝓘(ℝ,E n) φ x v * mvfderiv 𝓘(ℝ,E n) φ x w| ≤
+          ‖J v‖*B w + B v*‖J w‖ + B v*B w := by
+  obtain ⟨s,U,e,ho,cov,hc,hnorm⟩ := exists_paired_normal_cover P hP hi (k := 2) hk
+  refine ⟨s,U,e,cov,?_⟩
+  intro i a φ hs ha hφ f hf x hx v w freq amp phase Q J B
+  obtain ⟨hperp,hoN⟩ := hnorm i x hx
+  have h := (overlapping_primitive_gram P hP freq (fun _ => hf.ne') amp phase (e i)
+    (U i) (ho i).1 (fun _ => hs) (fun _ => ha) (fun _ => hφ) (hc i) x hx hperp hoN v w).2
+  have paid : signedBatchSquareForm (fun _ => 1) amp phase x v w =
+      2 * (a x)^2 * mvfderiv 𝓘(ℝ,E n) φ x v * mvfderiv 𝓘(ℝ,E n) φ x w := by
+    simp [signedBatchSquareForm,amp,phase]
+    ring
+  rw [paid] at h
+  exact h
+
+#print axioms overlapping_primitive_gram
+#print axioms exists_paired_normal_cover
+-- stdin ends
+'CriticalEmbedding.Installation.overlapping_primitive_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.exists_paired_normal_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

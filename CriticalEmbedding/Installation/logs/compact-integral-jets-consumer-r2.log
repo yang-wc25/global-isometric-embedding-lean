@@ -1,0 +1,14 @@
+BEGIN 2026-12-05T00:22:51.493311+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/compact-integral-jets-consumer.lean"]
+source_sha256 651b52dcfeff9b45726f53b86d31e70f2ee969d266440c8970b2431d6b1da01a
+source_blob 3f2cb50ebe3146579cbf9256761f6d0dc9fab612
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/compact-integral-jets-consumer.lean:31:6: error: Type mismatch: After simplification, term
+  ht.right
+ has type
+  t ≤ 1
+but is expected to have type
+  ‖ContinuousLinearMap.toSpanSingleton ℝ t‖ ≤ 1
+'InstallationIntegralConsumer.nonlinear_actual_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstallationIntegralConsumer.nonlinear_average_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InstallationIntegralConsumer.first_tensor_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+
+END {"exit": 1, "source_unchanged": true, "seconds": 2.654}

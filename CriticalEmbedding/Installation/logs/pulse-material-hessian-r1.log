@@ -1,0 +1,59 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseMaterialHessian"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-05T00:06:17.095987+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseMaterialHessian.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseMaterialHessian.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseMaterialHessian.lean:65:2: error: ring failed, ring expressions not equal
+n N : ℕ
+U : E × ℝ → V
+θ : E → ℝ
+δ : ℝ
+y v w : E
+hu : ContDiffAt ℝ 2 U (δ • y, θ y)
+hθ : ContDiffAt ℝ 2 θ y
+z : E × ℝ := ⋯
+L : E × ℝ →L[ℝ] E × ℝ := ⋯
+huL : ContDiffAt ℝ 2 U (L z)
+lin : fderiv ℝ (U ∘ ⇑L) z = fderiv ℝ U (L z) ∘SL L
+hh : ∀ (p q : E × ℝ), second (U ∘ ⇑L) z p q = second U (L z) (L p) (L q)
+hor : ∀ (p : E), L (p, 0) = δ • (p, 0)
+ver : L (0, 1) = (0, 1)
+h :
+  second (fun y => U (δ • y, θ y)) y v w =
+    ((fderiv ℝ θ y) v * (fderiv ℝ θ y) w) • second U (L z) (0, 1) (0, 1) +
+      (second U (L z) (δ • (v, 0)) (δ • (w, 0)) + (fderiv ℝ θ y) w • second U (L z) (δ • (v, 0)) (0, 1) +
+          (fderiv ℝ θ y) v • second U (L z) (0, 1) (δ • (w, 0)) +
+        second θ y v w • (fderiv ℝ U (L z)) (0, 1))
+⊢ δ ^ 2 = 0
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseMaterialHessian.lean:92:27: error: unsolved goals
+n N : ℕ
+T : ℝ
+hT : T ≠ 0
+K : E × ℝ → V
+hK : ContDiff ℝ ∞ K
+a φ : E → ℝ
+ha : ContDiff ℝ ∞ a
+c : E
+s r : { t // 0 < t }
+y v w : E
+hφ : ContDiffAt ℝ 2 φ (c + ↑s • y)
+hp : Function.Periodic (fun t => K (c + ↑s • y, t)) T
+hm : (periodMean T fun t => K (c + ↑s • y, t)) = 0
+δ : ℝ := ↑s / ↑r
+x : E := c + ↑s • y
+θ : E → ℝ := nativePhase φ c s
+U : E × ℝ → V := jointAtRadius T K a c r
+k : E →L[ℝ] ℝ := fderiv ℝ φ x
+⊢ ↑r * ↑s / ↑r = ↑s
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseMaterialHessian.lean:98:75: error(lean.invalidField): Invalid field `const_add`: The environment does not contain `ContDiffWithinAt.match_1.const_add`, so it is not possible to project the field `const_add` from an expression
+  ContDiffAt.const_smul ?m.429 contDiffAt_id
+of type
+  match ?m.422 with
+  | none =>
+    ∃ u ∈ 𝓝[insert ?m.428 Set.univ] ?m.428,
+      ∃ p, HasFTaylorSeriesUpToOn ω (fun y => ?m.429 • id y) p u ∧ ∀ (i : ℕ), AnalyticOn ?m.414 (fun x => p x i) u
+  | some n =>
+    ∀ (m : ℕ),
+      ↑m ≤ n → ∃ u ∈ 𝓝[insert ?m.428 Set.univ] ?m.428, ∃ p, HasFTaylorSeriesUpToOn (↑m) (fun y => ?m.429 • id y) p u
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseMaterialHessian", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseMaterialHessian.lean", "source_blob": "17602b3cfa2c502ca9164170d6ad82efbc16b775", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseMaterialHessian.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseMaterialHessian.lean"], "exit": 1, "seconds": 6.366}

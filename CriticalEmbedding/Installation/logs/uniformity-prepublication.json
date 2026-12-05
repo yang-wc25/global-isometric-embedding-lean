@@ -1,0 +1,318 @@
+{
+  "utc": "2026-12-05T00:25:01.481913+00:00",
+  "repo": "/workspace/scratch/a3cfae24eb6f/repo",
+  "source_base": "ab0c4dd3d0481f25f55060186398f905d644fadd",
+  "main_theorem_proved": false,
+  "selected_sources": [
+    "CriticalEmbedding/Installation/H1OrthogonalRows.lean",
+    "CriticalEmbedding/Installation/H1OrthogonalBatch.lean",
+    "CriticalEmbedding/Installation/CompactIntegralJets.lean",
+    "CriticalEmbedding/Installation/PulsePrimitiveJets.lean",
+    "CriticalEmbedding/Installation/PulseMaterialHessian.lean",
+    "CriticalEmbedding/Installation/PulseMaterialCost.lean",
+    "CriticalEmbedding/Installation/PulseLocalMaterialCost.lean",
+    "CriticalEmbedding/Installation/PulseJointMaterialJets.lean",
+    "CriticalEmbedding/Installation/PulseWindowNormalPrice.lean",
+    "CriticalEmbedding/Installation/PulseWindowOriginalJets.lean",
+    "CriticalEmbedding/Installation/PulseWindowChartBudget.lean",
+    "CriticalEmbedding/Installation/PulseWindowGlobalBudget.lean",
+    "CriticalEmbedding/Installation/PulseWindowEmbedding.lean",
+    "CriticalEmbedding/Installation/UniformityChecks.lean"
+  ],
+  "scope": "Isolated Uniformity proofs and unchanged public target definition",
+  "records": [
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "build",
+        "--fail-fast",
+        "CriticalEmbedding.Installation.UniformityChecks"
+      ],
+      "source": null,
+      "exit": 0,
+      "seconds": 83.821
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/H1OrthogonalRows.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/H1OrthogonalRows.lean",
+      "exit": 0,
+      "source_blob_before": "3a956d9add1efd984aaf640ba17491eb59159a43",
+      "source_sha256": "a05b67f8fd2b6d582d726a35f369b7a9437a28e708e0d2f788df8698b805f1fd",
+      "seconds": 6.302,
+      "source_unchanged": true,
+      "source_blob_after": "3a956d9add1efd984aaf640ba17491eb59159a43"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/H1OrthogonalBatch.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/H1OrthogonalBatch.lean",
+      "exit": 0,
+      "source_blob_before": "c8aa60da6b0e762b183c81e37bc97b55c7fa4651",
+      "source_sha256": "eeb5e3d4b56ff00e1a9cfe64a0ff4594c8a05497509be2ffb36c68d3e033dcda",
+      "seconds": 9.887,
+      "source_unchanged": true,
+      "source_blob_after": "c8aa60da6b0e762b183c81e37bc97b55c7fa4651"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/CompactIntegralJets.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/CompactIntegralJets.lean",
+      "exit": 0,
+      "source_blob_before": "590de3fa1081a06baa681684fb0aaa23726a103e",
+      "source_sha256": "e0d3d89fb40646dc9ebf8b315136433abbf818bf2ff9f546c999230f9748b34a",
+      "seconds": 4.252,
+      "source_unchanged": true,
+      "source_blob_after": "590de3fa1081a06baa681684fb0aaa23726a103e"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulsePrimitiveJets.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulsePrimitiveJets.lean",
+      "exit": 0,
+      "source_blob_before": "5f26a38a8f780d214da6a08f88879215e9e2cec3",
+      "source_sha256": "a71e8b4be71f4e49f0d8d4d1504f8dac0fb70a708541795c0f0476d44788313d",
+      "seconds": 4.022,
+      "source_unchanged": true,
+      "source_blob_after": "5f26a38a8f780d214da6a08f88879215e9e2cec3"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseMaterialHessian.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseMaterialHessian.lean",
+      "exit": 0,
+      "source_blob_before": "7b8be9ed7f30763190294f86489ff68d5e6f2905",
+      "source_sha256": "7487d37242388c26808359f453599e7783457829e8eca5394418c7dc57d1414a",
+      "seconds": 6.638,
+      "source_unchanged": true,
+      "source_blob_after": "7b8be9ed7f30763190294f86489ff68d5e6f2905"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseMaterialCost.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseMaterialCost.lean",
+      "exit": 0,
+      "source_blob_before": "00d5fbc6ee082dba9a6a2f81415b07119d959216",
+      "source_sha256": "c3e1f577b3dc08e6cf7cdb7e077aea26e2586aad9eb5206131c1891a9294bc6e",
+      "seconds": 6.764,
+      "source_unchanged": true,
+      "source_blob_after": "00d5fbc6ee082dba9a6a2f81415b07119d959216"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseLocalMaterialCost.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseLocalMaterialCost.lean",
+      "exit": 0,
+      "source_blob_before": "4491c842778452caf66c3c620cc6f93c30de88f2",
+      "source_sha256": "1920d4272a4e2866058e901ae506b225c14fcdc1166f5c11d3a940b081deda99",
+      "seconds": 6.166,
+      "source_unchanged": true,
+      "source_blob_after": "4491c842778452caf66c3c620cc6f93c30de88f2"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseJointMaterialJets.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseJointMaterialJets.lean",
+      "exit": 0,
+      "source_blob_before": "3e862337f230b1e7ecc896de26469d9c89d0ad57",
+      "source_sha256": "6528b4633d00321a273f9ebe5b7d55d6a4f2920195da5984604c28a6087eb327",
+      "seconds": 6.683,
+      "source_unchanged": true,
+      "source_blob_after": "3e862337f230b1e7ecc896de26469d9c89d0ad57"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseWindowNormalPrice.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseWindowNormalPrice.lean",
+      "exit": 0,
+      "source_blob_before": "7097a2df4bf10d279e36e22845592456bcc1c6a7",
+      "source_sha256": "75fd5e2c3e996e856b560560a9dcabc32e40126d75b7fece18bd2227d1c9d7f7",
+      "seconds": 6.265,
+      "source_unchanged": true,
+      "source_blob_after": "7097a2df4bf10d279e36e22845592456bcc1c6a7"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseWindowOriginalJets.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseWindowOriginalJets.lean",
+      "exit": 0,
+      "source_blob_before": "2f22c2a4fb2a8207bd276a3f83d1aa854a87e1b9",
+      "source_sha256": "ef91a3aca693f4ad14147772da69b891da996b0c20629546c1545a9a05e7fd24",
+      "seconds": 5.775,
+      "source_unchanged": true,
+      "source_blob_after": "2f22c2a4fb2a8207bd276a3f83d1aa854a87e1b9"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseWindowChartBudget.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseWindowChartBudget.lean",
+      "exit": 0,
+      "source_blob_before": "d5a8aa1d55711afb073bcf42bcf6a773ff7fe4b3",
+      "source_sha256": "decfce08ade0b30a2a0d407b4ae4aae55d7f8ace5c2011abf09ef9e3904af682",
+      "seconds": 7.525,
+      "source_unchanged": true,
+      "source_blob_after": "d5a8aa1d55711afb073bcf42bcf6a773ff7fe4b3"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseWindowGlobalBudget.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseWindowGlobalBudget.lean",
+      "exit": 0,
+      "source_blob_before": "5c78c3bcac2cc7e73ee2c0051e8f85332514fa8d",
+      "source_sha256": "51bdf2f2282523b00b6d1ad1f254c50e4aefeb68b1dcdd4d4b57cbde3e290214",
+      "seconds": 7.669,
+      "source_unchanged": true,
+      "source_blob_after": "5c78c3bcac2cc7e73ee2c0051e8f85332514fa8d"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseWindowEmbedding.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseWindowEmbedding.lean",
+      "exit": 0,
+      "source_blob_before": "3a8619c567b8c19c62c4354882ebb0deec2703b3",
+      "source_sha256": "116b4fe95cc9993f0e501861040ba0de4b7998cbc0095c0f63f0b7c9790d798f",
+      "seconds": 8.97,
+      "source_unchanged": true,
+      "source_blob_after": "3a8619c567b8c19c62c4354882ebb0deec2703b3"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/UniformityChecks.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/UniformityChecks.lean",
+      "exit": 0,
+      "source_blob_before": "fa203250b06527d58a8c0279f0c0c02319def4c4",
+      "source_sha256": "a56ba2ff2c7fdc02b91f39d977ace48edba30e0405ad5b1fb46aa570f72006c1",
+      "seconds": 4.231,
+      "source_unchanged": true,
+      "source_blob_after": "fa203250b06527d58a8c0279f0c0c02319def4c4"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "build",
+        "--fail-fast"
+      ],
+      "source": null,
+      "exit": 0,
+      "seconds": 1.89
+    }
+  ],
+  "raw_log_sha256": "6691db5826b777dc3d5df2813df2ded3566d5cb7f2e2c9b1ef78ff79350641ff",
+  "all_commands_exit_zero": true
+}

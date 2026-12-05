@@ -154,3 +154,7 @@ arbitrary-manifold endpoint and its explicitly identified producers remain open.
 ## 原度量的共同窗口与实际全局脉冲
 
 [Stability.md](Stability.md) 记录 `7e54e3` 后的 62 条实际证明：原有限法向覆盖的真实搬运、同一独立度量下 signed H1 更新及共同裕量、完整普通圈有限阶形状、非等距图册中的同一全局脉冲、实际 joint profile 全角预算和完整脉冲 Hessian。全部 81 个证明/数据声明由 [StabilityValidation.json](StabilityValidation.json)、[StabilityChecks.lean](StabilityChecks.lean) 及本路径验证脚本核验。固定宽度的全局阈值与所有宽度统一阈值分开陈述；一般非空流形的同一 g′ 初始 producer、完整 pulse H6/H7 和 Theorem 1 仍需证明。
+
+## 同一原图的所有宽度与真实积分小量
+
+[Uniformity.md](Uniformity.md) 记录 `ab0c4dd` 后31条实际证明：真实正交列下支撑可重叠的H1支付、同一原F/g的所有宽度与任意角偏移全局窗口、原始weighted数据生产pulse完整normal Hessian价格、紧参数积分的高阶导数及旧行真正小因子。[UniformityValidation.json](UniformityValidation.json) 与 [UniformityChecks.lean](UniformityChecks.lean) 核验38项公开声明。同F的所有r窗口尚不等于所有H2候选图的共同窗口；原g′初始producer、联合安装和最终Theorem1仍开放。

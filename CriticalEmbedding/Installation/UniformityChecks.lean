@@ -1,0 +1,118 @@
+import CriticalEmbedding.Installation.H1OrthogonalRows
+import CriticalEmbedding.Installation.H1OrthogonalBatch
+import CriticalEmbedding.Installation.CompactIntegralJets
+import CriticalEmbedding.Installation.PulsePrimitiveJets
+import CriticalEmbedding.Installation.PulseMaterialHessian
+import CriticalEmbedding.Installation.PulseMaterialCost
+import CriticalEmbedding.Installation.PulseLocalMaterialCost
+import CriticalEmbedding.Installation.PulseJointMaterialJets
+import CriticalEmbedding.Installation.PulseWindowNormalPrice
+import CriticalEmbedding.Installation.PulseWindowOriginalJets
+import CriticalEmbedding.Installation.PulseWindowChartBudget
+import CriticalEmbedding.Installation.PulseWindowGlobalBudget
+import CriticalEmbedding.Installation.PulseWindowEmbedding
+
+/-! Isolated actual uniformity and pulse leaves. The public endpoint is not imported or modified. -/
+
+
+/- CriticalEmbedding.Installation.H1OrthogonalRows -/
+#check @CriticalEmbedding.Installation.exists_paired_normal_cover
+#print axioms CriticalEmbedding.Installation.exists_paired_normal_cover
+#check @CriticalEmbedding.Installation.orthonormal_primitive_tangents
+#print axioms CriticalEmbedding.Installation.orthonormal_primitive_tangents
+#check @CriticalEmbedding.Installation.batchPrincipalJet_inner
+#print axioms CriticalEmbedding.Installation.batchPrincipalJet_inner
+#check @CriticalEmbedding.Installation.mvfderiv_horizontalH1Batch
+#print axioms CriticalEmbedding.Installation.mvfderiv_horizontalH1Batch
+#check @CriticalEmbedding.Installation.norm_batchSlowJet_le
+#print axioms CriticalEmbedding.Installation.norm_batchSlowJet_le
+#check @CriticalEmbedding.Installation.overlapping_primitive_gram
+#print axioms CriticalEmbedding.Installation.overlapping_primitive_gram
+#check @CriticalEmbedding.Installation.batchPrincipalJet
+#print axioms CriticalEmbedding.Installation.batchPrincipalJet
+#check @CriticalEmbedding.Installation.batchSlowJet
+#print axioms CriticalEmbedding.Installation.batchSlowJet
+#check @CriticalEmbedding.Installation.batchSlowPrice
+#print axioms CriticalEmbedding.Installation.batchSlowPrice
+
+/- CriticalEmbedding.Installation.H1OrthogonalBatch -/
+#check @CriticalEmbedding.Installation.exists_compact_row_prices
+#print axioms CriticalEmbedding.Installation.exists_compact_row_prices
+#check @CriticalEmbedding.Installation.primitiveRemainderBound_scaled
+#print axioms CriticalEmbedding.Installation.primitiveRemainderBound_scaled
+#check @CriticalEmbedding.Installation.overlapping_batch_germ_outside
+#print axioms CriticalEmbedding.Installation.overlapping_batch_germ_outside
+#check @CriticalEmbedding.Installation.exists_overlapping_orthogonal_batch_budget
+#print axioms CriticalEmbedding.Installation.exists_overlapping_orthogonal_batch_budget
+#check @CriticalEmbedding.Installation.batchPrincipalPrice
+#print axioms CriticalEmbedding.Installation.batchPrincipalPrice
+
+/- CriticalEmbedding.Installation.CompactIntegralJets -/
+#check @CriticalEmbedding.Installation.CompactIntegralJets.integral_hasFDerivAt
+#print axioms CriticalEmbedding.Installation.CompactIntegralJets.integral_hasFDerivAt
+#check @CriticalEmbedding.Installation.CompactIntegralJets.integral_material_jet_bound
+#print axioms CriticalEmbedding.Installation.CompactIntegralJets.integral_material_jet_bound
+#check @CriticalEmbedding.Installation.CompactIntegralJets.materialDerivative
+#print axioms CriticalEmbedding.Installation.CompactIntegralJets.materialDerivative
+
+/- CriticalEmbedding.Installation.PulsePrimitiveJets -/
+#check @CriticalEmbedding.Installation.PulsePrimitiveJets.periodicPrimitive_joint_contDiffOn
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveJets.periodicPrimitive_joint_contDiffOn
+#check @CriticalEmbedding.Installation.PulsePrimitiveJets.periodicPrimitive_joint_jet_bound
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveJets.periodicPrimitive_joint_jet_bound
+#check @CriticalEmbedding.Installation.PulsePrimitiveJets.twicePrimitive_joint_jet_bound
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveJets.twicePrimitive_joint_jet_bound
+#check @CriticalEmbedding.Installation.PulsePrimitiveJets.contracted_twicePrimitive_joint_jet_bound
+#print axioms CriticalEmbedding.Installation.PulsePrimitiveJets.contracted_twicePrimitive_joint_jet_bound
+
+/- CriticalEmbedding.Installation.PulseMaterialHessian -/
+#check @CriticalEmbedding.Installation.PulseMaterialHessian.dilated_reading
+#print axioms CriticalEmbedding.Installation.PulseMaterialHessian.dilated_reading
+#check @CriticalEmbedding.Installation.PulseMaterialHessian.native_normal_second
+#print axioms CriticalEmbedding.Installation.PulseMaterialHessian.native_normal_second
+#check @CriticalEmbedding.Installation.PulseMaterialHessian.jointAtRadius
+#print axioms CriticalEmbedding.Installation.PulseMaterialHessian.jointAtRadius
+#check @CriticalEmbedding.Installation.PulseMaterialHessian.slow
+#print axioms CriticalEmbedding.Installation.PulseMaterialHessian.slow
+
+/- CriticalEmbedding.Installation.PulseMaterialCost -/
+#check @CriticalEmbedding.Installation.PulseMaterialCost.slow_le
+#print axioms CriticalEmbedding.Installation.PulseMaterialCost.slow_le
+#check @CriticalEmbedding.Installation.PulseMaterialCost.exists_normal_price
+#print axioms CriticalEmbedding.Installation.PulseMaterialCost.exists_normal_price
+
+/- CriticalEmbedding.Installation.PulseLocalMaterialCost -/
+#check @CriticalEmbedding.Installation.PulseLocalMaterialCost.vertical_slice
+#print axioms CriticalEmbedding.Installation.PulseLocalMaterialCost.vertical_slice
+#check @CriticalEmbedding.Installation.PulseLocalMaterialCost.local_normal_price
+#print axioms CriticalEmbedding.Installation.PulseLocalMaterialCost.local_normal_price
+
+/- CriticalEmbedding.Installation.PulseJointMaterialJets -/
+#check @CriticalEmbedding.Installation.PulseJointMaterialJets.exists_joint_material_budget
+#print axioms CriticalEmbedding.Installation.PulseJointMaterialJets.exists_joint_material_budget
+
+/- CriticalEmbedding.Installation.PulseWindowNormalPrice -/
+#check @CriticalEmbedding.Installation.PulseWindowNormalPrice.exists_window_normal_price
+#print axioms CriticalEmbedding.Installation.PulseWindowNormalPrice.exists_window_normal_price
+
+/- CriticalEmbedding.Installation.PulseWindowOriginalJets -/
+#check @CriticalEmbedding.Installation.PulseWindowOriginalJets.exists_lift_derivative_bound
+#print axioms CriticalEmbedding.Installation.PulseWindowOriginalJets.exists_lift_derivative_bound
+#check @CriticalEmbedding.Installation.PulseWindowOriginalJets.exists_original_physical_C1
+#print axioms CriticalEmbedding.Installation.PulseWindowOriginalJets.exists_original_physical_C1
+
+/- CriticalEmbedding.Installation.PulseWindowChartBudget -/
+#check @CriticalEmbedding.Installation.PulseWindowChartBudget.exists_local_original_class
+#print axioms CriticalEmbedding.Installation.PulseWindowChartBudget.exists_local_original_class
+#check @CriticalEmbedding.Installation.PulseWindowChartBudget.exists_chart_displacement_budget
+#print axioms CriticalEmbedding.Installation.PulseWindowChartBudget.exists_chart_displacement_budget
+
+/- CriticalEmbedding.Installation.PulseWindowGlobalBudget -/
+#check @CriticalEmbedding.Installation.PulseWindowGlobalBudget.acceleration_smooth
+#print axioms CriticalEmbedding.Installation.PulseWindowGlobalBudget.acceleration_smooth
+#check @CriticalEmbedding.Installation.PulseWindowGlobalBudget.exists_global_displacement_budget
+#print axioms CriticalEmbedding.Installation.PulseWindowGlobalBudget.exists_global_displacement_budget
+
+/- CriticalEmbedding.Installation.PulseWindowEmbedding -/
+#check @CriticalEmbedding.Installation.PulseWindowEmbedding.exists_uniform_width_embedding
+#print axioms CriticalEmbedding.Installation.PulseWindowEmbedding.exists_uniform_width_embedding

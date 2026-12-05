@@ -1,0 +1,12 @@
+BEGIN 2026-12-05T00:27:58.404993+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-primitive-jets-consumer.lean"]
+source_sha256 76afb7b4685dc18126a94f76cef24d2299559608f98143bc2564bd188ae4c02c
+source_blob dcce0b760cde69c81e0ddba0498db6c3cd5b8d5e
+'InstallationPrimitiveJetsConsumer.moving_row_small_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveJets.periodicPrimitive_joint_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitiveJets.contracted_twicePrimitive_joint_jet_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+END {"exit": 0, "source_unchanged": true, "seconds": 2.96}

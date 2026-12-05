@@ -1,0 +1,214 @@
+{
+  "utc": "2026-12-05T00:29:19.236919+00:00",
+  "source_base": "ab0c4dd3d0481f25f55060186398f905d644fadd",
+  "receipt": "logs/uniformity-prepublication.json",
+  "raw_log": "logs/uniformity-prepublication.log",
+  "raw_log_sha256": "6691db5826b777dc3d5df2813df2ded3566d5cb7f2e2c9b1ef78ff79350641ff",
+  "actual_commands": 16,
+  "strict_sources": 14,
+  "actual_build_jobs": [
+    3932,
+    2608
+  ],
+  "expected_queries": 38,
+  "observed_queries": 38,
+  "missing": [],
+  "extra": [],
+  "unexpected_axioms": {},
+  "all_queries_standard_only": true,
+  "all_sources_match_frozen_hashes": true,
+  "forbidden_source_markers": [],
+  "main_theorem_proved": false,
+  "queries": {
+    "CriticalEmbedding.Installation.exists_paired_normal_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.orthonormal_primitive_tangents": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.batchPrincipalJet_inner": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.mvfderiv_horizontalH1Batch": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.norm_batchSlowJet_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.overlapping_primitive_gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.batchPrincipalJet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.batchSlowJet": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.batchSlowPrice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.exists_compact_row_prices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.primitiveRemainderBound_scaled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.overlapping_batch_germ_outside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.exists_overlapping_orthogonal_batch_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.batchPrincipalPrice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.CompactIntegralJets.integral_hasFDerivAt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.CompactIntegralJets.integral_material_jet_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.CompactIntegralJets.materialDerivative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulsePrimitiveJets.periodicPrimitive_joint_contDiffOn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulsePrimitiveJets.periodicPrimitive_joint_jet_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulsePrimitiveJets.twicePrimitive_joint_jet_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulsePrimitiveJets.contracted_twicePrimitive_joint_jet_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseMaterialHessian.dilated_reading": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseMaterialHessian.native_normal_second": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseMaterialHessian.jointAtRadius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseMaterialHessian.slow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseMaterialCost.slow_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseMaterialCost.exists_normal_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseLocalMaterialCost.vertical_slice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseLocalMaterialCost.local_normal_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseJointMaterialJets.exists_joint_material_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseWindowNormalPrice.exists_window_normal_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseWindowOriginalJets.exists_lift_derivative_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseWindowOriginalJets.exists_original_physical_C1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseWindowChartBudget.exists_local_original_class": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseWindowChartBudget.exists_chart_displacement_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseWindowGlobalBudget.acceleration_smooth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseWindowGlobalBudget.exists_global_displacement_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.Installation.PulseWindowEmbedding.exists_uniform_width_embedding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
