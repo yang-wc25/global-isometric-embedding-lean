@@ -1,0 +1,162 @@
+{
+  "scope": "SM1\u20134",
+  "base_main": "c07e47bcaa459d743976f448033e281dfbf5d911",
+  "success": {
+    "receipt_sha256": "321979bb73e4a705a2f5b6d492e5b816c993b3c48cc704b77b7ef6c57a59031c",
+    "runner_sha256": "4a1b68a09bfb97248cf536d08d7d4d9bad8db05ff90f66e9e180969132123e77",
+    "snapshot_manifest_sha256": "f009f1616854be0d8e8eeaec5b9dc3d40cc07c43a11ea922e23d80f8b8ff69bc",
+    "processes": {
+      "lake": {
+        "sha256": "ecd488b0acc98b66c4cf000cba403fcf41edf7b2cde0eb85b38a67ce8bc27875",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 32.98
+      },
+      "strict-SmoothingHistoryBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 6.59
+      },
+      "strict-ChartHistoryGerms": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.3
+      },
+      "strict-SmoothedMetricChangeBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 9.42
+      },
+      "strict-SmoothingHistoryChecks": {
+        "sha256": "d4a4fbf02c4f5a93181939dbff8733883a0637d6b3a8502a2eeffa8f308a062c",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 6.12
+      }
+    }
+  },
+  "passed": true,
+  "anonymous_regressions": 2,
+  "sources": {
+    "SmoothingHistoryBudget": {
+      "sha256": "717cb3cfc533ca1699be72e4046c00d3ed847ad9fbf1f92bf05ac7400fc9e073",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartSmoothing_history_weightedJetBound"
+      ],
+      "forbidden": []
+    },
+    "ChartHistoryGerms": {
+      "sha256": "0d4867bdb9a5f4c4f0c45d400bfb83082e810e7c0631a70e1b763a706da8bfbe",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartHistoryError_eventuallyEq",
+        "CriticalEmbedding.NewBatch09.chartHistoryVelocity_weightedJetBound_of_germs"
+      ],
+      "forbidden": []
+    },
+    "SmoothedMetricChangeBudget": {
+      "sha256": "907ebe9d3cd0cb6e72479b9dbf62f5ab00c2bb4c2cb99c365c05620371960ff9",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImage_frame_smoothed_originalResidual_change_jetBudget"
+      ],
+      "forbidden": []
+    },
+    "SmoothingHistoryChecks": {
+      "sha256": "82d117147a2204519c466244e6b3d7ffcb53d76f1b05154d9c234590aef0f73c",
+      "public": [],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.chartSmoothing_history_weightedJetBound",
+    "CriticalEmbedding.NewBatch09.chartHistoryError_eventuallyEq",
+    "CriticalEmbedding.NewBatch09.chartHistoryVelocity_weightedJetBound_of_germs",
+    "CriticalEmbedding.NewBatch09.inImage_frame_smoothed_originalResidual_change_jetBudget"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 33,
+      "name": "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_weighted_mom2",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 34,
+      "name": "CriticalEmbedding.Convergence.Smoothing.displacement_moment_cost_le_uniform",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 35,
+      "name": "CriticalEmbedding.Convergence.widthRatio_moment_le",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 36,
+      "name": "CriticalEmbedding.Correction.Phase1.smoothed_iterate_displacement_difference",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 37,
+      "name": "CriticalEmbedding.NewBatch09.chartSmoothing_history_weightedJetBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 38,
+      "name": "CriticalEmbedding.NewBatch09.chartHistoryError_eventuallyEq",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 39,
+      "name": "CriticalEmbedding.NewBatch09.chartHistoryVelocity_weightedJetBound_of_germs",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 40,
+      "name": "CriticalEmbedding.NewBatch09.inImage_frame_smoothed_originalResidual_change_jetBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 4,
+  "query_count": 8,
+  "reused": [
+    "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_weighted_mom2",
+    "CriticalEmbedding.Convergence.Smoothing.displacement_moment_cost_le_uniform",
+    "CriticalEmbedding.Convergence.widthRatio_moment_le",
+    "CriticalEmbedding.Correction.Phase1.smoothed_iterate_displacement_difference"
+  ],
+  "lake_jobs": 3994,
+  "every_query_reports_all_three": true
+}

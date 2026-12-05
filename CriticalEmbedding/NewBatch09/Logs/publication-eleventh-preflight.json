@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-05T22:10:42.785105+00:00",
+  "parent": "d2dffa225963a374421b59d943dedcbf3e1c08ac",
+  "frozen_original_payload_sha256": "bd73a3849b1e76f341a9fd2f796514a3224ce8015760f36b9c340200806e7612",
+  "original_entries": 37,
+  "original_contents_unchanged": true,
+  "actual_smoothing_project_inputs_unchanged": 105,
+  "controls_unchanged": 3,
+  "sync_record": "CriticalEmbedding/NewBatch09/Logs/main-sync-d2d.json",
+  "claim_count": 448,
+  "new_claim_ids": [
+    7446351147,
+    7446360452
+  ],
+  "cf_sources_and_runtime_excluded": true,
+  "publication_policy": {
+    "branch": "main",
+    "force": false,
+    "expected_sha": "d2dffa225963a374421b59d943dedcbf3e1c08ac"
+  }
+}

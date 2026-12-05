@@ -299,7 +299,7 @@ two anonymous checks. The first term-application layout failure retains
 all four frozen sources, runner and raw output; only that proof-body
 application changed. Independent and root validators matched both runs.
 
-## SM1–4: preimplementation actual smoothing-to-history bridge
+## SM1–4: verified actual smoothing-to-history bridge
 
 `SMOOTHING_HISTORY_PLAN.md` (7445956535) freezes four full public heads while
 all four production paths are absent. Fresh claim registration precedes writing the
@@ -321,5 +321,30 @@ germs; the tensor forcing W is separate data. The explicit history price
 is `uniformMomentCost m L CP CT 0 BW * u^2 * h^(epsilon*(m+2))` for J≤m and
 delta/u≤h^epsilon. True geometry/source tables, physical chart compatibility
 and all global Q04/embedding obligations remain explicit upstream inputs.
-Only this preimplementation graph and phase-one record enter the tenth
-verified package; SM source and runtime evidence are not included.
+The tenth package contained only its preimplementation graph and phase-one
+record. The eleventh contains the four verified sources and all failed and
+successful runtime evidence: second Lake3994/32.98s and four fresh strict
+processes passed; four full types and eight exact standard-only axiom
+queries were checked. All 105 project imports and three controls were
+frozen before/after every command. Independent and root validators passed.
+The first parser failure and unchanged proof heads are explicitly archived.
+
+## CF1–5: preimplementation common cutoff and canonical-field invariance
+
+`CUTOFF_HISTORY_PLAN.md` (7446351147) fixes four complete theorem heads while all five
+production paths are absent. Fresh Issue registration precedes production.
+The unchanged actual chart-smoothing and cutoff operators are reused.
+
+| Node | File / owner | Exact small edge |
+|---|---|---|
+| CF1 | `Normal/ClosedObservationCutoff.lean` / reuse_bridge | Mathlib's zero/one neighborhoods choose one smooth cutoff and open plateau from fixed closed Q inside the actual chart target. Q need not be compact. |
+| CF2 | `Normal/CutoffHistoryEndpoints.lean` / proof | The same actual cutoff extends current, comparison and discrepancy; original smoothness and linear identity give three global smooth functions and both true plateau germs. |
+| CF3 | `Normal/CutoffSmoothingHistory.lean` / root | Original canonical smoothing regularity, CF2 and SM1/SM2 produce those literal functions and their supported actual history-velocity table. |
+| CF4 | `Normal/ComparisonGermInvariance.lean` / proof | Same columns/forcing and comparison germs on ordinary support preserve the actual canonical coefficient and normal displacement as global functions. |
+| CF5 | `Normal/CutoffHistoryChecks.lean` / audit | Four full types, native closures, reused producers and independent plateau/zero-forcing checks. |
+
+The cutoff is chosen for fixed a and Q before other compatible data. A
+global cutoff does not preserve immersion or true shape rows on its
+transition region. Existing material geometric hypotheses must be used on
+the actual open plateau intersection. These nodes do not supply common
+geometric floors, Q04 estimates or global manifold gluing.

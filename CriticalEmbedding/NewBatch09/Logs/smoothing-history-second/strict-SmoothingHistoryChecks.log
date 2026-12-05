@@ -1,0 +1,158 @@
+@chartSmoothing_history_weightedJetBound : ∀ {M : Type u_1} {V : Type u_2} {ι : Type u_3} [inst : TopologicalSpace M]
+  [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V] [CompleteSpace V] (d m J : ℕ),
+  J ≤ m →
+    ∀ [inst_4 : ChartedSpace (E d) M] (π : SmoothPartitionOfUnity ι (modelWithCornersSelf ℝ (E d)) M)
+      (e : ι → OpenPartialHomeomorph M (E d)),
+      (∀ (i : ι), e i ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E d)) (↑⊤) M) →
+        (π.IsSubordinate fun i => (e i).source) →
+          ∀ (θ : ι → E d → ℝ),
+            (∀ (i : ι), ContDiff ℝ (↑⊤) (θ i)) →
+              (∀ (i : ι), HasCompactSupport (θ i)) →
+                (∀ (i : ι), tsupport (θ i) ⊆ (e i).target) →
+                  ∀ (Wold : M → V),
+                    ContMDiff (modelWithCornersSelf ℝ (E d)) (modelWithCornersSelf ℝ V) (↑⊤) Wold →
+                      ∀ a ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E d)) (↑⊤) M,
+                        ∀ {Q : Set (E d)},
+                          Q ⊆ a.target →
+                            ∀ (δ : { r // 0 < r }) {b u h ε : ℝ},
+                              0 < b →
+                                b ≤ 1 →
+                                  0 < u →
+                                    0 < h →
+                                      b = u * h ^ ε →
+                                        ↑δ / u ≤ h ^ ε →
+                                          ∀ (L : ℕ) {P D B : ℝ},
+                                            0 ≤ P →
+                                              0 ≤ D →
+                                                0 ≤ B →
+                                                  (∀ z ∈ Q, (π.fintsupport (↑a.symm z)).card ≤ L) →
+                                                    (∀ z ∈ Q,
+                                                        ∀ i ∈ π.fintsupport (↑a.symm z),
+                                                          ∀ k ≤ J + 1, ‖iteratedFDeriv ℝ k (⇑(π i) ∘ ↑a.symm) z‖ ≤ P) →
+                                                      (∀ z ∈ Q,
+                                                          ∀ i ∈ π.fintsupport (↑a.symm z),
+                                                            ∀ (k : ℕ),
+                                                              1 ≤ k →
+                                                                k ≤ J + 1 → ‖iteratedFDeriv ℝ k (⋯ ∘ ⋯) z‖ ≤ D ^ k) →
+                                                        (∀ z ∈ Q,
+                                                            ∀ i ∈ π.fintsupport (↑a.symm z),
+                                                              Metric.ball (↑(e i) (↑a.symm z)) (2 * b) ⊆ (e i).target) →
+                                                          (∀ z ∈ Q,
+                                                              ∀ i ∈ π.fintsupport (↑a.symm z),
+                                                                Set.EqOn (θ i) (fun x => 1)
+                                                                  (Metric.ball (↑(e i) (↑a.symm z)) (2 * b))) →
+                                                            (∀ z ∈ Q,
+                                                                ∀ i ∈ π.fintsupport (↑a.symm z),
+                                                                  ∀ w ∈ Metric.ball ⋯ (2 * b), u ^ m * ⋯ ≤ B) →
+                                                              have S :=
+                                                                Convergence.Smoothing.chartSmoothing
+                                                                  MeasureTheory.volume
+                                                                  (GlobalEmbedding.Offline.scaledMomentKernel b
+                                                                    (Convergence.Smoothing.smoothingKernel d m))
+                                                                  π e θ Wold;
+                                                              Installation.WeightedJetBound J δ Q
+                                                                (fderiv ℝ fun z => Wold (↑a.symm z) - S (↑a.symm z))
+                                                                (Convergence.Smoothing.uniformMomentCost m L P D 0 B *
+                                                                    u ^ 2 *
+                                                                  h ^ (ε * ↑(m + 2)))
+@chartHistoryError_eventuallyEq : ∀ {n p : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  (a : OpenPartialHomeomorph M (E n)) (Fstar Wman SW : M → E p) (F Fbar Werr : E n → E p) (μ : ℝ),
+  μ ≠ 0 →
+    F - Fbar = μ • Werr →
+      ∀ {Q : Set (E n)},
+        (∀ x ∈ Q, F =ᶠ[nhds x] (Fstar + μ • Wman) ∘ ↑a.symm) →
+          (∀ x ∈ Q, Fbar =ᶠ[nhds x] (Fstar + μ • SW) ∘ ↑a.symm) → ∀ x ∈ Q, Werr =ᶠ[nhds x] (Wman - SW) ∘ ↑a.symm
+@chartHistoryVelocity_weightedJetBound_of_germs : ∀ {n p : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  (a : OpenPartialHomeomorph M (E n)) (Wman SW : M → E p) (Werr : E n → E p) {Q : Set (E n)},
+  (∀ x ∈ Q, Werr =ᶠ[nhds x] (Wman - SW) ∘ ↑a.symm) →
+    ∀ (J : ℕ) (δ : { r // 0 < r }) {H : ℝ},
+      Installation.WeightedJetBound J δ Q (fderiv ℝ ((Wman - SW) ∘ ↑a.symm)) H →
+        Installation.WeightedJetBound J δ Q (fderiv ℝ Werr) H
+@inImage_frame_smoothed_originalResidual_change_jetBudget : ∀ {n q : ℕ}
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (μ : ℝ),
+  μ ≠ 0 →
+    ∀ (F Fbar Werr : E n → E (criticalDim n)),
+      ContDiff ℝ (↑⊤) F →
+        ContDiff ℝ (↑⊤) Fbar →
+          ContDiff ℝ (↑⊤) Werr →
+            F - Fbar = μ • Werr →
+              ∀ (frame : E n → E q →L[ℝ] E (criticalDim n)) (strength : E n → E q →L[ℝ] E q)
+                (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+                IsOpen O →
+                  tsupport W ⊆ O →
+                    ∀ (J : ℕ) (δ : { r // 0 < r }) (a T KE KA : ℝ) (R : Fin q → ℝ),
+                      0 < a →
+                        ContDiffOn ℝ (↑⊤) frame O →
+                          ContDiffOn ℝ (↑⊤) strength O →
+                            ContDiffOn ℝ (↑⊤) W O →
+                              (∀ (i : Fin q),
+                                  ContDiffOn ℝ (↑⊤)
+                                    (normalizedNormalShapeRow μ Fbar fun x =>
+                                      (frame x) ((strength x) (EuclideanSpace.single i 1)))
+                                    O) →
+                                (∀ (i : Fin q),
+                                    ∀ x ∈ O,
+                                      (frame x) ((strength x) (EuclideanSpace.single i 1)) ∈
+                                        (↑(fderiv ℝ Fbar x)).rangeᗮ) →
+                                  (∀ x ∈ O,
+                                      ∀ (v : E q),
+                                        a * ‖v‖ ≤
+                                          ‖(normalRowSynthesis μ Fbar
+                                                (fun i y => (frame y) ((strength y) (EuclideanSpace.single i 1))) x)
+                                              v‖) →
+                                    (∀ x ∈ O,
+                                        (bilinearEntries n) (W x) ∈
+                                          (↑(normalRowEntryMap μ Fbar
+                                                (fun i y => (frame y) ((strength y) (EuclideanSpace.single i 1)))
+                                                x)).range) →
+                                      (∀ (i : Fin q),
+                                          Installation.WeightedJetBound (J + 1) δ O
+                                            (normalizedNormalShapeRow μ Fbar fun x =>
+                                              (frame x) ((strength x) (EuclideanSpace.single i 1)))
+                                            (R i)) →
+                                        Installation.WeightedJetBound (J + 1) δ O W T →
+                                          Installation.WeightedJetBound (J + 1) δ O frame KE →
+                                            Installation.WeightedJetBound (J + 1) δ O strength KA →
+                                              ∀ {M : Type u_1} {ι : Type u_2} [inst : TopologicalSpace M]
+                                                [inst_1 : ChartedSpace (E n) M] (m : ℕ),
+                                                J ≤ m →
+                                                  ∀ (part : SmoothPartitionOfUnity ι (modelWithCornersSelf ℝ (E n)) M)
+                                                    (atlas : ι → OpenPartialHomeomorph M (E n)),
+                                                    (∀ (i : ι),
+                                                        atlas i ∈
+                                                          IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤)
+                                                            M) →
+                                                      (part.IsSubordinate fun i => (atlas i).source) →
+                                                        ∀ (θ : ι → E n → ℝ),
+                                                          (∀ (i : ι), ContDiff ℝ (↑⊤) (θ i)) →
+                                                            (∀ (i : ι), HasCompactSupport (θ i)) →
+                                                              (∀ (i : ι), tsupport (θ i) ⊆ (atlas i).target) →
+                                                                ∀ (Fstar Wold : M → E (criticalDim n)),
+                                                                  ContMDiff (modelWithCornersSelf ℝ (E n))
+                                                                      (modelWithCornersSelf ℝ (E (criticalDim n))) (↑⊤)
+                                                                      Wold →
+                                                                    ∀ aobs ∈ IsManifold.maximalAtlas ⋯ (↑⊤) M,
+                                                                      ⋯ ⊆ ⋯ → ∀ {b u h ε : ℝ}, ⋯
+'CriticalEmbedding.Convergence.Smoothing.chartSmoothing_weighted_mom2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.displacement_moment_cost_le_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.widthRatio_moment_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Correction.Phase1.smoothed_iterate_displacement_difference' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartSmoothing_history_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartHistoryError_eventuallyEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartHistoryVelocity_weightedJetBound_of_germs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImage_frame_smoothed_originalResidual_change_jetBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

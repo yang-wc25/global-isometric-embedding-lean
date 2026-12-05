@@ -461,21 +461,51 @@ Across ten packages there are 74 Lean sources, 201 distinct public
 definitions/theorems and 243 archived axiom-query occurrences, including
 42 queries of reused declarations. These are package verification counts.
 
-## Registered actual smoothing-to-history producer
+## Verified history budget from the same actual chart smoothing
 
-`SMOOTHING_HISTORY_PLAN.md` (7445956535) freezes four complete public heads
-and four paths before production. It directly reuses the original actual
-chart smoothing, moment estimate, finite-order cost and width inequality.
-On the forcing support inside a true observing chart, it proposes the
-history price `uniformMomentCost m L CP CT 0 BW * u^2 * h^(epsilon*(m+2))`.
-The current and comparison maps use the same reference, signed mu and
-literal smoothing. Their real neighborhood identifications transport that
-price to the same native history field consumed by the metric update.
-The partition may be locally finite; no finite compactly supported family
-is asserted to cover all Euclidean space. Geometry/source tables, actual
-chart compatibility and global assembly remain separate obligations.
-SM sources, audit and runtime evidence are excluded from the tenth verified
-package; only its preimplementation graph and phase-one record are included.
+The eleventh verified package contains SM1–4, registered in 7445956535
+before its four production paths were created. The original chart smoothing,
+moment estimate, finite-order cost and width inequality now produce
+the history price
+`uniformMomentCost m L CP CT 0 BW * u^2 * h^(epsilon*(m+2))`.
+The derivative observations are only over Q inside an actual observing chart,
+with J≤m and delta/u≤h^epsilon. The same reference, nonzero signed mu and
+literal smoothing appear in the two real endpoint germs. The velocity table
+therefore belongs to the same native history field consumed by the full
+uncompensated metric update. No separately supplied numerical history table
+is required by the final producer.
+
+The second actual batch passed Lake (3994 jobs in 32.98 seconds) and four
+fresh strict source processes in 6.59, 3.30, 9.42 and 6.12 seconds. Four complete
+public types and eight exact axiom reports, including four reused exports,
+were matched to raw output; each report contains only the three standard
+Lean axioms. The runner froze 105 actual project imports and three controls
+before and after every command. The independent validator and root repeat
+both passed. The first real parser failure, all four original sources and
+the original runner/log remain archived. Only the final consumer's binder
+identifiers changed from pi/hpi to part/hpart; its mathematical signature
+is alpha-identical, while named-argument callers must use the new names.
+See `SMOOTHING_HISTORY_AUDIT.md` and
+`Verification/SMOOTHING_HISTORY_BUILD_REPORT.md`.
+
+Across eleven packages there are 78 Lean sources, 205 distinct public
+definitions/theorems and 251 archived axiom-query occurrences, including
+46 queries of reused declarations. These are package verification counts.
+
+## Registered common-cutoff construction
+
+`CUTOFF_HISTORY_PLAN.md` (7446351147) freezes four complete heads and five
+production paths before implementation. Mathlib's smooth zero/one
+neighborhood theorem chooses one cutoff from fixed a and closed Q inside
+its target. The same cutoff will construct current/comparison/history
+representatives with true endpoint germs and the actual smoothing price.
+A separate ordinary-forcing-support germ identity preserves the literal
+canonical coefficient and normal field with the same columns and forcing.
+The cutoff need not have compact support, and Q may be empty or unbounded.
+It does not preserve immersion on its transition region; genuine geometric
+data must be used on the original open set intersected with the plateau.
+Only the plan and registration evidence enter the eleventh verified package.
+CF sources and runtime evidence are excluded.
 
 Actual geometric image membership, common positive reserves and frame/shape
 tables remain upstream inputs. Global localization and means, Q04 joint

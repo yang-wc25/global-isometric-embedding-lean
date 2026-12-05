@@ -1,0 +1,27 @@
+{
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/SmoothingHistoryBudget.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/sources/SmoothingHistoryBudget.lean.txt",
+      "sha256": "717cb3cfc533ca1699be72e4046c00d3ed847ad9fbf1f92bf05ac7400fc9e073"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/ChartHistoryGerms.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/sources/ChartHistoryGerms.lean.txt",
+      "sha256": "0d4867bdb9a5f4c4f0c45d400bfb83082e810e7c0631a70e1b763a706da8bfbe"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/SmoothedMetricChangeBudget.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/sources/SmoothedMetricChangeBudget.lean.txt",
+      "sha256": "907ebe9d3cd0cb6e72479b9dbf62f5ab00c2bb4c2cb99c365c05620371960ff9"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/SmoothingHistoryChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-second/sources/SmoothingHistoryChecks.lean.txt",
+      "sha256": "82d117147a2204519c466244e6b3d7ffcb53d76f1b05154d9c234590aef0f73c"
+    }
+  ],
+  "runner_sha256": "4a1b68a09bfb97248cf536d08d7d4d9bad8db05ff90f66e9e180969132123e77",
+  "project_input_count": 105,
+  "all_project_and_control_inputs_unchanged": true
+}

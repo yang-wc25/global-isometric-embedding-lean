@@ -1,0 +1,28 @@
+{
+  "main": "8a4c0b1a1d7ecdc28aa4786ee68487f88543194b",
+  "issue_comment": 7446351147,
+  "claim_count": 446,
+  "new_claim_ids": [
+    7446186305,
+    7446197027,
+    7446221202,
+    7446226701,
+    7446235738,
+    7446267617,
+    7446269960,
+    7446314325,
+    7446315803
+  ],
+  "phase1": "cutoff-history-phase1.json",
+  "plan_sha256": "1847b9c8025553587b15bb2fec13ab3f49e570bf143b29de6d76ef8f8400c619",
+  "all_five_production_paths_absent_at_phase1": true,
+  "registration_precedes_production": true,
+  "source_paths": [
+    "ClosedObservationCutoff",
+    "CutoffHistoryEndpoints",
+    "CutoffSmoothingHistory",
+    "ComparisonGermInvariance",
+    "CutoffHistoryChecks"
+  ],
+  "registered_at": "2026-12-05T22:07:45.056338+00:00"
+}

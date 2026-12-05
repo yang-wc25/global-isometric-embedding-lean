@@ -1,0 +1,26 @@
+{
+  "written_utc": "2026-12-05T22:01:39.762898+00:00",
+  "plan_path": "CriticalEmbedding/NewBatch09/CUTOFF_HISTORY_PLAN.md",
+  "plan_sha256": "1847b9c8025553587b15bb2fec13ab3f49e570bf143b29de6d76ef8f8400c619",
+  "production_paths_absent": [
+    "CriticalEmbedding/NewBatch09/Normal/ClosedObservationCutoff.lean",
+    "CriticalEmbedding/NewBatch09/Normal/CutoffHistoryEndpoints.lean",
+    "CriticalEmbedding/NewBatch09/Normal/CutoffSmoothingHistory.lean",
+    "CriticalEmbedding/NewBatch09/Normal/ComparisonGermInvariance.lean",
+    "CriticalEmbedding/NewBatch09/Normal/CutoffHistoryChecks.lean"
+  ],
+  "public_theorems": 4,
+  "public_definitions": 0,
+  "direct_agents": [
+    "reuse_bridge",
+    "proof",
+    "audit"
+  ],
+  "production_authorized_after_issue_registration": true,
+  "reviewed_head_sha256": {
+    "cf1-head.txt": "f4a99eff79d1ea4bb317a7e0258e62bb5e1207b7b2f9bcf02d3d7b493fbcdc55",
+    "cf2-head.txt": "e9916cfcca352e2977ccc380441507c798dd718962457a573c73dce753a58444",
+    "cf3-head.txt": "c9f5e19d0c99029ee5081bd4c8fef01d01407b9a55995c379db78d68de0dd1e1",
+    "cf4-head.txt": "cf99e3d677fa451777fcf9274b09609e82663c599cfccd0414874acac1cfa970"
+  }
+}

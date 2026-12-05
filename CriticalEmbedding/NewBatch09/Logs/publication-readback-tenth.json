@@ -1,0 +1,285 @@
+{
+  "commit": "326829d73ea80eb19e0baf931c9a082f7bb817b5",
+  "parent": "5f3ad6f8a66ccf00af2ca094022773e965c37192",
+  "expected_sha": "5f3ad6f8a66ccf00af2ca094022773e965c37192",
+  "force": false,
+  "tree": "6bb4c73734e72e9a137d3e00b75040167c0fdd20",
+  "update_success": true,
+  "entry_count": 42,
+  "full_utf8_and_blob_readback": true,
+  "rows": [
+    {
+      "path": "CriticalEmbedding/NewBatch09/DEPENDENCY_GRAPH.md",
+      "git_blob": "61e749d7c6bb5453d17b7cf1a7a05fb268995b5e",
+      "full_utf8_match": true,
+      "characters": 27854
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/HISTORY_CROSS_AUDIT.md",
+      "git_blob": "c72fb86067e2282300d1a3be462a246955eaa4a6",
+      "full_utf8_match": true,
+      "characters": 6568
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-audit.json",
+      "git_blob": "834125596d63fbaa1256641f0c717a8cc870f55a",
+      "full_utf8_match": true,
+      "characters": 2828
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-first/lake.log",
+      "git_blob": "e659f0cdcb646b7d0bfceceee5abb99545d483f0",
+      "full_utf8_match": true,
+      "characters": 113113
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-first/receipts.json",
+      "git_blob": "f0798be220ea420841f55201e8c5f7f9bec53e11",
+      "full_utf8_match": true,
+      "characters": 1506
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-first/runner.py",
+      "git_blob": "a9e81d06231fd5769b09a118b4c7081aaa3e4285",
+      "full_utf8_match": true,
+      "characters": 5355
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-first/source-snapshots.json",
+      "git_blob": "07effe16b5356c9eb65ac6ccaba47c9969e518e3",
+      "full_utf8_match": true,
+      "characters": 1285
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-first/sources/FrameMetricChangeBudget.lean.txt",
+      "git_blob": "5d549f3de1e3593868752830815bd422547511d0",
+      "full_utf8_match": true,
+      "characters": 5442
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-first/sources/HistoryCrossChecks.lean.txt",
+      "git_blob": "acde92af9189e5d1abc03a22d20258037eba70ad",
+      "full_utf8_match": true,
+      "characters": 1940
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-first/sources/OriginalMetricChangeBudget.lean.txt",
+      "git_blob": "c720809843e806a94317227480c7d06acc210b8e",
+      "full_utf8_match": true,
+      "characters": 4508
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-first/sources/SupportedHistoryCross.lean.txt",
+      "git_blob": "e58ab36852771bf288a80af1b605728aebec4a00",
+      "full_utf8_match": true,
+      "characters": 2907
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/lake.log",
+      "git_blob": "2766dbbb3349651295c891396716c70ee974f45f",
+      "full_utf8_match": true,
+      "characters": 115413
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/receipts.json",
+      "git_blob": "cfc04c88161e08ad6a03817ecca63e5584b213a5",
+      "full_utf8_match": true,
+      "characters": 5583
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/runner.py",
+      "git_blob": "a9e81d06231fd5769b09a118b4c7081aaa3e4285",
+      "full_utf8_match": true,
+      "characters": 5355
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/source-snapshots.json",
+      "git_blob": "015a446007c209f3e4a616af4d1fe74eb68778fa",
+      "full_utf8_match": true,
+      "characters": 1289
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/sources/FrameMetricChangeBudget.lean.txt",
+      "git_blob": "5d549f3de1e3593868752830815bd422547511d0",
+      "full_utf8_match": true,
+      "characters": 5442
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/sources/HistoryCrossChecks.lean.txt",
+      "git_blob": "acde92af9189e5d1abc03a22d20258037eba70ad",
+      "full_utf8_match": true,
+      "characters": 1940
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/sources/OriginalMetricChangeBudget.lean.txt",
+      "git_blob": "da935732f3f3efd05e7639296b21d40fcbcf9614",
+      "full_utf8_match": true,
+      "characters": 4534
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/sources/SupportedHistoryCross.lean.txt",
+      "git_blob": "e58ab36852771bf288a80af1b605728aebec4a00",
+      "full_utf8_match": true,
+      "characters": 2907
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/strict-FrameMetricChangeBudget.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/strict-HistoryCrossChecks.log",
+      "git_blob": "32d3e2a1554121a8f4fff53d0489fd3fb6d187e0",
+      "full_utf8_match": true,
+      "characters": 7281
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/strict-OriginalMetricChangeBudget.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-second/strict-SupportedHistoryCross.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "full_utf8_match": true,
+      "characters": 0
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/history-cross-source-scan.json",
+      "git_blob": "7f5b27e9bf6347a790bbb7e2841fddfab3593b3b",
+      "full_utf8_match": true,
+      "characters": 4247
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-c07.json",
+      "git_blob": "437af65d66be4fc9f23431e313f4d37695c31c9c",
+      "full_utf8_match": true,
+      "characters": 28252
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-readback-ninth.json",
+      "git_blob": "160dee08e40e41ff89d2b3c751e96e88ffabb9e3",
+      "full_utf8_match": true,
+      "characters": 14030
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/smoothing-history-phase1.json",
+      "git_blob": "f885feb5f685a4334cbb8a6a053f013ad2d728c2",
+      "full_utf8_match": true,
+      "characters": 987
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/FrameMetricChangeBudget.lean",
+      "git_blob": "5d549f3de1e3593868752830815bd422547511d0",
+      "full_utf8_match": true,
+      "characters": 5442
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/HistoryCrossChecks.lean",
+      "git_blob": "acde92af9189e5d1abc03a22d20258037eba70ad",
+      "full_utf8_match": true,
+      "characters": 1940
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/OriginalMetricChangeBudget.lean",
+      "git_blob": "da935732f3f3efd05e7639296b21d40fcbcf9614",
+      "full_utf8_match": true,
+      "characters": 4534
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Normal/SupportedHistoryCross.lean",
+      "git_blob": "e58ab36852771bf288a80af1b605728aebec4a00",
+      "full_utf8_match": true,
+      "characters": 2907
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/README.md",
+      "git_blob": "987141fcc893ac60fa6262a396050563ce16ba14",
+      "full_utf8_match": true,
+      "characters": 30173
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/SMOOTHING_HISTORY_PLAN.md",
+      "git_blob": "4d08d57af0b850c2f6f18ef6a6c0b6777417e3bb",
+      "full_utf8_match": true,
+      "characters": 16738
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/HISTORY_CROSS_BUILD_REPORT.md",
+      "git_blob": "9d72370ccbae2238dccfc94e460d5b67995d9260",
+      "full_utf8_match": true,
+      "characters": 8659
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/validate_history_cross.py",
+      "git_blob": "2898a7a69ae25f371873271609e471e7193c7b25",
+      "full_utf8_match": true,
+      "characters": 2685
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Verification/verify_history_cross.py",
+      "git_blob": "a9e81d06231fd5769b09a118b4c7081aaa3e4285",
+      "full_utf8_match": true,
+      "characters": 5355
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-tenth-audit.json",
+      "git_blob": "31051e232b693700f21c117a48ece1beef4a3574",
+      "full_utf8_match": true,
+      "characters": 13337
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-eee.json",
+      "git_blob": "ac246809128e5ba8a88bccbdf43780c013714997",
+      "full_utf8_match": true,
+      "characters": 73660
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-tenth-preflight.json",
+      "git_blob": "47c97718a687169b1074a2704717fc72e60d4126",
+      "full_utf8_match": true,
+      "characters": 1313
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/main-sync-d27.json",
+      "git_blob": "dcf5626213062261466c5bc47de618460b9872bc",
+      "full_utf8_match": true,
+      "characters": 17770
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-tenth-final-preflight.json",
+      "git_blob": "581f1c88c7802abc8ed660e97da0707736db635e",
+      "full_utf8_match": true,
+      "characters": 675
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch09/Logs/publication-tenth-last-sync.json",
+      "git_blob": "66addb2f818b268da9752eec264dce3a08906c2a",
+      "full_utf8_match": true,
+      "characters": 9015
+    }
+  ],
+  "compare": {
+    "ahead": 1,
+    "behind": 0,
+    "total_commits": 1,
+    "added": 40,
+    "modified": 2,
+    "exact_allowlist": true
+  },
+  "original_payload_sha256": "5d42e32ec716e09cce380ab553f45ca68094f5e2f8aaebc84d7ca697496c4a6f",
+  "original_payload_entries": 36,
+  "independently_reviewed_prepublication_entries": 41,
+  "separately_identified_final_root_sync_entries": 1,
+  "preflight_head_advances_before_any_git_write": 3,
+  "cas_attempts": 1,
+  "cumulative_verified": {
+    "lean_sources": 74,
+    "distinct_public": 201,
+    "axiom_queries": 243,
+    "reused_queries": 42
+  },
+  "theorem1_complete": false
+}

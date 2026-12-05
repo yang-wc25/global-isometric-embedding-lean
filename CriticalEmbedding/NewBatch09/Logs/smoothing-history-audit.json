@@ -1,0 +1,82 @@
+{
+  "scope": "SM1\u20134",
+  "base_main": "c07e47bcaa459d743976f448033e281dfbf5d911",
+  "success": {
+    "receipt_sha256": "321979bb73e4a705a2f5b6d492e5b816c993b3c48cc704b77b7ef6c57a59031c",
+    "runner_sha256": "4a1b68a09bfb97248cf536d08d7d4d9bad8db05ff90f66e9e180969132123e77",
+    "snapshot_manifest_sha256": "f009f1616854be0d8e8eeaec5b9dc3d40cc07c43a11ea922e23d80f8b8ff69bc",
+    "processes": {
+      "lake": {
+        "sha256": "ecd488b0acc98b66c4cf000cba403fcf41edf7b2cde0eb85b38a67ce8bc27875",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 32.98
+      },
+      "strict-SmoothingHistoryBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 6.59
+      },
+      "strict-ChartHistoryGerms": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.3
+      },
+      "strict-SmoothedMetricChangeBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 9.42
+      },
+      "strict-SmoothingHistoryChecks": {
+        "sha256": "d4a4fbf02c4f5a93181939dbff8733883a0637d6b3a8502a2eeffa8f308a062c",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 6.12
+      }
+    }
+  },
+  "passed": true,
+  "failed_attempt": {
+    "receipt_sha256": "4afbbf086a51a24370b9c27715d4fee281577aee1ecc574b568b74cb4e3a6775",
+    "runner_sha256": "4a1b68a09bfb97248cf536d08d7d4d9bad8db05ff90f66e9e180969132123e77",
+    "snapshot_manifest_sha256": "b1c0ba91ba19ece58a6463ee9baadf1432d72f5ebf0a8737f9427142642fb2cb",
+    "processes": {
+      "lake": {
+        "sha256": "b9488388d8788f471cceb6bcda7d6bcc9c1da6ac9338ffc2463e471d0dd13561",
+        "exit_code": 1,
+        "source_unchanged": true,
+        "seconds": 50.71
+      }
+    }
+  },
+  "changed_on_retry": [
+    "SmoothedMetricChangeBudget"
+  ],
+  "source_sha256": {
+    "SmoothingHistoryBudget": "717cb3cfc533ca1699be72e4046c00d3ed847ad9fbf1f92bf05ac7400fc9e073",
+    "ChartHistoryGerms": "0d4867bdb9a5f4c4f0c45d400bfb83082e810e7c0631a70e1b763a706da8bfbe",
+    "SmoothedMetricChangeBudget": "907ebe9d3cd0cb6e72479b9dbf62f5ab00c2bb4c2cb99c365c05620371960ff9",
+    "SmoothingHistoryChecks": "82d117147a2204519c466244e6b3d7ffcb53d76f1b05154d9c234590aef0f73c"
+  },
+  "project_import_files_verified_each_attempt": 105,
+  "control_sha256": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "public_producers": 4,
+  "public_regressions": 0,
+  "anonymous_regressions": 2,
+  "lake_jobs": 3994,
+  "query_count": 8,
+  "every_query_reports_all_three": true,
+  "reused": [
+    "CriticalEmbedding.Convergence.Smoothing.chartSmoothing_weighted_mom2",
+    "CriticalEmbedding.Convergence.Smoothing.displacement_moment_cost_le_uniform",
+    "CriticalEmbedding.Convergence.widthRatio_moment_le",
+    "CriticalEmbedding.Correction.Phase1.smoothed_iterate_displacement_difference"
+  ]
+}
