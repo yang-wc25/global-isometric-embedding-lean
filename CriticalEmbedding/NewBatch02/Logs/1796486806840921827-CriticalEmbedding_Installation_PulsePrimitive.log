@@ -1,0 +1,28 @@
+COMMAND ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-o", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulsePrimitive.olean", "-i", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulsePrimitive.ilean", "CriticalEmbedding/Installation/PulsePrimitive.lean"]
+CWD /workspace/scratch/aa5e29f1112f/repo
+'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.periodicPrimitive_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_hasDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_secondDeriv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_periodic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_average_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulsePrimitive.twicePrimitive_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 0

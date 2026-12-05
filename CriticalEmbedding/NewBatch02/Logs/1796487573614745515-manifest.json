@@ -1,0 +1,134 @@
+[
+  {
+    "module": "CriticalEmbedding.NewBatch02.HyperplaneFrame",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/NewBatch02/HyperplaneFrame.lean",
+    "sha256": "9378e6bd42774eadf51e5ffd7a1722d958e9c7f8080cf4a067155553d3b99136",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/HyperplaneFrame.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/HyperplaneFrame.ilean",
+      "CriticalEmbedding/NewBatch02/HyperplaneFrame.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 8.325187506001384,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796487573614745515-CriticalEmbedding_NewBatch02_HyperplaneFrame.log"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch02.TwoColumnCancellation",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/NewBatch02/TwoColumnCancellation.lean",
+    "sha256": "260afb16e20eb5cd96ba1d78091e9281a6afb0d295d5faac000c697862096caf",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/TwoColumnCancellation.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/TwoColumnCancellation.ilean",
+      "CriticalEmbedding/NewBatch02/TwoColumnCancellation.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 9.575131696998142,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796487573614745515-CriticalEmbedding_NewBatch02_TwoColumnCancellation.log"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch02.TangentCancellation",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/NewBatch02/TangentCancellation.lean",
+    "sha256": "397d5297074b76c4e8848eda4e6d2e5241aa40105db85caa5d59e14be70f0712",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/TangentCancellation.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/TangentCancellation.ilean",
+      "CriticalEmbedding/NewBatch02/TangentCancellation.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 3.8929635290041915,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796487573614745515-CriticalEmbedding_NewBatch02_TangentCancellation.log"
+  },
+  {
+    "module": "GlobalEmbedding.Paper.NormalSpace",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations/GlobalEmbedding/Paper/NormalSpace.lean",
+    "sha256": "99246da53a7014ecb154299b6303634f458a1e9fc2b9e5e030be3b0d5464ab04",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalSpace.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/NormalSpace.ilean",
+      "GlobalEmbedding/Paper/NormalSpace.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations",
+    "exit": 0,
+    "seconds": 3.823865313999704,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796487573614745515-GlobalEmbedding_Paper_NormalSpace.log"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch02.NormalImmersionCancellation",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/NewBatch02/NormalImmersionCancellation.lean",
+    "sha256": "73e0c4fb4f1bc6c37151f0e7c9ccbf21c374d2fc6470a89e2aedd64505960aa5",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/NormalImmersionCancellation.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/NormalImmersionCancellation.ilean",
+      "CriticalEmbedding/NewBatch02/NormalImmersionCancellation.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 6.407447632002004,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796487573614745515-CriticalEmbedding_NewBatch02_NormalImmersionCancellation.log"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch02.Checks.Boundary",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/NewBatch02/Checks/Boundary.lean",
+    "sha256": "c9b887449110bb9d401fefdb42219c9216448243a60f6312f824c9ee76abc8af",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/Checks/Boundary.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/Checks/Boundary.ilean",
+      "CriticalEmbedding/NewBatch02/Checks/Boundary.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 5.4224174990013125,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796487573614745515-CriticalEmbedding_NewBatch02_Checks_Boundary.log"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch02.Checks.Axioms",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/NewBatch02/Checks/Axioms.lean",
+    "sha256": "e1d3d444b057d16d27e1591ab69e06634d98da0ec1e1f33d217f130afb74c104",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/Checks/Axioms.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/Checks/Axioms.ilean",
+      "CriticalEmbedding/NewBatch02/Checks/Axioms.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 2.339099652999721,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796487573614745515-CriticalEmbedding_NewBatch02_Checks_Axioms.log"
+  }
+]

@@ -1,0 +1,13 @@
+COMMAND ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-o", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowReserve.olean", "-i", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseWindowReserve.ilean", "CriticalEmbedding/Installation/PulseWindowReserve.lean"]
+CWD /workspace/scratch/aa5e29f1112f/repo
+'CriticalEmbedding.Installation.PulseWindowReserve.abs_profile_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowReserve.normalized_rotation_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseWindowReserve.exists_uniform_reserves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 0

@@ -1,0 +1,37 @@
+[
+  {
+    "command": [
+      "lake",
+      "build",
+      "CriticalEmbedding.NewBatch02.Checks.Axioms"
+    ],
+    "exit": 0,
+    "seconds": 150.96000180899864,
+    "log": "CriticalEmbedding/NewBatch02/Logs/lake-1796487737122603852-0.log",
+    "log_sha256": "c34db427879c5bab656c96b82ea170554ea97300d67deef176cfa35e5bd465c1"
+  },
+  {
+    "command": [
+      "lake",
+      "build"
+    ],
+    "exit": 0,
+    "seconds": 5.21553439499985,
+    "log": "CriticalEmbedding/NewBatch02/Logs/lake-1796487737122603852-1.log",
+    "log_sha256": "f0c0dc13e8beb61e0a3ce8f370db94ac1f35afc153e40cb7cadc9d55a93df975"
+  },
+  {
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "CriticalEmbedding/NewBatch02/Checks/Axioms.lean"
+    ],
+    "exit": 0,
+    "seconds": 3.414408012999047,
+    "log": "CriticalEmbedding/NewBatch02/Logs/lake-1796487737122603852-2.log",
+    "log_sha256": "124d6dd09287990b681ad38fccd724a5646168ecb90276aa017593b5503e6108"
+  }
+]

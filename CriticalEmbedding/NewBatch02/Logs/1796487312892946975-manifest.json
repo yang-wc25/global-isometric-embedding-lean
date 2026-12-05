@@ -1,0 +1,21 @@
+[
+  {
+    "module": "CriticalEmbedding.Installation.PulseRotation",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Installation/PulseRotation.lean",
+    "sha256": "ba0635417e6856d8a4eab51f954519436e0d53acd0449359583d5a78fc6016fa",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-Dtrace.profiler=true",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseRotation.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseRotation.ilean",
+      "CriticalEmbedding/Installation/PulseRotation.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 44.33189440500428,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796487312892946975-CriticalEmbedding_Installation_PulseRotation.log"
+  }
+]

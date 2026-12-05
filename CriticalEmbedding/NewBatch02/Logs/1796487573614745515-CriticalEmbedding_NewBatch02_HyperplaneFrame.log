@@ -1,0 +1,21 @@
+COMMAND ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-o", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/HyperplaneFrame.olean", "-i", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/HyperplaneFrame.ilean", "CriticalEmbedding/NewBatch02/HyperplaneFrame.lean"]
+CWD /workspace/scratch/aa5e29f1112f/repo
+'CriticalEmbedding.NewBatch02.fixedHyperplaneBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch02.hyperplaneCoordinateIsometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch02.hyperplaneSynthesis_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch02.hyperplaneSynthesis_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch02.hyperplaneSynthesis_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch02.hyperplaneSynthesis_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch02.hyperplaneSynthesis_adjoint_comp_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch02.hyperplaneSynthesis_comp_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch02.contMDiff_hyperplaneSynthesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch02.contMDiff_hyperplaneAnalysis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch02.exists_smooth_hyperplane_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 0

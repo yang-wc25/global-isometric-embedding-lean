@@ -1,0 +1,8 @@
+COMMAND ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-o", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/GlobalEmbedding/Targets/FiniteParameterAvoidance.olean", "-i", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/GlobalEmbedding/Targets/FiniteParameterAvoidance.ilean", "GlobalEmbedding/Targets/FiniteParameterAvoidance.lean"]
+CWD /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations
+'GlobalEmbedding.Paper.finite_parameter_avoidance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.finite_parameter_avoidance_submanifold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 0

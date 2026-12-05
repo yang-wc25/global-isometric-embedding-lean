@@ -1,0 +1,6 @@
+COMMAND ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-o", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.olean", "-i", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/GlobalEmbedding/Paper/PlanarPeriodOneCalculus.ilean", "GlobalEmbedding/Paper/PlanarPeriodOneCalculus.lean"]
+CWD /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/globalEmbedding/src/Foundations
+'GlobalEmbedding.Paper.orbitDeriv_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GlobalEmbedding.Paper.orbitMap_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0

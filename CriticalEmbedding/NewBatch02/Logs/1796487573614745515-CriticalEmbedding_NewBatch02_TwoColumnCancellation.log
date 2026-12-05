@@ -1,0 +1,13 @@
+COMMAND ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-o", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/TwoColumnCancellation.olean", "-i", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/TwoColumnCancellation.ilean", "CriticalEmbedding/NewBatch02/TwoColumnCancellation.lean"]
+CWD /workspace/scratch/aa5e29f1112f/repo
+'CriticalEmbedding.NewBatch02.exists_critical_two_column_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch02.exists_smooth_two_column_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch02.TwoColumnCoordinates.reconstruct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 0

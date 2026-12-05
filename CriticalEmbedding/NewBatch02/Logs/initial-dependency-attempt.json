@@ -1,0 +1,9 @@
+{
+  "command": "python compile_module.py CriticalEmbedding.NewBatch02.SmoothHyperplane CriticalEmbedding.NewBatch02.OmittedDirections",
+  "exec_session": 96538,
+  "exit": 130,
+  "status": "interrupted by B02 lead during the upstream PulseRotation source after prolonged resource contention; not a successful compilation",
+  "completed_dependency_logs": "1796486806840921827-*.log",
+  "new_B02_source_compiled": false,
+  "reason_for_retry": "Use a streamed raw log and Lean profiler to separate source elaboration from shared-host contention; no dependency source modification."
+}
