@@ -1,0 +1,16 @@
+sha256 85428c6dc92e367f40c7fd34346b87060901a1c9be203238b51a298194106f8a command ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-o", "/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/ReferenceFamily/Chart.olean", "CriticalEmbedding/NewBatch01/ReferenceFamily/Chart.lean"] cwd /workspace/scratch/bba1b095a077/repo
+start_utc 2026-12-05T20:08:50.236523+00:00
+CriticalEmbedding/NewBatch01/ReferenceFamily/Chart.lean:63:63: error: Function expected at
+  finrank_prod
+but this term has type
+  finrank ?m.772 (?m.773 × ?m.774) = finrank ?m.772 ?m.773 + finrank ?m.772 ?m.774
+
+Note: Expected a function because this term is being applied to the argument
+  ℝ
+CriticalEmbedding/NewBatch01/ReferenceFamily/Chart.lean:117:4: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds hB haB
+has type `(𝓝 a).1 B` which does not have the necessary form.
+CriticalEmbedding/NewBatch01/ReferenceFamily/Chart.lean:136:30: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds hW hz
+has type `(𝓝 z).1 W` which does not have the necessary form.
+end_utc 2026-12-05T20:08:55.984170+00:00 elapsed_seconds 5.748 exit 1

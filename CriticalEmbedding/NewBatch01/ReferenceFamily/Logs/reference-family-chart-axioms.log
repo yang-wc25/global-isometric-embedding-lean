@@ -1,0 +1,31 @@
+sha256 a24c8498f4f8158224a7eb5c7bdcd294d3a64f3a2f0153c0ead97d1ae620b034 command ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "VerifyReferenceFamilyChart.lean"] cwd /workspace/scratch/bba1b095a077/proof_notes
+start_utc 2026-12-05T20:22:04.664377+00:00
+@CriticalEmbedding.NewBatch01.exists_reference_preserving_submersion_family : ∀ {D : Type u_1} {E : Type u_2}
+  {F : Type u_3} {Z : Type u_4} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] [CompleteSpace D]
+  [inst_3 : NormedAddCommGroup E] [inst_4 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_6 : NormedAddCommGroup F]
+  [inst_7 : NormedSpace ℝ F] [FiniteDimensional ℝ F] [inst_9 : NormedAddCommGroup Z] [inst_10 : NormedSpace ℝ Z]
+  [FiniteDimensional ℝ Z] (R : D × E → F) (σ₀ : Z → E) (Ψ : E → Z) (p₀ : D) (z₀ : Z) {O : Set (D × E)},
+  IsOpen O →
+    (p₀, σ₀ z₀) ∈ O →
+      ContDiffOn ℝ (↑⊤) R O →
+        AnalyticAt ℝ σ₀ z₀ →
+          AnalyticAt ℝ Ψ (σ₀ z₀) →
+            (fun z => R (p₀, σ₀ z)) =ᶠ[nhds z₀] 0 →
+              Ψ ∘ σ₀ =ᶠ[nhds z₀] id →
+                Function.Surjective ⇑(fderiv ℝ (fun x => R (p₀, x)) (σ₀ z₀)) →
+                  Module.finrank ℝ E = Module.finrank ℝ F + Module.finrank ℝ Z →
+                    ∃ U W X ψ,
+                      IsOpen U ∧
+                        p₀ ∈ U ∧
+                          IsOpen W ∧
+                            z₀ ∈ W ∧
+                              IsOpen X ∧
+                                σ₀ z₀ ∈ X ∧
+                                  U ×ˢ X ⊆ O ∧
+                                    ContDiffOn ℝ (↑⊤) ψ (U ×ˢ W) ∧
+                                      (∀ p ∈ U, ∀ z ∈ W, ψ (p, z) ∈ X ∧ R (p, ψ (p, z)) = 0 ∧ Ψ (ψ (p, z)) = z ∧ ⋯) ∧
+                                        (∀ z ∈ W, ψ (p₀, z) = σ₀ z) ∧ AnalyticOnNhd ℝ (fun z => ψ (p₀, z)) W
+'CriticalEmbedding.NewBatch01.exists_reference_preserving_submersion_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+end_utc 2026-12-05T20:22:06.995276+00:00 elapsed_seconds 2.332 exit 0

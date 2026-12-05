@@ -1,0 +1,20 @@
+{
+  "sources": {
+    "Quadratic.lean": "81ad394f455fba48c7b91bfabe93a4097b463df067b9cdeee733f16a201cb60e",
+    "Chart.lean": "4377ef33541b57df041638358b2358fccdb0bfc57fc34ff88aae18fb65b689bb",
+    "ChecksQuadratic.lean": "7b0c22d31babab7532d8fd61f2f84a1a090025a42c1d557764d40569ac67f512"
+  },
+  "object": "/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/ReferenceFamily/Quadratic.olean",
+  "object_sha256": "f68c632f55b13bf00a814259aeb31856641fe0d618fb5f07f6bd48a0ee8bea72",
+  "source_exit": 0,
+  "queries_exit": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "logs": {
+    "reference-family-quadratic-01.log": "e5081a0de0f0e2ca97cf6131991396ff2e054f9a5a5cb6e5cab2943188814736",
+    "reference-family-quadratic-axioms-01.log": "4e3186c4db1844af67f3f1aab79bcad541d97cd4858c790acec8015e08c2e1c0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source": "CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean",
+  "source_sha256": "58d56d8318d77806ccfc9365721ab9f9d74fd1b970bf1df886f0dc2382c7f1f2",
+  "git_blob": "42fd25dbab1d5256eb4ace5631d6d6dde971b628",
+  "producer_source": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean",
+  "producer_log": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/physical-continuation-lake.log",
+  "producer_log_sha256": "3c316b4df8b33e57dfe0ce6205eefadc2f394f2d43e441827af0f882f2846fad",
+  "producer_object": "/workspace/scratch/331958c84fb6/repo/.lake/build/lib/lean/CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.olean",
+  "object_sha256": "296d0b5ef1f2ae8c1506de62d1b55195394b0141d1cf3faa3356f85ac88ad9ae"
+}

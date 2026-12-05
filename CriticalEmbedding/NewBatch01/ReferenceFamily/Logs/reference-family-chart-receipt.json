@@ -1,0 +1,27 @@
+{
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.exists_reference_preserving_submersion_family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "files_sha256": {
+    "CriticalEmbedding/NewBatch01/ReferenceFamily/Logs/ReferenceFamilyChartQueries.lean": "a24c8498f4f8158224a7eb5c7bdcd294d3a64f3a2f0153c0ead97d1ae620b034",
+    "CriticalEmbedding/NewBatch01/ReferenceFamily/Logs/reference-family-chart-axioms.log": "78f85f11e3e8b5c0f80fadfd4cfaaa27ba06ee5d2b2306401f207e0ca558c7e5",
+    "CriticalEmbedding/NewBatch01/ReferenceFamily/Logs/reference-family-chart-strict.log": "788fadfeab954de791174c603e99400f4dbdaaacd7d201f1b7dc7bf7d1390529"
+  },
+  "output_objects": [
+    {
+      "file": "CriticalEmbedding/NewBatch01/ReferenceFamily/Chart.olean",
+      "sha256": "b17d7ae8a04323aa2d09302b1de55b16f7e9852c3930f853873ef13aef7b72ad"
+    }
+  ],
+  "queries_exit": 0,
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch01/ReferenceFamily/Chart.lean": "4377ef33541b57df041638358b2358fccdb0bfc57fc34ff88aae18fb65b689bb",
+    "CriticalEmbedding/SignedPencils/P04/SmoothImplicitPatch.lean": "58d56d8318d77806ccfc9365721ab9f9d74fd1b970bf1df886f0dc2382c7f1f2"
+  },
+  "strict_exit": 0,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

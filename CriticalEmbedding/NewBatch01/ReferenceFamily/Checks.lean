@@ -1,0 +1,10 @@
+import CriticalEmbedding.NewBatch01.ReferenceFamily.All
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @exists_reference_preserving_submersion_family
+#print axioms exists_reference_preserving_submersion_family
+#check @exists_reference_preserving_quadratic_family
+#print axioms exists_reference_preserving_quadratic_family
+
+end CriticalEmbedding.NewBatch01

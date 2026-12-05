@@ -1,0 +1,62 @@
+@exists_reference_preserving_submersion_family : ∀ {D : Type u_1} {E : Type u_2} {F : Type u_3} {Z : Type u_4}
+  [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] [CompleteSpace D] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] [inst_9 : NormedAddCommGroup Z] [inst_10 : NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  (R : D × E → F) (σ₀ : Z → E) (Ψ : E → Z) (p₀ : D) (z₀ : Z) {O : Set (D × E)},
+  IsOpen O →
+    (p₀, σ₀ z₀) ∈ O →
+      ContDiffOn ℝ (↑⊤) R O →
+        AnalyticAt ℝ σ₀ z₀ →
+          AnalyticAt ℝ Ψ (σ₀ z₀) →
+            (fun z => R (p₀, σ₀ z)) =ᶠ[nhds z₀] 0 →
+              Ψ ∘ σ₀ =ᶠ[nhds z₀] id →
+                Function.Surjective ⇑(fderiv ℝ (fun x => R (p₀, x)) (σ₀ z₀)) →
+                  Module.finrank ℝ E = Module.finrank ℝ F + Module.finrank ℝ Z →
+                    ∃ U W X ψ,
+                      IsOpen U ∧
+                        p₀ ∈ U ∧
+                          IsOpen W ∧
+                            z₀ ∈ W ∧
+                              IsOpen X ∧
+                                σ₀ z₀ ∈ X ∧
+                                  U ×ˢ X ⊆ O ∧
+                                    ContDiffOn ℝ (↑⊤) ψ (U ×ˢ W) ∧
+                                      (∀ p ∈ U, ∀ z ∈ W, ψ (p, z) ∈ X ∧ R (p, ψ (p, z)) = 0 ∧ Ψ (ψ (p, z)) = z ∧ ⋯) ∧
+                                        (∀ z ∈ W, ψ (p₀, z) = σ₀ z) ∧ AnalyticOnNhd ℝ (fun z => ψ (p₀, z)) W
+'CriticalEmbedding.NewBatch01.exists_reference_preserving_submersion_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_reference_preserving_quadratic_family : ∀ {D : Type u_1} {E : Type u_2} {F : Type u_3} {Z : Type u_4}
+  [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] [CompleteSpace D] [inst_3 : NormedAddCommGroup E]
+  [inst_4 : NormedSpace ℝ E] [FiniteDimensional ℝ E] [inst_6 : NormedAddCommGroup F] [inst_7 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] [inst_9 : NormedAddCommGroup Z] [inst_10 : NormedSpace ℝ Z] [FiniteDimensional ℝ Z]
+  (R : D × E → F) (σ₀ : Z → E) (Ψ : E → Z) (p₀ : D) (z₀ : Z) {O : Set (D × E)},
+  IsOpen O →
+    (p₀, σ₀ z₀) ∈ O →
+      ContDiffOn ℝ (↑⊤) R O →
+        AnalyticAt ℝ σ₀ z₀ →
+          AnalyticAt ℝ Ψ (σ₀ z₀) →
+            (fun z => R (p₀, σ₀ z)) =ᶠ[nhds z₀] 0 →
+              Ψ ∘ σ₀ =ᶠ[nhds z₀] id →
+                Function.Surjective ⇑(fderiv ℝ (fun x => R (p₀, x)) (σ₀ z₀)) →
+                  Module.finrank ℝ E = Module.finrank ℝ F + Module.finrank ℝ Z →
+                    ∀ {B : Set Z},
+                      IsOpen B →
+                        z₀ ∈ B →
+                          (∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ∀ z ∈ B, ¬(fun y => Q (1, σ₀ y)) =ᶠ[nhds z] 0) →
+                            ∃ U W X ψ,
+                              IsOpen U ∧
+                                p₀ ∈ U ∧
+                                  IsOpen W ∧
+                                    z₀ ∈ W ∧
+                                      W ⊆ B ∧
+                                        IsOpen X ∧
+                                          σ₀ z₀ ∈ X ∧
+                                            U ×ˢ X ⊆ O ∧
+                                              ContDiffOn ℝ (↑⊤) ψ (U ×ˢ W) ∧
+                                                (∀ p ∈ U, ⋯) ∧
+                                                  (∀ z ∈ W, ψ (p₀, z) = σ₀ z) ∧
+                                                    AnalyticOnNhd ℝ (fun z => ψ (p₀, z)) W ∧ ⋯
+'CriticalEmbedding.NewBatch01.exists_reference_preserving_quadratic_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

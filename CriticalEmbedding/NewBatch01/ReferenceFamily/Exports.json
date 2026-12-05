@@ -1,0 +1,44 @@
+{
+  "scope": "ReferenceFamily",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceFamily/Chart.lean",
+      "bytes": 8011,
+      "sha256": "4377ef33541b57df041638358b2358fccdb0bfc57fc34ff88aae18fb65b689bb",
+      "git_blob": "f36af03d618353024a417cd01c036cd3281b4bc6",
+      "declarations": [
+        "exists_reference_preserving_submersion_family"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceFamily/Quadratic.lean",
+      "bytes": 2894,
+      "sha256": "81ad394f455fba48c7b91bfabe93a4097b463df067b9cdeee733f16a201cb60e",
+      "git_blob": "12ffd16e9b7a9bc6f69acbabbe162d3a4dfddae6",
+      "declarations": [
+        "exists_reference_preserving_quadratic_family"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceFamily/All.lean",
+      "bytes": 62,
+      "sha256": "e804541d3dc3bc03529287383584fba3f2f4ee4a7f62475cfcbdbecae51fa03e",
+      "git_blob": "b96497627fb41227d6588be9eff477ea1b4cde7a",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/ReferenceFamily/Checks.lean",
+      "bytes": 357,
+      "sha256": "e6df2bfa3ed5130895ae38e1446605240c2a83fedfdb2438338e809cc78abcd0",
+      "git_blob": "8b01d011a371bd09c97a847d8d58e07dc640025d",
+      "declarations": []
+    }
+  ],
+  "source_count": 2,
+  "declaration_count": 2,
+  "reference_sublevel_excluded": true,
+  "radial_immersion_excluded": true,
+  "main_theorem_proved": false
+}
