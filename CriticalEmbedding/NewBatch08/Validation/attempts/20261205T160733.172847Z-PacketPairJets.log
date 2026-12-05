@@ -1,0 +1,12 @@
+COMMAND: lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketPairJets.olean CriticalEmbedding/NewBatch08/PacketPairJets.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+'CriticalEmbedding.NewBatch08.separated_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.separated_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.separated_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

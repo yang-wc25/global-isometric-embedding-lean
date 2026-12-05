@@ -1,0 +1,80 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketFamilyJets.olean CriticalEmbedding/NewBatch08/PacketFamilyJets.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/PacketFamilyJets.lean:42:38: error: unsolved goals
+V : Type u_2
+inst✝¹ : NormedAddCommGroup V
+inst✝ : InnerProductSpace ℝ V
+ι : Type u_3
+κ : Type u_4
+S : Finset ι
+T : Finset κ
+f : ι → V
+g : κ → V
+⊢ ∑ x ∈ T, ∑ i ∈ S, ⟪f i, g x⟫ = ∑ i ∈ S, ∑ j ∈ T, ⟪f i, g j⟫
+CriticalEmbedding/NewBatch08/PacketFamilyJets.lean:75:37: error: Type mismatch: After simplification, term
+  h
+ has type
+  packetWeight d x (p i) ^ K * packetWeight d (p i) (q i) ^ L *
+      (δ ^ k * ‖iteratedFDerivWithin ℝ k (fun y => ⟪f i y, g i y⟫) s x‖) ≤
+    A i * B i * 2 ^ k
+but is expected to have type
+  ?m.361 * (packetWeight d x (p i) ^ K * packetWeight d (p i) (q i) ^ L) ≤ ?m.362
+CriticalEmbedding/NewBatch08/PacketFamilyJets.lean:108:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?s ×ˢ ?t, ?f x
+in the target expression
+  ∑ ij ∈ S.product T, ⟪f ij.1 y, g ij.2 y⟫ = ⟪∑ i ∈ S, f i y, ∑ j ∈ T, g j y⟫
+
+E : Type u_1
+V : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup V
+inst✝ : InnerProductSpace ℝ V
+ι : Type u_3
+κ : Type u_4
+S : Finset ι
+T : Finset κ
+s : Set E
+x : E
+k : ℕ
+hs : UniqueDiffOn ℝ s
+hx : x ∈ s
+f : ι → E → V
+g : κ → E → V
+hf : ∀ i ∈ S, ContDiffOn ℝ (↑k) (f i) s
+hg : ∀ j ∈ T, ContDiffOn ℝ (↑k) (g j) s
+d δ : ℝ
+hd : 0 < d
+hδ : 0 ≤ δ
+p : ι → E
+q : κ → E
+K L : ℕ
+A : ι → ℝ
+B : κ → ℝ
+ha : ∀ i ∈ S, ∀ r ≤ k, packetWeight d x (p i) ^ (K + L) * (δ ^ r * ‖iteratedFDerivWithin ℝ r (f i) s x‖) ≤ A i
+hb : ∀ j ∈ T, ∀ r ≤ k, packetWeight d x (q j) ^ L * (δ ^ r * ‖iteratedFDerivWithin ℝ r (g j) s x‖) ≤ B j
+h :
+  δ ^ k * ‖iteratedFDerivWithin ℝ k (fun y => ∑ i ∈ S.product T, ⟪f i.1 y, g i.2 y⟫) s x‖ ≤
+    2 ^ k * ∑ i ∈ S.product T, A i.1 * B i.2 / (packetWeight d (p i.1) (q i.2) ^ L * packetWeight d x (p i.1) ^ K)
+y : E
+⊢ ∑ ij ∈ S.product T, ⟪f ij.1 y, g ij.2 y⟫ = ⟪∑ i ∈ S, f i y, ∑ j ∈ T, g j y⟫
+CriticalEmbedding/NewBatch08/PacketFamilyJets.lean:110:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  δ ^ k * ‖iteratedFDerivWithin ℝ k (fun y => ⟪∑ i ∈ S, f i y, ∑ j ∈ T, g j y⟫) s x‖ ≤
+    2 ^ k *
+      Finset.sum.{max u_3 u_4, 0} (S.product T) fun i =>
+        A i.1 * B i.2 / (packetWeight d (p i.1) (q i.2) ^ L * packetWeight d x (p i.1) ^ K)
+but is expected to have type
+  δ ^ k * ‖iteratedFDerivWithin ℝ k (fun y => ⟪∑ i ∈ S, f i y, ∑ j ∈ T, g j y⟫) s x‖ ≤
+    2 ^ k *
+      Finset.sum.{u_3, 0} S fun i => ∑ j ∈ T, A i * B j / (packetWeight d (p i) (q j) ^ L * packetWeight d x (p i) ^ K)
+CriticalEmbedding/NewBatch08/PacketFamilyJets.lean:120:4: error: `ContinuousLinearMap.sum_apply` has been deprecated: Use `sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `sum_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵m̵_̵a̵p̵p̵l̵y̵s̲u̲m̲_̲a̲p̲p̲l̲y̲
+
+PROCESS_EXIT=1

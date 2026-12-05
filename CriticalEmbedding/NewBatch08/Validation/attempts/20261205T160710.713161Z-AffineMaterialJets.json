@@ -1,0 +1,29 @@
+{
+  "utc": "20261205T160710.713161Z",
+  "cwd": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/Correction/Phase1/AffineMaterialJets.olean",
+    "CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean"
+  ],
+  "source_sha256_before": {
+    "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean": "11b2741b9b688cead5d95d4a782d948425855b0da7a01b1ae81f05703f6aba8b",
+    "CriticalEmbedding/NewBatch08/PacketPairJets.lean": "a37f382b335eaaa5eef0985786bb6f5e43a9c2b0c5fde50b6e6087f0a6b6a436",
+    "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+    "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean": "90e64f4c522e904fd12928d7fd9749eae93719baa9e0471cdd2c11add7f8d684"
+  },
+  "exit_code": 0,
+  "seconds": 8.631,
+  "source_sha256_after": {
+    "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean": "11b2741b9b688cead5d95d4a782d948425855b0da7a01b1ae81f05703f6aba8b",
+    "CriticalEmbedding/NewBatch08/PacketPairJets.lean": "a37f382b335eaaa5eef0985786bb6f5e43a9c2b0c5fde50b6e6087f0a6b6a436",
+    "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+    "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean": "90e64f4c522e904fd12928d7fd9749eae93719baa9e0471cdd2c11add7f8d684"
+  },
+  "log_sha256": "c2cd8b79b985ad44d79e317cf9567082887e1a698eef56fcd7057ff6e2fa529b"
+}

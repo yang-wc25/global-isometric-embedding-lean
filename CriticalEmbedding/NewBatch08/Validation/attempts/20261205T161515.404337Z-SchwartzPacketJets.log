@@ -1,0 +1,22 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/SchwartzPacketJets.olean CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+'CriticalEmbedding.NewBatch08.centeredPosition_velocity_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.separated_schwartz_metric_pair_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.separated_schwartz_metric_cross_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.centeredProfile_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.centeredProfile_weighted_jet_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.centeredProfile_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.separated_schwartz_inner_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

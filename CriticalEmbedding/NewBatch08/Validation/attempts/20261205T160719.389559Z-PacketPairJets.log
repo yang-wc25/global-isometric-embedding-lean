@@ -1,0 +1,18 @@
+COMMAND: lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketPairJets.olean CriticalEmbedding/NewBatch08/PacketPairJets.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/PacketPairJets.lean:28:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.NewBatch08.PacketPairJets.0.CriticalEmbedding.NewBatch08.reserve_product`:
+  [NormedSpace ℝ E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'CriticalEmbedding.NewBatch08.separated_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.separated_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.separated_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

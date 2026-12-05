@@ -1,0 +1,68 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/NativePacketFamily.olean CriticalEmbedding/NewBatch08/NativePacketFamily.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/NativePacketFamily.lean:57:4: error: Type mismatch
+  ContDiffOn.inner ℝ (ContDiffOn.clm_apply hDF contDiffOn_const) (ContDiffOn.clm_apply hDG contDiffOn_const) x hx
+has type
+  ContDiffWithinAt ℝ (↑k) (fun x => ⟪(fderivWithin ℝ (F ij.1) s x) ?m.541, (fderivWithin ℝ (G ij.2) s x) ?m.579⟫) s x
+but is expected to have type
+  δ ^ k * ‖iteratedFDerivWithin ℝ k (nativeMetricPairOn s (F ij.1) (G ij.2) u v) s x‖ ≤
+    2 ^ k * (A ij.1 * B ij.2) * (‖u‖ * ‖v‖) / (packetWeight d (p ij.1) (q ij.2) ^ L * packetWeight d x (p ij.1) ^ K)
+CriticalEmbedding/NewBatch08/NativePacketFamily.lean:65:4: error: Tactic `apply` failed: could not unify the type of `(le_div_iff₀ hw).mpr`
+  ?m.694 * (packetWeight d (p ij.1) (q ij.2) ^ L * packetWeight d x (p ij.1) ^ K) ≤ ?m.695 →
+    ?m.694 ≤ ?m.695 / (packetWeight d (p ij.1) (q ij.2) ^ L * packetWeight d x (p ij.1) ^ K)
+with the goal
+  ContDiffWithinAt ℝ (↑k) (nativeMetricPairOn s (F ij.1) (G ij.2) u v) s x
+
+E : Type u_1
+V : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup V
+inst✝ : InnerProductSpace ℝ V
+ι : Type u_3
+κ : Type u_4
+S : Finset ι
+T : Finset κ
+s : Set E
+hs : IsOpen s
+x : E
+hx : x ∈ s
+k : ℕ
+F : ι → E → V
+G : κ → E → V
+hF : ∀ i ∈ S, ContDiffOn ℝ (↑k + 1) (F i) s
+hG : ∀ j ∈ T, ContDiffOn ℝ (↑k + 1) (G j) s
+u v : E
+d δ : ℝ
+hd : 0 < d
+hδ : 0 ≤ δ
+p : ι → E
+q : κ → E
+K L : ℕ
+A : ι → ℝ
+B : κ → ℝ
+ha :
+  ∀ i ∈ S,
+    ∀ r ≤ k, packetWeight d x (p i) ^ (K + L) * (δ ^ r * ‖iteratedFDerivWithin ℝ r (fderivWithin ℝ (F i) s) s x‖) ≤ A i
+hb :
+  ∀ j ∈ T, ∀ r ≤ k, packetWeight d x (q j) ^ L * (δ ^ r * ‖iteratedFDerivWithin ℝ r (fderivWithin ℝ (G j) s) s x‖) ≤ B j
+hident :
+  Set.EqOn (nativeMetricPairOn s (fun y => ∑ i ∈ S, F i y) (fun y => ∑ j ∈ T, G j y) u v)
+    (fun y => ∑ ij ∈ S.product T, nativeMetricPairOn s (F ij.1) (G ij.2) u v y) s
+ij : ι × κ
+hij : ij ∈ S.product T
+hi : ij.1 ∈ S
+hj : ij.2 ∈ T
+hw : 0 < packetWeight d (p ij.1) (q ij.2) ^ L * packetWeight d x (p ij.1) ^ K
+h :
+  packetWeight d (p ij.1) (q ij.2) ^ L * packetWeight d x (p ij.1) ^ K *
+      (δ ^ k * ‖iteratedFDerivWithin ℝ k (nativeMetricPairOn s (F ij.1) (G ij.2) u v) s x‖) ≤
+    2 ^ k * (A ij.1 * B ij.2) * (‖u‖ * ‖v‖)
+⊢ ContDiffWithinAt ℝ (↑k) (nativeMetricPairOn s (F ij.1) (G ij.2) u v) s x
+'CriticalEmbedding.NewBatch08.separated_nativeMetric_sums_jet_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

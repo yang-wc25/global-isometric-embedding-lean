@@ -1,0 +1,53 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/NativePacketFamily.olean CriticalEmbedding/NewBatch08/NativePacketFamily.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/NativePacketFamily.lean:47:46: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∑ x ∈ ?s, ∑ y ∈ ?t, ?f (x, y)
+in the target expression
+  δ ^ k * ‖iteratedFDerivWithin ℝ k (fun y => ∑ ij ∈ S.product T, nativeMetricPairOn s (F ij.1) (G ij.2) u v y) s x‖ ≤
+    ∑ i ∈ S, ∑ j ∈ T, 2 ^ k * (A i * B j) * (‖u‖ * ‖v‖) / (packetWeight d (p i) (q j) ^ L * packetWeight d x (p i) ^ K)
+
+E : Type u_1
+V : Type u_2
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup V
+inst✝ : InnerProductSpace ℝ V
+ι : Type u_3
+κ : Type u_4
+S : Finset ι
+T : Finset κ
+s : Set E
+hs : IsOpen s
+x : E
+hx : x ∈ s
+k : ℕ
+F : ι → E → V
+G : κ → E → V
+hF : ∀ i ∈ S, ContDiffOn ℝ (↑k + 1) (F i) s
+hG : ∀ j ∈ T, ContDiffOn ℝ (↑k + 1) (G j) s
+u v : E
+d δ : ℝ
+hd : 0 < d
+hδ : 0 ≤ δ
+p : ι → E
+q : κ → E
+K L : ℕ
+A : ι → ℝ
+B : κ → ℝ
+ha :
+  ∀ i ∈ S,
+    ∀ r ≤ k, packetWeight d x (p i) ^ (K + L) * (δ ^ r * ‖iteratedFDerivWithin ℝ r (fderivWithin ℝ (F i) s) s x‖) ≤ A i
+hb :
+  ∀ j ∈ T, ∀ r ≤ k, packetWeight d x (q j) ^ L * (δ ^ r * ‖iteratedFDerivWithin ℝ r (fderivWithin ℝ (G j) s) s x‖) ≤ B j
+hident :
+  Set.EqOn (nativeMetricPairOn s (fun y => ∑ i ∈ S, F i y) (fun y => ∑ j ∈ T, G j y) u v)
+    (fun y => ∑ ij ∈ S.product T, nativeMetricPairOn s (F ij.1) (G ij.2) u v y) s
+⊢ δ ^ k * ‖iteratedFDerivWithin ℝ k (fun y => ∑ ij ∈ S.product T, nativeMetricPairOn s (F ij.1) (G ij.2) u v y) s x‖ ≤
+    ∑ i ∈ S, ∑ j ∈ T, 2 ^ k * (A i * B j) * (‖u‖ * ‖v‖) / (packetWeight d (p i) (q j) ^ L * packetWeight d x (p i) ^ K)
+'CriticalEmbedding.NewBatch08.separated_nativeMetric_sums_jet_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

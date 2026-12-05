@@ -1,0 +1,15 @@
+COMMAND: lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.olean CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+'CriticalEmbedding.Correction.Phase1.weighted_inner_jet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_nativeVelocityOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricPairOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Correction.Phase1.weighted_nativeMetricCrossOn_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

@@ -1,0 +1,24 @@
+COMMAND: lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/SchwartzPacketJets.olean CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean:44:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq ℝ (d ^ i * ‖iteratedFDeriv ℝ i (fun z => f (d⁻¹ • (z - p))) x‖) ‖iteratedFDeriv ℝ i (⇑f) (d⁻¹ • (x - p))‖
+but is expected to have type
+  @Eq ℝ (d ^ i * ‖iteratedFDeriv ℝ i (centeredProfile d p f) x‖) ‖iteratedFDeriv ℝ i (⇑f) (d⁻¹ • (x - p))‖
+'CriticalEmbedding.NewBatch08.centeredProfile_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.centeredProfile_weighted_jet_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.centeredProfile_jet_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.separated_schwartz_inner_jet_le' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=1

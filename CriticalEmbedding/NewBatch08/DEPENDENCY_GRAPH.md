@@ -1,0 +1,118 @@
+# B08 local dependency graph and frozen signature contract
+
+This local graph supplements the shared Q04.02 node. It does not replace or
+freeze the root graph, claim any original owner path, or assume Q04's output.
+
+| Node | Owned file | Inputs | Proved objective |
+|---|---|---|---|
+| B08.W1 | PacketWeights.lean | Normed additive group, common d > 0 | Exact center separation reserve and allocation over a finite graph/tree |
+| B08.W2 | PacketPairJets.lean | W1, original weighted_inner_jet_le, actual input derivative tables | All-order finite-grade pairing and native metric cross estimates retaining separation |
+| B08.W3 | PacketFamilyJets.lean | W2, actual finite-sum derivative rule | Finite packet family bounds with explicit separation sums |
+| B08.W3n | NativePacketFamily.lean | W2/W3, true derivative of a finite sum | Native metric jets of the two actual finite position sums |
+| B08.W3s | PacketShellSum.lean | W1, explicit per-shell site counts, geometric series | A finite overlap sum independent of the number of occupied shells |
+| B08.W3p | PacketShellPairSum.lean | W3s applied about the observer and each first center | Full ordered pair reciprocal-weight sum bounded by 4 M_A M_B |
+| B08.W4 | SchwartzPacketJets.lean | W1/W2, actual Schwartz seminorms and affine chain rule | Actual centered Schwartz profiles satisfy the hypotheses with computed finite seminorm prices |
+| B08.W4c | ComplexNeutralPair.lean | Finite complex coordinate arrays, a unit scalar | Exact real Euclidean pairing equals half the Hermitian contraction plus half the doubled-carrier contraction |
+| B08.W4n | NeutralPacketJets.lean | W2/W4c and the real Hilbert structure of complex Euclidean space | Actual derivatives after subtracting the entire doubled term equal one half of the Hermitian derivatives |
+| B08.W4f | FiniteSchwartzOverlap.lean | W3n/W3p/W4, uniform finite profile prices and actual shell counts | Full metric derivative estimate for the two actual finite Schwartz position sums |
+| B08.A | Checks.lean, INDEPENDENT_AUDIT.md | W1–W4 | Independent signature, edge-case and transitive-axiom verification |
+
+## W1 interface
+
+Namespace `CriticalEmbedding.NewBatch08`.
+`packetWeight (d : ℝ) (x z : E) := 1 + ‖x-z‖/d`, for a normed additive group E.
+
+`packetWeight_triangle (hd : 0 < d) (z x z′ : E)` concludes
+`packetWeight d z z′ ≤ packetWeight d x z * packetWeight d x z′`.
+
+`packetWeight_reserve hd x z z′ K L` concludes
+`packetWeight d z z′ ^ L * packetWeight d x z ^ K ≤
+ packetWeight d x z ^ (K+L) * packetWeight d x z′ ^ L`.
+
+The finite graph version allocates **every incident edge exponent** to its
+vertex, with residual vertex exponent K(v) added. No acyclicity is required;
+empty sets and loops are included. A single reserve per vertex is insufficient
+for a star and is not the claimed statement.
+
+## W2 interface
+
+For `ContDiffOn ℝ k f s`, `ContDiffOn ℝ k g s`, unique differentiation on s,
+x in s, d > 0 and δ ≥ 0, assume for each i ≤ k:
+
+- `W(d,x,p)^(K+L) * (δ^i * ‖D_s^i f(x)‖) ≤ A`;
+- `W(d,x,q)^L * (δ^i * ‖D_s^i g(x)‖) ≤ B`.
+
+`separated_inner_jet_le` concludes
+`(W(d,p,q)^L * W(d,x,p)^K) *
+ (δ^k * ‖D_s^k (fun y => inner (f y) (g y)) (x)‖) ≤ 2^k * (A*B)`.
+
+The native metric versions use the existing `nativeVelocityOn` and
+`nativeMetricPairOn` definitions. Their hypotheses are on actual
+`fderivWithin` fields of the two positions, regular through k+1 on an open
+buffer. The output carries both actual tangent factors ‖u‖‖v‖; the symmetric
+cross carries an additional factor 2. No bound on the target residual is a
+hypothesis.
+
+## W3 and W4 interfaces
+
+W3 first proves the weighted finite sum rule from actual iterated derivatives.
+It then consumes W2 term by term, retaining the center separation denominator
+and the residual observer weight in the resulting finite numerical sum.
+Empty families give the zero position and zero metric.
+
+W4 uses `centeredProfile d p f x = f (d⁻¹ • (x-p))`. The width-weighted
+derivative of this actual affine composition is bounded by a finite collection
+of the original profile's Schwartz seminorms. It supplies the derivative
+tables of W2 without assuming a decay estimate for the desired output.
+The physical-position specialization uses the literal position
+`d • centeredProfile d p f`; velocity grades through k are paid by the profile
+table through k+1. This does not include an oscillatory carrier.
+
+W3s takes a shell assignment with `2^shell(e) ≤ W(d,x,z(e))`, a nonnegative
+mass, and the **count** input
+`mass * card(shell j) ≤ M * (2^n)^j`. For natural L>n it proves
+`mass * sum W^(-L) ≤ M/(1-2^n/2^L) ≤ 2*M`, with no dependence on a largest
+shell. Constructing a spatial lattice/atlas with the required count remains a
+separate task; original Convergence's translated-grid producer is not claimed.
+
+W4c was separately registered in [the claim amendment](https://github.com/yang-wc25/global-isometric-embedding-lean/issues/1#issuecomment-7441042869).
+Its exact function identity retains **both** terms and gives the same identity
+under `iteratedFDerivWithin`. It does not perform phase-tag averaging, carrier
+pullback, or any construction/pricing of the Q03 global mean.
+
+W4n subtracts the **entire** doubled-carrier term on the buffer before taking
+derivatives. The resulting function equals half the real Hermitian pairing
+even when the unit carrier is not smooth. This is an exact cancellation of
+functions; it makes no assertion that the original uncorrected carrier term
+has controlled derivatives or that its real slot array is a modulated
+position's actual derivative.
+
+W4f takes two finite families of actual Schwartz profiles and actual centers.
+The first family's price `schwartzPacketPrice (K+L) (k+1)` is bounded by A and
+the second family's price `schwartzPacketPrice L (k+1)` by B. With nonnegative
+normalization masses alpha,beta and the W3p counts of dimension n<K,L, it gives
+
+`alpha*beta * (d^k * norm(D^k(nativeMetricPairOn univ Fsum Gsum u v)))
+ <= 4 * 2^k * (A*B) * (norm u * norm v) * M_A * M_B`.
+
+Each summand in Fsum and Gsum is the literal `centeredPosition d center f`,
+whose amplitude is already d. All ordered cross terms are included. The
+constant is independent of the largest occupied shell and the number of
+labels, subject to the explicit normalized count assumptions. Empty families
+and zero masses are included. No infinite-series convergence is claimed.
+
+## Registered continuation
+
+W5 is an independent scalar helper for Q03.04 at manuscript lines 3072–3075.
+Its source reuse, precise intended hypotheses, ownership and dependency order
+are frozen separately in `SHOULDER_PLAN.md`. It is not part of the first
+packet checkpoint's 43 verified declarations.
+
+## Open external edges
+
+W1–W4 → Q04.02 requires the actual response profiles' weighted seminorm prices,
+full scalar cancellation including chirp, repeated coordinate transport,
+uniform local center counts, and the uniform coefficients for the same
+installed physical map. W1–W4 do not prove any of those producers. Real
+pairings cannot silently replace complex Hermitian pairings or raw modulated
+waves whose derivatives still contain the carrier frequency.

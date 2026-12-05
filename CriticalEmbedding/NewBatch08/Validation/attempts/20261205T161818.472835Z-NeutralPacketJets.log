@@ -1,0 +1,15 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/NeutralPacketJets.olean CriticalEmbedding/NewBatch08/NeutralPacketJets.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+'CriticalEmbedding.NewBatch08.hermitianReal_eq_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch08.carrierPairWithoutDouble_eq_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.separated_hermitian_packet_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch08.separated_neutral_packet_jet_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+PROCESS_EXIT=0

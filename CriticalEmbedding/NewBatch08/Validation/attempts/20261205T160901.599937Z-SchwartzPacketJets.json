@@ -1,0 +1,25 @@
+{
+  "utc": "20261205T160901.599937Z",
+  "cwd": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/SchwartzPacketJets.olean",
+    "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean"
+  ],
+  "source_sha256_before": {
+    "CriticalEmbedding/NewBatch08/Checks.lean": "32763c12dbddd3bb1cf1b3b3df6006f88065e822148f937ec83ba8baa5776adc",
+    "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean": "11b2741b9b688cead5d95d4a782d948425855b0da7a01b1ae81f05703f6aba8b",
+    "CriticalEmbedding/NewBatch08/PacketPairJets.lean": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+    "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+    "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean": "7fe5165feb305fa5faf429c3b163255b9dbb00c664124c745509b59735cb4d33"
+  },
+  "outer_session_exit": 130,
+  "interrupted_utc": "2026-12-05T16:13:02.752370+00:00",
+  "note": "No Lean exit recorded. Waited over 2 minutes after Lake invocation acquired the run lock.",
+  "log_sha256": "749b88c09ddcd3be020537aaf4e2e42f42510d9347c5f3bd1889a96e22620cf5"
+}

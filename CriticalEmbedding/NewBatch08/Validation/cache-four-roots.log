@@ -1,0 +1,10 @@
+COMMAND: lake exe cache get Mathlib.Analysis.Calculus.ContDiff.Bounds Mathlib.Analysis.InnerProductSpace.Calculus Mathlib.Analysis.Distribution.SchwartzSpace.Basic Mathlib.Analysis.Calculus.SmoothSeries
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+Attempting to download 245 file(s) from leanprover-community/mathlib4 cache at https://cache.mathlib.org/mathlib4-master
+Downloaded: 1 file(s) [attempted 1/245 = 0%, 9 KB/s][KDownloaded: 5 file(s) [attempted 5/245 = 2%, 21 KB/s][KDownloaded: 7 file(s) [attempted 7/245 = 2%, 47 KB/s][KDownloaded: 59 file(s) [attempted 59/245 = 24%, 421 KB/s][KDownloaded: 109 file(s) [attempted 109/245 = 44%, 329 KB/s][KDownloaded: 160 file(s) [attempted 160/245 = 65%, 854 KB/s][KDownloaded: 195 file(s) [attempted 195/245 = 79%, 161 KB/s][KDownloaded: 219 file(s) [attempted 219/245 = 89%, 77 KB/s][KDownloaded: 245 file(s) [attempted 245/245 = 100%, 77 KB/s][K
+Still decompressing downloaded files...
+Decompressed 245 file(s)
+Already decompressed 3116 file(s)
+
+PROCESS_EXIT=0

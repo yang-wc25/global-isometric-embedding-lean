@@ -1,0 +1,5 @@
+COMMAND: /workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketShellPairSum.olean CriticalEmbedding/NewBatch08/PacketShellPairSum.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+
+PROCESS_EXIT=0

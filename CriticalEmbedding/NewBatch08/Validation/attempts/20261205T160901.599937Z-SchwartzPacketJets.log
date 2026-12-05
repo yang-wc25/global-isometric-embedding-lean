@@ -1,0 +1,5 @@
+COMMAND: lake env lean -j1 -DwarningAsError=true -o .lake/build/lib/lean/CriticalEmbedding/NewBatch08/SchwartzPacketJets.olean CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean
+CWD: /workspace/scratch/e5761c82051c/repo
+
+
+OUTER_SESSION_INTERRUPTED=130; no Lean exit recorded

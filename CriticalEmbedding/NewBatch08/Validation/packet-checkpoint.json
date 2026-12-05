@@ -1,0 +1,471 @@
+{
+  "scope": "First B08 packet checkpoint only; W5 is registered but not yet included. Theorem1 is not proved.",
+  "base_commit": "a862fc21c96dc7041e485a5c4f620df6d0a19391",
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch08/Checks.lean": "0a283ec3655916718b3a9bb7fd696da4f9a51f6125d7134a91affa9f62b618b7",
+    "CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean": "7d1f9a6c3bd48688e7815eb51c1a98d315347a119571bf55730cdf9ff9877ed4",
+    "CriticalEmbedding/NewBatch08/FiniteSchwartzOverlap.lean": "d674a62cbec6048d89a50e05beb96bc5412eb6de3b2fc947c2fbd82e7adc6fb8",
+    "CriticalEmbedding/NewBatch08/NativePacketFamily.lean": "041d4a269fd5ac1a249fbb690793be3d26e157fa9faf9aab9ad68cc40b258d68",
+    "CriticalEmbedding/NewBatch08/NeutralPacketJets.lean": "13eda0b437783920cf9b3fa15c391c260612bb452202f89e9186ae1e01d7830a",
+    "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean": "b6193e9786c97b073fd1394d1a4f45fe0c2536c819963e724ab4967c4d580486",
+    "CriticalEmbedding/NewBatch08/PacketPairJets.lean": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+    "CriticalEmbedding/NewBatch08/PacketShellPairSum.lean": "0d1b9507815e44de85e7f6281665b7db9b93ce6b3e3e4a9c0c4f09d789d1f01f",
+    "CriticalEmbedding/NewBatch08/PacketShellSum.lean": "aac0025ec48a47a80a31b197c705bcbb79f98a16cc10e88f91842f039fee9540",
+    "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+    "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean": "a159b16fecc805a03f8a0691003165024dfef972482061cbb94aa4e844632382"
+  },
+  "public_theorems": 35,
+  "public_definitions": 8,
+  "queried_declarations": [
+    "CriticalEmbedding.NewBatch08.one_le_packetWeight",
+    "CriticalEmbedding.NewBatch08.packetWeight_pos",
+    "CriticalEmbedding.NewBatch08.packetWeight_comm",
+    "CriticalEmbedding.NewBatch08.packetWeight_self",
+    "CriticalEmbedding.NewBatch08.packetWeight_triangle",
+    "CriticalEmbedding.NewBatch08.packetWeight_reserve",
+    "CriticalEmbedding.NewBatch08.packetWeight_graph_reserve",
+    "CriticalEmbedding.NewBatch08.packetWeight_shell_sum_le",
+    "CriticalEmbedding.NewBatch08.packetWeight_shell_sum_le_twice",
+    "CriticalEmbedding.NewBatch08.packetWeight_shell_pair_sum_le",
+    "CriticalEmbedding.NewBatch08.separated_inner_jet_le",
+    "CriticalEmbedding.NewBatch08.separated_nativeMetricPairOn_jet_le",
+    "CriticalEmbedding.NewBatch08.separated_nativeMetricCrossOn_jet_le",
+    "CriticalEmbedding.NewBatch08.weighted_finset_sum_jet_le",
+    "CriticalEmbedding.NewBatch08.inner_finset_sums_eq",
+    "CriticalEmbedding.NewBatch08.separated_pair_family_jet_le",
+    "CriticalEmbedding.NewBatch08.separated_inner_sums_jet_le",
+    "CriticalEmbedding.NewBatch08.nativeVelocityOn_finset_sum",
+    "CriticalEmbedding.NewBatch08.nativeMetricPairOn_finset_sums",
+    "CriticalEmbedding.NewBatch08.separated_nativeMetric_sums_jet_le",
+    "CriticalEmbedding.NewBatch08.schwartz_metric_sums_jet_le_of_shell_counts",
+    "CriticalEmbedding.NewBatch08.centeredProfile_contDiff",
+    "CriticalEmbedding.NewBatch08.centeredProfile_weighted_jet_eq",
+    "CriticalEmbedding.NewBatch08.centeredProfile_jet_le",
+    "CriticalEmbedding.NewBatch08.separated_schwartz_inner_jet_le",
+    "CriticalEmbedding.NewBatch08.centeredPosition_velocity_jet_le",
+    "CriticalEmbedding.NewBatch08.separated_schwartz_metric_pair_jet_le",
+    "CriticalEmbedding.NewBatch08.separated_schwartz_metric_cross_jet_le",
+    "CriticalEmbedding.NewBatch08.realCarrier_pair_component",
+    "CriticalEmbedding.NewBatch08.realCarrier_inner_split",
+    "CriticalEmbedding.NewBatch08.realCarrier_inner_jet_split",
+    "CriticalEmbedding.NewBatch08.hermitianReal_eq_inner",
+    "CriticalEmbedding.NewBatch08.carrierPairWithoutDouble_eq_half",
+    "CriticalEmbedding.NewBatch08.separated_hermitian_packet_jet_le",
+    "CriticalEmbedding.NewBatch08.separated_neutral_packet_jet_le",
+    "CriticalEmbedding.NewBatch08.packetWeight",
+    "CriticalEmbedding.NewBatch08.packetEndpointLoad",
+    "CriticalEmbedding.NewBatch08.schwartzPacketPrice",
+    "CriticalEmbedding.NewBatch08.centeredProfile",
+    "CriticalEmbedding.NewBatch08.centeredPosition",
+    "CriticalEmbedding.NewBatch08.realCarrierSlots",
+    "CriticalEmbedding.NewBatch08.hermitianReal",
+    "CriticalEmbedding.NewBatch08.carrierPairWithoutDouble"
+  ],
+  "axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "strict_final_checks_receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161930.484530Z-Checks.json",
+  "common_lock_recheck_receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T162046.871605Z-Checks.json",
+  "actual_lake_receipt": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T162027.443205Z-lake-build.json",
+  "actual_lake_exit": 0,
+  "actual_lake_jobs": 3157,
+  "attempts": [
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T160650.411665Z-NativeDerivativeBounds.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.olean",
+        "CriticalEmbedding/Correction/Phase1/NativeDerivativeBounds.lean"
+      ],
+      "log_sha256": "86bd5025ca7dacabddc8a5d0b3b97c0bd71760ca7b1db22e345914d7e393173e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T160710.713161Z-AffineMaterialJets.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/Correction/Phase1/AffineMaterialJets.olean",
+        "CriticalEmbedding/Correction/Phase1/AffineMaterialJets.lean"
+      ],
+      "log_sha256": "c2cd8b79b985ad44d79e317cf9567082887e1a698eef56fcd7057ff6e2fa529b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T160719.389559Z-PacketPairJets.json",
+      "exit_code": 1,
+      "outer_exit_code": null,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketPairJets.olean",
+        "CriticalEmbedding/NewBatch08/PacketPairJets.lean"
+      ],
+      "log_sha256": "ac70de36558c6f50717a934416e887e1b81366c71f3056ff651e79b40b3ce614"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T160733.172847Z-PacketPairJets.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketPairJets.olean",
+        "CriticalEmbedding/NewBatch08/PacketPairJets.lean"
+      ],
+      "log_sha256": "a90e949a5de44fe6276c5732c686462c447a15886e749c88c91c7352ed4d8d00"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T160742.088743Z-SchwartzPacketJets.json",
+      "exit_code": 1,
+      "outer_exit_code": null,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/SchwartzPacketJets.olean",
+        "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean"
+      ],
+      "log_sha256": "c476b486ad368a3d003bb467bac75fe902da9e6f30065152f8b0ad34c2c5e70b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T160813.643845Z-PacketFamilyJets.json",
+      "exit_code": null,
+      "outer_exit_code": null,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketFamilyJets.olean",
+        "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean"
+      ],
+      "log_sha256": null
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T160901.599937Z-SchwartzPacketJets.json",
+      "exit_code": null,
+      "outer_exit_code": null,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/SchwartzPacketJets.olean",
+        "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean"
+      ],
+      "log_sha256": "749b88c09ddcd3be020537aaf4e2e42f42510d9347c5f3bd1889a96e22620cf5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T160942.296631Z-PacketShellSum.json",
+      "exit_code": null,
+      "outer_exit_code": null,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketShellSum.olean",
+        "CriticalEmbedding/NewBatch08/PacketShellSum.lean"
+      ],
+      "log_sha256": null
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161025.297261Z-PacketFamilyJets.json",
+      "exit_code": null,
+      "outer_exit_code": null,
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketFamilyJets.olean",
+        "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean"
+      ],
+      "log_sha256": null
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161319.438579Z-PacketShellSum.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketShellSum.olean",
+        "CriticalEmbedding/NewBatch08/PacketShellSum.lean"
+      ],
+      "log_sha256": "430831fbc5e30dec37f25f5aa968657ea0006c955d60b5d074d817aabf70061c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161340.399247Z-PacketFamilyJets.json",
+      "exit_code": 1,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketFamilyJets.olean",
+        "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean"
+      ],
+      "log_sha256": "e104b75e5ab4f5630965ece59dd40e7116bb260756e49a6696bd3dca83424e28"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161455.080904Z-ComplexNeutralPair.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/ComplexNeutralPair.olean",
+        "CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean"
+      ],
+      "log_sha256": "afb62ccc86ab56e1b4ab0e1903a4d26e6f49449d3234fab8768684ffb479b1af"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161515.404337Z-SchwartzPacketJets.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/SchwartzPacketJets.olean",
+        "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean"
+      ],
+      "log_sha256": "6b0523effda842ba43b2ab6ce630464f45203166c3d720a83e23b3b4a944029e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161603.084740Z-PacketFamilyJets.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketFamilyJets.olean",
+        "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean"
+      ],
+      "log_sha256": "2c826409b3d6f3cdfca4cc555c3d4a681d01127fcd767ca4d1b95f62d950d8bd"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161648.762932Z-NativePacketFamily.json",
+      "exit_code": 1,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/NativePacketFamily.olean",
+        "CriticalEmbedding/NewBatch08/NativePacketFamily.lean"
+      ],
+      "log_sha256": "2379a631edb561e9dee6f1722aac462f328afdd1a0e132bbdfb12b4d53c26f47"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161740.605780Z-PacketShellPairSum.json",
+      "exit_code": 1,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketShellPairSum.olean",
+        "CriticalEmbedding/NewBatch08/PacketShellPairSum.lean"
+      ],
+      "log_sha256": "a909e2ff2e71f5cb2ec488de515e450b9872376b04e6264919019ca86b9e9e68"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161742.172863Z-NativePacketFamily.json",
+      "exit_code": 1,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/NativePacketFamily.olean",
+        "CriticalEmbedding/NewBatch08/NativePacketFamily.lean"
+      ],
+      "log_sha256": "3dc0c7664ca33fe8f11a71a9afd0a76412289760b10bf084798a55847850d00f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161800.320959Z-PacketShellPairSum.json",
+      "exit_code": 1,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketShellPairSum.olean",
+        "CriticalEmbedding/NewBatch08/PacketShellPairSum.lean"
+      ],
+      "log_sha256": "d4564b8abab18ca6061ff36916baa542a23884cb3cbee02ff1ccb135c96511fc"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161803.285207Z-NeutralPacketJets.json",
+      "exit_code": 1,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/NeutralPacketJets.olean",
+        "CriticalEmbedding/NewBatch08/NeutralPacketJets.lean"
+      ],
+      "log_sha256": "9ec72479de0b7c331960003f4af7eec2fd4f9362e3f112759931515d32038600"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161807.608173Z-NativePacketFamily.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/NativePacketFamily.olean",
+        "CriticalEmbedding/NewBatch08/NativePacketFamily.lean"
+      ],
+      "log_sha256": "d4fa1654d17e8eb1af02a358f29353a1227a6737bca0220a7f45f07922c95925"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161812.509638Z-PacketShellPairSum.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketShellPairSum.olean",
+        "CriticalEmbedding/NewBatch08/PacketShellPairSum.lean"
+      ],
+      "log_sha256": "fa39b7bb3dcf85958575158924129f64dac5ed211e3e297b3896fd46c198f02c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161818.472835Z-NeutralPacketJets.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/NeutralPacketJets.olean",
+        "CriticalEmbedding/NewBatch08/NeutralPacketJets.lean"
+      ],
+      "log_sha256": "78cada895edeb0fb15beb860fce03ad7919dd90dea049e104e72ce70b71623db"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161847.136477Z-Checks.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/Checks.olean",
+        "CriticalEmbedding/NewBatch08/Checks.lean"
+      ],
+      "log_sha256": "452a0732ee70ff9ff395480d9640d098681c2071f7e8a65b52b8330db2106699"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161904.960260Z-FiniteSchwartzOverlap.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/FiniteSchwartzOverlap.olean",
+        "CriticalEmbedding/NewBatch08/FiniteSchwartzOverlap.lean"
+      ],
+      "log_sha256": "d7a66ae33f5e1186595b1ffb34b1cfff4c2213a779c09b53713a938f4ae2c97e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T161930.484530Z-Checks.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/Checks.olean",
+        "CriticalEmbedding/NewBatch08/Checks.lean"
+      ],
+      "log_sha256": "42d563a13bba6fec14290c391478e68b76f05182960678afad110f5da3eb2dd1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T162027.443205Z-lake-build.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.NewBatch08.Checks",
+        "CriticalEmbedding"
+      ],
+      "log_sha256": "a3752317f72f5d35c4874a54a45e13b4c680aae3e3b79aba08a071ef2a0f5c70"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch08/Validation/attempts/20261205T162046.871605Z-Checks.json",
+      "exit_code": 0,
+      "outer_exit_code": null,
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/Checks.olean",
+        "CriticalEmbedding/NewBatch08/Checks.lean"
+      ],
+      "log_sha256": "42d563a13bba6fec14290c391478e68b76f05182960678afad110f5da3eb2dd1"
+    }
+  ],
+  "interrupted_policy": "Incomplete/no exit entries are interrupted attempts, never successes; see the corresponding log and any outer exit field."
+}

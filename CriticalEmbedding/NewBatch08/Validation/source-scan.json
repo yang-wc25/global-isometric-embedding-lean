@@ -1,0 +1,23 @@
+{
+  "method": "Strip nested Lean block and line comments, then scan source tokens",
+  "patterns": [
+    "sorry",
+    "admit",
+    "axiom declaration",
+    "unsafe",
+    "native_decide"
+  ],
+  "files": {
+    "CriticalEmbedding/NewBatch08/Checks.lean": [],
+    "CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean": [],
+    "CriticalEmbedding/NewBatch08/FiniteSchwartzOverlap.lean": [],
+    "CriticalEmbedding/NewBatch08/NativePacketFamily.lean": [],
+    "CriticalEmbedding/NewBatch08/NeutralPacketJets.lean": [],
+    "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean": [],
+    "CriticalEmbedding/NewBatch08/PacketPairJets.lean": [],
+    "CriticalEmbedding/NewBatch08/PacketShellPairSum.lean": [],
+    "CriticalEmbedding/NewBatch08/PacketShellSum.lean": [],
+    "CriticalEmbedding/NewBatch08/PacketWeights.lean": [],
+    "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean": []
+  }
+}

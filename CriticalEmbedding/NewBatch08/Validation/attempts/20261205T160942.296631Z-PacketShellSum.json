@@ -1,0 +1,26 @@
+{
+  "utc": "20261205T160942.296631Z",
+  "cwd": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketShellSum.olean",
+    "CriticalEmbedding/NewBatch08/PacketShellSum.lean"
+  ],
+  "source_sha256_before": {
+    "CriticalEmbedding/NewBatch08/Checks.lean": "32763c12dbddd3bb1cf1b3b3df6006f88065e822148f937ec83ba8baa5776adc",
+    "CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean": "0fc6d49ab12d5b5dd7ec975b110273b4cec7fd31957139ed7bc949f5cfe0ecb5",
+    "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean": "11b2741b9b688cead5d95d4a782d948425855b0da7a01b1ae81f05703f6aba8b",
+    "CriticalEmbedding/NewBatch08/PacketPairJets.lean": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+    "CriticalEmbedding/NewBatch08/PacketShellSum.lean": "762f66a31cd07201a4480eceafea4d3931caf1092662b72141054c969ddba0e4",
+    "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+    "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean": "7fe5165feb305fa5faf429c3b163255b9dbb00c664124c745509b59735cb4d33"
+  },
+  "outer_session_interrupted": 130,
+  "stage": "waiting for shared build lock",
+  "lean_exit_code": null
+}

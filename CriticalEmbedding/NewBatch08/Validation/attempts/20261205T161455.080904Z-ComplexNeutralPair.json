@@ -1,0 +1,36 @@
+{
+  "utc": "20261205T161455.080904Z",
+  "cwd": "/workspace/scratch/e5761c82051c/repo",
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch08/ComplexNeutralPair.olean",
+    "CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean"
+  ],
+  "LEAN_PATH": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "source_sha256_before": {
+    "CriticalEmbedding/NewBatch08/Checks.lean": "ee0cf00db66b31ccd9963423718e50fc019ed35a58949065264800e2f4a7fbaa",
+    "CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean": "7d1f9a6c3bd48688e7815eb51c1a98d315347a119571bf55730cdf9ff9877ed4",
+    "CriticalEmbedding/NewBatch08/NativePacketFamily.lean": "b62d61b0c9ede86b51b00ccd11a3baffe4c71d0141192e57d126296ed1e9540d",
+    "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean": "b22ec29c43e3b43b32feb3716eab38b1eade3d97b3098509368c5252415ff97e",
+    "CriticalEmbedding/NewBatch08/PacketPairJets.lean": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+    "CriticalEmbedding/NewBatch08/PacketShellSum.lean": "aac0025ec48a47a80a31b197c705bcbb79f98a16cc10e88f91842f039fee9540",
+    "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+    "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean": "7fe5165feb305fa5faf429c3b163255b9dbb00c664124c745509b59735cb4d33"
+  },
+  "exit_code": 0,
+  "seconds": 3.788,
+  "source_sha256_after": {
+    "CriticalEmbedding/NewBatch08/Checks.lean": "ee0cf00db66b31ccd9963423718e50fc019ed35a58949065264800e2f4a7fbaa",
+    "CriticalEmbedding/NewBatch08/ComplexNeutralPair.lean": "7d1f9a6c3bd48688e7815eb51c1a98d315347a119571bf55730cdf9ff9877ed4",
+    "CriticalEmbedding/NewBatch08/NativePacketFamily.lean": "b62d61b0c9ede86b51b00ccd11a3baffe4c71d0141192e57d126296ed1e9540d",
+    "CriticalEmbedding/NewBatch08/PacketFamilyJets.lean": "b22ec29c43e3b43b32feb3716eab38b1eade3d97b3098509368c5252415ff97e",
+    "CriticalEmbedding/NewBatch08/PacketPairJets.lean": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d",
+    "CriticalEmbedding/NewBatch08/PacketShellSum.lean": "aac0025ec48a47a80a31b197c705bcbb79f98a16cc10e88f91842f039fee9540",
+    "CriticalEmbedding/NewBatch08/PacketWeights.lean": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+    "CriticalEmbedding/NewBatch08/SchwartzPacketJets.lean": "7fe5165feb305fa5faf429c3b163255b9dbb00c664124c745509b59735cb4d33"
+  },
+  "log_sha256": "afb62ccc86ab56e1b4ab0e1903a4d26e6f49449d3234fab8768684ffb479b1af"
+}

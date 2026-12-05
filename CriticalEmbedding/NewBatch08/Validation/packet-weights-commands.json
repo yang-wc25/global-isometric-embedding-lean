@@ -1,0 +1,107 @@
+{
+  "cwd": "/workspace/scratch/e5761c82051c/repo",
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/e5761c82051c/repo/.lake/packages/proofwidgets/.lake/build/lib/lean"
+  },
+  "source": "CriticalEmbedding/NewBatch08/PacketWeights.lean",
+  "source_sha256": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba",
+  "source_git_blob": "32dde9b9d2cae49628f1d5e4805654d19bb94f28",
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "queries": [
+    "packetWeight",
+    "one_le_packetWeight",
+    "packetWeight_pos",
+    "packetWeight_comm",
+    "packetWeight_self",
+    "packetWeight_triangle",
+    "packetWeight_reserve",
+    "packetEndpointLoad",
+    "packetWeight_graph_reserve"
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "--version"
+      ],
+      "stdin": null,
+      "exit": 0,
+      "elapsed_seconds": 0.053
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/e5761c82051c/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch08/PacketWeights.olean",
+        "CriticalEmbedding/NewBatch08/PacketWeights.lean"
+      ],
+      "stdin": null,
+      "exit": 0,
+      "elapsed_seconds": 3.457
+    },
+    {
+      "argv": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "--stdin"
+      ],
+      "stdin": "import CriticalEmbedding.NewBatch08.PacketWeights\nopen CriticalEmbedding.NewBatch08\nopen scoped BigOperators\n#print axioms CriticalEmbedding.NewBatch08.packetWeight\n#print axioms CriticalEmbedding.NewBatch08.one_le_packetWeight\n#print axioms CriticalEmbedding.NewBatch08.packetWeight_pos\n#print axioms CriticalEmbedding.NewBatch08.packetWeight_comm\n#print axioms CriticalEmbedding.NewBatch08.packetWeight_self\n#print axioms CriticalEmbedding.NewBatch08.packetWeight_triangle\n#print axioms CriticalEmbedding.NewBatch08.packetWeight_reserve\n#print axioms CriticalEmbedding.NewBatch08.packetEndpointLoad\n#print axioms CriticalEmbedding.NewBatch08.packetWeight_graph_reserve\nexample {E : Type*} [NormedAddCommGroup E] (x : E) (z : Fin 0 \u2192 E) (a b : Fin 0 \u2192 Fin 0) (K L : Fin 0 \u2192 \u2115) :\n    (\u220f e \u2208 (\u2205 : Finset (Fin 0)), packetWeight 1 (z (a e)) (z (b e)) ^ L e) *\n      (\u220f v, packetWeight 1 x (z v) ^ K v) \u2264\n    \u220f v, packetWeight 1 x (z v) ^\n      (K v + packetEndpointLoad \u2205 a L v + packetEndpointLoad \u2205 b L v) :=\n  packetWeight_graph_reserve zero_lt_one x z \u2205 a b K L\nexample {E : Type*} [NormedAddCommGroup E] (x z : E) (K L : \u2115) :\n    packetWeight 1 z z ^ L * packetWeight 1 x z ^ K \u2264\n      packetWeight 1 x z ^ (K+L) * packetWeight 1 x z ^ L :=\n  packetWeight_reserve zero_lt_one x z z K L\nexample (edges : Finset \u2115) (L : \u2115 \u2192 \u2115) :\n    packetEndpointLoad edges (fun _ \u21a6 ()) L () = \u2211 e \u2208 edges, L e := by\n  simp [packetEndpointLoad]\n",
+      "exit": 0,
+      "elapsed_seconds": 1.351
+    }
+  ],
+  "axioms": {
+    "packetWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "one_le_packetWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "packetWeight_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "packetWeight_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "packetWeight_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "packetWeight_triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "packetWeight_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "packetEndpointLoad": [
+      "propext",
+      "Quot.sound"
+    ],
+    "packetWeight_graph_reserve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "verified": true
+}
