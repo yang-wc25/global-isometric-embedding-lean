@@ -1,0 +1,9 @@
+CriticalEmbedding/NewBatch04/HardyDegreeInvolution.lean:35:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ↑((ContinuousLinearMap.adjoint (hardyDegreeInvolution m)) x) a = ↑x a * (-1) ^ degree a
+but is expected to have type
+  ↑((ContinuousLinearMap.adjoint (hardyDegreeInvolution m)) x) a = (-1) ^ degree a * ↑x a
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Complex.mulAux ↦ 6

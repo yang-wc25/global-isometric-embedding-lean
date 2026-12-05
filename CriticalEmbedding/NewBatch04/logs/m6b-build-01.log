@@ -1,0 +1,29 @@
+✔ [3152/3153] Built CriticalEmbedding.NewBatch04.SphereCoordinateWords (2.5s)
+ℹ [3153/3153] Built CriticalEmbedding.NewBatch04.SphereCoordinateWordsAxioms (1.4s)
+info: CriticalEmbedding/NewBatch04/SphereCoordinateWordsAxioms.lean:5:0: @CriticalEmbedding.NewBatch04.sphereCoordinateWord : {m : ℕ} →
+  List (Fin m) → C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ)
+info: CriticalEmbedding/NewBatch04/SphereCoordinateWordsAxioms.lean:6:0: @CriticalEmbedding.NewBatch04.sphereCoordinateWordMultiplier_mem : ∀ {m : ℕ} (hm : 0 < m) (a : List (Fin m))
+  (v : CriticalEmbedding.NewBatch04.SphereHardySpace hm),
+  ((CriticalEmbedding.NewBatch04.sphereSymbolMultiplier hm) (CriticalEmbedding.NewBatch04.sphereCoordinateWord a)) ↑v ∈
+    CriticalEmbedding.NewBatch04.sphereHardySubmodule hm
+info: CriticalEmbedding/NewBatch04/SphereCoordinateWordsAxioms.lean:7:0: @CriticalEmbedding.NewBatch04.sphereToeplitz_coordinateWord_intertwines : ∀ {m : ℕ} (hm : 0 < m) (a : List (Fin m))
+  (v : CriticalEmbedding.NewBatch04.SphereHardySpace hm),
+  (CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary hm)
+      (((CriticalEmbedding.NewBatch04.sphereToeplitz hm) (CriticalEmbedding.NewBatch04.sphereCoordinateWord a)) v) =
+    (CriticalEmbedding.NewBatch04.holomorphicWord a) ((CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary hm) v)
+info: CriticalEmbedding/NewBatch04/SphereCoordinateWordsAxioms.lean:8:0: @CriticalEmbedding.NewBatch04.sphereToeplitz_mul_coordinateWord : ∀ {m : ℕ} (hm : 0 < m)
+  (f : C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ)) (a : List (Fin m)),
+  (CriticalEmbedding.NewBatch04.sphereToeplitz hm) (f * CriticalEmbedding.NewBatch04.sphereCoordinateWord a) =
+    (CriticalEmbedding.NewBatch04.sphereToeplitz hm) f *
+      (CriticalEmbedding.NewBatch04.sphereToeplitz hm) (CriticalEmbedding.NewBatch04.sphereCoordinateWord a)
+info: CriticalEmbedding/NewBatch04/SphereCoordinateWordsAxioms.lean:10:0: 'CriticalEmbedding.NewBatch04.sphereCoordinateWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/SphereCoordinateWordsAxioms.lean:11:0: 'CriticalEmbedding.NewBatch04.sphereCoordinateWordMultiplier_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/SphereCoordinateWordsAxioms.lean:12:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_coordinateWord_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/SphereCoordinateWordsAxioms.lean:13:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_mul_coordinateWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3153 jobs).

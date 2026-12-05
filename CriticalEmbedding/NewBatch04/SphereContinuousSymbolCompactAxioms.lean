@@ -1,0 +1,3 @@
+import CriticalEmbedding.NewBatch04.SphereContinuousSymbolCompact
+
+#print axioms CriticalEmbedding.NewBatch04.sphereToeplitz_continuous_defect_compact

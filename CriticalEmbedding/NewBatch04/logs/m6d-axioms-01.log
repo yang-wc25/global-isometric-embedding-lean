@@ -1,0 +1,4 @@
+'CriticalEmbedding.NewBatch04.sphereCoordinates_adjoin_eq_span_normalSymbols' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereNormalSymbolSpan_dense' depends on axioms: [propext, Classical.choice, Quot.sound]

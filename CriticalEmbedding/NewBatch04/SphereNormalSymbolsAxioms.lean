@@ -1,0 +1,11 @@
+module
+
+public import CriticalEmbedding.NewBatch04.SphereNormalSymbols
+
+#check @CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_adjoint
+#check @CriticalEmbedding.NewBatch04.sphereToeplitz_adjoint
+#check @CriticalEmbedding.NewBatch04.sphereToeplitz_normalMonomial_intertwines
+
+#print axioms CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_adjoint
+#print axioms CriticalEmbedding.NewBatch04.sphereToeplitz_adjoint
+#print axioms CriticalEmbedding.NewBatch04.sphereToeplitz_normalMonomial_intertwines

@@ -1,0 +1,115 @@
+{
+  "preceding_commit": "51681b9c78719bddd0a582f88438f776152a0541",
+  "production_modules": 8,
+  "public_declarations": 32,
+  "prior_public_declarations": 289,
+  "cumulative_public_declarations_after_this_packet": 321,
+  "sources": [
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereCoordinateWords.lean",
+      "sha256": "ec2cfaf1e16366f713d87663065d227a3851f6bc7f67bde283df10ded16afead",
+      "public_declarations": 4,
+      "target_file": "SPHERE_COORDINATE_WORDS_AXIOM_TARGETS.json",
+      "strict_receipt": "logs/m6b-words-01.json",
+      "lake_receipt": "logs/m6b-build-01.json",
+      "native_receipt": "logs/m6b-axioms-01.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereNormalSymbols.lean",
+      "sha256": "44848ac78c15776e59f07da8fb32938eb71340cb3e8f195998c3488108cd30b9",
+      "public_declarations": 3,
+      "target_file": "SPHERE_NORMAL_SYMBOL_AXIOM_TARGETS.json",
+      "strict_receipt": "logs/m6c-normal-02.json",
+      "lake_receipt": "logs/m6c-build-01.json",
+      "native_receipt": "logs/m6c-axioms-01.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereNormalSymbolSpan.lean",
+      "sha256": "03bf74848956f8624b204b595ae0f2fda7b3d4ee6a1599c43cc986bb25b53ae7",
+      "public_declarations": 2,
+      "target_file": "NORMAL_SYMBOL_SPAN_AXIOM_TARGETS.json",
+      "strict_receipt": "logs/m6d-span-01.json",
+      "lake_receipt": "logs/m6d-build-01.json",
+      "native_receipt": "logs/m6d-axioms-01.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HilbertKoszulParity.lean",
+      "sha256": "3fc06b0b7b57f144cbf9031cc05aa0131e925064674db527a5195a0da1582ed4",
+      "public_declarations": 6,
+      "target_file": "HILBERT_PARITY_AXIOM_TARGETS.json",
+      "strict_receipt": "logs/k8-parity-04.json",
+      "lake_receipt": "logs/k8-build-04.json",
+      "native_receipt": "logs/k8-axioms-04.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HardyDegreeInvolution.lean",
+      "sha256": "bc5a662f87fe118bc95a3d7430d6a002140fe0f91bd5248ccc84efff17ba1c71",
+      "public_declarations": 7,
+      "target_file": "HARDY_DEGREE_INVOLUTION_AXIOM_TARGETS.json",
+      "strict_receipt": "logs/k9a-degree-02.json",
+      "lake_receipt": "logs/k9a-build-01.json",
+      "native_receipt": "logs/k9a-axioms-01.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolution.lean",
+      "sha256": "5ae81ad7eddafa7ff30e7295b406abc1c192cff07c1af501f262dafa4f7c0e07",
+      "public_declarations": 7,
+      "target_file": "HILBERT_KOSZUL_JOINT_INVOLUTION_AXIOM_TARGETS.json",
+      "strict_receipt": "logs/k9b-joint-01.json",
+      "lake_receipt": "logs/k9b-build-01.json",
+      "native_receipt": "logs/k9b-axioms-01.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereNormalSymbolCompact.lean",
+      "sha256": "dddfa6bd1711e9dd2a9515b37cbc033f81e51ab79c7f2736deedd58d22ebeb09",
+      "public_declarations": 2,
+      "target_file": "SPHERE_NORMAL_SYMBOL_COMPACT_AXIOM_TARGETS.json",
+      "strict_receipt": "logs/m6e1-strict-03.json",
+      "lake_receipt": "logs/m6e1-build-03.json",
+      "native_receipt": "logs/m6e1-axioms-03.json"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereContinuousSymbolCompact.lean",
+      "sha256": "0d7d937ec02224e513e186ce0a3ebfd7ea4a8111e192f892d844705f392308b4",
+      "public_declarations": 1,
+      "target_file": "SPHERE_CONTINUOUS_SYMBOL_COMPACT_AXIOM_TARGETS.json",
+      "strict_receipt": "logs/m6e2-strict-02.json",
+      "lake_receipt": "logs/m6e2-build-02.json",
+      "native_receipt": "logs/m6e2-axioms-02.json"
+    }
+  ],
+  "public_target_file": "CONTINUOUS_PARITY_AXIOM_TARGETS.json",
+  "combined_validation_status": "passed",
+  "combined_build_receipt": "logs/continuous-parity-build01.json",
+  "combined_axioms_receipt": "logs/continuous-parity-axioms01.json",
+  "combined_exact_targets": 32,
+  "only_standard_axioms": true,
+  "postpublication_previous_packet": "READBACK_HARMONIC_DENSITY.json",
+  "actual_continuous_toeplitz_extra_premises": [
+    "0 < m"
+  ],
+  "actual_continuous_toeplitz_symbols": "arbitrary f,g : C(ComplexUnitSphere m, Complex)",
+  "parity_and_joint_involution_include_dimension_zero": true,
+  "upstream_multiplier_adjoint_commit": "8b64fcae5097893c918758075c4a1e99a55d1535",
+  "upstream_multiplier_readback": "CP21_REUSE.json",
+  "upstream_exterior_scalar_commit": "7c9e53c85b32a9cd14019ade16807e8ee0967d7a",
+  "failed_attempts_retained": [
+    "m6c-normal-01",
+    "k8-parity-01",
+    "k8-parity-02",
+    "k8-parity-03",
+    "k9a-degree-01",
+    "m6e1-strict-01",
+    "m6e1-strict-02",
+    "m6e2-strict-01"
+  ],
+  "excluded_production": [
+    "SphereAntipodalPullback",
+    "SphereHardyAntipodal",
+    "SphereAntipodalToeplitz",
+    "SphereMatrixToeplitz",
+    "SphereTensorToeplitz",
+    "equivariant Fredholm index and real pencil"
+  ],
+  "main_theorem_proved": false
+}

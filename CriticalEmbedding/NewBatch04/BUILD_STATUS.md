@@ -50,7 +50,7 @@ The separate later packets now also prove the actual sphere-L² unitary,
 continuous-symbol Toeplitz compression and its norm bound, the bounded
 complete Koszul Hilbert differential and adjoint, and its compact Dirac
 square error and, in the sixth packet below, the exact actual harmonic kernel.
-Open: general continuous-symbol compact Toeplitz errors; equivariant index and bundle obstruction;
+Open: equivariant index and bundle obstruction;
 the real-pencil geometric producer; and the global construction of the
 same smooth isometric embedding in exact critical dimension. Theorem 1
 is not proved. No fatal mathematical contradiction has been established.
@@ -196,7 +196,15 @@ blob checks match. READBACK_TOEPLITZ_KOSZUL.json and its independent audit
 preserve this evidence, including the separate historical parent-build exit
 0 and controller decision-timeout exit 124 from publication.
 
-The later coordinate-word, normal-symbol, and exterior-parity sources are
-excluded from this twenty-name scope. General continuous-symbol compact
-errors, the equivariant index, real-pencil theorem and global Theorem 1
-remain open. This local completion does not meet the project's final gate.
+At the sixth packet, the later coordinate-word, normal-symbol, exterior-parity
+and continuous compact-error sources were excluded from its twenty-name scope.
+The seventh packet below verifies those separate declarations. The equivariant
+index, real-pencil theorem and global Theorem 1 remain open.
+
+## Seventh combined packet and sixth immutable reproduction
+
+ContinuousParityAll and its fresh plain-import native query completed on 2026-12-05 at 21:23:13 and 21:23:17 UTC: actual 3203-job Lake build, exit 0 in 8.550757 seconds; exact 32-name native query, exit 0 in 3.666434 seconds. The 46 and 47 project-input closures are unchanged. All 32 outputs list exactly propext, Classical.choice and Quot.sound. The eight strict source gates, individual Lake/native results and preserved failures are bound in CONTINUOUS_PARITY_MANIFEST.json. Legacy module-migration guidance remains in Lake output; no warning is removed from the recorded logs.
+
+The sixth immutable commit 51681b9c78719bddd0a582f88438f776152a0541 passed its real empty-build reproduction: 3269 jobs/157.949776 seconds/exit 0 and fresh 289-name query/4.097980 seconds/exit 0. All 1733 downloaded fixed files retain both hashes. The separate final publication controller exited 0/released, while its actual history [124,1,0,0,124,0] is preserved. These checks and the independent audit are recorded in READBACK_HARMONIC_DENSITY.json and POST_HARMONIC_DENSITY_INDEPENDENT_AUDIT.md.
+
+This packet closes the actual scalar continuous Toeplitz compactness edge and constructs both actual coefficient-Hilbert involutions. Its 32 declarations bring the verified cumulative count to 321. Actual sphere-antipodal restriction, continuous rectangular-matrix specialization, equivariant index, real-pencil geometry and the exact global theorem are separate successor scopes; no result is assumed merely because its plan exists.

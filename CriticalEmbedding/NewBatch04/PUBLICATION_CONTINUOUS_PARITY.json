@@ -1,0 +1,35 @@
+{
+  "parent_sha": "af9f54d0abf6e2ab50731e6732bcd35d55bf808b",
+  "force": false,
+  "publication_branch": "main",
+  "public_declarations": 32,
+  "production_modules": 8,
+  "prior_public_declarations": 289,
+  "cumulative_public_declarations_after_this_packet": 321,
+  "owned_prefix": "CriticalEmbedding/NewBatch04/",
+  "combined_build_receipt": "logs/continuous-parity-build01.json",
+  "combined_axioms_receipt": "logs/continuous-parity-axioms01.json",
+  "final_parent_build_receipt": "logs/continuous-parity-publish01-r1.json",
+  "final_parent_build_exit_code": 0,
+  "foreground_control_process_exit_code": 0,
+  "foreground_control_final_phase": "released",
+  "prior_control_history": "CONTINUOUS_PARITY_CONTROL_HISTORY.json",
+  "final_import_closure_unchanged": true,
+  "source_sync_file": "CONTINUOUS_PARITY_SOURCE_SYNC.json",
+  "native_axiom_targets": 32,
+  "only_standard_axioms": true,
+  "sixth_commit_postpublication_receipt": "READBACK_HARMONIC_DENSITY.json",
+  "actual_continuous_toeplitz_extra_premises": [
+    "0 < m"
+  ],
+  "parity_and_joint_involution_include_dimension_zero": true,
+  "excluded_production": [
+    "SphereAntipodalPullback",
+    "SphereHardyAntipodal",
+    "SphereAntipodalToeplitz",
+    "SphereMatrixToeplitz",
+    "SphereTensorToeplitz",
+    "equivariant index"
+  ],
+  "main_theorem_proved": false
+}

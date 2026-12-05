@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch04.SphereNormalSymbolCompact
+
+#print axioms CriticalEmbedding.NewBatch04.sphereToeplitz_normalWord_defect_compact
+#print axioms CriticalEmbedding.NewBatch04.sphereToeplitz_adjoin_defect_compact

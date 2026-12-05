@@ -1,0 +1,40 @@
+CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution : (m : ℕ) →
+  CriticalEmbedding.NewBatch04.HardyKoszulSpace m →L[ℂ] CriticalEmbedding.NewBatch04.HardyKoszulSpace m
+CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_adjoint : ∀ (m : ℕ),
+  ContinuousLinearMap.adjoint (CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m) =
+    CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m
+CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_square : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m ∘SL
+      CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m =
+    ContinuousLinearMap.id ℂ (CriticalEmbedding.NewBatch04.HardyKoszulSpace m)
+CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_parity : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m ∘SL CriticalEmbedding.NewBatch04.hilbertKoszulParity m =
+    CriticalEmbedding.NewBatch04.hilbertKoszulParity m ∘SL CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m
+CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_delta : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m ∘SL CriticalEmbedding.NewBatch04.hilbertKoszulDelta m =
+    CriticalEmbedding.NewBatch04.hilbertKoszulDelta m ∘SL CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m
+CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_dirac : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m ∘SL CriticalEmbedding.NewBatch04.hilbertKoszulDirac m =
+    CriticalEmbedding.NewBatch04.hilbertKoszulDirac m ∘SL CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m
+CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_vacuum : ∀ (m : ℕ),
+  (CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m) (CriticalEmbedding.NewBatch04.hardyKoszulVacuum m) =
+    CriticalEmbedding.NewBatch04.hardyKoszulVacuum m
+'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_delta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_vacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

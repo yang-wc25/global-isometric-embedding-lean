@@ -1,0 +1,22 @@
+@CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_adjoint : ∀ {m : ℕ} (hm : 0 < m)
+  (f : C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ)),
+  ContinuousLinearMap.adjoint ((CriticalEmbedding.NewBatch04.sphereSymbolMultiplier hm) f) =
+    (CriticalEmbedding.NewBatch04.sphereSymbolMultiplier hm) (star f)
+@CriticalEmbedding.NewBatch04.sphereToeplitz_adjoint : ∀ {m : ℕ} (hm : 0 < m)
+  (f : C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ)),
+  ContinuousLinearMap.adjoint ((CriticalEmbedding.NewBatch04.sphereToeplitz hm) f) =
+    (CriticalEmbedding.NewBatch04.sphereToeplitz hm) (star f)
+@CriticalEmbedding.NewBatch04.sphereToeplitz_normalMonomial_intertwines : ∀ {m : ℕ} (hm : 0 < m) (β α : List (Fin m))
+  (v : CriticalEmbedding.NewBatch04.SphereHardySpace hm),
+  (CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary hm)
+      (((CriticalEmbedding.NewBatch04.sphereToeplitz hm)
+          (star (CriticalEmbedding.NewBatch04.sphereCoordinateWord β) *
+            CriticalEmbedding.NewBatch04.sphereCoordinateWord α))
+        v) =
+    (CriticalEmbedding.NewBatch04.normalMonomial β α)
+      ((CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary hm) v)
+'CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereToeplitz_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereToeplitz_normalMonomial_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

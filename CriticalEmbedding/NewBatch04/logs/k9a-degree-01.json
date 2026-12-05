@@ -1,0 +1,35 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/HardyDegreeInvolution.olean",
+    "CriticalEmbedding/NewBatch04/HardyDegreeInvolution.lean"
+  ],
+  "queue_entered_utc": "2026-12-05T20:58:21.559888+00:00",
+  "lock_acquired_utc": "2026-12-05T21:00:09.461519+00:00",
+  "start_utc": "2026-12-05T21:00:09.462727+00:00",
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "fixed_commit": null,
+  "source_sha256_before": {
+    "CriticalEmbedding/NewBatch04/HardyDegreeInvolution.lean": "4f43aa564b06900aedd936325f8bd1ad8fcf9747e8e9afae2fa4fb1bea8847d0",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38"
+  },
+  "exit_code": 1,
+  "end_utc": "2026-12-05T21:00:12.948204+00:00",
+  "command_seconds": 3.48474112200347,
+  "source_sha256_after": {
+    "CriticalEmbedding/NewBatch04/HardyDegreeInvolution.lean": "4f43aa564b06900aedd936325f8bd1ad8fcf9747e8e9afae2fa4fb1bea8847d0",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38"
+  },
+  "log_sha256": "0cfb21a021c0073edb192ab037f56cf55a444b59a4e3bfa1c8be57e9505e9f95",
+  "sources_unchanged": true,
+  "accepted": false
+}

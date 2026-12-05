@@ -1,0 +1,13 @@
+module
+
+public import CriticalEmbedding.NewBatch04.SphereCoordinateWords
+
+#check @CriticalEmbedding.NewBatch04.sphereCoordinateWord
+#check @CriticalEmbedding.NewBatch04.sphereCoordinateWordMultiplier_mem
+#check @CriticalEmbedding.NewBatch04.sphereToeplitz_coordinateWord_intertwines
+#check @CriticalEmbedding.NewBatch04.sphereToeplitz_mul_coordinateWord
+
+#print axioms CriticalEmbedding.NewBatch04.sphereCoordinateWord
+#print axioms CriticalEmbedding.NewBatch04.sphereCoordinateWordMultiplier_mem
+#print axioms CriticalEmbedding.NewBatch04.sphereToeplitz_coordinateWord_intertwines
+#print axioms CriticalEmbedding.NewBatch04.sphereToeplitz_mul_coordinateWord

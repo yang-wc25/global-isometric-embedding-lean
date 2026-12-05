@@ -1,0 +1,6 @@
+module
+
+public import CriticalEmbedding.NewBatch04.SphereNormalSymbolSpan
+
+#print axioms CriticalEmbedding.NewBatch04.sphereCoordinates_adjoin_eq_span_normalSymbols
+#print axioms CriticalEmbedding.NewBatch04.sphereNormalSymbolSpan_dense

@@ -1,0 +1,9 @@
+[
+  "CriticalEmbedding.NewBatch04.hardyDegreeInvolution",
+  "CriticalEmbedding.NewBatch04.hardyDegreeInvolution_apply",
+  "CriticalEmbedding.NewBatch04.hardyDegreeInvolution_single",
+  "CriticalEmbedding.NewBatch04.hardyDegreeInvolution_norm_le",
+  "CriticalEmbedding.NewBatch04.hardyDegreeInvolution_adjoint",
+  "CriticalEmbedding.NewBatch04.hardyDegreeInvolution_square",
+  "CriticalEmbedding.NewBatch04.hardyDegreeInvolution_shift"
+]

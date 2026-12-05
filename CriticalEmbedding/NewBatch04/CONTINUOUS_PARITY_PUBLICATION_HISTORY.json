@@ -1,0 +1,9 @@
+[
+  {
+    "label": "continuous-parity-publish01-r1",
+    "parent": "af9f54d0abf6e2ab50731e6732bcd35d55bf808b",
+    "exit_code": 0,
+    "sources_unchanged": true,
+    "log_sha256": "46df9bd5ff36a5610ecd04f4ecdc95479c8262c6f329c2f541c7d551c353b69d"
+  }
+]

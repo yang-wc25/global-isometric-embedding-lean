@@ -1,0 +1,5 @@
+[
+  "CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_adjoint",
+  "CriticalEmbedding.NewBatch04.sphereToeplitz_adjoint",
+  "CriticalEmbedding.NewBatch04.sphereToeplitz_normalMonomial_intertwines"
+]

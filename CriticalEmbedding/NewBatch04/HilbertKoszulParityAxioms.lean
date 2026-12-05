@@ -1,0 +1,10 @@
+module
+
+public import CriticalEmbedding.NewBatch04.HilbertKoszulParity
+
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulParity
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulParity_adjoint
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulParity_square
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulParity_delta
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulParity_dirac
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulParity_vacuum

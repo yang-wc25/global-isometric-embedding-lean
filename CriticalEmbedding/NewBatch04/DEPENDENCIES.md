@@ -315,3 +315,11 @@ Stone-Weierstrass proof or compactness theorem is introduced.
 Both producers and their native queries are excluded from the sixth packet.
 Their final two-variable compact-error limit continues to use original
 window 6's published compact_multiplicative_defect_of_tendsto.
+
+## Seventh concrete compactness and involution packet
+
+CONTINUING_NODES.md records the preimplementation graph for M6e and K9 and the new A10/M7 successors. SPHERE_COMPACT_SYMBOLS_PLAN.md and JOINT_INVOLUTION_PLAN.md were frozen before Issue 7445246773 released their four sources. M6e1 transports H5 compactness through the same actual Hardy unitary and uses M6d binary span induction; M6e2 uses M6d uniform density and original window 6's norm-limit compactness. K9a is the actual (-1)^degree multiplier; K9b combines it with the existing K8 exterior grading without repeating that finite exterior proof.
+
+The eight-source aggregate here comprises M6b/c/d, K8, K9a/b and M6e1/2: 32 exact declarations, all with actual source/Lake/native checks and a successful common build/query. CONTINUOUS_PARITY_MANIFEST.json and its independent audit fix this scope. It is separate from the sixth packet's twenty declarations. The latter is now immutable at 51681b9c78719bddd0a582f88438f776152a0541 and has passed the 1733-file empty-build/289-name reproduction.
+
+Fresh 51681b9 and all 411 comments through 7445492793 were checked before Issue 7445550202 registered A10a/b seven names and M7a/b five names. ANTIPODAL_PULLBACK_PLAN.md and SPHERE_MATRIX_TOEPLITZ_PLAN.md were frozen while all four production paths were absent and independently reviewed. A10 uses M3 -1 rotations, actual Mathlib Lp pullback and the same U on normalized polynomial singles. M7 uses scalar M6e, the existing rectangular block compactness and CP15 actual Hilbert coordinates. Their implementation and verification files are excluded from the present 32-name packet. CP23 and generic projection naturality are not duplicated; the three A10c covariance candidates remain deferred pending fixed CP23 publication.

@@ -1,0 +1,6 @@
+'CriticalEmbedding.NewBatch04.sphereToeplitz_normalWord_defect_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereToeplitz_adjoin_defect_compact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

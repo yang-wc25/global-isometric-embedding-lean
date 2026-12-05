@@ -1,0 +1,30 @@
+✔ [2514/2515] Built CriticalEmbedding.NewBatch04.HardyDegreeInvolution (2.2s)
+ℹ [2515/2515] Built CriticalEmbedding.NewBatch04.HardyDegreeInvolutionAxioms (1.6s)
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:5:0: CriticalEmbedding.NewBatch04.hardyDegreeInvolution : (m : ℕ) →
+  ↥(CriticalEmbedding.NewBatch04.HardySpace m) →L[ℂ] ↥(CriticalEmbedding.NewBatch04.HardySpace m)
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:6:0: @CriticalEmbedding.NewBatch04.hardyDegreeInvolution_apply : ∀ {m : ℕ} (x : ↥(CriticalEmbedding.NewBatch04.HardySpace m))
+  (a : CriticalEmbedding.NewBatch04.HardyIndex m),
+  ↑((CriticalEmbedding.NewBatch04.hardyDegreeInvolution m) x) a = (-1) ^ CriticalEmbedding.NewBatch04.degree a * ↑x a
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:7:0: @CriticalEmbedding.NewBatch04.hardyDegreeInvolution_single : ∀ {m : ℕ} (a : CriticalEmbedding.NewBatch04.HardyIndex m)
+  (z : ℂ),
+  (CriticalEmbedding.NewBatch04.hardyDegreeInvolution m) (lp.single 2 a z) =
+    lp.single 2 a ((-1) ^ CriticalEmbedding.NewBatch04.degree a * z)
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:8:0: CriticalEmbedding.NewBatch04.hardyDegreeInvolution_norm_le : ∀ (m : ℕ),
+  ‖CriticalEmbedding.NewBatch04.hardyDegreeInvolution m‖ ≤ 1
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:9:0: CriticalEmbedding.NewBatch04.hardyDegreeInvolution_adjoint : ∀ (m : ℕ),
+  ContinuousLinearMap.adjoint (CriticalEmbedding.NewBatch04.hardyDegreeInvolution m) =
+    CriticalEmbedding.NewBatch04.hardyDegreeInvolution m
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:10:0: CriticalEmbedding.NewBatch04.hardyDegreeInvolution_square : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.hardyDegreeInvolution m ∘SL CriticalEmbedding.NewBatch04.hardyDegreeInvolution m =
+    ContinuousLinearMap.id ℂ ↥(CriticalEmbedding.NewBatch04.HardySpace m)
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:11:0: @CriticalEmbedding.NewBatch04.hardyDegreeInvolution_shift : ∀ {m : ℕ} (j : Fin m),
+  CriticalEmbedding.NewBatch04.hardyDegreeInvolution m ∘SL CriticalEmbedding.NewBatch04.hardyShift j =
+    -CriticalEmbedding.NewBatch04.hardyShift j ∘SL CriticalEmbedding.NewBatch04.hardyDegreeInvolution m
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:13:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:14:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:15:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:16:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:17:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:18:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HardyDegreeInvolutionAxioms.lean:19:0: 'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2515 jobs).

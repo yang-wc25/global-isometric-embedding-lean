@@ -1,0 +1,19 @@
+module
+
+public import CriticalEmbedding.NewBatch04.HilbertKoszulJointInvolution
+
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_adjoint
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_square
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_parity
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_delta
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_dirac
+#check @CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_vacuum
+
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_adjoint
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_square
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_parity
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_delta
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_dirac
+#print axioms CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_vacuum

@@ -1,0 +1,27 @@
+CriticalEmbedding.NewBatch04.hardyDegreeInvolution : (m : ℕ) →
+  ↥(CriticalEmbedding.NewBatch04.HardySpace m) →L[ℂ] ↥(CriticalEmbedding.NewBatch04.HardySpace m)
+@CriticalEmbedding.NewBatch04.hardyDegreeInvolution_apply : ∀ {m : ℕ} (x : ↥(CriticalEmbedding.NewBatch04.HardySpace m))
+  (a : CriticalEmbedding.NewBatch04.HardyIndex m),
+  ↑((CriticalEmbedding.NewBatch04.hardyDegreeInvolution m) x) a = (-1) ^ CriticalEmbedding.NewBatch04.degree a * ↑x a
+@CriticalEmbedding.NewBatch04.hardyDegreeInvolution_single : ∀ {m : ℕ} (a : CriticalEmbedding.NewBatch04.HardyIndex m)
+  (z : ℂ),
+  (CriticalEmbedding.NewBatch04.hardyDegreeInvolution m) (lp.single 2 a z) =
+    lp.single 2 a ((-1) ^ CriticalEmbedding.NewBatch04.degree a * z)
+CriticalEmbedding.NewBatch04.hardyDegreeInvolution_norm_le : ∀ (m : ℕ),
+  ‖CriticalEmbedding.NewBatch04.hardyDegreeInvolution m‖ ≤ 1
+CriticalEmbedding.NewBatch04.hardyDegreeInvolution_adjoint : ∀ (m : ℕ),
+  ContinuousLinearMap.adjoint (CriticalEmbedding.NewBatch04.hardyDegreeInvolution m) =
+    CriticalEmbedding.NewBatch04.hardyDegreeInvolution m
+CriticalEmbedding.NewBatch04.hardyDegreeInvolution_square : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.hardyDegreeInvolution m ∘SL CriticalEmbedding.NewBatch04.hardyDegreeInvolution m =
+    ContinuousLinearMap.id ℂ ↥(CriticalEmbedding.NewBatch04.HardySpace m)
+@CriticalEmbedding.NewBatch04.hardyDegreeInvolution_shift : ∀ {m : ℕ} (j : Fin m),
+  CriticalEmbedding.NewBatch04.hardyDegreeInvolution m ∘SL CriticalEmbedding.NewBatch04.hardyShift j =
+    -CriticalEmbedding.NewBatch04.hardyShift j ∘SL CriticalEmbedding.NewBatch04.hardyDegreeInvolution m
+'CriticalEmbedding.NewBatch04.hardyDegreeInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyDegreeInvolution_shift' depends on axioms: [propext, Classical.choice, Quot.sound]

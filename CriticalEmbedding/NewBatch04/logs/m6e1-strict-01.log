@@ -1,0 +1,24 @@
+CriticalEmbedding/NewBatch04/SphereNormalSymbolCompact.lean:71:4: error: Type mismatch: After simplification, term
+  compactCongruent_add hx hy
+ has type
+  @compactCongruent (SphereHardySpace hm) (sphereHardySubmodule hm).normedAddCommGroup
+    (sphereHardySubmodule hm).normedSpace (T x * T z + T y * T z) (T (x * z) + T (y * z))
+but is expected to have type
+  @compactCongruent (SphereHardySpace hm) (sphereHardySubmodule hm).normedAddCommGroup
+    (sphereHardySubmodule hm).normedSpace ((T x + T y) * T z) (T (x * z) + T (y * z))
+CriticalEmbedding/NewBatch04/SphereNormalSymbolCompact.lean:73:4: error: Type mismatch: After simplification, term
+  compactCongruent_add hy hz
+ has type
+  compactCongruent (T x * T y + T x * T z) (T (x * y) + T (x * z))
+but is expected to have type
+  compactCongruent (T x * (T y + T z)) (T (x * y) + T (x * z))
+CriticalEmbedding/NewBatch04/SphereNormalSymbolCompact.lean:88:27: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch04/SphereNormalSymbolCompact.lean:45:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

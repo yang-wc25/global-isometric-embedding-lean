@@ -1,0 +1,8 @@
+import CriticalEmbedding.NewBatch04.SphereCoordinateWords
+import CriticalEmbedding.NewBatch04.SphereNormalSymbols
+import CriticalEmbedding.NewBatch04.SphereNormalSymbolSpan
+import CriticalEmbedding.NewBatch04.HilbertKoszulParity
+import CriticalEmbedding.NewBatch04.HardyDegreeInvolution
+import CriticalEmbedding.NewBatch04.HilbertKoszulJointInvolution
+import CriticalEmbedding.NewBatch04.SphereNormalSymbolCompact
+import CriticalEmbedding.NewBatch04.SphereContinuousSymbolCompact

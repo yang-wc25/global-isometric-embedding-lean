@@ -1,0 +1,37 @@
+CriticalEmbedding/NewBatch04/HilbertKoszulParity.lean:70:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+CriticalEmbedding/NewBatch04/HilbertKoszulParity.lean:93:2: error: 'change' tactic failed, pattern
+  (parityAction m) ((ExteriorAlgebra.ι ℂ) (exteriorCoord j) * ω) =
+    -((ExteriorAlgebra.ι ℂ) (exteriorCoord j) * (parityAction m) ω)
+is not definitionally equal to target
+  (parityAction m).toLinearMap ((exteriorCreate j) ω) = (exteriorCreate j) ((parityAction m).toLinearMap (-ω))
+CriticalEmbedding/NewBatch04/HilbertKoszulParity.lean:134:6: error: failed to synthesize
+  AddMonoidHomClass ((HardyKoszulSpace m →L[ℂ] HardyKoszulSpace m) ≃ₗᵢ⋆[ℂ] HardyKoszulSpace m →L[ℂ] HardyKoszulSpace m)
+    ?m.159 ?m.160
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+CriticalEmbedding/NewBatch04/HilbertKoszulParity.lean:140:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -(?a + ?b)
+in the target expression
+  -hilbertKoszulDelta m ∘SL hilbertKoszulParity m +
+      -ContinuousLinearMap.adjoint (hilbertKoszulDelta m) ∘SL hilbertKoszulParity m =
+    -(hilbertKoszulDelta m ∘SL hilbertKoszulParity m +
+        ContinuousLinearMap.adjoint (hilbertKoszulDelta m) ∘SL hilbertKoszulParity m)
+
+m : ℕ
+h :
+  ContinuousLinearMap.adjoint (hilbertKoszulDelta m) ∘SL hilbertKoszulParity m =
+    -hilbertKoszulParity m ∘SL ContinuousLinearMap.adjoint (hilbertKoszulDelta m)
+hstar :
+  hilbertKoszulParity m ∘SL ContinuousLinearMap.adjoint (hilbertKoszulDelta m) =
+    -ContinuousLinearMap.adjoint (hilbertKoszulDelta m) ∘SL hilbertKoszulParity m
+⊢ -hilbertKoszulDelta m ∘SL hilbertKoszulParity m +
+      -ContinuousLinearMap.adjoint (hilbertKoszulDelta m) ∘SL hilbertKoszulParity m =
+    -(hilbertKoszulDelta m ∘SL hilbertKoszulParity m +
+        ContinuousLinearMap.adjoint (hilbertKoszulDelta m) ∘SL hilbertKoszulParity m)

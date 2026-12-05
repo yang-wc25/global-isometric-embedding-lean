@@ -1,0 +1,25 @@
+✔ [3154/3155] Built CriticalEmbedding.NewBatch04.SphereNormalSymbols (4.9s)
+ℹ [3155/3155] Built CriticalEmbedding.NewBatch04.SphereNormalSymbolsAxioms (1.6s)
+info: CriticalEmbedding/NewBatch04/SphereNormalSymbolsAxioms.lean:5:0: @CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_adjoint : ∀ {m : ℕ} (hm : 0 < m)
+  (f : C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ)),
+  ContinuousLinearMap.adjoint ((CriticalEmbedding.NewBatch04.sphereSymbolMultiplier hm) f) =
+    (CriticalEmbedding.NewBatch04.sphereSymbolMultiplier hm) (star f)
+info: CriticalEmbedding/NewBatch04/SphereNormalSymbolsAxioms.lean:6:0: @CriticalEmbedding.NewBatch04.sphereToeplitz_adjoint : ∀ {m : ℕ} (hm : 0 < m)
+  (f : C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ)),
+  ContinuousLinearMap.adjoint ((CriticalEmbedding.NewBatch04.sphereToeplitz hm) f) =
+    (CriticalEmbedding.NewBatch04.sphereToeplitz hm) (star f)
+info: CriticalEmbedding/NewBatch04/SphereNormalSymbolsAxioms.lean:7:0: @CriticalEmbedding.NewBatch04.sphereToeplitz_normalMonomial_intertwines : ∀ {m : ℕ} (hm : 0 < m) (β α : List (Fin m))
+  (v : CriticalEmbedding.NewBatch04.SphereHardySpace hm),
+  (CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary hm)
+      (((CriticalEmbedding.NewBatch04.sphereToeplitz hm)
+          (star (CriticalEmbedding.NewBatch04.sphereCoordinateWord β) *
+            CriticalEmbedding.NewBatch04.sphereCoordinateWord α))
+        v) =
+    (CriticalEmbedding.NewBatch04.normalMonomial β α)
+      ((CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary hm) v)
+info: CriticalEmbedding/NewBatch04/SphereNormalSymbolsAxioms.lean:9:0: 'CriticalEmbedding.NewBatch04.sphereSymbolMultiplier_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/SphereNormalSymbolsAxioms.lean:10:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/SphereNormalSymbolsAxioms.lean:11:0: 'CriticalEmbedding.NewBatch04.sphereToeplitz_normalMonomial_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (3155 jobs).

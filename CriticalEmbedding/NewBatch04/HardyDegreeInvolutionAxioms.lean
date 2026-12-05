@@ -1,0 +1,19 @@
+module
+
+public import CriticalEmbedding.NewBatch04.HardyDegreeInvolution
+
+#check @CriticalEmbedding.NewBatch04.hardyDegreeInvolution
+#check @CriticalEmbedding.NewBatch04.hardyDegreeInvolution_apply
+#check @CriticalEmbedding.NewBatch04.hardyDegreeInvolution_single
+#check @CriticalEmbedding.NewBatch04.hardyDegreeInvolution_norm_le
+#check @CriticalEmbedding.NewBatch04.hardyDegreeInvolution_adjoint
+#check @CriticalEmbedding.NewBatch04.hardyDegreeInvolution_square
+#check @CriticalEmbedding.NewBatch04.hardyDegreeInvolution_shift
+
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeInvolution
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeInvolution_apply
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeInvolution_single
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeInvolution_norm_le
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeInvolution_adjoint
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeInvolution_square
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeInvolution_shift

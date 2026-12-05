@@ -1,0 +1,21 @@
+CriticalEmbedding/NewBatch04/HilbertKoszulParity.lean:94:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -↑(exteriorHilbertEquiv m) ?x
+in the target expression
+  (exteriorHilbertEquiv m) ((parityAction m).toLinearMap ((exteriorCreate j) ω)) =
+    -(exteriorHilbertEquiv m) ((exteriorCreate j) ((parityAction m).toLinearMap ω))
+
+m : ℕ
+j : Fin m
+ω : ExteriorAlgebra ℂ (Fin m → ℂ)
+⊢ (exteriorHilbertEquiv m) ((parityAction m).toLinearMap ((exteriorCreate j) ω)) =
+    -(exteriorHilbertEquiv m) ((exteriorCreate j) ((parityAction m).toLinearMap ω))
+CriticalEmbedding/NewBatch04/HilbertKoszulParity.lean:138:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (-?a)
+in the target expression
+  adj (hilbertKoszulParity m ∘SL hilbertKoszulDelta m) = adj (-hilbertKoszulDelta m ∘SL hilbertKoszulParity m)
+
+m : ℕ
+adj : (HardyKoszulSpace m →L[ℂ] HardyKoszulSpace m) →+ HardyKoszulSpace m →L[ℂ] HardyKoszulSpace m :=
+  (↑ContinuousLinearMap.adjoint.toLinearEquiv).toAddMonoidHom
+h : adj (hilbertKoszulParity m ∘SL hilbertKoszulDelta m) = adj (-hilbertKoszulDelta m ∘SL hilbertKoszulParity m)
+⊢ hilbertKoszulParity m ∘SL hilbertKoszulDirac m = -hilbertKoszulDirac m ∘SL hilbertKoszulParity m

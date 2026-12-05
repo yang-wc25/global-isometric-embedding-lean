@@ -1,0 +1,10 @@
+{
+  "snapshot": "readback_harmonic_51681b9",
+  "removed_directory": ".lake/build",
+  "scope": "only completed immutable sixth snapshot generated build cache",
+  "files": 960,
+  "bytes": 108959044,
+  "source_and_evidence_files_unchanged": true,
+  "postpublication_status_before_removal": "passed",
+  "end_utc": "2026-12-05T21:23:00.013144+00:00"
+}

@@ -76,9 +76,8 @@ output; interrupted or failed attempts are not counted as successful checks.
 
 The later packets below prove the actual unitary from the sphere polynomial
 closure, continuous-symbol Toeplitz compression and its norm bound, and the
-bounded Hilbert Koszul differential and compact Dirac square. The remaining
-Toeplitz bridge identifies general mixed symbols and passes their compact
-errors to arbitrary continuous symbols. The actual completed harmonic kernel
+bounded Hilbert Koszul differential and compact Dirac square. The seventh packet below identifies general mixed symbols and proves their
+actual compact errors for arbitrary continuous symbols. The actual completed harmonic kernel
 is proved in the separate sixth packet below. H5 already consumes original window 6's published
 compact-commutator calculus for finite scalar and matrix polynomials.
 See `TOEPLITZ_KOSZUL_STATUS.md` and the separate K7 plans.
@@ -197,3 +196,9 @@ The fifth publication, 50c28530118568bcde126f9ff333e96c4bf8db12, has also passed
 an independent empty-build reproduction and all 269 cumulative native queries;
 all 1503 fixed source/evidence files retain their recorded hashes. The global
 isometric embedding theorem and its remaining geometric dependencies stay open.
+
+## Continuous symbols and the two concrete involutions
+
+The seventh eight-source packet proves 32 public declarations, including actual compactness of T_f T_g - T_(fg) for arbitrary continuous complex sphere symbols and m > 0. It obtains the approximations internally from the actual mixed-coordinate span. Gamma is the exterior grading and anticommutes with the actual Dirac operator; Theta combines the Hardy degree sign with Gamma and commutes with Dirac. Both fix the same vacuum and include m = 0. The actual sphere-antipodal identification is a separate registered successor.
+
+ContinuousParityAll completed 3203 jobs with exit 0, and its fresh plain-import query returned exactly all 32 names with standard axioms only. CONTINUOUS_PARITY_MANIFEST.json, CONTINUOUS_PARITY_STATUS.md and the independent audit give the exact eight-source scope. The sixth fixed publication 51681b9 has passed an empty-build 3269-job reproduction and all 289 native queries, with all 1733 files unchanged. The cumulative verified scope is now 321 declarations; the global main theorem remains open.

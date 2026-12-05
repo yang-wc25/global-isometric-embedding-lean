@@ -1,0 +1,11 @@
+CriticalEmbedding/NewBatch04/HilbertKoszulParity.lean:143:43: error: Application type mismatch: The argument
+  AddMonoidHom.map_neg ?m.207 A
+has type
+  ?m.207 (-A) = -?m.207 A
+but is expected to have type
+  adj (-hilbertKoszulDelta m ∘SL hilbertKoszulParity m) = -adj A
+in the application
+  Eq.trans (congrArg (fun T => adj T) (hilbertKoszulParity_delta m)) (AddMonoidHom.map_neg ?m.207 A)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  ContinuousLinearMap.adjoint ↦ 12

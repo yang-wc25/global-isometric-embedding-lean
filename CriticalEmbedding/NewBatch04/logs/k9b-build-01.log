@@ -1,0 +1,43 @@
+✔ [2882/2883] Built CriticalEmbedding.NewBatch04.HilbertKoszulJointInvolution (10s)
+ℹ [2883/2883] Built CriticalEmbedding.NewBatch04.HilbertKoszulJointInvolutionAxioms (1.8s)
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:5:0: CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution : (m : ℕ) →
+  CriticalEmbedding.NewBatch04.HardyKoszulSpace m →L[ℂ] CriticalEmbedding.NewBatch04.HardyKoszulSpace m
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:6:0: CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_adjoint : ∀ (m : ℕ),
+  ContinuousLinearMap.adjoint (CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m) =
+    CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:7:0: CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_square : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m ∘SL
+      CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m =
+    ContinuousLinearMap.id ℂ (CriticalEmbedding.NewBatch04.HardyKoszulSpace m)
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:8:0: CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_parity : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m ∘SL CriticalEmbedding.NewBatch04.hilbertKoszulParity m =
+    CriticalEmbedding.NewBatch04.hilbertKoszulParity m ∘SL CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:9:0: CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_delta : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m ∘SL CriticalEmbedding.NewBatch04.hilbertKoszulDelta m =
+    CriticalEmbedding.NewBatch04.hilbertKoszulDelta m ∘SL CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:10:0: CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_dirac : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m ∘SL CriticalEmbedding.NewBatch04.hilbertKoszulDirac m =
+    CriticalEmbedding.NewBatch04.hilbertKoszulDirac m ∘SL CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:11:0: CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_vacuum : ∀ (m : ℕ),
+  (CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution m) (CriticalEmbedding.NewBatch04.hardyKoszulVacuum m) =
+    CriticalEmbedding.NewBatch04.hardyKoszulVacuum m
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:13:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:14:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_adjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:15:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:16:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_parity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:17:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_delta' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:18:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_dirac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/NewBatch04/HilbertKoszulJointInvolutionAxioms.lean:19:0: 'CriticalEmbedding.NewBatch04.hilbertKoszulJointInvolution_vacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2883 jobs).

@@ -1,0 +1,24 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lake",
+    "build",
+    "CriticalEmbedding.CompactParametrix.ExteriorScalar"
+  ],
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "start_utc": "2026-12-05T20:37:06.627106+00:00",
+  "lock_acquired_utc": "2026-12-05T20:39:25.146167+00:00",
+  "command_start_utc": "2026-12-05T20:39:25.146241+00:00",
+  "source_sha256_before": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2",
+  "sources_sha256_before": {
+    "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2"
+  },
+  "end_utc": "2026-12-05T20:39:28.741840+00:00",
+  "exit_code": 0,
+  "source_sha256_after": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2",
+  "sources_sha256_after": {
+    "CriticalEmbedding/CompactParametrix/ExteriorScalar.lean": "a25e88766f6fc6740db07910dccb84e674840e31a27711170f5dd5cde49edbd2"
+  },
+  "log_sha256": "baa11268e6b972f87939bb3e322f0cb3f278a4432f51eebd70c9e6354b57529c",
+  "sources_unchanged": true
+}

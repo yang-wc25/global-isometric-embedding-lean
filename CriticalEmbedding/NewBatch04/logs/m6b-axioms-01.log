@@ -1,0 +1,26 @@
+@CriticalEmbedding.NewBatch04.sphereCoordinateWord : {m : ℕ} →
+  List (Fin m) → C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ)
+@CriticalEmbedding.NewBatch04.sphereCoordinateWordMultiplier_mem : ∀ {m : ℕ} (hm : 0 < m) (a : List (Fin m))
+  (v : CriticalEmbedding.NewBatch04.SphereHardySpace hm),
+  ((CriticalEmbedding.NewBatch04.sphereSymbolMultiplier hm) (CriticalEmbedding.NewBatch04.sphereCoordinateWord a)) ↑v ∈
+    CriticalEmbedding.NewBatch04.sphereHardySubmodule hm
+@CriticalEmbedding.NewBatch04.sphereToeplitz_coordinateWord_intertwines : ∀ {m : ℕ} (hm : 0 < m) (a : List (Fin m))
+  (v : CriticalEmbedding.NewBatch04.SphereHardySpace hm),
+  (CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary hm)
+      (((CriticalEmbedding.NewBatch04.sphereToeplitz hm) (CriticalEmbedding.NewBatch04.sphereCoordinateWord a)) v) =
+    (CriticalEmbedding.NewBatch04.holomorphicWord a) ((CriticalEmbedding.NewBatch04.sphereHardyCoefficientUnitary hm) v)
+@CriticalEmbedding.NewBatch04.sphereToeplitz_mul_coordinateWord : ∀ {m : ℕ} (hm : 0 < m)
+  (f : C(CriticalEmbedding.NewBatch04.ComplexUnitSphere m, ℂ)) (a : List (Fin m)),
+  (CriticalEmbedding.NewBatch04.sphereToeplitz hm) (f * CriticalEmbedding.NewBatch04.sphereCoordinateWord a) =
+    (CriticalEmbedding.NewBatch04.sphereToeplitz hm) f *
+      (CriticalEmbedding.NewBatch04.sphereToeplitz hm) (CriticalEmbedding.NewBatch04.sphereCoordinateWord a)
+'CriticalEmbedding.NewBatch04.sphereCoordinateWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereCoordinateWordMultiplier_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereToeplitz_coordinateWord_intertwines' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.sphereToeplitz_mul_coordinateWord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
