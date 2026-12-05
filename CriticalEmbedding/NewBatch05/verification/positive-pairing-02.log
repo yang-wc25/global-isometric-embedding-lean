@@ -1,0 +1,9 @@
+'CriticalEmbedding.NewBatch05.positivePairingSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.convex_positivePairingSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.self_mem_positivePairingSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.injective_of_mem_positivePairingSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.eventually_mem_positivePairingSet_of_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,10 @@
+CriticalEmbedding/NewBatch05/TwoLineElection.lean:134:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.NewBatch05.TwoLineElection.0.CriticalEmbedding.NewBatch05.smooth_perpendicular_test`:
+  [FiniteDimensional ℝ G]
+  [IsManifold 𝓘(ℝ, G) ∞ M]
+  [FiniteDimensional ℝ S]
+  [ContMDiffVectorBundle ∞ S D 𝓘(ℝ, G)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  G] [IsManifold 𝓘(ℝ, G) ∞ M] [FiniteDimensional ℝ S] [ContMDiffVectorBundle ∞ S D 𝓘(ℝ, G)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

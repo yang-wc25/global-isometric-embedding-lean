@@ -1,0 +1,43 @@
+@CriticalEmbedding.NewBatch05.exists_pullback_unit_homotopy_transport : ∀ {A : Type u_1} {B : Type u_2}
+  [inst : TopologicalSpace A] [inst_1 : TopologicalSpace B] {F : Type u_3} [inst_2 : NormedAddCommGroup F]
+  [inst_3 : NormedSpace ℝ F] {E : A → Type u_4} [inst_4 : (a : A) → NormedAddCommGroup (E a)]
+  [inst_5 : (a : A) → InnerProductSpace ℝ (E a)] [inst_6 : TopologicalSpace (Bundle.TotalSpace F E)]
+  [inst_7 : FiberBundle F E] [inst_8 : VectorBundle ℝ F E] [IsContinuousRiemannianBundle F E] [CompactSpace B]
+  (f : B → A) (H : ↑unitInterval → (b : B) → E (f b)),
+  (Continuous fun y => ⟨y.2, H y.1 y.2⟩) →
+    (∀ (t : ↑unitInterval) (b : B), ‖H t b‖ = 1) →
+      ∃ Q,
+        (∀ (b : B), (Q b) (H 0 b) = H 1 b) ∧
+          (Continuous fun z => ⟨z.proj, (Q z.proj) z.snd⟩) ∧
+            (Continuous fun z => ⟨z.proj, (Q z.proj).symm z.snd⟩) ∧
+              ∀ (b : B), (∀ (t : ↑unitInterval), H t b = H 0 b) → Q b = LinearIsometryEquiv.refl ℝ (E (f b))
+'CriticalEmbedding.NewBatch05.exists_pullback_unit_homotopy_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch05.exists_interval_slice_complement_transport : ∀ {A : Type u_1} [inst : TopologicalSpace A]
+  {F : Type u_2} [inst_1 : NormedAddCommGroup F] [inst_2 : NormedSpace ℝ F] {E : A → Type u_3}
+  [inst_3 : (a : A) → NormedAddCommGroup (E a)] [inst_4 : (a : A) → InnerProductSpace ℝ (E a)]
+  [inst_5 : TopologicalSpace (Bundle.TotalSpace F E)] [inst_6 : FiberBundle F E] [inst_7 : VectorBundle ℝ F E]
+  [IsContinuousRiemannianBundle F E] [CompactSpace A] (u v : (z : A × ↑unitInterval) → E z.1),
+  (Continuous fun z => ⟨z, u z⟩) →
+    (Continuous fun z => ⟨z, v z⟩) →
+      (∀ (z : A × ↑unitInterval), ‖u z‖ = 1) →
+        (∀ (z : A × ↑unitInterval), ‖v z‖ = 1) →
+          ∀ (H₀ : ↑unitInterval → (a : A) → E a),
+            (Continuous fun y => ⟨y.2, H₀ y.1 y.2⟩) →
+              (∀ (t : ↑unitInterval) (a : A), ‖H₀ t a‖ = 1) →
+                (∀ (a : A), H₀ 0 a = u (a, 0)) →
+                  (∀ (a : A), H₀ 1 a = v (a, 0)) →
+                    let f := Prod.fst;
+                    ∃ Q,
+                      (∀ (b : A × ↑unitInterval), (Q b) (u b) = v b) ∧
+                        (Continuous fun z => ⟨z.proj, (Q z.proj) z.snd⟩) ∧
+                          (Continuous fun z => ⟨z.proj, (Q z.proj).symm z.snd⟩) ∧
+                            ∃ Ψ,
+                              (∀ (z : CriticalEmbedding.NewBatch05.OrthogonalTotalSpace u),
+                                  ↑(Ψ z) = ⟨(↑z).proj, (Q (↑z).proj) (↑z).snd⟩) ∧
+                                ∀ (z : CriticalEmbedding.NewBatch05.OrthogonalTotalSpace v),
+                                  ↑(Ψ.symm z) = ⟨(↑z).proj, (Q (↑z).proj).symm (↑z).snd⟩
+'CriticalEmbedding.NewBatch05.exists_interval_slice_complement_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

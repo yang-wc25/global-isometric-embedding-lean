@@ -1,0 +1,6 @@
+'CriticalEmbedding.NewBatch05.exists_smooth_section_positive_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_smooth_unit_section_in_same_hemisphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

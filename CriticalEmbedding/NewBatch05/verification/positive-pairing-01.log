@@ -1,0 +1,47 @@
+CriticalEmbedding/NewBatch05/PositivePairingSelection.lean:59:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  0 < inner ℝ (A v) (T v)
+but is expected to have type
+  False
+CriticalEmbedding/NewBatch05/PositivePairingSelection.lean:83:32: error: Invalid field notation: Function `Function.compactSpace` does not have a usable parameter of type `Function` for which to substitute `isCompact_sphere
+  0 1`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+CriticalEmbedding/NewBatch05/PositivePairingSelection.lean:83:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch05/PositivePairingSelection.lean:93:6: error: Type mismatch: After simplification, term
+  s.property
+ has type
+  ↑s ∈ Sphere
+but is expected to have type
+  ‖↑s‖ = 1
+CriticalEmbedding/NewBatch05/PositivePairingSelection.lean:94:4: error: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [hz] at hs
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+CriticalEmbedding/NewBatch05/PositivePairingSelection.lean:104:4: error: Type mismatch: After simplification, term
+  hunit
+ has type
+  ‖‖v‖⁻¹ • v‖ = 1
+but is expected to have type
+  ‖v‖⁻¹ • v ∈ Sphere
+'CriticalEmbedding.NewBatch05.positivePairingSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.convex_positivePairingSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.self_mem_positivePairingSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch05.injective_of_mem_positivePairingSet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.eventually_mem_positivePairingSet_of_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

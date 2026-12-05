@@ -1,0 +1,45 @@
+{
+  "command": [
+    "lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch05/HemisphereApproximation.olean",
+    "CriticalEmbedding/NewBatch05/HemisphereApproximation.lean"
+  ],
+  "cwd": "/workspace/scratch/b3e2c98215a8/repo",
+  "started_host_utc": "2026-12-05T16:50:56.597348+00:00",
+  "sources_before": {
+    "CriticalEmbedding/NewBatch05/All.lean": "903cf58f8fd29c1587a3d6a11ae13c538c450e0e0f938156c7db3e5792f7296c",
+    "CriticalEmbedding/NewBatch05/BundleTransport.lean": "9091110c10334e3b9db1e7fe31be0a40c04953b1f4aac8360c373265ccd677e7",
+    "CriticalEmbedding/NewBatch05/Checks.lean": "dcc78d4c07f1f9b4812b23fc69d2f9dd6e0f9ce019dab038eaa9357c56549482",
+    "CriticalEmbedding/NewBatch05/ChecksNext.lean": "3ef63564417afc2aee0eb90bb8d3f06311fb1c385f809b13b3548600702100b8",
+    "CriticalEmbedding/NewBatch05/ContinuousUnitTransport.lean": "9243a2000647c85d5c6e2cafb1bab0bc244e0727b33c016a74856241774ac105",
+    "CriticalEmbedding/NewBatch05/FiniteTransport.lean": "062dfc99e18c4ba1319c6df56a771a38176b158d469fb3fed24cbc02c1a7986a",
+    "CriticalEmbedding/NewBatch05/HemisphereApproximation.lean": "5efa01a7a0045218218e64960693ab4836faac94a25ba854f0fd507741589651",
+    "CriticalEmbedding/NewBatch05/PositivePairingSelection.lean": "246e976226d8b2e33f60494f7c408dfcacbb3978f06d74fcf9e6012c173da455",
+    "CriticalEmbedding/NewBatch05/PullbackInterval.lean": "e21e9499cbf3a0daf3dd1491b886b35a1bc0be4c6df484361415d7b51fe19e47",
+    "CriticalEmbedding/NewBatch05/PullbackTransport.lean": "26c12adff0104679ede57d6f4a9f93f7d4c87334beba78886a297d678e0649de",
+    "CriticalEmbedding/NewBatch05/TwoLineElection.lean": "d6bce400939fe969d4bdeeac34377c473a398fac9f56c474184e1e74de3b2db5",
+    "CriticalEmbedding/NewBatch05/TwoStepBridge.lean": "c19bba3df7e735e171bc724a7ab9d3c9f3c636b9b204a4a20000301c881dde69",
+    "CriticalEmbedding/NewBatch05/UnitSubdivision.lean": "7f431af5bb8a32e3ca032164a40e7952c8f5aa98204a4832c1a46a00565689c2"
+  },
+  "exit_code": 1,
+  "elapsed_seconds": 3.979817915998865,
+  "sources_after": {
+    "CriticalEmbedding/NewBatch05/All.lean": "903cf58f8fd29c1587a3d6a11ae13c538c450e0e0f938156c7db3e5792f7296c",
+    "CriticalEmbedding/NewBatch05/BundleTransport.lean": "9091110c10334e3b9db1e7fe31be0a40c04953b1f4aac8360c373265ccd677e7",
+    "CriticalEmbedding/NewBatch05/Checks.lean": "dcc78d4c07f1f9b4812b23fc69d2f9dd6e0f9ce019dab038eaa9357c56549482",
+    "CriticalEmbedding/NewBatch05/ChecksNext.lean": "3ef63564417afc2aee0eb90bb8d3f06311fb1c385f809b13b3548600702100b8",
+    "CriticalEmbedding/NewBatch05/ContinuousUnitTransport.lean": "9243a2000647c85d5c6e2cafb1bab0bc244e0727b33c016a74856241774ac105",
+    "CriticalEmbedding/NewBatch05/FiniteTransport.lean": "062dfc99e18c4ba1319c6df56a771a38176b158d469fb3fed24cbc02c1a7986a",
+    "CriticalEmbedding/NewBatch05/HemisphereApproximation.lean": "5efa01a7a0045218218e64960693ab4836faac94a25ba854f0fd507741589651",
+    "CriticalEmbedding/NewBatch05/PositivePairingSelection.lean": "246e976226d8b2e33f60494f7c408dfcacbb3978f06d74fcf9e6012c173da455",
+    "CriticalEmbedding/NewBatch05/PullbackInterval.lean": "e21e9499cbf3a0daf3dd1491b886b35a1bc0be4c6df484361415d7b51fe19e47",
+    "CriticalEmbedding/NewBatch05/PullbackTransport.lean": "26c12adff0104679ede57d6f4a9f93f7d4c87334beba78886a297d678e0649de",
+    "CriticalEmbedding/NewBatch05/TwoLineElection.lean": "d6bce400939fe969d4bdeeac34377c473a398fac9f56c474184e1e74de3b2db5",
+    "CriticalEmbedding/NewBatch05/TwoStepBridge.lean": "c19bba3df7e735e171bc724a7ab9d3c9f3c636b9b204a4a20000301c881dde69",
+    "CriticalEmbedding/NewBatch05/UnitSubdivision.lean": "7f431af5bb8a32e3ca032164a40e7952c8f5aa98204a4832c1a46a00565689c2"
+  },
+  "log_sha256": "8ac11750ea2402e4fd7399f37d886f2496c303e954afd24d9e5a0d79b350b6b9"
+}

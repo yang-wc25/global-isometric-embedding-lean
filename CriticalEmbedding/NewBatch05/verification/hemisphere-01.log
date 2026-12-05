@@ -1,0 +1,31 @@
+CriticalEmbedding/NewBatch05/HemisphereApproximation.lean:46:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch05/HemisphereApproximation.lean:75:10: error: Application type mismatch: The argument
+  ∞
+has type
+  ℕ∞ω
+but is expected to have type
+  ℕ∞
+in the application
+  @exists_contMDiffSection_forall_mem_convex_of_local G inst✝¹⁸ inst✝¹⁷ H inst✝¹⁵ I ?m.725 ?m.726 ?m.727 ?m.728 ?m.729
+    ?m.730 ?m.731 ∞
+CriticalEmbedding/NewBatch05/HemisphereApproximation.lean:86:31: error: typeclass instance problem is stuck
+  IsContMDiffRiemannianBundle ?m.165 ∞ S D
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, third, fourth, fifth, sixth, and tenth type arguments to `IsContMDiffRiemannianBundle` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+'CriticalEmbedding.NewBatch05.exists_smooth_section_positive_pairing' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_smooth_unit_section_in_same_hemisphere' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

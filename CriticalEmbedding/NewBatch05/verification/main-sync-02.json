@@ -1,0 +1,17 @@
+{
+  "head": "d75ef15b3be1ffb308fd2a1b7c8320c2634090d1",
+  "tree": "cb1023d691c00d403f7d65a5a6d81e8e89c76fbf",
+  "changed_count": 559,
+  "groups": {
+    "CriticalEmbedding/CompactParametrix": 57,
+    "CriticalEmbedding/NewBatch01": 101,
+    "CriticalEmbedding/NewBatch02": 65,
+    "CriticalEmbedding/NewBatch06": 64,
+    "CriticalEmbedding/NewBatch07": 70,
+    "CriticalEmbedding/NewBatch09": 183,
+    "CriticalEmbedding/NewBatch10": 19
+  },
+  "modified_existing": [],
+  "missing": [],
+  "removed": []
+}

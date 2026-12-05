@@ -1,0 +1,260 @@
+{
+  "commit": "f031f662a4ca2418646b3135811335f1051aa077",
+  "parent": "39fa74c5c73065ee001b42b4e853d0925110895f",
+  "expected_sha": "39fa74c5c73065ee001b42b4e853d0925110895f",
+  "force": false,
+  "files": [
+    {
+      "path": "CriticalEmbedding/NewBatch05/All.lean",
+      "ok": true,
+      "sha": "692288ab924e5b6dad960e067f263dff5adba0c0"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/UnitSubdivision.lean",
+      "ok": true,
+      "sha": "5e1ae0968c49d10f59c88f4809b09279cb9066ff"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/FiniteTransport.lean",
+      "ok": true,
+      "sha": "33317e6562cbce7f4c7d639abba7cc900018ba0f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/BundleTransport.lean",
+      "ok": true,
+      "sha": "db20df203ec06990308909fda3365ac59cd4fec5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/TwoStepBridge.lean",
+      "ok": true,
+      "sha": "40fa64e199f34865eb401f47792ead0420356a11"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/PullbackInterval.lean",
+      "ok": true,
+      "sha": "76cd2cb121585ebb898e1b9dc44a94a27c587386"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/Checks.lean",
+      "ok": true,
+      "sha": "0a0745cd4d697729e803e427e0359b7e7a37d4b9"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/README.md",
+      "ok": true,
+      "sha": "99bb8bf9c6e2e2c0899aac66dfd1035c3eb42967"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/DEPENDENCIES.md",
+      "ok": true,
+      "sha": "40aa5980f7ab01f60a770e37456d08afeaf9d1ee"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/CLAIM.md",
+      "ok": true,
+      "sha": "fa9a855a83cbac5dffeccb401fd02ef55ee4bf87"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/AUDIT.md",
+      "ok": true,
+      "sha": "4c00821759969f6b5eb92ad6195763ab6100a561"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/AUDIT_NEXT.md",
+      "ok": true,
+      "sha": "9fd5e6cf2731035aa383c09bd23bafe0218d40ec"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/VERIFICATION.md",
+      "ok": true,
+      "sha": "90e654ec3a044353c6ca19fb36b1a6362990e25e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verify.py",
+      "ok": true,
+      "sha": "a637b4cdf25d5f3e372c3fd4347ad7ad5adbbfcb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/bundle-02.json",
+      "ok": true,
+      "sha": "156496eb191f067c9dc51642a11e9b48059f347e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/bundle-02.log",
+      "ok": true,
+      "sha": "e79ebf987dbdbd4bbd99ce86ad3099efe517dc70"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/bundle-03.json",
+      "ok": true,
+      "sha": "5662fd9a364a418b3e5877014e3b6e839bea63a2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/bundle-03.log",
+      "ok": true,
+      "sha": "6d9fd7ad512c3873766479df99d69d24a2ff9b24"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/bundle-04.json",
+      "ok": true,
+      "sha": "330a1f39b2f34f4134c3c0277398530b4e81edaa"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/bundle-04.log",
+      "ok": true,
+      "sha": "5a4f940cae815bc732feeb81a73d9f0ee0e77ff2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/bundle-05.json",
+      "ok": true,
+      "sha": "2b9006c5ca2e5e31534e12ed1812667d18ce90b3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/bundle-05.log",
+      "ok": true,
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/bundle-basics-01.json",
+      "ok": true,
+      "sha": "f2b3bac5b27c1ea8e28196110f55d1c29fa5613b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/bundle-basics-01.log",
+      "ok": true,
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/bundle-basics-direct-01.json",
+      "ok": true,
+      "sha": "9edb39c06f2f1714d1d9d9fe85732a1806537ead"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/cache-extension.json",
+      "ok": true,
+      "sha": "e4e52eda15c50d29276bf2f5c8ea15e4ecfd1585"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/cache-extension.log",
+      "ok": true,
+      "sha": "f34ed5071c1dd72315975e31e05c23aaca32757e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/checks-independent.json",
+      "ok": true,
+      "sha": "47290f349e18d0c2983963386ae3be6553752374"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/checks-independent.log",
+      "ok": true,
+      "sha": "6ba93ea4522b8a9f7274b885462f4dbd13456983"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/dependency-build-2.json",
+      "ok": true,
+      "sha": "469ec48fc38ebd8f9c80d7825158ddb8b8cd55cf"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/dependency-build-2.log",
+      "ok": true,
+      "sha": "3cfbebfb15e1349da9a5e66629cd2cf752c48ac8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/dependency-build.json",
+      "ok": true,
+      "sha": "d2d992bebb189e5f41eb085d740b7e4b95403a12"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/dependency-build.log",
+      "ok": true,
+      "sha": "fb94d2ddedd4238580dd078524466c4681b5d3b4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/finite-transport-axioms.log",
+      "ok": true,
+      "sha": "e9e4420bacc338f11f38692bb1aa60f259527377"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/finite-transport-producer.log",
+      "ok": true,
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/finite-transport.json",
+      "ok": true,
+      "sha": "d922f0c300cf203db03a95a0197cec188f076a78"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/main-sync-01.json",
+      "ok": true,
+      "sha": "cfb41acdda9eadea9641460b18df8c29693e5302"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet1-lake.json",
+      "ok": true,
+      "sha": "56f85179252c7ed5dbc5f36a85348d6c613bad92"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet1-lake.log",
+      "ok": true,
+      "sha": "60496e94bda65129f61c01988b9700445c97b878"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/packet1-source-scan.json",
+      "ok": true,
+      "sha": "035060cc2f5b733daff6627f822ea61721cf6053"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/pullback-interval-axioms.log",
+      "ok": true,
+      "sha": "5a8d731ae5df57e05cef8cfa065e8d4beef64d6a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/pullback-interval-producer.log",
+      "ok": true,
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/pullback-interval.json",
+      "ok": true,
+      "sha": "3d22f388f54981c134cf147fa4c948225d964a4a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/pulse-rotation-upstream.json",
+      "ok": true,
+      "sha": "61bf8ea12968202f6e4916a0669ee0b8dd943232"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/pulse-rotation-upstream.log",
+      "ok": true,
+      "sha": "80d5acf50f4e2f6512578ff856d82757bbded191"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/two-step-01.json",
+      "ok": true,
+      "sha": "582c82d86da24db747358f09c95fa26e873d0d12"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/two-step-01.log",
+      "ok": true,
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/unit-subdivision-axioms.log",
+      "ok": true,
+      "sha": "44d8e35dbc9e536be7c8d6450f85e4b68073c2ff"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/unit-subdivision-producer.log",
+      "ok": true,
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch05/verification/unit-subdivision.json",
+      "ok": true,
+      "sha": "e5b1c884bc108a92ccb8d26e8efbc37189f242c9"
+    }
+  ],
+  "all_exact": true,
+  "scope": "Full UTF-8 content readback at the immutable published commit; compared with the exact submitted file text."
+}

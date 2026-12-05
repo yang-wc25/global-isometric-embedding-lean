@@ -1,0 +1,3 @@
+'CriticalEmbedding.NewBatch05.exists_continuous_unit_complement_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,16 @@
+CriticalEmbedding/NewBatch05/SmoothBundleIsomorphism.lean:105:6: error: Type mismatch: After simplification, term
+  he
+ has type
+  (Trivialization.continuousLinearMapAt ℝ e x₀) (↑(Trivialization.symmL ℝ e ↑b₀) v) =
+    (Trivialization.continuousLinearMapAt ℝ e x₀) (↑(Trivialization.symmL ℝ e ↑b₀) w)
+but is expected to have type
+  v = w
+CriticalEmbedding/NewBatch05/SmoothBundleIsomorphism.lean:129:10: error(lean.unknownIdentifier): Unknown identifier `nhdsWithin_of_mem`
+'CriticalEmbedding.NewBatch05.exists_smooth_positive_bundle_monomorphism' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch05.exists_smooth_bundle_isomorphism_of_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

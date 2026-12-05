@@ -1,0 +1,43 @@
+CriticalEmbedding/NewBatch05/TwoLineElection.lean:72:30: error: typeclass instance problem is stuck
+  HSMul ?m.350 V V
+
+Note: Lean will not try to resolve this typeclass instance problem because the first type argument to `HSMul` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+CriticalEmbedding/NewBatch05/TwoLineElection.lean:124:8: error: automatically included section variable(s) unused in theorem `_private.CriticalEmbedding.NewBatch05.TwoLineElection.0.CriticalEmbedding.NewBatch05.smooth_synthesis`:
+  [FiniteDimensional ℝ G]
+  [IsManifold 𝓘(ℝ, G) ∞ M]
+  [FiniteDimensional ℝ S]
+  [ContMDiffVectorBundle ∞ S D 𝓘(ℝ, G)]
+  [IsContMDiffRiemannianBundle 𝓘(ℝ, G) ∞ S D]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ
+  G] [IsManifold 𝓘(ℝ, G) ∞
+  M] [FiniteDimensional ℝ
+  S] [ContMDiffVectorBundle ∞ S D 𝓘(ℝ, G)] [IsContMDiffRiemannianBundle 𝓘(ℝ, G) ∞ S D] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+CriticalEmbedding/NewBatch05/TwoLineElection.lean:160:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch05/TwoLineElection.lean:161:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CriticalEmbedding/NewBatch05/TwoLineElection.lean:200:6: error: Application type mismatch: The argument
+  ContMDiff.inner_bundle hv hv x
+has type
+  ContMDiffAt.{0, u_2, u_2, u_3, 0, 0, 0} 𝓘(ℝ, G) 𝓘(ℝ, ℝ) ∞ (fun b => ⟪v b, v b⟫_ℝ) x
+but is expected to have type
+  ContMDiffAt.{0, ?u.269, ?u.268, u_5, 0, 0, 0} ?m.390 𝓘(ℝ, ℝ) ?m.400 (inner ℝ (v x)) (v x)
+in the application
+  ContDiffAt.comp_contMDiffAt (Real.contDiffAt_sqrt (inner_self_ne_zero.mpr (hn x))) (ContMDiff.inner_bundle hv hv x)

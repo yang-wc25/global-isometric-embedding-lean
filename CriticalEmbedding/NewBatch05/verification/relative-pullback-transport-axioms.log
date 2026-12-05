@@ -1,0 +1,22 @@
+@CriticalEmbedding.NewBatch05.exists_interval_transport_extending_slice : ∀ {A : Type u_1} [inst : TopologicalSpace A]
+  [CompactSpace A] {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] {E : A → Type u_3}
+  [inst_4 : (a : A) → NormedAddCommGroup (E a)] [inst_5 : (a : A) → InnerProductSpace ℝ (E a)]
+  [inst_6 : TopologicalSpace (Bundle.TotalSpace F E)] [inst_7 : FiberBundle F E] [inst_8 : VectorBundle ℝ F E]
+  [IsContinuousRiemannianBundle F E] (u v : (b : A × ↑unitInterval) → E b.1),
+  (Continuous fun b => ⟨b, u b⟩) →
+    (Continuous fun b => ⟨b, v b⟩) →
+      (∀ (b : A × ↑unitInterval), ‖u b‖ = 1) →
+        (∀ (b : A × ↑unitInterval), ‖v b‖ = 1) →
+          ∀ (Q₀ : (a : A) → E a ≃ₗᵢ[ℝ] E a),
+            (∀ (a : A), (Q₀ a) (u (a, 0)) = v (a, 0)) →
+              (Continuous fun z => ⟨z.proj, (Q₀ z.proj) z.snd⟩) →
+                (Continuous fun z => ⟨z.proj, (Q₀ z.proj).symm z.snd⟩) →
+                  let f := Prod.fst;
+                  ∃ Q,
+                    (∀ (b : A × ↑unitInterval), (Q b) (u b) = v b) ∧
+                      (∀ (a : A), Q (a, 0) = Q₀ a) ∧
+                        (Continuous fun z => ⟨z.proj, (Q z.proj) z.snd⟩) ∧
+                          Continuous fun z => ⟨z.proj, (Q z.proj).symm z.snd⟩
+'CriticalEmbedding.NewBatch05.exists_interval_transport_extending_slice' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

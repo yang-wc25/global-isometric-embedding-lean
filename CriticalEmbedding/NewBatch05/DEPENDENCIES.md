@@ -33,6 +33,44 @@ For UT5f the intended invariant at each cancellation stage is continuity on the 
 
 UT5g supplies an alternative that accepts continuous endpoints at every iteration. Smooth them into their own open hemispheres, elect one auxiliary unit for the two resulting smooth sections using UT5c, then concatenate the four chords from the original first unit to its approximation, to the auxiliary unit, to the second approximation, to the original second unit. No new avoidance margin or globally smooth original endpoints are assumed. The final globally smooth bundle isomorphism remains a separate approximation step. B10's actual `projectedStableEquiv` and inverse formulas are the intended reuse for nonisometric named-line cancellation; their linear algebra is not duplicated here.
 
+## Continued production and smoothing subgraph
+
+The first packet was published at `f031f662a4ca2418646b3135811335f1051aa077`; all 50 files were fully read back and matched, and its post-readback three-target Lake build exited 0 (2,899 jobs). The following statuses concern ongoing work after that immutable packet.
+
+| Node | Exact output and dependency | Current status |
+| --- | --- | --- |
+| UT5c | An actual smooth common auxiliary unit avoiding both prescribed endpoint antipodes in a nontrivial bundle | All 5 public declarations strictly compiled, standard three axioms |
+| UT5e | Real pullback transport, inverse and perpendicular-space homeomorphism, retaining stationary-fiber identity | Both declarations strictly compiled and independently queried |
+| UT5f | Extend a supplied zero-slice isometry exactly to the cylinder; the entire operator agrees on the zero slice | Strictly compiled and independently queried in `RelativePullbackTransport.lean` |
+| UT5g | Continuous unit to smooth unit with strictly positive pairing | `hemisphere-03` strict exit 0, both declarations use only standard axioms |
+| UT5g2 | Elect a continuous complement transport from continuous endpoint units using UT5c/g and the same two successive transports | `continuous-unit-01` strict exit 0; actual same Q and both perpendicular-space formulas |
+| UT5e2 | Elect the full pulse transport without a supplied homotopy or supplied auxiliary section | `dimension-pulse-02` strict exit 0; actual zero-slice election then UT5f |
+| UT5h1 | Convex positive-pairing tests and their uniform positivity on a neighborhood, with a fixed finite source model and actual Riemannian target fibers | `positive-pairing-02` strict exit 0; five declarations, standard axioms |
+| UT5h2 | Continuous actual bundle injection to a smooth Hom section satisfying those same directional tests | `smooth-bundle-02` strict exit 0; UT5h1, original supported spanning sections, actual source chart and Mathlib convex selection |
+| UT5h3 | Same smooth equivalence and its smooth inverse for equal-rank input equivalences | `smooth-bundle-02` strict exit 0; existing `Phase1.contMDiff_bundle_inverse`; qualitative equivalence |
+| UT6 | Actual one-line cancellation between nontrivial bundles, preserving the same fiber CLE and inverse on total spaces | `NamedLineCancellation.lean` strict source and independent consumer exit 0; belongs to the subsequent packet |
+| UT7 | Elect and cancel two actual stable splittings into the same pulse target | Registered 7442090430; separate `ElectedLineCancellation.lean` verification in progress |
+| UT8 | Actual canonical Riesz right inverse and smooth scalar-row kernel splitting | Registered 7442195655 before implementation; `RieszRowSplitting.lean` |
+| UT9 | Prefixes and next residual rows of the same full held operator | Registered 7442195655 before implementation; `HeldRowPrefixes.lean` |
+
+UT6 takes a continuous stabilized `J_x : (U_x × ℝ) ≃L V_x`, its continuous inverse, a section `k`, and an actual continuous fiber isometry `Q` carrying normalized `J_x(0,1)` to `k_x`. It constructs `C_x : U_x ≃L k_xᗮ` and a base-preserving homeomorphism from `TotalSpace U` to the actual perpendicular total space. Its forward action is the projection of `Q J(w,0)` and its inverse is the first component of `J⁻¹ Q⁻¹`. The unit norm and continuity of `k` follow from these inputs. The rank-based producer supplies `Q` in the intended pulse application. The initial stabilized data, identifications of the remaining canonical summands and the full finite iteration remain separate obligations.
+
+Exact B10 reuse for UT6: `TransverseComplement.lean` blob `ab9d3b231c7fa8225af88bbf906b298cf1b5705f`, `ProjectedStableInverse.lean` blob `418c54ba3671679c549b77a1c8fb553ae873792c`, both verified on published main. Their pointwise projection algebra is not duplicated.
+
+UT7 (`ElectedLineCancellation.lean`) takes two actual stable splittings
+`J_z : (U_z × ℝ) ≃L D_a` and `K_z : (W_z × ℝ) ≃L D_a` into the same interval-pullback target,
+with continuous forward and inverse total-space actions. The target is a smooth Riemannian
+bundle on the compact boundaryless zero slice, of rank greater than its base dimension plus one.
+UT5e2 elects one `Q` for their normalized last images. UT6 applied to `J,Q` and to `K,id`
+then gives two equivalences to the same true perpendicular space. Composing the first with
+the inverse of the second yields one `U_z ≃L W_z` and a base-preserving homeomorphism
+of the actual total spaces, with both formulas agreeing with that same fiber equivalence.
+No `Q`, homotopy or auxiliary section appears as an input of UT7. The identity of the
+remaining target follows from the second actual stable splitting, without treating its
+transverse image as orthogonal or replacing the ordinary product norm by a Hilbert norm.
+The complete finite iteration and production of its successive stable splittings remain
+separate nodes.
+
 ## Fixed quantifier and type commitments
 
 1. A base B with a topology and CompactSpace B. No Nonempty B premise.

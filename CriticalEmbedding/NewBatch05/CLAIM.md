@@ -1,5 +1,7 @@
 【临界维 Lean｜新增批 B05/10｜互补节点独立认领】
 
+## Initial registration snapshot
+
 本窗为用户新增批 #5，不是原 #5 Stress 续接。现时 main=a862fc21c96dc7041e485a5c4f620df6d0a19391；已核对完整 2986 项树、COORDINATION.md、DEPENDENCY_GRAPH.md、REUSE.md、原十窗 Issue #1 认领/接续及第2页 B01.QD1–QD4。该快照无 AGENTS.md、无 claims/；不重认领原 S01–S04，也不改原团队、目录和租约。
 
 仅新增 CriticalEmbedding/NewBatch05/。互补支撑节点 B05.UT1–UT4（固定 TeX1542–1546，辅助原 S04a 稳定丛消去）：
@@ -14,4 +16,20 @@ UT4 精确连接到原一条稳定直线消去的中间步骤，独立检查公�
 复用Mathlib56a005855ea17e0b0958f73ec801ae140b0a1679、globalEmbedding3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b；已有lakefile/manifest已接入，局部JanetCartan与SphereEversion按既有复用审计保持来源/许可/编译边界，不新增依赖。自己的DAG/签名先落在本路径；公共DAG冻结前只编独立节点，不改公共入口。
 
 仅3名指定直属gpt-6.2-astra ultra，定义/桥接、证明、独立审查，无孙代理、额外窗口或任何定时任务。工具链与正在恢复的固定依赖只读复用 /workspace/scratch/f5a7ae6d542e；本窗独立源码和构建输出在 /workspace/scratch/b3e2c98215a8。发布由主协调者基于届时最新main、expected_sha、force=false，并逐文件完整读回。此条仅登记认领，尚无本窗成功编译结论。
+
+## Registered continuations
+
+- 7441052713: UT5 actual nontrivial-bundle two-line election; fixed-ambient omitted-point work stays with B02/B10.
+- 7441327639: actual pullback transport and same-hemisphere smoothing.
+- 7441409179: first packet f031f662a4ca2418646b3135811335f1051aa077; all 50 submitted contents read back exactly.
+- 7441578883: actual convex positive-pairing selection and qualitative smooth bundle isomorphism.
+- 7441850794: UT6 true one-line cancellation, directly reusing B10's published transverse-complement algebra.
+- 7442090430: UT7 election followed by two actual one-line cancellations into the same pullback target.
+- 7442195655: UT8 canonical Riesz scalar-row splitting and UT9 the same held table's named prefixes; fine plan written first in ROW_CANCELLATION_PLAN.md.
+
+These registrations remain support nodes for original Stress S04a. The
+actual initial held epimorphism, the complete finite iteration and the
+global target theorem are not claimed proved by these partial packets.
+Only current receipts with successful exits justify each verification
+status in README.md and VERIFICATION.md.
 

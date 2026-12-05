@@ -52,3 +52,80 @@ or failed attempt provides no successful verification evidence. Cache restoratio
 receipts concern dependencies, not theorem compilation. Any additional draft
 outside the first packet must receive its own strict build and independent axiom
 audit before being listed as proved.
+
+## First-packet publication and actual readback build
+
+The first packet was published as
+`f031f662a4ca2418646b3135811335f1051aa077`, with parent/expected SHA
+`39fa74c5c73065ee001b42b4e853d0925110895f` and `force=false`.
+`packet1-readback.json` records all 50 complete submitted contents matching
+the immutable commit. After this readback the same three explicit Lake
+targets actually exited 0 again: 2,899 jobs, 2.248133 seconds, raw output
+SHA256 `3370784cb40e63ec7f06da28baf278739cac9c0f2190d1cc26b5c54d4bd5a575`.
+The first seven Lean source hashes still match the published packet.
+
+## Second packet: frozen 19 producers and 4 independent consumers
+
+| Production source | Successful strict receipt | Queried public declarations |
+| --- | --- | --- |
+| `TwoLineElection.lean` | `election-strict-03.json` | 5 |
+| `HemisphereApproximation.lean` | `hemisphere-03.json` | 2 |
+| `PullbackTransport.lean` | `pullback-transport.json` | 2 |
+| `RelativePullbackTransport.lean` | `relative-pullback-transport.json` | 1 |
+| `ContinuousUnitTransport.lean` | `continuous-unit-01.json` | 1 |
+| `DimensionPulseTransport.lean` | `dimension-pulse-02.json` | 1 |
+| `PositivePairingSelection.lean` | `positive-pairing-02.json` | 5 |
+| `SmoothBundleIsomorphism.lean` | `smooth-bundle-02.json` | 2 |
+
+The independent `ChecksNext.lean` compilation used
+`-j1 -DwarningAsError=true`, the real common module search path, and a
+separate output object. The success receipt is
+`checks-next-independent-02.json`; it checks every printed declaration
+against the exact 23-query source list and checks all eight imported source
+hashes and eight imported object hashes before and after. Actual exit: 0.
+Every closure is exactly `propext`, `Classical.choice`, `Quot.sound`.
+
+- Consumer source SHA256:
+  `1da64a5afb55b2ad7da7d7f75e5e2d0a4d3a3b18fa076fc56a7706e24fdd9020`.
+- Complete independent output SHA256:
+  `1961af5b168322d682f5e0435a3fb61fa743ab2c895d74fef459bd57ee2d4111`.
+- Independent consumer object SHA256:
+  `1cf55bf1da6b541b2b139fcdcac8f607ae7dfcfedbd8a6f0ccd2bd440f2d8e6e`.
+
+The first independent attempt exited 1 because an unused smooth-metric
+typeclass was carried into the fourth consumer. Its real receipt and log
+are retained as `checks-next-independent-01.*`. The corrected statement
+keeps the actual continuous target metric needed by the producer; it does
+not add an assumption. The final strict run, rather than an axiom print
+from a failed run, supplies the successful evidence.
+
+Earlier unsuccessful election, hemisphere, positive-pairing, smoothing and
+pullback-instance attempts keep their actual exits in the raw receipts.
+Lean error recovery can mention `sorryAx` in a failed run; none of those
+outputs is used as evidence for a proved declaration. No source admits or
+custom axioms are introduced by the successful packet.
+
+The required integration command is:
+
+```sh
+lake build CriticalEmbedding.NewBatch05.AllNext CriticalEmbedding.NewBatch05.ChecksNext CriticalEmbedding.NewBatch05.Checks CriticalEmbedding
+```
+
+This exact four-target command actually exited 0 as `packet2-lake-01`:
+3,224 jobs in 37.844713 seconds, beginning at 2026-12-05 17:44:13 UTC.
+All 17 sources in the two packet scopes have equal before/after/current
+hashes. Its complete output SHA256 is
+`fb25ccfa50bcbb84f7339095adc7be4196e8cb7c718b88df8615a69775860880`.
+Upstream module-system import warnings are preserved; the separate strict
+producer and independent consumer runs are the warning-as-error evidence.
+
+The synchronized prepublication parent is
+`78b81fa5167c954496b28462b5d38e06a164c099`; publication uses an exact
+expected SHA and `force=false`. The source sync receipts record matching
+Git blobs for all copied upstream additions. Neither this explicit build
+nor the unchanged default proposition-definition entry is the Theorem 1
+release gate. The first entry still has no inhabitant proving the target.
+
+`NamedLineCancellation`, `ElectedLineCancellation`, `RieszRowSplitting`
+and `HeldRowPrefixes` are subsequent registered leaves. Their sources and
+future checks do not enlarge this second packet's 23-query count.
