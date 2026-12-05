@@ -1,0 +1,31 @@
+{
+  "queued_unix": 1796492967.32648,
+  "base_main": "78b81fa5167c954496b28462b5d38e06a164c099",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "FiniteMaterialCharts": "32d0fe91ed54adfaf44a4d26c7189321b985ec3701b7da7a963488838c9ca6bb",
+    "BlockResidualBounds": "779e96d1b235b73efbb102e7f9d2ff08eecb85f46567513ae7ff02c34f20bf97",
+    "Checks": "a66ab32eb87b07901fe9e5480a5b797e9df85fca61c49b05811e0454b0faeedf"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Transfer.Checks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796493512.1301982,
+      "finished_unix": 1796493679.16169,
+      "exit_code": 1,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/transfer-first/lake.log",
+      "log_sha256": "31b5397253ef22f44a381bf3e9a3d7ac97086938f162fa7488655498adb4e991"
+    }
+  ],
+  "scope": "TR1\u20134 adapter only; actual Q04 inputs remain upstream",
+  "lock_acquired_unix": 1796493512.129122,
+  "finished_unix": 1796493679.163362,
+  "passed": false
+}

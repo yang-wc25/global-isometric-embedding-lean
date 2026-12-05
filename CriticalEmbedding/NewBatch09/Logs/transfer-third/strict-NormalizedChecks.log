@@ -1,0 +1,20 @@
+@fixedChartResidualBounds_of_finite_material_normalized_bounds : ∀ {n : ℕ} {M : Type u_1} {ι : Type u_2}
+  [inst : TopologicalSpace M] [inst_1 : ChartedSpace (E n) M]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M] [Fintype ι]
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (F : ℕ → M → E (criticalDim n)) (μ : ℝ) (h : ℕ → ℝ) (e : ι → OpenPartialHomeomorph M (E n)),
+  (∀ (i : ι), e i ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M) →
+    (∀ (x : M),
+        ∃ C,
+          ∀ᶠ (j : ℕ) in Filter.atTop,
+            ∃ i,
+              x ∈ (e i).source ∧
+                ‖Convergence.Smoothing.chartTensorField (e i) (Convergence.physicalDividedResidual g F μ h j)
+                      (↑(e i) x)‖ ≤
+                  C) →
+      Endpoint.FixedChartResidualBounds g F μ h
+'CriticalEmbedding.NewBatch09.fixedChartResidualBounds_of_finite_material_normalized_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

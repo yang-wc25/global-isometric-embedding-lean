@@ -105,3 +105,35 @@ The global endpoint additionally needs the actual prescribed residual to go
 to zero and its quantitative embedding separation to persist. Full Gram
 summability alone supplies neither assertion. The default target remains a
 proposition definition. No fatal counterexample to the manuscript is claimed.
+
+
+## TR1–5: fixed material tensor observations (verified separate package)
+
+The graph was fixed in `TRANSFER_PLAN.md` before implementation, at Issue #1
+comments 7442410227 and 7442648388. The five source modules are independent
+of the earlier quantitative-tail package.
+
+| Node | File | Actual reused edge and output |
+|---|---|---|
+| TR1 | `Transfer/FiniteMaterialCharts.lean` | The same covariant tensor in two maximal charts, composed with the actual transition derivative in both slots. A fixed finite family gives a point-dependent sum of squared transition norms. |
+| TR2 | same file | The full operator estimate bounds each two-unit-basis coefficient with no additional dimension factor. |
+| TR3 | `Transfer/BlockResidualBounds.lean` | Strict block entries and the original h recurrence spend the budget at the actual update's block, including its last operation. |
+| TR4 | same file | Genuine outgoing tensor estimates plus TR1–3 feed the existing Endpoint normalization, preserving the original g and actual F(j+1). |
+| TR5 | `Transfer/NormalizedMaterialBounds.lean` | Already normalized full-tensor tables in the same finite material family directly feed `FixedChartResidualBounds` for the same physical history. |
+| TR review | `Transfer/Checks.lean`, `Transfer/NormalizedChecks.lean` | Both transition slots, empty family, exact stage boundary; fourteen actual standard-only axiom queries and all five fresh strict compiles. |
+
+The existing `MetricHistory` mu-only divided residual is not the h-normalized
+residual required by TR5. The full comparison estimate at selected scalar
+slots does not by itself give the actual original residual's full tensor.
+These producers remain explicit upstream obligations. TR1–5 change no public
+root theorem, lakefile, or other window's file.
+
+## Next fixed graphs, not yet counted as verified
+
+NS1–4 is in `NORMAL_PLAN.md`, registered at 7442760146. PN1–4 is in
+`PROJECTED_NORMAL_PLAN.md`, registered at 7443026730. They are genuine-normal
+strain and projected-shape consumers within this namespace. Their statements
+retain the required open normality germ and actual shape regularity; they do
+not infer smooth normal projections across a rank change. Their unverified
+sources are excluded from the transfer publication. Compilation and exact
+axiom receipts are still required before either graph is counted.

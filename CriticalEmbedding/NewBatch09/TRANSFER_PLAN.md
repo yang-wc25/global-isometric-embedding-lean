@@ -106,3 +106,36 @@ claimed as constructed by this adapter. In particular the same actual V must
 satisfy all comparison and velocity estimates, and the full history cross term
 from TeX 3527–3540 must be retained. This package cannot by itself prove Q04,
 global metric equality, preserved embedding, or Theorem 1.
+
+## TR5: direct input from an already normalized material table
+
+This additional edge is registered after the complete TR1–4 contract and
+before its own implementation. It does not alter the frozen TR1–4 source batch.
+Original Issue comment 7425015835 reports an ActualLowGradeStep normalized
+residual table, but the exact unpublished Lean source must not be invented.
+The explicit published tensor interfaces already determine the following
+useful, strictly weaker input route.
+
+`Transfer/NormalizedMaterialBounds.lean` (proof agent) will expose
+`fixedChartResidualBounds_of_finite_material_normalized_bounds`. For the same
+independent g, F, μ, h and fixed finite maximal material family e, assume
+
+```text
+∀ x, ∃ C : ℝ, ∀ᶠ j in atTop, ∃ i,
+  x ∈ (e i).source ∧
+  ‖chartTensorField (e i) (physicalDividedResidual g F μ h j) (e i x)‖ ≤ C.
+```
+
+The conclusion is the original `Endpoint.FixedChartResidualBounds g F μ h`.
+The proof uses TR1 with fixed observer chartAt x and constant
+`C * materialChartTensorPrice e x`. No power recurrence, block entrance price,
+positivity of μ or h, or positivity of C is required by this pure coordinate
+adapter. The actual physical endpoint separately supplies 0<μ and positive
+amplitudes. A degenerate zero normalization alone is never an isometry result.
+
+This route is needed because a normalized outgoing bound at most one does
+not, by itself, imply the pre-division stronger power h^(q+1/64) with a
+preassigned block constant. TR3 consumes that genuine stronger estimate when
+it is supplied by L03; TR5 consumes the actual normalized table directly.
+The independently authored `Transfer/NormalizedChecks.lean` checks the exact
+signature and kernel axioms. It does not modify the queued TR1–4 check source.

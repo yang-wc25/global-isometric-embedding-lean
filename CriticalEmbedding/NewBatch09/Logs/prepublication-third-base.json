@@ -1,0 +1,276 @@
+{
+  "base": "46aeee674f698f58c2bc1cdc2c1a43f6d74fc789",
+  "head": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+  "time_unix": 1796495302.7615798,
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "blob_sha": "dc44c4e17ec56c3b0383de5fce7c01ea26bb6517",
+      "status": "modified",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "blob_sha": "2f18608f77a532ee38ad40dc73281fba87f7c75f",
+      "status": "modified",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/DAG.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/EXTERIOR_INTEGRATION.md",
+      "blob_sha": "9d0e893ea2d61251fa14083046e1063ee13ac6cb",
+      "status": "modified",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/EXTERIOR_INTEGRATION.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean",
+      "blob_sha": "6d56fb380324d9c200c64e91584033fef07d7fc4",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean",
+      "blob_sha": "4d9c19304727108345a39b8dd6b1793f4276198a",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean",
+      "blob_sha": "71eb56cd3567ebad3cfac9aeb87c3adc7124c8dd",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean",
+      "blob_sha": "e6a70ff4e87b1ce5e141a947d639007d47cdb664",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HILBERT_PACKET_AUDIT.md",
+      "blob_sha": "365ae3c7701be810748ec9ac30cac6bafdd08ef3",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/HILBERT_PACKET_AUDIT.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HILBERT_VERIFICATION.json",
+      "blob_sha": "4d1094b19681d159bf6bd650631fd6b6daccbfe8",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/HILBERT_VERIFICATION.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorAdjoint-ext_post13.json",
+      "blob_sha": "b5cca215698775a44587428574d4a3545001d8c3",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/ExteriorAdjoint-ext_post13.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorAdjoint-ext_post13.log",
+      "blob_sha": "e6b7db7d92b81f0c8e5ca52dfad96ec8e4a8a457",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/ExteriorAdjoint-ext_post13.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorAdjoint-hilbert04.json",
+      "blob_sha": "6f04fbe0cbe1f4c4084032cf9ab532b0397a746d",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/ExteriorAdjoint-hilbert04.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorAdjoint-hilbert04.log",
+      "blob_sha": "204dc46d92fe3c671a16eb719ac2dabaa8a2b3c5",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/ExteriorAdjoint-hilbert04.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbert-ext_all01.json",
+      "blob_sha": "cda696c67aaf234c50c57a487c7a3e7d95e0437b",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbert-ext_all01.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbert-ext_all01.log",
+      "blob_sha": "f729c1079e978957a0748bc43044b8fb5160d7b1",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbert-ext_all01.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertChecks-hilbert04.json",
+      "blob_sha": "2c8743a79b4fe972b55ddb1516e637364985dc77",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertChecks-hilbert04.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertChecks-hilbert04.log",
+      "blob_sha": "ed74c8f02f3dbba920ca85a3b3119c898ad3d993",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertChecks-hilbert04.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertChecks-hilbert05.json",
+      "blob_sha": "605ccae0a752d2b261354ebc88c25368245b537a",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertChecks-hilbert05.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertChecks-hilbert05.log",
+      "blob_sha": "eda25e8d48888283a12c165c103a3edef96452c8",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/ExteriorHilbertChecks-hilbert05.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorMatrix-ext_lake03.json",
+      "blob_sha": "4d48332833f24f33c95b6a8ca85a2e1dcc1addb8",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/ExteriorMatrix-ext_lake03.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/ExteriorMatrix-ext_lake03.log",
+      "blob_sha": "8a20f062279104fc63b98021e3f4c5988d0aa66a",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/ExteriorMatrix-ext_lake03.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclidean-ext_post13.json",
+      "blob_sha": "679f271cf4bf47119d0ba864828790201ec57be4",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/TensorEuclidean-ext_post13.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclidean-ext_post13.log",
+      "blob_sha": "45066e147df9969c124d0ad9ea337a5f3b7baab3",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/TensorEuclidean-ext_post13.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclidean-tensor01.json",
+      "blob_sha": "efe7c848618dae6f692d40a559e1c3db47f8e093",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/TensorEuclidean-tensor01.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclidean-tensor01.log",
+      "blob_sha": "e14e8ce4e46326801e744723dc9ef39b74caabca",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/TensorEuclidean-tensor01.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclideanChecks-ext_post13.json",
+      "blob_sha": "00d6562fb5e2e49b9d4621c1167c5c6ca309b864",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/TensorEuclideanChecks-ext_post13.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclideanChecks-ext_post13.log",
+      "blob_sha": "a7fe56249f7f2ef50713f20be14cfa96c9ec8276",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/TensorEuclideanChecks-ext_post13.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclideanChecks-hilbert04.json",
+      "blob_sha": "4a277ed406998a2a0eccb929117641040f4ccafb",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/TensorEuclideanChecks-hilbert04.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/TensorEuclideanChecks-hilbert04.log",
+      "blob_sha": "d3de72ecaa308400b12a6a6046090dcb92efbb05",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/TensorEuclideanChecks-hilbert04.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-hilbert_lake01.json",
+      "blob_sha": "71cb6acdd21803a6e31bf88bb8bb0f309f36544e",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/selected-lake-hilbert_lake01.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-hilbert_lake01.log",
+      "blob_sha": "8a1b5e2f7e5f118339111ecc9c0a0eac3778489e",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/Logs/selected-lake-hilbert_lake01.log"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PARITY_PLAN.md",
+      "blob_sha": "d9624e3dceeeba94035ac4e2b03a94377d8b5a2e",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/PARITY_PLAN.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PUBLICATION_SCOPE.md",
+      "blob_sha": "2db8ec45e3d8d2205b8da309e5e0df7641afd48b",
+      "status": "modified",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/PUBLICATION_SCOPE.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_INTEGRATION_DOCS.json",
+      "blob_sha": "89c2c6a93d31ca1d9e3568816295995afd013606",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/READBACK_INTEGRATION_DOCS.json"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "blob_sha": "d218776503826cfca9f7e759a37415e51978b7da",
+      "status": "modified",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/README.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TENSOR_AUDIT.md",
+      "blob_sha": "ea602f9890cb252f2118d7a92782528646000d8e",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/TENSOR_AUDIT.md"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean",
+      "blob_sha": "957b32e631e20c8c3f31d26bb76e2dd63df7a1ba",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/TensorEuclidean.lean"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean",
+      "blob_sha": "46ab97cb60cb89e2951e7804071e39764ae887a2",
+      "status": "added",
+      "verified": true,
+      "source": "/workspace/scratch/279a81981324/repo/CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean"
+    }
+  ],
+  "missing": [],
+  "existing_lean_modified": [],
+  "scope": "Fresh publication parent; new unimported CompactParametrix leaves do not change existing checked inputs"
+}

@@ -1,0 +1,141 @@
+{
+  "queued_unix": 1796494693.9841087,
+  "base_main": "503412ca3a8185d22246ae2d2cffee9ab0a7abe5",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "FiniteMaterialCharts": "2c3993a2017619714db15c9b1b03d8a520acc9df2ab392df43d10b9a61641cab",
+    "BlockResidualBounds": "779e96d1b235b73efbb102e7f9d2ff08eecb85f46567513ae7ff02c34f20bf97",
+    "Checks": "3b63aa500b9ac570e1f6df893071a8bdd94ce92d51c9c1a571fb7d50524adfc1",
+    "NormalizedMaterialBounds": "7cfc3346a0ea269ce77b6c0f06aaf4c886b2acf42c84b247c9ba2d3b87051ec7",
+    "NormalizedChecks": "e539e6d9bb1fbbc74623b36b2d8129a4ffa6c32357204114cb8865986bdf8d8e"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Transfer.Checks",
+        "CriticalEmbedding.NewBatch09.Transfer.NormalizedChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796494919.718424,
+      "finished_unix": 1796494937.429327,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/transfer-third/lake.log",
+      "log_sha256": "3f1b64dfd5e9c094edb0f327d976272b1d78725d4e11d24ad60eaefb0c998c55"
+    },
+    {
+      "name": "strict-FiniteMaterialCharts",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Transfer/FiniteMaterialCharts.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Transfer/FiniteMaterialCharts.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Transfer/FiniteMaterialCharts.lean"
+      ],
+      "started_unix": 1796494947.6985004,
+      "finished_unix": 1796494951.5519059,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/transfer-third/strict-FiniteMaterialCharts.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-BlockResidualBounds",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Transfer/BlockResidualBounds.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Transfer/BlockResidualBounds.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Transfer/BlockResidualBounds.lean"
+      ],
+      "started_unix": 1796494951.55281,
+      "finished_unix": 1796494955.4588892,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/transfer-third/strict-BlockResidualBounds.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-Checks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Transfer/Checks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Transfer/Checks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Transfer/Checks.lean"
+      ],
+      "started_unix": 1796494955.4597452,
+      "finished_unix": 1796494958.2692616,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/transfer-third/strict-Checks.log",
+      "log_sha256": "dc3834690fd0152bdd7563d9bf26b66e8659e23d95a6c5f47b34c12a0861e225"
+    },
+    {
+      "name": "strict-NormalizedMaterialBounds",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Transfer/NormalizedMaterialBounds.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Transfer/NormalizedMaterialBounds.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Transfer/NormalizedMaterialBounds.lean"
+      ],
+      "started_unix": 1796494958.2700458,
+      "finished_unix": 1796494961.6790628,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/transfer-third/strict-NormalizedMaterialBounds.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-NormalizedChecks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Transfer/NormalizedChecks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Transfer/NormalizedChecks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Transfer/NormalizedChecks.lean"
+      ],
+      "started_unix": 1796494961.679966,
+      "finished_unix": 1796494964.0418258,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/transfer-third/strict-NormalizedChecks.log",
+      "log_sha256": "32055bd380430c94b97b95661f125cb515362d6caabdb5aad149a0c30a64a4a9"
+    }
+  ],
+  "scope": "TR1\u20135 adapters",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "cf29b6e77ac63e9aaaf5fcd9fb0b4076dd6ba94bc3675b20293d571bab69d444",
+  "lock_acquired_unix": 1796494919.7074811,
+  "finished_unix": 1796494964.042451,
+  "passed": true
+}

@@ -1,0 +1,183 @@
+{
+  "batch": "B09.TR1-5",
+  "base_main": "503412ca3a8185d22246ae2d2cffee9ab0a7abe5",
+  "process_receipt_sha256": "3e1ca164c5fa9bc7c1ea0263bbd3175a4be7c753eed82752b7d4b6d64a911c4f",
+  "source_sha256": {
+    "FiniteMaterialCharts": "2c3993a2017619714db15c9b1b03d8a520acc9df2ab392df43d10b9a61641cab",
+    "BlockResidualBounds": "779e96d1b235b73efbb102e7f9d2ff08eecb85f46567513ae7ff02c34f20bf97",
+    "Checks": "3b63aa500b9ac570e1f6df893071a8bdd94ce92d51c9c1a571fb7d50524adfc1",
+    "NormalizedMaterialBounds": "7cfc3346a0ea269ce77b6c0f06aaf4c886b2acf42c84b247c9ba2d3b87051ec7",
+    "NormalizedChecks": "e539e6d9bb1fbbc74623b36b2d8129a4ffa6c32357204114cb8865986bdf8d8e"
+  },
+  "processes": {
+    "lake": {
+      "exit_code": 0,
+      "sha256": "3f1b64dfd5e9c094edb0f327d976272b1d78725d4e11d24ad60eaefb0c998c55",
+      "seconds": 17.71
+    },
+    "strict-FiniteMaterialCharts": {
+      "exit_code": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.85
+    },
+    "strict-BlockResidualBounds": {
+      "exit_code": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.91
+    },
+    "strict-Checks": {
+      "exit_code": 0,
+      "sha256": "dc3834690fd0152bdd7563d9bf26b66e8659e23d95a6c5f47b34c12a0861e225",
+      "seconds": 2.81
+    },
+    "strict-NormalizedMaterialBounds": {
+      "exit_code": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.41
+    },
+    "strict-NormalizedChecks": {
+      "exit_code": 0,
+      "sha256": "32055bd380430c94b97b95661f125cb515362d6caabdb5aad149a0c30a64a4a9",
+      "seconds": 2.36
+    }
+  },
+  "checks": {
+    "Checks": [
+      {
+        "line": 47,
+        "name": "CriticalEmbedding.Convergence.Smoothing.chartTensorField_eq_maximalCoordinates",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "line": 48,
+        "name": "CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_transition",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "line": 49,
+        "name": "CriticalEmbedding.Convergence.Smoothing.norm_bilinearComp_same_le",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "line": 50,
+        "name": "CriticalEmbedding.Endpoint.fixedChartResidualBounds_of_outgoing_estimates",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "line": 51,
+        "name": "CriticalEmbedding.NewBatch09.materialChartTensorPrice",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "line": 52,
+        "name": "CriticalEmbedding.NewBatch09.materialChartTensorPrice_nonneg",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "line": 53,
+        "name": "CriticalEmbedding.NewBatch09.chartTensorField_le_material",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "line": 54,
+        "name": "CriticalEmbedding.NewBatch09.chartBilinCoefficient_le_material",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "line": 55,
+        "name": "CriticalEmbedding.NewBatch09.blockEntry_residualPower_bound",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "line": 56,
+        "name": "CriticalEmbedding.NewBatch09.fixedChartResidualBounds_of_material_block_estimates",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "line": 57,
+        "name": "CriticalEmbedding.NewBatch09.material_two_slots_regression",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "line": 58,
+        "name": "CriticalEmbedding.NewBatch09.empty_material_price",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      {
+        "line": 59,
+        "name": "CriticalEmbedding.NewBatch09.last_operation_before_entry",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ],
+    "NormalizedChecks": [
+      {
+        "line": 8,
+        "name": "CriticalEmbedding.NewBatch09.fixedChartResidualBounds_of_finite_material_normalized_bounds",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    ]
+  },
+  "standard_axiom_union": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lake_jobs": 3874,
+  "total_queries": 14
+}

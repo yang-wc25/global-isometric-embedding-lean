@@ -1,0 +1,114 @@
+@Convergence.Smoothing.maximalTensorCoordinates_transition : ∀ {X : Type u_1} {N : Type u_2}
+  [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : TopologicalSpace N] [inst_3 : ChartedSpace X N]
+  {e d : OpenPartialHomeomorph N X},
+  e ∈ IsManifold.maximalAtlas 𝓘(ℝ, X) (↑⊤) N →
+    d ∈ IsManifold.maximalAtlas 𝓘(ℝ, X) (↑⊤) N →
+      ∀ (D : (x : N) → Convergence.Smoothing.TangentForm X x) {z : X},
+        z ∈ d.target →
+          ↑d.symm z ∈ e.source →
+            Convergence.Smoothing.maximalTensorCoordinates d D z =
+              ContinuousLinearMap.bilinearComp (Convergence.Smoothing.maximalTensorCoordinates e D (↑e (↑d.symm z)))
+                (fderiv ℝ (↑e ∘ ↑d.symm) z) (fderiv ℝ (↑e ∘ ↑d.symm) z)
+@Endpoint.fixedChartResidualBounds_of_outgoing_estimates : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold 𝓘(ℝ, E n) (↑⊤) M]
+  (g : Bundle.ContMDiffRiemannianMetric 𝓘(ℝ, E n) (↑⊤) (E n) (TangentSpace 𝓘(ℝ, E n))) (F : ℕ → M → E (criticalDim n))
+  (μ : ℝ) (h : ℕ → ℝ),
+  (∀ (j : ℕ), 0 < h j) →
+    (∀ (j : ℕ), h (j + 1) = h j ^ (65 / 32)) →
+      (∀ (x : M),
+          ∃ e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) (↑⊤) M,
+            x ∈ e.source ∧
+              ∀ (k l : Fin n),
+                ∃ C,
+                  ∀ᶠ (j : ℕ) in Filter.atTop,
+                    ∃ A,
+                      ‖Convergence.chartBilinCoefficient e
+                              (fun z => (μ ^ 2)⁻¹ • Installation.originalResidual g (F (j + 1)) z)
+                              (EuclideanSpace.single k 1) (EuclideanSpace.single l 1) (↑e x)‖ ≤
+                          A * h j ^ (65 / 32 + 1 / 64) ∧
+                        A * h j ^ (1 / 64) ≤ C) →
+        Endpoint.FixedChartResidualBounds g F μ h
+@chartTensorField_le_material : ∀ {n : ℕ} {M : Type u_1} {ι : Type u_2} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : Fintype ι] [IsManifold 𝓘(ℝ, E n) (↑⊤) M]
+  (e : ι → OpenPartialHomeomorph M (E n)),
+  (∀ (i : ι), e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) (↑⊤) M) →
+    ∀ (R : Correction.Phase1.TensorSection) (x : M) (i : ι),
+      x ∈ (e i).source →
+        ‖Convergence.Smoothing.chartTensorField (chartAt (E n) x) R (↑(chartAt (E n) x) x)‖ ≤
+          ‖Convergence.Smoothing.chartTensorField (e i) R (↑(e i) x)‖ * materialChartTensorPrice e x
+@chartBilinCoefficient_le_material : ∀ {n : ℕ} {M : Type u_1} {ι : Type u_2} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : Fintype ι] [IsManifold 𝓘(ℝ, E n) (↑⊤) M]
+  (e : ι → OpenPartialHomeomorph M (E n)),
+  (∀ (i : ι), e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) (↑⊤) M) →
+    ∀ (R : Correction.Phase1.TensorSection) (x : M) (i : ι),
+      x ∈ (e i).source →
+        ∀ (k l : Fin n),
+          ‖Convergence.chartBilinCoefficient (chartAt (E n) x) R (EuclideanSpace.single k 1) (EuclideanSpace.single l 1)
+                (↑(chartAt (E n) x) x)‖ ≤
+            ‖Convergence.Smoothing.chartTensorField (e i) R (↑(e i) x)‖ * materialChartTensorPrice e x
+blockEntry_residualPower_bound : ∀ (h : ℕ → ℝ),
+  0 < h 0 →
+    h 0 < 1 →
+      (∀ (j : ℕ), h (j + 1) = h j ^ (65 / 32)) →
+        ∀ (entry : ℕ → ℕ),
+          entry 0 = 0 →
+            StrictMono entry →
+              ∀ (K : ℕ → ℝ),
+                0 ≤ K →
+                  ∀ (δ : ℝ),
+                    0 ≤ δ →
+                      (∀ (r : ℕ), K r * h (entry r) ^ δ ≤ 1) →
+                        ∀ (j : ℕ),
+                          have r := stageIndex entry j;
+                          entry r ≤ j ∧ j < entry (r + 1) ∧ K r * h j ^ δ ≤ 1
+@fixedChartResidualBounds_of_material_block_estimates : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold 𝓘(ℝ, E n) (↑⊤) M] {ι : Type u_2} [Fintype ι]
+  (g : Bundle.ContMDiffRiemannianMetric 𝓘(ℝ, E n) (↑⊤) (E n) (TangentSpace 𝓘(ℝ, E n))) (F : ℕ → M → E (criticalDim n))
+  (μ : ℝ) (h : ℕ → ℝ),
+  0 < h 0 →
+    h 0 < 1 →
+      (∀ (j : ℕ), h (j + 1) = h j ^ (65 / 32)) →
+        ∀ (entry : ℕ → ℕ),
+          entry 0 = 0 →
+            StrictMono entry →
+              ∀ (K : ℕ → ℝ),
+                0 ≤ K →
+                  (∀ (r : ℕ), K r * h (entry r) ^ (1 / 64) ≤ 1) →
+                    ∀ (e : ι → OpenPartialHomeomorph M (E n)),
+                      (∀ (i : ι), e i ∈ IsManifold.maximalAtlas 𝓘(ℝ, E n) (↑⊤) M) →
+                        (∀ (x : M),
+                            ∀ᶠ (j : ℕ) in Filter.atTop,
+                              ∃ i,
+                                x ∈ (e i).source ∧
+                                  ‖Convergence.Smoothing.chartTensorField (e i)
+                                        (fun p => (μ ^ 2)⁻¹ • Installation.originalResidual g (F (j + 1)) p)
+                                        (↑(e i) x)‖ ≤
+                                    K (stageIndex entry j) * h j ^ (65 / 32 + 1 / 64)) →
+                          Endpoint.FixedChartResidualBounds g F μ h
+'CriticalEmbedding.Convergence.Smoothing.chartTensorField_eq_maximalCoordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.maximalTensorCoordinates_transition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Convergence.Smoothing.norm_bilinearComp_same_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Endpoint.fixedChartResidualBounds_of_outgoing_estimates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.materialChartTensorPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.materialChartTensorPrice_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartTensorField_le_material' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartBilinCoefficient_le_material' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.blockEntry_residualPower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.fixedChartResidualBounds_of_material_block_estimates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.material_two_slots_regression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.empty_material_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.last_operation_before_entry' depends on axioms: [propext, Classical.choice, Quot.sound]

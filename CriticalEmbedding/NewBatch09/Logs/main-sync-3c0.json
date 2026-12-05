@@ -1,0 +1,1094 @@
+{
+  "base": "85d84da3cae1060f00e0c2e48a00d1539e2d54ba",
+  "head": "3c062c7457e72334ad54216eae6aaa8e7902a554",
+  "verified_files": 181,
+  "records": [
+    {
+      "path": "CriticalEmbedding/SignedPencils/CLOSED_COVER_PLAN.md",
+      "sha": "da65200dff73811c00ad44a207ea149771a01a69",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/CLOSED_COVER_PLAN.md"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/CONTINUATION.md",
+      "sha": "2783c4a953792e747618994c059205ea4b8fc51f",
+      "status": "modified",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/CONTINUATION.md"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/CONTINUATION_AUDIT.md",
+      "sha": "16bbb657cac0a47a4b8c44afa8a149bafa39c4b8",
+      "status": "modified",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/CONTINUATION_AUDIT.md"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/CONTINUATION_BATCH_3.md",
+      "sha": "d2a2f7c558280e55ce57bc9d8337b54b3ebb0db6",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/CONTINUATION_BATCH_3.md"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/ContinuationBatch3Audit.lean",
+      "sha": "8171c49efc701f3208e4478647a75c3d93b3cf59",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/ContinuationBatch3Audit.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/BundleComplement.lean",
+      "sha": "5cefab01f343cea835056ea01ff6f1fada63f12c",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/BundleComplement.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/BundleProjectorModel.lean",
+      "sha": "a50be76962db805e38e8178e8246780b0fba45fc",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/BundleProjectorModel.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.lean",
+      "sha": "57b33a3e227ffba8e3953c340c1de339976a3547",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/BundleSplitHomeomorph.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean",
+      "sha": "395a7a7d27b4e77c61812f3e50ed4d0eb630b072",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/BundleSplitting.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean",
+      "sha": "b02eb8b4605163bb2f78d29c0f330a353a511491",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/BundleStabilizer.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ComplexTautologicalLine.lean",
+      "sha": "494342430efee8abafc1900dc845784e764d3477",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/ComplexTautologicalLine.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ComplexifiedGap.lean",
+      "sha": "70bdde8678bf566a9713b91630b20a21f8ed48ca",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/ComplexifiedGap.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean",
+      "sha": "56da13b717cab04e52548f6bb1711d743e342a43",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/ExteriorParitySum.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean",
+      "sha": "cceef4ca30b8bba3ff8601808798d4a6bc91b030",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/FiniteProjectorBundle.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean",
+      "sha": "f46d16cd9120120f1eecefd7705c3b7a7783253d",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/FredholmTraceSector.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/FullRankGap.lean",
+      "sha": "86c27c3b8abc109750ada51b2f96c7d7a6209d4d",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/FullRankGap.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/GramComplement.lean",
+      "sha": "b4f3e82035fbd9846bab537db3202b40897b9b7a",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/GramComplement.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/GramComplementInverse.lean",
+      "sha": "ce42890fd37016f3bf44106f7bc80a3d0deb98e5",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/GramComplementInverse.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ProjectiveComplement.lean",
+      "sha": "fcc42d99727f28361240ae3caa55650a5a011147",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/ProjectiveComplement.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ProjectivePencilMap.lean",
+      "sha": "778e2951baeb344e6f92c47f17266266ead4836d",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/ProjectivePencilMap.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean",
+      "sha": "e4325217025f6cef54f4963761c085018e5db40f",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/ProjectorDirectSum.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/ProjectorImageHomeomorph.lean",
+      "sha": "81c0a267c55d7e9244cda631ea205cd322074926",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/ProjectorImageHomeomorph.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/StableTrivialization.lean",
+      "sha": "d1051bbb5de767d96c84145f9ed28de4ad2d8ca2",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/StableTrivialization.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/TautologicalDecomposition.lean",
+      "sha": "31fee628eb79cdcfb4a816b7aaf05d5d4966d07f",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/TautologicalDecomposition.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean",
+      "sha": "3789e5e38d05db68514db71472a66e1af2322c54",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P02/TautologicalProjector.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.lean",
+      "sha": "d06ce7d517bb228f9651645316c87b7ef35b00e8",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P03/NormalFrameNormalization.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P03/WeakNormalFamily.lean",
+      "sha": "4e73180cfe4fbb742f847175b70ff651ba620390",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P03/WeakNormalFamily.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P03/WeakNormalGram.lean",
+      "sha": "d8851fecfcdfc693b417ed92204e8afbe9d63424",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P03/WeakNormalGram.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean",
+      "sha": "104d7ff2a0ee82f973a86e612765b8b2f59b2263",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P04/LagrangianExtension.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/MarkedPhaseNeighborhood.lean",
+      "sha": "7a432327faeec1db1096be6dc5d3f1ab386a0cc5",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P04/MarkedPhaseNeighborhood.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean",
+      "sha": "13a3609d4d12bf4893f5e4368de034098a2b4fcc",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P04/MarkedPhasePivots.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/PhysicalDerivative.lean",
+      "sha": "7700a8f24aa1c2fea2845b52abe2543eb75fc692",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P04/PhysicalDerivative.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean",
+      "sha": "eb0e87ae04438218643824521c1e28c9b9ae8d15",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P04/QuadraticPhase.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/SchurFamilyLift.lean",
+      "sha": "c97da427b6498c0c133daf85acb68171c6abf949",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P04/SchurFamilyLift.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean",
+      "sha": "cbbe9b4cdafb13bd8e0a019acf7440990cd06fe0",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/P04/SmoothPhaseGraph.lean"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/PHASE_REALIZATION_PLAN.md",
+      "sha": "0f579c63e86b4c2916ce148d41e32c433ee5d296",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/PHASE_REALIZATION_PLAN.md"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/PHYSICAL_SPEED_PLAN.md",
+      "sha": "f92acd952013d7a1289e52cd258b28f6f25aa5ae",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/PHYSICAL_SPEED_PLAN.md"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/PROOF_BLUEPRINT.md",
+      "sha": "59332a953d3320deb921f4e890d99cf8985f8fcd",
+      "status": "modified",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/PROOF_BLUEPRINT.md"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/continuation-batch-3.json",
+      "sha": "9a1fd7286edbe7c91d08d9d26771beb6dba05952",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/continuation-batch-3.json"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/continuation-import-edges-3.json",
+      "sha": "1f961b7ec336b425f8ff1a58c2dac016fb062f44",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/continuation-import-edges-3.json"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/dependencies.json",
+      "sha": "4fe9af42391069b75c6df61ec550a899a68921a5",
+      "status": "modified",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/dependencies.json"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T162422.907065Z-FredholmTraceSector.log",
+      "sha": "5bc3982374e6e9fa8822afcd50d4390a3f59ec57",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T162422.907065Z-FredholmTraceSector.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T162532.003676Z-FredholmTraceSector.log",
+      "sha": "33c9ec83744ed2424b8dda7cbdb21db65c842b75",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T162532.003676Z-FredholmTraceSector.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T162634.916285Z-FredholmTraceSector.log",
+      "sha": "e27dfa9d45f51e74daa6f03c10460addd072e6a6",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T162634.916285Z-FredholmTraceSector.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T163749.792602Z-PhysicalDerivative.log",
+      "sha": "8221ebf637f01f97da7d93acb4f9795fd26e2e4d",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T163749.792602Z-PhysicalDerivative.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164712.854591Z-BundleSplitting.log",
+      "sha": "38c84bbc9c381379eb6578b19e66dc723643a55c",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164712.854591Z-BundleSplitting.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164749.779149Z-WeakNormalGram.log",
+      "sha": "f1ba6fb59c5a53fec93f595e5e4f5612d60b6186",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164749.779149Z-WeakNormalGram.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164903.294253Z-GramComplement.log",
+      "sha": "363227adf7bd886e40819e447d5ed06e99f05b4c",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164903.294253Z-GramComplement.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164908.960801Z-LagrangianExtension.log",
+      "sha": "f10720695f61d4af0561bd3b3f21b1da697e912e",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164908.960801Z-LagrangianExtension.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164956.216058Z-ExteriorParitySum.log",
+      "sha": "16d1c6b0ca66415f8bc444b890a53a9161beeff8",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T164956.216058Z-ExteriorParitySum.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165037.951638Z-TautologicalProjector.log",
+      "sha": "b023c0f43dab194533a01903605b271c2b786b10",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165037.951638Z-TautologicalProjector.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165148.921769Z-PhysicalDerivative.log",
+      "sha": "1aa96997d4bcda596cab96719612e493db512186",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165148.921769Z-PhysicalDerivative.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165254.307272Z-BundleSplitHomeomorph.log",
+      "sha": "428956b32c9204c5619e45bf42a5fc503701b395",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165254.307272Z-BundleSplitHomeomorph.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165312.833009Z-NormalFrameNormalization.log",
+      "sha": "5dc548e241505497e624fe80334e82feca9fb052",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165312.833009Z-NormalFrameNormalization.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165447.702877Z-BundleStabilizer.log",
+      "sha": "515eb01bbe150956e3d8cf1420e818f2a71f82ef",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165447.702877Z-BundleStabilizer.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165545.636382Z-SmoothPhaseGraph.log",
+      "sha": "5fccb0ed1ac494a5b4c3a04d56bb4a7d3acfa0d9",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165545.636382Z-SmoothPhaseGraph.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165627.889048Z-BundleSplitting.log",
+      "sha": "582f484c444fe137e24ce5974d2197dac9387ead",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165627.889048Z-BundleSplitting.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165648.106322Z-GramComplement.log",
+      "sha": "da0e9454cd77ccbeba977500c4e84744efcfa6f2",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165648.106322Z-GramComplement.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165652.460009Z-LagrangianExtension.log",
+      "sha": "ba28fb7c8aed0febeb2c3b3dbce0a9e823410532",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165652.460009Z-LagrangianExtension.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165724.321578Z-TautologicalProjector.log",
+      "sha": "3588f33930d227c8303942fc41e5e1c12d2618e0",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165724.321578Z-TautologicalProjector.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165732.424742Z-ExteriorParitySum.log",
+      "sha": "fbd68d3c4bd43b0cfd2ec456421e9d163f4085df",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165732.424742Z-ExteriorParitySum.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165756.973645Z-QuadraticPhase.log",
+      "sha": "0bc798d1336960441ae90973d59ae2f816597626",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165756.973645Z-QuadraticPhase.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165944.484181Z-PhysicalDerivative.log",
+      "sha": "b8a7f9cd3a8c8afd1fdb2dffa2f7101e5efafe6e",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T165944.484181Z-PhysicalDerivative.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170043.452004Z-BundleSplitHomeomorph.log",
+      "sha": "4aee9ff7cf33b3c7e1e9ead142f62e314111e91a",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170043.452004Z-BundleSplitHomeomorph.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170057.954425Z-BundleStabilizer.log",
+      "sha": "90b6f93966a761cf8948b0bd30dc9bf3255939eb",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170057.954425Z-BundleStabilizer.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170114.907644Z-SmoothPhaseGraph.log",
+      "sha": "638e9a39a31e5222a91b0820ebe46fc33471c1a0",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170114.907644Z-SmoothPhaseGraph.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170151.890874Z-NormalFrameNormalization.log",
+      "sha": "773ca4926db27605e9ae0027c667dcc7a2d62be0",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170151.890874Z-NormalFrameNormalization.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170312.858159Z-FiniteProjectorBundle.log",
+      "sha": "d521a4008648a9cc07b10244fc83badfea3c09fb",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170312.858159Z-FiniteProjectorBundle.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170319.165928Z-GramComplementInverse.log",
+      "sha": "87d64ebdf2e0e6679ab10f5e8251387b9e6e41c3",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170319.165928Z-GramComplementInverse.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170333.034793Z-BundleSplitting.log",
+      "sha": "4373542eac0aa95cdea339f9f6096393b17e1df0",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170333.034793Z-BundleSplitting.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170341.749000Z-MarkedPhasePivots.log",
+      "sha": "94ec45fee0ddbc6f9b87432769a0b44ad073dd15",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170341.749000Z-MarkedPhasePivots.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170418.056477Z-TautologicalProjector.log",
+      "sha": "49d71d7e4069fc2aaf3a95163bab695a9e83d5d0",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170418.056477Z-TautologicalProjector.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170510.484517Z-WeakNormalGram.log",
+      "sha": "f1becc3e9ac3ee85273baabca4097d02319aad33",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170510.484517Z-WeakNormalGram.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170608.416344Z-QuadraticPhase.log",
+      "sha": "a54fe5f11c0fe229f94e1a722d90bfc985f7abe7",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T170608.416344Z-QuadraticPhase.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171012.735457Z-BundleSplitHomeomorph.log",
+      "sha": "9b64d60eec76ac1c6d02a0615abaf3d9b67c4edb",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171012.735457Z-BundleSplitHomeomorph.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171022.895000Z-FredholmTraceSector.log",
+      "sha": "3a8c4922d057cb01033ac8d14c59ae0c55e87cda",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171022.895000Z-FredholmTraceSector.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171022.922534Z-BundleStabilizer.log",
+      "sha": "b8a7d8931eeb96eb392b89289993d2d704c0676a",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171022.922534Z-BundleStabilizer.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171105.541120Z-SmoothPhaseGraph.log",
+      "sha": "0c0e8a22925e2e4e33636136b648022649822014",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171105.541120Z-SmoothPhaseGraph.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171416.268998Z-GramComplementInverse.log",
+      "sha": "6642a6af916984ab00de738384413eb9b1c8f012",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171416.268998Z-GramComplementInverse.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171419.757545Z-FiniteProjectorBundle.log",
+      "sha": "de91083606ded99f9bd8b88cca1663b116e8105e",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171419.757545Z-FiniteProjectorBundle.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171427.615605Z-BundleComplement.log",
+      "sha": "2efca0d9648e9b79c974249ee3bae39aa6bd4f0f",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171427.615605Z-BundleComplement.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171427.648429Z-BundleSplitting.log",
+      "sha": "a1ac49733e44f1216fd7dcf379a7608ff3081804",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171427.648429Z-BundleSplitting.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171447.926185Z-ProjectivePencilMap.log",
+      "sha": "2ac80142b452c8f43c1eb0e707ff77809af85c70",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171447.926185Z-ProjectivePencilMap.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171456.547806Z-NormalFrameNormalization.log",
+      "sha": "40df1c0335bacc916c280aa853fe49daea1799f3",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171456.547806Z-NormalFrameNormalization.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171557.388640Z-ComplexifiedGap.log",
+      "sha": "efd866031f36eb74b8b12e93b1798dc8c74238b2",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171557.388640Z-ComplexifiedGap.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171618.093292Z-WeakNormalGram.log",
+      "sha": "7d8c5727bcc5ee87e25d402b78183b0c1c66d9aa",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171618.093292Z-WeakNormalGram.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171748.408932Z-MarkedPhaseNeighborhood.log",
+      "sha": "2caf2324f25533c4fa1c6a420e61fd4baa944a25",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171748.408932Z-MarkedPhaseNeighborhood.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171749.373542Z-FredholmTraceSector.log",
+      "sha": "a4a76aff0d0826530951d96d325236f84089a13f",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171749.373542Z-FredholmTraceSector.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171940.615880Z-ProjectorImageHomeomorph.log",
+      "sha": "d7c64719414b2d59cc4ceb72b3b8d1594137c97a",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171940.615880Z-ProjectorImageHomeomorph.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171940.636079Z-BundleSplitting.log",
+      "sha": "65ad65733c565cfd352d94dbfb013512723d17a8",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171940.636079Z-BundleSplitting.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171940.652928Z-ComplexTautologicalLine.log",
+      "sha": "5ebc1c00fed6f9f6a0002d0ac688ad60cdbb782e",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171940.652928Z-ComplexTautologicalLine.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171940.662583Z-BundleComplement.log",
+      "sha": "ac8b3c866b09b7c145a0891817a71f1570a20e05",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171940.662583Z-BundleComplement.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171940.664640Z-ProjectorDirectSum.log",
+      "sha": "9de8aff62d7a64f0125eb34bbaa364f1191f5440",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T171940.664640Z-ProjectorDirectSum.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172001.781696Z-ProjectiveComplement.log",
+      "sha": "e51d44142119cfbc1b5ca098adab84d128775e8c",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172001.781696Z-ProjectiveComplement.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172001.786830Z-FullRankGap.log",
+      "sha": "3ac30c1f89fa8e5b00396cca995ad7f7190bc3c0",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172001.786830Z-FullRankGap.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172625.255959Z-WeakNormalFamily.log",
+      "sha": "8788e2c153f3d918bb42afafb8fc0a4ba1a75ec8",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172625.255959Z-WeakNormalFamily.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172645.492303Z-QuadraticPhase.log",
+      "sha": "536c6d56fcd731041e329c46c7160d06a4a8e58c",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172645.492303Z-QuadraticPhase.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172652.912907Z-ComplexifiedGap.log",
+      "sha": "38abe3878aa2eaf57e09d3a2be223ac7817d28d2",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172652.912907Z-ComplexifiedGap.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172731.770028Z-MarkedPhaseNeighborhood.log",
+      "sha": "5362d6710391f7acef41bd3e0f828a16c7ef40f0",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172731.770028Z-MarkedPhaseNeighborhood.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172843.351507Z-TautologicalDecomposition.log",
+      "sha": "22f9df1b680d109093f7ef1a3829cc9c94996ec3",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172843.351507Z-TautologicalDecomposition.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172855.747123Z-ComplexTautologicalLine.log",
+      "sha": "e74b0975816179d946f4b4c13e2de4847107140b",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172855.747123Z-ComplexTautologicalLine.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172921.065426Z-ProjectiveComplement.log",
+      "sha": "8e7c7259130a3dd136fe409f8108ed41f33d51a4",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172921.065426Z-ProjectiveComplement.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172926.307272Z-BundleProjectorModel.log",
+      "sha": "e157bc50edf37d1abe51205f352931687eae1def",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172926.307272Z-BundleProjectorModel.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172926.312139Z-StableTrivialization.log",
+      "sha": "3a626e8b267962c3fce2d61f43c8eba4cebbe492",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172926.312139Z-StableTrivialization.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172926.328121Z-ProjectorDirectSum.log",
+      "sha": "22561e5e461e3952a644cd3db109dc992eacc232",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172926.328121Z-ProjectorDirectSum.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172953.974567Z-SchurFamilyLift.log",
+      "sha": "a61767f401f66afe3e80ea42ffe2831e2c2d6ee2",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/attempts/20261205T172953.974567Z-SchurFamilyLift.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/b01-published-analytic-build.log",
+      "sha": "d14653ffb8d9e47751baf604b1f8dc2f7d2f397b",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/b01-published-analytic-build.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/01-SingularGap.log",
+      "sha": "2af810739d907da8dec50ef2dfc0d049bd703ce6",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/01-SingularGap.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/02-SingularValueContinuity.log",
+      "sha": "49f3d5cf406307fc8bfb9ea64d81bb8b44726a6c",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/02-SingularValueContinuity.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/03-SingularAdjoint.log",
+      "sha": "1165ccc0543f619f6043294855b6e10be9b06263",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/03-SingularAdjoint.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/04-SpectralGapProjector.log",
+      "sha": "3019ca289bfa4ccc80af98568177eb08e561d2cd",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/04-SpectralGapProjector.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/05-GramSpectralProjector.log",
+      "sha": "6feb3a7d8be67d7a8cf0282ff294a0b08b61345d",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/05-GramSpectralProjector.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/06-ProjectiveGapCover.log",
+      "sha": "f88fec5e8a5889a0dba39977b689bb00ff10917d",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/06-ProjectiveGapCover.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/07-TestPlaneGapCover.log",
+      "sha": "34fb3ead622dd7c5e3b3a199cd68eb4a013bc2de",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/07-TestPlaneGapCover.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/08-ProjectorCharts.log",
+      "sha": "13b185d116809c03faccf7a2ffda3174531f6f06",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/08-ProjectorCharts.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/09-ProjectiveSmallBundle.log",
+      "sha": "551f2fae66fdedda83ee7adefd47121f344d4ef7",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/09-ProjectiveSmallBundle.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/10-ProjectiveUnitSection.log",
+      "sha": "7fb1a9d06bd6bba4e10e90a76cf59d585bf23163",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/10-ProjectiveUnitSection.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/11-TensorIndexAlgebra.log",
+      "sha": "4cf66362e703ea64870091604c429594e1f7e36b",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/11-TensorIndexAlgebra.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/12-TensorIndexTrace.log",
+      "sha": "b3318fb8d2f2d7ac46ce921e4dbc9e18534f4ff9",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/12-TensorIndexTrace.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/13-FredholmTensorIndex.log",
+      "sha": "923767b5cf8435cca5bca17cf89a42c379dd1c6f",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/13-FredholmTensorIndex.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/14-FiniteSumTrace.log",
+      "sha": "fa59ffdd1bdc6bc90873058eaf0e9449a4ec19ab",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/14-FiniteSumTrace.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/15-FredholmUnitIndex.log",
+      "sha": "0224d17874281c8bdefd0569c4a961a3a60b338b",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/15-FredholmUnitIndex.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/16-PositivePhaseGraph.log",
+      "sha": "ba4b1b6349526c92766608136c4645cb752cd864",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/16-PositivePhaseGraph.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/17-PhaseOrthogonal.log",
+      "sha": "93b286f2d1cb61ceb4a9dc1221cd0febfa6bceef",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/17-PhaseOrthogonal.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/18-ConjugatePlane.log",
+      "sha": "e68d430fd4059ead2c8a3f1a237711e5653ec441",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/18-ConjugatePlane.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/19-MarkedPhaseSpan.log",
+      "sha": "e523aab9c0b0752558f242c838d459c7ab3c687d",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/19-MarkedPhaseSpan.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/20-SymmetricInterpolation.log",
+      "sha": "e51cb06ac2c68f252e602301d6c53906dbbfa117",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/20-SymmetricInterpolation.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/21-PositiveGraphNeighborhood.log",
+      "sha": "75a66426fe4285ff840fdbd1e9989c9649ca7b41",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/21-PositiveGraphNeighborhood.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/22-SmoothImplicitPatch.log",
+      "sha": "513eb1f2b4dfca0a3e4bd2575d7ebe075e841acd",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/22-SmoothImplicitPatch.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/23-CompatibilityNeighborhood.log",
+      "sha": "f47d747c7a695445d601d0caa97ac6b16930e5dc",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/23-CompatibilityNeighborhood.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/24-ContinuationBatch2Audit.log",
+      "sha": "c48140383888a5239fe1164dca44796973cf2898",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/24-ContinuationBatch2Audit.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/audit-completeness.json",
+      "sha": "e9471bbdf4ed72cf2113f829c61ff24723669f3c",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/audit-completeness.json"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/lake-build-selected.log",
+      "sha": "6a71156586f1addcaf9f6d597f0ba817c3a4bae4",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/lake-build-selected.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/lake-build.log",
+      "sha": "2742189baf8b32ce31f2dfc05200a195ceb49e89",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/lake-build.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/results.json",
+      "sha": "1e7f3e5fba798a1191a1ec924e88971e5deedec5",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-postpublication/results.json"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-publication-receipt.json",
+      "sha": "557f42ff6abb353eebf8530c813251ca405e03a3",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-publication-receipt.json"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-readback.json",
+      "sha": "ec15e3170095440124ce9f6fa7440d97ea203caf",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-readback.json"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-snapshot.json",
+      "sha": "7a67b1f5f5f4109806d9ea385765b2646f18b066",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch2-snapshot.json"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/01-ExteriorParitySum.log",
+      "sha": "55a9a0555ff5000d8942ce75df944aa566947e6a",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/01-ExteriorParitySum.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/02-FredholmTraceSector.log",
+      "sha": "009f3ce814e960dd0a08f7cf68bd6c5493d8ffa3",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/02-FredholmTraceSector.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/03-FiniteProjectorBundle.log",
+      "sha": "0d2981ca0829fa24a0d248272834637762300009",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/03-FiniteProjectorBundle.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/04-BundleSplitting.log",
+      "sha": "744df75edc28297456f852119b42f6e85feee384",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/04-BundleSplitting.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/05-BundleSplitHomeomorph.log",
+      "sha": "d6ddaa6f095ee978373dd50e60df3d13e745cf96",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/05-BundleSplitHomeomorph.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/06-BundleStabilizer.log",
+      "sha": "05112d040d3bdcb10deee6b5e95268053659b7d8",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/06-BundleStabilizer.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/07-BundleComplement.log",
+      "sha": "2509acfce49d1b906204682947d6fec8d28d0a71",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/07-BundleComplement.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/08-ProjectorImageHomeomorph.log",
+      "sha": "d1c4917f9de0c84f80ea8a0604d72f82882f09a7",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/08-ProjectorImageHomeomorph.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/09-StableTrivialization.log",
+      "sha": "a368561e3245d8f62074e24dfee40faffe3659b7",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/09-StableTrivialization.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/10-BundleProjectorModel.log",
+      "sha": "ca0444fe6e629033bcc34f6d5008c2f1fc82aacf",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/10-BundleProjectorModel.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/11-ProjectorDirectSum.log",
+      "sha": "c11a6204a22e32d05538c3080cd4a56d905076b1",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/11-ProjectorDirectSum.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/12-ComplexTautologicalLine.log",
+      "sha": "1cf23efa92206bf3e6fb1055d7d0a89d90b74ecf",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/12-ComplexTautologicalLine.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/13-GramComplement.log",
+      "sha": "b97813b7da38fde72f396611904bb3a20dc25f6c",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/13-GramComplement.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/14-TautologicalProjector.log",
+      "sha": "b23e3c9bee974a822f7503408573d97ba5c27749",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/14-TautologicalProjector.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/15-GramComplementInverse.log",
+      "sha": "b74c503c5706a73d0a1ec5ca1959c7cfd3d7042c",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/15-GramComplementInverse.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/16-ProjectivePencilMap.log",
+      "sha": "9e722ca2b4f02214d684c768e6cf9746820273f1",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/16-ProjectivePencilMap.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/17-FullRankGap.log",
+      "sha": "40493d81656e066a24c41bbf0282f494781c1f5f",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/17-FullRankGap.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/18-ProjectiveComplement.log",
+      "sha": "fb0eee7286e8491ea9d25a791766b1520017b37f",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/18-ProjectiveComplement.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/19-ComplexifiedGap.log",
+      "sha": "db369f92c5bf48ef433c1c14923553e7f81e4857",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/19-ComplexifiedGap.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/20-TautologicalDecomposition.log",
+      "sha": "a62a61d94c088e99d58c9383a014140cc91ab04f",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/20-TautologicalDecomposition.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/21-LagrangianExtension.log",
+      "sha": "cef8ae69c9fb119a7ce50b90208f416b450449b4",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/21-LagrangianExtension.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/22-MarkedPhasePivots.log",
+      "sha": "8bfc801ae0503aa976d704b2f34009a548f196b0",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/22-MarkedPhasePivots.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/23-SmoothPhaseGraph.log",
+      "sha": "e8b33c377df8c292c91f2f648f7f09215e2441f7",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/23-SmoothPhaseGraph.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/24-MarkedPhaseNeighborhood.log",
+      "sha": "f36354babb60b1917c61a8a4cca976c73aaa540c",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/24-MarkedPhaseNeighborhood.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/25-SchurFamilyLift.log",
+      "sha": "f8011fd5e32dca81bc8e0308bbde588d7950d5bc",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/25-SchurFamilyLift.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/26-PhysicalDerivative.log",
+      "sha": "44bbf894e2eb3637781dd64f7aca645ffab31a6b",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/26-PhysicalDerivative.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/27-QuadraticPhase.log",
+      "sha": "3069e4467e88a7a0a9ea30b61fd2d1f4a13dd2ae",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/27-QuadraticPhase.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/28-WeakNormalGram.log",
+      "sha": "a4cfb08c24abc748b37bedde8a6645fe86716252",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/28-WeakNormalGram.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/29-NormalFrameNormalization.log",
+      "sha": "5c00789e54cd7dbc811cd246165c58e7703fabbd",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/29-NormalFrameNormalization.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/30-WeakNormalFamily.log",
+      "sha": "f146b4d945c928e4d05c2dc1f12f7c50b6daaf14",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/30-WeakNormalFamily.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/31-ContinuationBatch3Audit.log",
+      "sha": "c7465bb358b6acdc27f4dccd4e2b7703b4e5c0bc",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/31-ContinuationBatch3Audit.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/audit-completeness.json",
+      "sha": "d84c2853dfdaf7ea3776b6ea4b37be977b51c775",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/audit-completeness.json"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/lake-build-selected.log",
+      "sha": "d7dd743cad166917fba0db062da5dbcd06a2a62d",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/lake-build-selected.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/lake-build.log",
+      "sha": "d8a0a55f3717a77a6fe19e87b2a56daad0d424d4",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/lake-build.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/results.json",
+      "sha": "2a29a528364fba4427b58fa3b0e9424cdec890d3",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/batch3-prepublication/results.json"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/cp13-published-exterior-build.log",
+      "sha": "e257048727d1c7989f04126778bf59131fdf5b4d",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/cp13-published-exterior-build.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/globalembedding-rank-q-schur-build.log",
+      "sha": "7a05691f5977a6c575c1d18e485b9bf4a38e4f79",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/globalembedding-rank-q-schur-build.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/provenance/cache-20261205T172539.039982Z.log",
+      "sha": "8eac9b69b3a23fe0551461a4d9ac7155602589c7",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/provenance/cache-20261205T172539.039982Z.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/provenance/cache-20261205T173347.220935Z.log",
+      "sha": "7f209dfc419f2498f021b6be79e763e9b882f389",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/provenance/cache-20261205T173347.220935Z.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/provenance/cache-20261205T174116.571106Z.log",
+      "sha": "542f2191c6a10f884c0a9f29802b0d6801b241ed",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/provenance/cache-20261205T174116.571106Z.log"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/provenance/main-541e91e-sync.json",
+      "sha": "ed059d439f9266e727aa9a2253a3ffd1a60e0ff1",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/provenance/main-541e91e-sync.json"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/provenance/main-85d84da-sync.json",
+      "sha": "8e1a6b7693690d320a70ef0afc9b5f98c412e1ca",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/provenance/main-85d84da-sync.json"
+    },
+    {
+      "path": "CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/provenance/main-af9b4fe-sync.json",
+      "sha": "5808299fb62febc5f635ae7f1e4d1d56d5ecb5e5",
+      "status": "added",
+      "source": "/workspace/scratch/f5a7ae6d542e/repo/CriticalEmbedding/SignedPencils/logs/continuation-2026-12-05/provenance/main-af9b4fe-sync.json"
+    }
+  ],
+  "missing": []
+}

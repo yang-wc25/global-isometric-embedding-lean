@@ -137,11 +137,47 @@ records both, and `Logs/continuation-lake-audit.json` independently matches the
 retain their module-system migration warnings; no warning-free Lake claim is
 made. The separate strict source checks above also passed.
 
-## Next registered edge
+## Verified finite-material transfer
 
 Issue #1 comment 7442410227 and `TRANSFER_PLAN.md` register the separate TR1–4
 edge under `Transfer/`: convert the same outgoing tensor from a fixed finite
 material-chart family to the fixed observer at each point, pay both transition
 slots, and consume the existing block-entry and endpoint interfaces. The
-original Q04/ActualLowGradeStep producers and Endpoint normalization remain
-with their owners. That continuation is outside the frozen 20-source package.
+original Q04 producers and Endpoint normalization remain with their owners.
+The reported ActualLowGradeStep source is not yet a published import.
+The continuation is independently verified as the five-source third package,
+with TR5 registered in comment 7442648388.
+
+
+The transfer package has seven public producer declarations and three
+independent regression theorems. On the same fixed finite material family,
+it pays both transition slots by a finite sum of squared transition norms.
+It permits the chosen material chart to vary with the point and operation.
+The block consumer spends the budget of the update's actual block, then
+reuses the existing outgoing-state normalization. A separate normalized-table
+consumer directly transports the actual divided residual in the same original
+metric, avoiding any claim that a bounded divided residual implies a stronger
+unscaled power estimate.
+
+The explicit Lake build of both check modules and the unchanged root exited
+zero with 3874 jobs. Each of the five sources then passed a fresh strict Lean
+process. Fourteen exact axiom queries cover the ten new public declarations
+and four reused exports; every result contains only the standard three
+axioms. Complete successful and failed outputs, source hashes and independent
+review are retained in `TRANSFER_AUDIT.md`, `Logs/transfer-audit.json`, and
+`Verification/TRANSFER_BUILD_REPORT.md`. Across the three verified packages
+there are 25 sources and 105 public definitions/theorems, covered by 113
+archived axiom-query results including eight reused exports. This count is
+not a count of proved components of the main theorem.
+
+## Registered work still awaiting kernel verification
+
+`NORMAL_PLAN.md` (Issue comment 7442760146) fixes NS1–4: genuine normality on
+an open set transfers one derivative from the full mixed Gram tensor to the
+comparison map. `PROJECTED_NORMAL_PLAN.md` (comment 7443026730) fixes PN1–4:
+replace the raw Hessian price by the actual projected second form and consume
+the original initial radius for the same fixed immersion. Their candidate
+sources and incomplete build attempts are excluded from this verified
+transfer publication. They are not counted in the 25-source or 105-public
+figures. Actual Q04 joint estimates, same-map residual-to-zero, retained
+embedding separation and Theorem 1 remain open.

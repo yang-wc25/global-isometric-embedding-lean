@@ -1,0 +1,36 @@
+{
+  "queued_unix": 1796493813.2141683,
+  "base_main": "3c062c7457e72334ad54216eae6aaa8e7902a554",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "FiniteMaterialCharts": "2c3993a2017619714db15c9b1b03d8a520acc9df2ab392df43d10b9a61641cab",
+    "BlockResidualBounds": "779e96d1b235b73efbb102e7f9d2ff08eecb85f46567513ae7ff02c34f20bf97",
+    "Checks": "a66ab32eb87b07901fe9e5480a5b797e9df85fca61c49b05811e0454b0faeedf",
+    "NormalizedMaterialBounds": "7cfc3346a0ea269ce77b6c0f06aaf4c886b2acf42c84b247c9ba2d3b87051ec7",
+    "NormalizedChecks": "e539e6d9bb1fbbc74623b36b2d8129a4ffa6c32357204114cb8865986bdf8d8e"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Transfer.Checks",
+        "CriticalEmbedding.NewBatch09.Transfer.NormalizedChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796494387.0204763,
+      "finished_unix": 1796494408.1775572,
+      "exit_code": 1,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/transfer-second/lake.log",
+      "log_sha256": "3f71c0dd3234bc9d10c5cd870d072b3c4ead15b673ce1e0f88e5769b2e24e2e6"
+    }
+  ],
+  "scope": "TR1\u20135 adapters",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "cf29b6e77ac63e9aaaf5fcd9fb0b4076dd6ba94bc3675b20293d571bab69d444",
+  "lock_acquired_unix": 1796494387.019695,
+  "finished_unix": 1796494408.1791673,
+  "passed": false
+}
