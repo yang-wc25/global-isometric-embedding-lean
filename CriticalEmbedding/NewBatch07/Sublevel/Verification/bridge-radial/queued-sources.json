@@ -1,0 +1,13 @@
+{
+  "baseline": "221eb7596850b2416b6cf672b6581335b1846b23",
+  "source_sha256": {
+    "TopCoefficient": "bd7e9caad2a87cbdcfe05379de49e0f057a859ebde94186f0fd417a0f5a137ad",
+    "BivariateSpecialization": "19a71c20d05eaa44940ca813023067d3c2a7a3b931f126ea2506f0a64ee0f0f9",
+    "OrdinaryHostMeasure": "382c1aaaedfa6f6814a22632170114c4939493fec25f3d69ccaf456290f1922e",
+    "ChecksBridge": "8be0649298e1ae53f7319f26048a93292d37598cb37784876546606512479c39",
+    "BivariateSpecializationDegree": "586648cf2e8b30f315ac5d7c659c4f9a0e39a9d28f9172ef289afa9ba3dedf0b",
+    "UniformRadialSublevel": "0237bf543730d6ea51afd089ad9efd749a2a6b60c0e7697b23f4f1587b302a66",
+    "ChecksRadial": "26a5fa7d06e7428193db27908898107a0af83707d0589c73efd5049cab1fe8e0"
+  },
+  "compile_passed": false
+}

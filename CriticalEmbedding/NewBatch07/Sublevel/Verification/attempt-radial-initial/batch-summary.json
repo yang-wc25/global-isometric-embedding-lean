@@ -1,0 +1,35 @@
+[
+  {
+    "module": "ChecksBridge",
+    "exit_code": 0
+  },
+  {
+    "module": "BivariateSpecializationDegree",
+    "exit_code": 1
+  },
+  {
+    "module": "UniformRadialSublevel",
+    "skipped_due_to_failed_dependency": [
+      "BivariateSpecializationDegree"
+    ]
+  },
+  {
+    "module": "ChecksRadial",
+    "skipped_due_to_failed_dependency": [
+      "BivariateSpecializationDegree",
+      "UniformRadialSublevel"
+    ]
+  },
+  {
+    "module": "ChecksBridgeRadial",
+    "skipped_due_to_failed_dependency": [
+      "ChecksRadial"
+    ]
+  },
+  {
+    "module": "AllChecksBridgeRadial",
+    "skipped_due_to_failed_dependency": [
+      "ChecksBridgeRadial"
+    ]
+  }
+]

@@ -1,0 +1,507 @@
+[
+  {
+    "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+    "sha": "d15c3ec33a72e7a26af862a1525603feee49f5ed",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+    "sha": "1e4a5ec9b2d2170502cc9a61abd65dd5f8eaa066",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/DAG.json"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/EXTERIOR_INTEGRATION.md",
+    "sha": "2352fb4418c87c5dff1a9a89f772fc6042abffef",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/EXTERIOR_INTEGRATION.md"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/HARMONIC_AUDIT.md",
+    "sha": "a28301f9235679d82d9bfd6bef4c65a63bcf9cbb",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/HARMONIC_AUDIT.md"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/HARMONIC_CONSUMER_HANDOFF.md",
+    "sha": "d1e07571f5d0f9cc04ca58f47dcae94a9d0f11d8",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/HARMONIC_CONSUMER_HANDOFF.md"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/HARMONIC_VERIFICATION.json",
+    "sha": "cae6a4efb92a731002f21f3c259a58c76ec52d1d",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/HARMONIC_VERIFICATION.json"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/Logs/SquareZeroHilbert-degree_post20.json",
+    "sha": "87cd301062ebd9c433de24200d9fc8a4c88c5c16",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/Logs/SquareZeroHilbert-degree_post20.json"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/Logs/SquareZeroHilbert-degree_post20.log",
+    "sha": "59fadb0b9b7a2a44554fda8863e2fda4ba55e977",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/Logs/SquareZeroHilbert-degree_post20.log"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/Logs/SquareZeroHilbertChecks-degree_post20.json",
+    "sha": "e1d2e552f9fc3e5e2e3d52d701c17a0a4eb2cfc5",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/Logs/SquareZeroHilbertChecks-degree_post20.json"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/Logs/SquareZeroHilbertChecks-degree_post20.log",
+    "sha": "9986be1b7831971983fd13360b6720cbc3f5ac33",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/Logs/SquareZeroHilbertChecks-degree_post20.log"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-parity_energy_lake21.json",
+    "sha": "825fb0cded46dba6653575f1a7ad29ae28656e72",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/Logs/selected-lake-parity_energy_lake21.json"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/Logs/selected-lake-parity_energy_lake21.log",
+    "sha": "dc3f2c219ec336bf86f530f0c5d617b70ac630ba",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/Logs/selected-lake-parity_energy_lake21.log"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/PUBLICATION_SCOPE.md",
+    "sha": "55ba41a8deeadd1a20f0c4d7cada0b458125fc0c",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/PUBLICATION_SCOPE.md"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/READBACK_DEGREE_EVIDENCE.json",
+    "sha": "280dd368396617ee3b526dbe51a15985bf2e3f78",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/READBACK_DEGREE_EVIDENCE.json"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/README.md",
+    "sha": "f3d77e3bdbea11f9b9dcc0b7a9574855849f1c5f",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/README.md"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean",
+    "sha": "211e197ce580390da50bc53e7717071b87498aa1",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/SquareZeroHilbert.lean"
+  },
+  {
+    "path": "CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean",
+    "sha": "abdba24f5919d7faef200b9053b169c06ad650b9",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/CompactParametrix/SquareZeroHilbertChecks.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/BUILD.md",
+    "sha": "1789f02557ff10edf16ed3db1b6535b0a5f45fea",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/BUILD.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/CLAIM.md",
+    "sha": "3ef67047369673d34f28f6de5f94051f9e2734da",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/CLAIM.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/ChecksOrdinary.lean",
+    "sha": "d3a77d5d46117402f706d7504cda3319e52afd39",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/ChecksOrdinary.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/DAG.md",
+    "sha": "b64b4e9b256ff039fec98bd326252aa4c8d5bf11",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/DAG.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/production/first-AuditImmersedPencils.log",
+    "sha": "554b215c25c26fe98b4ee1fa366efde51f430172",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/production/first-AuditImmersedPencils.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/production/first-MixedStress.log",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/production/first-MixedStress.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/production/first-Projective.log",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/production/first-Projective.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/production/first-receipt.json",
+    "sha": "b75b22b4c50c9aa10b1f47738cf5c0a52b103476",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/production/first-receipt.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/production/immersed-pencils-first.log",
+    "sha": "574acc8a14f0364ae0d292ece8f23e650a79bf8a",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/production/immersed-pencils-first.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/strict-01/Ordinary.log",
+    "sha": "e1ae1319266d934b281ed48b9d3dd5f10f3aa2c4",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/strict-01/Ordinary.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/strict-01/receipt.json",
+    "sha": "d3af57bfcfae414393c0728dfabc61cdcbc5bbea",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/strict-01/receipt.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/strict-02/ChecksOrdinary.log",
+    "sha": "66b2346bb993a1c866b8482854cdd2a83da69594",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/strict-02/ChecksOrdinary.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/strict-02/Ordinary.log",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/strict-02/Ordinary.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/strict-02/receipt.json",
+    "sha": "bff6e889eb0fdb6d893634d7de94a3968dfc6841",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Logs/strict-02/receipt.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/MixedStress.lean",
+    "sha": "2d91966d7da24f381206be4fab73c52b37342730",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/MixedStress.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Ordinary.lean",
+    "sha": "68580f9aba927fc6875097b24dcf284e39c21b07",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Ordinary.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Projective.lean",
+    "sha": "b782e28169628e14b91429be906d3b69a07d42e0",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Projective.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/ImmersedPencils/Verification/check_ordinary.py",
+    "sha": "daa625331338f3358151682254fd2d2890ada7f8",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/ImmersedPencils/Verification/check_ordinary.py"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/Logs/lake-pencil-geometry-01/canonical-axioms.log",
+    "sha": "7b3ca1e5b844b646edf2ac3474ead89ce7396c95",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-pencil-geometry-01/canonical-axioms.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/Logs/lake-pencil-geometry-01/default.log",
+    "sha": "edf47cd0eb65184b406252158a766c3a3bf512be",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-pencil-geometry-01/default.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/Logs/lake-pencil-geometry-01/pencil-geometry.log",
+    "sha": "8c429d885ef52f5c3b817f77d19c56ee7e40ba47",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-pencil-geometry-01/pencil-geometry.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/Logs/lake-pencil-geometry-01/receipt.json",
+    "sha": "adbe4c070edd397d5154d55aa012e4c1b3f6a9de",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/lake-pencil-geometry-01/receipt.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/Logs/publication-f4314ecd.json",
+    "sha": "1ab0d4b93a98c8544c5d924cf2339ca14932d3ae",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Logs/publication-f4314ecd.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/All.lean",
+    "sha": "3105ecf38409ca06965df7986c38663b979f3b22",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/All.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Audit.md",
+    "sha": "525108af32255cac1e0686a3dad7f4d4a257c968",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Audit.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/BUILD.md",
+    "sha": "1b6dc7dd3c298c4904bf7bcc3fbebfeaaf3c59d9",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/BUILD.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Checks.lean",
+    "sha": "c96b0a5b2a0761711a442bfbc596336884a864be",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Checks.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/DAG.md",
+    "sha": "bf6f8ad93be4d9ee8d0dc54983e428cfd13a1e61",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/DAG.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Exports.json",
+    "sha": "e1f05743417edb3fbb16088a135f6fe99d286cb5",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Exports.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-core/Audit.lean",
+    "sha": "7aeefb3f49cc6b73aa704706a45213f4dca8665b",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-core/Audit.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-core/Audit.log",
+    "sha": "db3a765a4081b13be4762047bf86c6cca2bcbbe1",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-core/Audit.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-core/GramNormalization.log",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-core/GramNormalization.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-core/Ordinary.log",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-core/Ordinary.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-core/receipt.json",
+    "sha": "a47f7ddc84d8fb72a150c4aba4061663715278e4",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-core/receipt.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-physical/Audit.lean",
+    "sha": "3302fb3aef4356c735d7e54de18a2da9d59afedb",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-physical/Audit.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-physical/Audit.log",
+    "sha": "554b215c25c26fe98b4ee1fa366efde51f430172",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-physical/Audit.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-physical/MixedStress.log",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-physical/MixedStress.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-physical/Projective.log",
+    "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-physical/Projective.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-physical/receipt.json",
+    "sha": "91cc842b0ade60f6d5b540b5837d6e54f09343ff",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-physical/receipt.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-query-inventory.json",
+    "sha": "6fe5fd2f2f57678612b66bea2637dff1542bc223",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/independent-query-inventory.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/main-sync-b74fc094.json",
+    "sha": "5540ae064840627769f92fed0ff2f49f3c85bc47",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/main-sync-b74fc094.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/main-sync-bab014fc.json",
+    "sha": "e36c7a02b75f0c7d5b4d91247ffb9a9a76155243",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/main-sync-bab014fc.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/Logs/paper-source-read.json",
+    "sha": "e67beae56187ed8c3a4843a8cea9fe7763c108f0",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/Logs/paper-source-read.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/PencilGeometry/RadialTransversalityReview.md",
+    "sha": "0da89be4d0021fcc4e2918ad09cc119cd9577891",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/PencilGeometry/RadialTransversalityReview.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/REUSE.md",
+    "sha": "53fda58384d2fdb3766ec075de745018449a7b2a",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/REUSE.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/RadialHosts/DAG.md",
+    "sha": "8331d7bd903550342dc4685552f8a502bb76257c",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialHosts/DAG.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/RadialHosts/GramNormalization.lean",
+    "sha": "829e6633cca5f095cdaca33136151c27775e500c",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialHosts/GramNormalization.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/RadialHosts/Logs/GramNormalizationQueries.lean",
+    "sha": "5660a00bd443364f6a99299701bc057553746c65",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialHosts/Logs/GramNormalizationQueries.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/RadialHosts/Logs/gram-b07-intake.json",
+    "sha": "26f407c1c5528829f5be455eadd57051dbbccfcf",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialHosts/Logs/gram-b07-intake.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/RadialHosts/Logs/gram-normalization-3-axioms.log",
+    "sha": "06ec48ad7a33a9b6faa54945e6abafdd5370049f",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialHosts/Logs/gram-normalization-3-axioms.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/RadialHosts/Logs/gram-normalization-first-attempt.log",
+    "sha": "e1bd9511b3963becfeb57af511a03c4c0b8f13a0",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialHosts/Logs/gram-normalization-first-attempt.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/RadialHosts/Logs/gram-normalization-receipt.json",
+    "sha": "691d55f70ad47f4b1cc255ccd7edfedfb5533be0",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialHosts/Logs/gram-normalization-receipt.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/RadialHosts/Logs/gram-normalization-strict.log",
+    "sha": "5874e06f38bc25500bd400c89c79b6185acbd5b0",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialHosts/Logs/gram-normalization-strict.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/Verification/build_continuation.py",
+    "sha": "c6c5f6c838d49caf87d97599ed22b0854e801d75",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Verification/build_continuation.py"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py",
+    "sha": "2b8b230f3d5dc63722a6e1a1adbbbba69ff2edff",
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/Verification/prepare_continuation.py"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/CLAIM.md",
+    "sha": "4dfe08c63b8d93a2d089058631ab1e93f3b3baa0",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/CLAIM.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/DAG.md",
+    "sha": "a0d26751d5f8e5dfff3826640fd6b869fd8e4288",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/DAG.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/ELECTED_SPECTRAL_CHART_VERIFICATION.md",
+    "sha": "3338cac15be90a32fcca9633f9ece5f85f23ef98",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/ELECTED_SPECTRAL_CHART_VERIFICATION.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/NEXT.md",
+    "sha": "f1997ec7a42fc046fe7217e912b83c68707d1e94",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/NEXT.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/PHYSICAL_ROOT_SPECTRUM_AUDIT.md",
+    "sha": "e19d5b125875c033ab75e60c77d7f06853377e9a",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/PHYSICAL_ROOT_SPECTRUM_AUDIT.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/PHYSICAL_ROOT_SPECTRUM_VERIFICATION.md",
+    "sha": "709e53c243451ee20e787d7fb9754304235cdd6b",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/PHYSICAL_ROOT_SPECTRUM_VERIFICATION.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/PUBLICATION.md",
+    "sha": "6a92224e39c53d5a3259dc8ce5740c55ea914586",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/PUBLICATION.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/PhysicalGramPersistence.lean",
+    "sha": "989132fc858bbdafc18a005547dc10e5082214f1",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/PhysicalGramPersistence.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/PhysicalRootHessian.lean",
+    "sha": "b13e224753f5e557b58828762403d9ffa0713e0e",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/PhysicalRootHessian.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/PhysicalRootSpectrum.lean",
+    "sha": "0e0836ac8f037513b61f9cf8ebe7f7f573543eea",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/PhysicalRootSpectrum.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/PhysicalRootSpectrumChecks.lean",
+    "sha": "64d90c6db220e414a8da3506118f006cc5e268eb",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/PhysicalRootSpectrumChecks.lean"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/README.md",
+    "sha": "6e2fffa6e71b05aef178c2a4f95953030e3d1194",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/README.md"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/lake-default.log",
+    "sha": "15e7427b7611d1aef9b53f8cd570c53c43f8b5cb",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/lake-default.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/lake-explicit.log",
+    "sha": "6b93a11a300420660cc6b13529ec8609f138546f",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/lake-explicit.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/result.json",
+    "sha": "4f11a4df24a39ed85413a9fea9f3fb5a4de64494",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/result.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/strict-axioms.log",
+    "sha": "5913eb191a42904d1ecca5b95fc9a93265a50b19",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/strict-axioms.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/versions.log",
+    "sha": "37a161d34f9a95a9cd3f63f29e2752e705a5a7b5",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/20261205T190736.522164Z-physical-root-spectrum-prepublication/versions.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/lake-default.log",
+    "sha": "f87c53dc18e69505fe1a264463603cf906a6778a",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/lake-default.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/lake-explicit.log",
+    "sha": "8894988067f2a2223d9e9f370fe1c811b0149c69",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/lake-explicit.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/result.json",
+    "sha": "43a98a1bff683fe1be1fa2140c0451931d88732a",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/result.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/strict-axioms.log",
+    "sha": "a6f208d1c79e9f69fbdd664c1c1639ef7cbc2c3c",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/strict-axioms.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/versions.log",
+    "sha": "e93795c9b77840556b5f96ed86fc47cae004e0bc",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/20261205T190936.936090Z-postpublication-34763f9/versions.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T183926.783535Z-PhysicalRootHessian.log",
+    "sha": "1698b45a554efa844bf344db77672d1a641dbad9",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/attempts/20261205T183926.783535Z-PhysicalRootHessian.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T184325.732931Z-PhysicalGramPersistence.log",
+    "sha": "e045f4443f85e9958f7a9eca05ded6ee71e1c9f1",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/attempts/20261205T184325.732931Z-PhysicalGramPersistence.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T184710.677083Z-PhysicalRootHessian.log",
+    "sha": "f383a617a62fba7fd39058b504655c4e3d969735",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/attempts/20261205T184710.677083Z-PhysicalRootHessian.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T184749.102575Z-PhysicalGramPersistence.log",
+    "sha": "cc39063338b04cc9c87ba81331fc8cb9ca256d5c",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/attempts/20261205T184749.102575Z-PhysicalGramPersistence.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T185429.719026Z-PhysicalRootSpectrum.log",
+    "sha": "d4156e9507110035ed9f84abe870f8325a01a33a",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/logs/attempts/20261205T185429.719026Z-PhysicalRootSpectrum.log"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/sixth-publication-readback.json",
+    "sha": "c475222d4f8b4b416d533a207e6bae08d73247bf",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/sixth-publication-readback.json"
+  },
+  {
+    "path": "CriticalEmbedding/NewBatch06/verify_physical_root_spectrum.py",
+    "sha": "f7d76a563452141b6d6233bdfedc6b68ff56cc6f",
+    "source": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/NewBatch06/verify_physical_root_spectrum.py"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+    "build",
+    "+Mathlib.Algebra.Polynomial.Bivariate",
+    "+CriticalEmbedding.NewBatch01.ActualHosts.OrdinaryImmersion"
+  ],
+  "exit_code": 0,
+  "seconds": 49.01129263299663,
+  "log_sha256": "79f3aca9413eebb5802112142e68efe84dba9563d2b95cd3660fb7aa75fc1e7b",
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch07/Sublevel/TopCoefficient.lean": "bd7e9caad2a87cbdcfe05379de49e0f057a859ebde94186f0fd417a0f5a137ad",
+    "CriticalEmbedding/NewBatch07/Sublevel/BivariateSpecialization.lean": "19a71c20d05eaa44940ca813023067d3c2a7a3b931f126ea2506f0a64ee0f0f9",
+    "CriticalEmbedding/NewBatch07/Sublevel/OrdinaryHostMeasure.lean": "382c1aaaedfa6f6814a22632170114c4939493fec25f3d69ccaf456290f1922e",
+    "CriticalEmbedding/NewBatch07/Sublevel/ChecksBridge.lean": "c0fb410a1a400fc8128e97c54f5e4ba54efdc44fb2ea7bc575c515c6598ca95e"
+  },
+  "source_unchanged": true
+}

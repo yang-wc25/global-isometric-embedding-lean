@@ -1,0 +1,47 @@
+ℹ [2583/2766] Replayed CriticalEmbedding.Coefficients.Continuation.RectangularPivot
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:85:0: 'CriticalEmbedding.Coefficients.Continuation.reconstructRectangularAtPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.rectangularRankIffSchurZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2592/2766] Replayed CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal
+warning: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:122:8: This simp argument is unused:
+  Module.finrank_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:124:0: 'CriticalEmbedding.Coefficients.Continuation.isOpen_rectangularPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:125:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_rectangularNormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:126:0: 'CriticalEmbedding.Coefficients.Continuation.fderiv_rectangularNormal_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:127:0: 'CriticalEmbedding.Coefficients.Continuation.rectangularNormalChartSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [2593/2766] Replayed CriticalEmbedding.Coefficients.Continuation.RectangularMinorCover
+info: CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean:46:0: 'CriticalEmbedding.Coefficients.Continuation.existsInvertibleRectangularPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2822/2832] Replayed CriticalEmbedding.NewBatch07.Sublevel.HausdorffEmbedding
+warning: CriticalEmbedding/NewBatch07/Sublevel/HausdorffEmbedding.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/HausdorffEmbedding.lean: imports `Mathlib.MeasureTheory.Measure.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2823/2832] Replayed CriticalEmbedding.NewBatch07.Sublevel.HausdorffPushforward
+warning: CriticalEmbedding/NewBatch07/Sublevel/HausdorffPushforward.lean: imports `Mathlib.MeasureTheory.Integral.IntegrableOn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2824/2832] Replayed CriticalEmbedding.NewBatch07.Sublevel.HaarLipschitz
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Haar.Unique` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/HaarLipschitz.lean: imports `Mathlib.MeasureTheory.Measure.Hausdorff` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2825/2832] Replayed CriticalEmbedding.NewBatch07.Sublevel.InverseChartMeasure
+warning: CriticalEmbedding/NewBatch07/Sublevel/InverseChartMeasure.lean: imports `Mathlib.MeasureTheory.Measure.WithDensity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [2831/2832] Replayed CriticalEmbedding.NewBatch07.Sublevel.CompactImmersedMeasure
+warning: CriticalEmbedding/NewBatch07/Sublevel/CompactImmersedMeasure.lean: imports `Mathlib.Analysis.Calculus.ContDiff.RCLike` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/CompactImmersedMeasure.lean: imports `Mathlib.Topology.Order.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: CriticalEmbedding/NewBatch07/Sublevel/CompactImmersedMeasure.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [2832/2832] Built CriticalEmbedding.NewBatch07.Sublevel.OrdinaryHostMeasure (2.9s)
+Build completed successfully (2832 jobs).

@@ -1,0 +1,5 @@
+⚠ [1409/1625] Replayed CriticalEmbedding.NewBatch07.Sublevel.TopCoefficient
+warning: CriticalEmbedding/NewBatch07/Sublevel/TopCoefficient.lean: imports `Mathlib.Algebra.MvPolynomial.Equiv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [1965/1965] Built CriticalEmbedding.NewBatch07.Sublevel.BivariateSpecialization (1.8s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/BivariateSpecialization.lean: imports `Mathlib.Algebra.Polynomial.Bivariate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (1965 jobs).

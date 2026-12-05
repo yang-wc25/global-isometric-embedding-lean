@@ -1,0 +1,18 @@
+[
+  {
+    "module": "TopCoefficient",
+    "exit_code": 0
+  },
+  {
+    "module": "BivariateSpecialization",
+    "exit_code": 0
+  },
+  {
+    "module": "OrdinaryHostMeasure",
+    "exit_code": 0
+  },
+  {
+    "module": "ChecksBridge",
+    "exit_code": 1
+  }
+]

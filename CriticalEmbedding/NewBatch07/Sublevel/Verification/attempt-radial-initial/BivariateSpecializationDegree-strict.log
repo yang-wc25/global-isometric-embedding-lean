@@ -1,0 +1,14 @@
+CriticalEmbedding/NewBatch07/Sublevel/BivariateSpecializationDegree.lean:25:74: error: unsolved goals
+R : Type u_1
+S : Type u_2
+inst✝¹ : CommSemiring R
+inst✝ : CommSemiring S
+k : ℕ
+Q : MvPolynomial (Fin (k + 2)) R
+φ : R →+* S
+v : Fin k → S
+O : Polynomial (MvPolynomial (Fin (k + 1)) R) := (MvPolynomial.finSuccEquiv R (k + 1)) Q
+j : ℕ
+⊢ (Polynomial.mapRingHom (eval₂Hom φ v))
+      ((MvPolynomial.finSuccEquiv R k).toRingEquiv.toRingHom (((MvPolynomial.finSuccEquiv R (k + 1)) Q).coeff j)) =
+    Polynomial.map (eval₂Hom φ v) ((MvPolynomial.finSuccEquiv R k) (O.coeff j))

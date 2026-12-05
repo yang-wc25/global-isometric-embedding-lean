@@ -1,0 +1,52 @@
+✔ [1952/1963] Built Mathlib.Algebra.Polynomial.Derivation (2.1s)
+✔ [1960/1963] Built Mathlib.RingTheory.Derivation.DifferentialRing (1.4s)
+✔ [1961/1963] Built Mathlib.RingTheory.Derivation.MapCoeffs (3.1s)
+✔ [1962/2047] Built Mathlib.Algebra.Polynomial.Bivariate (3.5s)
+✔ [2545/2555] Built CriticalEmbedding.NewBatch01.AnalyticSubmersion (2.3s)
+✔ [2552/2555] Built CriticalEmbedding.NewBatch01.RankFactorization (1.4s)
+✔ [2553/2556] Built CriticalEmbedding.NewBatch01.LowRankCone (1.4s)
+✔ [2554/2636] Built CriticalEmbedding.NewBatch01.RankClosure (1.6s)
+✔ [2635/2643] Built CriticalEmbedding.NewBatch01.AnalyticRankCone (1.9s)
+✔ [2641/2646] Built CriticalEmbedding.NewBatch01.QuadraticDetection (1.2s)
+✔ [2642/2659] Built CriticalEmbedding.NewBatch01.CoordinateDetection (1.6s)
+✔ [2651/2659] Built CriticalEmbedding.NewBatch01.CoordinateGerm (1.0s)
+ℹ [2652/2659] Built CriticalEmbedding.Coefficients.Continuation.RectangularPivot (1.3s)
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:85:0: 'CriticalEmbedding.Coefficients.Continuation.reconstructRectangularAtPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularPivot.lean:86:0: 'CriticalEmbedding.Coefficients.Continuation.rectangularRankIffSchurZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2653/2659] Built CriticalEmbedding.NewBatch01.SchurCoordinateGerm (1.5s)
+✔ [2654/2659] Built CriticalEmbedding.NewBatch01.ProjectiveQuadratic (2.0s)
+✔ [2655/2660] Built CriticalEmbedding.NewBatch01.OrdinaryQuadratic (4.0s)
+✔ [2656/2662] Built CriticalEmbedding.NewBatch01.SubmersiveOrdinary (1.9s)
+✔ [2658/2664] Built CriticalEmbedding.NewBatch01.OrdinaryHost (1.9s)
+✔ [2660/2669] Built CriticalEmbedding.NewBatch01.Continuation.SubmersionRankChart (2.3s)
+ℹ [2668/2673] Built CriticalEmbedding.Coefficients.Continuation.RectangularMinorCover (1.4s)
+info: CriticalEmbedding/Coefficients/Continuation/RectangularMinorCover.lean:46:0: 'CriticalEmbedding.Coefficients.Continuation.existsInvertibleRectangularPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [2669/2673] Built CriticalEmbedding.Coefficients.Continuation.RectangularSchurNormal (2.1s)
+warning: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:122:8: This simp argument is unused:
+  Module.finrank_pi
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:124:0: 'CriticalEmbedding.Coefficients.Continuation.isOpen_rectangularPivot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:125:0: 'CriticalEmbedding.Coefficients.Continuation.contDiffOn_rectangularNormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:126:0: 'CriticalEmbedding.Coefficients.Continuation.fderiv_rectangularNormal_vertical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: CriticalEmbedding/Coefficients/Continuation/RectangularSchurNormal.lean:127:0: 'CriticalEmbedding.Coefficients.Continuation.rectangularNormalChartSpec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+✔ [2672/2673] Built CriticalEmbedding.NewBatch01.Continuation.RankStratumChart (2.7s)
+✔ [2673/2673] Built CriticalEmbedding.NewBatch01.ActualHosts.OrdinaryImmersion (2.4s)
+Build completed successfully (2673 jobs).

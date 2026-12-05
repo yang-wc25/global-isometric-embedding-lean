@@ -1,0 +1,3 @@
+⚠ [1410/1410] Built CriticalEmbedding.NewBatch07.Sublevel.TopCoefficient (1.7s)
+warning: CriticalEmbedding/NewBatch07/Sublevel/TopCoefficient.lean: imports `Mathlib.Algebra.MvPolynomial.Equiv` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+Build completed successfully (1410 jobs).

@@ -1,0 +1,12 @@
+[
+  {
+    "module": "BivariateSpecializationDegree",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate_natDegrees_le_totalDegree"
+  },
+  {
+    "module": "UniformRadialSublevel",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.volume_partialEvalBivariate_sublevel_le_uniform"
+  }
+]

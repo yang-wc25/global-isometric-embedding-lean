@@ -1,0 +1,103 @@
+@CriticalEmbedding.NewBatch07.Sublevel.ordinaryImmersionChart_hausdorff_bounds : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] {k r : ℕ} (H : OpenPartialHomeomorph E (Matrix (Fin r) (Fin r) ℝ × F))
+  (S : E → Matrix (Fin r) (Fin r) ℝ) (hfirst : ∀ (x : E), (↑H x).1 = S x) (row col : Fin k ⊕ Fin 2 ≃ Fin r)
+  (seed : { x // (S x).rank = k }),
+  AnalyticOnNhd ℝ (↑H) H.source →
+    AnalyticOnNhd ℝ (↑H.symm) H.target →
+      ∀ [inst_5 : MeasurableSpace E] [inst_6 : BorelSpace E] [inst_7 : MeasurableSpace F] [BorelSpace F]
+        (μ : MeasureTheory.Measure (CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F))
+        [μ.IsAddHaarMeasure] (K : Set (CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F)),
+        IsCompact K →
+          K ⊆ (CriticalEmbedding.NewBatch01.ordinaryImmersionChart H S hfirst row col seed).source →
+            have σ := fun u => ↑(↑(CriticalEmbedding.NewBatch01.ordinaryImmersionChart H S hfirst row col seed) u);
+            have area :=
+              (MeasureTheory.Measure.hausdorffMeasure
+                    ↑(Module.finrank ℝ (CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F))).restrict
+                (σ '' K);
+            ∃ C D,
+              0 < C ∧
+                0 < D ∧
+                  MeasureTheory.Measure.map σ (μ.restrict K) ≤ ↑C • area ∧
+                    area ≤ ↑D • MeasureTheory.Measure.map σ (μ.restrict K)
+'CriticalEmbedding.NewBatch07.Sublevel.ordinaryImmersionChart_hausdorff_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.ordinaryImmersionChart_weighted_hausdorff_bound : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] {k r : ℕ} (H : OpenPartialHomeomorph E (Matrix (Fin r) (Fin r) ℝ × F))
+  (S : E → Matrix (Fin r) (Fin r) ℝ) (hfirst : ∀ (x : E), (↑H x).1 = S x) (row col : Fin k ⊕ Fin 2 ≃ Fin r)
+  (seed : { x // (S x).rank = k }),
+  AnalyticOnNhd ℝ (↑H) H.source →
+    AnalyticOnNhd ℝ (↑H.symm) H.target →
+      ∀ [inst_5 : MeasurableSpace E] [inst_6 : BorelSpace E] [inst_7 : MeasurableSpace F] [BorelSpace F]
+        (μ : MeasureTheory.Measure (CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F))
+        [μ.IsAddHaarMeasure] (K : Set (CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F)),
+        IsCompact K →
+          K ⊆ (CriticalEmbedding.NewBatch01.ordinaryImmersionChart H S hfirst row col seed).source →
+            ∀ (ρ : CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F → NNReal),
+              ContinuousOn ρ K →
+                have σ := fun u => ↑(↑(CriticalEmbedding.NewBatch01.ordinaryImmersionChart H S hfirst row col seed) u);
+                ∃ C,
+                  0 < C ∧
+                    MeasureTheory.Measure.map σ ((μ.restrict K).withDensity fun u => ↑(ρ u)) ≤
+                      ↑C •
+                        (MeasureTheory.Measure.hausdorffMeasure
+                              ↑(Module.finrank ℝ
+                                  (CriticalEmbedding.Coefficients.Continuation.RectPivotData k 2 2 × F))).restrict
+                          (σ '' K)
+'CriticalEmbedding.NewBatch07.Sublevel.ordinaryImmersionChart_weighted_hausdorff_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.two_coeff_eq_C_of_totalDegree_le : ∀ {R : Type u_1} [inst : CommSemiring R]
+  {k : ℕ} (Q : MvPolynomial (Fin (k + 2)) R) (j i : ℕ),
+  Q.totalDegree ≤ j + i →
+    have H := ((MvPolynomial.finSuccEquiv R (k + 1)) Q).coeff j;
+    have B := ((MvPolynomial.finSuccEquiv R k) H).coeff i;
+    B = MvPolynomial.C (B.coeff 0)
+'CriticalEmbedding.NewBatch07.Sublevel.two_coeff_eq_C_of_totalDegree_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.two_coeff_eval₂_eq_of_totalDegree_le : ∀ {R : Type u_1} [inst : CommSemiring R]
+  {k : ℕ} (Q : MvPolynomial (Fin (k + 2)) R) (j i : ℕ),
+  Q.totalDegree ≤ j + i →
+    ∀ {S : Type u_2} [inst_1 : CommSemiring S] (φ : R →+* S) (u v : Fin k → S),
+      have H := ((MvPolynomial.finSuccEquiv R (k + 1)) Q).coeff j;
+      have B := ((MvPolynomial.finSuccEquiv R k) H).coeff i;
+      MvPolynomial.eval₂ φ u B = MvPolynomial.eval₂ φ v B
+'CriticalEmbedding.NewBatch07.Sublevel.two_coeff_eval₂_eq_of_totalDegree_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate : {R : Type u_1} →
+  {S : Type u_2} →
+    [inst : CommSemiring R] →
+      [inst_1 : CommSemiring S] →
+        {k : ℕ} → MvPolynomial (Fin (k + 2)) R → (R →+* S) → (Fin k → S) → Polynomial (Polynomial S)
+'CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.eval_partialEvalBivariate : ∀ {R : Type u_1} {S : Type u_2}
+  [inst : CommSemiring R] [inst_1 : CommSemiring S] {k : ℕ} (Q : MvPolynomial (Fin (k + 2)) R) (φ : R →+* S)
+  (v : Fin k → S) (x y : S),
+  Polynomial.eval y
+      (Polynomial.map (Polynomial.evalRingHom x) (CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate Q φ v)) =
+    MvPolynomial.eval₂ φ (Fin.cons y (Fin.cons x v)) Q
+'CriticalEmbedding.NewBatch07.Sublevel.eval_partialEvalBivariate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.coeff_partialEvalBivariate : ∀ {R : Type u_1} {S : Type u_2}
+  [inst : CommSemiring R] [inst_1 : CommSemiring S] {k : ℕ} (Q : MvPolynomial (Fin (k + 2)) R) (φ : R →+* S)
+  (v : Fin k → S) (j i : ℕ),
+  ((CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate Q φ v).coeff j).coeff i =
+    MvPolynomial.eval₂ φ v
+      (((MvPolynomial.finSuccEquiv R k) (((MvPolynomial.finSuccEquiv R (k + 1)) Q).coeff j)).coeff i)
+'CriticalEmbedding.NewBatch07.Sublevel.coeff_partialEvalBivariate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.coeff_partialEvalBivariate_eq_of_totalDegree_le : ∀ {R : Type u_1} {S : Type u_2}
+  [inst : CommSemiring R] [inst_1 : CommSemiring S] {k : ℕ} (Q : MvPolynomial (Fin (k + 2)) R) (j i : ℕ),
+  Q.totalDegree ≤ j + i →
+    ∀ (φ : R →+* S) (u v : Fin k → S),
+      ((CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate Q φ u).coeff j).coeff i =
+        ((CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate Q φ v).coeff j).coeff i
+'CriticalEmbedding.NewBatch07.Sublevel.coeff_partialEvalBivariate_eq_of_totalDegree_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

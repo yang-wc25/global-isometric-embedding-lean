@@ -27,8 +27,54 @@ The fourth release adds the five uniform-inverse and intrinsic-Hausdorff
 modules, with eight public theorems. The checked total is now **40 mathematical
 modules, 114 public theorems and five definitions**. `AllChecksFollowing.lean`
 queries all 119, and the new packet's fourteen-command explicit Lake/strict
-gate passed. The subsequent actual ordinary-host consumers and polynomial
-specialization graph are outside these checked counts.
+gate passed. The fifth verified packet adds five modules, nine theorems and
+one definition: the actual ordinary-chart measure consumers and the
+multivariate-to-radial polynomial graph. The checked total is **45 mathematical
+modules, 123 public theorems and six definitions**. Its fourteen-command gate
+and all 129 cumulative native axiom queries passed. Publication and remote
+readback remain separately recorded facts.
+
+## Actual ordinary chart and uniform radial specialization
+
+`OrdinaryHostMeasure` directly consumes B01's original
+`ordinaryImmersionChart_split_derivative`. It retains the same ordinary chart,
+its actual ambient readout, and the same compact source guard. The model is
+`RectPivotData k 2 2 × F`, with finite-dimensional F; the ambient E need not
+be complete. Its two results produce the actual model-dimensional image
+Hausdorff comparisons and the nonnegative-density upper comparison. No new
+chart or target measure bound is supplied as an assumption.
+
+`TopCoefficient` proves that extracting outer coefficient j and then inner
+coefficient i leaves a constant polynomial whenever their sum exhausts the
+original total-degree budget. `BivariateSpecialization` defines the actual
+successive partial evaluation and proves both its value and coefficient
+identities. Original variable 0 is outer y, variable 1 is inner x, and the
+remaining coordinates are v. Thus its value is exactly Q(y,x,v), with no
+silent permutation. These algebraic results hold over arbitrary commutative
+semirings and one fixed coefficient homomorphism, including zero and trivial
+semirings.
+
+`BivariateSpecializationDegree` derives both outer and every inner degree
+bound from the total degree of that same Q. `UniformRadialSublevel` uses a
+positive coefficient floor at the zero tail, totalDegree Q≤n, j+i=n and n>0
+to obtain one actual rectangular sublevel estimate for every v and t≥0:
+
+\[
+\operatorname{area}\{(x,y)\in[-R_x,R_x]\times[-R_y,R_y]:|Q(y,x,v)|\le t\}
+\le (D(n,R_x,R_y)/c)^{1/(2n)}t^{1/(2n)}.
+\]
+
+The common coefficient floor, n and rectangle precede all tail coordinates.
+No compactness or boundedness of v is required for this fiber statement; it
+does not infer a finite joint measure over an unbounded tail domain. Every
+variable in Q counts toward totalDegree, including angles if represented as
+variables. The actual determinant, fixed-angle radial representation and
+Hessian coefficient identity remain the original Q02 producer's tasks.
+
+The independent consumers check an asymmetric cubic with different swapped
+coefficients, the real family 2y+x+s for arbitrary unbounded s, and failure
+of coefficient invariance without the total-degree budget. Their first
+failed Fin-index simplifications and the strict repairs are archived.
 
 ## Coefficient bounds and actual large fibers
 
@@ -411,6 +457,24 @@ The external leaves stop at their original declarations; the separate
 `#print axioms` queries traverse the complete kernel dependency closure.
 The report does not turn the unfinished global graph into a proved theorem.
 
+
+The fifth verified packet uses `Verification/bridge-radial/modules.json`,
+`Verification/bridge-radial/declarations.json` and
+`--check-module ChecksBridgeRadial`. Its actual
+`run-bridge-radial-2026-12-05` contains fourteen successful commands and six
+unchanged sources. `strict-bridge-radial-success` preserves nine native
+source/query receipts, including all 129 cumulative queries. Each closure
+is exactly the standard three axioms. `DependencyReport129.lean` inspected
+129 public roots, 147 local bodies, 205 local dependency edges and 1736
+external leaves; all 134 nodes of the preceding graph remain field-for-field
+identical. No local value is missing.
+
+`postpublication-2e63403` independently rebuilds the fourth release from an
+initially empty build directory and 1301 immutable, hash-matched files. All
+five commands passed, including the 116.531-second explicit build. Its
+119-query raw output is byte-for-byte equal to the prepublication output,
+and all ten dependency pins and snapshot files remain unchanged.
+
 The public root currently imports the target proposition. Thus **a root
 `lake build` is not a proof of Theorem 1**. The end-to-end theorem, its exact
 universe and metric assumptions, and the same-map embedding/metric conclusion
@@ -418,17 +482,19 @@ still require the original owners' complete proof and a separate release gate.
 
 ## Remaining work
 
-The next graph directly consumes B01's actual ordinary chart and ambient
-left inverse to obtain the same-image intrinsic measure bounds on a given
-compact guard. A separate algebraic graph exposes two variables of a
-multivariate polynomial, preserves their actual outer/inner evaluation order,
-and proves invariance under the remaining coordinates when the selected
-coefficient degrees exhaust the total-degree budget. Both graphs were fixed
-before implementation in `FOLLOWUP_BLUEPRINT.md`; their draft sources are
-excluded from the 119-declaration release.
+The next fixed graph cancels the common radial scale, integrates an actual
+exceptional-angle set with good radial sections, and transports the same
+independent full-label product law through the true coordinate regrouping.
+A subsequent consumer gives the explicit paper exponent with the same event.
+Their production sources have passed individual strict compilation, but
+independent consumers and complete gates are still being repaired; they are
+excluded from the 129-declaration release. Their blueprints and every real
+failure are recorded separately. A new uniform intrinsic-area graph is
+planned from the existing joint inverse and actual compact image interfaces.
 
-The original geometric owners must still produce the actual ordinary
-analytic host, actual nonvanishing quadratic family, physical continuation,
-nonlinear chart/sampling density comparisons, and the mixed-determinant and
-correction inputs. None is hidden in a new axiom, proved by a proposition
-definition, or treated as a stopping condition.
+The original geometric owners must still produce the actual material
+families, nonvanishing quadratic family, physical continuations, common
+guards, polynomial/Hessian identities and prescribed sampling laws. A
+pointwise power estimate has a uniform h-family interpretation only when
+the same input constants work for that family. None of these remaining
+obligations is hidden in a new axiom or treated as a stopping condition.

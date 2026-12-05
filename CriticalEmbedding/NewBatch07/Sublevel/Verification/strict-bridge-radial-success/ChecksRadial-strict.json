@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/ChecksRadial.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/ChecksRadial.lean"
+  ],
+  "exit_code": 0,
+  "seconds": 2.825459954001417,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 4.004900256404653e-05,
+  "sha256": "3fd3ffc7c515d0c132960aff8f6c1179a2dac62411ee398de60e959327c0101b",
+  "unchanged": true,
+  "output": "@CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate_natDegrees_le_totalDegree : \u2200 {R : Type u_1} {S : Type u_2}\n  [inst : CommSemiring R] [inst_1 : CommSemiring S] {k : \u2115} (Q : MvPolynomial (Fin (k + 2)) R) (\u03c6 : R \u2192+* S)\n  (v : Fin k \u2192 S),\n  (CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate Q \u03c6 v).natDegree \u2264 Q.totalDegree \u2227\n    \u2200 (j : \u2115), ((CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate Q \u03c6 v).coeff j).natDegree \u2264 Q.totalDegree\n'CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate_natDegrees_le_totalDegree' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n@CriticalEmbedding.NewBatch07.Sublevel.volume_partialEvalBivariate_sublevel_le_uniform : \u2200 {k n i j : \u2115} {Rx Ry c : \u211d}\n  (Q : MvPolynomial (Fin (k + 2)) \u211d),\n  Q.totalDegree \u2264 n \u2192\n    j + i = n \u2192\n      0 < n \u2192\n        0 < Rx \u2192\n          0 < Ry \u2192\n            0 < c \u2192\n              c \u2264 |((CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate Q (RingHom.id \u211d) 0).coeff j).coeff i| \u2192\n                \u2200 (v : Fin k \u2192 \u211d) (t : \u211d),\n                  0 \u2264 t \u2192\n                    (MeasureTheory.volume.prod MeasureTheory.volume)\n                        {z |\n                          z \u2208 Set.Icc (-Rx) Rx \u00d7\u02e2 Set.Icc (-Ry) Ry \u2227\n                            |(MvPolynomial.eval (Fin.cons z.2 (Fin.cons z.1 v))) Q| \u2264 t} \u2264\n                      ENNReal.ofReal\n                        ((CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n Rx Ry / c) ^\n                            (\u2191(2 * n))\u207b\u00b9 *\n                          t ^ (\u2191(2 * n))\u207b\u00b9)\n'CriticalEmbedding.NewBatch07.Sublevel.volume_partialEvalBivariate_sublevel_le_uniform' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

@@ -1,0 +1,52 @@
+@CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate_natDegrees_le_totalDegree : ∀ {R : Type u_1} {S : Type u_2}
+  [inst : CommSemiring R] [inst_1 : CommSemiring S] {k : ℕ} (Q : MvPolynomial (Fin (k + 2)) R) (φ : R →+* S)
+  (v : Fin k → S),
+  (CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate Q φ v).natDegree ≤ Q.totalDegree ∧
+    ∀ (j : ℕ), ((CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate Q φ v).coeff j).natDegree ≤ Q.totalDegree
+'CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate_natDegrees_le_totalDegree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch07.Sublevel.volume_partialEvalBivariate_sublevel_le_uniform : ∀ {k n i j : ℕ} {Rx Ry c : ℝ}
+  (Q : MvPolynomial (Fin (k + 2)) ℝ),
+  Q.totalDegree ≤ n →
+    j + i = n →
+      0 < n →
+        0 < Rx →
+          0 < Ry →
+            0 < c →
+              c ≤ |((CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate Q (RingHom.id ℝ) 0).coeff j).coeff i| →
+                ∀ (v : Fin k → ℝ) (t : ℝ),
+                  0 ≤ t →
+                    (MeasureTheory.volume.prod MeasureTheory.volume)
+                        {z |
+                          z ∈ Set.Icc (-Rx) Rx ×ˢ Set.Icc (-Ry) Ry ∧
+                            |(MvPolynomial.eval (Fin.cons z.2 (Fin.cons z.1 v))) Q| ≤ t} ≤
+                      ENNReal.ofReal
+                        ((CriticalEmbedding.NewBatch07.Sublevel.bivariateCoefficientLengthConstant n Rx Ry / c) ^
+                            (↑(2 * n))⁻¹ *
+                          t ^ (↑(2 * n))⁻¹)
+'CriticalEmbedding.NewBatch07.Sublevel.volume_partialEvalBivariate_sublevel_le_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+CriticalEmbedding/NewBatch07/Sublevel/ChecksRadial.lean:43:96: error: unsolved goals
+⊢ 2 +
+        MvPolynomial.constantCoeff
+          (((MvPolynomial.finSuccEquiv ℝ 1) (((MvPolynomial.finSuccEquiv ℝ (1 + 1)) (MvPolynomial.X 1)).coeff 1)).coeff
+            0) +
+      MvPolynomial.constantCoeff
+        (((MvPolynomial.finSuccEquiv ℝ 1) (((MvPolynomial.finSuccEquiv ℝ (1 + 1)) (MvPolynomial.X 2)).coeff 1)).coeff
+          0) =
+    2
+CriticalEmbedding/NewBatch07/Sublevel/ChecksRadial.lean:59:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @LE.le ENNReal ENNReal.instLE
+    ((volume.prod volume)
+      {z | ((-1, -1) ≤ z ∧ z ≤ (1, 1)) ∧ |z.2 + z.2 + z.1 + Fin.cons z.2 (Fin.cons z.1 fun x => s) 2| ≤ t})
+    (ENNReal.ofReal ((bivariateCoefficientLengthConstant 1 1 1 / 2) ^ 2⁻¹ * t ^ 2⁻¹))
+but is expected to have type
+  @LE.le ENNReal ENNReal.instLE ((volume.prod volume) {z | ((-1, -1) ≤ z ∧ z ≤ (1, 1)) ∧ |z.2 + z.2 + z.1 + s| ≤ t})
+    (ENNReal.ofReal ((bivariateCoefficientLengthConstant 1 1 1 / 2) ^ 2⁻¹ * t ^ 2⁻¹))
+CriticalEmbedding/NewBatch07/Sublevel/ChecksRadial.lean:67:86: error: unsolved goals
+x y : ℝ
+⊢ (x = 0 ∨ Fin.cons y (Fin.cons x fun x => 0) 2 = 0) ∧ x - x * Fin.cons y (Fin.cons x fun x => 1) 2 = 0

@@ -1,0 +1,42 @@
+[
+  {
+    "module": "TopCoefficient",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.two_coeff_eq_C_of_totalDegree_le"
+  },
+  {
+    "module": "TopCoefficient",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.two_coeff_eval\u2082_eq_of_totalDegree_le"
+  },
+  {
+    "module": "BivariateSpecialization",
+    "kind": "noncomputable def",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate"
+  },
+  {
+    "module": "BivariateSpecialization",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.eval_partialEvalBivariate"
+  },
+  {
+    "module": "BivariateSpecialization",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.coeff_partialEvalBivariate"
+  },
+  {
+    "module": "BivariateSpecialization",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.coeff_partialEvalBivariate_eq_of_totalDegree_le"
+  },
+  {
+    "module": "OrdinaryHostMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.ordinaryImmersionChart_hausdorff_bounds"
+  },
+  {
+    "module": "OrdinaryHostMeasure",
+    "kind": "theorem",
+    "name": "CriticalEmbedding.NewBatch07.Sublevel.ordinaryImmersionChart_weighted_hausdorff_bound"
+  }
+]

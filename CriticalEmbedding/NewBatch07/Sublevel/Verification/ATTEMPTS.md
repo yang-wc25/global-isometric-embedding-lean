@@ -135,3 +135,45 @@ sources before the build directory existed. All five commands exited zero,
 all files remained unchanged, and its 111-query raw output equals the
 prepublication output byte for byte. These source/build facts do not claim
 that the unfinished global theorem has been assembled.
+
+## Actual ordinary host and bivariate specialization attempts
+
+`attempt-bridge-initial` retains the actual prerequisite Lake build (exit 0,
+49.011 seconds) and the first native checks. TopCoefficient,
+BivariateSpecialization and OrdinaryHostMeasure each exited zero with unchanged
+source. ChecksBridge exited one: its private cubic calculation used an unused
+simp argument and left two asymmetric coefficient goals unresolved. Eight
+standard axiom lines in that failed file did not constitute a passing check.
+The repaired consumer extracts each actual coefficient with the existing
+coefficient-of-constant-times-power lemmas before normalization; its production
+predecessors and all mathematical statements remain unchanged. The repair and
+next two radial modules await the separately recorded actual queue.
+
+## Radial degree first attempt
+
+`attempt-radial-initial` retains the actual successful repaired ChecksBridge
+command and the failed BivariateSpecializationDegree command. The coefficient
+map rewrite exposed `Polynomial.mapRingHom` rather than reducing it to
+`Polynomial.map`; the remaining goal was an identity of those two presentations.
+The unchanged failed source is preserved as a text snapshot with its original
+SHA-256. UniformRadialSublevel and its downstream checks were skipped; no
+printout from an error-recovery environment is counted as proof.
+
+The preceding isolated fourth-release verifier completed all five commands,
+with 1301 unchanged files and exactly the same 119-query raw output as the
+published prepublication run. That success is independent of the failed new
+radial source.
+
+The C6 repair explicitly reused the already verified C5 coefficient identity
+rather than relying on reduction of the mapRingHom coercion. The next run
+passed C6 and C7. `attempt-radial-retry1` retains their successes and the
+independent ChecksRadial failure: normalizing Fin indices too early left
+three concrete coordinate computations unresolved. The repair preserves
+successor indices through the existing finSuccEquiv and Fin.cons identities.
+The same asymmetric and changing-tail examples then passed.
+
+`strict-bridge-radial-success` and `run-bridge-radial-2026-12-05` contain the
+actual completed standalone and fourteen-command final checks. All ten new
+and 129 cumulative queries are standard-only. The separate 129-root actual
+dependency inspection also passed. Later sampling and power-consumer errors
+belong to different, excluded scopes and do not change these receipts.

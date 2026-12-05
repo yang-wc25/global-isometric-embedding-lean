@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+    "-j1",
+    "-DwarningAsError=true",
+    "-o",
+    "/workspace/scratch/1af1dc6bf3b0/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch07/Sublevel/BivariateSpecializationDegree.olean",
+    "CriticalEmbedding/NewBatch07/Sublevel/BivariateSpecializationDegree.lean"
+  ],
+  "exit_code": 1,
+  "seconds": 1.9835780099965632,
+  "shared_lock": "/workspace/shared/critical-lean-build.lock",
+  "queue_seconds": 8.16409956314601e-05,
+  "sha256": "586648cf2e8b30f315ac5d7c659c4f9a0e39a9d28f9172ef289afa9ba3dedf0b",
+  "unchanged": true,
+  "output": "CriticalEmbedding/NewBatch07/Sublevel/BivariateSpecializationDegree.lean:25:74: error: unsolved goals\nR : Type u_1\nS : Type u_2\ninst\u271d\u00b9 : CommSemiring R\ninst\u271d : CommSemiring S\nk : \u2115\nQ : MvPolynomial (Fin (k + 2)) R\n\u03c6 : R \u2192+* S\nv : Fin k \u2192 S\nO : Polynomial (MvPolynomial (Fin (k + 1)) R) := (MvPolynomial.finSuccEquiv R (k + 1)) Q\nj : \u2115\n\u22a2 (Polynomial.mapRingHom (eval\u2082Hom \u03c6 v))\n      ((MvPolynomial.finSuccEquiv R k).toRingEquiv.toRingHom (((MvPolynomial.finSuccEquiv R (k + 1)) Q).coeff j)) =\n    Polynomial.map (eval\u2082Hom \u03c6 v) ((MvPolynomial.finSuccEquiv R k) (O.coeff j))\n"
+}

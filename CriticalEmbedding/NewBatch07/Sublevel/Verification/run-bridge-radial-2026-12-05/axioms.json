@@ -1,0 +1,52 @@
+{
+  "CriticalEmbedding.NewBatch07.Sublevel.two_coeff_eq_C_of_totalDegree_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.two_coeff_eval\u2082_eq_of_totalDegree_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.eval_partialEvalBivariate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.coeff_partialEvalBivariate": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.coeff_partialEvalBivariate_eq_of_totalDegree_le": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.ordinaryImmersionChart_hausdorff_bounds": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.ordinaryImmersionChart_weighted_hausdorff_bound": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.partialEvalBivariate_natDegrees_le_totalDegree": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CriticalEmbedding.NewBatch07.Sublevel.volume_partialEvalBivariate_sublevel_le_uniform": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
