@@ -1,0 +1,35 @@
+{
+  "queued_unix": 1796502459.396047,
+  "base_main": "50c28530118568bcde126f9ff333e96c4bf8db12",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "FramePositionBudget": "d071d77dfe6370cc7f90cec600fa669317096cd492dd494e72da04974a5effdd",
+    "VelocitySelfGramBudget": "eaa8e9234ac057c1b6c528ce34884c56f3c8bdb3e251794322396fb700ed03fb",
+    "InImagePositionBudgets": "ad131d24b50d90c3f05ff614658dce2dc472500d1b3510957fe32c10dc5b5504",
+    "InImageVelocityBudgets": "48e2420f276614b86855da8adbd3b6551cd5cfb3e0bea29a7a87c7ede39f1c76",
+    "PositionVelocityChecks": "93d897f32625d626d5c930ff6be41a5b0f2df1e8cc4cffbd7b2fa6ea15961c21"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.PositionVelocityChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796502634.5137417,
+      "finished_unix": 1796502720.2891078,
+      "exit_code": 1,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/position-first/lake.log",
+      "log_sha256": "769baeb11aae50365b17e4e84cc08032c920f506c1d0db602815164ed09c4f36"
+    }
+  ],
+  "scope": "PB1\u20135 same actual frame position, full velocity and complete self-Gram budgets",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "e68660d3be486218889adec5854816f4d35597acb2146b00a30a22388e44e60f",
+  "lock_acquired_unix": 1796502634.513123,
+  "finished_unix": 1796502720.290242,
+  "passed": false
+}

@@ -1,0 +1,140 @@
+{
+  "queued_unix": 1796501461.9915905,
+  "base_main": "f0f965ac118b79ad2f1ed8d42d93ccee5dee058b",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "SupportedNormalField": "46ec4b4b0df81892e44bb2c9d89d24bddf7fc548e01c33f5a4600040a7a39eef",
+    "SupportedNormalRegularity": "6b00d445b50e36ee6577665db62535c2cd812354b34d1285183b08ae0c231b18",
+    "SupportedNormalStrain": "d50e39b756b27bca44dbc48bf55c399231e32f723bac3945a281b52c0e5e5db0",
+    "SupportedNormalJets": "ef2dc516becacd570cb030bffcda6e7be2fb4e0eccaeeba91bf8bdf7d017e3bf",
+    "SupportedNormalChecks": "1791419d66aa1d3f4354b6a69b124dbdef84ceea6dd5d4d416c3c44b8bfc40f7"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.SupportedNormalChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796502144.33093,
+      "finished_unix": 1796502153.538432,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/supported-second/lake.log",
+      "log_sha256": "db398df9162034f8c5ba4c83348379409e1fce86b12e8c6b8c61fc34cee190df"
+    },
+    {
+      "name": "strict-SupportedNormalField",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/SupportedNormalField.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/SupportedNormalField.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/SupportedNormalField.lean"
+      ],
+      "started_unix": 1796502163.284427,
+      "finished_unix": 1796502167.197322,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/supported-second/strict-SupportedNormalField.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-SupportedNormalRegularity",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/SupportedNormalRegularity.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/SupportedNormalRegularity.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/SupportedNormalRegularity.lean"
+      ],
+      "started_unix": 1796502167.1986995,
+      "finished_unix": 1796502170.8891733,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/supported-second/strict-SupportedNormalRegularity.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-SupportedNormalStrain",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/SupportedNormalStrain.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/SupportedNormalStrain.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/SupportedNormalStrain.lean"
+      ],
+      "started_unix": 1796502170.8899536,
+      "finished_unix": 1796502178.620212,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/supported-second/strict-SupportedNormalStrain.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-SupportedNormalJets",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/SupportedNormalJets.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/SupportedNormalJets.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/SupportedNormalJets.lean"
+      ],
+      "started_unix": 1796502178.6221251,
+      "finished_unix": 1796502181.6869502,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/supported-second/strict-SupportedNormalJets.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-SupportedNormalChecks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/SupportedNormalChecks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/SupportedNormalChecks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/SupportedNormalChecks.lean"
+      ],
+      "started_unix": 1796502181.6880524,
+      "finished_unix": 1796502184.6135857,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/supported-second/strict-SupportedNormalChecks.log",
+      "log_sha256": "8ba583b7958ba07fb32a488ba5d0cb441e0ad708bc5c2eea3b3ed0e46ec95bca"
+    }
+  ],
+  "scope": "SP1\u20135 same canonical displacement, true support and global Euclidean strain/jets",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "3e56551acdb239fdfc14a0f26489f84e75bfac02c43ad97cb67c2b72ca69cf3e",
+  "lock_acquired_unix": 1796502144.3304365,
+  "finished_unix": 1796502184.6142035,
+  "passed": true
+}

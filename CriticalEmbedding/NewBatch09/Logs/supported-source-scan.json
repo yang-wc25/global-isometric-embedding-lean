@@ -1,0 +1,260 @@
+{
+  "scope": "SP1\u20135",
+  "base_main": "f0f965ac118b79ad2f1ed8d42d93ccee5dee058b",
+  "success": {
+    "receipt_sha256": "811c19a2206fc445dfc5c8d548a23185748b67a4d1d872d315225f45280d4206",
+    "runner_sha256": "3e56551acdb239fdfc14a0f26489f84e75bfac02c43ad97cb67c2b72ca69cf3e",
+    "snapshot_manifest_sha256": "461c0336c025cb0a512287c67f556b205445e21f256aa3795339572cb9841c2e",
+    "processes": {
+      "lake": {
+        "sha256": "db398df9162034f8c5ba4c83348379409e1fce86b12e8c6b8c61fc34cee190df",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 9.21
+      },
+      "strict-SupportedNormalField": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.91
+      },
+      "strict-SupportedNormalRegularity": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.69
+      },
+      "strict-SupportedNormalStrain": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 7.73
+      },
+      "strict-SupportedNormalJets": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.06
+      },
+      "strict-SupportedNormalChecks": {
+        "sha256": "8ba583b7958ba07fb32a488ba5d0cb441e0ad708bc5c2eea3b3ed0e46ec95bca",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 2.93
+      }
+    }
+  },
+  "passed": true,
+  "sources": {
+    "SupportedNormalField": {
+      "sha256": "46ec4b4b0df81892e44bb2c9d89d24bddf7fc548e01c33f5a4600040a7a39eef",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImageNormalDisplacement",
+        "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_eq_zero_of_forcing_eq_zero",
+        "CriticalEmbedding.NewBatch09.inImageNormalDisplacement_eq_zero_of_forcing_eq_zero",
+        "CriticalEmbedding.NewBatch09.tsupport_inImageNormalDisplacement_subset",
+        "CriticalEmbedding.NewBatch09.hasCompactSupport_inImageNormalDisplacement"
+      ],
+      "forbidden": []
+    },
+    "SupportedNormalRegularity": {
+      "sha256": "6b00d445b50e36ee6577665db62535c2cd812354b34d1285183b08ae0c231b18",
+      "public": [
+        "CriticalEmbedding.NewBatch09.contDiffOn_inImageNormalDisplacement",
+        "CriticalEmbedding.NewBatch09.contDiff_inImageNormalDisplacement_of_tsupport"
+      ],
+      "forbidden": []
+    },
+    "SupportedNormalStrain": {
+      "sha256": "d50e39b756b27bca44dbc48bf55c399231e32f723bac3945a281b52c0e5e5db0",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImageNormalDisplacement_mem_normal",
+        "CriticalEmbedding.NewBatch09.inImage_normal_strain_eq_of_tsupport"
+      ],
+      "forbidden": []
+    },
+    "SupportedNormalJets": {
+      "sha256": "ef2dc516becacd570cb030bffcda6e7be2fb4e0eccaeeba91bf8bdf7d017e3bf",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImageNormalDisplacement_weightedJetBound_univ"
+      ],
+      "forbidden": []
+    },
+    "SupportedNormalChecks": {
+      "sha256": "1791419d66aa1d3f4354b6a69b124dbdef84ceea6dd5d4d416c3c44b8bfc40f7",
+      "public": [
+        "CriticalEmbedding.NewBatch09.supportedNormal_zero_forcing",
+        "CriticalEmbedding.NewBatch09.supportedNormal_empty_window_zero_budget"
+      ],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.inImageNormalDisplacement",
+    "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_eq_zero_of_forcing_eq_zero",
+    "CriticalEmbedding.NewBatch09.inImageNormalDisplacement_eq_zero_of_forcing_eq_zero",
+    "CriticalEmbedding.NewBatch09.tsupport_inImageNormalDisplacement_subset",
+    "CriticalEmbedding.NewBatch09.hasCompactSupport_inImageNormalDisplacement",
+    "CriticalEmbedding.NewBatch09.contDiffOn_inImageNormalDisplacement",
+    "CriticalEmbedding.NewBatch09.contDiff_inImageNormalDisplacement_of_tsupport",
+    "CriticalEmbedding.NewBatch09.inImageNormalDisplacement_mem_normal",
+    "CriticalEmbedding.NewBatch09.inImage_normal_strain_eq_of_tsupport",
+    "CriticalEmbedding.NewBatch09.inImageNormalDisplacement_weightedJetBound_univ"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 50,
+      "name": "contMDiff_of_tsupport",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 51,
+      "name": "fderiv_of_notMem_tsupport",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 52,
+      "name": "support_iteratedFDeriv_subset",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 53,
+      "name": "CriticalEmbedding.Installation.WeightedJetBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 54,
+      "name": "CriticalEmbedding.NewBatch09.inImageNormalDisplacement",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 55,
+      "name": "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_eq_zero_of_forcing_eq_zero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 56,
+      "name": "CriticalEmbedding.NewBatch09.inImageNormalDisplacement_eq_zero_of_forcing_eq_zero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 57,
+      "name": "CriticalEmbedding.NewBatch09.tsupport_inImageNormalDisplacement_subset",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 58,
+      "name": "CriticalEmbedding.NewBatch09.hasCompactSupport_inImageNormalDisplacement",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 59,
+      "name": "CriticalEmbedding.NewBatch09.contDiffOn_inImageNormalDisplacement",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 60,
+      "name": "CriticalEmbedding.NewBatch09.contDiff_inImageNormalDisplacement_of_tsupport",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 61,
+      "name": "CriticalEmbedding.NewBatch09.inImageNormalDisplacement_mem_normal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 62,
+      "name": "CriticalEmbedding.NewBatch09.inImage_normal_strain_eq_of_tsupport",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 63,
+      "name": "CriticalEmbedding.NewBatch09.inImageNormalDisplacement_weightedJetBound_univ",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 64,
+      "name": "CriticalEmbedding.NewBatch09.supportedNormal_zero_forcing",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 65,
+      "name": "CriticalEmbedding.NewBatch09.supportedNormal_empty_window_zero_budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 12,
+  "query_count": 16,
+  "reused": [
+    "CriticalEmbedding.Installation.WeightedJetBound",
+    "contMDiff_of_tsupport",
+    "fderiv_of_notMem_tsupport",
+    "support_iteratedFDeriv_subset"
+  ],
+  "lake_jobs": 3777,
+  "every_query_reports_all_three": true
+}

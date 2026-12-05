@@ -1,0 +1,185 @@
+{
+  "scope": "PB1\u20135",
+  "base_main": "72b57b61356d763029a4da446841def3339f924e",
+  "success": {
+    "receipt_sha256": "5fc1904f7e0c9bd6284da71783fc5ae249ccc3bf071f936a91b97e78e294081a",
+    "runner_sha256": "e68660d3be486218889adec5854816f4d35597acb2146b00a30a22388e44e60f",
+    "snapshot_manifest_sha256": "fec36411f8a414d38e67a9de04bf56c530afd11ba5e34548642e96990d963b86",
+    "processes": {
+      "lake": {
+        "sha256": "a7653c3ba78697204d5228de36c5afa8ec125e34bd56800a9dac6a54ab90b466",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 19.2
+      },
+      "strict-FramePositionBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.88
+      },
+      "strict-VelocitySelfGramBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.63
+      },
+      "strict-InImagePositionBudgets": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 3.5
+      },
+      "strict-InImageVelocityBudgets": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 6.78
+      },
+      "strict-PositionVelocityChecks": {
+        "sha256": "a1e6009f7036166ec1c610f5c66c6a982093c331f17e9bedbccbd726917b448c",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 2.96
+      }
+    }
+  },
+  "passed": true,
+  "anonymous_regressions": 2,
+  "sources": {
+    "FramePositionBudget": {
+      "sha256": "71c36b6bb128d94c716e6009a89e1f64fe4d858ee2c5030f6eba18894587ec3b",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImageNormalDisplacement_frame_jetBudget"
+      ],
+      "forbidden": []
+    },
+    "VelocitySelfGramBudget": {
+      "sha256": "eaa8e9234ac057c1b6c528ce34884c56f3c8bdb3e251794322396fb700ed03fb",
+      "public": [
+        "CriticalEmbedding.NewBatch09.velocity_selfGram_jetBudget"
+      ],
+      "forbidden": []
+    },
+    "InImagePositionBudgets": {
+      "sha256": "ad131d24b50d90c3f05ff614658dce2dc472500d1b3510957fe32c10dc5b5504",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImage_frame_position_jetBudget"
+      ],
+      "forbidden": []
+    },
+    "InImageVelocityBudgets": {
+      "sha256": "48e2420f276614b86855da8adbd3b6551cd5cfb3e0bea29a7a87c7ede39f1c76",
+      "public": [
+        "CriticalEmbedding.NewBatch09.inImage_frame_velocity_selfGram_jetBudgets",
+        "CriticalEmbedding.NewBatch09.inImage_frame_global_velocity_selfGram_jetBudgets"
+      ],
+      "forbidden": []
+    },
+    "PositionVelocityChecks": {
+      "sha256": "93d897f32625d626d5c930ff6be41a5b0f2df1e8cc4cffbd7b2fa6ea15961c21",
+      "public": [],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.inImageNormalDisplacement_frame_jetBudget",
+    "CriticalEmbedding.NewBatch09.velocity_selfGram_jetBudget",
+    "CriticalEmbedding.NewBatch09.inImage_frame_position_jetBudget",
+    "CriticalEmbedding.NewBatch09.inImage_frame_velocity_selfGram_jetBudgets",
+    "CriticalEmbedding.NewBatch09.inImage_frame_global_velocity_selfGram_jetBudgets"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 34,
+      "name": "CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.bilinear",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 35,
+      "name": "norm_iteratedFDeriv_fderiv",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 36,
+      "name": "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 37,
+      "name": "CriticalEmbedding.NewBatch09.norm_orderedGram_le_one",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 38,
+      "name": "CriticalEmbedding.NewBatch09.inImageNormalDisplacement_frame_jetBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 39,
+      "name": "CriticalEmbedding.NewBatch09.velocity_selfGram_jetBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 40,
+      "name": "CriticalEmbedding.NewBatch09.inImage_frame_position_jetBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 41,
+      "name": "CriticalEmbedding.NewBatch09.inImage_frame_velocity_selfGram_jetBudgets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 42,
+      "name": "CriticalEmbedding.NewBatch09.inImage_frame_global_velocity_selfGram_jetBudgets",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 5,
+  "query_count": 9,
+  "reused": [
+    "CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.bilinear",
+    "CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound",
+    "CriticalEmbedding.NewBatch09.norm_orderedGram_le_one",
+    "norm_iteratedFDeriv_fderiv"
+  ],
+  "lake_jobs": 3805,
+  "every_query_reports_all_three": true
+}

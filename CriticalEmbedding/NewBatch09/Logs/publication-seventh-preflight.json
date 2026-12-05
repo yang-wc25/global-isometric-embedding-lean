@@ -1,0 +1,304 @@
+{
+  "base_main": "5806c1e8f4349fe4f8ccd2213a8f277131dedc2d",
+  "base_tree": "a2baa673f0a36403c475643acaec12bb1a68bde5",
+  "original_payload_files": 79,
+  "original_payload_sha256": "bb7e6815f987a7b9c4183e3fec258b6b90e8b35ccac87ec65abb0916211b6bcb",
+  "all_original79_current_bytes_match": true,
+  "claim_comments_read": 390,
+  "claim_read_through": 7445180889,
+  "sync_records": [
+    "Logs/main-sync-fc1.json",
+    "Logs/main-sync-50c.json",
+    "Logs/main-sync-72b.json",
+    "Logs/main-sync-d72.json",
+    "Logs/main-sync-717.json",
+    "Logs/main-sync-580.json"
+  ],
+  "only_existing_lean_change_after_scope_builds": "CriticalEmbedding.NewBatch06.PhysicalPlaneElection",
+  "changed_existing_lean_in_actual_project_import_closure": false,
+  "project_import_closure": [
+    {
+      "module": "CriticalEmbedding",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.PhysicalTransport",
+      "sha256": "6b323daf00604ea84ca606319a6c9af5588ef6eacf8726b7a48bf0fb2570cbcb"
+    },
+    {
+      "module": "CriticalEmbedding.Convergence.Smoothing.TensorJetEvaluation",
+      "sha256": "d117e0df2154423777c440b68f3f21ce1d982bb8ce96d6a8081b348c214993d9"
+    },
+    {
+      "module": "CriticalEmbedding.Correction.Phase1.NativeDerivativeBounds",
+      "sha256": "3d2d57835d3a8d21560ba0aa470606cab315935ba3c2835012741afe9e903024"
+    },
+    {
+      "module": "CriticalEmbedding.Foundations.Target",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.Bridges",
+      "sha256": "b92546b2511b6326b05ca92389babab81159132e9f7dadb0bbcc1005b96c9d2b"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.DonorGramJets",
+      "sha256": "7d6f0b39d301bcac1fb4b2e51f40f2d48cd967138d21db46eeeb8b5077c42feb"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.DonorJets",
+      "sha256": "433d8c7d57a35115aaa3032d5bd45361ff1f3140888306ab6b5fbbc6f703be44"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.FirstJetClass",
+      "sha256": "6fff604321590ebb16087876b9d6b61380b2ebfcb37e014d26488005371e776f"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.InitialShapeRadius",
+      "sha256": "693b9250aa8aa95e2b9f4b091673f8454d51065f16912be3fda3a15366407ba7"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeAccelerationJets",
+      "sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeCircleAcceleration",
+      "sha256": "f947e264e9b6ce51ff86e61a766fef47c9ecde00822eb7b17b8440e8a6484a36"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeCircleAccelerationCost",
+      "sha256": "d6b1112104e90a394e7510d439987d18d1f779fabe9a35f035e7cea1a03f8711"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeCircleJets",
+      "sha256": "7a6ea750e65163aae1b2a8cf3e85fed7b1e9dc327b24d0251331815991f17f65"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeCircleLeakage",
+      "sha256": "9b4233e0a7a15eeee07fd658b10543bf17be9cda1c4f2289d351028a350b489d"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeCircleRowJets",
+      "sha256": "a8d1dd401a4a775932f8c1340a3906bcf371ee049d50ced28b38b1e6ffb1e4d2"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeCircleShapeStep",
+      "sha256": "504b58d78e1c8c85c3b3bb714737284289fa120945cce46ec2204a82b93618ad"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeCircleStage",
+      "sha256": "678d1414cd98bbdcd28e18646f308732a19eacaa7abf6c160588bec1735ca8d2"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeCircleTensor",
+      "sha256": "4268ab41e3e3f63bcb3181724d1b579fed1a0318d909a38082dec1342db4e3e1"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeJets",
+      "sha256": "4a1c6e8ac2b7d786fc8882b71bae361fdd68d374a9b7986635c59bb3217abe69"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeNaturality",
+      "sha256": "0d01ccc1e524c7d5eb64886d1842a846d86b9bf4bd068e4dfec675810b2d52ef"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativePhaseJets",
+      "sha256": "0a4ed6799dbb8ca6931accf1dbc0c77943bc0b8e5b9c7593b22d28eb2b6b496c"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativePhysicalCircleJets",
+      "sha256": "618777ac9d756d311234951615147ca1d0c82101e8b5536ae8f201de3deb4b90"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativePhysicalCircleShape",
+      "sha256": "ea9ad512539e40cdc3c86adb21a3dd80b994fdcba2f1d461630c8740c464d268"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeResidual",
+      "sha256": "505d6af912a7134c02967c309995373be49bbfab830d89354c82ef51f1e4a80d"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NativeShapeTransform",
+      "sha256": "6d4cab7c5c32aaf82f81626808c7b2d7e2184f2d48886ca29fbf17957cd62468"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.NormalStrain",
+      "sha256": "fd2ff9f6e930f3ff4dd2994650fd7e9d866686288c49c7d1beb322953901f1a6"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.PolarGap",
+      "sha256": "298c965e8c76b3922cb3a0512567c29919872d525a35d663594187fc214a2d87"
+    },
+    {
+      "module": "CriticalEmbedding.Installation.UniformPolar",
+      "sha256": "427c16f59010e044a686736bd2d90f8fcc3b051697ed340dc6e290569a46d272"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.PacketFamilyJets",
+      "sha256": "b6193e9786c97b073fd1394d1a4f45fe0c2536c819963e724ab4967c4d580486"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.PacketPairJets",
+      "sha256": "e29d877e1cbe76d49d810b758fac36e8ae49f9ccf3621f79db0523ce10400f5d"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch08.PacketWeights",
+      "sha256": "5119791c5c2706385b1265891600ff03b84b03b4d20baae08ae27e0a671c96ba"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.BilinearSeries",
+      "sha256": "94928d1b5844d67641049b2959783595c6cbaa7f579a39eab0d10b9f19c9d681"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.GramOperators",
+      "sha256": "62dd69367dc052397132f671ac45757f6e7f86dd1bfa5a1fe755adc74d396591"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.BilinearEntries",
+      "sha256": "059ebc9c2dae508d29caa53434bd58e88d16e2fe2379d3985327bdbd44cdc4b2"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.FrameNormalStrain",
+      "sha256": "f49de5e3fa0a927b52b05b19537204586cf8b94d6845476a820036dfcc68d2d1"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.FramePositionBudget",
+      "sha256": "71c36b6bb128d94c716e6009a89e1f64fe4d858ee2c5030f6eba18894587ec3b"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.FrameShapeRows",
+      "sha256": "0aa0eefbce1c07224c084f502cf767d1fe987ae37e7bf5c49bef282dbf582cec"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.HalfCoefficientJets",
+      "sha256": "91968c6388bdc980b322cf305ffec24ddd33f559a6295003f1e24a1495142a3b"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.HessianPair",
+      "sha256": "dfb8bfa66850a86dd64ddbadcf0e649a632b47cca16d2263abe67792611f994d"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.InImageCoefficientBudgets",
+      "sha256": "048a93b36fcb9a7d406732c926eff7003945d5cf320f7515c033756dc52532ea"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.InImageCoefficients",
+      "sha256": "3c0d4af29b90f2fb40d3f9e2a3c2eefac95a9c6d33cca0e4c95206b5cfdf6026"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.InImageNormalStrain",
+      "sha256": "dec3837049e4059165083676fb167f1f4a198cc082892df8e6a9b4a842b77cab"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.InImagePositionBudgets",
+      "sha256": "ad131d24b50d90c3f05ff614658dce2dc472500d1b3510957fe32c10dc5b5504"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.InImageVelocityBudgets",
+      "sha256": "48e2420f276614b86855da8adbd3b6551cd5cfb3e0bea29a7a87c7ede39f1c76"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.NormalStrainJets",
+      "sha256": "738841b579a30c1bd65c5e0b7128d9ec4f953bd8a4226a9cdd1e5b0cedcea837"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.PositionVelocityChecks",
+      "sha256": "93d897f32625d626d5c930ff6be41a5b0f2df1e8cc4cffbd7b2fa6ea15961c21"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.ProjectedHessianPair",
+      "sha256": "d237193c8dd3d539e4d9a49e0a629339404400c348e02b30c08dfd17ed190efa"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.ProjectedNormalStrain",
+      "sha256": "c07e8e85dc6772bdfa0702ef4abc5b53806490c37fca9b5b8df2c035cde05f36"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.ShapeRowJetBudgets",
+      "sha256": "25a93aea2deef6bdbbd11fcacdf2612542a4343150b8b4199068ded2084c9fcb"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.ShapeRowSynthesis",
+      "sha256": "53f23d310fa1f1f522a6b68b9edd71dee104338ec0673c7f0445be1e97f3d9ac"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.SupportedNormalChecks",
+      "sha256": "1791419d66aa1d3f4354b6a69b124dbdef84ceea6dd5d4d416c3c44b8bfc40f7"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.SupportedNormalField",
+      "sha256": "46ec4b4b0df81892e44bb2c9d89d24bddf7fc548e01c33f5a4600040a7a39eef"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.SupportedNormalJets",
+      "sha256": "ef2dc516becacd570cb030bffcda6e7be2fb4e0eccaeeba91bf8bdf7d017e3bf"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.SupportedNormalRegularity",
+      "sha256": "6b00d445b50e36ee6577665db62535c2cd812354b34d1285183b08ae0c231b18"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.SupportedNormalStrain",
+      "sha256": "d50e39b756b27bca44dbc48bf55c399231e32f723bac3945a281b52c0e5e5db0"
+    },
+    {
+      "module": "CriticalEmbedding.NewBatch09.Normal.VelocitySelfGramBudget",
+      "sha256": "eaa8e9234ac057c1b6c528ce34884c56f3c8bdb3e251794322396fb700ed03fb"
+    },
+    {
+      "module": "CriticalEmbedding.Reference.PrimitiveMetricIdentity",
+      "sha256": "280fb51dba4e4e0007f8d27ec4f7df068ee96ac8189036abc3eef80f2c639065"
+    }
+  ],
+  "external_import_boundary": [
+    "GlobalEmbedding.Offline.RepairMetricIdentity",
+    "GlobalEmbedding.Paper.FixedChartNormalRange",
+    "GlobalEmbedding.Paper.FrameGramInverseIdentities",
+    "GlobalEmbedding.Paper.FrameProjectionGap",
+    "GlobalEmbedding.Paper.IncrementsCoordinateGramGeometry",
+    "GlobalEmbedding.Paper.IncrementsCoordinateMetricVariation",
+    "GlobalEmbedding.Paper.InducedMetric",
+    "GlobalEmbedding.Paper.NormalSpace",
+    "GlobalEmbedding.Paper.SmoothFrameGramCoefficients",
+    "GlobalEmbedding.Paper.SmoothImmersionNormalProjection",
+    "GlobalEmbedding.Paper.SmoothNormedFrameNormalProjection",
+    "GlobalEmbedding.Paper.TrueSecondFormChart",
+    "Initialization.Geometry.CenteredRescaling",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset",
+    "Mathlib.Analysis.Calculus.ContDiff.Bounds",
+    "Mathlib.Analysis.Calculus.ContDiff.Comp",
+    "Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries",
+    "Mathlib.Analysis.InnerProductSpace.Adjoint",
+    "Mathlib.Analysis.InnerProductSpace.Calculus",
+    "Mathlib.Analysis.InnerProductSpace.LinearMap",
+    "Mathlib.Analysis.Normed.Group.Basic",
+    "Mathlib.Analysis.Normed.Module.FiniteDimension",
+    "Mathlib.Analysis.Normed.Operator.Bilinear",
+    "Mathlib.Analysis.Normed.Ring.InfiniteSum",
+    "Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv",
+    "Mathlib.Data.Nat.Choose.Sum",
+    "Mathlib.Geometry.Manifold.ContMDiff.Atlas",
+    "Mathlib.Geometry.Manifold.ContMDiff.NormedSpace",
+    "Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+    "Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary",
+    "Mathlib.Geometry.Manifold.MFDeriv.Atlas",
+    "Mathlib.Geometry.Manifold.MFDeriv.NormedSpace",
+    "Mathlib.Geometry.Manifold.VectorBundle.Riemannian",
+    "Mathlib.LinearAlgebra.BilinearForm.Hom",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.Module",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Topology.Algebra.InfiniteSum.Module",
+    "Mathlib.Topology.Instances.Real.Lemmas",
+    "NormalPolar.ExplicitGapOperator",
+    "Smoothing.WeightedActualGram"
+  ],
+  "no_root_lake_pin_changes": true,
+  "independent_audit_sha256": "48f7a03da7ce9770c2facfba797de8437225b776908463af378d5ccf651ebef0",
+  "root_static_validator_reruns": "Both supported and position validators actually exited zero before payload freeze",
+  "pending_entry_norm_scope_excluded": true,
+  "timestamp_unix": 1796504308.8787649
+}

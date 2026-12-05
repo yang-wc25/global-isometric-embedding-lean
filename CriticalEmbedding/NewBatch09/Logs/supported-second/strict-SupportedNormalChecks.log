@@ -1,0 +1,85 @@
+@inImageNormalDisplacement : {n p q : ℕ} →
+  ℝ → (E n → E p) → (Fin q → E n → E p) → (E n → E n →L[ℝ] E n →L[ℝ] ℝ) → E n → E p
+@inImageNormalCoefficient_eq_zero_of_forcing_eq_zero : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) (x : E n), W x = 0 → inImageNormalCoefficient μ F U W x = 0
+@inImageNormalDisplacement_eq_zero_of_forcing_eq_zero : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) (x : E n), W x = 0 → inImageNormalDisplacement μ F U W x = 0
+@tsupport_inImageNormalDisplacement_subset : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ), tsupport (inImageNormalDisplacement μ F U W) ⊆ tsupport W
+@hasCompactSupport_inImageNormalDisplacement : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ), HasCompactSupport W → HasCompactSupport (inImageNormalDisplacement μ F U W)
+@contDiffOn_inImageNormalDisplacement : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)} {k : WithTop ℕ∞},
+  (∀ (i : Fin q), ContDiffOn ℝ k (normalizedNormalShapeRow μ F (U i)) O) →
+    ContDiffOn ℝ k W O →
+      (∀ (i : Fin q), ContDiffOn ℝ k (U i) O) →
+        (∀ x ∈ O, Function.Injective ⇑(normalRowEntryMap μ F U x)) →
+          ContDiffOn ℝ k (inImageNormalDisplacement μ F U W) O
+@contDiff_inImageNormalDisplacement_of_tsupport : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)} {k : WithTop ℕ∞},
+  IsOpen O →
+    tsupport W ⊆ O →
+      (∀ (i : Fin q), ContDiffOn ℝ k (normalizedNormalShapeRow μ F (U i)) O) →
+        ContDiffOn ℝ k W O →
+          (∀ (i : Fin q), ContDiffOn ℝ k (U i) O) →
+            (∀ x ∈ O, Function.Injective ⇑(normalRowEntryMap μ F U x)) →
+              ContDiff ℝ k (inImageNormalDisplacement μ F U W)
+@inImageNormalDisplacement_mem_normal : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+  tsupport W ⊆ O →
+    (∀ (i : Fin q), ∀ x ∈ O, U i x ∈ (↑(fderiv ℝ F x)).rangeᗮ) →
+      ∀ (x : E n), inImageNormalDisplacement μ F U W x ∈ (↑(fderiv ℝ F x)).rangeᗮ
+@inImage_normal_strain_eq_of_tsupport : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+  IsOpen O →
+    tsupport W ⊆ O →
+      ContDiffOn ℝ 2 F O →
+        (∀ (i : Fin q), DifferentiableOn ℝ (U i) O) →
+          (∀ (i : Fin q), ∀ x ∈ O, U i x ∈ (↑(fderiv ℝ F x)).rangeᗮ) →
+            (∀ (i : Fin q), ContDiffOn ℝ 1 (normalizedNormalShapeRow μ F (U i)) O) →
+              ContDiffOn ℝ 1 W O →
+                (∀ x ∈ O, Function.Injective ⇑(normalRowEntryMap μ F U x)) →
+                  (∀ x ∈ O, (bilinearEntries n) (W x) ∈ (↑(normalRowEntryMap μ F U x)).range) →
+                    (fun x => μ⁻¹ • normalMixedTensor F (inImageNormalDisplacement μ F U W) x) = fun x => -W x
+@inImageNormalDisplacement_weightedJetBound_univ : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (U : Fin q → E n → E p)
+  (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+  tsupport W ⊆ O →
+    ∀ (J : ℕ) (δ : { r // 0 < r }) (B : ℝ),
+      Installation.WeightedJetBound J δ O (inImageNormalDisplacement μ F U W) B →
+        Installation.WeightedJetBound J δ Set.univ (inImageNormalDisplacement μ F U W) B
+'contMDiff_of_tsupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'fderiv_of_notMem_tsupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'support_iteratedFDeriv_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.WeightedJetBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.inImageNormalDisplacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.inImageNormalCoefficient_eq_zero_of_forcing_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImageNormalDisplacement_eq_zero_of_forcing_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.tsupport_inImageNormalDisplacement_subset' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.hasCompactSupport_inImageNormalDisplacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.contDiffOn_inImageNormalDisplacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.contDiff_inImageNormalDisplacement_of_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImageNormalDisplacement_mem_normal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImage_normal_strain_eq_of_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImageNormalDisplacement_weightedJetBound_univ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.supportedNormal_zero_forcing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.supportedNormal_empty_window_zero_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

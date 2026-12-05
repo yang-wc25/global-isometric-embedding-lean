@@ -1,0 +1,35 @@
+{
+  "scope": "PB1\u20135",
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/FramePositionBudget.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/position-second/sources/FramePositionBudget.lean.txt",
+      "sha256": "71c36b6bb128d94c716e6009a89e1f64fe4d858ee2c5030f6eba18894587ec3b"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/VelocitySelfGramBudget.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/position-second/sources/VelocitySelfGramBudget.lean.txt",
+      "sha256": "eaa8e9234ac057c1b6c528ce34884c56f3c8bdb3e251794322396fb700ed03fb"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/InImagePositionBudgets.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/position-second/sources/InImagePositionBudgets.lean.txt",
+      "sha256": "ad131d24b50d90c3f05ff614658dce2dc472500d1b3510957fe32c10dc5b5504"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/InImageVelocityBudgets.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/position-second/sources/InImageVelocityBudgets.lean.txt",
+      "sha256": "48e2420f276614b86855da8adbd3b6551cd5cfb3e0bea29a7a87c7ede39f1c76"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PositionVelocityChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/position-second/sources/PositionVelocityChecks.lean.txt",
+      "sha256": "93d897f32625d626d5c930ff6be41a5b0f2df1e8cc4cffbd7b2fa6ea15961c21"
+    }
+  ],
+  "runner": {
+    "source": "CriticalEmbedding/NewBatch09/Verification/verify_position_velocity.py",
+    "snapshot": "CriticalEmbedding/NewBatch09/Logs/position-second/runner.py",
+    "sha256": "e68660d3be486218889adec5854816f4d35597acb2146b00a30a22388e44e60f"
+  }
+}

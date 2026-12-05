@@ -1,0 +1,140 @@
+{
+  "queued_unix": 1796502825.3430471,
+  "base_main": "72b57b61356d763029a4da446841def3339f924e",
+  "build_lock": "/workspace/shared/critical-lean-build.lock",
+  "source_sha256": {
+    "FramePositionBudget": "71c36b6bb128d94c716e6009a89e1f64fe4d858ee2c5030f6eba18894587ec3b",
+    "VelocitySelfGramBudget": "eaa8e9234ac057c1b6c528ce34884c56f3c8bdb3e251794322396fb700ed03fb",
+    "InImagePositionBudgets": "ad131d24b50d90c3f05ff614658dce2dc472500d1b3510957fe32c10dc5b5504",
+    "InImageVelocityBudgets": "48e2420f276614b86855da8adbd3b6551cd5cfb3e0bea29a7a87c7ede39f1c76",
+    "PositionVelocityChecks": "93d897f32625d626d5c930ff6be41a5b0f2df1e8cc4cffbd7b2fa6ea15961c21"
+  },
+  "records": [
+    {
+      "name": "lake",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lake",
+        "build",
+        "CriticalEmbedding.NewBatch09.Normal.PositionVelocityChecks",
+        "CriticalEmbedding"
+      ],
+      "started_unix": 1796502900.4788492,
+      "finished_unix": 1796502919.6799066,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/position-second/lake.log",
+      "log_sha256": "a7653c3ba78697204d5228de36c5afa8ec125e34bd56800a9dac6a54ab90b466"
+    },
+    {
+      "name": "strict-FramePositionBudget",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FramePositionBudget.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/FramePositionBudget.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/FramePositionBudget.lean"
+      ],
+      "started_unix": 1796502924.4744744,
+      "finished_unix": 1796502928.354884,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/position-second/strict-FramePositionBudget.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-VelocitySelfGramBudget",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/VelocitySelfGramBudget.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/VelocitySelfGramBudget.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/VelocitySelfGramBudget.lean"
+      ],
+      "started_unix": 1796502928.3556259,
+      "finished_unix": 1796502931.9874642,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/position-second/strict-VelocitySelfGramBudget.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-InImagePositionBudgets",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InImagePositionBudgets.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InImagePositionBudgets.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/InImagePositionBudgets.lean"
+      ],
+      "started_unix": 1796502931.9884744,
+      "finished_unix": 1796502935.4912572,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/position-second/strict-InImagePositionBudgets.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-InImageVelocityBudgets",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InImageVelocityBudgets.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/InImageVelocityBudgets.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/InImageVelocityBudgets.lean"
+      ],
+      "started_unix": 1796502935.4954464,
+      "finished_unix": 1796502942.280169,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/position-second/strict-InImageVelocityBudgets.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "strict-PositionVelocityChecks",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-DwarningAsError=true",
+        "--root=/workspace/scratch/844f8053dda8/repo",
+        "-o",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/PositionVelocityChecks.olean",
+        "-i",
+        "/workspace/scratch/844f8053dda8/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch09/Normal/PositionVelocityChecks.ilean",
+        "/workspace/scratch/844f8053dda8/repo/CriticalEmbedding/NewBatch09/Normal/PositionVelocityChecks.lean"
+      ],
+      "started_unix": 1796502942.2810535,
+      "finished_unix": 1796502945.2446935,
+      "exit_code": 0,
+      "source_unchanged": true,
+      "log": "CriticalEmbedding/NewBatch09/Logs/position-second/strict-PositionVelocityChecks.log",
+      "log_sha256": "a1e6009f7036166ec1c610f5c66c6a982093c331f17e9bedbccbd726917b448c"
+    }
+  ],
+  "scope": "PB1\u20135 same actual frame position, full velocity and complete self-Gram budgets",
+  "remaining": "Actual Q04 estimate producers remain upstream",
+  "runner_sha256": "e68660d3be486218889adec5854816f4d35597acb2146b00a30a22388e44e60f",
+  "lock_acquired_unix": 1796502900.4782214,
+  "finished_unix": 1796502945.245282,
+  "passed": true
+}

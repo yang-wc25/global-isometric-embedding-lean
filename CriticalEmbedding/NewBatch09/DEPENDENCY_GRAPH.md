@@ -193,7 +193,7 @@ processes; its independent audit and root validator passed sixteen exact
 standard-only queries covering ten public declarations and six reused exports.
 No coefficient budget is inferred from pointwise injectivity alone.
 
-## SP1–5: registered support continuation, separately unverified
+## SP1–5: verified support continuation in the seventh package
 
 `SUPPORTED_NORMAL_PLAN.md` (7444448294) fixes the literal same displacement,
 its zero-forcing and closed-support consequences, arbitrary-order local and
@@ -201,6 +201,44 @@ global Euclidean regularity, full global normal strain and unchanged-price
 extension of a supplied position jet table. The closed support of the actual
 forcing must lie in the actual local window. Existing Mathlib support,
 smoothness and derivative exports are reused directly. SP consumes IL and
-has no CB dependency. Its five candidates are excluded from the sixth
-verified release. No manifold atlas extension or upstream image/reserve
-producer is claimed.
+has no CB dependency. Its five sources are included as a separate verified
+scope in the seventh release. Lake completed 3777 jobs, all five fresh strict
+processes passed, and sixteen exact standard-only queries cover twelve new
+public declarations and four reused exports. Both complete source versions
+and the failed first attempt remain archived. No manifold atlas extension
+or upstream image/reserve producer is claimed.
+
+## PB1–5: verified same-displacement position, velocity and self-Gram
+
+`POSITION_VELOCITY_PLAN.md` (7444734748) precedes the five-source scope.
+
+| Node | File | Exact edge |
+|---|---|---|
+| PB1 | `Normal/FramePositionBudget.lean` | Literal coefficient-weighted strengthened columns equal frame(strength(coefficient)); actual three jet tables give the original position JetBudget by two existing bilinear estimates. |
+| PB2 | `Normal/VelocitySelfGramBudget.lean` | A genuine grade-(J+1) position JetBudget at positive delta gives full derivative price P/delta and complete ordered self-Gram price 2^J(P/delta)^2 at grade J. |
+| PB3 | `Normal/InImagePositionBudgets.lean` | Actual row and forcing tables plus the common entry reserve produce the same coefficient's table through CB, then PB1 constructs the position table. |
+| PB4 | `Normal/InImageVelocityBudgets.lean` | PB3 at grade J+1 feeds PB2. The closed-support version uses SP to extend the same position field and its table before deriving global velocity and Gram bounds. |
+| PB5 | `Normal/PositionVelocityChecks.lean` | Five full producer signatures, nine exact standard-only queries, and anonymous zero-dimensional and ordered-cross-term regressions. |
+
+Actual Lake completed 3805 jobs and all five fresh strict processes passed.
+The first failed field-inference attempt and both full source versions remain
+archived. The theorem counts are five new public producers and four reused
+queries. The same Euclidean material field is preserved, including every
+derivative of a supplied cutoff. True geometric normality and image membership
+are needed separately for the exact strain; frame and strength higher jets
+are real inputs to these quantitative conclusions.
+
+## EN1–5: registered original-norm bridge, excluded from this package
+
+`ENTRY_NORM_PLAN.md` (7445035148) freezes six producer signatures across five
+source paths before implementation. The ordered-entry square norm is the
+sum of squared row-dual norms, its pointwise upper factor is sqrt(n), and the
+original full operator norm is bounded by the entry norm. The sharp reading
+operator norm is sqrt(n), including n=0 and nonsymmetric forms. Composing an
+actual synthesis operator transports its original floor unchanged. The
+coefficient consumer takes that genuine floor, actual row and forcing tables,
+and produces the actual entry numerical class internally from the zeroth
+table grade. The same existing half coefficient gets the explicit sqrt(n)
+prices. This removes a redundant upper/class input without producing the
+geometric lower floor. EN source, audit and build evidence are excluded from
+the seventh package; only its preimplementation plan is included.

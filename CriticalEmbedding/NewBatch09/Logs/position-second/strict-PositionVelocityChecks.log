@@ -1,0 +1,125 @@
+@inImageNormalDisplacement_frame_jetBudget : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (frame : E n → E q →L[ℝ] E p)
+  (strength : E n → E q →L[ℝ] E q) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O S : Set (E n)},
+  IsOpen O →
+    S ⊆ O →
+      ∀ (J : ℕ) (δ : { r // 0 < r }) (KE KA KC : ℝ),
+        JetBudget J δ O S frame KE →
+          JetBudget J δ O S strength KA →
+            JetBudget J δ O S
+                (inImageNormalCoefficient μ F (fun i x => (frame x) ((strength x) (EuclideanSpace.single i 1))) W) KC →
+              JetBudget J δ O S
+                (inImageNormalDisplacement μ F (fun i x => (frame x) ((strength x) (EuclideanSpace.single i 1))) W)
+                (2 ^ J * (2 ^ J * KE * KA) * KC)
+@velocity_selfGram_jetBudget : ∀ {D : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D]
+  [inst_2 : NormedAddCommGroup V] [inst_3 : InnerProductSpace ℝ V] (N : D → V) {O S : Set D},
+  IsOpen O →
+    S ⊆ O →
+      ∀ (J : ℕ) (δ : { r // 0 < r }) {P : ℝ},
+        JetBudget (J + 1) δ O S N P →
+          JetBudget J δ O S (fderiv ℝ N) (P / ↑δ) ∧
+            JetBudget J δ O S (fun x => (orderedGram (fderiv ℝ N x)) (fderiv ℝ N x)) (2 ^ J * (P / ↑δ) ^ 2)
+@inImage_frame_position_jetBudget : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (frame : E n → E q →L[ℝ] E p)
+  (strength : E n → E q →L[ℝ] E q) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+  IsOpen O →
+    ∀ (J : ℕ) (δ : { r // 0 < r }) (B a T KE KA : ℝ) (R : Fin q → ℝ),
+      0 < a →
+        (∀ (i : Fin q),
+            ContDiffOn ℝ (↑⊤)
+              (normalizedNormalShapeRow μ F fun x => (frame x) ((strength x) (EuclideanSpace.single i 1))) O) →
+          ContDiffOn ℝ (↑⊤) W O →
+            (∀ x ∈ O,
+                normalRowEntryMap μ F (fun i y => (frame y) ((strength y) (EuclideanSpace.single i 1))) x ∈
+                  Installation.FirstJetClass.firstJets B a) →
+              (∀ (i : Fin q),
+                  Installation.WeightedJetBound J δ O
+                    (normalizedNormalShapeRow μ F fun x => (frame x) ((strength x) (EuclideanSpace.single i 1)))
+                    (R i)) →
+                Installation.WeightedJetBound J δ O W T →
+                  JetBudget J δ O O frame KE →
+                    JetBudget J δ O O strength KA →
+                      JetBudget J δ O O
+                        (inImageNormalDisplacement μ F (fun i x => (frame x) ((strength x) (EuclideanSpace.single i 1)))
+                          W)
+                        (2 ^ J * (2 ^ J * KE * KA) *
+                          halfCoefficientJetBudget J a (‖bilinearEntries n‖ * ∑ i, R i) (‖bilinearEntries n‖ * T))
+@inImage_frame_velocity_selfGram_jetBudgets : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (frame : E n → E q →L[ℝ] E p)
+  (strength : E n → E q →L[ℝ] E q) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+  IsOpen O →
+    ∀ (J : ℕ) (δ : { r // 0 < r }) (B a T KE KA : ℝ) (R : Fin q → ℝ),
+      0 < a →
+        (∀ (i : Fin q),
+            ContDiffOn ℝ (↑⊤)
+              (normalizedNormalShapeRow μ F fun x => (frame x) ((strength x) (EuclideanSpace.single i 1))) O) →
+          ContDiffOn ℝ (↑⊤) W O →
+            (∀ x ∈ O,
+                normalRowEntryMap μ F (fun i y => (frame y) ((strength y) (EuclideanSpace.single i 1))) x ∈
+                  Installation.FirstJetClass.firstJets B a) →
+              (∀ (i : Fin q),
+                  Installation.WeightedJetBound (J + 1) δ O
+                    (normalizedNormalShapeRow μ F fun x => (frame x) ((strength x) (EuclideanSpace.single i 1)))
+                    (R i)) →
+                Installation.WeightedJetBound (J + 1) δ O W T →
+                  JetBudget (J + 1) δ O O frame KE →
+                    JetBudget (J + 1) δ O O strength KA →
+                      have N :=
+                        inImageNormalDisplacement μ F (fun i x => (frame x) ((strength x) (EuclideanSpace.single i 1)))
+                          W;
+                      have P :=
+                        2 ^ (J + 1) * (2 ^ (J + 1) * KE * KA) *
+                          halfCoefficientJetBudget (J + 1) a (‖bilinearEntries n‖ * ∑ i, R i) (‖bilinearEntries n‖ * T);
+                      JetBudget (J + 1) δ O O N P ∧
+                        JetBudget J δ O O (fderiv ℝ N) (P / ↑δ) ∧
+                          JetBudget J δ O O (fun x => (orderedGram (fderiv ℝ N x)) (fderiv ℝ N x))
+                            (2 ^ J * (P / ↑δ) ^ 2)
+@inImage_frame_global_velocity_selfGram_jetBudgets : ∀ {n p q : ℕ} (μ : ℝ) (F : E n → E p) (frame : E n → E q →L[ℝ] E p)
+  (strength : E n → E q →L[ℝ] E q) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ) {O : Set (E n)},
+  IsOpen O →
+    tsupport W ⊆ O →
+      ∀ (J : ℕ) (δ : { r // 0 < r }) (B a T KE KA : ℝ) (R : Fin q → ℝ),
+        0 < a →
+          (∀ (i : Fin q),
+              ContDiffOn ℝ (↑⊤)
+                (normalizedNormalShapeRow μ F fun x => (frame x) ((strength x) (EuclideanSpace.single i 1))) O) →
+            ContDiffOn ℝ (↑⊤) W O →
+              (∀ x ∈ O,
+                  normalRowEntryMap μ F (fun i y => (frame y) ((strength y) (EuclideanSpace.single i 1))) x ∈
+                    Installation.FirstJetClass.firstJets B a) →
+                (∀ (i : Fin q),
+                    Installation.WeightedJetBound (J + 1) δ O
+                      (normalizedNormalShapeRow μ F fun x => (frame x) ((strength x) (EuclideanSpace.single i 1)))
+                      (R i)) →
+                  Installation.WeightedJetBound (J + 1) δ O W T →
+                    JetBudget (J + 1) δ O O frame KE →
+                      JetBudget (J + 1) δ O O strength KA →
+                        have N :=
+                          inImageNormalDisplacement μ F
+                            (fun i x => (frame x) ((strength x) (EuclideanSpace.single i 1))) W;
+                        have P :=
+                          2 ^ (J + 1) * (2 ^ (J + 1) * KE * KA) *
+                            halfCoefficientJetBudget (J + 1) a (‖bilinearEntries n‖ * ∑ i, R i)
+                              (‖bilinearEntries n‖ * T);
+                        JetBudget (J + 1) δ Set.univ Set.univ N P ∧
+                          JetBudget J δ Set.univ Set.univ (fderiv ℝ N) (P / ↑δ) ∧
+                            JetBudget J δ Set.univ Set.univ (fun x => (orderedGram (fderiv ℝ N x)) (fderiv ℝ N x))
+                              (2 ^ J * (P / ↑δ) ^ 2)
+'CriticalEmbedding.Installation.NativeAccelerationJets.JetBudget.bilinear' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'norm_iteratedFDeriv_fderiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.inImageNormalCoefficient_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.norm_orderedGram_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.inImageNormalDisplacement_frame_jetBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.velocity_selfGram_jetBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.inImage_frame_position_jetBudget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImage_frame_velocity_selfGram_jetBudgets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.inImage_frame_global_velocity_selfGram_jetBudgets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

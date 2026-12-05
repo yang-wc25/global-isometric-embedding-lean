@@ -280,7 +280,7 @@ Theorem 1 dependencies. Off-image Euclidean projection is not identified
 with the manuscript's chosen stress metric, and uniqueness for one column
 family does not identify displacements built from different column spans.
 
-## Verified coefficient budgets and registered support continuation
+## Verified coefficient budgets
 
 `COEFFICIENT_BUDGET_PLAN.md` (7444112248) fixes CB1–4. It directly reuses the
 original actual inverse-jet and adjoint estimates, produces the true entry
@@ -296,15 +296,74 @@ attempt remains archived. The formula includes the half factor once and
 requires the actual numerical-class lower reserve; pointwise injectivity
 alone does not replace that input.
 
-`SUPPORTED_NORMAL_PLAN.md` (7444448294) fixes SP1–5 before implementation:
-the same generated displacement has closed support inside that of the
-forcing, and a true closed-support buffer permits global Euclidean
-regularity, the same full strain identity and a transfer of an already-paid
-position table at the identical price. It reuses Mathlib's support and
-derivative theorems. Its candidates are separately unverified and excluded
-from this release; the graph has no CB dependency.
+## Verified supported normal displacement
 
-Actual image membership, numerical-class reserves, position/velocity
-tables, global localization and means, Q04 joint estimates, same-map
-residual-to-zero, retained embedding separation and Theorem 1 remain open.
-Publication is not a stopping condition.
+`SUPPORTED_NORMAL_PLAN.md` (7444448294) fixes SP1–5. The canonical finite
+displacement vanishes wherever its forcing vanishes, including at a singular
+entry operator. Its closed support therefore lies in that of the forcing.
+If that closed support lies in the open material window, actual local
+regularity gives global Euclidean regularity. The same generated displacement
+has the exact full normalized strain `-W` everywhere under the stated local
+normality and genuine image hypotheses. A supplied position table extends
+at the identical grade, width and price. No regularity or rank assumption is
+imposed outside the window, where the displacement vanishes locally.
+
+The separate SP scope in the seventh package passed Lake (3777 jobs in
+9.21 seconds) and five fresh strict Lean processes. Ten explicit producer
+signatures and sixteen exact standard-only axiom queries cover ten producers,
+two public regressions and four reused exports. Both independent and root
+validators match the frozen source and raw output hashes. The first failed
+attempt and all five original source snapshots remain archived. See
+`SUPPORTED_NORMAL_AUDIT.md` and `Verification/SUPPORTED_BUILD_REPORT.md`.
+The closed-support buffer is essential; plain support containment does not
+justify extending the local field smoothly. This scope has no CB dependency.
+
+## Verified position, full velocity and complete self-Gram budgets
+
+`POSITION_VELOCITY_PLAN.md` (7444734748) fixes PB1–5. Actual frame, strength,
+full-tensor row and forcing tables, together with a common numerical reserve,
+produce the position budget of the same generated displacement. The
+coefficient table is produced by CB and is not an independent assumption.
+The literal finite sum is identified with frame applied to strength applied
+to that coefficient. Two existing bilinear jet estimates pay for composition
+and evaluation, with position price `2^J * (2^J * KE * KA) * KC`.
+
+A position budget `P` through grade `J+1` gives the full derivative budget
+`P/delta` and the complete ordered self-Gram budget `2^J * (P/delta)^2`
+through grade `J`. No cutoff derivative or cross term is dropped. Under the
+same closed-support buffer, all three budgets hold with both regularity and
+observation sets equal to `Set.univ`. This concerns one Euclidean material
+field, not a constructed global manifold correction.
+
+The PB scope passed Lake (3805 jobs in 19.20 seconds) and five fresh strict
+Lean processes. Five explicit public theorem types and nine exact axiom
+queries cover five producers and four reused declarations. Every result
+contains exactly the standard three axioms. Two anonymous regressions check
+the zero-dimensional grade shift and the full Gram of two equal unit
+velocities, without adding public names. The first failed field-inference
+attempt and all original source snapshots remain archived.
+`POSITION_VELOCITY_AUDIT.md` and
+`Verification/POSITION_VELOCITY_BUILD_REPORT.md` give the actual commands,
+outputs, source hashes and necessary input boundaries.
+
+Across seven packages, including the separate SP and PB scopes in the
+seventh publication, there are 61 Lean sources, 189 distinct public
+definitions/theorems and 221 archived axiom-query occurrences, including
+32 queries of reused declarations. These are verification counts, not
+closed dependencies of Theorem 1.
+
+## Registered entry-norm continuation
+
+`ENTRY_NORM_PLAN.md` (7445035148) fixes EN1–5 before implementation. It keeps
+the original nested bilinear operator norm and the original Euclidean norm
+on the complete ordered entry array. The proposed bridge determines the
+reading operator's sharp norm, transports the genuine synthesis floor, and
+uses the row table's zeroth grade to produce the upper bound needed by the
+existing coefficient estimate. EN sources, audit and runtime evidence are
+excluded from the seventh verified package. No new Hilbert structure on the
+tensor space or identification with an arbitrary stress-fiber metric is used.
+
+Actual geometric image membership, common positive reserves and frame/shape
+tables remain upstream inputs. Global localization and means, Q04 joint
+estimates, same-map residual-to-zero, retained embedding separation and
+Theorem 1 remain open. Publication is not a stopping condition.

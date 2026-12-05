@@ -1,0 +1,16 @@
+{
+  "base_main": "c3d6c9fa51784459d99e52f9c9dc6fd025bea538",
+  "comments_read": 353,
+  "last_comment": 7444485147,
+  "claim": 7444448294,
+  "scope": "SP1–5 same canonical displacement support/global Euclidean extension",
+  "source_scope": [
+    "SupportedNormalField",
+    "SupportedNormalRegularity",
+    "SupportedNormalStrain",
+    "SupportedNormalJets",
+    "SupportedNormalChecks"
+  ],
+  "changed_existing_lean_since_compiler_base": [],
+  "not_in_IL_publication": true
+}
