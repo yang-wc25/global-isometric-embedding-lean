@@ -1,0 +1,8 @@
+[
+  "CriticalEmbedding.NewBatch04.hardyDegreeCutoff",
+  "CriticalEmbedding.NewBatch04.hardyDegreeCutoff_apply",
+  "CriticalEmbedding.NewBatch04.hardyDegreeCutoff_eq_sum_single",
+  "CriticalEmbedding.NewBatch04.hardyDegreeCutoff_eq_sum_projection",
+  "CriticalEmbedding.NewBatch04.tendsto_hardyDegreeCutoff",
+  "CriticalEmbedding.NewBatch04.tendsto_sum_hardyDegreeProjection"
+]

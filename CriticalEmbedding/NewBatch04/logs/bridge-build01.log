@@ -1,0 +1,5 @@
+✔ [2570/2575] Built CriticalEmbedding.NewBatch04.HomogeneousKoszul (1.6s)
+✔ [2574/2637] Built CriticalEmbedding.NewBatch04.DegreeCompletion (1.6s)
+✔ [2936/2937] Built CriticalEmbedding.NewBatch04.SphereGaussianMoments (1.8s)
+✔ [2937/2937] Built CriticalEmbedding.NewBatch04.BridgeAll (1.7s)
+Build completed successfully (2937 jobs).

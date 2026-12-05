@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "lake",
+    "exe",
+    "cache",
+    "get",
+    "Mathlib.MeasureTheory.Integral.Pi",
+    "Mathlib.MeasureTheory.Integral.Gamma"
+  ],
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "start_utc": "2026-12-05T17:36:13.076943+00:00",
+  "lock_acquired_utc": "2026-12-05T17:44:05.065333+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-05T17:44:13.190648+00:00",
+  "log_sha256": "0cd04c94a43e9228cdf0aa4f4743518acd51c4da8f79719e8baf5d5e0c837cde"
+}

@@ -1,0 +1,51 @@
+{
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "commit": "551883148319e1b8760d36deb85f3b2c50b9b72f",
+  "checked_utc": "2026-12-05T18:31:35.312056+00:00",
+  "files": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbert.lean",
+      "git_blob": "4d9c19304727108345a39b8dd6b1793f4276198a",
+      "sha256": "ed558c75faeb010069d8f859780737f872e6eec0f0537d492b3ad51a90a0a83c",
+      "bytes": 2217,
+      "full_remote_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorMatrix.lean",
+      "git_blob": "e6a70ff4e87b1ce5e141a947d639007d47cdb664",
+      "sha256": "d514e078f669782c18746c7c5aecde6d55b40b0afa711878297e444e8f9ed246",
+      "bytes": 7142,
+      "full_remote_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorAdjoint.lean",
+      "git_blob": "6d56fb380324d9c200c64e91584033fef07d7fc4",
+      "sha256": "f69aec3f749d1af7b557378bab9877142b3b4c4291c5c05ea2b55d89e3bfec71",
+      "bytes": 2936,
+      "full_remote_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorEuclidean.lean",
+      "git_blob": "957b32e631e20c8c3f31d26bb76e2dd63df7a1ba",
+      "sha256": "6ce77aaa60cd422f602eae9f58ba8abad64568c39ad9c3e58409f0de5fa4f4f3",
+      "bytes": 3082,
+      "full_remote_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/ExteriorHilbertChecks.lean",
+      "git_blob": "71eb56cd3567ebad3cfac9aeb87c3adc7124c8dd",
+      "sha256": "9425dab206a741d25a6c22dd74f391cf899418363fdca91456ae33028e5392d7",
+      "bytes": 4589,
+      "full_remote_content_equal": true
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/TensorEuclideanChecks.lean",
+      "git_blob": "46ab97cb60cb89e2951e7804071e39764ae887a2",
+      "sha256": "819fb5b3ad87199807217c37911873c2be5bc6d483cdbf5fd9c92ff8df84151c",
+      "bytes": 2397,
+      "full_remote_content_equal": true
+    }
+  ],
+  "producer": "B03 CP14 and CP15; no duplicate production",
+  "complete_full_remote_readback": true
+}

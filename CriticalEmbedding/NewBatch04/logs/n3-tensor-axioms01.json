@@ -1,0 +1,22 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/PolynomialHardyTensorAxioms.olean",
+    "CriticalEmbedding/NewBatch04/PolynomialHardyTensorAxioms.lean"
+  ],
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "LEAN_PATH": "/workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "start_utc": "2026-12-05T17:49:21.481483+00:00",
+  "lock_acquired_utc": "2026-12-05T17:58:24.483041+00:00",
+  "command_start_utc": "2026-12-05T17:58:30.000153+00:00",
+  "source_sha256_before": "8d3952bc4ed335c873eac213027432587b4cfb621ca8c1de70d12a9ec2ecef79",
+  "end_utc": "2026-12-05T17:58:32.128563+00:00",
+  "exit_code": 0,
+  "source_sha256_after": "8d3952bc4ed335c873eac213027432587b4cfb621ca8c1de70d12a9ec2ecef79",
+  "log_sha256": "44dfb68ca42b49b736e39398426ee59fecf64691882ab4b8113b4fe7a6b38b74"
+}

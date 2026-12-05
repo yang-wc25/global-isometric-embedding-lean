@@ -1,0 +1,11 @@
+module
+
+import CriticalEmbedding.NewBatch04.DegreeCompletion
+
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeCutoff
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeCutoff_apply
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeCutoff_eq_sum_single
+#print axioms CriticalEmbedding.NewBatch04.hardyDegreeCutoff_eq_sum_projection
+#print axioms CriticalEmbedding.NewBatch04.tendsto_hardyDegreeCutoff
+#print axioms CriticalEmbedding.NewBatch04.tendsto_sum_hardyDegreeProjection
+#check @CriticalEmbedding.NewBatch04.tendsto_sum_hardyDegreeProjection

@@ -1,0 +1,53 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lake",
+    "build",
+    "CriticalEmbedding.NewBatch04.BridgeAll",
+    "CriticalEmbedding"
+  ],
+  "start_utc": "2026-12-05T18:36:28.325043+00:00",
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "lock_acquired_utc": "2026-12-05T18:44:54.804088+00:00",
+  "prepared_parent_file": "/workspace/scratch/8c259e0f2d13/bridge-parent.json",
+  "selected_parent_sha": "83cdb6fdf70f87f272cbbf69e3e2d4e1eeca03a5",
+  "source_sha256_before": {
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding/NewBatch04/BridgeAll.lean": "41a441d5e18692badc3c015c943be00f64299727216dd7c548d6afa5f568dfb1",
+    "CriticalEmbedding/NewBatch04/SphereGaussianMoments.lean": "0f5a4add876e277b8276f7d25fec9e8c5d507f83ee65e55cd0e309451eace88d",
+    "CriticalEmbedding/NewBatch04/DegreeCompletion.lean": "a7a27dca047de0e8e6716154e5a2842f0f290c2996b1dfc0b8ab274a3a266e5e",
+    "CriticalEmbedding/NewBatch04/DegreeProjections.lean": "abcee2ca52b7d0f91740976bf8d4d7e288627346ac0105aae027815ededd1d5e",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38",
+    "CriticalEmbedding/NewBatch04/CompactDiagonal.lean": "b80c2fa3981962d95502e44180d3f8b820cf03461c0a176ba56ca267c73f54e3",
+    "CriticalEmbedding/NewBatch04/HomogeneousKoszul.lean": "674f707eed9cbe3f958f41f722788ed7207c92d955a73361d0deb79458ab8da4",
+    "CriticalEmbedding/NewBatch04/PolynomialKoszul.lean": "d3c366f0b46c04db8a15b09bc2af17a4642d6a8783ba4c39a9058bf77acde221",
+    "CriticalEmbedding/NewBatch04/ExteriorNumber.lean": "36a931acccfd78dac6d38d15190ecb8c61f6345fa7b7f38ee67bd9efc4b4bad7",
+    "CriticalEmbedding/NewBatch04/PolynomialHardyTensor.lean": "3918f1b466aaaf43a2fe51c471dbbf0bb62965bb443e6ddd1e32b324a873f27b",
+    "CriticalEmbedding/NewBatch04/PolynomialHardy.lean": "45eec5b1c157f9cb1db3c5a94903ca22d499023ef5c7ccd80beca89e7d51af19",
+    "CriticalEmbedding/NewBatch04/HardyNormalization.lean": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26"
+  },
+  "command_start_utc": "2026-12-05T18:44:54.807691+00:00",
+  "end_utc": "2026-12-05T18:45:00.394118+00:00",
+  "exit_code": 0,
+  "source_sha256_after": {
+    "CriticalEmbedding.lean": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56",
+    "CriticalEmbedding/Foundations/Target.lean": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8",
+    "CriticalEmbedding/NewBatch04/BridgeAll.lean": "41a441d5e18692badc3c015c943be00f64299727216dd7c548d6afa5f568dfb1",
+    "CriticalEmbedding/NewBatch04/SphereGaussianMoments.lean": "0f5a4add876e277b8276f7d25fec9e8c5d507f83ee65e55cd0e309451eace88d",
+    "CriticalEmbedding/NewBatch04/DegreeCompletion.lean": "a7a27dca047de0e8e6716154e5a2842f0f290c2996b1dfc0b8ab274a3a266e5e",
+    "CriticalEmbedding/NewBatch04/DegreeProjections.lean": "abcee2ca52b7d0f91740976bf8d4d7e288627346ac0105aae027815ededd1d5e",
+    "CriticalEmbedding/NewBatch04/HardyModel.lean": "fb01ead403f6c4b639a0ca0ef81b3f0c4b04b3fd7dd849ea5366559fa709e8cd",
+    "CriticalEmbedding/NewBatch04/L2Operators.lean": "08d35134a4a5f6d98236f4055562108da0636bc7a48871904f99287dd1b67d38",
+    "CriticalEmbedding/NewBatch04/CompactDiagonal.lean": "b80c2fa3981962d95502e44180d3f8b820cf03461c0a176ba56ca267c73f54e3",
+    "CriticalEmbedding/NewBatch04/HomogeneousKoszul.lean": "674f707eed9cbe3f958f41f722788ed7207c92d955a73361d0deb79458ab8da4",
+    "CriticalEmbedding/NewBatch04/PolynomialKoszul.lean": "d3c366f0b46c04db8a15b09bc2af17a4642d6a8783ba4c39a9058bf77acde221",
+    "CriticalEmbedding/NewBatch04/ExteriorNumber.lean": "36a931acccfd78dac6d38d15190ecb8c61f6345fa7b7f38ee67bd9efc4b4bad7",
+    "CriticalEmbedding/NewBatch04/PolynomialHardyTensor.lean": "3918f1b466aaaf43a2fe51c471dbbf0bb62965bb443e6ddd1e32b324a873f27b",
+    "CriticalEmbedding/NewBatch04/PolynomialHardy.lean": "45eec5b1c157f9cb1db3c5a94903ca22d499023ef5c7ccd80beca89e7d51af19",
+    "CriticalEmbedding/NewBatch04/HardyNormalization.lean": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26"
+  },
+  "sources_unchanged": true,
+  "log_sha256": "9db2d422e9a7308fec2e88a283336a1cb99e729055ae26ce241df5d007e271de"
+}

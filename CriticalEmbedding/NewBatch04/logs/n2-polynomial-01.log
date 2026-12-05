@@ -1,0 +1,22 @@
+CriticalEmbedding/NewBatch04/PolynomialHardy.lean:40:66: error: unsolved goals
+m : ℕ
+p : KoszulPolynomial m
+a : HardyIndex m
+hn : ↑(hardyMonomialNorm a) ≠ 0
+⊢ ↑(hardyMonomialNorm a) ≠ 0 ∧ p.coeff ((hardyExponentEquiv m).symm a) ≠ 0 ↔ p.coeff ((hardyExponentEquiv m).symm a) ≠ 0
+CriticalEmbedding/NewBatch04/PolynomialHardy.lean:44:51: error: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.mem_support, Set.mem_image_equiv, Finset.mem_coe, MvPolynomial.mem_support_iff,
+    mul_ne_zero_iff, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch04/PolynomialHardy.lean:44:55: error: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.mem_support, Set.mem_image_equiv, Finset.mem_coe, MvPolynomial.mem_support_iff,
+    mul_ne_zero_iff, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

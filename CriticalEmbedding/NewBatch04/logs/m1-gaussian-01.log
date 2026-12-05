@@ -1,0 +1,11 @@
+CriticalEmbedding/NewBatch04/SphereGaussianMoments.lean:38:6: error: Type mismatch
+  integral_fintype_prod_volume_eq_prod ?m.300
+has type
+  (@integral ((i : ?m.296) → ?m.299 i) ?m.295 NonUnitalNormedRing.toNormedAddCommGroup
+      RCLike.toInnerProductSpaceReal.toNormedSpace MeasureSpace.pi.toMeasurableSpace volume fun x =>
+      ∏ i, ?m.300 i (x i)) =
+    ∏ i, ∫ (x : ?m.299 i), ?m.300 i x
+but is expected to have type
+  (@integral (Fin m → ℂ) ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace
+      MeasureSpace.pi.toMeasurableSpace volume fun x => ∏ i, ‖x i‖ ^ (2 * a i) * Real.exp (-‖x i‖ ^ 2)) =
+    ∏ i, ∫ (z : ℂ), ‖z‖ ^ (2 * a i) * Real.exp (-‖z‖ ^ 2)

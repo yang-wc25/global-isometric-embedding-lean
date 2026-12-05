@@ -1,0 +1,5 @@
+complexGaussianMonomialMoment : ∀ (n : ℕ), ∫ (z : ℂ), ‖z‖ ^ (2 * n) * Real.exp (-‖z‖ ^ 2) = Real.pi * ↑n.factorial
+@productGaussianMonomialMoment : ∀ {m : ℕ} (a : Fin m → ℕ),
+  ∫ (x : Fin m → ℂ), (∏ i, ‖x i‖ ^ (2 * a i)) * Real.exp (-∑ i, ‖x i‖ ^ 2) = Real.pi ^ m * ↑(∏ i, (a i).factorial)
+'CriticalEmbedding.NewBatch04.complexGaussianMonomialMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.productGaussianMonomialMoment' depends on axioms: [propext, Classical.choice, Quot.sound]

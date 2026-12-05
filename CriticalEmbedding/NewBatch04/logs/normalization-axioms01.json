@@ -1,0 +1,153 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/NormalizationAxioms.olean",
+    "CriticalEmbedding/NewBatch04/NormalizationAxioms.lean"
+  ],
+  "lean_bin": "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin",
+  "start_utc": "2026-12-05T18:00:46.197016+00:00",
+  "lock_acquired_utc": "2026-12-05T18:11:00.256406+00:00",
+  "command_start_utc": "2026-12-05T18:11:13.864590+00:00",
+  "sources_sha256_before": {
+    "HardyNormalization": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26",
+    "PolynomialHardy": "45eec5b1c157f9cb1db3c5a94903ca22d499023ef5c7ccd80beca89e7d51af19",
+    "PolynomialHardyTensor": "3918f1b466aaaf43a2fe51c471dbbf0bb62965bb443e6ddd1e32b324a873f27b",
+    "NormalizationAll": "8eafb53076dacf44b55c05e04a46e62e6e8abef9a62999d339fc5d9a9c82d92c",
+    "NormalizationAxioms": "d83ea92a3c41aabe42907f77da2d33d9e22156c4acb159b57158e2d4403c9e1a"
+  },
+  "LEAN_PATH": "/workspace/scratch/8c259e0f2d13/repo/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Cli/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/8c259e0f2d13/repo/.lake/packages/proofwidgets/.lake/build/lib/lean",
+  "end_utc": "2026-12-05T18:11:15.232383+00:00",
+  "exit_code": 0,
+  "sources_sha256_after": {
+    "HardyNormalization": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26",
+    "PolynomialHardy": "45eec5b1c157f9cb1db3c5a94903ca22d499023ef5c7ccd80beca89e7d51af19",
+    "PolynomialHardyTensor": "3918f1b466aaaf43a2fe51c471dbbf0bb62965bb443e6ddd1e32b324a873f27b",
+    "NormalizationAll": "8eafb53076dacf44b55c05e04a46e62e6e8abef9a62999d339fc5d9a9c82d92c",
+    "NormalizationAxioms": "d83ea92a3c41aabe42907f77da2d33d9e22156c4acb159b57158e2d4403c9e1a"
+  },
+  "log_sha256": "a5e9a84062653eb93f0f88ccfb1cdafd64b8d2485cc5811364b0ddce375d717f",
+  "axioms": {
+    "CriticalEmbedding.NewBatch04.hardyMonomialNorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.hardyMonomialNorm_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.hardyMonomialNorm_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.hardyMonomialNorm_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.hardyMonomialNorm_raise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.hardyExponentEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.hardyExponentEquiv_add_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.degree_hardyExponentEquiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.normalizedCoeff_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.polynomialHardy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.polynomialHardy_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.polynomialHardy_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.polynomialHardy_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.polynomialHardy_monomial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.polynomialHardy_single": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.polynomialHardy_denseRange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.polynomialHardy_X_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.polynomialHardyTensor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.polynomialHardyTensor_tmul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.polynomialHardyTensor_injective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.normalizedKoszulDelta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.normalizedKoszulDelta_tmul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CriticalEmbedding.NewBatch04.polynomialHardyTensor_delta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "all_targets_audited": true,
+  "standard_axioms_only": true
+}

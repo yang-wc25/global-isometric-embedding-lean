@@ -97,3 +97,23 @@ finite-factor Hilbert tensor isometry/completeness, and tensor compactness).
 B04's later duplicate K4 was withdrawn and removed from publication scope;
 OWNERSHIP_CORRECTIONS.md gives exact claim times, code status, and reuse
 direction. No unpublished B03 source is imported by this continuation.
+
+## Third packet and the sphere realization edges
+
+N1 -> N2 -> N3, K2 -> K2b, K3 -> K3b, and Mathlib Gaussian/Pi integration
+-> M1 are the six independent production modules of `BridgeAll`. Their
+37 exact public names have individual/group native checks; the combined
+check and parent reproduction have separate actual receipts.
+
+M2a–c were registered before implementation at Issue comment 7442799892;
+`SPHERE_REALIZATION_PLAN.md` fixes the actual measure objects and interfaces.
+M1 -> M2a transports the actual product Lebesgue measure to complex Euclidean
+space. Mathlib positive-radius density/Gamma -> M2b computes the radial
+moments under `volumeIoiPow (2*m-1)`. M2a + M2b + N1 -> M2c uses the full
+measure-preserving angular/radial decomposition to prove the probability
+sphere diagonal moment. These sources are not counted in the 37-name packet.
+
+B03 additionally retains CP17's actual exterior-degree Hilbert projections
+and CP18's parity-coordinate/action identification. B04's subsequent
+total-degree and harmonic-kernel calculation consumes those producers and
+keeps their proof obligations separate.

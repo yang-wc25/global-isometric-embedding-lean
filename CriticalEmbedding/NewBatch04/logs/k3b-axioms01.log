@@ -1,0 +1,16 @@
+'CriticalEmbedding.NewBatch04.hardyDegreeCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyDegreeCutoff_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyDegreeCutoff_eq_sum_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyDegreeCutoff_eq_sum_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.tendsto_hardyDegreeCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.tendsto_sum_hardyDegreeProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch04.tendsto_sum_hardyDegreeProjection : ∀ {m : ℕ}
+  (x : ↥(CriticalEmbedding.NewBatch04.HardySpace m)),
+  Filter.Tendsto (fun K => ∑ k ∈ Finset.range (K + 1), (CriticalEmbedding.NewBatch04.hardyDegreeProjection m k) x)
+    Filter.atTop (nhds x)

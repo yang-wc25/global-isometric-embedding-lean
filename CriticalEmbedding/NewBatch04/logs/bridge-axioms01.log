@@ -1,0 +1,75 @@
+'CriticalEmbedding.NewBatch04.hardyMonomialNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyMonomialNorm_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyMonomialNorm_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyMonomialNorm_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyMonomialNorm_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyExponentEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyExponentEquiv_add_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.degree_hardyExponentEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.normalizedCoeff_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardy_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardy_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardy_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardy_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardy_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardy_denseRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardy_X_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardyTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardyTensor_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardyTensor_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.normalizedKoszulDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.normalizedKoszulDelta_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardyTensor_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszulHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.monomial_coordinateBlade_mem_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszul_homotopy_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszulHomotopy_mem_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszulDelta_normalizedHomotopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszul_closed_exact_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyDegreeCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyDegreeCutoff_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyDegreeCutoff_eq_sum_single' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.hardyDegreeCutoff_eq_sum_projection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.tendsto_hardyDegreeCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.tendsto_sum_hardyDegreeProjection' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.complexGaussianMonomialMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.productGaussianMonomialMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CriticalEmbedding.NewBatch04.polynomialHardy_X_mul : ∀ {m : ℕ} (j : Fin m)
+  (p : CriticalEmbedding.NewBatch04.KoszulPolynomial m),
+  (CriticalEmbedding.NewBatch04.polynomialHardy m) (MvPolynomial.X j * p) =
+    (CriticalEmbedding.NewBatch04.hardyShift j) ((CriticalEmbedding.NewBatch04.polynomialHardy m) p)
+CriticalEmbedding.NewBatch04.polynomialHardyTensor_delta : ∀ (m : ℕ),
+  CriticalEmbedding.NewBatch04.polynomialHardyTensor m ∘ₗ CriticalEmbedding.NewBatch04.polynomialKoszulDelta m =
+    CriticalEmbedding.NewBatch04.normalizedKoszulDelta m ∘ₗ CriticalEmbedding.NewBatch04.polynomialHardyTensor m
+@CriticalEmbedding.NewBatch04.polynomialKoszul_closed_exact_homogeneous : ∀ {m d : ℕ},
+  0 < d →
+    ∀ {x : CriticalEmbedding.NewBatch04.PolynomialKoszulSpace m},
+      x ∈ CriticalEmbedding.NewBatch04.polynomialKoszulHomogeneous m d →
+        (CriticalEmbedding.NewBatch04.polynomialKoszulDelta m) x = 0 →
+          ∃ y ∈ CriticalEmbedding.NewBatch04.polynomialKoszulHomogeneous m d,
+            (CriticalEmbedding.NewBatch04.polynomialKoszulDelta m) y = x
+@CriticalEmbedding.NewBatch04.tendsto_sum_hardyDegreeProjection : ∀ {m : ℕ}
+  (x : ↥(CriticalEmbedding.NewBatch04.HardySpace m)),
+  Filter.Tendsto (fun K => ∑ k ∈ Finset.range (K + 1), (CriticalEmbedding.NewBatch04.hardyDegreeProjection m k) x)
+    Filter.atTop (nhds x)
+@CriticalEmbedding.NewBatch04.productGaussianMonomialMoment : ∀ {m : ℕ} (a : Fin m → ℕ),
+  ∫ (x : Fin m → ℂ), (∏ i, ‖x i‖ ^ (2 * a i)) * Real.exp (-∑ i, ‖x i‖ ^ 2) = Real.pi ^ m * ↑(∏ i, (a i).factorial)

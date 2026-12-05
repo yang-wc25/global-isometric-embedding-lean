@@ -1,0 +1,23 @@
+'CriticalEmbedding.NewBatch04.polynomialKoszulHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.monomial_coordinateBlade_mem_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszul_homotopy_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszulHomotopy_mem_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszulDelta_normalizedHomotopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialKoszul_closed_exact_homogeneous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch04.polynomialKoszul_closed_exact_homogeneous : ∀ {m d : ℕ},
+  0 < d →
+    ∀ {x : CriticalEmbedding.NewBatch04.PolynomialKoszulSpace m},
+      x ∈ CriticalEmbedding.NewBatch04.polynomialKoszulHomogeneous m d →
+        (CriticalEmbedding.NewBatch04.polynomialKoszulDelta m) x = 0 →
+          ∃ y ∈ CriticalEmbedding.NewBatch04.polynomialKoszulHomogeneous m d,
+            (CriticalEmbedding.NewBatch04.polynomialKoszulDelta m) y = x

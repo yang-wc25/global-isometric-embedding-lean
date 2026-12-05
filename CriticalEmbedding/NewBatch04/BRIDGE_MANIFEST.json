@@ -1,0 +1,74 @@
+{
+  "core_commit": "1042c1f19e1c587b5d97c02a60f9ed671a4fe02f",
+  "continuation_commit": "503412ca3a8185d22246ae2d2cffee9ab0a7abe5",
+  "production_modules": 6,
+  "public_declarations": 37,
+  "sources": [
+    {
+      "path": "CriticalEmbedding/NewBatch04/HardyNormalization.lean",
+      "sha256": "d51bae77a631917c3cbb429e057134b169b075591f47a430c80fb2d48675bc26",
+      "strict_receipt": "logs/n1-normalization-02.json",
+      "public_declarations": 5
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/PolynomialHardy.lean",
+      "sha256": "45eec5b1c157f9cb1db3c5a94903ca22d499023ef5c7ccd80beca89e7d51af19",
+      "strict_receipt": "logs/n2-polynomial-02.json",
+      "public_declarations": 12
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/PolynomialHardyTensor.lean",
+      "sha256": "3918f1b466aaaf43a2fe51c471dbbf0bb62965bb443e6ddd1e32b324a873f27b",
+      "strict_receipt": "logs/n3-tensor-01.json",
+      "public_declarations": 6
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/HomogeneousKoszul.lean",
+      "sha256": "674f707eed9cbe3f958f41f722788ed7207c92d955a73361d0deb79458ab8da4",
+      "strict_receipt": "logs/k2b-homogeneous03.json",
+      "public_declarations": 6
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/DegreeCompletion.lean",
+      "sha256": "a7a27dca047de0e8e6716154e5a2842f0f290c2996b1dfc0b8ab274a3a266e5e",
+      "strict_receipt": "logs/k3b-completion03.json",
+      "public_declarations": 6
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch04/SphereGaussianMoments.lean",
+      "sha256": "0f5a4add876e277b8276f7d25fec9e8c5d507f83ee65e55cd0e309451eace88d",
+      "strict_receipt": "logs/m1-gaussian-02.json",
+      "public_declarations": 2
+    }
+  ],
+  "combined_validation_status": "passed",
+  "main_theorem_proved": false,
+  "axiom_checks": [
+    {
+      "count": 23,
+      "targets": "NormalizationAxiomTargets.json",
+      "receipt": "logs/normalization-axioms01.json"
+    },
+    {
+      "count": 6,
+      "targets": "KOSZUL_HOMOGENEOUS_AXIOM_TARGETS.json",
+      "receipt": "logs/k2b-axioms01.json"
+    },
+    {
+      "count": 6,
+      "targets": "DEGREE_COMPLETION_AXIOM_TARGETS.json",
+      "receipt": "logs/k3b-axioms01.json"
+    },
+    {
+      "count": 2,
+      "source": "SphereGaussianChecks.lean",
+      "receipt": "logs/m1-axioms-01.json"
+    }
+  ],
+  "combined_build_receipt": "logs/bridge-build01.json",
+  "combined_axioms_receipt": "logs/bridge-axioms01.json",
+  "combined_axiom_targets": 37,
+  "combined_exact_targets": true,
+  "only_standard_axioms": true,
+  "combined_build_jobs": 2937
+}

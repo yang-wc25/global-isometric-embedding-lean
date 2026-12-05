@@ -1,0 +1,8 @@
+[
+  "CriticalEmbedding.NewBatch04.polynomialKoszulHomogeneous",
+  "CriticalEmbedding.NewBatch04.monomial_coordinateBlade_mem_homogeneous",
+  "CriticalEmbedding.NewBatch04.polynomialKoszul_homotopy_homogeneous",
+  "CriticalEmbedding.NewBatch04.polynomialKoszulHomotopy_mem_homogeneous",
+  "CriticalEmbedding.NewBatch04.polynomialKoszulDelta_normalizedHomotopy",
+  "CriticalEmbedding.NewBatch04.polynomialKoszul_closed_exact_homogeneous"
+]

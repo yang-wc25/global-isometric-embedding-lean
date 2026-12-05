@@ -1,0 +1,11 @@
+CriticalEmbedding/NewBatch04/HardyNormalization.lean:49:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.168 j * ∏ x ∈ Finset.univ.erase j, ?m.168 x
+in the target expression
+  (a j + 1) * ((a j).factorial * ∏ i ∈ Finset.univ.erase j, (a i).factorial) = (a j + 1) * ∏ i, (a i).factorial
+
+m : ℕ
+j : Fin m
+a : HardyIndex m
+hj : j ∈ Finset.univ
+ht : ∏ i ∈ Finset.univ.erase j, (raise j a i).factorial = ∏ i ∈ Finset.univ.erase j, (a i).factorial
+⊢ (a j + 1) * ((a j).factorial * ∏ i ∈ Finset.univ.erase j, (a i).factorial) = (a j + 1) * ∏ i, (a i).factorial

@@ -1,0 +1,9 @@
+[
+  {
+    "label": "bridge-late01",
+    "parent": "83cdb6fdf70f87f272cbbf69e3e2d4e1eeca03a5",
+    "exit_code": 0,
+    "sources_unchanged": true,
+    "log_sha256": "9db2d422e9a7308fec2e88a283336a1cb99e729055ae26ce241df5d007e271de"
+  }
+]

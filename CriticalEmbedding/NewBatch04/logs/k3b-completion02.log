@@ -1,0 +1,56 @@
+CriticalEmbedding/NewBatch04/DegreeCompletion.lean:28:66: error: unsolved goals
+m K : ℕ
+x : ↥(HardySpace m)
+α : HardyIndex m
+⊢ (if degree α ≤ K then ↑x α else 0) = (∑ i ∈ ⋯.toFinset, ↑(lp.single 2 i (↑x i))) α
+CriticalEmbedding/NewBatch04/DegreeCompletion.lean:32:27: error: This simp argument is unused:
+  lp.coeFn_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hardyDegreeCutoff, lp.single_apply, Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch04/DegreeCompletion.lean:32:41: error: This simp argument is unused:
+  lp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hardyDegreeCutoff, lp.coeFn_sum, Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch04/DegreeCompletion.lean:32:58: error: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hardyDegreeCutoff, lp.coeFn_sum, lp.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch04/DegreeCompletion.lean:59:45: error: unsolved goals
+m : ℕ
+x : ↥(HardySpace m)
+hm : Monotone fun K => ⋯.toFinset
+hcover : ∀ (α : HardyIndex m), ∃ K, α ∈ ⋯.toFinset
+h : Filter.Tendsto ((fun s => ∑ b ∈ s, (fun i => lp.single 2 i (↑x i)) b) ∘ fun K => ⋯.toFinset) Filter.atTop (nhds x)
+K : ℕ
+α : HardyIndex m
+⊢ (∑ i ∈ ⋯.toFinset, ↑(lp.single 2 i (↑x i))) α = if degree α ≤ K then ↑x α else 0
+CriticalEmbedding/NewBatch04/DegreeCompletion.lean:63:29: error: This simp argument is unused:
+  lp.coeFn_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hardyDegreeCutoff, lp.single_apply, Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch04/DegreeCompletion.lean:63:43: error: This simp argument is unused:
+  lp.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hardyDegreeCutoff, lp.coeFn_sum, Pi.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CriticalEmbedding/NewBatch04/DegreeCompletion.lean:63:60: error: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hardyDegreeCutoff, lp.coeFn_sum, lp.single_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

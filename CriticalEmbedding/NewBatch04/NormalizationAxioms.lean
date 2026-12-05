@@ -1,0 +1,27 @@
+module
+
+import CriticalEmbedding.NewBatch04.NormalizationAll
+
+#print axioms CriticalEmbedding.NewBatch04.hardyMonomialNorm
+#print axioms CriticalEmbedding.NewBatch04.hardyMonomialNorm_pos
+#print axioms CriticalEmbedding.NewBatch04.hardyMonomialNorm_ne_zero
+#print axioms CriticalEmbedding.NewBatch04.hardyMonomialNorm_zero
+#print axioms CriticalEmbedding.NewBatch04.hardyMonomialNorm_raise
+#print axioms CriticalEmbedding.NewBatch04.hardyExponentEquiv
+#print axioms CriticalEmbedding.NewBatch04.hardyExponentEquiv_add_single
+#print axioms CriticalEmbedding.NewBatch04.degree_hardyExponentEquiv
+#print axioms CriticalEmbedding.NewBatch04.normalizedCoeff_support
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardy
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardy_apply
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardy_support
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardy_injective
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardy_monomial
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardy_single
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardy_denseRange
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardy_X_mul
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardyTensor
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardyTensor_tmul
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardyTensor_injective
+#print axioms CriticalEmbedding.NewBatch04.normalizedKoszulDelta
+#print axioms CriticalEmbedding.NewBatch04.normalizedKoszulDelta_tmul
+#print axioms CriticalEmbedding.NewBatch04.polynomialHardyTensor_delta

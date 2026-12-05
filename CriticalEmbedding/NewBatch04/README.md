@@ -102,6 +102,23 @@ post-publication isolated readback build and 88-target native axiom audit
 
 The withdrawn duplicate K4 sources are absent; `OWNERSHIP_CORRECTIONS.md`
 records consumption of B03's unique CP14/CP15/CP16 producers. K2b, K3b,
-N1–N3, and the sphere-moment leaf M1 are continuing work with explicit
-preimplementation plans and separate verification, outside this packet's
-66-declaration count.
+N1–N3, and the sphere-moment leaf M1 form the separate six-module bridge
+packet described below, outside the continuation's 66-declaration count.
+
+## Normalized polynomial and degree bridges
+
+The six-source bridge packet supplies 37 public declarations: positive
+factorial normalization; the actual injective, dense polynomial coefficient
+map; algebraic tensor intertwining; explicit positive-degree Koszul
+primitives in their actual homogeneous span; strong Hardy degree exhaustion;
+and actual complex/product Gaussian monomial moments. Its entry is
+`CriticalEmbedding.NewBatch04.BridgeAll`. Exact scope, independent audit and
+command evidence are in `BRIDGE_STATUS.md`, `BRIDGE_INDEPENDENT_AUDIT.md` and
+`BRIDGE_MANIFEST.json`. Sphere L² completion and the harmonic-kernel proof
+remain further dependencies.
+
+The second packet is published at
+`503412ca3a8185d22246ae2d2cffee9ab0a7abe5`; all 77 changed files were read back
+with matching bytes and Git blobs, and the exact tree change/main ref were
+independently checked. Its isolated reproduction is recorded in
+`READBACK_CONTINUATION.json`.

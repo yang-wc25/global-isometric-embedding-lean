@@ -72,3 +72,29 @@ axiom results. CONTINUATION_MANIFEST.json enumerates the sources and checks.
 This does not change the first core's 88-target scope or the open status
 of the global main theorem. Plans and unmerged proofs for later leaves
 remain separate.
+
+## Third packet and second immutable reproduction
+
+The six-source `BridgeAll` target actually exited 0 on 2026-12-05 at
+18:31:42 UTC. Its fresh strict `BridgeAxioms` process exited 0 at
+18:31:44 UTC with exactly the 37 listed public names and only standard
+Lean axioms. The command import-closure hashes agree before and after
+both commands. See `logs/bridge-build01` and `logs/bridge-axioms01`.
+The six earlier strict source receipts and independent source/list audit
+are retained in `BRIDGE_MANIFEST.json` and `BRIDGE_INDEPENDENT_AUDIT.md`.
+
+The second commit `503412ca3a8185d22246ae2d2cffee9ab0a7abe5` was reproduced
+from 823 verified parent source/configuration files and all 160 cumulative
+published B04 files in a new snapshot with no local build artifacts.
+The actual core + continuation + root Lake build exited 0 after 61.095s
+at 18:31:28 UTC. A fresh strict query process checked all 154 prior public
+names, exactly and with standard axioms only, at 18:31:32 UTC. All 983
+published snapshot files still have their expected SHA-256 and Git blobs.
+The additional audit input contains only imports and `#print axioms`
+queries and is explicitly recorded as a new validation input, not as an
+original file from that commit. The build and query raw logs and receipts
+are `logs/post-continuation-{build,axioms}`; full integrity details are
+in `READBACK_CONTINUATION.json`. Queue time is recorded separately.
+
+M2, M3 and K5 production sources are excluded from this six-source packet
+and must pass their own complete gates. The main theorem remains open.

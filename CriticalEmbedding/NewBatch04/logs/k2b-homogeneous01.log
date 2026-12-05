@@ -1,0 +1,9 @@
+CriticalEmbedding/NewBatch04/HomogeneousKoszul.lean:55:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq ℕ (Finsupp.degree (α - Finsupp.single j 1) + 1) (Finsupp.degree α)
+but is expected to have type
+  @Eq ℕ (((α - Finsupp.single j 1).sum fun x a => a) + 1) (α.sum fun x a => a)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Finsupp.onFinsetSupport ↦ 11

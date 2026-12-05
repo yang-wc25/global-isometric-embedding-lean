@@ -1,0 +1,22 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/DegreeCompletion.olean",
+    "CriticalEmbedding/NewBatch04/DegreeCompletion.lean"
+  ],
+  "start_utc": "2026-12-05T17:58:36.263705+00:00",
+  "lock_acquired_utc": "2026-12-05T18:10:33.553636+00:00",
+  "queued_source_sha256": "a7a27dca047de0e8e6716154e5a2842f0f290c2996b1dfc0b8ab274a3a266e5e",
+  "source_sha256_before": "a7a27dca047de0e8e6716154e5a2842f0f290c2996b1dfc0b8ab274a3a266e5e",
+  "exit_code": 0,
+  "end_utc": "2026-12-05T18:10:36.586221+00:00",
+  "source_sha256_after": "a7a27dca047de0e8e6716154e5a2842f0f290c2996b1dfc0b8ab274a3a266e5e",
+  "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

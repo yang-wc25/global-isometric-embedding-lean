@@ -1,0 +1,22 @@
+{
+  "cwd": "/workspace/scratch/8c259e0f2d13/repo",
+  "argv": [
+    "lake",
+    "env",
+    "lean",
+    "-j",
+    "1",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/CriticalEmbedding/NewBatch04/KoszulHomogeneousChecks.olean",
+    "CriticalEmbedding/NewBatch04/KoszulHomogeneousChecks.lean"
+  ],
+  "start_utc": "2026-12-05T17:43:39.749222+00:00",
+  "lock_acquired_utc": "2026-12-05T17:55:31.681224+00:00",
+  "queued_source_sha256": "614f67c075fc59bb14ea4e98e60d4930103723c6a4fee027c7ad948ee786dcf1",
+  "source_sha256_before": "614f67c075fc59bb14ea4e98e60d4930103723c6a4fee027c7ad948ee786dcf1",
+  "exit_code": 0,
+  "end_utc": "2026-12-05T17:55:33.702963+00:00",
+  "source_sha256_after": "614f67c075fc59bb14ea4e98e60d4930103723c6a4fee027c7ad948ee786dcf1",
+  "log_sha256": "bdaa12cb6d93e0be8e1c09084a7689123c96fecd18a85fb7a8d8cadfc2c826c9"
+}

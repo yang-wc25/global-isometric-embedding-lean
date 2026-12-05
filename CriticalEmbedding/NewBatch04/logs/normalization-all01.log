@@ -1,0 +1,5 @@
+✔ [2513/2541] Built CriticalEmbedding.NewBatch04.HardyNormalization (2.1s)
+✔ [2554/2571] Built CriticalEmbedding.NewBatch04.PolynomialHardy (2.1s)
+✔ [2570/2571] Built CriticalEmbedding.NewBatch04.PolynomialHardyTensor (2.2s)
+✔ [2571/2571] Built CriticalEmbedding.NewBatch04.NormalizationAll (1.3s)
+Build completed successfully (2571 jobs).

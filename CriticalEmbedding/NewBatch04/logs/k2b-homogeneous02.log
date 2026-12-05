@@ -1,0 +1,6 @@
+CriticalEmbedding/NewBatch04/HomogeneousKoszul.lean:57:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  ∑ i, (α - Finsupp.single j 1) i + ∑ i, (Finsupp.single j 1) i = ∑ i, α i
+but is expected to have type
+  ∑ i, (α - Finsupp.single j 1) i + 1 = ∑ i, α i

@@ -1,0 +1,8 @@
+'CriticalEmbedding.NewBatch04.polynomialHardyTensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardyTensor_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardyTensor_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch04.normalizedKoszulDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.normalizedKoszulDelta_tmul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch04.polynomialHardyTensor_delta' depends on axioms: [propext, Classical.choice, Quot.sound]

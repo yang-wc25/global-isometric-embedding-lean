@@ -1,0 +1,11 @@
+module
+
+import CriticalEmbedding.NewBatch04.HomogeneousKoszul
+
+#print axioms CriticalEmbedding.NewBatch04.polynomialKoszulHomogeneous
+#print axioms CriticalEmbedding.NewBatch04.monomial_coordinateBlade_mem_homogeneous
+#print axioms CriticalEmbedding.NewBatch04.polynomialKoszul_homotopy_homogeneous
+#print axioms CriticalEmbedding.NewBatch04.polynomialKoszulHomotopy_mem_homogeneous
+#print axioms CriticalEmbedding.NewBatch04.polynomialKoszulDelta_normalizedHomotopy
+#print axioms CriticalEmbedding.NewBatch04.polynomialKoszul_closed_exact_homogeneous
+#check @CriticalEmbedding.NewBatch04.polynomialKoszul_closed_exact_homogeneous
