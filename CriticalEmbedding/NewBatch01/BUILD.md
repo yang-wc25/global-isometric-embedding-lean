@@ -75,3 +75,5 @@ queries all exited 0 with 77 unchanged inputs. The next scopes have their
 own evidence in [UnitMeasure/BUILD.md](UnitMeasure/BUILD.md) and
 [GramFamily/BUILD.md](GramFamily/BUILD.md). Their later FamilySublevel and
 ReferenceFamily consumers are kept outside those aggregates.
+
+UnitMeasure was published as `f955d3cdaa5814fb0934e9c317f795b9ea9327d6` with complete 38-file readback. Its explicit 2965-job, default 2608-job and fresh two-name strict queries all exited 0 with 83 unchanged inputs. The eighth scope has separate author, independent and canonical evidence in [GramFamily/BUILD.md](GramFamily/BUILD.md); all three canonical gates completed with 73 unchanged inputs. FamilySublevel and ReferenceFamily are excluded from its two declarations.

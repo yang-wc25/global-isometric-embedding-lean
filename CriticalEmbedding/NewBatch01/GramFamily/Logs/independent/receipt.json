@@ -1,0 +1,73 @@
+{
+  "start_utc": "2026-12-05T19:53:52.768807+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "GramFamily/Smooth": "13964b0e97272e418220a8e992198f4b82a4a8ec656adc2db0da530bedc898f7",
+    "GramFamily/Persistence": "081e81f7db66fb0d4ed080b3bc08b119d9f602db6c18c329d2a22ace780e064e"
+  },
+  "fresh_sources": [
+    "GramFamily/Smooth",
+    "GramFamily/Persistence"
+  ],
+  "b07_source_and_objects": {},
+  "query_sha256": "740b4026a501d2a32cbb73dde2a7d2540c1af0361017c48f43775305ff907095",
+  "entries": [
+    {
+      "source": "GramFamily/Smooth",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/gram-audit-163enn_m/CriticalEmbedding/NewBatch01/GramFamily/Smooth.olean",
+        "CriticalEmbedding/NewBatch01/GramFamily/Smooth.lean"
+      ],
+      "start_utc": "2026-12-05T19:53:52.803311+00:00",
+      "finish_utc": "2026-12-05T19:53:55.681728+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "GramFamily/Persistence",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/gram-audit-163enn_m/CriticalEmbedding/NewBatch01/GramFamily/Persistence.olean",
+        "CriticalEmbedding/NewBatch01/GramFamily/Persistence.lean"
+      ],
+      "start_utc": "2026-12-05T19:53:55.681958+00:00",
+      "finish_utc": "2026-12-05T19:53:58.867725+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/gram-audit-163enn_m/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T19:53:58.867982+00:00",
+      "finish_utc": "2026-12-05T19:54:01.031044+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "bef10d5ce6b1956e7678c24043af5888942955bb8d89688c2b4abc5f4e15625a"
+    }
+  ],
+  "axioms": {
+    "mixedStress_gram_family_contDiffOn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "exists_persistent_gram_unit_mixedStress_ray_menu": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T19:54:01.031660+00:00"
+}

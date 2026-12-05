@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch01.GramFamily.Persistence
+
+#check @CriticalEmbedding.NewBatch01.exists_persistent_gram_unit_mixedStress_ray_menu
+#print axioms CriticalEmbedding.NewBatch01.exists_persistent_gram_unit_mixedStress_ray_menu

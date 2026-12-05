@@ -1,0 +1,44 @@
+{
+  "scope": "GramFamily",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramFamily/Smooth.lean",
+      "bytes": 3714,
+      "sha256": "13964b0e97272e418220a8e992198f4b82a4a8ec656adc2db0da530bedc898f7",
+      "git_blob": "a835a5d1c517acbb8f59af81a2e32cbde6ae1701",
+      "declarations": [
+        "mixedStress_gram_family_contDiffOn"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramFamily/Persistence.lean",
+      "bytes": 5023,
+      "sha256": "081e81f7db66fb0d4ed080b3bc08b119d9f602db6c18c329d2a22ace780e064e",
+      "git_blob": "d8feff3f2bd970e441564f9ec8302416f7ae65e0",
+      "declarations": [
+        "exists_persistent_gram_unit_mixedStress_ray_menu"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramFamily/All.lean",
+      "bytes": 113,
+      "sha256": "10b8aa054feea3bfb203809c05276a70cfe9635fefdf1a0002ff8652a12355f5",
+      "git_blob": "4f0b6c142d659aae18d6a40fd30989cb7dbfcb84",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/GramFamily/Checks.lean",
+      "bytes": 339,
+      "sha256": "4b1503da1d93efaa9bd7d5b061910061e47f145137831b68a44595774f311815",
+      "git_blob": "d677030c91bc51a74476e582acb0adbec9166dd2",
+      "declarations": []
+    }
+  ],
+  "source_count": 2,
+  "declaration_count": 2,
+  "family_sublevel_excluded": true,
+  "reference_family_excluded": true,
+  "main_theorem_proved": false
+}

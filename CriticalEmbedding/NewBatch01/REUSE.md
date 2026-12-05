@@ -118,3 +118,5 @@ reference chart by uniqueness; no second chart is chosen. Original physical
 Schur equations, their normal derivative and their zero/corank identity
 remain original-owner inputs. The source is a later scope, not a completed
 claim of the current UnitMeasure or GramFamily packets.
+
+AH16 now has its own complete canonical evidence: joint smoothness comes from the actual Gram coefficients, and AH10 selects one common angular menu using analyticity only on the reference fiber. AH17 separately consumes B07 LocalizedFamily, ParametricBoxes and ParametricCover for compact parameter guards; it does not reuse the generic entry point that asks for analytic perturbed slices. AH17 is not included in the GramFamily aggregate.

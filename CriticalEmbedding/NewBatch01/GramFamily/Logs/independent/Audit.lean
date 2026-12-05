@@ -1,0 +1,7 @@
+import CriticalEmbedding.NewBatch01.GramFamily.Smooth
+import CriticalEmbedding.NewBatch01.GramFamily.Persistence
+open CriticalEmbedding.NewBatch01
+#check @mixedStress_gram_family_contDiffOn
+#print axioms mixedStress_gram_family_contDiffOn
+#check @exists_persistent_gram_unit_mixedStress_ray_menu
+#print axioms exists_persistent_gram_unit_mixedStress_ray_menu

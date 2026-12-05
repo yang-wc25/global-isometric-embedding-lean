@@ -1,0 +1,32 @@
+{
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.exists_persistent_gram_unit_mixedStress_ray_menu": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "files_sha256": {
+    "CriticalEmbedding/NewBatch01/GramFamily/Logs/GramFamilyPersistenceQueries.lean": "0efb95183b3b383b5812d118b5badf17e8e21f2658b8f528fa75a5c716f4ce29",
+    "CriticalEmbedding/NewBatch01/GramFamily/Logs/gram-family-persistence-axioms.log": "70ff30a21ca3595287631a5c2981f9c96c7bb337a3435b2ca8a1f92f1652b583",
+    "CriticalEmbedding/NewBatch01/GramFamily/Logs/gram-family-persistence-strict.log": "86fb2b8773ab67bfcd6a5be8db005097b6ad828b1d568e40fb2f238e0ec01998"
+  },
+  "output_objects": [
+    {
+      "file": "CriticalEmbedding/NewBatch01/GramFamily/Persistence.olean",
+      "sha256": "0b807f326e5c5ff1008c03005a64899232db696d31b48eefac7b47eb597ae365"
+    },
+    {
+      "file": "CriticalEmbedding/NewBatch01/GramFamily/Smooth.olean",
+      "sha256": "c259ec879e5ca3412f336c2ee1ea0e793f213f9fd21ed4bc2fd184c0ff7faeeb"
+    }
+  ],
+  "queries_exit": 0,
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch01/GramFamily/Persistence.lean": "081e81f7db66fb0d4ed080b3bc08b119d9f602db6c18c329d2a22ace780e064e",
+    "CriticalEmbedding/NewBatch01/GramFamily/Smooth.lean": "13964b0e97272e418220a8e992198f4b82a4a8ec656adc2db0da530bedc898f7",
+    "CriticalEmbedding/NewBatch01/HostRefinements/QuadraticPersistence.lean": "121e52a8f3bd376405eaaedfe7285136d4dd96df710be4e4dce92b1450266d10"
+  },
+  "strict_exit": 0,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

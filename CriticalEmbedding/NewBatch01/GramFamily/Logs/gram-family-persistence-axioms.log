@@ -1,0 +1,31 @@
+sha256 0efb95183b3b383b5812d118b5badf17e8e21f2658b8f528fa75a5c716f4ce29 command ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "VerifyGramFamilyPersistence.lean"] cwd /workspace/scratch/bba1b095a077/proof_notes
+start_utc 2026-12-05T19:41:32.474595+00:00
+@CriticalEmbedding.NewBatch01.exists_persistent_gram_unit_mixedStress_ray_menu : ∀ {D : Type u_1} {Z : Type u_2}
+  {V : Type u_3} {S : Type u_4} {W : Type u_5} {E : Type u_6} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D]
+  [inst_2 : NormedAddCommGroup Z] [inst_3 : NormedSpace ℝ Z] [Nontrivial Z] [inst_5 : NormedAddCommGroup V]
+  [inst_6 : NormedSpace ℝ V] [FiniteDimensional ℝ V] [inst_8 : NormedAddCommGroup S] [inst_9 : InnerProductSpace ℝ S]
+  [FiniteDimensional ℝ S] [inst_11 : NormedAddCommGroup W] [inst_12 : InnerProductSpace ℝ W]
+  [inst_13 : NormedAddCommGroup E] [inst_14 : NormedSpace ℝ E] [inst_15 : FiniteDimensional ℝ E]
+  (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W) (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V)
+  (G : D → QuadraticForm ℝ (StrongDual ℝ V)) (σ : D × Z → E) (p₀ : D) {K : Set Z} {O : Set (D × Z)},
+  IsCompact K →
+    IsOpen O →
+      {p₀} ×ˢ K ⊆ O →
+        ContDiffOn ℝ (↑⊤) σ O →
+          ContDiffOn ℝ (↑⊤)
+              (fun w =>
+                CriticalEmbedding.NewBatch01.quadraticCoefficientFunctional
+                  (QuadraticMap.comp (G w.1)
+                    ↑↑(e.symm.trans (CriticalEmbedding.NewBatch01.homogeneousCoordinateEquiv E)).symm))
+              O →
+            (∀ w ∈ O, QuadraticMap.PosDef (G w.1)) →
+              (∀ x ∈ K, AnalyticAt ℝ (fun y => σ (p₀, y)) x) →
+                (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                    Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (e (1, σ (p₀, y)))) =ᶠ[nhds x] 0) →
+                  have ξ := fun w => e (1, σ w);
+                  have ν := fun w => (√((G w.1) (ξ w)))⁻¹ • ξ w;
+                  ∃ U s N c, IsOpen U ∧ p₀ ∈ U ∧ U ×ˢ K ⊆ O ∧ 0 < c ∧ (∀ (k : ℕ × { v // ‖v‖ = 1 }), ⋯ → ⋯) ∧ ∀ p ∈ U, ⋯
+'CriticalEmbedding.NewBatch01.exists_persistent_gram_unit_mixedStress_ray_menu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+end_utc 2026-12-05T19:41:34.913557+00:00 elapsed_seconds 2.44 exit 0

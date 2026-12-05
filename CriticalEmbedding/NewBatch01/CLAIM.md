@@ -138,3 +138,5 @@ one-source/two-name publication scope remains disjoint from GramFamily,
 FamilySublevel and ReferenceFamily.
 
 Before the seventh scope was frozen, main 65098f81cc11a8cfa7ca03aca12137fb846bb605 added 118 B08 blobs. All were synchronized by exact published Git blob, with no owned or shared control changes. The 83 UnitMeasure gate inputs remain unchanged.
+
+The seventh scope UnitMeasure was published as f955d3cdaa5814fb0934e9c317f795b9ea9327d6 with all 38 full texts and Git blobs read back. Its final parent f0f965ac added 28 B06 blobs, all synchronized with zero gate/payload intersection. The eighth scope GramFamily has now completed explicit 2939-job, default 2608-job and fresh two-name gates, all exit 0 with 73 unchanged inputs. AH17 is a separate authored-and-checked source undergoing independent review; AH18 remains under actual elaboration checks. Neither is part of the eighth scope.

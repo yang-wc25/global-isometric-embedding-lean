@@ -1,0 +1,54 @@
+@mixedStress_gram_family_contDiffOn : ∀ {D : Type u_1} {Z : Type u_2} {V : Type u_3} {S : Type u_4} {W : Type u_5}
+  {E : Type u_6} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] [inst_2 : NormedAddCommGroup Z]
+  [inst_3 : NormedSpace ℝ Z] [inst_4 : NormedAddCommGroup V] [inst_5 : NormedSpace ℝ V] [inst_6 : FiniteDimensional ℝ V]
+  [inst_7 : NormedAddCommGroup S] [inst_8 : InnerProductSpace ℝ S] [inst_9 : FiniteDimensional ℝ S]
+  [inst_10 : NormedAddCommGroup W] [inst_11 : InnerProductSpace ℝ W] [inst_12 : NormedAddCommGroup E]
+  [inst_13 : NormedSpace ℝ E] [inst_14 : FiniteDimensional ℝ E] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V)
+  (C : S →L[ℝ] W) (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V) (G : D → QuadraticForm ℝ (StrongDual ℝ V)) (σ : D × Z → E)
+  {O : Set (D × Z)},
+  ContDiffOn ℝ (↑⊤) σ O →
+    ContDiffOn ℝ (↑⊤)
+        (fun w =>
+          quadraticCoefficientFunctional
+            (QuadraticMap.comp (G w.1) ↑↑(e.symm.trans (homogeneousCoordinateEquiv E)).symm))
+        O →
+      (∀ w ∈ O, QuadraticMap.PosDef (G w.1)) →
+        have ξ := fun w => e (1, σ w);
+        have ν := fun w => (√((G w.1) (ξ w)))⁻¹ • ξ w;
+        ContDiffOn ℝ (↑⊤) ν O ∧
+          ∀ w ∈ O,
+            0 < (G w.1) (ξ w) ∧
+              (G w.1) (ν w) = 1 ∧
+                (↑(CriticalEmbedding.Phase1.mixedStressPencil j C (ν w))).ker =
+                    (↑(CriticalEmbedding.Phase1.mixedStressPencil j C (ξ w))).ker ∧
+                  ∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)), Q (ν w) = ((G w.1) (ξ w))⁻¹ * Q (ξ w)
+'CriticalEmbedding.NewBatch01.mixedStress_gram_family_contDiffOn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_persistent_gram_unit_mixedStress_ray_menu : ∀ {D : Type u_1} {Z : Type u_2} {V : Type u_3} {S : Type u_4}
+  {W : Type u_5} {E : Type u_6} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] [inst_2 : NormedAddCommGroup Z]
+  [inst_3 : NormedSpace ℝ Z] [Nontrivial Z] [inst_5 : NormedAddCommGroup V] [inst_6 : NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] [inst_8 : NormedAddCommGroup S] [inst_9 : InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [inst_11 : NormedAddCommGroup W] [inst_12 : InnerProductSpace ℝ W] [inst_13 : NormedAddCommGroup E]
+  [inst_14 : NormedSpace ℝ E] [inst_15 : FiniteDimensional ℝ E] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V)
+  (C : S →L[ℝ] W) (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V) (G : D → QuadraticForm ℝ (StrongDual ℝ V)) (σ : D × Z → E) (p₀ : D)
+  {K : Set Z} {O : Set (D × Z)},
+  IsCompact K →
+    IsOpen O →
+      {p₀} ×ˢ K ⊆ O →
+        ContDiffOn ℝ (↑⊤) σ O →
+          ContDiffOn ℝ (↑⊤)
+              (fun w =>
+                quadraticCoefficientFunctional
+                  (QuadraticMap.comp (G w.1) ↑↑(e.symm.trans (homogeneousCoordinateEquiv E)).symm))
+              O →
+            (∀ w ∈ O, QuadraticMap.PosDef (G w.1)) →
+              (∀ x ∈ K, AnalyticAt ℝ (fun y => σ (p₀, y)) x) →
+                (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                    Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (e (1, σ (p₀, y)))) =ᶠ[nhds x] 0) →
+                  have ξ := fun w => e (1, σ w);
+                  have ν := fun w => (√((G w.1) (ξ w)))⁻¹ • ξ w;
+                  ∃ U s N c, IsOpen U ∧ p₀ ∈ U ∧ U ×ˢ K ⊆ O ∧ 0 < c ∧ (∀ (k : ℕ × { v // ‖v‖ = 1 }), ⋯ → ⋯) ∧ ∀ p ∈ U, ⋯
+'CriticalEmbedding.NewBatch01.exists_persistent_gram_unit_mixedStress_ray_menu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

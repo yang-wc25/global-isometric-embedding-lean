@@ -1,0 +1,8 @@
+import CriticalEmbedding.NewBatch01.GramFamily.Smooth
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @mixedStress_gram_family_contDiffOn
+#print axioms mixedStress_gram_family_contDiffOn
+
+end CriticalEmbedding.NewBatch01
