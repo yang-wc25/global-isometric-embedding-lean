@@ -1,0 +1,23 @@
+CriticalEmbedding/NewBatch01/FamilySublevel/Gram.lean:67:50: error: `fun_prop` was unable to prove `ContDiffAt ℝ ∞ (fun z => ν (z.1.1, z.2)) w`
+
+Issues:
+  No theorems found for `ν` in order to prove `ContDiffAt ℝ ∞ (fun z0 => ν z0) (w.1.1, w.2)`
+  Failed to prove necessary assumption `√((G (w.1.1, w.2).1) (ξ (w.1.1, w.2))) ≠ 0` when applying theorem `contDiffAt_inv`.
+  Failed to prove necessary assumption `√((G (w.1.1, w.2).1) (ξ (w.1.1, w.2))) ≠ 0` when applying theorem `ContDiffAt.fun_inv`.
+  Failed to prove necessary assumption `(G (w.1.1, w.2).1) (ξ (w.1.1, w.2)) ≠ 0` when applying theorem `Real.contDiffAt_sqrt`.
+  Failed to prove necessary assumption `(G (w.1.1, w.2).1) (ξ (w.1.1, w.2)) ≠ 0` when applying theorem `ContDiffAt.sqrt`.
+  No theorems found for `G` in order to prove `ContDiffAt ℝ ∞ (fun y0y1 => (G y0y1.1) y0y1.2) ((w.1.1, w.2).1, ξ (w.1.1, w.2))`
+CriticalEmbedding/NewBatch01/FamilySublevel/Gram.lean:67:6: error: Application type mismatch: The argument
+  ContDiffOn.contDiffAt hτ (IsOpen.mem_nhds hO hw)
+has type
+  ContDiffAt.{0, max u_1 u_2, 0} ℝ ∞ (fun w => L (ν w)) ((fun w => (w.1.1, w.2)) w)
+but is expected to have type
+  ContDiffAt.{0, u_3, 0} ℝ ∞ (⇑L) (ν (w.1.1, w.2))
+in the application
+  ContDiffAt.comp w (ContDiffOn.contDiffAt hτ (IsOpen.mem_nhds hO hw))
+CriticalEmbedding/NewBatch01/FamilySublevel/Gram.lean:96:6: error: Type mismatch: After simplification, term
+  hb
+ has type
+  @Eq ℝ ‖(quadraticCoefficientLinearMap m) q‖ 1
+but is expected to have type
+  @Eq ℝ ‖quadraticCoefficientFunctional q‖ 1

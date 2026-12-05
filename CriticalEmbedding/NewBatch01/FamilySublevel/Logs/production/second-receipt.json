@@ -1,0 +1,38 @@
+[
+  {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/FamilySublevel/Gram.lean",
+    "sha256": "586e45159b5f2c599349e82290c0864d2d52652d25f47edc755f1b9059dd1de0",
+    "git_blob": "439ab18e1dde5e2729420f3082bea3aaf342bfd1",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/family-bound-oleans/CriticalEmbedding/NewBatch01/FamilySublevel/Gram.olean",
+      "CriticalEmbedding/NewBatch01/FamilySublevel/Gram.lean"
+    ],
+    "start_utc": "2026-12-05T20:09:09.052377+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "second-Gram.log",
+    "source_unchanged": true,
+    "gram_family_persistence_object_sha256": "0b807f326e5c5ff1008c03005a64899232db696d31b48eefac7b47eb597ae365"
+  },
+  {
+    "source": "/workspace/scratch/bba1b095a077/reuse_notes/AuditFamilyBound.lean",
+    "sha256": "ff8a57679ed896865e35df257e2d182f64b406ce7664098dfa1f92f1efeca57d",
+    "git_blob": "d4af01cdf2d2a357b07a0580158ceba9e2d3108f",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "AuditFamilyBound.lean"
+    ],
+    "start_utc": "2026-12-05T20:09:13.966564+00:00",
+    "exit": 0,
+    "log_sha256": "744f40accb829939ba55666af3a9acf290a49152137ab20c4e134df7d152e3ca",
+    "log": "second-AuditFamilyBound.log",
+    "source_unchanged": true,
+    "gram_family_persistence_object_sha256": "0b807f326e5c5ff1008c03005a64899232db696d31b48eefac7b47eb597ae365"
+  }
+]

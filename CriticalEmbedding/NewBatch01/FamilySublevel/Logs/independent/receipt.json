@@ -1,0 +1,53 @@
+{
+  "start_utc": "2026-12-05T20:22:17.218807+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "FamilySublevel/Gram": "586e45159b5f2c599349e82290c0864d2d52652d25f47edc755f1b9059dd1de0"
+  },
+  "fresh_sources": [
+    "FamilySublevel/Gram"
+  ],
+  "independent_graph_sha256": "717781b53a834826d9d4f4e30782917bc3cc397d52355ded03fa611b4ff586f7",
+  "project_source_count": 67,
+  "prerequisite_object_count": 66,
+  "query_sha256": "ff8a57679ed896865e35df257e2d182f64b406ce7664098dfa1f92f1efeca57d",
+  "entries": [
+    {
+      "source": "FamilySublevel/Gram",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/family-sublevel-qmnqv63i/CriticalEmbedding/NewBatch01/FamilySublevel/Gram.olean",
+        "CriticalEmbedding/NewBatch01/FamilySublevel/Gram.lean"
+      ],
+      "start_utc": "2026-12-05T20:22:17.259650+00:00",
+      "finish_utc": "2026-12-05T20:22:21.918593+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/family-sublevel-qmnqv63i/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T20:22:21.918811+00:00",
+      "finish_utc": "2026-12-05T20:22:24.322838+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "744f40accb829939ba55666af3a9acf290a49152137ab20c4e134df7d152e3ca"
+    }
+  ],
+  "axioms": {
+    "exists_persistent_gram_unit_mixedStress_sublevel_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T20:22:24.323541+00:00"
+}

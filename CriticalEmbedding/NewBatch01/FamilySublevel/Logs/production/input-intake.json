@@ -1,0 +1,44 @@
+[
+  {
+    "module": "CriticalEmbedding.NewBatch01.GramFamily.Persistence",
+    "source_sha256": "081e81f7db66fb0d4ed080b3bc08b119d9f602db6c18c329d2a22ace780e064e",
+    "git_blob": "d8feff3f2bd970e441564f9ec8302416f7ae65e0",
+    "object_sha256": "0b807f326e5c5ff1008c03005a64899232db696d31b48eefac7b47eb597ae365"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch01.GramFamily.Smooth",
+    "source_sha256": "13964b0e97272e418220a8e992198f4b82a4a8ec656adc2db0da530bedc898f7",
+    "git_blob": "a835a5d1c517acbb8f59af81a2e32cbde6ae1701",
+    "object_sha256": "c259ec879e5ca3412f336c2ee1ea0e793f213f9fd21ed4bc2fd184c0ff7faeeb"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch07.Sublevel.LocalizedFamily",
+    "source_sha256": "1d083486bc06b0615a410070f6067dec8512fbdcad21deb515c388ef4f1a293b",
+    "git_blob": "98a56d15738c62c573ef9eb1420c9041957d5dd7",
+    "object_sha256": "55a0ac2bce3e6cb6618d8e13bbe2f9589dd48d21c6db8dc4f08ae9202c0a960b"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch07.Sublevel.ParametricBoxes",
+    "source_sha256": "33501e362c04a92ce37406f3a4b986f13a978b9d537a1e942d93e72b19789597",
+    "git_blob": "698eb355989ce0e3fd55f5a290d640c40da16dcf",
+    "object_sha256": "fbf5147fa5f42ee99463cae7571706153f09294970d3f242ad805ea209a98de9"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch07.Sublevel.ParametricCover",
+    "source_sha256": "a25eedf3fe63209f39f87147b237f987f0204cc7d021c9a7793d7a5f8bc85550",
+    "git_blob": "8e601e8bc554b2370c66cd3bb1303b639c17f762",
+    "object_sha256": "42bc579c83d55de063960c495c862c078082ca0ceba6db4a4bb33a8efe7fd37e"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch07.Sublevel.ParametricWitness",
+    "source_sha256": "a6e453f3beba6c6ae2ce1aaae773bd355e14794986720be662bb93e5ec111029",
+    "git_blob": "8bbc22b37c5d427184103281dd9d0146e81c82ba",
+    "object_sha256": "388648efffbed7999eb23e6f43de2c94439b8e5e40939b7586967c9d33831856"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch01.QuadraticUnitSphere",
+    "source_sha256": "bdc3b9dee64eb7931d2e5a3927c1e30a368a0b97960cb330ee23f95c58f095b7",
+    "git_blob": "efea87afaee6c518681b84d462dab1bca2d00a8d",
+    "object_sha256": "673adb24beaef38b7d4178a7b1d6c8af916f40ee647e55a0982c1bb4d9c2f292"
+  }
+]

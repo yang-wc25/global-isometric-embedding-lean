@@ -77,3 +77,5 @@ own evidence in [UnitMeasure/BUILD.md](UnitMeasure/BUILD.md) and
 ReferenceFamily consumers are kept outside those aggregates.
 
 UnitMeasure was published as `f955d3cdaa5814fb0934e9c317f795b9ea9327d6` with complete 38-file readback. Its explicit 2965-job, default 2608-job and fresh two-name strict queries all exited 0 with 83 unchanged inputs. The eighth scope has separate author, independent and canonical evidence in [GramFamily/BUILD.md](GramFamily/BUILD.md); all three canonical gates completed with 73 unchanged inputs. FamilySublevel and ReferenceFamily are excluded from its two declarations.
+
+GramFamily was published as `fc1d8b4a771cf46c84bb29d8101ff95bddcf4d67` with complete 34-file readback. Its explicit 2939-job/default 2608-job/fresh two-name gates all exited 0 with 73 unchanged inputs. [FamilySublevel/BUILD.md](FamilySublevel/BUILD.md) separately records the sole next declaration and its completed author, independent and canonical verification. The AH18 reference-preserving producer and AH19/AH20 consumers are not counted in that aggregate.

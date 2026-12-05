@@ -1,0 +1,30 @@
+@exists_persistent_gram_unit_mixedStress_sublevel_bound : ∀ {D : Type u_1} {Z : Type u_2} {V : Type u_3} {S : Type u_4}
+  {W : Type u_5} {E : Type u_6} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] [inst_2 : NormedAddCommGroup Z]
+  [inst_3 : NormedSpace ℝ Z] [FiniteDimensional ℝ Z] [Nontrivial Z] [inst_6 : MeasurableSpace Z] [BorelSpace Z]
+  [inst_8 : NormedAddCommGroup V] [inst_9 : NormedSpace ℝ V] [FiniteDimensional ℝ V] [inst_11 : NormedAddCommGroup S]
+  [inst_12 : InnerProductSpace ℝ S] [FiniteDimensional ℝ S] [inst_14 : NormedAddCommGroup W]
+  [inst_15 : InnerProductSpace ℝ W] [inst_16 : NormedAddCommGroup E] [inst_17 : NormedSpace ℝ E]
+  [inst_18 : FiniteDimensional ℝ E] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W)
+  (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V) (G : D → QuadraticForm ℝ (StrongDual ℝ V)) (σ : D × Z → E) (p₀ : D) {K : Set Z}
+  {O : Set (D × Z)},
+  IsCompact K →
+    IsOpen O →
+      {p₀} ×ˢ K ⊆ O →
+        ContDiffOn ℝ (↑⊤) σ O →
+          ContDiffOn ℝ (↑⊤)
+              (fun w =>
+                quadraticCoefficientFunctional
+                  (QuadraticMap.comp (G w.1) ↑↑(e.symm.trans (homogeneousCoordinateEquiv E)).symm))
+              O →
+            (∀ w ∈ O, QuadraticMap.PosDef (G w.1)) →
+              (∀ x ∈ K, AnalyticAt ℝ (fun y => σ (p₀, y)) x) →
+                (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                    Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (e (1, σ (p₀, y)))) =ᶠ[nhds x] 0) →
+                  have ξ := fun w => e (1, σ w);
+                  have ν := fun w => (√((G w.1) (ξ w)))⁻¹ • ξ w;
+                  ∃ U,
+                    IsOpen U ∧
+                      p₀ ∈ U ∧ U ×ˢ K ⊆ O ∧ ∀ (T : Set D), IsCompact T → T ⊆ U → ∀ (μ : MeasureTheory.Measure Z), ⋯
+'CriticalEmbedding.NewBatch01.exists_persistent_gram_unit_mixedStress_sublevel_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

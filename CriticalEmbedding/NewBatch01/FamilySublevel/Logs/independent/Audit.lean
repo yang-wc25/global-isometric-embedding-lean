@@ -1,0 +1,4 @@
+import CriticalEmbedding.NewBatch01.FamilySublevel.Gram
+open CriticalEmbedding.NewBatch01
+#check @exists_persistent_gram_unit_mixedStress_sublevel_bound
+#print axioms exists_persistent_gram_unit_mixedStress_sublevel_bound

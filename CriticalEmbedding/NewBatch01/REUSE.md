@@ -120,3 +120,5 @@ remain original-owner inputs. The source is a later scope, not a completed
 claim of the current UnitMeasure or GramFamily packets.
 
 AH16 now has its own complete canonical evidence: joint smoothness comes from the actual Gram coefficients, and AH10 selects one common angular menu using analyticity only on the reference fiber. AH17 separately consumes B07 LocalizedFamily, ParametricBoxes and ParametricCover for compact parameter guards; it does not reuse the generic entry point that asks for analytic perturbed slices. AH17 is not included in the GramFamily aggregate.
+
+AH17 now has its own completed one-declaration aggregate. LocalizedFamily supplies actual measurable slices, ParametricBoxes handles nonzero positive angular orders, and ParametricCover selects the common constants over the compact material/coefficient/angle sets. The reference-only analytic input is consumed through AH16; later material slices use joint smoothness. AH18 directly consumes the original P04 implicit-branch producer; its actual family and the later AH19 same-family guard remain separate release scopes.

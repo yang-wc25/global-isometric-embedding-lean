@@ -1,0 +1,35 @@
+{
+  "scope": "FamilySublevel",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/FamilySublevel/Gram.lean",
+      "bytes": 8904,
+      "sha256": "586e45159b5f2c599349e82290c0864d2d52652d25f47edc755f1b9059dd1de0",
+      "git_blob": "439ab18e1dde5e2729420f3082bea3aaf342bfd1",
+      "declarations": [
+        "exists_persistent_gram_unit_mixedStress_sublevel_bound"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/FamilySublevel/All.lean",
+      "bytes": 56,
+      "sha256": "467ca7dabf419aefccafda3c010baeff15f10dc9f64ced18d3c2ba43a994858e",
+      "git_blob": "79eb69df5fc4b1bb9810f3d59372683350e29105",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/FamilySublevel/Checks.lean",
+      "bytes": 262,
+      "sha256": "51ac49e36010de0efade216fbef923546c09f7f38a385e376c456115a641ed6a",
+      "git_blob": "253fd27befab6c642eded887af4e2175f418a88b",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "reference_family_excluded": true,
+  "reference_sublevel_excluded": true,
+  "main_theorem_proved": false
+}
