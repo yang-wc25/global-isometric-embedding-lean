@@ -1,0 +1,13 @@
+COMMAND ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-o", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/NormalImmersionAdapter.olean", "-i", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/NormalImmersionAdapter.ilean", "CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean"]
+CWD /workspace/scratch/aa5e29f1112f/repo
+CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean:34:51: error: unexpected token ':='; expected ')', ',' or ':'
+CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean:34:49: error: Application type mismatch: The argument
+  𝓘(ℝ, E n)
+has type
+  ModelWithCorners ℝ (E n) (E n)
+of sort `Type` but is expected to have type
+  Module.finrank ℝ ?m.398 < Module.finrank ℝ ?m.401
+of sort `Prop` in the application
+  exists_immersion_of_tangent_monomorphism 𝓘(ℝ, E n)
+
+EXIT 1

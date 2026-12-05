@@ -1,0 +1,3 @@
+COMMAND ["lake", "env", "lean", "-j1", "-DwarningAsError=true", "CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean"]
+
+EXIT 0

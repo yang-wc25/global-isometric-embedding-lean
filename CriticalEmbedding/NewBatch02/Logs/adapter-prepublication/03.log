@@ -1,0 +1,6 @@
+COMMAND ["lake", "env", "lean", "-j1", "-DwarningAsError=true", "CriticalEmbedding/NewBatch02/FullImmersionRelation.lean"]
+'CriticalEmbedding.NewBatch02.fullInjectiveJetRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch02.fullInjectiveJetRelation_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch02.fullInjectiveJetRelation_ample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+EXIT 0

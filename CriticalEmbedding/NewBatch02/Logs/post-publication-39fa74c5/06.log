@@ -1,0 +1,13 @@
+COMMAND ["lake", "env", "lean", "-j1", "-DwarningAsError=true", "CriticalEmbedding/NewBatch02/TangentCancellation.lean"]
+'CriticalEmbedding.NewBatch02.TwoColumnCoordinates.tangentAnalysis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch02.TwoColumnCoordinates.cancelsTangentMonomorphisms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch02.exists_tangent_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch02.exists_critical_tangent_cancellation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 0

@@ -1,0 +1,22 @@
+import CriticalEmbedding.NewBatch02.NormalImmersionAdapter
+import CriticalEmbedding.NewBatch02.CriticalSeedAdapter
+
+/-! Transitive axiom queries covering every public immersion adapter declaration. -/
+
+namespace CriticalEmbedding.NewBatch02
+
+#print axioms sectionOfTangentEvaluation
+#print axioms sectionOfTangentEvaluation_apply
+#print axioms fullInjectiveJetRelation
+#print axioms fullInjectiveJetRelation_open
+#print axioms fullInjectiveJetRelation_ample
+#print axioms formalImmersionOfTangentEvaluation
+#print axioms formalImmersionOfTangentEvaluation_base
+#print axioms formalImmersionOfTangentEvaluation_derivative
+#print axioms exists_immersion_of_tangent_monomorphism
+#print axioms exists_horizontal_immersion_of_two_normal_fields
+#print axioms exists_short_horizontal_immersion_of_two_normal_fields
+
+#print axioms exists_strictly_short_critical_embedding_of_tangent_monomorphism
+
+end CriticalEmbedding.NewBatch02

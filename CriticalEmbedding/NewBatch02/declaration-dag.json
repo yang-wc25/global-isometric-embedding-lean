@@ -1,0 +1,955 @@
+{
+  "schema_version": 1,
+  "namespace": "CriticalEmbedding.NewBatch02",
+  "source_root": "CriticalEmbedding/NewBatch02",
+  "purpose": "Reviewed direct mathematical and interface dependencies for B02 public Lean declarations. This document does not report the full dependency graph computed by Lean's kernel.",
+  "conventions": {
+    "name": "Prepend the namespace to name and every depends_on entry. File paths are relative to source_root.",
+    "depends_on": "Direct uses of other public B02 declarations in statements, constructions or proofs. Types, selected library lemmas and private helpers are identified separately. No edge is implied by the ordering of nodes.",
+    "reuses": "Selected existing names outside B02, not an exhaustive inventory of the elaborated proof term.",
+    "status": "The status is the coordinator-confirmed status at this snapshot, independent of whether a proof body or an axiom command is present in the working tree.",
+    "closure": "The kernel's transitive axiom closure is checked separately by #print axioms. The verified receipts identify the exact sources and commands; source inspection and this graph do not substitute for those checks."
+  },
+  "provenance": {
+    "manuscript_commit": "60a95780c6dbbfca98a43b67b6837965cf17ff1d",
+    "manuscript_tex_blob": "c823daa54a9eac94ac2c2fc5926082c84ab415ab",
+    "baseline_main": "a862fc21c96dc7041e485a5c4f620df6d0a19391",
+    "first_packet_commit": "39fa74c5c73065ee001b42b4e853d0925110895f",
+    "lean": "4.35.0",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "globalEmbedding": "3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b"
+  },
+  "status_key": {
+    "published_verified": "OD1–OD4 first packet. Eight Lean sources (including the two check modules) were verified and published at first_packet_commit. Checks/Axioms.lean queries 35 public names. See validation.json and first-publication-readback.json.",
+    "strict_verified_unpublished": "HB1–HB5. The six current sources have successful -j1 -DwarningAsError=true direct Lean receipts. The combined check reports all 12 declarations with only propext, Classical.choice and Quot.sound. Publication is pending.",
+    "verified_unpublished": "Current source hashes passed direct strict compilation, explicit Lake and the exact combined axiom check; the actual publication is recorded separately."
+  },
+  "stages": {
+    "OD1": "Choose an omitted antipodal pair.",
+    "OD2": "Obtain a uniform positive rotation denominator for that choice.",
+    "OD3": "Identify the fixed and moving perpendicular hyperplanes by the specified rotation.",
+    "OD4": "Choose smooth coordinate operators, eliminate two columns, and apply them to actual tangent families.",
+    "HB1": "Bundle a smooth-evaluation fiberwise map as the same smooth Hom section.",
+    "HB2a": "Define the injective jet relation and establish openness.",
+    "HB2b": "Establish ampleness of the same jet relation in positive codimension.",
+    "HB3a": "Package a given tangent monomorphism as a formal solution.",
+    "HB3b": "Use the fixed open-ample existence theorem to obtain an actual immersion.",
+    "HB4": "Pass from actual normal fields to a horizontal immersion and a positive metric reserve.",
+    "HB5": "Pass from a supplied tangent monomorphism to a strictly short reference embedding in critical dimension."
+  },
+  "unclosed_producers": [
+    {
+      "id": "normal_pair",
+      "needed_for": [
+        "exists_formal_monomorphism_of_two_normal_fields",
+        "exists_horizontal_immersion_of_two_normal_fields",
+        "exists_short_horizontal_immersion_of_two_normal_fields"
+      ],
+      "obligation": "For each eligible manifold, construct the two smooth global orthonormal fields in the actual normal bundle of the chosen stabilized immersion. Local fields and dimension-driven choice of one omitted direction do not provide this pair.",
+      "source": "Reference L14–L28; in particular the signed index, parity, modification of the first section and cancellation of paired zeros."
+    },
+    {
+      "id": "tangent_monomorphism",
+      "needed_for": [
+        "formalImmersionOfTangentEvaluation",
+        "exists_immersion_of_tangent_monomorphism",
+        "exists_strictly_short_critical_embedding_of_tangent_monomorphism"
+      ],
+      "obligation": "HB1/HB3/HB5 consume a supplied smooth injective tangent family. OD4 constructs one at the required rank only given an actual stabilized immersion and its two global normal fields."
+    },
+    {
+      "id": "prescribed_metric",
+      "needed_for": [],
+      "obligation": "The target prescribed-metric embedding theorem still requires all remaining reference, installation, correction and convergence producers, one common map, and an absolute threshold. HB4/HB5 assert positive deficits rather than equality to the given metric; n ≥ 2 and n ≥ 7 are local dimension conditions."
+    }
+  ],
+  "files": [
+    {
+      "file": "Checks/Axioms.lean",
+      "git_blob": "4f8e2bb67796f29682cf2e6239d2102b4d03d72f",
+      "public_declarations": 0,
+      "status": "published_verified",
+      "role": "axiom_query_module"
+    },
+    {
+      "file": "Checks/Boundary.lean",
+      "git_blob": "493f922a6ed93e3a5f43073dfe9bb2441075842c",
+      "public_declarations": 5,
+      "status": "published_verified",
+      "role": "boundary_consumers"
+    },
+    {
+      "file": "Checks/ImmersionAdapterAxioms.lean",
+      "git_blob": "4fec54b88a1f13c02e9be628c1ab270cebe8ee9b",
+      "public_declarations": 0,
+      "status": "verified_unpublished",
+      "role": "axiom_query_module",
+      "sha256": "4e65e65f5915ecd13d3f69d3904a9c7c60e643cb463519ea84d9d545fc6951cc",
+      "strict_manifest": "Logs/1796490922955879087-manifest.json",
+      "strict_log": "Logs/1796490922955879087-CriticalEmbedding_NewBatch02_Checks_ImmersionAdapterAxioms.log",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "file": "CriticalSeedAdapter.lean",
+      "git_blob": "2ee35dfd252e7b4e493875295e3a54ce7016cf25",
+      "public_declarations": 1,
+      "status": "verified_unpublished",
+      "role": "proof_source",
+      "sha256": "f5436d3de05580b355333257a8c2415fe637534766b8446c92f8dc708a6003f0",
+      "strict_manifest": "Logs/1796490922955879087-manifest.json",
+      "strict_log": "Logs/1796490922955879087-CriticalEmbedding_NewBatch02_CriticalSeedAdapter.log",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "file": "FullImmersionRelation.lean",
+      "git_blob": "846c6405e575e6429ad5b84d80899d5ee77b52fb",
+      "public_declarations": 3,
+      "status": "verified_unpublished",
+      "role": "proof_source",
+      "sha256": "af9a79160bdd7f980f30aeb4b9b0f7bcd00d8ce7109cb4fccc33481a8a8ae484",
+      "strict_manifest": "Logs/1796489487762503852-manifest.json",
+      "strict_log": "Logs/1796489487762503852-CriticalEmbedding_NewBatch02_FullImmersionRelation.log",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "file": "HyperplaneFrame.lean",
+      "git_blob": "b5b5debac6911ae7e2e16b32584a3cddca3ec8c9",
+      "public_declarations": 12,
+      "status": "published_verified",
+      "role": "proof_source"
+    },
+    {
+      "file": "ImmersionAdapter.lean",
+      "git_blob": "0c441d726403a93f74c3376bd774727088063148",
+      "public_declarations": 4,
+      "status": "verified_unpublished",
+      "role": "proof_source",
+      "sha256": "4c2773cf1bef51f2407187f59480a7936cc7d030f8da9a1a08f51cec748170ad",
+      "strict_manifest": "Logs/1796489487762503852-manifest.json",
+      "strict_log": "Logs/1796489487762503852-CriticalEmbedding_NewBatch02_ImmersionAdapter.log",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "file": "NormalImmersionAdapter.lean",
+      "git_blob": "35ce305e612138d8e09218f89b9e3733990ba485",
+      "public_declarations": 2,
+      "status": "verified_unpublished",
+      "role": "proof_source",
+      "sha256": "a7617ee9cec23fd51df2e21b147eff57ab169ff44014c33b98fa9bcdb58be31d",
+      "strict_manifest": "Logs/1796490057889693623-manifest.json",
+      "strict_log": "Logs/1796490057889693623-CriticalEmbedding_NewBatch02_NormalImmersionAdapter.log",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "file": "NormalImmersionCancellation.lean",
+      "git_blob": "4dd57c6804c37d7f555b70bc5c58645b68a34c81",
+      "public_declarations": 1,
+      "status": "published_verified",
+      "role": "proof_source"
+    },
+    {
+      "file": "OmittedDirections.lean",
+      "git_blob": "30f60df1fd2c268ba6db1efcfb7e791e74057343",
+      "public_declarations": 2,
+      "status": "published_verified",
+      "role": "proof_source"
+    },
+    {
+      "file": "SmoothHyperplane.lean",
+      "git_blob": "c2268275d1b85d1b8ee6b0c6b8e92ddef89d9749",
+      "public_declarations": 5,
+      "status": "published_verified",
+      "role": "proof_source"
+    },
+    {
+      "file": "TangentCancellation.lean",
+      "git_blob": "3b6a86b4380f11dbfe5eac865f5ad56f0fbffed1",
+      "public_declarations": 6,
+      "status": "published_verified",
+      "role": "proof_source"
+    },
+    {
+      "file": "TangentHomSection.lean",
+      "git_blob": "25809bbbceff605ea4875bdc4be43e4d390ef70b",
+      "public_declarations": 2,
+      "status": "verified_unpublished",
+      "role": "proof_source",
+      "sha256": "f1f1c2bc42784e1e86eb187e31e8094d719b672d93de8dfef195f7208d035184",
+      "strict_manifest": "Logs/1796488844888599705-manifest.json",
+      "strict_log": "Logs/1796488844888599705-CriticalEmbedding_NewBatch02_TangentHomSection.log",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "file": "TwoColumnCancellation.lean",
+      "git_blob": "9d4cfc35ff3ae3bbd887ed5301e9021db56f1361",
+      "public_declarations": 4,
+      "status": "published_verified",
+      "role": "proof_source"
+    }
+  ],
+  "declarations": [
+    {
+      "name": "exists_omitted_antipodes",
+      "kind": "theorem",
+      "file": "OmittedDirections.lean",
+      "stage": "OD1",
+      "status": "published_verified",
+      "depends_on": [],
+      "reuses": [
+        "CriticalEmbedding.Reference.ae_linear_projection_avoids_family",
+        "LinearMap.ker_ne_bot_of_finrank_lt",
+        "Submodule.exists_mem_ne_zero_of_ne_bot",
+        "NormedSpace.norm_normalize"
+      ],
+      "conditions": "Compact smooth n-manifold; smooth unit k : M → E(r+1); n < r.",
+      "result": "A single unit p is omitted together with −p by every k(x)."
+    },
+    {
+      "name": "exists_omitted_antipodes_with_gap",
+      "kind": "theorem",
+      "file": "OmittedDirections.lean",
+      "stage": "OD2",
+      "status": "published_verified",
+      "depends_on": [
+        "exists_omitted_antipodes"
+      ],
+      "reuses": [
+        "CriticalEmbedding.Installation.PulseRotation.denominator_pos",
+        "IsCompact.exists_isMinOn"
+      ],
+      "conditions": "Same inputs as OD1. The empty base has its own branch.",
+      "result": "The same p has one ε > 0 with ε ≤ 1 + ⟪p,k(x)⟫ throughout M."
+    },
+    {
+      "name": "hyperplaneRotation",
+      "kind": "def",
+      "file": "SmoothHyperplane.lean",
+      "stage": "OD3",
+      "status": "published_verified",
+      "depends_on": [],
+      "reuses": [
+        "CriticalEmbedding.Installation.PulseRotation.denominator_pos",
+        "CriticalEmbedding.Installation.PulseRotation.lineRotation",
+        "CriticalEmbedding.Installation.PulseRotation.rotation_eq_lineRotation",
+        "CriticalEmbedding.Installation.PulseRotation.rotation_image_orthogonal",
+        "LinearIsometryEquiv.submoduleMap",
+        "LinearIsometryEquiv.ofEq"
+      ],
+      "conditions": "Unit p,k in a real inner product space; k ≠ −p.",
+      "result": "Linear isometric equivalence from p-perpendicular to k-perpendicular."
+    },
+    {
+      "name": "hyperplaneRotation_apply",
+      "kind": "theorem",
+      "file": "SmoothHyperplane.lean",
+      "stage": "OD3",
+      "status": "published_verified",
+      "depends_on": [
+        "hyperplaneRotation"
+      ],
+      "reuses": [
+        "CriticalEmbedding.Installation.PulseRotation.rotation_eq_lineRotation",
+        "CriticalEmbedding.Installation.PulseRotation.denominator_pos"
+      ],
+      "conditions": "Same non-antipodal units; input in p-perpendicular.",
+      "result": "The forward fiber map agrees pointwise with the ambient rotation."
+    },
+    {
+      "name": "hyperplaneRotation_symm_apply",
+      "kind": "theorem",
+      "file": "SmoothHyperplane.lean",
+      "stage": "OD3",
+      "status": "published_verified",
+      "depends_on": [
+        "hyperplaneRotation"
+      ],
+      "reuses": [
+        "CriticalEmbedding.Installation.PulseRotation.rotation_eq_lineRotation",
+        "CriticalEmbedding.Installation.PulseRotation.denominator_pos",
+        "LinearIsometryEquiv.adjoint_eq_symm"
+      ],
+      "conditions": "The ambient space is complete; input in k-perpendicular.",
+      "result": "The inverse fiber map is the ambient rotation's adjoint."
+    },
+    {
+      "name": "contMDiff_hyperplaneRotation_forward",
+      "kind": "theorem",
+      "file": "SmoothHyperplane.lean",
+      "stage": "OD3",
+      "status": "published_verified",
+      "depends_on": [],
+      "reuses": [
+        "CriticalEmbedding.Installation.PulseRotation.rotation_contDiffAt",
+        "CriticalEmbedding.Installation.PulseRotation.denominator_pos"
+      ],
+      "conditions": "Fixed unit p; Cˢ field k of unit vectors avoiding −p.",
+      "result": "The ambient forward rotation is a Cˢ family of operators."
+    },
+    {
+      "name": "contMDiff_hyperplaneRotation_inverse",
+      "kind": "theorem",
+      "file": "SmoothHyperplane.lean",
+      "stage": "OD3",
+      "status": "published_verified",
+      "depends_on": [
+        "contMDiff_hyperplaneRotation_forward"
+      ],
+      "reuses": [
+        "ContinuousLinearMap.adjoint"
+      ],
+      "conditions": "As above, in a complete real inner product space.",
+      "result": "The ambient adjoint is a Cˢ family of operators."
+    },
+    {
+      "name": "fixedHyperplaneBasis",
+      "kind": "def",
+      "file": "HyperplaneFrame.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [],
+      "reuses": [
+        "OrthonormalBasis.fromOrthogonalSpanSingleton"
+      ],
+      "conditions": "Unit p in E(r+1).",
+      "result": "An orthonormal basis of p-perpendicular indexed by Fin r."
+    },
+    {
+      "name": "hyperplaneCoordinateIsometry",
+      "kind": "def",
+      "file": "HyperplaneFrame.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "fixedHyperplaneBasis",
+        "hyperplaneRotation"
+      ],
+      "reuses": [],
+      "conditions": "Non-antipodal unit vectors p,k.",
+      "result": "An isometric equivalence E(r) → k-perpendicular."
+    },
+    {
+      "name": "hyperplaneSynthesis",
+      "kind": "def",
+      "file": "HyperplaneFrame.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "fixedHyperplaneBasis"
+      ],
+      "reuses": [
+        "CriticalEmbedding.Installation.PulseRotation.rotation"
+      ],
+      "conditions": "Unit p; arbitrary k in E(r+1).",
+      "result": "An ambient continuous linear map obtained by composing coordinates with the rotation formula."
+    },
+    {
+      "name": "hyperplaneSynthesis_apply",
+      "kind": "theorem",
+      "file": "HyperplaneFrame.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "hyperplaneSynthesis",
+        "hyperplaneCoordinateIsometry",
+        "hyperplaneRotation_apply"
+      ],
+      "reuses": [],
+      "conditions": "Unit p,k; k ≠ −p; arbitrary coordinate vector.",
+      "result": "Synthesis is the ambient value of the fiber isometry."
+    },
+    {
+      "name": "hyperplaneSynthesis_norm",
+      "kind": "theorem",
+      "file": "HyperplaneFrame.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "hyperplaneSynthesis_apply",
+        "hyperplaneCoordinateIsometry"
+      ],
+      "reuses": [
+        "LinearIsometryEquiv.norm_map"
+      ],
+      "conditions": "Unit p,k; k ≠ −p.",
+      "result": "Synthesis preserves the norm of every input."
+    },
+    {
+      "name": "hyperplaneSynthesis_inner",
+      "kind": "theorem",
+      "file": "HyperplaneFrame.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "hyperplaneSynthesis_apply",
+        "hyperplaneCoordinateIsometry"
+      ],
+      "reuses": [
+        "LinearIsometryEquiv.inner_map_map"
+      ],
+      "conditions": "Unit p,k; k ≠ −p.",
+      "result": "Synthesis preserves both slots of the real inner product."
+    },
+    {
+      "name": "hyperplaneSynthesis_range",
+      "kind": "theorem",
+      "file": "HyperplaneFrame.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "hyperplaneSynthesis_apply",
+        "hyperplaneCoordinateIsometry"
+      ],
+      "reuses": [],
+      "conditions": "Unit p,k; k ≠ −p.",
+      "result": "The range of synthesis is exactly k-perpendicular."
+    },
+    {
+      "name": "hyperplaneSynthesis_adjoint_comp_self",
+      "kind": "theorem",
+      "file": "HyperplaneFrame.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "hyperplaneSynthesis_norm"
+      ],
+      "reuses": [
+        "ContinuousLinearMap.norm_map_iff_adjoint_comp_self"
+      ],
+      "conditions": "Unit p,k; k ≠ −p.",
+      "result": "Analysis composed with synthesis equals the identity on E(r)."
+    },
+    {
+      "name": "hyperplaneSynthesis_comp_adjoint",
+      "kind": "theorem",
+      "file": "HyperplaneFrame.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "hyperplaneSynthesis_range",
+        "hyperplaneSynthesis_inner"
+      ],
+      "reuses": [
+        "Submodule.eq_starProjection_of_mem_of_inner_eq_zero",
+        "ContinuousLinearMap.adjoint_inner_left"
+      ],
+      "conditions": "Unit p,k; k ≠ −p.",
+      "result": "Synthesis composed with its adjoint is the actual orthogonal projection onto k-perpendicular."
+    },
+    {
+      "name": "contMDiff_hyperplaneSynthesis",
+      "kind": "theorem",
+      "file": "HyperplaneFrame.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "hyperplaneSynthesis",
+        "contMDiff_hyperplaneRotation_forward"
+      ],
+      "reuses": [
+        "ContMDiff.clm_comp"
+      ],
+      "conditions": "A fixed p and a Cˢ unit field k avoiding −p.",
+      "result": "The synthesis family is Cˢ."
+    },
+    {
+      "name": "contMDiff_hyperplaneAnalysis",
+      "kind": "theorem",
+      "file": "HyperplaneFrame.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "contMDiff_hyperplaneSynthesis"
+      ],
+      "reuses": [
+        "ContinuousLinearMap.adjoint"
+      ],
+      "conditions": "Same fixed p and field k.",
+      "result": "The adjoint of that synthesis family is Cˢ."
+    },
+    {
+      "name": "exists_smooth_hyperplane_coordinates",
+      "kind": "theorem",
+      "file": "HyperplaneFrame.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "exists_omitted_antipodes",
+        "hyperplaneSynthesis",
+        "contMDiff_hyperplaneSynthesis",
+        "contMDiff_hyperplaneAnalysis",
+        "hyperplaneSynthesis_norm",
+        "hyperplaneSynthesis_range",
+        "hyperplaneSynthesis_adjoint_comp_self",
+        "hyperplaneSynthesis_comp_adjoint"
+      ],
+      "reuses": [],
+      "conditions": "Compact smooth n-manifold; smooth unit field k in E(r+1); n < r.",
+      "result": "One B(x) has smooth synthesis and adjoint, norm preservation, prescribed range and both product identities. The proof uses OD1 directly."
+    },
+    {
+      "name": "TwoColumnCoordinates",
+      "kind": "structure",
+      "file": "TwoColumnCancellation.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [],
+      "reuses": [
+        "Submodule.starProjection",
+        "ContinuousLinearMap.adjoint"
+      ],
+      "conditions": "A specified pair k₁,k₂ : M → E(a) and coordinate dimension r.",
+      "result": "Packages one synthesis family, its smoothness and that of its adjoint, its norm/range and its two product identities. Constructing an inhabitant is a separate theorem."
+    },
+    {
+      "name": "exists_smooth_two_column_coordinates",
+      "kind": "theorem",
+      "file": "TwoColumnCancellation.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "TwoColumnCoordinates",
+        "exists_smooth_hyperplane_coordinates"
+      ],
+      "reuses": [
+        "ContMDiff.clm_apply",
+        "ContMDiff.clm_comp",
+        "ContinuousLinearMap.adjoint_comp",
+        "Submodule.starProjection_eq_self_iff"
+      ],
+      "conditions": "Compact smooth n-manifold; two smooth orthonormal fields in E(r+2); n < r.",
+      "result": "Constructs coordinates by eliminating k₁, expressing k₂ via the first adjoint, and eliminating the resulting unit field. Local helpers prove the composite range and projection.",
+      "private_helpers": [
+        "range_two_column_comp",
+        "synthesis_comp_adjoint_eq_projection"
+      ]
+    },
+    {
+      "name": "TwoColumnCoordinates.reconstruct",
+      "kind": "theorem",
+      "file": "TwoColumnCancellation.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "TwoColumnCoordinates"
+      ],
+      "reuses": [
+        "Submodule.starProjection_eq_self_iff",
+        "Submodule.mem_orthogonal_singleton_iff_inner_right"
+      ],
+      "conditions": "Given coordinates and a vector orthogonal to both specified columns.",
+      "result": "Applying synthesis after analysis returns that ambient vector."
+    },
+    {
+      "name": "exists_critical_two_column_coordinates",
+      "kind": "theorem",
+      "file": "TwoColumnCancellation.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "exists_smooth_two_column_coordinates"
+      ],
+      "reuses": [],
+      "conditions": "2 ≤ n; two actual smooth orthonormal columns in E(2n+1).",
+      "result": "The common perpendicular has smooth E(2n−1) coordinates."
+    },
+    {
+      "name": "TwoColumnCoordinates.tangentAnalysis",
+      "kind": "def",
+      "file": "TangentCancellation.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "TwoColumnCoordinates"
+      ],
+      "reuses": [
+        "ContinuousLinearMap.adjoint",
+        "ContinuousLinearMap.comp"
+      ],
+      "conditions": "A coordinate witness c and a fiberwise linear family F into the ambient space.",
+      "result": "Defines G(x) = B(x)† ∘ F(x) on the actual tangent fiber."
+    },
+    {
+      "name": "TangentCancellation",
+      "kind": "structure",
+      "file": "TangentCancellation.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "TwoColumnCoordinates.tangentAnalysis"
+      ],
+      "reuses": [],
+      "conditions": "A coordinate witness c and a given fiber family F.",
+      "result": "Records smooth total evaluation, reconstruction, injectivity and preservation of the entire Gram form for that G."
+    },
+    {
+      "name": "CancelsTangentMonomorphisms",
+      "kind": "def",
+      "file": "TangentCancellation.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "TangentCancellation"
+      ],
+      "reuses": [],
+      "conditions": "A coordinate witness c.",
+      "result": "Quantifies over all smooth tangent monomorphisms perpendicular to the two columns and requires TangentCancellation for each."
+    },
+    {
+      "name": "TwoColumnCoordinates.cancelsTangentMonomorphisms",
+      "kind": "theorem",
+      "file": "TangentCancellation.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "CancelsTangentMonomorphisms",
+        "TwoColumnCoordinates.reconstruct",
+        "TwoColumnCoordinates.tangentAnalysis"
+      ],
+      "reuses": [
+        "Bundle.contMDiff_proj",
+        "ContMDiff.clm_apply",
+        "LinearMap.norm_map_iff_inner_map_map"
+      ],
+      "conditions": "Given an inhabitant c of TwoColumnCoordinates.",
+      "result": "The same coordinates work for every eligible F."
+    },
+    {
+      "name": "exists_tangent_cancellation",
+      "kind": "theorem",
+      "file": "TangentCancellation.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "exists_smooth_two_column_coordinates",
+        "TwoColumnCoordinates.cancelsTangentMonomorphisms"
+      ],
+      "reuses": [],
+      "conditions": "n < r; compact smooth source; two smooth orthonormal fields in E(r+2).",
+      "result": "Chooses the coordinates before the tangent monomorphism that they cancel."
+    },
+    {
+      "name": "exists_critical_tangent_cancellation",
+      "kind": "theorem",
+      "file": "TangentCancellation.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "exists_critical_two_column_coordinates",
+        "TwoColumnCoordinates.cancelsTangentMonomorphisms"
+      ],
+      "reuses": [],
+      "conditions": "2 ≤ n; compact smooth source; two smooth orthonormal fields in E(2n+1).",
+      "result": "Produces the same universal cancellation property at rank 2n−1."
+    },
+    {
+      "name": "exists_formal_monomorphism_of_two_normal_fields",
+      "kind": "theorem",
+      "file": "NormalImmersionCancellation.lean",
+      "stage": "OD4",
+      "status": "published_verified",
+      "depends_on": [
+        "exists_critical_tangent_cancellation",
+        "TwoColumnCoordinates.tangentAnalysis",
+        "TangentCancellation"
+      ],
+      "reuses": [
+        "GlobalEmbedding.Paper.normalSpace",
+        "GlobalEmbedding.Paper.inducedMetric",
+        "contMDiff_snd_tangentBundle_modelSpace",
+        "ContMDiff.contMDiff_tangentMap",
+        "Submodule.mem_orthogonal'"
+      ],
+      "conditions": "2 ≤ n; a smooth immersion b into E(2n+1) and two smooth orthonormal fields in its actual normal spaces.",
+      "result": "A smooth injective tangent family G into E(2n−1); synthesis recovers db and the Gram of G equals the induced metric of b."
+    },
+    {
+      "name": "Checks.emptyBaseOmission",
+      "kind": "theorem",
+      "file": "Checks/Boundary.lean",
+      "stage": "OD2/check",
+      "status": "published_verified",
+      "depends_on": [
+        "exists_omitted_antipodes_with_gap"
+      ],
+      "reuses": [
+        "ChartedSpace.empty"
+      ],
+      "conditions": "M = Empty, n = 0, r = 1.",
+      "result": "Instantiates the omitted-pole and positive-gap statement on the empty base."
+    },
+    {
+      "name": "Checks.zeroDimensionalOmission",
+      "kind": "theorem",
+      "file": "Checks/Boundary.lean",
+      "stage": "OD2/check",
+      "status": "published_verified",
+      "depends_on": [
+        "exists_omitted_antipodes_with_gap"
+      ],
+      "reuses": [],
+      "conditions": "Compact smooth zero-dimensional base and a smooth unit field into E(2).",
+      "result": "Instantiates OD2 without assuming the base is inhabited or connected."
+    },
+    {
+      "name": "Checks.unitLineEndpoint",
+      "kind": "theorem",
+      "file": "Checks/Boundary.lean",
+      "stage": "OD1/check",
+      "status": "published_verified",
+      "depends_on": [],
+      "reuses": [
+        "finrank_eq_one_iff_of_nonzero'"
+      ],
+      "conditions": "Two unit vectors p,v in E(1).",
+      "result": "Every unit p is v or −v, witnessing the obstruction at n = r = 0."
+    },
+    {
+      "name": "Checks.rotationRoundTrip",
+      "kind": "theorem",
+      "file": "Checks/Boundary.lean",
+      "stage": "OD3/check",
+      "status": "published_verified",
+      "depends_on": [
+        "hyperplaneRotation",
+        "hyperplaneRotation_apply",
+        "hyperplaneRotation_symm_apply"
+      ],
+      "reuses": [],
+      "conditions": "Non-antipodal unit p,k and v in p-perpendicular.",
+      "result": "The ambient rotation and its adjoint return v."
+    },
+    {
+      "name": "Checks.existsSmoothSectionCoordinates",
+      "kind": "theorem",
+      "file": "Checks/Boundary.lean",
+      "stage": "OD4/check",
+      "status": "published_verified",
+      "depends_on": [
+        "exists_smooth_hyperplane_coordinates"
+      ],
+      "reuses": [
+        "ContMDiff.clm_apply",
+        "Submodule.starProjection_eq_self_iff"
+      ],
+      "conditions": "Compact smooth source, n < r, a smooth unit field k and a specified smooth u with u(x) perpendicular to k(x).",
+      "result": "Produces smooth B and coordinates for this u, with B(x)c(x) = u(x) and range B(x) = k(x)-perpendicular."
+    },
+    {
+      "name": "sectionOfTangentEvaluation",
+      "kind": "def",
+      "file": "TangentHomSection.lean",
+      "stage": "HB1",
+      "status": "verified_unpublished",
+      "depends_on": [],
+      "reuses": [
+        "CriticalEmbedding.Phase1.contMDiffAt_bundleHom_of_frame_evaluations",
+        "CriticalEmbedding.Phase1.contMDiffAt_inverse_frame_vector",
+        "Bundle.contMDiffAt_section"
+      ],
+      "conditions": "Finite-dimensional real source model, smooth source manifold; A is fiberwise linear with smooth total-tangent evaluation. The real normed target can be infinite-dimensional.",
+      "result": "Bundles the actual A as a smooth Hom section.",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "name": "sectionOfTangentEvaluation_apply",
+      "kind": "theorem",
+      "file": "TangentHomSection.lean",
+      "stage": "HB1",
+      "status": "verified_unpublished",
+      "depends_on": [
+        "sectionOfTangentEvaluation"
+      ],
+      "reuses": [],
+      "conditions": "Same A and proof of smooth evaluation; arbitrary base point x.",
+      "result": "The fiber of the bundled section is definitionally A x.",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "name": "fullInjectiveJetRelation",
+      "kind": "def",
+      "file": "FullImmersionRelation.lean",
+      "stage": "HB2a",
+      "status": "verified_unpublished",
+      "depends_on": [],
+      "reuses": [
+        "RelMfld"
+      ],
+      "conditions": "A real source manifold model and a real normed target.",
+      "result": "The relation consists exactly of jets with injective whole linear part.",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "name": "fullInjectiveJetRelation_open",
+      "kind": "theorem",
+      "file": "FullImmersionRelation.lean",
+      "stage": "HB2a",
+      "status": "verified_unpublished",
+      "depends_on": [
+        "fullInjectiveJetRelation"
+      ],
+      "reuses": [
+        "ContinuousLinearMap.isOpen_injective",
+        "ChartedSpace.isOpen_iff",
+        "oneJetBundle_chartAt_apply",
+        "ContinuousLinearMap.inCoordinates_eq"
+      ],
+      "conditions": "Finite-dimensional source model; smooth manifold.",
+      "result": "Openness in jet coordinates, using the private coordinate criterion injective_jet_in_chart.",
+      "private_helpers": [
+        "injective_jet_in_chart"
+      ],
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "name": "fullInjectiveJetRelation_ample",
+      "kind": "theorem",
+      "file": "FullImmersionRelation.lean",
+      "stage": "HB2b",
+      "status": "verified_unpublished",
+      "depends_on": [
+        "fullInjectiveJetRelation"
+      ],
+      "reuses": [
+        "RelMfld.ample_iff",
+        "DualPair.injective_update_iff",
+        "GlobalEmbedding.Paper.framedPartial_kernelImage_codim",
+        "AmpleSet.of_one_lt_codim"
+      ],
+      "conditions": "Finite-dimensional source and target models with dim(source) < dim(target).",
+      "result": "Each principal slice is the complement of a linear subspace of codimension at least two.",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "name": "formalImmersionOfTangentEvaluation",
+      "kind": "def",
+      "file": "ImmersionAdapter.lean",
+      "stage": "HB3a",
+      "status": "verified_unpublished",
+      "depends_on": [
+        "fullInjectiveJetRelation",
+        "sectionOfTangentEvaluation"
+      ],
+      "reuses": [
+        "GlobalEmbedding.Paper.smoothHom_zeroJet",
+        "NormedSpace.fromTangentSpace"
+      ],
+      "conditions": "A smooth-evaluation tangent family A, injective on every fiber.",
+      "result": "A formal solution over the constant zero target map.",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "name": "formalImmersionOfTangentEvaluation_base",
+      "kind": "theorem",
+      "file": "ImmersionAdapter.lean",
+      "stage": "HB3a",
+      "status": "verified_unpublished",
+      "depends_on": [
+        "formalImmersionOfTangentEvaluation"
+      ],
+      "reuses": [],
+      "conditions": "For each x of the given formal solution.",
+      "result": "The base map evaluates to zero.",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "name": "formalImmersionOfTangentEvaluation_derivative",
+      "kind": "theorem",
+      "file": "ImmersionAdapter.lean",
+      "stage": "HB3a",
+      "status": "verified_unpublished",
+      "depends_on": [
+        "formalImmersionOfTangentEvaluation"
+      ],
+      "reuses": [
+        "NormedSpace.fromTangentSpace"
+      ],
+      "conditions": "For each actual tangent vector v at x.",
+      "result": "After the target tangent identification, the formal derivative is exactly A x v.",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "name": "exists_immersion_of_tangent_monomorphism",
+      "kind": "theorem",
+      "file": "ImmersionAdapter.lean",
+      "stage": "HB3b",
+      "status": "verified_unpublished",
+      "depends_on": [
+        "formalImmersionOfTangentEvaluation",
+        "fullInjectiveJetRelation_open",
+        "fullInjectiveJetRelation_ample"
+      ],
+      "reuses": [
+        "GlobalEmbedding.Paper.openAmpleMap_exists_smooth_solution"
+      ],
+      "conditions": "Smooth Hausdorff sigma-compact source with boundaryless finite-dimensional model; finite-dimensional target of larger dimension; supplied smooth tangent monomorphism.",
+      "result": "Produces a smooth map u with injective mfderiv. The resulting derivative need not agree with A or its Gram.",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "name": "exists_horizontal_immersion_of_two_normal_fields",
+      "kind": "theorem",
+      "file": "NormalImmersionAdapter.lean",
+      "stage": "HB4",
+      "status": "verified_unpublished",
+      "depends_on": [
+        "exists_formal_monomorphism_of_two_normal_fields",
+        "exists_immersion_of_tangent_monomorphism"
+      ],
+      "reuses": [
+        "GlobalEmbedding.Paper.normalSpace"
+      ],
+      "conditions": "Compact Hausdorff smooth n-manifold, 2 ≤ n; given b into E(2n+1) and two actual orthonormal smooth normal fields.",
+      "result": "Produces a smooth immersion into E(2n−1).",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "name": "exists_short_horizontal_immersion_of_two_normal_fields",
+      "kind": "theorem",
+      "file": "NormalImmersionAdapter.lean",
+      "stage": "HB4",
+      "status": "verified_unpublished",
+      "depends_on": [
+        "exists_horizontal_immersion_of_two_normal_fields"
+      ],
+      "reuses": [
+        "CriticalEmbedding.Reference.exists_scaled_short_immersion"
+      ],
+      "conditions": "The same source, b and normal fields plus an independently supplied smooth positive g.",
+      "result": "Produces a positive scaling of a smooth immersion leaving at least g/2 as diagonal deficit.",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    },
+    {
+      "name": "exists_strictly_short_critical_embedding_of_tangent_monomorphism",
+      "kind": "theorem",
+      "file": "CriticalSeedAdapter.lean",
+      "stage": "HB5",
+      "status": "verified_unpublished",
+      "depends_on": [
+        "exists_immersion_of_tangent_monomorphism"
+      ],
+      "reuses": [
+        "CriticalEmbedding.Reference.exists_strictly_short_critical_embedding_of_horizontalStart",
+        "CriticalEmbedding.Reference.criticalHeightReadout",
+        "CriticalEmbedding.Reference.Draft.heightMargins"
+      ],
+      "conditions": "Compact Hausdorff smooth n-manifold; 7 ≤ n; supplied smooth tangent monomorphism into E(2n−1) and independently prescribed positive g.",
+      "result": "Produces a smooth closed embedding into E(criticalDim n), giving at least g/4 as deficit and common height margins on F and its height readout.",
+      "lake_receipt": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/manifest.json"
+    }
+  ],
+  "adapter_verification": {
+    "source_files": 6,
+    "queried_declarations": 12,
+    "strict_lean_result": "exit 0 on the matching source hash for each file",
+    "final_manifest": "Logs/1796490922955879087-manifest.json",
+    "axiom_log": "Logs/1796490922955879087-CriticalEmbedding_NewBatch02_Checks_ImmersionAdapterAxioms.log",
+    "axiom_log_sha256": "2f1051f8dfaa55b7678aeefbba7e5a863a90fac9f021d7313d65cd9b9c8cb04e",
+    "axioms_per_queried_declaration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "explicit_lake_target": "pending a separate coordinator-confirmed receipt",
+    "publication_commit": null
+  }
+}

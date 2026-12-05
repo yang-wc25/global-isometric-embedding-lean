@@ -1,0 +1,12 @@
+COMMAND ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-o", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/ReferenceSeed.olean", "-i", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/ReferenceSeed.ilean", "CriticalEmbedding/Reference/ReferenceSeed.lean"]
+CWD /workspace/scratch/aa5e29f1112f/repo
+CriticalEmbedding/Reference/ReferenceSeed.lean:115:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+
+EXIT 0

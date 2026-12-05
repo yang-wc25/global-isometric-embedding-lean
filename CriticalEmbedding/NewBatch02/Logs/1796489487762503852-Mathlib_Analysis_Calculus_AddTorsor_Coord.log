@@ -1,0 +1,4 @@
+COMMAND ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-o", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/AddTorsor/Coord.olean", "-i", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Analysis/Calculus/AddTorsor/Coord.ilean", "Mathlib/Analysis/Calculus/AddTorsor/Coord.lean"]
+CWD /workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib
+
+EXIT 0

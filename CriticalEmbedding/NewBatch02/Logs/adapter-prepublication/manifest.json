@@ -1,0 +1,242 @@
+{
+  "group": "adapters",
+  "timeout_seconds": 1200.0,
+  "sources": [
+    {
+      "path": "CriticalEmbedding/NewBatch02/TangentHomSection.lean",
+      "sha256": "f1f1c2bc42784e1e86eb187e31e8094d719b672d93de8dfef195f7208d035184",
+      "git_blob": "25809bbbceff605ea4875bdc4be43e4d390ef70b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/FullImmersionRelation.lean",
+      "sha256": "af9a79160bdd7f980f30aeb4b9b0f7bcd00d8ce7109cb4fccc33481a8a8ae484",
+      "git_blob": "846c6405e575e6429ad5b84d80899d5ee77b52fb"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/ImmersionAdapter.lean",
+      "sha256": "4c2773cf1bef51f2407187f59480a7936cc7d030f8da9a1a08f51cec748170ad",
+      "git_blob": "0c441d726403a93f74c3376bd774727088063148"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean",
+      "sha256": "a7617ee9cec23fd51df2e21b147eff57ab169ff44014c33b98fa9bcdb58be31d",
+      "git_blob": "35ce305e612138d8e09218f89b9e3733990ba485"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean",
+      "sha256": "f5436d3de05580b355333257a8c2415fe637534766b8446c92f8dc708a6003f0",
+      "git_blob": "2ee35dfd252e7b4e493875295e3a54ce7016cf25"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch02/Checks/ImmersionAdapterAxioms.lean",
+      "sha256": "4e65e65f5915ecd13d3f69d3904a9c7c60e643cb463519ea84d9d545fc6951cc",
+      "git_blob": "4fec54b88a1f13c02e9be628c1ab270cebe8ee9b"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "lake",
+        "build",
+        "CriticalEmbedding.NewBatch02.Checks.ImmersionAdapterAxioms"
+      ],
+      "exit": 0,
+      "seconds": 346.64075705800497,
+      "log": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/00.log",
+      "sha256": "7380e25df1c3c2dc91124496c9e7b0b9605e5df7f8f401d419045fa1beef44be"
+    },
+    {
+      "command": [
+        "lake",
+        "build"
+      ],
+      "exit": 0,
+      "seconds": 2.953465151003911,
+      "log": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/01.log",
+      "sha256": "4daca9a78ddb5d2bac51524d079f300de87965587ca27dd7910bd863ccfe5079"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch02/TangentHomSection.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.4294756170056644,
+      "log": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/02.log",
+      "sha256": "b463699d289143c23f03a5ea5f8d81ee36253123f9fc6749de9bc41fd6bdadb5"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch02/FullImmersionRelation.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.292940679995809,
+      "log": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/03.log",
+      "sha256": "3119fa2803cc9bacbad055c5f1f6edd1dfd8ada776aee661511c0ab6bd976bf4"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch02/ImmersionAdapter.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.8357118389976677,
+      "log": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/04.log",
+      "sha256": "19eef8c6b6507adde0094cad06f0886721f8b58a891b2c46fe3017b4e89536dc"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.347025914001279,
+      "log": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/05.log",
+      "sha256": "fe9a2093523b47c52fe72a6ff09eac0bb7e2c311809c50d7e6cb73dcb8cda65b"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean"
+      ],
+      "exit": 0,
+      "seconds": 4.3409492729988415,
+      "log": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/06.log",
+      "sha256": "d1802a6ae7a31a46a2279dd1ce1cfdc6b2bf01adabd55a58d56a47cb6276c0eb"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/NewBatch02/Checks/ImmersionAdapterAxioms.lean"
+      ],
+      "exit": 0,
+      "seconds": 3.541432062003878,
+      "log": "CriticalEmbedding/NewBatch02/Logs/adapter-prepublication/07.log",
+      "sha256": "5d28f14aa65af36b3385762c530ec1b7c2c39c819b5ae1e6d6f3b8e8a8245bd5"
+    }
+  ],
+  "axioms": [
+    {
+      "declaration": "CriticalEmbedding.NewBatch02.sectionOfTangentEvaluation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch02.sectionOfTangentEvaluation_apply",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch02.fullInjectiveJetRelation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch02.fullInjectiveJetRelation_open",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch02.fullInjectiveJetRelation_ample",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch02.formalImmersionOfTangentEvaluation",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch02.formalImmersionOfTangentEvaluation_base",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch02.formalImmersionOfTangentEvaluation_derivative",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch02.exists_immersion_of_tangent_monomorphism",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch02.exists_horizontal_immersion_of_two_normal_fields",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch02.exists_short_horizontal_immersion_of_two_normal_fields",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "declaration": "CriticalEmbedding.NewBatch02.exists_strictly_short_critical_embedding_of_tangent_monomorphism",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "source_hashes_unchanged": true
+}

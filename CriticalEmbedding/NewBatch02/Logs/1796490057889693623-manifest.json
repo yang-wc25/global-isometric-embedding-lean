@@ -1,0 +1,400 @@
+[
+  {
+    "module": "CriticalEmbedding.NewBatch02.NormalImmersionAdapter",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean",
+    "sha256": "a7617ee9cec23fd51df2e21b147eff57ab169ff44014c33b98fa9bcdb58be31d",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/NormalImmersionAdapter.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/NormalImmersionAdapter.ilean",
+      "CriticalEmbedding/NewBatch02/NormalImmersionAdapter.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 3.7327885369959404,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-CriticalEmbedding_NewBatch02_NormalImmersionAdapter.log"
+  },
+  {
+    "module": "CriticalEmbedding.Reference.GraphSeed",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Reference/GraphSeed.lean",
+    "sha256": "2e29ef11863c778179992da7b8783f84b0c950df8819a825d90d53af15ca7f64",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/GraphSeed.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/GraphSeed.ilean",
+      "CriticalEmbedding/Reference/GraphSeed.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 6.452289474997087,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-CriticalEmbedding_Reference_GraphSeed.log"
+  },
+  {
+    "module": "CriticalEmbedding.Reference.GraphEstimates",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Reference/GraphEstimates.lean",
+    "sha256": "96b18d37a8427f15dafab80e39a777abbb1bbeefcaf39277334b490b3888cf52",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/GraphEstimates.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/GraphEstimates.ilean",
+      "CriticalEmbedding/Reference/GraphEstimates.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 3.981408850995649,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-CriticalEmbedding_Reference_GraphEstimates.log"
+  },
+  {
+    "module": "CriticalEmbedding.Reference.Checks.Inventory",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Reference/Checks/Inventory.lean",
+    "sha256": "73a0b291e00fb57b44992878d3b9aa4a173bd1a1a55e9db25bf8380b64dfc212",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/Checks/Inventory.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/Checks/Inventory.ilean",
+      "CriticalEmbedding/Reference/Checks/Inventory.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 2.8292179709969787,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-CriticalEmbedding_Reference_Checks_Inventory.log"
+  },
+  {
+    "module": "Mathlib.Topology.MetricSpace.TransferInstance",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Topology/MetricSpace/TransferInstance.lean",
+    "sha256": "bb8fb15157f4b06bc9ed5c2cafb01c35049e4d797ef57bf3705b2e3d00e5bf5e",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Topology/MetricSpace/TransferInstance.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Topology/MetricSpace/TransferInstance.ilean",
+      "Mathlib/Topology/MetricSpace/TransferInstance.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib",
+    "exit": 0,
+    "seconds": 1.0166562989979866,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-Mathlib_Topology_MetricSpace_TransferInstance.log"
+  },
+  {
+    "module": "Mathlib.Analysis.Normed.Module.TransferInstance",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/TransferInstance.lean",
+    "sha256": "b238a40232c81a0b693dae1d4e0949e61af7586a637f01a2e6a8036ea8b09258",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/TransferInstance.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/TransferInstance.ilean",
+      "Mathlib/Analysis/Normed/Module/TransferInstance.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib",
+    "exit": 0,
+    "seconds": 1.725038199001574,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-Mathlib_Analysis_Normed_Module_TransferInstance.log"
+  },
+  {
+    "module": "Mathlib.Analysis.Normed.Module.Shrink",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/Shrink.lean",
+    "sha256": "c82c58e30b038a9f841de119e1ca5f0f114a40c7e5109cffbd31e0291832cd61",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Shrink.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/Shrink.ilean",
+      "Mathlib/Analysis/Normed/Module/Shrink.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib",
+    "exit": 0,
+    "seconds": 1.623721956006193,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-Mathlib_Analysis_Normed_Module_Shrink.log"
+  },
+  {
+    "module": "Mathlib.Analysis.Normed.Module.ContinuousInverse",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/ContinuousInverse.lean",
+    "sha256": "92ab53cafb4205233b3f45174c15c5866a02e01c2a0a19dc1b8a3db437b6d326",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/ContinuousInverse.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Analysis/Normed/Module/ContinuousInverse.ilean",
+      "Mathlib/Analysis/Normed/Module/ContinuousInverse.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib",
+    "exit": 0,
+    "seconds": 2.973543038999196,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-Mathlib_Analysis_Normed_Module_ContinuousInverse.log"
+  },
+  {
+    "module": "Mathlib.Geometry.Manifold.ImmersionDiff",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/ImmersionDiff.lean",
+    "sha256": "940377c71fe9f077fc048f42ca48c90bb867842f6bb072e61f97dd9927931dca",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/ImmersionDiff.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/ImmersionDiff.ilean",
+      "Mathlib/Geometry/Manifold/ImmersionDiff.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib",
+    "exit": 0,
+    "seconds": 2.893531999994593,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-Mathlib_Geometry_Manifold_ImmersionDiff.log"
+  },
+  {
+    "module": "Mathlib.Geometry.Manifold.LocalSourceTargetProperty",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/LocalSourceTargetProperty.lean",
+    "sha256": "a2a134370ac0f2d34405e4f07c0c53c6e335595d9eed21073688a3a5fe333b81",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/LocalSourceTargetProperty.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/LocalSourceTargetProperty.ilean",
+      "Mathlib/Geometry/Manifold/LocalSourceTargetProperty.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib",
+    "exit": 0,
+    "seconds": 2.7385499009978957,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-Mathlib_Geometry_Manifold_LocalSourceTargetProperty.log"
+  },
+  {
+    "module": "Mathlib.Geometry.Manifold.Immersion",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/Immersion.lean",
+    "sha256": "2f47696f76c61bc9407869773df41ad59592ddd34afe1113c7adbfad776468e8",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Immersion.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Immersion.ilean",
+      "Mathlib/Geometry/Manifold/Immersion.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib",
+    "exit": 0,
+    "seconds": 11.150021405999723,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-Mathlib_Geometry_Manifold_Immersion.log"
+  },
+  {
+    "module": "Mathlib.Geometry.Manifold.SmoothEmbedding",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/SmoothEmbedding.lean",
+    "sha256": "dabd2baebcd7259db1915c8cd332f51ab58157983541ae3fbcd184886317a3fb",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/SmoothEmbedding.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/SmoothEmbedding.ilean",
+      "Mathlib/Geometry/Manifold/SmoothEmbedding.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib",
+    "exit": 0,
+    "seconds": 2.0266918950001127,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-Mathlib_Geometry_Manifold_SmoothEmbedding.log"
+  },
+  {
+    "module": "Mathlib.Geometry.Manifold.Instances.Icc",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/Instances/Icc.lean",
+    "sha256": "97ddb7fbc1340f048b42a96c3b291cfefc42385b3a4fe8f9b8c146f77f1201ed",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Icc.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Instances/Icc.ilean",
+      "Mathlib/Geometry/Manifold/Instances/Icc.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib",
+    "exit": 0,
+    "seconds": 4.135199806005403,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-Mathlib_Geometry_Manifold_Instances_Icc.log"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Constructions.UnitInterval",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Constructions/UnitInterval.lean",
+    "sha256": "7ef63b4acded1966f7ddc2085bde5c5e2452b4018ed734d28e9cccae8dac1a45",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Constructions/UnitInterval.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Constructions/UnitInterval.ilean",
+      "Mathlib/MeasureTheory/Constructions/UnitInterval.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib",
+    "exit": 0,
+    "seconds": 2.1226380610023625,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-Mathlib_MeasureTheory_Constructions_UnitInterval.log"
+  },
+  {
+    "module": "Mathlib.Geometry.Manifold.Riemannian.PathELength",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/Riemannian/PathELength.lean",
+    "sha256": "97f2287101a38434860ba64d7fb8740eec337bf42c2fe16a9aae42f9a8864448",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Riemannian/PathELength.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Riemannian/PathELength.ilean",
+      "Mathlib/Geometry/Manifold/Riemannian/PathELength.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib",
+    "exit": 0,
+    "seconds": 4.836508972999582,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-Mathlib_Geometry_Manifold_Riemannian_PathELength.log"
+  },
+  {
+    "module": "Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/MeasureTheory/Integral/IntervalIntegral/ContDiff.lean",
+    "sha256": "c4d706f471e52c99d3b1bd832efd0f8191d7368b71cd4dc07f93deea33289af6",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/ContDiff.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/MeasureTheory/Integral/IntervalIntegral/ContDiff.ilean",
+      "Mathlib/MeasureTheory/Integral/IntervalIntegral/ContDiff.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib",
+    "exit": 0,
+    "seconds": 2.688012462000188,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-Mathlib_MeasureTheory_Integral_IntervalIntegral_ContDiff.log"
+  },
+  {
+    "module": "Mathlib.Geometry.Manifold.Riemannian.Basic",
+    "source": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib/Mathlib/Geometry/Manifold/Riemannian/Basic.lean",
+    "sha256": "048eee5a1567ee7f0de962f65a4b7ab864074ba093d57aa8e2c60e4f0394b2f8",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Riemannian/Basic.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/Mathlib/Geometry/Manifold/Riemannian/Basic.ilean",
+      "Mathlib/Geometry/Manifold/Riemannian/Basic.lean"
+    ],
+    "cwd": "/workspace/scratch/f5a7ae6d542e/repo/.lake/packages/mathlib",
+    "exit": 0,
+    "seconds": 10.553413654000906,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-Mathlib_Geometry_Manifold_Riemannian_Basic.log"
+  },
+  {
+    "module": "CriticalEmbedding.Reference.HeightCharts",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Reference/HeightCharts.lean",
+    "sha256": "0fe7fd05b470f354f1d2a9226050f1283799f58bd3e8df64238fc740feb24e1a",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightCharts.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightCharts.ilean",
+      "CriticalEmbedding/Reference/HeightCharts.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 7.65363792500284,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-CriticalEmbedding_Reference_HeightCharts.log"
+  },
+  {
+    "module": "CriticalEmbedding.Reference.HeightStability",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Reference/HeightStability.lean",
+    "sha256": "e8fc1e8d57b6f557aa36ef022cec3d61e5df749fe871c7e5862c26f6c925347c",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightStability.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightStability.ilean",
+      "CriticalEmbedding/Reference/HeightStability.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 3.6378816420037765,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-CriticalEmbedding_Reference_HeightStability.log"
+  },
+  {
+    "module": "CriticalEmbedding.Reference.ReferenceSeed",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Reference/ReferenceSeed.lean",
+    "sha256": "97a9cbbdb2d6265823689b0fec5807c487559b9c7a7048cf529237f1666891b8",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/ReferenceSeed.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/ReferenceSeed.ilean",
+      "CriticalEmbedding/Reference/ReferenceSeed.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 11.359530020999955,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-CriticalEmbedding_Reference_ReferenceSeed.log"
+  },
+  {
+    "module": "CriticalEmbedding.Reference.CriticalSeed",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/Reference/CriticalSeed.lean",
+    "sha256": "1726be1c974f559adafd5722ed2fb9347adea345e4150097471a7250044eed07",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/CriticalSeed.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/CriticalSeed.ilean",
+      "CriticalEmbedding/Reference/CriticalSeed.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 4.27960715899826,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-CriticalEmbedding_Reference_CriticalSeed.log"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch02.CriticalSeedAdapter",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean",
+    "sha256": "1e34423dee874b62e5b13895a29b63e3f4d0cfd811d37c7e19bfb67cdbedb151",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/CriticalSeedAdapter.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/CriticalSeedAdapter.ilean",
+      "CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 1,
+    "seconds": 2.930414123002265,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490057889693623-CriticalEmbedding_NewBatch02_CriticalSeedAdapter.log"
+  }
+]

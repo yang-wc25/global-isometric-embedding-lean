@@ -46,3 +46,9 @@ Lean 4.35.0, commit `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`, compiled all six
 | Independently parsed compiler receipts | The current eight source hashes match successful entries in `Logs/1796487390027732918-manifest.json` and `Logs/1796487573614745515-manifest.json`. The complete per-declaration output is in `Logs/1796487573614745515-CriticalEmbedding_NewBatch02_Checks_Axioms.log`. |
 
 These checks end at the constructed lower-dimensional formal monomorphism of the specified higher-dimensional immersion with two supplied normal fields. The original construction must still supply the normal fields and the subsequent deformation to a holonomic differential.
+
+## First publication and verification after readback
+
+At commit `39fa74c5c73065ee001b42b4e853d0925110895f`, the readback supplied the complete bytes of all 64 text files and the compressed log. Independent comparison matched each of the 65 Git blobs and the local bytes, including the decoded binary archive. The original `validation.json` records the checks performed before publication.
+
+The separate manifest in `Logs/post-publication-39fa74c5/manifest.json` records two Lake builds and strict direct compilation of the eight published Lean files. All ten raw logs end in exit zero and all ten recomputed SHA-256 values match the manifest. Each of the eight checked sources matches its published Git blob, exact bytes and recorded SHA-256. Parsing `09.log` reproduced all 35 declaration names in their specified order and the corresponding per-declaration axiom lists. Their union remains `propext`, `Classical.choice`, and `Quot.sound`. These receipts cover the first publication only.

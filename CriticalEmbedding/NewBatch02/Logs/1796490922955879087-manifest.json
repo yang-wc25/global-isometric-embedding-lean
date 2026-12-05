@@ -1,0 +1,40 @@
+[
+  {
+    "module": "CriticalEmbedding.NewBatch02.CriticalSeedAdapter",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean",
+    "sha256": "f5436d3de05580b355333257a8c2415fe637534766b8446c92f8dc708a6003f0",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/CriticalSeedAdapter.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/CriticalSeedAdapter.ilean",
+      "CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 6.00784212200233,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490922955879087-CriticalEmbedding_NewBatch02_CriticalSeedAdapter.log"
+  },
+  {
+    "module": "CriticalEmbedding.NewBatch02.Checks.ImmersionAdapterAxioms",
+    "source": "/workspace/scratch/aa5e29f1112f/repo/CriticalEmbedding/NewBatch02/Checks/ImmersionAdapterAxioms.lean",
+    "sha256": "4e65e65f5915ecd13d3f69d3904a9c7c60e643cb463519ea84d9d545fc6951cc",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/Checks/ImmersionAdapterAxioms.olean",
+      "-i",
+      "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/Checks/ImmersionAdapterAxioms.ilean",
+      "CriticalEmbedding/NewBatch02/Checks/ImmersionAdapterAxioms.lean"
+    ],
+    "cwd": "/workspace/scratch/aa5e29f1112f/repo",
+    "exit": 0,
+    "seconds": 2.685439544999099,
+    "log": "CriticalEmbedding/NewBatch02/Logs/1796490922955879087-CriticalEmbedding_NewBatch02_Checks_ImmersionAdapterAxioms.log"
+  }
+]

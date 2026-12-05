@@ -72,6 +72,36 @@ parsed per-declaration axiom list, and `AUDIT.md` for the independent scope
 review and boundary cases. `Verification/verify.py` reproduces the explicit
 Lake target, the unchanged default target and strict source compilation.
 
-The upstream construction of the two actual global normal fields remains
-open. The later deformation of a formal monomorphism to a holonomic
-immersion, the original metric construction and Theorem 1 remain open.
+## From a tangent monomorphism to an immersion
+
+HB1–HB5 extend the first packet, published at
+`39fa74c5c73065ee001b42b4e853d0925110895f`. Given a smooth tangent
+monomorphism into a larger finite-dimensional target, HB3 produces an
+actual smooth immersion. HB4 and HB5 then apply the existing Reference
+constructions to an independently prescribed positive metric.
+
+| Stage | Input | Declaration and conclusion |
+| --- | --- | --- |
+| HB1 | A fiberwise linear family `A` with smooth evaluation on the total tangent bundle of a real smooth manifold with finite-dimensional source model. The target may be any real normed space. | `sectionOfTangentEvaluation` bundles `A` as a smooth Hom section. `sectionOfTangentEvaluation_apply` identifies its value with the original `A x` by definitional equality. |
+| HB2 | The full jet relation for maps into a real normed space. Openness uses a finite-dimensional source model. Ampleness uses finite-dimensional models and strict positive codimension. | `fullInjectiveJetRelation` requires injectivity of the entire derivative. `fullInjectiveJetRelation_open` and `fullInjectiveJetRelation_ample` verify the hypotheses for the open-ample maps theorem. |
+| HB3 | A smooth-evaluation family `A` injective on every tangent fiber. The immersion theorem uses a smooth Hausdorff sigma-compact source with boundaryless model and a finite-dimensional target of larger dimension. | `formalImmersionOfTangentEvaluation` has constant zero base and formal derivative exactly `A` under the target tangent identification, as shown by its `_base` and `_derivative` lemmas. `exists_immersion_of_tangent_monomorphism` produces a smooth map with injective `mfderiv`. The equality to `A` pertains to the initial formal solution. |
+| HB4 | A compact Hausdorff smooth source, `2 ≤ n`, a smooth immersion `b : M → E (2*n+1)`, and two smooth orthonormal fields in its actual normal spaces. The shortness conclusion also takes `g : Reference.Draft.Metric n M`. | `exists_horizontal_immersion_of_two_normal_fields` gives an immersion into `E (2*n-1)`. `exists_short_horizontal_immersion_of_two_normal_fields` scales it by a positive constant and leaves at least `g/2` as the diagonal metric deficit. |
+| HB5 | A compact Hausdorff smooth source, `7 ≤ n`, an independently specified `g`, and a smooth-evaluation tangent monomorphism into `E (2*n-1)`. | `exists_strictly_short_critical_embedding_of_tangent_monomorphism` gives a smooth closed embedding into `E (criticalDim n)` with at least `g/4` diagonal deficit. The embedding and its height readout have the same two separation margins, measured with the metric supplied by `g`. |
+
+All five adapter proof modules and their joint axiom-check module passed
+direct Lean 4.35.0 compilation with `-j1 -DwarningAsError=true` at their
+recorded source hashes. The combined check returned exit 0. Each of its
+12 declarations has the axiom set `propext`, `Classical.choice`,
+`Quot.sound`. The actual adapter Lake target completed successfully with
+3092 jobs in 346.641 seconds; the unchanged default target completed with
+2608 jobs in 2.953 seconds. Six subsequent strict direct-source checks also
+exited zero. All eight commands and the exact final twelve-query list are
+recorded in `Logs/adapter-prepublication/manifest.json`, with unchanged source
+hashes. This is the prepublication receipt; publication/readback is recorded
+separately. The earlier Lake results above apply to OD1–OD4. [Declaration DAG and per-source receipts](declaration-dag.json) · [Final strict manifest](Logs/1796490922955879087-manifest.json) · [Combined axiom log](Logs/1796490922955879087-CriticalEmbedding_NewBatch02_Checks_ImmersionAdapterAxioms.log)
+
+The existence of the two global normal fields for every eligible source
+remains an upstream obligation. The HB5 embedding has a positive deficit.
+Closing that deficit for the prescribed metric and proving Theorem 1 still
+require the later geometric and analytic constructions and an absolute
+dimension threshold.

@@ -1,0 +1,75 @@
+COMMAND ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-o", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/CriticalSeedAdapter.olean", "-i", "/workspace/scratch/aa5e29f1112f/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch02/CriticalSeedAdapter.ilean", "CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean"]
+CWD /workspace/scratch/aa5e29f1112f/repo
+CriticalEmbedding/NewBatch02/CriticalSeedAdapter.lean:33:2: error: Tactic `apply` failed: could not unify the conclusion of `Reference.exists_strictly_short_critical_embedding_of_horizontalStart
+  hn g`
+  ∃ F,
+    ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F ∧
+      IsClosedEmbedding F ∧
+        (∀ (x : M), Function.Injective ⇑(mfderiv% F x)) ∧
+          (∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x),
+              1 / 4 * ((g.inner x) v) v ≤ ((g.inner x) v) v - ((GlobalEmbedding.Paper.inducedMetric F x) v) v) ∧
+            ∃ cb db,
+              Reference.Draft.heightMargins (⇑(Reference.criticalHeightReadout n hn) ∘ F)
+                  (fun x y =>
+                    (@riemannianEDist (E n) (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ)
+                        (E n) PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, E n) M inst✝⁴ inst✝¹
+                        (fun x => SeminormedAddGroup.toESeminormedAddMonoid.toENorm) x y).toReal)
+                  cb db ∧
+                Reference.Draft.heightMargins F (fun x y => (riemannianEDist 𝓘(ℝ, E n) x y).toReal) cb db
+with the goal
+  ∃ F,
+    ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F ∧
+      IsClosedEmbedding F ∧
+        (∀ (x : M), Function.Injective ⇑(mfderiv% F x)) ∧
+          (∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x),
+              1 / 4 * ((g.inner x) v) v ≤ ((g.inner x) v) v - ((GlobalEmbedding.Paper.inducedMetric F x) v) v) ∧
+            ∃ cb db,
+              Reference.Draft.heightMargins (⇑(Reference.criticalHeightReadout n hn) ∘ F)
+                  (fun x y =>
+                    (@riemannianEDist (E n) (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ)
+                        (E n) PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, E n) M inst✝⁴ inst✝¹
+                        (fun x => NNNorm.toENorm) x y).toReal)
+                  cb db ∧
+                Reference.Draft.heightMargins F (fun x y => (riemannianEDist 𝓘(ℝ, E n) x y).toReal) cb db
+
+Note: The full type of `Reference.exists_strictly_short_critical_embedding_of_horizontalStart hn g` is
+  Reference.Draft.horizontalStart n M →
+    ∃ F,
+      ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F ∧
+        IsClosedEmbedding F ∧
+          (∀ (x : M), Function.Injective ⇑(mfderiv% F x)) ∧
+            (∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x),
+                1 / 4 * ((g.inner x) v) v ≤ ((g.inner x) v) v - ((GlobalEmbedding.Paper.inducedMetric F x) v) v) ∧
+              ∃ cb db,
+                Reference.Draft.heightMargins (⇑(Reference.criticalHeightReadout n hn) ∘ F)
+                    (fun x y => (riemannianEDist 𝓘(ℝ, E n) x y).toReal) cb db ∧
+                  Reference.Draft.heightMargins F (fun x y => (riemannianEDist 𝓘(ℝ, E n) x y).toReal) cb db
+
+n : ℕ
+hn : 7 ≤ n
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : T2Space M
+inst✝² : CompactSpace M
+inst✝¹ : ChartedSpace (E n) M
+inst✝ : IsManifold 𝓘(ℝ, E n) ∞ M
+g : Reference.Draft.Metric n M
+A : (x : M) → TangentSpace 𝓘(ℝ, E n) x →L[ℝ] E (2 * n - 1)
+hA : ContMDiff 𝓘(ℝ, E n).tangent 𝓘(ℝ, E (2 * n - 1)) ∞ fun z => (A z.proj) z.snd
+hinj : ∀ (x : M), Function.Injective ⇑(A x)
+⊢ ∃ F,
+    ContMDiff 𝓘(ℝ, E n) 𝓘(ℝ, E (criticalDim n)) ∞ F ∧
+      IsClosedEmbedding F ∧
+        (∀ (x : M), Function.Injective ⇑(mfderiv% F x)) ∧
+          (∀ (x : M) (v : TangentSpace 𝓘(ℝ, E n) x),
+              1 / 4 * ((g.inner x) v) v ≤ ((g.inner x) v) v - ((GlobalEmbedding.Paper.inducedMetric F x) v) v) ∧
+            ∃ cb db,
+              Reference.Draft.heightMargins (⇑(Reference.criticalHeightReadout n hn) ∘ F)
+                  (fun x y => (riemannianEDist 𝓘(ℝ, E n) x y).toReal) cb db ∧
+                Reference.Draft.heightMargins F (fun x y => (riemannianEDist 𝓘(ℝ, E n) x y).toReal) cb db
+'CriticalEmbedding.NewBatch02.exists_strictly_short_critical_embedding_of_tangent_monomorphism' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 1

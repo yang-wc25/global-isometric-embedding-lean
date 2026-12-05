@@ -1,0 +1,15 @@
+COMMAND ["lake", "env", "lean", "-j1", "-DwarningAsError=true", "CriticalEmbedding/NewBatch02/ImmersionAdapter.lean"]
+'CriticalEmbedding.NewBatch02.formalImmersionOfTangentEvaluation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch02.formalImmersionOfTangentEvaluation_base' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch02.formalImmersionOfTangentEvaluation_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch02.exists_immersion_of_tangent_monomorphism' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+EXIT 0
