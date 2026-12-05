@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-05T23:36:25.873836+00:00",
+  "parent_main": "b9bee3773debda321e6c110cda2e4ce3fa0f70e5",
+  "original_payload_sha256": "b4da4d05dd54a053c98b88f7ec98ef861a145f40cde12b7441c4576a5f947bba",
+  "original_entry_count": 51,
+  "original_manifest_sha256": "d4651776269fd18a103b37014702146bbd59cfd0d8f203ef106885a38dc969b5",
+  "independent_audit_sha256": "948fc4053e0bad92d07c8eababf4f0b26361318f60559dfbc0079da8c5413fab",
+  "original_payload_and_38_project_3_controls_unchanged": true,
+  "claim_count": 494,
+  "new_claim_ids": [
+    7447630298,
+    7447636146,
+    7447643336,
+    7447652770
+  ],
+  "post_audit_foreign_sync_count": 50,
+  "post_audit_metadata_status": "Root metadata, not represented as part of original51 independent prewrite audit.",
+  "local_payload_transfer": {
+    "initial_local_assertion": "Compared JavaScript UTF-16 string length with Python Unicode codepoint count; rejected before any Git call",
+    "utf16_units": 589838,
+    "unicode_codepoints": 589611,
+    "recovered": "Verified Unicode codepoint count over the same already decoded chunks; no chunk or file changed"
+  }
+}

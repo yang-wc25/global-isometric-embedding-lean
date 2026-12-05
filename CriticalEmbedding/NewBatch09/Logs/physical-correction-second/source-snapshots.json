@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalErrorReadout.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-correction-second/sources/PhysicalErrorReadout.lean.txt",
+      "sha256": "5e9c6c17cf2ccf330dd9be91d6a0ae511fba465edee93c00e74b24bee926b181"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalTargetBudget.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-correction-second/sources/PhysicalTargetBudget.lean.txt",
+      "sha256": "2dea08ffd1f240967798f2d96569da34c58adcb171afc24c27d0a8e6819e3943"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/RawPhysicalChange.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-correction-second/sources/RawPhysicalChange.lean.txt",
+      "sha256": "20981e74fcc4ae605211685f3de37a16bba07426b18900c75e746da1bffcbbb2"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PlacedPhysicalCorrection.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-correction-second/sources/PlacedPhysicalCorrection.lean.txt",
+      "sha256": "77a0a8f9a0f8c0ba71fca7ac04b92abc517d1ae5666c735e07c6dc9e4b8d8cbd"
+    },
+    {
+      "source": "CriticalEmbedding/NewBatch09/Normal/PhysicalCorrectionChecks.lean",
+      "snapshot": "CriticalEmbedding/NewBatch09/Logs/physical-correction-second/sources/PhysicalCorrectionChecks.lean.txt",
+      "sha256": "001e4aaad378a914a6ecdb4c500f8a4bd367786d789d3c94dbd44196d934129c"
+    }
+  ],
+  "runner_sha256": "67a8c65ebf988cfed4d4c83a37f3d8aa95c0fc809376449b84d63c1f28c345cb",
+  "project_input_count": 38,
+  "snapshotted_before_first_command": true
+}

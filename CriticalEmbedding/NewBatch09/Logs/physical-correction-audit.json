@@ -1,0 +1,224 @@
+{
+  "scope": "PC1\u20135",
+  "base_main": "16fbb0a8208ea708d248220bb4bcd5cd4e79fa25",
+  "success": {
+    "receipt_sha256": "7c1f05cc7f832fbe340dde2864f1c2f5c77bc26421608eee1a2aa5efbcf23fa8",
+    "runner_sha256": "67a8c65ebf988cfed4d4c83a37f3d8aa95c0fc809376449b84d63c1f28c345cb",
+    "snapshot_manifest_sha256": "7a2823ffc260eefcb70c5e5d0c904af2afca1346ebd2f382a255bf9476968448",
+    "processes": {
+      "lake": {
+        "sha256": "8955585509d830ff9ddedcff52abba0513626b49d380403fb9c01ba907a0479d",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 42.01
+      },
+      "strict-PhysicalErrorReadout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 15.39
+      },
+      "strict-PhysicalTargetBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 14.92
+      },
+      "strict-RawPhysicalChange": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 17.82
+      },
+      "strict-PlacedPhysicalCorrection": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 11.09
+      },
+      "strict-PhysicalCorrectionChecks": {
+        "sha256": "af5a1e33aeef43410ed211515d00d6b4cde55d2699980c4601e4a02299913d89",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 2.84
+      }
+    }
+  },
+  "passed": true,
+  "failed_attempts": {
+    "first": {
+      "receipt_sha256": "783e502d05daa12ff0228a7811644d0522d95888435da0b243992849725eedf6",
+      "runner_sha256": "67a8c65ebf988cfed4d4c83a37f3d8aa95c0fc809376449b84d63c1f28c345cb",
+      "snapshot_manifest_sha256": "cfa6ae468de0fddc4fa03856e0911e4f68aacb76b30321d05204526c054966b5",
+      "processes": {
+        "lake": {
+          "sha256": "3a9179fb71c7a032f91be4afccd6c49015d45c10d2f35a3fb5dbda707a030d2f",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 48.41
+        }
+      }
+    },
+    "second": {
+      "receipt_sha256": "2ad3113a4f266c108223acb1289a4ec323a0826fa0a4095e10c5026e189146cf",
+      "runner_sha256": "67a8c65ebf988cfed4d4c83a37f3d8aa95c0fc809376449b84d63c1f28c345cb",
+      "snapshot_manifest_sha256": "b912b8279af9ab3ea24212d28b21405fdee7f2b94524edecb2e72dd316704208",
+      "processes": {
+        "lake": {
+          "sha256": "f77a9a4e8f397ae422c4ef3b2bd89f314195462109655b5b9ceb796ea477a850",
+          "exit_code": 1,
+          "source_unchanged": true,
+          "seconds": 70.33
+        }
+      }
+    }
+  },
+  "source_sha256": {
+    "PhysicalErrorReadout": "5e9c6c17cf2ccf330dd9be91d6a0ae511fba465edee93c00e74b24bee926b181",
+    "PhysicalTargetBudget": "2dea08ffd1f240967798f2d96569da34c58adcb171afc24c27d0a8e6819e3943",
+    "RawPhysicalChange": "20981e74fcc4ae605211685f3de37a16bba07426b18900c75e746da1bffcbbb2",
+    "PlacedPhysicalCorrection": "21b5386819846c901961bf91c4abb37e177d50d3f8a1fbfc384cb2e26cc661c9",
+    "PhysicalCorrectionChecks": "001e4aaad378a914a6ecdb4c500f8a4bd367786d789d3c94dbd44196d934129c"
+  },
+  "exact_registered_headers": {
+    "chartTensorField_normalizedOriginalMetricChange": "aa5d6ed85d662d7fb0038585babf53f170e9d1556516c7dd286923ad9432cb9b",
+    "chartTensorField_eventuallyEq_zero_off_carrier": "bbe93fe3184bd9e4a39fb530557d9a4cb93e8d9afcbafa55f72960c4e9b42a8f",
+    "chartSourceTensor_change_weightedJetBound_target": "bb8ab2b99c45a0cc4b3968ac97145fb91e09bb0c3ed01de0327e71ae4d945e74",
+    "originalResidual_change_weightedJetBound_of_divided": "6faa7ad35ef6304d00e56d8656678d2265939defb02bf83904468e9b4a3349ab",
+    "chartSourceTensor_originalResidual_physical_budget": "3cb1ba0528dde34abe73fe1fe40d7b28e01dba75e1074b2c20dfba652a28539f"
+  },
+  "project_inputs_each_attempt": 38,
+  "control_sha256": {
+    "lakefile.lean": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82",
+    "lake-manifest.json": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "archived_processes": 8,
+  "pre_command_sources": 15,
+  "public_producers": 5,
+  "public_regressions": 0,
+  "anonymous_regressions": 2,
+  "lake_jobs": 3238,
+  "query_count": 10,
+  "reused": [
+    "ContinuousLinearEquiv.iteratedFDeriv_comp_left",
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorField_sub",
+    "CriticalEmbedding.NewBatch09.chartHistoryTensor_update_jets_off_tsupport",
+    "CriticalEmbedding.NewBatch09.chartSourceIndicator_originalMetricChange_weightedJetBound",
+    "CriticalEmbedding.NewBatch09.chartSourceTensor_contMDiff_of_support_buffer"
+  ],
+  "changed_source_lines": {
+    "first-to-second": {
+      "PhysicalErrorReadout": [
+        [
+          33,
+          33,
+          33,
+          38
+        ]
+      ],
+      "PhysicalTargetBudget": [
+        [
+          76,
+          76,
+          76,
+          76
+        ]
+      ]
+    },
+    "second-to-third": {
+      "PlacedPhysicalCorrection": [
+        [
+          116,
+          116,
+          116,
+          120
+        ],
+        [
+          121,
+          121,
+          125,
+          129
+        ],
+        [
+          139,
+          140,
+          147,
+          148
+        ]
+      ]
+    }
+  },
+  "prior_module_warnings": {
+    "first": [
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartSupport.lean: imports `Mathlib.Topology.OpenPartialHomeomorph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartSupport.lean: imports `Mathlib.Topology.Algebra.Support` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtension.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtension.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+    ],
+    "second": [
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartSupport.lean: imports `Mathlib.Topology.OpenPartialHomeomorph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartSupport.lean: imports `Mathlib.Topology.Algebra.Support` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtension.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtension.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+    ],
+    "third": [
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartSupport.lean: imports `Mathlib.Topology.OpenPartialHomeomorph.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartSupport.lean: imports `Mathlib.Topology.Algebra.Support` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtension.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Atlas` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file",
+      "warning: CriticalEmbedding/NewBatch09/Normal/PhysicalChartExtension.lean: imports `Mathlib.Geometry.Manifold.ContMDiff.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file"
+    ]
+  },
+  "exact_axiom_sets": {
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorField_sub": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ContinuousLinearEquiv.iteratedFDeriv_comp_left": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.chartHistoryTensor_update_jets_off_tsupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.chartSourceTensor_contMDiff_of_support_buffer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.chartSourceIndicator_originalMetricChange_weightedJetBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.chartTensorField_normalizedOriginalMetricChange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.chartTensorField_eventuallyEq_zero_off_carrier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.chartSourceTensor_change_weightedJetBound_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.originalResidual_change_weightedJetBound_of_divided": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch09.chartSourceTensor_originalResidual_physical_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

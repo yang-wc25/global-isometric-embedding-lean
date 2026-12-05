@@ -424,7 +424,7 @@ that exact history. The other four heads are token-identical. The first
 two failed attempts remain archived. Five complete types, ten native
 standard-only queries and two off-diagonal/support regressions passed.
 
-## PC1–5: registered actual physical tensor error and whole-target tables
+## PC1–5: verified actual physical tensor error and whole-target tables
 
 `PHYSICAL_CORRECTION_PLAN.md` (7447354075) fixes five complete heads while
 all five production paths are absent. PC1 gives two original-tensor
@@ -439,4 +439,26 @@ installation target; in every other observer the conclusion is the full
 zero germ and all zero jets outside K. A transition price is still needed
 for estimates inside another chart. The original g and the positive
 residual forcing +μ²T remain unchanged. PC5 audits all five public heads.
-Only the graph, phase-one and Issue registration are included here.
+The graph and Issue registration preceded all production. Third
+Lake3238/42.01s and five fresh strict processes passed; all five complete
+heads remain token-identical. The three attempts preserve fifteen source
+snapshots, three runners and eight actual processes with 38 project inputs
+and three controls at every boundary. The first two proof-only failures
+are retained. Ten native queries contain exactly the standard three
+axioms; two independent anonymous regressions cover real signs/scales and
+the two-slot chart factor. Independent and root validators passed.
+
+## SE1–4: registered regularity and symmetry of the same errors
+
+`SMOOTH_PHYSICAL_ERROR_PLAN.md` (7447636146) fixes three complete heads
+while four production paths are absent. SE1 reuses the actual height-Gram
+and original bundle section algebra for smooth Err and Raw. SE2 uses
+true-target W symmetry and the literal two-slot reconstruction for the
+same forcing and error symmetry. SE3 uses the existing supported canonical
+strain identity and symmetricGram_swap_slots to derive full W symmetry
+without cancelling mu. Its inherited SP assumptions are sufficient, not
+claimed mathematically necessary. SE4 consumes both regularity and symmetry
+as the original IsSmoothSymmetricTensor, and audits three public types,
+actual axiom closures and independent skew/zero-scale/zero-dimension cases.
+There are no new definitions or generic section-algebra wrappers. The
+sixteenth package carries this graph, phase-one and registration only.

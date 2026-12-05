@@ -657,7 +657,7 @@ public definitions/theorems and 286 successful consumer axiom-query
 occurrences, including 64 queries of reused declarations. These package
 counts do not assert a proof of Theorem 1.
 
-## Registered complete physical correction budget
+## Verified complete physical correction budget
 
 `PHYSICAL_CORRECTION_PLAN.md` (7447354075) fixes five complete theorem heads
 and five absent source paths. PC1 reads the actual global normalized
@@ -670,8 +670,40 @@ proves both real error-carrier closures remain inside the physical buffer,
 and retains every error jet as zero outside it in any observing chart.
 The same L is asserted only in the installation chart. The residual
 forcing has positive sign +μ²T because the residual is g minus Gram.
-Only this plan, phase-one record and registration enter the fifteenth
-package; PC production and runtime are excluded.
+The fifteenth package contained only the plan, phase-one and registration.
+The sixteenth package supplies all five verified sources and all three
+actual runtime attempts. The five complete heads stayed token-identical
+to the original plan. Two first-round proof failures and four second-round
+proof failures are retained with their exact source snapshots; only those
+proof terms were repaired. Third Lake built 3,238 jobs in 42.01 seconds,
+then five fresh strict processes passed in 15.39, 14.92, 17.82, 11.09 and
+2.84 seconds with no warnings. Each Lake log preserves four notices from
+previous PL modules. Fifteen sources and three runners were archived
+before commands; all eight actual processes preserved their 38 project
+inputs and three controls. Five complete native types, ten standard-only
+axiom queries and two independent scale/coordinate regressions passed.
+Independent and root validators verified all receipts and unchanged heads.
+See `PHYSICAL_CORRECTION_AUDIT.md` and
+`Verification/PHYSICAL_CORRECTION_BUILD_REPORT.md`.
+
+Across sixteen verified packages there are 103 Lean sources, 227 distinct
+public definitions/theorems and 296 successful consumer axiom-query
+occurrences, including 69 queries of reused declarations. These counts
+are local verified work, not a proof of Theorem 1.
+
+## Registered smooth and symmetric physical errors
+
+`SMOOTH_PHYSICAL_ERROR_PLAN.md` (7447636146) fixes three complete heads
+and four absent production paths. Existing actual height-Gram smoothness
+and bundle section algebra give smoothness of the same normalized and
+raw errors. True-target W symmetry gives the literal forcing and both
+physical errors symmetry. The already proved full canonical normal
+strain identity supplies that W symmetry under its existing conditions,
+including zero scale. An independent consumer will join the two actual
+outputs in the existing smooth symmetric tensor interface. No generic
+algebra wrapper or new tensor definition is added. The sixteenth package
+contains only this plan, phase-one and registration; SE production and
+runtime are excluded.
 
 Actual geometric image membership, common positive reserves and frame/shape
 tables remain upstream inputs. Simultaneous global localization and means, Q04 joint

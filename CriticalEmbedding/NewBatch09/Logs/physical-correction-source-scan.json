@@ -1,0 +1,195 @@
+{
+  "scope": "PC1\u20135",
+  "base_main": "16fbb0a8208ea708d248220bb4bcd5cd4e79fa25",
+  "success": {
+    "receipt_sha256": "7c1f05cc7f832fbe340dde2864f1c2f5c77bc26421608eee1a2aa5efbcf23fa8",
+    "runner_sha256": "67a8c65ebf988cfed4d4c83a37f3d8aa95c0fc809376449b84d63c1f28c345cb",
+    "snapshot_manifest_sha256": "7a2823ffc260eefcb70c5e5d0c904af2afca1346ebd2f382a255bf9476968448",
+    "processes": {
+      "lake": {
+        "sha256": "8955585509d830ff9ddedcff52abba0513626b49d380403fb9c01ba907a0479d",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 42.01
+      },
+      "strict-PhysicalErrorReadout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 15.39
+      },
+      "strict-PhysicalTargetBudget": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 14.92
+      },
+      "strict-RawPhysicalChange": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 17.82
+      },
+      "strict-PlacedPhysicalCorrection": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 11.09
+      },
+      "strict-PhysicalCorrectionChecks": {
+        "sha256": "af5a1e33aeef43410ed211515d00d6b4cde55d2699980c4601e4a02299913d89",
+        "exit_code": 0,
+        "source_unchanged": true,
+        "seconds": 2.84
+      }
+    }
+  },
+  "passed": true,
+  "anonymous_regressions": 2,
+  "sources": {
+    "PhysicalErrorReadout": {
+      "sha256": "5e9c6c17cf2ccf330dd9be91d6a0ae511fba465edee93c00e74b24bee926b181",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartTensorField_normalizedOriginalMetricChange",
+        "CriticalEmbedding.NewBatch09.chartTensorField_eventuallyEq_zero_off_carrier"
+      ],
+      "forbidden": []
+    },
+    "PhysicalTargetBudget": {
+      "sha256": "2dea08ffd1f240967798f2d96569da34c58adcb171afc24c27d0a8e6819e3943",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartSourceTensor_change_weightedJetBound_target"
+      ],
+      "forbidden": []
+    },
+    "RawPhysicalChange": {
+      "sha256": "20981e74fcc4ae605211685f3de37a16bba07426b18900c75e746da1bffcbbb2",
+      "public": [
+        "CriticalEmbedding.NewBatch09.originalResidual_change_weightedJetBound_of_divided"
+      ],
+      "forbidden": []
+    },
+    "PlacedPhysicalCorrection": {
+      "sha256": "21b5386819846c901961bf91c4abb37e177d50d3f8a1fbfc384cb2e26cc661c9",
+      "public": [
+        "CriticalEmbedding.NewBatch09.chartSourceTensor_originalResidual_physical_budget"
+      ],
+      "forbidden": []
+    },
+    "PhysicalCorrectionChecks": {
+      "sha256": "001e4aaad378a914a6ecdb4c500f8a4bd367786d789d3c94dbd44196d934129c",
+      "public": [],
+      "forbidden": []
+    }
+  },
+  "signature_checks": [
+    "CriticalEmbedding.NewBatch09.chartTensorField_normalizedOriginalMetricChange",
+    "CriticalEmbedding.NewBatch09.chartTensorField_eventuallyEq_zero_off_carrier",
+    "CriticalEmbedding.NewBatch09.chartSourceTensor_change_weightedJetBound_target",
+    "CriticalEmbedding.NewBatch09.originalResidual_change_weightedJetBound_of_divided",
+    "CriticalEmbedding.NewBatch09.chartSourceTensor_originalResidual_physical_budget"
+  ],
+  "strict_and_lake_queries": [
+    {
+      "line": 49,
+      "name": "CriticalEmbedding.Convergence.Smoothing.chartTensorField_sub",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 50,
+      "name": "ContinuousLinearEquiv.iteratedFDeriv_comp_left",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 51,
+      "name": "CriticalEmbedding.NewBatch09.chartHistoryTensor_update_jets_off_tsupport",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 52,
+      "name": "CriticalEmbedding.NewBatch09.chartSourceTensor_contMDiff_of_support_buffer",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 53,
+      "name": "CriticalEmbedding.NewBatch09.chartSourceIndicator_originalMetricChange_weightedJetBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 54,
+      "name": "CriticalEmbedding.NewBatch09.chartTensorField_normalizedOriginalMetricChange",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 55,
+      "name": "CriticalEmbedding.NewBatch09.chartTensorField_eventuallyEq_zero_off_carrier",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 56,
+      "name": "CriticalEmbedding.NewBatch09.chartSourceTensor_change_weightedJetBound_target",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 57,
+      "name": "CriticalEmbedding.NewBatch09.originalResidual_change_weightedJetBound_of_divided",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "line": 58,
+      "name": "CriticalEmbedding.NewBatch09.chartSourceTensor_originalResidual_physical_budget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "public_declaration_count": 5,
+  "query_count": 10,
+  "reused": [
+    "ContinuousLinearEquiv.iteratedFDeriv_comp_left",
+    "CriticalEmbedding.Convergence.Smoothing.chartTensorField_sub",
+    "CriticalEmbedding.NewBatch09.chartHistoryTensor_update_jets_off_tsupport",
+    "CriticalEmbedding.NewBatch09.chartSourceIndicator_originalMetricChange_weightedJetBound",
+    "CriticalEmbedding.NewBatch09.chartSourceTensor_contMDiff_of_support_buffer"
+  ],
+  "lake_jobs": 3238,
+  "every_query_reports_all_three": true
+}

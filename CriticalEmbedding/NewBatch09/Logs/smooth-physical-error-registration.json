@@ -1,0 +1,16 @@
+{
+  "registered_at": "2026-12-05T23:31:21.418427+00:00",
+  "base_main": "a994be8f5ea5261a788b96f783e41bfbf994c4df",
+  "issue": 1,
+  "comment_id": 7447636146,
+  "plan_sha256": "10bcaeee15a2f5e92505bc90fb8f20050717b150a04423543d0679afee59c908",
+  "claim_count_before": 490,
+  "new_comments_read": [
+    7447622648
+  ],
+  "production_paths_absent_at_phase1": true,
+  "production_authorized_after_comment": true,
+  "foreign_sync_count": 205,
+  "complete_immutable_foreign_sync": true,
+  "shared_team_unchanged": true
+}

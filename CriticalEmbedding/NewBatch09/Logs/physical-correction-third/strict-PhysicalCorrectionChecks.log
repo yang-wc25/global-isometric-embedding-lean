@@ -1,0 +1,153 @@
+@chartTensorField_normalizedOriginalMetricChange : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M]
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (μ : ℝ) (F N : M → E (criticalDim n)) (T : Correction.Phase1.TensorSection) (a : OpenPartialHomeomorph M (E n)),
+  chartTensorField a
+      ((μ ^ 2)⁻¹ • (Installation.originalResidual g (F + μ • N) - Installation.originalResidual g F) - T) =
+    fun z =>
+    Convergence.chartHistoryTensor g μ (F + μ • N) a z - Convergence.chartHistoryTensor g μ F a z -
+      chartTensorField a T z
+@chartTensorField_eventuallyEq_zero_off_carrier : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] (T : Correction.Phase1.TensorSection) (d : OpenPartialHomeomorph M (E n)) {z : E n},
+  z ∈ d.target → ↑d.symm z ∉ closure {x | T x ≠ 0} → chartTensorField d T =ᶠ[nhds z] fun x => 0
+@chartSourceTensor_change_weightedJetBound_target : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M],
+  ∀ a ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+    ∀
+      (g :
+        Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+          (TangentSpace (modelWithCornersSelf ℝ (E n))))
+      (μ : ℝ) (Fphys : M → E (criticalDim n)) (N : E n → E (criticalDim n)) (W : E n → ChartForm (E n)) {Q : Set (E n)},
+      tsupport N ⊆ Q →
+        tsupport W ⊆ Q →
+          ∀ (J : ℕ) (δ : { r // 0 < r }) {L : ℝ},
+            have Nphys := a.source.indicator (N ∘ ↑a);
+            have T := fun x => if x ∈ a.source then maximalTensorReconstruct a W x else 0;
+            Installation.WeightedJetBound J δ Q
+                (fun z =>
+                  Convergence.chartHistoryTensor g μ (Fphys + μ • Nphys) a z -
+                      Convergence.chartHistoryTensor g μ Fphys a z -
+                    W z)
+                L →
+              Installation.WeightedJetBound J δ a.target
+                (fun z =>
+                  Convergence.chartHistoryTensor g μ (Fphys + μ • Nphys) a z -
+                      Convergence.chartHistoryTensor g μ Fphys a z -
+                    chartTensorField a (fun x => ContinuousLinearMap.toLinearMap₁₂ (T x)) z)
+                L
+@originalResidual_change_weightedJetBound_of_divided : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M]
+  (a : OpenPartialHomeomorph M (E n))
+  (g :
+    Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+      (TangentSpace (modelWithCornersSelf ℝ (E n))))
+  (μ : ℝ) (Fphys Nphys : M → E (criticalDim n)) (T : Correction.Phase1.TensorSection) (S : Set (E n)) (J : ℕ)
+  (δ : { r // 0 < r }) {L : ℝ},
+  Installation.WeightedJetBound J δ S
+      (fun z =>
+        Convergence.chartHistoryTensor g μ (Fphys + μ • Nphys) a z - Convergence.chartHistoryTensor g μ Fphys a z -
+          chartTensorField a T z)
+      L →
+    Installation.WeightedJetBound J δ S
+      (chartTensorField a
+        (Installation.originalResidual g (Fphys + μ • Nphys) - Installation.originalResidual g Fphys - μ ^ 2 • T))
+      (μ ^ 2 * L)
+@chartSourceTensor_originalResidual_physical_budget : ∀ {n : ℕ} {M : Type u_1} [inst : TopologicalSpace M]
+  [inst_1 : ChartedSpace (E n) M] [inst_2 : IsManifold (modelWithCornersSelf ℝ (E n)) (↑⊤) M],
+  ∀ a ∈ IsManifold.maximalAtlas (modelWithCornersSelf ℝ (E n)) (↑⊤) M,
+    ∀ (ψ : E n → ℝ)
+      (g :
+        Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+          (TangentSpace (modelWithCornersSelf ℝ (E n))))
+      (gMat :
+        Bundle.ContMDiffRiemannianMetric (modelWithCornersSelf ℝ (E n)) (↑⊤) (E n)
+          (TangentSpace (modelWithCornersSelf ℝ (E n)))),
+      (∀ (z : E n),
+          maximalTensorCoordinates (OpenPartialHomeomorph.refl (E n)) gMat.inner z =
+            ψ z • maximalTensorCoordinates a g.inner z + (1 - ψ z) • nativeRealInner (E n)) →
+        ∀ (μ : ℝ) (Fphys : M → E (criticalDim n)) (F N : E n → E (criticalDim n)) (W : E n → E n →L[ℝ] E n →L[ℝ] ℝ),
+          ContMDiff (modelWithCornersSelf ℝ (E n)) (modelWithCornersSelf ℝ (E (criticalDim n))) (↑⊤) Fphys →
+            ContDiff ℝ (↑⊤) F →
+              ContDiff ℝ (↑⊤) N →
+                ContDiffOn ℝ (↑⊤) W a.target →
+                  ∀ {Q : Set (E n)},
+                    Q ⊆ a.target →
+                      tsupport N ⊆ Q →
+                        tsupport W ⊆ Q →
+                          closure (↑a.symm '' Q) ⊆ a.source →
+                            (∀ z ∈ Q, ψ =ᶠ[nhds z] fun x => 1) →
+                              (∀ z ∈ Q, F =ᶠ[nhds z] Fphys ∘ ↑a.symm) →
+                                ∀ (J : ℕ) (δ : { r // 0 < r }) {L : ℝ},
+                                  Installation.WeightedJetBound J δ Q
+                                      (fun z =>
+                                        Convergence.chartHistoryTensor gMat μ (F + μ • N)
+                                              (OpenPartialHomeomorph.refl (E n)) z -
+                                            Convergence.chartHistoryTensor gMat μ F (OpenPartialHomeomorph.refl (E n))
+                                              z -
+                                          W z)
+                                      L →
+                                    have Nphys := a.source.indicator (N ∘ ↑a);
+                                    have T := fun x => if x ∈ a.source then maximalTensorReconstruct a W x else 0;
+                                    have Tlin := fun x => ContinuousLinearMap.toLinearMap₁₂ (T x);
+                                    have K := closure (↑a.symm '' Q);
+                                    have Rchange :=
+                                      Installation.originalResidual g (Fphys + μ • Nphys) -
+                                        Installation.originalResidual g Fphys;
+                                    have Err := (μ ^ 2)⁻¹ • Rchange - Tlin;
+                                    have Raw := Rchange - μ ^ 2 • Tlin;
+                                    ContMDiff (modelWithCornersSelf ℝ (E n))
+                                        (modelWithCornersSelf ℝ (E (criticalDim n))) (↑⊤) Nphys ∧
+                                      tsupport Nphys ⊆ K ∧
+                                        (ContMDiff (modelWithCornersSelf ℝ (E n))
+                                            ((modelWithCornersSelf ℝ (E n)).prod
+                                              (modelWithCornersSelf ℝ (E n →L[ℝ] E n →L[ℝ] ℝ)))
+                                            ↑⊤ fun x => ⟨x, T x⟩) ∧
+                                          closure {x | T x ≠ 0} ⊆ K ∧
+                                            Set.EqOn (chartTensorField a Tlin) W a.target ∧
+                                              closure {x | Err x ≠ 0} ⊆ K ∧
+                                                closure {x | Raw x ≠ 0} ⊆ K ∧
+                                                  Installation.WeightedJetBound J δ a.target (chartTensorField a Err)
+                                                      L ∧
+                                                    Installation.WeightedJetBound J δ a.target (chartTensorField a Raw)
+                                                        (μ ^ 2 * L) ∧
+                                                      ∀ (d : OpenPartialHomeomorph M (E n)),
+                                                        ∀ z ∈ d.target,
+                                                          ↑d.symm z ∉ K →
+                                                            (∀ᶠ (y : M) in nhds (↑d.symm z),
+                                                                Installation.originalResidual g (Fphys + μ • Nphys) y =
+                                                                  Installation.originalResidual g Fphys y) ∧
+                                                              (chartTensorField d Err =ᶠ[nhds z] fun x => 0) ∧
+                                                                (chartTensorField d Raw =ᶠ[nhds z] fun x => 0) ∧
+                                                                  ∀ (k : ℕ),
+                                                                    iteratedFDeriv ℝ k (chartTensorField d Err) z = 0 ∧
+                                                                      iteratedFDeriv ℝ k (chartTensorField d Raw) z = 0
+'CriticalEmbedding.Convergence.Smoothing.chartTensorField_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ContinuousLinearEquiv.iteratedFDeriv_comp_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.NewBatch09.chartHistoryTensor_update_jets_off_tsupport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartSourceTensor_contMDiff_of_support_buffer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartSourceIndicator_originalMetricChange_weightedJetBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartTensorField_normalizedOriginalMetricChange' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartTensorField_eventuallyEq_zero_off_carrier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartSourceTensor_change_weightedJetBound_target' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.originalResidual_change_weightedJetBound_of_divided' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.NewBatch09.chartSourceTensor_originalResidual_physical_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

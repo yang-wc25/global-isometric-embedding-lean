@@ -1,0 +1,29 @@
+{
+  "frozen_at": "2026-12-05T23:30:32.031894+00:00",
+  "base_main": "88af3ffbaa769c14b3eee9bdd64b9d1f458633aa",
+  "plan_path": "CriticalEmbedding/NewBatch09/SMOOTH_PHYSICAL_ERROR_PLAN.md",
+  "plan_sha256": "10bcaeee15a2f5e92505bc90fb8f20050717b150a04423543d0679afee59c908",
+  "scratch_heads": {
+    "smooth-physical-error-section-head.txt": "47a1386207550b568f5c930a2e6c19521be1bd6d488f4010b05b5277a1864cd8",
+    "physical-error-symmetry-head.txt": "ecf81d9fc8bf539a077a5abc700493020b59efa372440b99fa391a2d6cff5f2d",
+    "normal-forcing-symmetry-head.txt": "f06ef6cdd648c9917d67ca87a94bce3bcf585e936a229c2f0db8fd529e8a0207"
+  },
+  "production_paths_absent": {
+    "CriticalEmbedding/NewBatch09/Normal/SmoothPhysicalErrors.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/PhysicalErrorSymmetry.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/NormalForcingSymmetry.lean": true,
+    "CriticalEmbedding/NewBatch09/Normal/SmoothPhysicalErrorChecks.lean": true
+  },
+  "reviewed_by": [
+    "root",
+    "reuse_bridge",
+    "proof",
+    "audit"
+  ],
+  "new_public_theorems": 3,
+  "new_public_definitions": 0,
+  "compilation_attempts": 0,
+  "issue_claims_read": 489,
+  "foreign_sync_count": 175,
+  "new_root_or_claims_files_in_delta": false
+}
