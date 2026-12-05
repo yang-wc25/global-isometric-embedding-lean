@@ -1,0 +1,44 @@
+{
+  "at": "2026-12-05T20:59:14.091810+00:00",
+  "purpose": "Recover shared disk space after actual ENOSPC while preparing T12, preserving original generated-cache paths through private symlinks.",
+  "scope": "Only three private generated ir directories in this checkout. Source files, verification logs, olean/private data, traces, shared caches and other checkouts were not changed. No root compiler was active.",
+  "prior_attempt": {
+    "result": "failed before any original path was changed",
+    "cause": "Path-component ordering and string ordering differed in an ordered file-list assertion. The resumed attempt compares exact finite path sets and all file hashes."
+  },
+  "free_before": 444342272,
+  "free_after": 981970944,
+  "directories": [
+    {
+      "original_path": "/workspace/scratch/b4ae3891f810/repo/.lake/build/ir",
+      "temporary_generated_cache": "/tmp/b10-generated-ir-20261205T205817Z/project",
+      "files": 171,
+      "bytes": 70665173,
+      "manifest": "/tmp/b10-generated-ir-20261205T205817Z/project-manifest.json",
+      "manifest_sha256": "0fadba82966aa59df5894bd880a50807160f512e0a8feec06f3892c11ba0a0e4",
+      "all_source_copy_and_relinked_bytes_verified": true,
+      "no_hardlinks_or_child_symlinks": true
+    },
+    {
+      "original_path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/mathlib/.lake/build/ir",
+      "temporary_generated_cache": "/tmp/b10-generated-ir-20261205T205817Z/mathlib",
+      "files": 6701,
+      "bytes": 381904256,
+      "manifest": "/tmp/b10-generated-ir-20261205T205817Z/mathlib-manifest.json",
+      "manifest_sha256": "2fd3afd2b3b7b62db304141bc8ddf1ed05c2811737fdef993981ccb7df82102e",
+      "all_source_copy_and_relinked_bytes_verified": true,
+      "no_hardlinks_or_child_symlinks": true
+    },
+    {
+      "original_path": "/workspace/scratch/b4ae3891f810/repo/.lake/packages/globalEmbedding/.lake/build/ir",
+      "temporary_generated_cache": "/tmp/b10-generated-ir-20261205T205817Z/globalEmbedding",
+      "files": 120,
+      "bytes": 62720235,
+      "manifest": "/tmp/b10-generated-ir-20261205T205817Z/globalEmbedding-manifest.json",
+      "manifest_sha256": "c75b2b3e59740d47c018d03b75d14d6210236e61e4fe4e84ebc49ffe38fd0a40",
+      "all_source_copy_and_relinked_bytes_verified": true,
+      "no_hardlinks_or_child_symlinks": true
+    }
+  ],
+  "recovery": "At resume check these three symlink targets. If transient cache is absent, remove only the dangling symlink and recreate its original directory; Lake regenerates ir. Sources and proof evidence remain in the checkout/published repository."
+}

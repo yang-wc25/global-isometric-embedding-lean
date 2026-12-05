@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-05T21:00:09.027235+00:00",
+  "mathlib_pin": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "project_main": "5806c1e8f4349fe4f8ccd2213a8f277131dedc2d",
+  "claim": 7445192398,
+  "files": {
+    "Mathlib/Algebra/MvPolynomial/Monad.lean": {
+      "git_blob_sha1": "17e3d01068efc276074ac8e95ee06a5b0e62cb25",
+      "sha256": "f9df5a1f13b8b1072a18613113e86142b16158afb486044dafc177c31519d987"
+    },
+    "Mathlib/Algebra/MvPolynomial/Basic.lean": {
+      "git_blob_sha1": "41581a91eb4057e8e08dd2a4f3b8f29276b058e3",
+      "sha256": "704a2138feea2e2ec33dfd70484a27ed6b580c714294a90b771b7bbf974cee41"
+    },
+    "Mathlib/Algebra/MvPolynomial/Degrees.lean": {
+      "git_blob_sha1": "b54ebf520c83e538cfbeeaec7c6a6a7c3cc590b3",
+      "sha256": "900bd88d52495bb57c541a3393727148373f3f5af2acfee632383bf7fba63d7a"
+    },
+    "Mathlib/Algebra/MvPolynomial/Variables.lean": {
+      "git_blob_sha1": "1fd16dfe5571c4dd1006c1864d3e3c695ce94a95",
+      "sha256": "c3172a24f59e74f4cfc65c5a31f26f5c61584e67cf4fbb1d455789a355e6ac74"
+    },
+    "Mathlib/RingTheory/Polynomial/Basic.lean": {
+      "git_blob_sha1": "0711d3739449391d0929edff9fa5b55f1be65105",
+      "sha256": "96e08d56d104641b1b184fc62e7a15b5513c108932b41225ab52eb4b879d0c44"
+    },
+    "Mathlib/RingTheory/MvPolynomial/Homogeneous.lean": {
+      "git_blob_sha1": "192a45c4da74cd530119215b49b638a90a87c6af",
+      "sha256": "b39c0dfe5de107efdb5ec74c13e248777ba5d8d0acf9d37e363d9b2159a6148f"
+    },
+    "Mathlib/Data/ZMod/Basic.lean": {
+      "git_blob_sha1": "aa726b1c3b551100c23970554d93064c758bd8b6",
+      "sha256": "f86120453447f00e0c87188381e0e8d15e0d8c85a080c8f8a8ba2da04f5e2f8a"
+    }
+  },
+  "status": "Source/API reuse inventory before the first T12 compilation. No successful proof is claimed by this inventory."
+}

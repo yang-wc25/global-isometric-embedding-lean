@@ -1,0 +1,283 @@
+{
+  "status": "verified",
+  "issue_comment": 7445192398,
+  "initial_plan_git_blob": "b26a5e6f3b0ba3b08f1113d4b573dee55f4a8684",
+  "registered_and_verified_public_names": [
+    "CriticalEmbedding.NewBatch10.totalDegree_bind₁_le"
+  ],
+  "native_axiom_check": {
+    "CriticalEmbedding.NewBatch10.totalDegree_bind₁_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "native_full_type": [
+    "@totalDegree_bind₁_le : ∀ {R : Type u_1} {σ : Type u_2} {τ : Type u_3} [inst : CommSemiring R]",
+    "  (f : σ → MvPolynomial τ R) (P : MvPolynomial σ R) (d : ℕ),",
+    "  (∀ (i : σ), (f i).totalDegree ≤ d) → ((bind₁ f) P).totalDegree ≤ P.totalDegree * d"
+  ],
+  "source_facts": {
+    "exact_public_signature_matches_plan": true,
+    "new_public_theorems": 1,
+    "new_definitions": 0,
+    "named_checks": 0,
+    "anonymous_examples": 3,
+    "direct_producer_imports": [
+      "Mathlib.Algebra.MvPolynomial.Monad"
+    ],
+    "safety_source_scan": "Neither final candidate contains a proof hole, unsafe declaration, custom axiom or option change."
+  },
+  "anonymous_consumers": [
+    "ℕ source and ℕ target index types, P = X₀³ and f(j) = Xⱼ² + 1 over ℕ, result degree ≤ 6.",
+    "Arbitrary source and target index types over any commutative semiring, every variable mapped to a constant, result degree = 0.",
+    "Both Fin 2 variables map to the same generator over ZMod 2, giving the generic ≤ bound and the exact degree zero of the cancelled output."
+  ],
+  "frozen_inputs": {
+    "CriticalEmbedding/Foundations/Target.lean": {
+      "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+      "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+    },
+    "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegree.lean": {
+      "git_blob_sha1": "38456fc8ef2ad28c810041d2d6bfda429ce9b6be",
+      "sha256": "df14db4335d1b9135783d522cfa62e387a08b9fe194b4c58df52a65b484119bc"
+    },
+    "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreeChecks.lean": {
+      "git_blob_sha1": "d8de32a37bfdcd0dbca388479958d17c8fee11f5",
+      "sha256": "0dc6322b5ca888ccf8c7458463875e3b1ae2900394436b39a42c0dd2095a0eb0"
+    },
+    "CriticalEmbedding.lean": {
+      "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+      "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+    },
+    "lake-manifest.json": {
+      "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+      "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+    },
+    "lakefile.lean": {
+      "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+      "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+    },
+    "lean-toolchain": {
+      "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+    }
+  },
+  "runner_hashes_separate_from_inputs": {
+    "CriticalEmbedding/NewBatch10/verify_substitution_degree.py": {
+      "git_blob_sha1": "2c90a04178c7ed12954da136fe1aae2a5d5981a1",
+      "sha256": "5c0859a49cda1129e3a7e26f8d56c13c3ecdce4d73a91707b5d7d1cd4a182695"
+    },
+    "CriticalEmbedding/NewBatch10/verify_restriction.py": {
+      "git_blob_sha1": "3ea1664555144bf36db5472ea651e23d6d327284",
+      "sha256": "219413c23f69351bfdd2afb2e2f9cdc6bcf48e2c53548ca05ede3efee05eafa7"
+    }
+  },
+  "published_inputs_full_byte_readback": {
+    "ref": "a78925621a872a7cc10eb515455729c00f09db8e",
+    "files": {
+      "CriticalEmbedding/Foundations/Target.lean": {
+        "bytes": 1675,
+        "git_blob_sha1": "ed0881b479ad7be23df395174b1b3fe962363e71",
+        "sha256": "1790d60c10ae72d97276c01fcc7a0d9768ab989485b2b6862de667efa40119a8"
+      },
+      "CriticalEmbedding.lean": {
+        "bytes": 44,
+        "git_blob_sha1": "d7b2493ce2fe760d1fb1ff320162a4323aa50853",
+        "sha256": "578ac60bb4d36cb83636ba667e388bce3e38106798ca3fa97bc81a97e69e2b56"
+      },
+      "lake-manifest.json": {
+        "bytes": 3531,
+        "git_blob_sha1": "a6c3c72629c4c9cf5736e04bae9707f7ec47f9b0",
+        "sha256": "dae25aa9caafdc207206dcee3451f7f924cf83963b017cfe314d1c1f61e17329"
+      },
+      "lakefile.lean": {
+        "bytes": 360,
+        "git_blob_sha1": "2828c4903efb104bdf07630ebc7ebe733de92d07",
+        "sha256": "8d04ed1b2bbbbc8a9fd913fcab4e58d22273e3c2a83db4978ab2bfa18f1bfc82"
+      },
+      "lean-toolchain": {
+        "bytes": 25,
+        "git_blob_sha1": "a6aff065db2882c535684f8c5bcd4f16e9a23915",
+        "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+      }
+    },
+    "method": "Five complete GitHub base64 file responses decoded, compared byte-for-byte with local frozen inputs and independently hashed."
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "result": "failed",
+      "queued_at": "2026-12-05T21:01:27.275315+00:00",
+      "lock_acquired_at": "2026-12-05T21:02:30.906355+00:00",
+      "last_command_finished_at": "2026-12-05T21:02:42.228032+00:00",
+      "receipt_finalized_at": null,
+      "receipt": "substitution-degree-2026-12-05/round-1/receipt.json",
+      "receipt_sha256": "0b731ffbb752f92145b914175661501c5d1bcc2a726e2f8f111f63d82e5dcef0",
+      "commands": [
+        {
+          "command": [
+            "lake",
+            "build",
+            "Mathlib.Algebra.MvPolynomial.Monad",
+            "Mathlib.Data.ZMod.Basic"
+          ],
+          "started_at": "2026-12-05T21:02:30.906693+00:00",
+          "log": "published-dependencies.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T21:02:34.515745+00:00",
+          "raw_log_sha256": "20c32b68f903001a053fa3de9d5d254b3857c2c4a0cb6889301971aaf96084ab",
+          "lake_jobs": 1415
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegree.olean",
+            "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegree.lean"
+          ],
+          "started_at": "2026-12-05T21:02:34.517306+00:00",
+          "log": "PolynomialSubstitutionDegree-strict.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T21:02:38.533873+00:00",
+          "raw_log_sha256": "0752c6afbb0357303935efb0020d845443c08e658d6c52493f3a1bf73a196c2d"
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreeChecks.olean",
+            "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreeChecks.lean"
+          ],
+          "started_at": "2026-12-05T21:02:38.536696+00:00",
+          "log": "PolynomialSubstitutionDegreeChecks-strict.log",
+          "exit_code": 1,
+          "finished_at": "2026-12-05T21:02:42.228032+00:00",
+          "raw_log_sha256": "3a18c5416fb866627705834dc59ea94c637663727ab4be5731366ed43a6764f8"
+        }
+      ],
+      "candidate_source_snapshots": [
+        {
+          "source": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegree.lean",
+          "snapshot": "PolynomialSubstitutionDegree.lean.txt",
+          "git_blob_sha1": "38456fc8ef2ad28c810041d2d6bfda429ce9b6be"
+        },
+        {
+          "source": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreeChecks.lean",
+          "snapshot": "PolynomialSubstitutionDegreeChecks.lean.txt",
+          "git_blob_sha1": "341d02043e353350e43ebed1d6883a80123bc888"
+        }
+      ],
+      "input_hash_count_independently_matched": 7,
+      "runner_hash_count_independently_matched": 2,
+      "inputs_unchanged": true,
+      "accepted_as_passing_package": false,
+      "reason": "The first example’s final simplification did not reduce the input total degree to three. The final Lake command was not reached."
+    },
+    {
+      "round": 2,
+      "result": "verified",
+      "queued_at": "2026-12-05T21:05:15.854205+00:00",
+      "lock_acquired_at": "2026-12-05T21:06:27.992462+00:00",
+      "last_command_finished_at": "2026-12-05T21:06:48.590839+00:00",
+      "receipt_finalized_at": "2026-12-05T21:06:48.592849+00:00",
+      "receipt": "substitution-degree-2026-12-05/round-2/receipt.json",
+      "receipt_sha256": "8a29e8b16209fb9c7e1cc51126db22757eb8dc6189036d387c276681a07e5307",
+      "commands": [
+        {
+          "command": [
+            "lake",
+            "build",
+            "Mathlib.Algebra.MvPolynomial.Monad",
+            "Mathlib.Data.ZMod.Basic"
+          ],
+          "started_at": "2026-12-05T21:06:27.993249+00:00",
+          "log": "published-dependencies.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T21:06:32.154336+00:00",
+          "raw_log_sha256": "20c32b68f903001a053fa3de9d5d254b3857c2c4a0cb6889301971aaf96084ab",
+          "lake_jobs": 1415
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegree.olean",
+            "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegree.lean"
+          ],
+          "started_at": "2026-12-05T21:06:32.162072+00:00",
+          "log": "PolynomialSubstitutionDegree-strict.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T21:06:36.233473+00:00",
+          "raw_log_sha256": "0752c6afbb0357303935efb0020d845443c08e658d6c52493f3a1bf73a196c2d"
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "lean",
+            "-j",
+            "1",
+            "-DwarningAsError=true",
+            "-o",
+            ".lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreeChecks.olean",
+            "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreeChecks.lean"
+          ],
+          "started_at": "2026-12-05T21:06:36.234061+00:00",
+          "log": "PolynomialSubstitutionDegreeChecks-strict.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T21:06:40.207075+00:00",
+          "raw_log_sha256": "374f2decb160431625411642b7739d22e7b0de030ce8d1f83cd4cb42e2ec4c47"
+        },
+        {
+          "command": [
+            "lake",
+            "build",
+            "CriticalEmbedding.NewBatch10.PolynomialSubstitutionDegreeChecks",
+            "CriticalEmbedding"
+          ],
+          "started_at": "2026-12-05T21:06:40.207762+00:00",
+          "log": "lake-build.log",
+          "exit_code": 0,
+          "finished_at": "2026-12-05T21:06:48.590839+00:00",
+          "raw_log_sha256": "36b54810d021e944a1af3c662a1ea11cd239d7c5fde73058b1e291c18fad104e",
+          "lake_jobs": 2617
+        }
+      ],
+      "candidate_source_snapshots": [
+        {
+          "source": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegree.lean",
+          "snapshot": "PolynomialSubstitutionDegree.lean.txt",
+          "git_blob_sha1": "38456fc8ef2ad28c810041d2d6bfda429ce9b6be"
+        },
+        {
+          "source": "CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreeChecks.lean",
+          "snapshot": "PolynomialSubstitutionDegreeChecks.lean.txt",
+          "git_blob_sha1": "d8de32a37bfdcd0dbca388479958d17c8fee11f5"
+        }
+      ],
+      "input_hash_count_independently_matched": 7,
+      "runner_hash_count_independently_matched": 2,
+      "inputs_unchanged": true,
+      "accepted_as_passing_package": true,
+      "reason": "All four commands exited zero, including strict elaboration of the complete checks file and a Lake build of checks with the public project root."
+    }
+  ],
+  "only_edit_between_rounds": "The first example explicitly bounds the input degree by the specialized totalDegree_X_pow equality and multiplies the resulting inequality by 2. All other check bytes and the producer are identical.",
+  "scope": "One total-degree inequality for polynomial substitution; arbitrary finite or infinite indices. The original unitary specialization, cutoff equivalence, physical inverse and global embedding theorem retain their earlier status."
+}

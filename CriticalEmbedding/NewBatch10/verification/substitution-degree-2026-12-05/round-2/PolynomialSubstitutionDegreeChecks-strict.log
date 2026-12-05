@@ -1,0 +1,5 @@
+COMMAND: ['lake', 'env', 'lean', '-j', '1', '-DwarningAsError=true', '-o', '.lake/build/lib/lean/CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreeChecks.olean', 'CriticalEmbedding/NewBatch10/PolynomialSubstitutionDegreeChecks.lean']
+'CriticalEmbedding.NewBatch10.totalDegree_bind₁_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@totalDegree_bind₁_le : ∀ {R : Type u_1} {σ : Type u_2} {τ : Type u_3} [inst : CommSemiring R]
+  (f : σ → MvPolynomial τ R) (P : MvPolynomial σ R) (d : ℕ),
+  (∀ (i : σ), (f i).totalDegree ≤ d) → ((bind₁ f) P).totalDegree ≤ P.totalDegree * d

@@ -1,0 +1,359 @@
+{
+  "recorded_at": "2026-12-05 20:52:30 UTC",
+  "repository": "yang-wc25/global-isometric-embedding-lean",
+  "branch": "main",
+  "commit": "5806c1e8f4349fe4f8ccd2213a8f277131dedc2d",
+  "parent": "a78925621a872a7cc10eb515455729c00f09db8e",
+  "expected_sha": "a78925621a872a7cc10eb515455729c00f09db8e",
+  "force": false,
+  "actual_parent_tree": "9f324ffa23df5d2d79a6a1bb36cffbf463dabec4",
+  "actual_new_tree": "a2baa673f0a36403c475643acaec12bb1a68bde5",
+  "update_success": true,
+  "cas_attempts": [
+    {
+      "parent": "7170a6bf73ce656de91a95354f95de7cc25feb16",
+      "new_commit": "27407f9cd073b948f245a53332659967e5f07d7b",
+      "new_tree": "4f04de0d6f3d73b0d15d06fabcb7d78ddba2297e",
+      "expected_sha": "7170a6bf73ce656de91a95354f95de7cc25feb16",
+      "force": false,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-05T20:50:14Z. Please include `5560:281515:FFFBDA:2DF0D6D:6B147905` when reporting this issue.'}]"
+          }
+        ],
+        "structuredContent": {
+          "error": "GithubGraphQLAPIError: [{'message': 'Something went wrong while executing your query on 2026-12-05T20:50:14Z. Please include `5560:281515:FFFBDA:2DF0D6D:6B147905` when reporting this issue.'}]",
+          "error_code": "UNKNOWN"
+        },
+        "isError": true
+      },
+      "status": "Not applied: current main diverged, behind_by=1 with expected parent as merge base; own tree unchanged.",
+      "observed_main": "a78925621a872a7cc10eb515455729c00f09db8e",
+      "compare": {
+        "status": "diverged",
+        "ahead_by": 1,
+        "behind_by": 1,
+        "merge_base": "7170a6bf73ce656de91a95354f95de7cc25feb16"
+      }
+    },
+    {
+      "parent": "a78925621a872a7cc10eb515455729c00f09db8e",
+      "new_commit": "5806c1e8f4349fe4f8ccd2213a8f277131dedc2d",
+      "new_tree": "a2baa673f0a36403c475643acaec12bb1a68bde5",
+      "expected_sha": "a78925621a872a7cc10eb515455729c00f09db8e",
+      "force": false,
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "success": true
+        },
+        "isError": false
+      },
+      "status": "API confirmed success"
+    }
+  ],
+  "selected_file_count": 35,
+  "exact_changed_file_count": 35,
+  "foreign_changes": 0,
+  "deletions": 0,
+  "all_full_contents_and_git_blobs_match": true,
+  "packet": {
+    "file_count": 35,
+    "payload_bytes": 875201,
+    "payload_codepoints": 874236,
+    "payload_sha256": "8e358e47aa3a91178fd824323e13d3fade5bf456cc3e4f9972388be9d588bf0f"
+  },
+  "readbacks": [
+    {
+      "path": "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+      "git_blob_sha1": "0505c5de13eb8c725a2537fc85d4a39fd94080e0",
+      "sha256": "072dcebaa3fab3c02533fbdcdd21f0daeb807e7659abff129866310a07940143",
+      "bytes": 13460,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+      "git_blob_sha1": "807fb49dfaa4c6a70a6a0ae1a7ce30b8123ab15d",
+      "sha256": "3fdb216b5530bec5fb63115a72a47c4f94819658c6c9b804f4a8a1996832bbb3",
+      "bytes": 15238,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/FACTORIAL_PAIRING_RELEASE.md",
+      "git_blob_sha1": "746d80a9ce7883299ba9e1b94ca3daf5901dc380",
+      "sha256": "a9c87e1a358292b2515a2ebe962c5304f3eb07d361db8197fd9c551ae96b4562",
+      "bytes": 7585,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/HermiteSubstitutionHandoff.md",
+      "git_blob_sha1": "58ec0524051dcede6a0000579d6c159c85f54b09",
+      "sha256": "34dbd032819414f1a8a9d9c50e1d3037d11ddba44d6fe14e5fc3a3f03233b266",
+      "bytes": 13659,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean",
+      "git_blob_sha1": "2015a47ce8bc24f65635d95af153665794821bd4",
+      "sha256": "ce5669f7ed125271285e1b770460f904be2f1e244875615e4a901423debe0862",
+      "bytes": 2592,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingAudit.md",
+      "git_blob_sha1": "d3aac145ac9a93f8920e45fcdbff70483d2c9b18",
+      "sha256": "12f4bac1ae861b5195144883162450d73d3b3e54afb89e3dbef21060171e9291",
+      "bytes": 6035,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean",
+      "git_blob_sha1": "474b0afab816afee88e8af88b37e446330af6b40",
+      "sha256": "65aca5fca759eb5760087a2a5f021611cf973c57a7e01307f5196078e9ffcbc9",
+      "bytes": 2462,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingPlan.md",
+      "git_blob_sha1": "1a91eb54a72c3c7ad1d47386bf54cc269bb2937c",
+      "sha256": "1d44e4075f7fd1ee10763f1a88c1e688ae562767ced799fee7b508e57deb0610",
+      "bytes": 9428,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-1/PolynomialFactorialPairing-strict.log",
+      "git_blob_sha1": "0778a2e69181d260a8a1e56d23213bf9551db3f8",
+      "sha256": "c4a8dd748b7d91f49d19a467831ad7fd08f7d519c07e2447815efc937bf86655",
+      "bytes": 1044,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-1/PolynomialFactorialPairing.lean.txt",
+      "git_blob_sha1": "59a252b3977de3b34d6e35336d4618c749af3963",
+      "sha256": "d9bdf98c903b12cac8811c3c8abde70a5c59c7f5db9d3b3061017bc61a0cf723",
+      "bytes": 2443,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-1/PolynomialFactorialPairingChecks.lean.txt",
+      "git_blob_sha1": "a8d8bec42b193a2aca4c0910c3ec9dd413ae3092",
+      "sha256": "b3a276516c017a4e5cbf85a0268dee604085608b2154f7fecc241728180cf60c",
+      "bytes": 2375,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-1/published-dependencies.log",
+      "git_blob_sha1": "7f67d1c5b9e0d3fc14f3fd9b0c305e41faf2410e",
+      "sha256": "f76fb86dfde7e929466b575ff691678f1f6b2cc59d3bfee9fbaa525485f3aaf2",
+      "bytes": 171,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-1/receipt.json",
+      "git_blob_sha1": "a03f32192631e1fa51c3386cc7f06d69419ceeb4",
+      "sha256": "ef140147088afaa87c03b57f617f6e17eb12937e905b6591e4299bbf0cbf15c6",
+      "bytes": 3729,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-2/PolynomialFactorialPairing-strict.log",
+      "git_blob_sha1": "f8866cb676ba911d857525b60b9482aff809fc88",
+      "sha256": "85642f9100080af66bd1e346cabefe2423a7e652be7ccc7a36f2ae2485121fc4",
+      "bytes": 343,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-2/PolynomialFactorialPairing.lean.txt",
+      "git_blob_sha1": "2015a47ce8bc24f65635d95af153665794821bd4",
+      "sha256": "ce5669f7ed125271285e1b770460f904be2f1e244875615e4a901423debe0862",
+      "bytes": 2592,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-2/PolynomialFactorialPairingChecks-strict.log",
+      "git_blob_sha1": "48f4cf29236edd66b6321ebf1c6b723905507448",
+      "sha256": "d34516c4025214bc4f4d33f55ca1ed18369190eb469b8b2574fe12e08ab860ce",
+      "bytes": 1412,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-2/PolynomialFactorialPairingChecks.lean.txt",
+      "git_blob_sha1": "a8d8bec42b193a2aca4c0910c3ec9dd413ae3092",
+      "sha256": "b3a276516c017a4e5cbf85a0268dee604085608b2154f7fecc241728180cf60c",
+      "bytes": 2375,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-2/published-dependencies.log",
+      "git_blob_sha1": "7f67d1c5b9e0d3fc14f3fd9b0c305e41faf2410e",
+      "sha256": "f76fb86dfde7e929466b575ff691678f1f6b2cc59d3bfee9fbaa525485f3aaf2",
+      "bytes": 171,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-2/receipt.json",
+      "git_blob_sha1": "d5f94ccdf84163b1fbcb0f3a7ca71e9d30b5252b",
+      "sha256": "c6bf3bfdc9b5d1c4d4040b4adef295305335bc858f7f3e8f2ab31c399f8728b3",
+      "bytes": 4262,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/PolynomialFactorialPairing-strict.log",
+      "git_blob_sha1": "f8866cb676ba911d857525b60b9482aff809fc88",
+      "sha256": "85642f9100080af66bd1e346cabefe2423a7e652be7ccc7a36f2ae2485121fc4",
+      "bytes": 343,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/PolynomialFactorialPairing.lean.txt",
+      "git_blob_sha1": "2015a47ce8bc24f65635d95af153665794821bd4",
+      "sha256": "ce5669f7ed125271285e1b770460f904be2f1e244875615e4a901423debe0862",
+      "bytes": 2592,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/PolynomialFactorialPairingChecks-strict.log",
+      "git_blob_sha1": "45fc7438bc4e8d759e2dcae165b03c79c0276f3f",
+      "sha256": "9d470b7f20bab6a0053863b47add4fdd483e395c3609d62439de7b822cae46fb",
+      "bytes": 670,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/PolynomialFactorialPairingChecks.lean.txt",
+      "git_blob_sha1": "474b0afab816afee88e8af88b37e446330af6b40",
+      "sha256": "65aca5fca759eb5760087a2a5f021611cf973c57a7e01307f5196078e9ffcbc9",
+      "bytes": 2462,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/lake-build.log",
+      "git_blob_sha1": "fd03934b6f88acb68b6b7e57bded2062b1bcfd9b",
+      "sha256": "979e9ca60a26bb64698f1c46b912238069c5b2d1eb87b3867e220678a7b49e62",
+      "bytes": 3646,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/published-dependencies.log",
+      "git_blob_sha1": "7f67d1c5b9e0d3fc14f3fd9b0c305e41faf2410e",
+      "sha256": "f76fb86dfde7e929466b575ff691678f1f6b2cc59d3bfee9fbaa525485f3aaf2",
+      "bytes": 171,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/receipt.json",
+      "git_blob_sha1": "4da49793a3a97757bcd67cc9fbff0c2796831592",
+      "sha256": "ea9bef44c50a898605bbfd7b869f04bfe2a47cd0d16c69d6dd1ac4fd2b24bbe1",
+      "bytes": 4844,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-audit.json",
+      "git_blob_sha1": "e68e48da3ef1587b8b9e7172bab2ab3419ef9ee0",
+      "sha256": "a952e283e5bff48b33ce83c5e8e5a0f3830506706ae4091c043c3aeb7c9f8d66",
+      "bytes": 15449,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-publication-preflight.json",
+      "git_blob_sha1": "9b999896cd04030d23d841590c6d6e6b97176d0e",
+      "sha256": "e695f1a8d536a5de0ad78b385cce375b5540818b6868a56a5e27de4bac987712",
+      "bytes": 3214,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/factorial-pairing-reuse.json",
+      "git_blob_sha1": "798680c1edd1bda5663d9c2c64744b1018cfb4aa",
+      "sha256": "0def94a1d041bb2047ae6bb3163e6f62663729b85d17582393b8db4159be0670",
+      "bytes": 1330,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/generated-setup-metadata-archive.json",
+      "git_blob_sha1": "2688481eccb25ee798f42796f9550498cf712f66",
+      "sha256": "25d81f042f73e12b7b4c4efa28c33cc293ff4b4d64ce0a77e341f14a0836d777",
+      "bytes": 10246,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-1bab.json",
+      "git_blob_sha1": "0d79fd305665e61b3eda41fe947b779a87d1e8ef",
+      "sha256": "1422fbf4e4955536c871a06ad30f2a94dad598bdd04c4e239b9586ef8eaa4543",
+      "bytes": 225029,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-34a.json",
+      "git_blob_sha1": "1800d99d5df2f629278b64a15746029cf282ef41",
+      "sha256": "0005b74f30ac0dd37e9ff72b7a12e9be435b8a7cd19681ef74e91ec734202244",
+      "bytes": 210903,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/main-source-sync-e199.json",
+      "git_blob_sha1": "2f7da30f2e452e2136be9da371b10e9f3c039b2c",
+      "sha256": "7542c07c58e6aa517447a7e880120d2d0246eade0fba728d8f1b41d16083d429",
+      "bytes": 211767,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verification/substitution-derivative-publication-readback.json",
+      "git_blob_sha1": "49ca0e3223152ba617edb5a817f463c19f26d421",
+      "sha256": "bc4396dbd87cdc4148a6b0d120381d1cc8476d889d57d1780c5123204192e023",
+      "bytes": 14649,
+      "full_content_matches": true
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch10/verify_factorial_pairing.py",
+      "git_blob_sha1": "fd2ed35d3b81ac6e05d4b98adf03edc1a74a1f14",
+      "sha256": "0dc8807d43334d3b1a14fd65ea4e2c22afe034a4dbddcc71f0103da8f741376c",
+      "bytes": 5468,
+      "full_content_matches": true
+    }
+  ],
+  "exact_tree_delta": [
+    "CriticalEmbedding/NewBatch10/BLUEPRINT.md",
+    "CriticalEmbedding/NewBatch10/BUILD_STATUS.md",
+    "CriticalEmbedding/NewBatch10/FACTORIAL_PAIRING_RELEASE.md",
+    "CriticalEmbedding/NewBatch10/HermiteSubstitutionHandoff.md",
+    "CriticalEmbedding/NewBatch10/PolynomialFactorialPairing.lean",
+    "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingAudit.md",
+    "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingChecks.lean",
+    "CriticalEmbedding/NewBatch10/PolynomialFactorialPairingPlan.md",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-1/PolynomialFactorialPairing-strict.log",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-1/PolynomialFactorialPairing.lean.txt",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-1/PolynomialFactorialPairingChecks.lean.txt",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-1/published-dependencies.log",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-1/receipt.json",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-2/PolynomialFactorialPairing-strict.log",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-2/PolynomialFactorialPairing.lean.txt",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-2/PolynomialFactorialPairingChecks-strict.log",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-2/PolynomialFactorialPairingChecks.lean.txt",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-2/published-dependencies.log",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-2/receipt.json",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/PolynomialFactorialPairing-strict.log",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/PolynomialFactorialPairing.lean.txt",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/PolynomialFactorialPairingChecks-strict.log",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/PolynomialFactorialPairingChecks.lean.txt",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/lake-build.log",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/published-dependencies.log",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-2026-12-05/round-3/receipt.json",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-audit.json",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-publication-preflight.json",
+    "CriticalEmbedding/NewBatch10/verification/factorial-pairing-reuse.json",
+    "CriticalEmbedding/NewBatch10/verification/generated-setup-metadata-archive.json",
+    "CriticalEmbedding/NewBatch10/verification/main-source-sync-1bab.json",
+    "CriticalEmbedding/NewBatch10/verification/main-source-sync-34a.json",
+    "CriticalEmbedding/NewBatch10/verification/main-source-sync-e199.json",
+    "CriticalEmbedding/NewBatch10/verification/substitution-derivative-publication-readback.json",
+    "CriticalEmbedding/NewBatch10/verify_factorial_pairing.py"
+  ],
+  "fresh_main_after_readback": "5806c1e8f4349fe4f8ccd2213a8f277131dedc2d",
+  "scope": "Adds one T11 theorem to 89 previously published distinct checked declarations, giving 90 (73 theorems including four named checks, 17 definitions). No T12 source or plan was included. Theorem 1 remains open."
+}
