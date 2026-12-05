@@ -1,0 +1,3 @@
+import CriticalEmbedding.NewBatch01.RadialFamilyImmersion.Gram
+#check @CriticalEmbedding.NewBatch01.mixedStress_gram_family_radial_immersion_at
+#print axioms CriticalEmbedding.NewBatch01.mixedStress_gram_family_radial_immersion_at

@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-05T22:37:53.216720+00:00",
+  "scope": "Only this window original downloaded compressed Mathlib cache; extracted compiled artifacts and every source/log/verification record retained.",
+  "cache_root": "/workspace/scratch/bba1b095a077/mathlib-cache",
+  "regular_ltar_files_removed": 2617,
+  "content_bytes": 166014479,
+  "exclusive_blocks_bytes": 171360256,
+  "open_archive_descriptors": [],
+  "manifest_sha256": "d9b920c6d15c72267192d9503490881ac8fc89e0ecd1e8f7c58f721bbde4ff4f",
+  "free_before_bytes": 357326848,
+  "free_after_bytes": 528687104,
+  "other_owner_files_changed": false
+}

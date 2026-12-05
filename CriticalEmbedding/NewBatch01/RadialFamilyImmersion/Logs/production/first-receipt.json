@@ -1,0 +1,32 @@
+[
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.lean",
+      "size": 5969,
+      "sha256": "c179e5f4ee2612b2b38c47a08c63e64329f1030da2c03deb335ea1034f58e824",
+      "git_blob": "19d843e05d355a494dae457c2954c89a5ba9ee02"
+    },
+    "source_snapshot_sha256": "c179e5f4ee2612b2b38c47a08c63e64329f1030da2c03deb335ea1034f58e824",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/radial-immersion-family-oleans/CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.olean",
+      "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.lean"
+    ],
+    "start_utc": "2026-12-05T22:07:39.432764+00:00",
+    "end_utc": "2026-12-05T22:07:44.169247+00:00",
+    "exit": 1,
+    "log": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/radial-immersion-family-logs/first-Gram.log",
+      "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/radial-immersion-family-logs/first-Gram.log",
+      "size": 795,
+      "sha256": "950b9fd5200e7e8d43174eccdb10178412792a67ab52320c712351f3766854d1",
+      "git_blob": "10b0da87efd355a55c3d5aa86566aba5c2a69d7e"
+    },
+    "unchanged": true,
+    "inputs_unchanged": true
+  }
+]

@@ -213,3 +213,14 @@ material is generally a graph map and is not claimed to be projection.
 No geometric frame, high-angle normal surjection, ordinary mark or signed
 opening is selected by this result. Zero central kernel and arbitrary
 normed material models remain allowed by the precise hypotheses.
+
+AH31 reuses AH16a's literal joint Gram-unit field and AH20's actual radial
+chart. For the ambient radial readout it fixes an angular coordinate only
+to extract the material coefficient germ, then pulls that germ back by
+the material projection and evaluates it on a varying ambient covector.
+This proves genuine joint smoothness of sqrt(G(p)(zeta)). The angular
+readout depends only on the ambient covector, so AH20's corresponding
+fixed-material germ may be composed with the ambient projection. The
+positive-radius open guard then gives the full product-neighborhood
+left-inverse identity. The open domain can be non-product. No two-sided
+ambient inverse, measure comparison or physical sampling law is asserted.

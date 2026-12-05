@@ -1,0 +1,35 @@
+@mixedStress_gram_family_radial_immersion_at : ∀ {D : Type u_1} {Z : Type u_2} {V : Type u_3} {S : Type u_4}
+  {Y : Type u_5} {E : Type u_6} [inst : NormedAddCommGroup D] [inst_1 : NormedSpace ℝ D] [inst_2 : NormedAddCommGroup Z]
+  [inst_3 : NormedSpace ℝ Z] [inst_4 : NormedAddCommGroup V] [inst_5 : NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  [inst_7 : NormedAddCommGroup S] [inst_8 : InnerProductSpace ℝ S] [FiniteDimensional ℝ S]
+  [inst_10 : NormedAddCommGroup Y] [inst_11 : InnerProductSpace ℝ Y] [inst_12 : NormedAddCommGroup E]
+  [inst_13 : NormedSpace ℝ E] [inst_14 : FiniteDimensional ℝ E] (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V)
+  (C : S →L[ℝ] Y) (e : (ℝ × E) ≃L[ℝ] StrongDual ℝ V) (G : D → QuadraticForm ℝ (StrongDual ℝ V)) (σ : D × Z → E)
+  (Ψ : E → Z) {O : Set (D × Z)},
+  IsOpen O →
+    ContDiffOn ℝ (↑⊤) σ O →
+      ContDiffOn ℝ (↑⊤)
+          (fun q =>
+            quadraticCoefficientFunctional
+              (QuadraticMap.comp (G q.1) ↑↑(e.symm.trans (homogeneousCoordinateEquiv E)).symm))
+          O →
+        (∀ q ∈ O, QuadraticMap.PosDef (G q.1)) →
+          ∀ {X : Set E},
+            IsOpen X →
+              Set.MapsTo σ O X →
+                ContDiffOn ℝ (↑⊤) Ψ X →
+                  (∀ q ∈ O, Ψ (σ q) = q.2) →
+                    have ξ := fun q => e (1, σ q);
+                    have ν := fun q => (√((G q.1) (ξ q)))⁻¹ • ξ q;
+                    have χ := fun q => q.2.1 • ν (q.1, q.2.2);
+                    have π := fun ζ => (e.symm ζ).1⁻¹ • (e.symm ζ).2;
+                    have Λ := fun q => (√((G q.1) q.2), Ψ (π q.2));
+                    ∀ (p : D) (w : ℝ × Z),
+                      0 < w.1 →
+                        (p, w.2) ∈ O →
+                          ContDiffAt ℝ (↑⊤) χ (p, w) ∧
+                            ContDiffAt ℝ (↑⊤) Λ (p, χ (p, w)) ∧
+                              (fun q => Λ (q.1, χ q)) =ᶠ[nhds (p, w)] Prod.snd ∧ Λ (p, χ (p, w)) = w
+'CriticalEmbedding.NewBatch01.mixedStress_gram_family_radial_immersion_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

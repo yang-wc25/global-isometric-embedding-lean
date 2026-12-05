@@ -1,0 +1,53 @@
+{
+  "start_utc": "2026-12-05T22:10:23.690450+00:00",
+  "compiler": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "sources": {
+    "RadialFamilyImmersion/Gram": "4be643d02ee0f9d74a5926cdb39171ff87228d5b1c4ee29a36391f36e0c9246f"
+  },
+  "fresh_sources": [
+    "RadialFamilyImmersion/Gram"
+  ],
+  "independent_graph_sha256": "2665dba9b031fea804dcdb3cafe5a638b6e781788f59c304f190cbe87669ced1",
+  "project_source_count": 85,
+  "prerequisite_object_count": 84,
+  "query_sha256": "a145c10620aa8e6baa2e036707ae60c43c9bcc51248bd9fc9a6d1253306d53f8",
+  "entries": [
+    {
+      "source": "RadialFamilyImmersion/Gram",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "/workspace/scratch/bba1b095a077/audit_notes/joint-immersion-5y701fsu/CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.olean",
+        "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.lean"
+      ],
+      "start_utc": "2026-12-05T22:10:23.726574+00:00",
+      "finish_utc": "2026-12-05T22:10:27.361961+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "Audit",
+      "command": [
+        "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "/workspace/scratch/bba1b095a077/audit_notes/joint-immersion-5y701fsu/Audit.lean"
+      ],
+      "start_utc": "2026-12-05T22:10:27.362177+00:00",
+      "finish_utc": "2026-12-05T22:10:29.324909+00:00",
+      "exit_code": 0,
+      "raw_log_sha256": "56c1c261105f7defb5454019ad1130ed161f33d39a67e3782e1f86d4aa61dafd"
+    }
+  ],
+  "axioms": {
+    "mixedStress_gram_family_radial_immersion_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "all_verified": true,
+  "finish_utc": "2026-12-05T22:10:29.328599+00:00"
+}

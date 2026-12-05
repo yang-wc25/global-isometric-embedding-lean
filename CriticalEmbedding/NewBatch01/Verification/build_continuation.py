@@ -50,7 +50,9 @@ def main() -> int:
                                  'CriticalEmbedding.NewBatch01.NativeRadialSublevel',
                                  'CriticalEmbedding.NewBatch01.MovingPencil',
                                  'CriticalEmbedding.NewBatch01.RadialFamilyImmersion',
-                                 'CriticalEmbedding.NewBatch01.MovingSchur'])
+                                 'CriticalEmbedding.NewBatch01.MovingSchur',
+                                 'CriticalEmbedding.NewBatch01.MovingGram',
+                                 'CriticalEmbedding.NewBatch01.NativeRadialImmersion'])
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
     packet = root / 'CriticalEmbedding/NewBatch01'
@@ -106,7 +108,9 @@ def main() -> int:
                   'NativeRadialSublevel': 'native-radial-sublevel',
                   'MovingPencil': 'moving-pencil',
                   'RadialFamilyImmersion': 'radial-family-immersion',
-                  'MovingSchur': 'moving-schur'}[args.namespace.rsplit('.', 1)[1]]
+                  'MovingSchur': 'moving-schur',
+                  'MovingGram': 'moving-gram',
+                  'NativeRadialImmersion': 'native-radial-immersion'}[args.namespace.rsplit('.', 1)[1]]
     jobs = [
         (gate_label,
          [args.lake, 'build', args.namespace + '.All', args.namespace + '.Checks']),

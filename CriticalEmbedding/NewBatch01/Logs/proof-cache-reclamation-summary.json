@@ -1,0 +1,40 @@
+{
+  "authorization": "Root authorized four explicitly enumerated private historical object directories and exact-content atomic hardlink deduplication inside five other named retired prefixes, without any writes to sources, logs, other actors or active prefixes.",
+  "start_utc": "2026-12-05T22:38:25.492168+00:00",
+  "finish_utc": "2026-12-05T22:38:39.256309+00:00",
+  "status": "completed",
+  "retired_cache_write_policy": "These five content-sharing retired object prefixes are read-only historical inputs. Never open their artifacts for in-place writes. Any future producer must create a separate fresh output prefix. Atomic path replacement was used only for this authorized deduplication.",
+  "protected_baseline_counts": {
+    "moving-pencil-olean": 186,
+    "moving-schur-olean": 187
+  },
+  "protected_baselines_still_identical": true,
+  "directory_files_unlinked": 246,
+  "directory_regular_file_blocks_released": 50782208,
+  "attributed_regular_file_bytes_reclaimed": 91742208,
+  "disk_start": {
+    "block_size": 4096,
+    "available_bytes": 527097856,
+    "free_bytes": 1617616896,
+    "free_inodes": 880695
+  },
+  "disk_finish": {
+    "block_size": 4096,
+    "available_bytes": 610254848,
+    "free_bytes": 1700773888,
+    "free_inodes": 881243
+  },
+  "global_available_delta_bytes": 83156992,
+  "full_receipt_sha256": "06d9935527bece4d57c567aac4bcef4dbc8fa2180f4a991295f39f7c5b896930",
+  "full_receipt_bytes": 974512,
+  "record_source": "Actual proof-role reclamation receipt; detailed path/hash/inode inventory retained in its scratch directory.",
+  "deduplicated_groups": 230,
+  "deduplicated_extra_inodes": 278,
+  "deduplication_freed_bytes": 40960000,
+  "deleted_directory_names": [
+    "native-sublevel-current-olean",
+    "native-gram-current-olean",
+    "finite-readings-current-olean",
+    "olean"
+  ]
+}

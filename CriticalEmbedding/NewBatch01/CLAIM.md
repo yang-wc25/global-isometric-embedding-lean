@@ -301,3 +301,32 @@ operator regularity and all four actual right-kernel identities. No
 physical rank, ordinary-root, sign, probability or generic HD5/6 result
 is claimed. Only the material domain is explicitly restricted; the
 angular guard and all prior witnesses remain unchanged.
+
+MovingPencil is published as071b5eebdc848d8769767dbff458191d3d1efea5,
+parent/expected495cbbc731b7f50b1f2a934a537663915607a289, force=false,
+with46 complete readbacks and exact full-tree preservation (Issue7446935010).
+The next release is only AH31 RadialFamilyImmersion, one source and one
+name with all author, independent and canonical gates complete.
+
+AH34's complete NativeRadialImmersion/DAG.md was frozen with SHA256
+fedcc6d8311fb0c3f6f5ac15716808e697c3c55e81c3d6e7916a574315ea0cfa
+before Reference.lean existed. Root and the original independent reviewer
+checked every input against AH26, AH23, AH31 and the selected AH29 fields.
+Fresh main071b5eebdc848d8769767dbff458191d3d1efea5 and464 Issue comments
+show no competing ownership. After registration7446950862 the original proof agent
+alone implements the selected-family native radial readout restriction.
+The same metric, family and ambient readout are retained; three open
+domains and a visibly smaller positive angular radius are produced.
+The two proper guard inclusions use AH29's existing Nontrivial Z. The
+measure clause is only unconditional sublevel monotonicity. Uniform
+two-sided Hausdorff comparison and weighted laws remain B07, and actual
+sampling/physical geometry remains with the original owners. AH32,
+AH33, AH34 and NativeRadialMeasure production are excluded from the next
+single-name AH31 release.
+
+Before freezing that release, the latest main advanced to
+983d15ea009d299b36681396c7c952d5fdad224f. Its11 CompactParametrix
+handoff/evidence blobs were read and synchronized exactly, with no
+Lean, root-control, pin or current gate-input change. The B03 fixed-energy
+handoff retains the original Stress/B05 ownership and does not claim a
+producer already assigned to this window.

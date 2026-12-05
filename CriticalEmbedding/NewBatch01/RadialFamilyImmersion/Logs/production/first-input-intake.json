@@ -1,0 +1,34 @@
+[
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/GramFamily/Smooth.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/GramFamily/Smooth.lean",
+      "size": 3714,
+      "sha256": "13964b0e97272e418220a8e992198f4b82a4a8ec656adc2db0da530bedc898f7",
+      "git_blob": "a835a5d1c517acbb8f59af81a2e32cbde6ae1701"
+    },
+    "object": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/radial-immersion-family-oleans/CriticalEmbedding/NewBatch01/GramFamily/Smooth.olean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/GramFamily/Smooth.olean",
+      "size": 250720,
+      "sha256": "baf1bead232dcda86c8a6dd78b742f45b010057f409a591011766cfe74d0d911",
+      "git_blob": "6a77af1716f88f241d85d5fe34d991075b07952c"
+    }
+  },
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialImmersion/Gram.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialImmersion/Gram.lean",
+      "size": 7111,
+      "sha256": "d69dee8710491385e580f6397d562b91fbc81f39d4c6a7db123abb45cd608b27",
+      "git_blob": "8440c51ffb32cdc15263947c8d48db5dac0f2902"
+    },
+    "object": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/radial-immersion-family-oleans/CriticalEmbedding/NewBatch01/RadialImmersion/Gram.olean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/.lake/build/lib/lean/CriticalEmbedding/NewBatch01/RadialImmersion/Gram.olean",
+      "size": 489624,
+      "sha256": "6d45a4a645de9777be39b3ab5c7922f0fa320d550ab2210e512362712be592e9",
+      "git_blob": "efab33a40153864cc73f6e175ff4520e93370df4"
+    }
+  }
+]

@@ -1,0 +1,10 @@
+import CriticalEmbedding.NewBatch01.RadialFamilyImmersion.All
+
+set_option pp.deepTerms true
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @mixedStress_gram_family_radial_immersion_at
+#print axioms mixedStress_gram_family_radial_immersion_at
+
+end CriticalEmbedding.NewBatch01

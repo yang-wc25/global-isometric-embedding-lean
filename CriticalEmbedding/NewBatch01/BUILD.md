@@ -181,3 +181,23 @@ that dependency was subsequently built under its original default policy.
 No source belonging to its owner was modified. The current theorem uses
 the canonical norms and no new instance. AH31, AH32 and AH33 remain
 separate production scopes outside this publication.
+
+MovingPencil was published as `071b5eebdc848d8769767dbff458191d3d1efea5`
+with46 complete immutable readbacks and exact compare/full-tree preservation.
+The next single-source, single-name scope is
+[RadialFamilyImmersion/BUILD.md](RadialFamilyImmersion/BUILD.md). Its second
+author source/query and independent fresh source/query exited zero; the
+initial two function-inference errors are retained. The canonical explicit
+2940-job build, default2608-job build and fresh strict full-type query
+actually exited zero with74 unchanged inputs. Its direct published
+producer inputs are AH16a and AH20. It introduces no finite-dimensional,
+complete, Borel or nontrivial structure on the angular model. AH32, AH33
+and the newly registered native guard restriction are separate scopes.
+
+Two small cache-reclamation receipts record this window's response to the
+observed shared disk shortage. Only its already-extracted compressed
+download archives and verified redundant retired object files were
+removed or deduplicated. Every source, log, verification graph, active
+moving-pencil/Schur prefix and canonical build artifact was preserved;
+other windows were untouched. Historical hardlinked object prefixes are
+read-only: any future producer must use a fresh output prefix.

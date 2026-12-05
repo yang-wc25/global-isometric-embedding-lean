@@ -1,0 +1,15 @@
+CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.lean:93:4: error: Type mismatch
+  ContDiffAt.clm_apply (ContDiffAt.comp (p, χ (p, w)) ?m.1572 contDiffAt_fst)
+    (ContDiffAt.comp (p, χ (p, w)) (ContDiff.contDiffAt hfeat) contDiffAt_snd)
+has type
+  ContDiffAt ℝ ∞ (fun x => ((?m.1566 ∘ Prod.fst) x) ((feat ∘ Prod.snd) x)) (p, χ (p, w))
+but is expected to have type
+  ContDiffAt ℝ ∞ (fun q => (b q.1) (feat q.2)) (p, χ (p, w))
+CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.lean:102:54: error: Application type mismatch: The argument
+  contDiffAt_snd
+has type
+  ContDiffAt ?m.1768 ?m.1776 Prod.snd ?m.1777
+but is expected to have type
+  ContDiffAt ℝ ∞ (fun q => π q.2) (p, χ (p, w))
+in the application
+  ContDiffAt.comp (p, χ (p, w)) ?m.1767 contDiffAt_snd

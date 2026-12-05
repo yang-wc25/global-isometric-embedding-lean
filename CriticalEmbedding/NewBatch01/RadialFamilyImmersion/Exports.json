@@ -1,0 +1,33 @@
+{
+  "scope": "RadialFamilyImmersion",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.lean",
+      "bytes": 6282,
+      "sha256": "4be643d02ee0f9d74a5926cdb39171ff87228d5b1c4ee29a36391f36e0c9246f",
+      "git_blob": "cff43201450ed6cc5c4026e1bd40a9029e2f681a",
+      "declarations": [
+        "mixedStress_gram_family_radial_immersion_at"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/All.lean",
+      "bytes": 63,
+      "sha256": "fcc6a4e4f2a81858809dd12fb534348e1ebac9c3cdc8fd2e726a66ff314f63e1",
+      "git_blob": "0fe6c603646a50b6b83bb5fa3cc88a146c440770",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Checks.lean",
+      "bytes": 277,
+      "sha256": "e68215cca41de90e2fac5a33af6c4f27e59bf63d1cd710016344048bd448b2f9",
+      "git_blob": "a689b121ed5e88ad68093dff288f2cdc783dad58",
+      "declarations": []
+    }
+  ],
+  "source_count": 1,
+  "declaration_count": 1,
+  "main_theorem_proved": false
+}

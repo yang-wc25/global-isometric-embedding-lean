@@ -1,0 +1,67 @@
+[
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.lean",
+      "size": 6282,
+      "sha256": "4be643d02ee0f9d74a5926cdb39171ff87228d5b1c4ee29a36391f36e0c9246f",
+      "git_blob": "cff43201450ed6cc5c4026e1bd40a9029e2f681a"
+    },
+    "source_snapshot_sha256": "4be643d02ee0f9d74a5926cdb39171ff87228d5b1c4ee29a36391f36e0c9246f",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/radial-immersion-family-oleans/CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.olean",
+      "CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.lean"
+    ],
+    "start_utc": "2026-12-05T22:08:45.697638+00:00",
+    "end_utc": "2026-12-05T22:08:49.542175+00:00",
+    "exit": 0,
+    "log": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/radial-immersion-family-logs/second-Gram.log",
+      "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/radial-immersion-family-logs/second-Gram.log",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "unchanged": true,
+    "inputs_unchanged": true,
+    "object": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/radial-immersion-family-oleans/CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.olean",
+      "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/radial-immersion-family-oleans/CriticalEmbedding/NewBatch01/RadialFamilyImmersion/Gram.olean",
+      "size": 668008,
+      "sha256": "ff6761911890418ba97a929aa56b9f4590cd00134b08b173cc17335d8359ba48",
+      "git_blob": "dbcf4b95ad41cf4dfcf4f23da92cd6a19a558e62"
+    }
+  },
+  {
+    "source": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/AuditFamilyImmersion.lean",
+      "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/AuditFamilyImmersion.lean",
+      "size": 231,
+      "sha256": "48d72694f29cb20df88fab6b7d195dcf54dfabb2d71cb72c2e57f159d255baca",
+      "git_blob": "540a87116a0de9d6e8fb9785bb74971762432b53"
+    },
+    "source_snapshot_sha256": "48d72694f29cb20df88fab6b7d195dcf54dfabb2d71cb72c2e57f159d255baca",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "AuditFamilyImmersion.lean"
+    ],
+    "start_utc": "2026-12-05T22:08:49.553784+00:00",
+    "end_utc": "2026-12-05T22:08:51.504927+00:00",
+    "exit": 0,
+    "log": {
+      "path": "/workspace/scratch/bba1b095a077/reuse_notes/radial-immersion-family-logs/second-AuditFamilyImmersion.log",
+      "realpath": "/workspace/scratch/bba1b095a077/reuse_notes/radial-immersion-family-logs/second-AuditFamilyImmersion.log",
+      "size": 2306,
+      "sha256": "8e673c7fe75160ad06b52e571cde453bd9b91f8583ab285b232472acbbb1590e",
+      "git_blob": "29b4c7c44b42c5ed92fec5722d929c8776fc65b4"
+    },
+    "unchanged": true,
+    "inputs_unchanged": true
+  }
+]
