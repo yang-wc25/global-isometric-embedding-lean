@@ -1,0 +1,569 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseGlobalStability"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-05T00:00:50.807781+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightStability.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Reference/HeightStability.lean"]
+
+LEAN_END {"module": "CriticalEmbedding.Reference.HeightStability", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Reference/HeightStability.lean", "source_blob": "7f5720a8cd48776cc827ca07e6c99bbc865689a2", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightStability.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Reference/HeightStability.lean"], "exit": 0, "seconds": 3.372}
+
+LEAN_BEGIN 2026-12-05T00:00:54.180594+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightPathControl.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Reference/HeightPathControl.lean"]
+
+LEAN_END {"module": "CriticalEmbedding.Reference.HeightPathControl", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Reference/HeightPathControl.lean", "source_blob": "02f837a2ceb72818ff3dec1d3b9a3833ee3f7e91", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Reference/HeightPathControl.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Reference/HeightPathControl.lean"], "exit": 0, "seconds": 6.757}
+
+LEAN_BEGIN 2026-12-05T00:01:00.950691+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseGlobalStability.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:46:22: error: unexpected token ':='; expected '⟮'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:31:58: error: unsolved goals
+case hcoef
+n N : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace X M
+inst✝¹ : IsManifold 𝓘(ℝ, X) ∞ M
+inst✝ : CompactSpace M
+g : Draft.Metric n M
+u : M → Y
+hu : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ u
+this : RiemannianBundle (TangentSpace 𝓘(ℝ, X)) := { g := ContMDiffRiemannianMetric.toRiemannianMetric g }
+B : Phase1.CovariantTwoTensorField n M
+hB : Phase1.IsSmoothSymmetricTensor B
+heq : ∀ (x : M) (v w : TangentSpace 𝓘(ℝ, X) x), ((B x) v) w = ((GlobalEmbedding.Paper.inducedMetric u x) v) w
+A : ℝ
+hA : 0 ≤ A
+hb : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, X) x), ((B x) v) v ≤ A * ((g.inner x) v) v
+D : ℝ
+hval : ∀ x ∈ univ, ‖u x‖ ≤ D
+C : ℝ := max D (A + 1)
+hC : 0 < C
+x : M
+v : TangentSpace 𝓘(ℝ, X) x
+hs : ‖(d% u x) v‖ ^ 2 ≤ A * ‖v‖ ^ 2
+hv : ((g.inner x) v) v = ‖v‖ ^ 2
+⊢ A ≤ sorry
+
+n N : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace X M
+inst✝¹ : IsManifold 𝓘(ℝ, X) ∞ M
+inst✝ : CompactSpace M
+g : Draft.Metric n M
+u : M → Y
+hu : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ u
+this : RiemannianBundle (TangentSpace 𝓘(ℝ, X)) := { g := ContMDiffRiemannianMetric.toRiemannianMetric g }
+B : Phase1.CovariantTwoTensorField n M
+hB : Phase1.IsSmoothSymmetricTensor B
+heq : ∀ (x : M) (v w : TangentSpace 𝓘(ℝ, X) x), ((B x) v) w = ((GlobalEmbedding.Paper.inducedMetric u x) v) w
+A : ℝ
+hA : 0 ≤ A
+hb : ∀ (x : M) (v : TangentSpace 𝓘(ℝ, X) x), ((B x) v) v ≤ A * ((g.inner x) v) v
+D : ℝ
+hval : ∀ x ∈ univ, ‖u x‖ ≤ D
+C : ℝ := max D (A + 1)
+hC : 0 < C
+x : M
+v : TangentSpace 𝓘(ℝ, X) x
+hs : ‖(d% u x) v‖ ^ 2 ≤ A * ‖v‖ ^ 2
+hv : ((g.inner x) v) v = ‖v‖ ^ 2
+hcoef : A ≤ sorry
+⊢ ‖(d% u x) v‖ ≤ C * ‖v‖
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:89:15: error: unexpected token '|*'; expected '|' or '|ₘ'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:87:81: error: unsolved goals
+case calc.step
+n N : ℕ
+M : Type u_1
+inst✝⁵ : TopologicalSpace M
+inst✝⁴ : ChartedSpace X M
+inst✝³ : IsManifold 𝓘(ℝ, X) ∞ M
+inst✝² : CompactSpace M
+g : Draft.Metric n M
+F : M → Y
+T : ℝ
+hT : T ≠ 0
+K : M × ℝ → Y
+a ψ : M → ℝ
+r : { b // 0 < b }
+hF : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ F
+hK : ContMDiff (𝓘(ℝ, X).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Y) ∞ K
+ha : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ a
+hψ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ ψ
+hi : ∀ (x : M), Function.Injective ⇑(mfderiv% F x)
+this : RiemannianBundle (TangentSpace 𝓘(ℝ, X)) := { g := ContMDiffRiemannianMetric.toRiemannianMetric g }
+G : ℝ → M → Y := globalMap F T K a ψ r
+hg : ∀ (μ : ℝ), ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ (G μ)
+U : M → Y := fun x => (1 / 2) • (G 1 x - G (-1) x)
+W : M → Y := fun x => (1 / 2) • (G 1 x + G (-1) x) - F x
+hhalf : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => 1 / 2
+hu : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ U
+hw : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ W
+A : ℝ
+hA : A > 0
+hU : ∀ (x : M), ‖U x‖ ≤ A ∧ ‖d% U x‖ ≤ A
+B : ℝ
+hB : B > 0
+hW : ∀ (x : M), ‖W x‖ ≤ B ∧ ‖d% W x‖ ≤ B
+μ : ℝ
+hμ : |μ| ≤ 1
+e : M → Y := fun x => globalMap F T K a ψ r μ x - F x
+he : e = fun x => μ • U x + μ ^ 2 • W x
+sqμ : |μ ^ 2| ≤ |μ|
+Z : Type u_2
+inst✝¹ : NormedAddCommGroup Z
+inst✝ : NormedSpace ℝ Z
+u w : Z
+hu' : ‖u‖ ≤ A
+hw' : ‖w‖ ≤ B
+⊢ |μ| ≤ (A + B) * |μ|
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:63:78: error: unsolved goals
+n N : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace X M
+inst✝¹ : IsManifold 𝓘(ℝ, X) ∞ M
+inst✝ : CompactSpace M
+g : Draft.Metric n M
+F : M → Y
+T : ℝ
+hT : T ≠ 0
+K : M × ℝ → Y
+a ψ : M → ℝ
+r : { b // 0 < b }
+hF : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ F
+hK : ContMDiff (𝓘(ℝ, X).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Y) ∞ K
+ha : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ a
+hψ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ ψ
+hi : ∀ (x : M), Function.Injective ⇑(mfderiv% F x)
+this : RiemannianBundle (TangentSpace 𝓘(ℝ, X)) := { g := ContMDiffRiemannianMetric.toRiemannianMetric g }
+G : ℝ → M → Y := globalMap F T K a ψ r
+hg : ∀ (μ : ℝ), ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ (G μ)
+U : M → Y := fun x => (1 / 2) • (G 1 x - G (-1) x)
+W : M → Y := fun x => (1 / 2) • (G 1 x + G (-1) x) - F x
+hhalf : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => 1 / 2
+hu : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ U
+hw : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ W
+A : ℝ
+hA : A > 0
+hU : ∀ (x : M), ‖U x‖ ≤ A ∧ ‖d% U x‖ ≤ A
+B : ℝ
+hB : B > 0
+hW : ∀ (x : M), ‖W x‖ ≤ B ∧ ‖d% W x‖ ≤ B
+μ : ℝ
+hμ : |μ| ≤ 1
+e : M → Y := fun x => globalMap F T K a ψ r μ x - F x
+he : e = fun x => μ • U x + μ ^ 2 • W x
+sqμ : |μ ^ 2| ≤ |μ|
+est :
+  ∀ {Z : Type u_2} [inst : NormedAddCommGroup Z] [inst_1 : NormedSpace ℝ Z] (u w : Z),
+    ‖u‖ ≤ A → ‖w‖ ≤ B → ‖μ • u + μ ^ 2 • w‖ ≤ (A + B) * |μ|
+⊢ ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ e ∧ ∀ (x : M), ‖e x‖ ≤ (A + B) * |μ| ∧ ‖mfderiv% e x‖ ≤ (A + B) * |μ|
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:124:10: error(lean.unknownIdentifier): Unknown identifier `IsClosedEmbedding`
+
+Note: It is not possible to treat `IsClosedEmbedding` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:125:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:114:8: error: (kernel) unknown constant 'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_displacement_bound'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:166:27: error(lean.unknownIdentifier): Unknown identifier `IsClosedEmbedding`
+
+Note: It is not possible to treat `IsClosedEmbedding` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:169:2: error: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:156:8: error: (kernel) unknown constant 'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_displacement_bound'
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_immersive_embedding' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ exists_fixed_width_immersive_embedding]
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_displacement_bound' does not depend on any axioms
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_embedding_radius' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ exists_fixed_width_embedding_radius]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseGlobalStability", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean", "source_blob": "3905de7495fc317b15282372b414c185235debbe", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseGlobalStability.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean"], "exit": 1, "seconds": 8.501}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseGlobalStability"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-05T00:01:45.212492+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseGlobalStability.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:101:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  d% ((fun x => μ) • U + (fun x => μ ^ 2) • W) ?m.1618
+in the target expression
+  d% ((fun y => μ • U y) + fun y => μ ^ 2 • W y) x = μ • d% U x + μ ^ 2 • d% W x
+
+n N : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace X M
+inst✝¹ : IsManifold 𝓘(ℝ, X) ∞ M
+inst✝ : CompactSpace M
+g : Draft.Metric n M
+F : M → Y
+T : ℝ
+hT : T ≠ 0
+K : M × ℝ → Y
+a ψ : M → ℝ
+r : { b // 0 < b }
+hF : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ F
+hK : ContMDiff (𝓘(ℝ, X).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Y) ∞ K
+ha : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ a
+hψ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ ψ
+hi : ∀ (x : M), Function.Injective ⇑(mfderiv% F x)
+this : RiemannianBundle (TangentSpace 𝓘(ℝ, X)) := { g := ContMDiffRiemannianMetric.toRiemannianMetric g }
+G : ℝ → M → Y := globalMap F T K a ψ r
+hg : ∀ (μ : ℝ), ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ (G μ)
+U : M → Y := fun x => (1 / 2) • (G 1 x - G (-1) x)
+W : M → Y := fun x => (1 / 2) • (G 1 x + G (-1) x) - F x
+hhalf : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => 1 / 2
+hu : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ U
+hw : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ W
+A : ℝ
+hA : A > 0
+hU : ∀ (x : M), ‖U x‖ ≤ A ∧ ‖d% U x‖ ≤ A
+B : ℝ
+hB : B > 0
+hW : ∀ (x : M), ‖W x‖ ≤ B ∧ ‖d% W x‖ ≤ B
+μ : ℝ
+hμ : |μ| ≤ 1
+e : M → Y := fun x => globalMap F T K a ψ r μ x - F x
+he : e = fun x => μ • U x + μ ^ 2 • W x
+sqμ : |μ ^ 2| ≤ |μ|
+est :
+  ∀ {Z : Type} [inst : NormedAddCommGroup Z] [inst_1 : NormedSpace ℝ Z] (u w : Z),
+    ‖u‖ ≤ A → ‖w‖ ≤ B → ‖μ • u + μ ^ 2 • w‖ ≤ (A + B) * |μ|
+hm₁ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => μ
+hm₂ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => μ ^ 2
+x : M
+f : M → Y := fun y => μ • U y + μ ^ 2 • W y
+⊢ d% ((fun y => μ • U y) + fun y => μ ^ 2 • W y) x = μ • d% U x + μ ^ 2 • d% W x
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:53:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:129:14: error: Invalid projection: Index `2` is invalid for this structure; the only valid index is 1
+
+Note: The expression
+  hheight
+has type `ℝ` which has only 1 field
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:124:66: error: unsolved goals
+n N : ℕ
+M : Type u_1
+inst✝⁴ : TopologicalSpace M
+inst✝³ : ChartedSpace X M
+inst✝² : IsManifold 𝓘(ℝ, X) ∞ M
+inst✝¹ : CompactSpace M
+inst✝ : T2Space M
+g : Draft.Metric n M
+F : M → Y
+T : ℝ
+hT : T ≠ 0
+K : M × ℝ → Y
+a ψ : M → ℝ
+r : { b // 0 < b }
+hF : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ F
+hK : ContMDiff (𝓘(ℝ, X).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Y) ∞ K
+ha : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ a
+hψ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ ψ
+hi : ∀ (x : M), Function.Injective ⇑(mfderiv% F x)
+this : RiemannianBundle (TangentSpace 𝓘(ℝ, X)) := { g := ContMDiffRiemannianMetric.toRiemannianMetric g }
+d : RiemannianBundle (TangentSpace 𝓘(ℝ, X)) := { g := ContMDiffRiemannianMetric.toRiemannianMetric g }
+cb : M → M → ℝ := fun x y => (riemannianEDist 𝓘(ℝ, X) x y).toReal
+db hheight C : ℝ
+hC : C > 0
+hbound :
+  ∀ (μ : ℝ),
+    |μ| ≤ 1 →
+      have e := fun x => globalMap F T K a ψ r μ x - F x;
+      ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ e ∧ ∀ (x : M), ‖e x‖ ≤ C * |μ| ∧ ‖mfderiv% e x‖ ≤ C * |μ|
+hcb : CauSeq.Completion.Cauchy abs
+⊢ Draft.heightMargins F cb db hheight →
+    ∃ δ > 0,
+      ∀ (μ : ℝ),
+        |μ| < δ →
+          Draft.heightMargins (globalMap F T K a ψ r μ) cb (db / 2) (hheight / 2) ∧
+            IsClosedEmbedding (globalMap F T K a ψ r μ)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:114:8: error: (kernel) unknown constant 'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_displacement_bound'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:171:94: error: Application type mismatch: The argument
+  cb
+has type
+  M → M → ℝ
+of sort `Type u_1` but is expected to have type
+  ℝ
+of sort `Type` in the application
+  exists_fixed_width_embedding_radius g F T hT K a ψ r hF hK ha hψ hi cb
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:176:9: error: Invalid `⟨...⟩` notation: The expected type
+  Draft.heightMargins F cb db hm →
+    ∃ δ > 0,
+      ∃ b > 0,
+        ∀ (μ : ℝ),
+          |μ| < δ →
+            let G := globalMap F T K a ψ r μ;
+            ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ G ∧
+              IsClosedEmbedding G ∧
+                Draft.heightMargins G cb (db / 2) (hm / 2) ∧
+                  (∀ (x : M), Function.Injective ⇑(mfderiv% G x)) ∧
+                    ∀ (x : M) (v : TangentSpace 𝓘(ℝ, X) x), b * ‖v‖ ≤ ‖(d% G x) v‖
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:177:8: error: No goals to be solved
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:156:8: error: (kernel) unknown constant 'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_displacement_bound'
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_immersive_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exists_fixed_width_immersive_embedding]
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_displacement_bound' does not depend on any axioms
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_embedding_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ exists_fixed_width_embedding_radius]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseGlobalStability", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean", "source_blob": "0115cff9dd65c758a9131ec4d87e5c29e6ee6a89", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseGlobalStability.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean"], "exit": 1, "seconds": 19.855}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseGlobalStability"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-05T00:03:09.185198+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseGlobalStability.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:107:27: error: Application type mismatch: The argument
+  (hW x).right
+has type
+  @norm (TangentSpace 𝓘(ℝ, X) x →L[ℝ] Y) ContinuousLinearMap.hasOpNorm (d% W x) ≤ B
+but is expected to have type
+  @norm ?m.1758 NormedAddCommGroup.toNorm ?m.1762 ≤ B
+in the application
+  est ?m.1761 ?m.1762 ?m.1765 (hW x).right
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:110:2: error: Tactic `apply` failed: could not unify the conclusion of `ContinuousLinearMap.opNorm_le_bound (mfderiv% f x)
+  (norm_nonneg ?m.1844)`
+  ‖mfderiv% f x‖ ≤ @norm ?m.1842 SeminormedAddGroup.toNorm ?m.1844
+with the goal
+  ‖mfderiv% f x‖ ≤ @norm (TangentSpace 𝓘(ℝ, X) x →L[ℝ] Y) ContinuousLinearMap.hasOpNorm (d% f x)
+
+Note: The full type of `ContinuousLinearMap.opNorm_le_bound (mfderiv% f x) (norm_nonneg ?m.1844)` is
+  (∀ (x_1 : TangentSpace 𝓘(ℝ, X) x), ‖(mfderiv% f x) x_1‖ ≤ ‖?m.1844‖ * ‖x_1‖) → ‖mfderiv% f x‖ ≤ ‖?m.1844‖
+
+n N : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace X M
+inst✝¹ : IsManifold 𝓘(ℝ, X) ∞ M
+inst✝ : CompactSpace M
+g : Draft.Metric n M
+F : M → Y
+T : ℝ
+hT : T ≠ 0
+K : M × ℝ → Y
+a ψ : M → ℝ
+r : { b // 0 < b }
+hF : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ F
+hK : ContMDiff (𝓘(ℝ, X).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Y) ∞ K
+ha : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ a
+hψ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ ψ
+hi : ∀ (x : M), Function.Injective ⇑(mfderiv% F x)
+this : RiemannianBundle (TangentSpace 𝓘(ℝ, X)) := ⋯
+G : ℝ → M → Y := ⋯
+hg : ∀ (μ : ℝ), ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ (G μ)
+U : M → Y := ⋯
+W : M → Y := ⋯
+hhalf : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => 1 / 2
+hu : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ U
+hw : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ W
+A : ℝ
+hA : A > 0
+hU : ∀ (x : M), ‖U x‖ ≤ A ∧ ‖d% U x‖ ≤ A
+B : ℝ
+hB : B > 0
+hW : ∀ (x : M), ‖W x‖ ≤ B ∧ ‖d% W x‖ ≤ B
+μ : ℝ
+hμ : |μ| ≤ 1
+e : M → Y := ⋯
+he : e = fun x => μ • U x + μ ^ 2 • W x
+sqμ : |μ ^ 2| ≤ |μ|
+est :
+  ∀ {Z : Type} [inst : NormedAddCommGroup Z] [inst_1 : NormedSpace ℝ Z] (u w : Z),
+    ‖u‖ ≤ A → ‖w‖ ≤ B → ‖μ • u + μ ^ 2 • w‖ ≤ (A + B) * |μ|
+hm₁ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => μ
+hm₂ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => μ ^ 2
+x : M
+f : M → Y := ⋯
+hUμ : (MDiffAt fun y => μ • U y) x
+hWμ : (MDiffAt fun y => μ ^ 2 • W y) x
+hD : d% f x = μ • d% U x + μ ^ 2 • d% W x
+hb : ‖d% f x‖ ≤ (A + B) * |μ|
+⊢ ‖mfderiv% f x‖ ≤ ‖d% f x‖
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_immersive_embedding' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_displacement_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_embedding_radius' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseGlobalStability", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean", "source_blob": "a72e58640179408a710369bbc4d5e56e0ed4dcd6", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseGlobalStability.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean"], "exit": 1, "seconds": 12.887}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseGlobalStability"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-05T00:05:29.565375+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseGlobalStability.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:113:15: error: unexpected token '|*'; expected '|' or '|ₘ'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:109:15: error: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:109:45: error: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:105:44: error: unsolved goals
+case calc.step
+n N : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace X M
+inst✝¹ : IsManifold 𝓘(ℝ, X) ∞ M
+inst✝ : CompactSpace M
+g : Draft.Metric n M
+F : M → Y
+T : ℝ
+hT : T ≠ 0
+K : M × ℝ → Y
+a ψ : M → ℝ
+r : { b // 0 < b }
+hF : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ F
+hK : ContMDiff (𝓘(ℝ, X).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Y) ∞ K
+ha : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ a
+hψ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ ψ
+hi : ∀ (x : M), Function.Injective ⇑(mfderiv% F x)
+this : RiemannianBundle (TangentSpace 𝓘(ℝ, X)) := { g := ContMDiffRiemannianMetric.toRiemannianMetric g }
+G : ℝ → M → Y := globalMap F T K a ψ r
+hg : ∀ (μ : ℝ), ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ (G μ)
+U : M → Y := fun x => (1 / 2) • (G 1 x - G (-1) x)
+W : M → Y := fun x => (1 / 2) • (G 1 x + G (-1) x) - F x
+hhalf : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => 1 / 2
+hu : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ U
+hw : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ W
+A : ℝ
+hA : A > 0
+hU : ∀ (x : M), ‖U x‖ ≤ A ∧ ‖d% U x‖ ≤ A
+B : ℝ
+hB : B > 0
+hW : ∀ (x : M), ‖W x‖ ≤ B ∧ ‖d% W x‖ ≤ B
+μ : ℝ
+hμ : |μ| ≤ 1
+e : M → Y := fun x => globalMap F T K a ψ r μ x - F x
+he : e = fun x => μ • U x + μ ^ 2 • W x
+sqμ : |μ ^ 2| ≤ |μ|
+est :
+  ∀ {Z : Type} [inst : NormedAddCommGroup Z] [inst_1 : NormedSpace ℝ Z] (u w : Z),
+    ‖u‖ ≤ A → ‖w‖ ≤ B → ‖μ • u + μ ^ 2 • w‖ ≤ (A + B) * |μ|
+hm₁ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => μ
+hm₂ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => μ ^ 2
+x : M
+f : M → Y := fun y => μ • U y + μ ^ 2 • W y
+hUμ : (MDiffAt fun y => μ • U y) x
+hWμ : (MDiffAt fun y => μ ^ 2 • W y) x
+hD : d% f x = μ • d% U x + μ ^ 2 • d% W x
+v : TangentSpace 𝓘(ℝ, X) x
+h₁ : ‖(d% U x) v‖ ≤ A * ‖v‖
+h₂ : ‖(d% W x) v‖ ≤ B * ‖v‖
+⊢ |μ| ≤ (A + B) * |μ| * ‖v‖
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean:63:78: error: unsolved goals
+n N : ℕ
+M : Type u_1
+inst✝³ : TopologicalSpace M
+inst✝² : ChartedSpace X M
+inst✝¹ : IsManifold 𝓘(ℝ, X) ∞ M
+inst✝ : CompactSpace M
+g : Draft.Metric n M
+F : M → Y
+T : ℝ
+hT : T ≠ 0
+K : M × ℝ → Y
+a ψ : M → ℝ
+r : { b // 0 < b }
+hF : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ F
+hK : ContMDiff (𝓘(ℝ, X).prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, Y) ∞ K
+ha : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ a
+hψ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ ψ
+hi : ∀ (x : M), Function.Injective ⇑(mfderiv% F x)
+this : RiemannianBundle (TangentSpace 𝓘(ℝ, X)) := { g := ContMDiffRiemannianMetric.toRiemannianMetric g }
+G : ℝ → M → Y := globalMap F T K a ψ r
+hg : ∀ (μ : ℝ), ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ (G μ)
+U : M → Y := fun x => (1 / 2) • (G 1 x - G (-1) x)
+W : M → Y := fun x => (1 / 2) • (G 1 x + G (-1) x) - F x
+hhalf : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => 1 / 2
+hu : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ U
+hw : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, Y) ∞ W
+A : ℝ
+hA : A > 0
+hU : ∀ (x : M), ‖U x‖ ≤ A ∧ ‖d% U x‖ ≤ A
+B : ℝ
+hB : B > 0
+hW : ∀ (x : M), ‖W x‖ ≤ B ∧ ‖d% W x‖ ≤ B
+μ : ℝ
+hμ : |μ| ≤ 1
+e : M → Y := fun x => globalMap F T K a ψ r μ x - F x
+he : e = fun x => μ • U x + μ ^ 2 • W x
+sqμ : |μ ^ 2| ≤ |μ|
+est :
+  ∀ {Z : Type} [inst : NormedAddCommGroup Z] [inst_1 : NormedSpace ℝ Z] (u w : Z),
+    ‖u‖ ≤ A → ‖w‖ ≤ B → ‖μ • u + μ ^ 2 • w‖ ≤ (A + B) * |μ|
+hm₁ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => μ
+hm₂ : ContMDiff 𝓘(ℝ, X) 𝓘(ℝ, ℝ) ∞ fun x => μ ^ 2
+x : M
+f : M → Y := fun y => μ • U y + μ ^ 2 • W y
+hUμ : (MDiffAt fun y => μ • U y) x
+hWμ : (MDiffAt fun y => μ ^ 2 • W y) x
+hD : d% f x = μ • d% U x + μ ^ 2 • d% W x
+hb : ‖d% f x‖ ≤ (A + B) * |μ|
+⊢ ‖(mfderiv% fun x => μ • U x + μ ^ 2 • W x) x‖ ≤ (A + B) * |μ|
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_immersive_embedding' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_displacement_bound' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_embedding_radius' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseGlobalStability", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean", "source_blob": "769c9eb5dc423cb48ce0e8d964e1fd74577f70b2", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseGlobalStability.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean"], "exit": 1, "seconds": 10.91}
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseGlobalStability"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-05T00:05:50.400828+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseGlobalStability.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean"]
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_immersive_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_displacement_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseGlobalStability.exists_fixed_width_embedding_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseGlobalStability", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean", "source_blob": "d40507cf51aeb317f6d154a18766ff92c0b19fe6", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseGlobalStability.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseGlobalStability.lean"], "exit": 0, "seconds": 12.644}

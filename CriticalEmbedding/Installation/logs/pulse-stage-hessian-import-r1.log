@@ -1,0 +1,29 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 719cf8131edf78ce6e11be75f7ab1924ef56969e3c5b94d3e54f75469d9ac6e3 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStageHessian.lean
+SHA256 f8d43786bdcf1b0a84f70fb4cdc845d017c9f0a5867a215efa441852258b3250 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-stage-hessian-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-stage-hessian-consumer.lean']
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-stage-hessian-consumer.lean:22:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ ⇑I.toContinuousLinearMap ?m.221
+in the target expression
+  Function.Injective ⇑(fderiv ℝ (⇑I) x)
+
+I : E →ₗᵢ[ℝ] V
+e : V
+k : E →L[ℝ] ℝ
+a μ : ℝ
+x v w : E
+K : E × ℝ → V := fun q => Real.cos q.2 • e
+θ : E → ℝ := fun y => Real.sin (k y)
+T : ℝ := 2 * Real.pi
+⊢ Function.Injective ⇑(fderiv ℝ (⇑I) x)
+'CriticalEmbedding.Installation.PulseStageHessian.companionHessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseStageHessian.tangent_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseStageHessian.stage_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 1

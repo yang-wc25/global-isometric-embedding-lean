@@ -150,3 +150,7 @@ arbitrary-manifold endpoint and its explicitly identified producers remain open.
 ## 同一图的实际阶段与 H1 局部生产
 
 [Stages.md](Stages.md) 记录 `184933d` 之后的 107 条实际证明：同一原图的局部法向二架和固定高度更新、完整脉冲 Gram 与物理居中、全阶普通圈 Hessian/泄漏/polar 响应及实际角色菜单。源码和公理闭包由 [StageValidation.json](StageValidation.json)、[StageChecks.lean](StageChecks.lean) 以及 `Verification/verify_stages.py` 核验。完整 Theorem 1、同一 g′ 的 H2 producer 和联合安装 section 仍未闭合。
+
+## 原度量的共同窗口与实际全局脉冲
+
+[Stability.md](Stability.md) 记录 `7e54e3` 后的 62 条实际证明：原有限法向覆盖的真实搬运、同一独立度量下 signed H1 更新及共同裕量、完整普通圈有限阶形状、非等距图册中的同一全局脉冲、实际 joint profile 全角预算和完整脉冲 Hessian。全部 81 个证明/数据声明由 [StabilityValidation.json](StabilityValidation.json)、[StabilityChecks.lean](StabilityChecks.lean) 及本路径验证脚本核验。固定宽度的全局阈值与所有宽度统一阈值分开陈述；一般非空流形的同一 g′ 初始 producer、完整 pulse H6/H7 和 Theorem 1 仍需证明。

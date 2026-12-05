@@ -1,0 +1,123 @@
+One frequency for the entire signed window on the actual critical height graph
+Use the actual H1 Gram errors at signed amplitudes +1 and -1, at one frequency chosen after a requested positive accuracy. Bilinearity gives the true mixed error R(l) = l*L+l^2*B. Interpolation of R(+1),R(-1) uses coefficients whose absolute sum is exactly |l| for |l|<=1. Thus the single frequency controls all signed scales with mixed residual tolerance |l|*eta. Normalizing each nonzero tangent argument gives the product of the actual reduced-metric norms, also valid for zero tangent vectors.
+The physical b, delta, reduced metric and component margins originate in the independently prescribed g before the later immersed P. One old two-column cover, one derivative budget p and signed scale ceiling l0 are chosen before eta, then a common L controls every frequency f>=L and every |l|<=l0. The resulting true critical graph is a smooth closed embedding with both original height margins. It has the mixed original-g residual bound, C0 and C1 horizontal control, and actual normal columns transported on the original patches.
+The independent consumer tests a numerical polynomial with a nonzero linear term and takes the negative interior scale -l0/2, zero and the positive endpoint at one single frequency. It reads the same critical graph height margins and mixed g residual on arbitrary tangent vectors. This is one supported primitive of a given horizontal immersion. It does not produce the immersion, a full square decomposition or a uniform H2 approximation contract.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1PrimitiveTransport.lean
+8b801fef2a0669fa7569f98ad9ad0fdfc82d3fd4
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1SimultaneousHeight.lean
+1c2a69e4c9d2a09d6ae23e16d4cdd11fe9c04e73
+exit 0
+$ git hash-object CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean
+38ab39f6c58e7a02de7342bac4ec3dc55bff11a5
+exit 0
+$ git hash-object CriticalEmbedding/Reference/MetricReserve.lean
+81ee08351a824f6ddd8560ce6438ad4c61de2ab9
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Initialization/Initialization/Geometry/CoframeFreezing.lean src/Probes/NormalPolar/Smooth.lean src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob f1b958be48e7e66bd12c96620c8a38fa65f56d53	src/Initialization/Initialization/Geometry/CoframeFreezing.lean
+100644 blob 1a9d3ef19f1e9128cd6ad975f09c45e5c4e14de5	src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob 92d4949fa735267c96c5955de54804b6fff8ea81	src/Probes/NormalPolar/Smooth.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1SignedGramWindow.lean
+9a093b4a55c781851a5162ec54f5f0b45d708a39
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/H1SignedGramWindow.olean CriticalEmbedding/Installation/H1SignedGramWindow.lean
+'CriticalEmbedding.Installation.signed_quadratic_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.bilinear_error_bound_from_units' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.scaled_horizontal_gram_polynomial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_common_signed_primitive_gram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_signed_primitive_critical_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.H1SignedGramWindow
+
+noncomputable section
+open Bundle Manifold Set Filter Topology GlobalEmbedding.Paper
+open scoped ContDiff Topology InnerProductSpace
+open CriticalEmbedding CriticalEmbedding.Installation
+
+-- The mixed linear term is nonzero here; the negative endpoint contributes.
+example : |(-1/2:ℝ)*3+(-1/2:ℝ)^2*(-2)| ≤ |(-1/2:ℝ)| * 5 := by
+  exact signed_quadratic_error_bound 3 (-2) (-1/2) 5 (by norm_num) (by norm_num) (by norm_num)
+
+-- Among the allowed signed amplitudes take -l0/2, zero and l0, after a
+-- single actual frequency is specified. On the very same critical graph,
+-- each choice preserves the original component height margins and controls
+-- the mixed error on arbitrary, unbounded tangent vectors. Here the
+-- prescribed g both fixes the height initially and appears in the residual.
+example {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let d := fun x y : M => (riemannianEDist 𝓘(ℝ,E n) x y).toReal
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M) (cb db : ℝ),
+    ∀ (P : M → E (2*n-1)), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ P →
+      (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) P x)) →
+      letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g'.toRiemannianMetric⟩
+      ∃ (s : Finset M) (U : s → Set M) (e : s → Fin 2 → M → E (2*n-1)),
+        (univ : Set M) ⊆ ⋃ i, U i ∧
+        ∀ (i : s) (a φ : M → ℝ), tsupport a ⊆ U i →
+          ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ a → ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ φ →
+          ∃ l₀ > (0:ℝ), ∀ η > (0:ℝ), ∃ f > (0:ℝ), ∀ l : ℝ, (l = -l₀/2 ∨ l = 0 ∨ l = l₀) →
+            let Q := P + Reference.primitiveCorrection f (fun y => l*a y) φ (e i 0) (e i 1)
+            let F := initialCriticalGraph hn δ Q b
+            IsClosedEmbedding F ∧ Reference.Draft.heightMargins F d cb db ∧
+            ∀ x (v w : TangentSpace 𝓘(ℝ,E n) x),
+              |originalResidual g F x v w - (g'.inner x v w - inducedMetric (I := 𝓘(ℝ,E n)) P x v w -
+                (l*a x)^2 * mvfderiv 𝓘(ℝ,E n) φ x v * mvfderiv 𝓘(ℝ,E n) φ x w)| ≤ |l| * η * ‖v‖ * ‖w‖ := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro d
+  obtain ⟨b,δ,g',cb,db,_,_,_,_,control⟩ := exists_signed_primitive_critical_graph hn g
+  refine ⟨b,δ,g',cb,db,?_⟩
+  intro P hP hi
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g'.toRiemannianMetric⟩
+  obtain ⟨s,U,e,a₀,ha₀,_,cov,work⟩ := control P hP hi
+  refine ⟨s,U,e,cov,?_⟩
+  intro i a φ hs ha hφ
+  obtain ⟨l₀,hlo,_,price⟩ := work i a φ hs (fun x _ => ha x) (fun x _ => hφ x) (a₀/12)
+    (by positivity) (by linarith)
+  refine ⟨l₀,hlo,?_⟩
+  intro η hη
+  obtain ⟨L,hL,actual⟩ := price η hη
+  refine ⟨L,by linarith,?_⟩
+  intro l hsign Q F
+  have hl : |l| ≤ l₀ := by
+    rcases hsign with h | h | h
+    · rw [h,abs_div,abs_neg,abs_of_pos hlo]
+      norm_num
+      linarith
+    · simpa only [h,abs_zero] using hlo.le
+    · rw [h,abs_of_pos hlo]
+  obtain ⟨_,hclosed,_,hm,_,_,_,_,mixed⟩ := actual L le_rfl l hl
+  exact ⟨hclosed,hm,mixed⟩
+
+#print axioms exists_signed_primitive_critical_graph
+#print axioms signed_quadratic_error_bound
+-- stdin ends
+'CriticalEmbedding.Installation.exists_signed_primitive_critical_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.signed_quadratic_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

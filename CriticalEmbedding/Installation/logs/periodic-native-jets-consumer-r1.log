@@ -1,0 +1,31 @@
+BEGIN 2026-12-05T00:02:08.523302+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/periodic-native-jets-consumer.lean"]
+source_sha256 7fe735f80d2f2780cda897335a3c0bb7a0def0e5768b2908d35bc5c3e5eb476e
+source_blob f64cf52f6bd7cff35b645365d339436f15c38449
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/periodic-native-jets-consumer.lean:25:12: error: Type mismatch: After simplification, term
+  hx
+ has type
+  x ∈ Icc (-1) 1
+but is expected to have type
+  -1 ≤ x ∧ x ≤ 1
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/periodic-native-jets-consumer.lean:71:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun y => (↑s)⁻¹ * ((↑s * y) ^ 2 + 1)
+in the target expression
+  HasDerivAt (fun y => (↑s)⁻¹ * (((fun y => ↑s * id y) ^ 2) y + 1)) ((↑s)⁻¹ * (↑2 * (↑s * id 1) ^ (2 - 1) * (↑s * 1))) 1
+
+s : { r // 0 < r }
+h :
+  HasDerivAt (fun y => (↑s)⁻¹ * (((fun y => ↑s * id y) ^ 2) y + 1)) ((↑s)⁻¹ * (↑2 * (↑s * id 1) ^ (2 - 1) * (↑s * 1))) 1
+he : (fun y => (↑s)⁻¹ * (↑s * y) ^ 2 + (↑s)⁻¹) = nativePhase potential 0 s
+hg : (fun y => (↑s)⁻¹ * ((↑s * y) ^ 2 + 1)) = nativePhase potential 0 s
+⊢ deriv (nativePhase potential 0 s) 1 = 2 * ↑s
+'PeriodicNativeJetsConsumer.actual_nonlinear_native_readings' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PeriodicNativeJetsConsumer.unbounded_base_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicNativeJetsConsumer.actual_first_native_derivative' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+END {"exit": 1, "source_unchanged": true, "seconds": 3.016}

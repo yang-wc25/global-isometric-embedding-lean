@@ -1,0 +1,52 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativeShapePhysicalization"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:53:10.053635+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeShapePhysicalization.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean:28:6: error: unsolved goals
+n N : ℕ
+F Z : D → V
+c : D
+s : { t // 0 < t }
+μ : ℝ
+y : D
+⊢ ↑s * μ / ↑s = μ
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean:31:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean:64:52: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace D M
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean:65:46: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace D M
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean:68:28: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace D M
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean:68:28: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace D M
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean:69:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace D M
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean:70:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace D M
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean:75:54: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace D M
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean:78:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace D M
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeShapePhysicalization", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean", "source_blob": "a1492dd594f51978819098dedb48ccbe5278339b", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeShapePhysicalization.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean"], "exit": 1, "seconds": 15.991}

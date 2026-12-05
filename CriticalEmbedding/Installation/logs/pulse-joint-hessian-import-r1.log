@@ -1,0 +1,19 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 1b0f7b73c32bb02cb2e20eecc2e5f47f060409050b3b026d5d712a3fdf6fb757 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointHessian.lean
+SHA256 8f1c0cd57275d2432436b196e9a1bd4b17101ad99b02344cfc8ce90e3e171917 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-joint-hessian-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-joint-hessian-consumer.lean']
+'CriticalEmbedding.Installation.PulseJointHessian.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseJointHessian.second_comp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseJointHessian.slowHessian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseJointHessian.reading_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseJointHessian.vertical_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

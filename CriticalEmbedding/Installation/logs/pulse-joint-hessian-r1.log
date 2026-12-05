@@ -1,0 +1,87 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseJointHessian"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:59:51.133935+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseJointHessian.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointHessian.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointHessian.lean:67:61: error: unexpected token ':'; expected ')'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointHessian.lean:63:41: error: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointHessian.lean:63:6: error: Type mismatch: After simplification, term
+  h
+ has type
+  (((fderiv ℝ (fderiv ℝ g) x) v) w).1 = ((fderiv ℝ (fun x => ContinuousLinearMap.id ℝ X) x) v) w
+but is expected to have type
+  (((fderiv ℝ (fderiv ℝ g) x) v) w).1 = 0
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointHessian.lean:50:96: error: unsolved goals
+case split
+X : Type u_1
+V : Type u_3
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+u : X × ℝ → V
+θ : X → ℝ
+x v w : X
+hu : ContDiffAt ℝ 2 u (x, θ x)
+hθ : ContDiffAt ℝ 2 θ x
+g : X → X × ℝ := fun y => (y, θ y)
+hg : ContDiffAt ℝ 2 g x
+first : ∀ (v : X), (fderiv ℝ g x) v = (v, 0) + (fderiv ℝ θ x) v • (0, 1)
+hess : second g x v w = (0, second θ x v w)
+h :
+  second (u ∘ g) x v w =
+    second u (g x) ((v, 0) + (fderiv ℝ θ x) v • (0, 1)) ((w, 0) + (fderiv ℝ θ x) w • (0, 1)) +
+      (fderiv ℝ u (g x)) (0, second θ x v w)
+⊢ (0, second θ x v w) = second θ x v w • (0, 1)
+
+X : Type u_1
+V : Type u_3
+inst✝³ : NormedAddCommGroup X
+inst✝² : NormedSpace ℝ X
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+u : X × ℝ → V
+θ : X → ℝ
+x v w : X
+hu : ContDiffAt ℝ 2 u (x, θ x)
+hθ : ContDiffAt ℝ 2 θ x
+g : X → X × ℝ := fun y => (y, θ y)
+hg : ContDiffAt ℝ 2 g x
+first : ∀ (v : X), (fderiv ℝ g x) v = (v, 0) + (fderiv ℝ θ x) v • (0, 1)
+hess : second g x v w = (0, second θ x v w)
+h :
+  second (u ∘ g) x v w =
+    second u (g x) ((v, 0) + (fderiv ℝ θ x) v • (0, 1)) ((w, 0) + (fderiv ℝ θ x) w • (0, 1)) +
+      (fderiv ℝ u (g x)) (0, second θ x v w)
+split : (0, second θ x v w) = second θ x v w • (0, 1)
+⊢ second (fun y => u (y, θ y)) x v w =
+    ((fderiv ℝ θ x) v * (fderiv ℝ θ x) w) • second u (x, θ x) (0, 1) (0, 1) + slowHessian u θ x v w
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointHessian.lean:80:42: error: Application type mismatch: The argument
+  hasFDerivAt_id r
+has type
+  HasFDerivAt.{?u.81, 0, 0} id (ContinuousLinearMap.id ?m.112 ℝ) r
+but is expected to have type
+  HasFDerivAt.{?u.84, u_1, ?u.76} ?m.110 ?m.111 x
+in the application
+  HasFDerivAt.prodMk (hasFDerivAt_const r x) (hasFDerivAt_id r)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointHessian.lean:82:40: error: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointHessian.lean:82:2: error: Type mismatch: After simplification, term
+  Eq.symm h
+ has type
+  ((fderiv ℝ (fderiv ℝ u) (x, t)) (0, 1)) (0, 1) +
+      (fderiv ℝ u (x, t)) (((fderiv ℝ (fun x => ContinuousLinearMap.inr ℝ X ℝ) t) 1) 1) =
+    ((fderiv ℝ (fderiv ℝ fun x_1 => u (x, x_1)) t) 1) 1
+but is expected to have type
+  ((fderiv ℝ (fderiv ℝ u) (x, t)) (0, 1)) (0, 1) = ((fderiv ℝ (fderiv ℝ fun r => u (x, r)) t) 1) 1
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseJointHessian", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointHessian.lean", "source_blob": "7a0cf2ac1b0f6ec91963061c6ef6d948172fc62c", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseJointHessian.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseJointHessian.lean"], "exit": 1, "seconds": 4.123}

@@ -1,0 +1,63 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 24e3b97b9d2db13dcd2c81a4f93ea6bb2364f0d9d1351179908656c6b2fd2e5f /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePhysicalShapePolar.lean
+SHA256 69cdf43877c02ec893d94b0e8547f016ff3483aae5a38b29cc5f7cdc13399f15 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-nonlinear-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-nonlinear-consumer.lean']
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-nonlinear-consumer.lean:48:141: error: unexpected token 'have'; expected ')', ',' or ':'
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-nonlinear-consumer.lean:39:16: error: unsolved goals
+k : D →L[ℝ] ℝ
+v : D
+kv : k v = 1
+E e p : V
+hE : E ≠ 0
+perp : inner ℝ E p = 0
+hp : inner ℝ p p = 1
+s : { t // 0 < t }
+A : D →L[ℝ] V := k.smulRight E
+F : D → V := fun y => (1 + k y) • A y
+Z : D → V := circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) 1
+a : D → ℝ := fun y => 1 + k y
+ha : ContDiff ℝ ∞ a
+hF : ContDiff ℝ ∞ F
+hda : ∀ (x : D), fderiv ℝ a x = k
+hB : fderiv ℝ F 0 = A
+ha' : fderiv ℝ a = fun x => k
+hA' : fderiv ℝ ⇑A = fun x => A
+hh :
+  hessian (fun y => a y • A y) 0 v v =
+    hessian a 0 v v • A 0 + (fderiv ℝ a 0) v • (fderiv ℝ (⇑A) 0) v + (fderiv ℝ a 0) v • (fderiv ℝ (⇑A) 0) v +
+      a 0 • hessian (⇑A) 0 v v
+hH : hessian F 0 v v = E + E
+⊢ (1 + 1) • E = E + E
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-nonlinear-consumer.lean:20:35: error: unsolved goals
+k : D →L[ℝ] ℝ
+v : D
+kv : k v = 1
+E e p : V
+hE : E ≠ 0
+perp : inner ℝ E p = 0
+hp : inner ℝ p p = 1
+s : { t // 0 < t }
+A : D →L[ℝ] V := k.smulRight E
+F : D → V := fun y => (1 + k y) • A y
+Z : D → V := circlePosition (fun x => 1) (⇑k) (fun x => e) (fun x => p) 1
+a : D → ℝ := fun y => 1 + k y
+ha : ContDiff ℝ ∞ a
+hF : ContDiff ℝ ∞ F
+hda : ∀ (x : D), fderiv ℝ a x = k
+hB : fderiv ℝ F 0 = A
+ha' : fderiv ℝ a = fun x => k
+hA' : fderiv ℝ ⇑A = fun x => A
+hh :
+  hessian (fun y => a y • A y) 0 v v =
+    hessian a 0 v v • A 0 + (fderiv ℝ a 0) v • (fderiv ℝ (⇑A) 0) v + (fderiv ℝ a 0) v • (fderiv ℝ (⇑A) 0) v +
+      a 0 • hessian (⇑A) 0 v v
+hH : hessian F 0 v v = E + E
+hmem : E + E ∈ (↑(fderiv ℝ F 0)).range
+ht : oldTangential F 0 v v = E + E
+P : D → V := nativePosition F 0 s
+Q : D → V := P + (1 * ↑s) • Z
+hA0 : fderiv ℝ P 0 = A
+hP : DifferentiableAt ℝ P 0
+⊢ ((leakage F Z 0 s 1 0) v) v ≠ 0
+exit 1

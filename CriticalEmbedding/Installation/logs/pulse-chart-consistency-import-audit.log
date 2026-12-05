@@ -1,0 +1,123 @@
+2026-12-04 23:44:49.360022+00:00 waiting
+2026-12-04 23:44:49.360137+00:00 acquired
+Real twofold dilation used as a second global maximal chart, testing a unique global representative under a nonisometric coordinate change.
+PulseChartConsistency 6a863bc104b115bd51119d589c2c6d6152cd0a986def87ec45076c5a0ab8c9a3
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseChartConsistency
+set_option autoImplicit false
+noncomputable section
+open Manifold
+open scoped ContDiff
+namespace CriticalEmbedding.Installation.PulseChartAudit
+open PulseChartConsistency
+local notation "X" => EuclideanSpace ℝ (Fin 1)
+private def A : X ≃L[ℝ] X := (LinearEquiv.smulOfNeZero ℝ X 2 (by norm_num)).toContinuousLinearEquiv
+private def doubled : OpenPartialHomeomorph X X := A.toHomeomorph.toOpenPartialHomeomorph
+private def u : X := PiLp.single 2 (0:Fin 1) (1:ℝ)
+private theorem hd : doubled ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ X := by
+  apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
+  · exact A.contDiff.contMDiff.contMDiffOn
+  · exact A.symm.contDiff.contMDiff.contMDiffOn
+
+/-- The second chart really doubles lengths; all scalar and angular material
+data may be shared across it and the identity atlas chart. -/
+theorem nonisometric_chart_evaluates_same_pulse (T : ℝ) (K : X × ℝ → X) (a : X → ℝ)
+    (ψ : X →L[ℝ] ℝ) (μ : ℝ) (r : {b : ℝ // 0<b}) :
+    ‖doubled u‖ = 2 ∧
+    ∃! G : X → X, ∀ x (e : OpenPartialHomeomorph X X),
+      e ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ X → x ∈ e.source →
+      G x = chartMap id T K a ψ r μ e (e x) := by
+  constructor
+  · change ‖(2:ℝ) • u‖ = 2
+    simp [u,norm_smul]
+  · exact existsUnique_physical_pulse (M := X) id T K a ψ r μ mdifferentiable_id
+      ψ.contDiff.contMDiff.mdifferentiable (fun x => by rw [mfderiv_id]; exact Function.injective_id)
+
+/-- The universal representative actually evaluates to the same value at u
+in the canonical chart and at the coordinate 2u in the second chart. -/
+theorem equal_at_doubled_coordinate (T : ℝ) (K : X × ℝ → X) (a : X → ℝ)
+    (ψ : X →L[ℝ] ℝ) (μ : ℝ) (r : {b : ℝ // 0<b}) :
+    chartMap id T K a ψ r μ (chartAt X u) (chartAt X u u) =
+      chartMap id T K a ψ r μ doubled ((2:ℝ) • u) := by
+  obtain ⟨_,G,hG,_⟩ := nonisometric_chart_evaluates_same_pulse T K a ψ μ r
+  exact (hG u _ (IsManifold.chart_mem_maximalAtlas u) (mem_chart_source X u)).symm.trans
+    (hG u doubled hd (Set.mem_univ u))
+
+#print axioms nonisometric_chart_evaluates_same_pulse
+#print axioms equal_at_doubled_coordinate
+end CriticalEmbedding.Installation.PulseChartAudit
+
+<stdin>:29:6: error: Application type mismatch: The argument
+  ContMDiff.mdifferentiable (ContDiff.contMDiff (ContinuousLinearMap.contDiff ψ))
+has type
+  ?m.154 ≠ 0 → MDiff ⇑ψ
+but is expected to have type
+  MDiff ⇑ψ
+in the application
+  existsUnique_physical_pulse id T K a (⇑ψ) r μ mdifferentiable_id
+    (ContMDiff.mdifferentiable (ContDiff.contMDiff (ContinuousLinearMap.contDiff ψ)))
+'CriticalEmbedding.Installation.PulseChartAudit.nonisometric_chart_evaluates_same_pulse' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseChartAudit.equal_at_doubled_coordinate' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT 1 2026-12-04 23:44:52.896890+00:00
+2026-12-04 23:45:14.657991+00:00 waiting
+2026-12-04 23:45:26.195338+00:00 acquired
+Real twofold dilation used as a second global maximal chart, testing a unique global representative under a nonisometric coordinate change.
+PulseChartConsistency 6a863bc104b115bd51119d589c2c6d6152cd0a986def87ec45076c5a0ab8c9a3
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseChartConsistency
+set_option autoImplicit false
+noncomputable section
+open Manifold
+open scoped ContDiff
+namespace CriticalEmbedding.Installation.PulseChartAudit
+open PulseChartConsistency
+local notation "X" => EuclideanSpace ℝ (Fin 1)
+private def A : X ≃L[ℝ] X := (LinearEquiv.smulOfNeZero ℝ X 2 (by norm_num)).toContinuousLinearEquiv
+private def doubled : OpenPartialHomeomorph X X := A.toHomeomorph.toOpenPartialHomeomorph
+private def u : X := PiLp.single 2 (0:Fin 1) (1:ℝ)
+private theorem hd : doubled ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ X := by
+  apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
+  · exact A.contDiff.contMDiff.contMDiffOn
+  · exact A.symm.contDiff.contMDiff.contMDiffOn
+
+/-- The second chart really doubles lengths; all scalar and angular material
+data may be shared across it and the identity atlas chart. -/
+theorem nonisometric_chart_evaluates_same_pulse (T : ℝ) (K : X × ℝ → X) (a : X → ℝ)
+    (ψ : X →L[ℝ] ℝ) (μ : ℝ) (r : {b : ℝ // 0<b}) :
+    ‖doubled u‖ = 2 ∧
+    ∃! G : X → X, ∀ x (e : OpenPartialHomeomorph X X),
+      e ∈ IsManifold.maximalAtlas 𝓘(ℝ,X) ∞ X → x ∈ e.source →
+      G x = chartMap id T K a ψ r μ e (e x) := by
+  constructor
+  · change ‖(2:ℝ) • u‖ = 2
+    simp [u,norm_smul]
+  · exact existsUnique_physical_pulse (M := X) id T K a ψ r μ mdifferentiable_id
+      ((ψ.contDiff (n := ∞)).contMDiff.mdifferentiable (by simp)) (fun x => by rw [mfderiv_id]; exact Function.injective_id)
+
+/-- The universal representative actually evaluates to the same value at u
+in the canonical chart and at the coordinate 2u in the second chart. -/
+theorem equal_at_doubled_coordinate (T : ℝ) (K : X × ℝ → X) (a : X → ℝ)
+    (ψ : X →L[ℝ] ℝ) (μ : ℝ) (r : {b : ℝ // 0<b}) :
+    chartMap id T K a ψ r μ (chartAt X u) (chartAt X u u) =
+      chartMap id T K a ψ r μ doubled ((2:ℝ) • u) := by
+  obtain ⟨_,G,hG,_⟩ := nonisometric_chart_evaluates_same_pulse T K a ψ μ r
+  exact (hG u _ (IsManifold.chart_mem_maximalAtlas u) (mem_chart_source X u)).symm.trans
+    (hG u doubled hd (Set.mem_univ u))
+
+#print axioms nonisometric_chart_evaluates_same_pulse
+#print axioms equal_at_doubled_coordinate
+end CriticalEmbedding.Installation.PulseChartAudit
+
+'CriticalEmbedding.Installation.PulseChartAudit.nonisometric_chart_evaluates_same_pulse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseChartAudit.equal_at_doubled_coordinate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0 2026-12-04 23:45:29.636262+00:00

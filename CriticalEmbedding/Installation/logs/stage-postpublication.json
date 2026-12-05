@@ -1,0 +1,538 @@
+{
+  "utc": "2026-12-04T23:55:54.497859+00:00",
+  "repo": "/workspace/scratch/a3cfae24eb6f/repo",
+  "source_base": "184933d88140d84ae08d323611bd2459cbeb8ae1",
+  "main_theorem_proved": false,
+  "selected_sources": [
+    "CriticalEmbedding/Installation/SiteCodeMenu.lean",
+    "CriticalEmbedding/Installation/H1LocalNormalPair.lean",
+    "CriticalEmbedding/Installation/H1SimultaneousHeight.lean",
+    "CriticalEmbedding/Installation/NativePhysicalCircleShape.lean",
+    "CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+    "CriticalEmbedding/Installation/NativeRadialTensorJets.lean",
+    "CriticalEmbedding/Installation/NativePhysicalRadialJets.lean",
+    "CriticalEmbedding/Installation/NativeTangentialFactor.lean",
+    "CriticalEmbedding/Installation/NativeTangentialLeakageJets.lean",
+    "CriticalEmbedding/Installation/NativeCircleTiltJets.lean",
+    "CriticalEmbedding/Installation/NativeSlopeJetDifference.lean",
+    "CriticalEmbedding/Installation/NativeJointFrameJets.lean",
+    "CriticalEmbedding/Installation/NativePolarDifferenceJets.lean",
+    "CriticalEmbedding/Installation/PulseRotation.lean",
+    "CriticalEmbedding/Installation/PulseWindowRotation.lean",
+    "CriticalEmbedding/Installation/PulseRotationBudget.lean",
+    "CriticalEmbedding/Installation/ParameterizedTangent.lean",
+    "CriticalEmbedding/Installation/PulseStage.lean",
+    "CriticalEmbedding/Installation/PulseMetric.lean",
+    "CriticalEmbedding/Installation/PulsePhysicalStage.lean",
+    "CriticalEmbedding/Installation/PulsePrimitiveUniqueness.lean",
+    "CriticalEmbedding/Installation/PulsePrimitiveBounds.lean",
+    "CriticalEmbedding/Installation/PulseLinearTransport.lean",
+    "CriticalEmbedding/Installation/PulseNormalCharge.lean",
+    "CriticalEmbedding/Installation/StageChecks.lean"
+  ],
+  "scope": "Isolated Stage proofs and unchanged public target definition",
+  "records": [
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "build",
+        "--fail-fast",
+        "CriticalEmbedding.Installation.StageChecks"
+      ],
+      "source": null,
+      "exit": 0,
+      "seconds": 2.98
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/SiteCodeMenu.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/SiteCodeMenu.lean",
+      "exit": 0,
+      "source_blob_before": "4e58c66a59752b89059827afe2a723f904062870",
+      "source_sha256": "dda2879b9c3f3c21ffec0d97fe3b4ce91251286de4b53c9c4947018388561337",
+      "seconds": 7.276,
+      "source_unchanged": true,
+      "source_blob_after": "4e58c66a59752b89059827afe2a723f904062870"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/H1LocalNormalPair.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/H1LocalNormalPair.lean",
+      "exit": 0,
+      "source_blob_before": "1dfa1eff78afa6820411b14bcf0bf99a98deade6",
+      "source_sha256": "37d14c0deaa2edc7bada8d72afbecb3533ddba817f5c77464c4a25971a5ee81b",
+      "seconds": 8.792,
+      "source_unchanged": true,
+      "source_blob_after": "1dfa1eff78afa6820411b14bcf0bf99a98deade6"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/H1SimultaneousHeight.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/H1SimultaneousHeight.lean",
+      "exit": 0,
+      "source_blob_before": "1c2a69e4c9d2a09d6ae23e16d4cdd11fe9c04e73",
+      "source_sha256": "f3451e87d13a75411312256e65158b349cfcfac652b8f57676991ac169200cdd",
+      "seconds": 9.14,
+      "source_unchanged": true,
+      "source_blob_after": "1c2a69e4c9d2a09d6ae23e16d4cdd11fe9c04e73"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/NativePhysicalCircleShape.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/NativePhysicalCircleShape.lean",
+      "exit": 0,
+      "source_blob_before": "511b8e7175b39f3002195d8512b25294618d6453",
+      "source_sha256": "ea9ad512539e40cdc3c86adb21a3dd80b994fdcba2f1d461630c8740c464d268",
+      "seconds": 7.487,
+      "source_unchanged": true,
+      "source_blob_after": "511b8e7175b39f3002195d8512b25294618d6453"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/NativeAccelerationJets.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/NativeAccelerationJets.lean",
+      "exit": 0,
+      "source_blob_before": "ee71b7160c7c263dea1551c6d3897382b15b3701",
+      "source_sha256": "839f9f084ebb2e488d3b82cc5ea5516b3410b2949ede1096a736d36b804b744d",
+      "seconds": 5.814,
+      "source_unchanged": true,
+      "source_blob_after": "ee71b7160c7c263dea1551c6d3897382b15b3701"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/NativeRadialTensorJets.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/NativeRadialTensorJets.lean",
+      "exit": 0,
+      "source_blob_before": "c6256b3ef9b57fe7c61c156a4d63227965b3ea79",
+      "source_sha256": "e3aa79b23f7760c626489fe509ed331482ac8c4f49c6077c8d3557367a2fbcec",
+      "seconds": 12.573,
+      "source_unchanged": true,
+      "source_blob_after": "c6256b3ef9b57fe7c61c156a4d63227965b3ea79"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/NativePhysicalRadialJets.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/NativePhysicalRadialJets.lean",
+      "exit": 0,
+      "source_blob_before": "a0e1b56803988317365495980dbe896d8c12ee70",
+      "source_sha256": "7b5c82418687849bde1f01ed44575d11beaec35c479c38d6a6fbdf7036208dad",
+      "seconds": 5.397,
+      "source_unchanged": true,
+      "source_blob_after": "a0e1b56803988317365495980dbe896d8c12ee70"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/NativeTangentialFactor.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/NativeTangentialFactor.lean",
+      "exit": 0,
+      "source_blob_before": "509a4f354ea1b3697a19cc876c553e07d61d1187",
+      "source_sha256": "08b87c22592214aa9fca00f636271a7f5992077cc79e456db296da5265fcecda",
+      "seconds": 9.251,
+      "source_unchanged": true,
+      "source_blob_after": "509a4f354ea1b3697a19cc876c553e07d61d1187"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/NativeTangentialLeakageJets.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/NativeTangentialLeakageJets.lean",
+      "exit": 0,
+      "source_blob_before": "fa28ad2e95821627fa1fc067d1f8b0cfc77eeb86",
+      "source_sha256": "68ad64c9c825e9c592a6a97ee47cee80daa6da79585c4de3bf4143204906fceb",
+      "seconds": 25.713,
+      "source_unchanged": true,
+      "source_blob_after": "fa28ad2e95821627fa1fc067d1f8b0cfc77eeb86"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/NativeCircleTiltJets.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/NativeCircleTiltJets.lean",
+      "exit": 0,
+      "source_blob_before": "d7048a87f7100abfd29298b97dbc04aa9849b931",
+      "source_sha256": "aa3d664160982b74f157e280be74358c76b45cc1e1b8f9e060f333934b0ba141",
+      "seconds": 6.568,
+      "source_unchanged": true,
+      "source_blob_after": "d7048a87f7100abfd29298b97dbc04aa9849b931"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/NativeSlopeJetDifference.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/NativeSlopeJetDifference.lean",
+      "exit": 0,
+      "source_blob_before": "0541fb5999271a5e359391ac167220ce2d552e0c",
+      "source_sha256": "a99c8e6c9d8413f3b5c94fb93f3e18e1b44e828cb2d85936e3cfcaa5d0ee3541",
+      "seconds": 3.849,
+      "source_unchanged": true,
+      "source_blob_after": "0541fb5999271a5e359391ac167220ce2d552e0c"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/NativeJointFrameJets.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/NativeJointFrameJets.lean",
+      "exit": 0,
+      "source_blob_before": "624e7470a99607ce5a20ce0524f19e1a598f7d7b",
+      "source_sha256": "ef794785400317475eb57f89ddb74d4b8e6abd3486a2f7ad163e591fcdad0413",
+      "seconds": 4.48,
+      "source_unchanged": true,
+      "source_blob_after": "624e7470a99607ce5a20ce0524f19e1a598f7d7b"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/NativePolarDifferenceJets.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/NativePolarDifferenceJets.lean",
+      "exit": 0,
+      "source_blob_before": "81987403b969a1403fb6dc2cfb5e491810d83a78",
+      "source_sha256": "76fe754e91cfd1430102a24d87ebeb1ecca791345701ac55d1ec31e217c423e2",
+      "seconds": 13.359,
+      "source_unchanged": true,
+      "source_blob_after": "81987403b969a1403fb6dc2cfb5e491810d83a78"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseRotation.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseRotation.lean",
+      "exit": 0,
+      "source_blob_before": "06960f75d3ec5a9b066a0bdc1aea4062e27f96d9",
+      "source_sha256": "ba0635417e6856d8a4eab51f954519436e0d53acd0449359583d5a78fc6016fa",
+      "seconds": 10.894,
+      "source_unchanged": true,
+      "source_blob_after": "06960f75d3ec5a9b066a0bdc1aea4062e27f96d9"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseWindowRotation.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseWindowRotation.lean",
+      "exit": 0,
+      "source_blob_before": "4800225ebed74cd3c96c173579694e41ccd3f6d5",
+      "source_sha256": "edeb549c13bf7796dd2af33bbad750e661890eefaee1c564f9ce22fd0d1142b1",
+      "seconds": 4.855,
+      "source_unchanged": true,
+      "source_blob_after": "4800225ebed74cd3c96c173579694e41ccd3f6d5"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseRotationBudget.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseRotationBudget.lean",
+      "exit": 0,
+      "source_blob_before": "a57459d455ceb11464e922c4ac88ad7a04d6c7b7",
+      "source_sha256": "034383ba4f8345dbc5c0484d1ba25edff0240aff95cfe190b800a5205254574c",
+      "seconds": 7.018,
+      "source_unchanged": true,
+      "source_blob_after": "a57459d455ceb11464e922c4ac88ad7a04d6c7b7"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/ParameterizedTangent.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/ParameterizedTangent.lean",
+      "exit": 0,
+      "source_blob_before": "730d0c0af75d3cfe9edf91e891741baa7d70b88d",
+      "source_sha256": "7c109ece658af9528ae674e5feef161643ed0501846481cfa174ede5c7a6a59e",
+      "seconds": 7.368,
+      "source_unchanged": true,
+      "source_blob_after": "730d0c0af75d3cfe9edf91e891741baa7d70b88d"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseStage.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseStage.lean",
+      "exit": 0,
+      "source_blob_before": "cf5d9df20458050e54e838e26a7b0901210b55d3",
+      "source_sha256": "e40793ecc71f75c5a9c3120c5cbe6b2fd2d341b2134aed84643379f420a1f74a",
+      "seconds": 4.347,
+      "source_unchanged": true,
+      "source_blob_after": "cf5d9df20458050e54e838e26a7b0901210b55d3"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseMetric.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseMetric.lean",
+      "exit": 0,
+      "source_blob_before": "a6d5c23e6fa4aaaab3b7f42bb3180ad12883a54b",
+      "source_sha256": "3ff431515beb189b3b1ae0a61bd32a36430984416ec8ac8b09179d55b9a5ba07",
+      "seconds": 5.872,
+      "source_unchanged": true,
+      "source_blob_after": "a6d5c23e6fa4aaaab3b7f42bb3180ad12883a54b"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulsePhysicalStage.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulsePhysicalStage.lean",
+      "exit": 0,
+      "source_blob_before": "33e672f641c5edd243ab2d70ef792cbf9371125c",
+      "source_sha256": "37a774614f21261377ce0255fa5b894115db2f0246330edc0aac3fe415666da6",
+      "seconds": 4.734,
+      "source_unchanged": true,
+      "source_blob_after": "33e672f641c5edd243ab2d70ef792cbf9371125c"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulsePrimitiveUniqueness.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulsePrimitiveUniqueness.lean",
+      "exit": 0,
+      "source_blob_before": "66a92787a3c07484c29a0126c9bcfc32195110da",
+      "source_sha256": "8d7cefb74eb5aebf8ca45cb0a1bfda8e3d1587195cc6ef7334d38f14a2b59bcb",
+      "seconds": 2.781,
+      "source_unchanged": true,
+      "source_blob_after": "66a92787a3c07484c29a0126c9bcfc32195110da"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulsePrimitiveBounds.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulsePrimitiveBounds.lean",
+      "exit": 0,
+      "source_blob_before": "6315cd4175926a4549dc30e4cfeadf7c29305cb2",
+      "source_sha256": "8f5c22481c6ba8fe7c42d08145e6f61697e4366756cffb4c5a28586bac145292",
+      "seconds": 3.167,
+      "source_unchanged": true,
+      "source_blob_after": "6315cd4175926a4549dc30e4cfeadf7c29305cb2"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseLinearTransport.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseLinearTransport.lean",
+      "exit": 0,
+      "source_blob_before": "5ea3a5c801bf7e675d03307e8bb457615d2b4b01",
+      "source_sha256": "b1b9b71598d7c51d6a44d76e9b944b3933a25072c6498f74e06bfe3f3a10d562",
+      "seconds": 2.815,
+      "source_unchanged": true,
+      "source_blob_after": "5ea3a5c801bf7e675d03307e8bb457615d2b4b01"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/PulseNormalCharge.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/PulseNormalCharge.lean",
+      "exit": 0,
+      "source_blob_before": "0f2cd9c4f0c643b13f15c0f71789b8f5488410b7",
+      "source_sha256": "b392dfd65895e5084584c85be35b683d384ac45148c904f277c0065633e99832",
+      "seconds": 4.356,
+      "source_unchanged": true,
+      "source_blob_after": "0f2cd9c4f0c643b13f15c0f71789b8f5488410b7"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "env",
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "CriticalEmbedding/Installation/StageChecks.lean"
+      ],
+      "source": "CriticalEmbedding/Installation/StageChecks.lean",
+      "exit": 0,
+      "source_blob_before": "5c1c926d1a576ef8f3d8a170ec3f52d49266d919",
+      "source_sha256": "8c46756ef0957e4f194412a065981e296fd3b893f9974a34013af1cb001ee03e",
+      "seconds": 4.61,
+      "source_unchanged": true,
+      "source_blob_after": "5c1c926d1a576ef8f3d8a170ec3f52d49266d919"
+    },
+    {
+      "command": [
+        "/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lake",
+        "--packages=/workspace/scratch/a3cfae24eb6f/source/package-overrides.json",
+        "--no-cache",
+        "build",
+        "--fail-fast"
+      ],
+      "source": null,
+      "exit": 0,
+      "seconds": 1.802
+    }
+  ],
+  "raw_log_sha256": "75a14643dd6df3d3953ee36e1dec0ae807e6e330def7e975446e549333d57028",
+  "all_commands_exit_zero": true
+}

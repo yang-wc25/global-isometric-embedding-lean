@@ -1,0 +1,28 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 a75045942319fde17da9bce481ca223719cf497987b9ee128a14220114de688d /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapePhysicalization.lean
+SHA256 1d913174c26d0348988050290c851cf70247039eff45581326869b3dc21cced1 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-physicalization-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-physicalization-consumer.lean']
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-physicalization-consumer.lean:39:50: error: Application type mismatch: The argument
+  IsManifold.chart_mem_maximalAtlas ?m.571 ?m.572
+has type
+  ?m.572 ∈ atlas ?m.563 ?m.567 →
+    (chartAt ?m.563 ?m.571).symm ≫ₕ ?m.572 ∈ contDiffGroupoid ?m.566 ?m.565 ∧
+      OpenPartialHomeomorph.symm ?m.572 ≫ₕ chartAt ?m.563 ?m.571 ∈ contDiffGroupoid ?m.566 ?m.565
+but is expected to have type
+  e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CriticalEmbedding.E 1) ∞ (CriticalEmbedding.E 1)
+in the application
+  shapeError_trueSecondForm G (ContDiff.contMDiff g) e (IsManifold.chart_mem_maximalAtlas ?m.571 ?m.572)
+'CriticalEmbedding.Installation.NativeShapePhysicalization.physicalUpdate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeShapePhysicalization.recenter_physicalUpdate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeShapePhysicalization.native_shape_germ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeShapePhysicalization.shapeError_trueSecondForm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 1

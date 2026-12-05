@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 a3968bb93e2203e8673da28ca062ce49869ae60319ea6a65c2813c29f78f02f4 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeCircleProfilePrice.lean
+SHA256 0820319fe72d0b5226f7bf1986c5c2efcffa61a04e557696c7684116d7859049 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-profile-price-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-circle-profile-price-consumer.lean']
+'CriticalEmbedding.Installation.NativeCircleProfilePrice.exists_unit_circle_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeCircleProfilePrice.exists_new_normal_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

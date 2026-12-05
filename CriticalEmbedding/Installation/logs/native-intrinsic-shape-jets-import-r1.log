@@ -1,0 +1,9 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 269bf3e8c4979e6e7374d525985c78385060b1b4de8a8529975d60ffa2b058ac /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeIntrinsicShapeJets.lean
+SHA256 5703841ce7b37bf7898ba4b1f3e629da81fd24e6371e4851333057f851d1f28e /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-intrinsic-shape-jets-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-intrinsic-shape-jets-consumer.lean']
+'CriticalEmbedding.Installation.NativeIntrinsicShapeJets.exists_intrinsic_shape_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

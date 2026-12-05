@@ -1,0 +1,77 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PeriodicNativeJets"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:59:58.044943+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PeriodicNativeJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PeriodicNativeJets.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PeriodicNativeJets.lean:74:54: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  0 + ?a
+in the target expression
+  ‖0 y + iteratedFDeriv ℝ i (nativePhase φ c s) y‖ ≤ D ^ i
+
+X : Type u_1
+E : Type u_2
+W : Type u_3
+inst✝⁵ : NormedAddCommGroup X
+inst✝⁴ : NormedSpace ℝ X
+inst✝³ : NormedAddCommGroup E
+inst✝² : NormedSpace ℝ E
+inst✝¹ : NormedAddCommGroup W
+inst✝ : NormedSpace ℝ W
+f : E × ℝ → W
+hf : ContDiff ℝ ∞ f
+T : ℝ
+hT : 0 < T
+hp : ∀ (u : E), Function.Periodic (fun θ => f (u, θ)) T
+Q : Set E
+hQ : IsCompact Q
+φ : X → ℝ
+K Ω : Set X
+hK : IsCompact K
+hΩ : IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] Ω
+hKΩ : K ⊆ Ω
+hφ : ContDiffOn ℝ ∞ φ Ω
+J : ℕ
+R C : ℝ
+hC : C > 0
+houter : ∀ u ∈ Q, ∀ (θ : ℝ), ∀ j ≤ J, ‖iteratedFDeriv ℝ j f (u, θ)‖ ≤ C
+A : ℝ
+hA : 1 ≤ A
+hphase :
+  ∀ (c : X) (s : { r // 0 < r }),
+    ↑s ≤ 1 → ∀ (y : X), c + ↑s • y ∈ K → ∀ (j : ℕ), 1 ≤ j → j ≤ J → ‖iteratedFDeriv ℝ j (nativePhase φ c s) y‖ ≤ A ^ j
+D : ℝ := max R A
+hD : 1 ≤ D
+hRD : R ≤ D
+hAD : A ≤ D
+c : X
+s r : { t // 0 < t }
+hs : ↑s ≤ 1
+hsr : ↑s ≤ ↑r
+S : Set X
+u : X → E
+hu : ContDiffOn ℝ ∞ u Ω
+hbuf : ∀ y ∈ S, c + ↑s • y ∈ K ∧ u (c + ↑s • y) ∈ Q
+hbudget : ∀ i ≤ J, ∀ y ∈ S, ↑r ^ i * ‖iteratedFDeriv ℝ i u (c + ↑s • y)‖ ≤ R
+angle : ℝ
+y : X
+hy : y ∈ S
+j : ℕ
+hj : j ≤ J
+point : X → X := fun z => c + ↑s • z
+raw : X → E × ℝ := fun z => (u (point z), angle + nativePhase φ c s z)
+hpt : ContDiff ℝ ∞ point
+hyΩ : point y ∈ Ω
+hua : ContDiffAt ℝ ∞ (fun z => u (point z)) y
+hpa : ContDiffAt ℝ ∞ (nativePhase φ c s) y
+hta : ContDiffAt ℝ ∞ (fun z => angle + nativePhase φ c s z) y
+i : ℕ
+hi : 1 ≤ i
+hiJ : i ≤ J
+hup : ‖iteratedFDeriv ℝ i (fun z => u (point z)) y‖ ≤ D ^ i
+⊢ ‖0 y + iteratedFDeriv ℝ i (nativePhase φ c s) y‖ ≤ D ^ i
+'CriticalEmbedding.Installation.PeriodicNativeJets.exists_native_field_ceiling' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PeriodicNativeJets", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PeriodicNativeJets.lean", "source_blob": "d041ba242c901a38d2d66cd21c2abcc6971ffec8", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PeriodicNativeJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PeriodicNativeJets.lean"], "exit": 1, "seconds": 3.233}

@@ -1,0 +1,34 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativeShapeJetAssembly"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:42:01.908188+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeShapeJetAssembly.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapeJetAssembly.lean"]
+Try this:
+  [apply] abel_nf
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapeJetAssembly.lean:42:75: error: unsolved goals
+n N J : ℕ
+O : Set D
+hO : IsOpen O
+a θ : D → ℝ
+e p : D → V
+U E : ℝ
+hZ : ContDiffOn ℝ ∞ (circlePosition a θ e p 1) O
+bz : WeightedJetBound (J + 2) nativeScale O (circlePosition a θ e p 1) U
+be : JetBudget J nativeScale O O (radialError a θ e p 1) E
+Z : D → V := circlePosition a θ e p 1
+H : D → D →L[ℝ] D →L[ℝ] V := fderiv ℝ (fderiv ℝ Z)
+hd : ContDiffOn ℝ ∞ (fderiv ℝ (circlePosition a θ e p 1)) O
+hs : ContDiffOn ℝ ∞ (fderiv ℝ (fderiv ℝ (circlePosition a θ e p 1))) O
+bH : JetBudget J nativeScale O O H U
+x : D
+h : H x = radialPurchase a θ e p x + radialError a θ e p 1 x
+⊢ radialPurchase a θ e p x = radialPurchase a θ e p x + (radialError a θ e p 1 x + (-radialError a θ e p 1) x)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapeJetAssembly.lean:46:28: error: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Pi.add_apply, neg_one_smul, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeShapeJetAssembly", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapeJetAssembly.lean", "source_blob": "9813109e2a7d3a37d91c82b53d4d03337ff3785a", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeShapeJetAssembly.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapeJetAssembly.lean"], "exit": 1, "seconds": 14.881}

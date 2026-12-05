@@ -1,0 +1,133 @@
+Transporting the original normal cover along actual C1-small changes
+Five public theorems and one definition. For the prescribed smooth positive metric and a fixed immersed P, a is the square root of the positive compact Gram floor. An actual pointwise operator change at most tau <= a/6 forces the new derivative injective and yields the intrinsic projection gap 3*tau/a. The actual smooth polar moves every one of the original k columns on its original patch by at most 7*tau/a while preserving the true new normal fiber and orthonormality. Compactness allows arbitrary k up to the codimension and also an empty source or rank-zero family.
+The full C1-smallness threshold precedes all later smooth Q. Higher derivatives are computed in actual maximal inverse charts on compact buffers inside the old patches. One common bound for all fields, buffers and orders up to J follows after fixing Q and the finite menu. A first-derivative-distance bound alone is not asserted to uniformly bound higher derivatives over different Q.
+An actual telescoping derivative bound prices every partial stage directly against the original P. The fresh consumer checks an arbitrary nontrivial sequence of later maps, two original columns, two actual compact buffers, and third derivatives; a second check translates the actual immersion and obtains exactly zero movement of the original field on every old patch.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1LocalNormalPair.lean
+1dfa1eff78afa6820411b14bcf0bf99a98deade6
+exit 0
+$ git hash-object CriticalEmbedding/Installation/PolarGap.lean
+41f2790b0ca29b911a327ff2cbd2c7383fa0ce4c
+exit 0
+$ git hash-object CriticalEmbedding/Reference/MetricReserve.lean
+81ee08351a824f6ddd8560ce6438ad4c61de2ab9
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Initialization/Initialization/Geometry/CoframeFreezing.lean src/Probes/NormalPolar/Smooth.lean src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob f1b958be48e7e66bd12c96620c8a38fa65f56d53	src/Initialization/Initialization/Geometry/CoframeFreezing.lean
+100644 blob 1a9d3ef19f1e9128cd6ad975f09c45e5c4e14de5	src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob 92d4949fa735267c96c5955de54804b6fff8ea81	src/Probes/NormalPolar/Smooth.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1FixedCoverTransport.lean
+be7f6c6c490800be18a9f2d15671583b559b16c4
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/H1FixedCoverTransport.olean CriticalEmbedding/Installation/H1FixedCoverTransport.lean
+'CriticalEmbedding.Installation.exists_metric_normal_gap_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.derivative_displacement_of_stage_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.moveNormalColumn_smooth_orthonormal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_column_compact_chart_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_fixed_cover_normal_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.H1FixedCoverTransport
+
+noncomputable section
+open Bundle Manifold Set Filter Topology GlobalEmbedding.Paper
+open scoped ContDiff Topology InnerProductSpace
+open CriticalEmbedding CriticalEmbedding.Installation
+
+-- All later smooth maps in a sequence use the original two columns and
+-- the same original patches. Only the actual accumulated derivative price
+-- enters this hypothesis. No prior injectivity of the later maps is assumed.
+example {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M]
+    (P : M → E N) (hP : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ P)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) P x))
+    (hk : 2 ≤ N-n) (g : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    ∃ (s : Finset M) (U : s → Set M) (v : s → Fin 2 → M → E N) (a : ℝ),
+      0 < a ∧ (univ : Set M) ⊆ ⋃ i, U i ∧
+      ∀ (F : ℕ → M → E N) (τ : ℕ → ℝ), F 0 = P →
+      (∀ r, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ (F r)) → (∀ r, 0 ≤ τ r) →
+      (∀ r x w, ‖mvfderiv 𝓘(ℝ,E n) (F (r+1)) x w - mvfderiv 𝓘(ℝ,E n) (F r) x w‖ ≤ τ r*‖w‖) →
+      ∀ r, (∑ j ∈ Finset.range r, τ j) ≤ a/12 →
+        (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) (F r) x)) ∧
+        (∀ i x, x ∈ U i → inner ℝ (moveNormalColumn (n := n) P (F r) (v i 0) x) (moveNormalColumn (n := n) P (F r) (v i 1) x) = 0) ∧
+        ∀ (slot : Fin 2 → s) (e : Fin 2 → OpenPartialHomeomorph M (E n)),
+          (∀ i, e i ∈ IsManifold.maximalAtlas 𝓘(ℝ,E n) ∞ M) →
+          ∀ K : Fin 2 → Set (E n), (∀ i, IsCompact (K i)) →
+          (∀ i z, z ∈ K i → z ∈ (e i).target ∧ (e i).symm z ∈ U (slot i)) →
+          ∃ C > (0:ℝ), ∀ i j z, z ∈ K i → ‖iteratedFDeriv ℝ 3
+            ((moveNormalColumn (n := n) P (F r) (v (slot i) j)) ∘ ((e i).symm : E n → M)) z‖ ≤ C := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨s,U,v,_,cov,_,_,work⟩ := exists_fixed_cover_normal_transport P hP hi hk
+  obtain ⟨a,ha,move⟩ := work g
+  refine ⟨s,U,v,a,ha,cov,?_⟩
+  intro F τ h0 hF hτ step r small
+  have diff := derivative_displacement_of_stage_bounds g F τ step r
+  rw [h0] at diff
+  obtain ⟨hiF,_,columns,prices⟩ := move (F r) (hF r) _ (Finset.sum_nonneg (fun j _ => hτ j)) (by linarith) diff
+  refine ⟨hiF,fun i x hx => (columns i x hx).2.1.inner_eq_zero (by decide : (0:Fin 2) ≠ 1),?_⟩
+  intro slot e he K hK hsub
+  obtain ⟨C,hC,bound⟩ := prices 2 slot e he K hK hsub 3
+  exact ⟨C,hC,fun i j z hz => bound i j 3 (by decide) z hz⟩
+
+-- A nonzero ambient translation changes the physical map but preserves
+-- every actual derivative. At zero displacement price the transported
+-- columns are exactly the original columns on the very same old cover.
+example {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M]
+    (P : M → E N) (hP : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ P)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) P x))
+    (hk : 1 ≤ N-n) (g : Reference.Draft.Metric n M) :
+    ∃ (s : Finset M) (U : s → Set M) (v : s → Fin 1 → M → E N),
+      (univ : Set M) ⊆ ⋃ i, U i ∧
+      ∀ (b : E N) i x, x ∈ U i → moveNormalColumn (n := n) P (fun y => P y + b) (v i 0) x = v i 0 x := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨s,U,v,_,cov,_,_,work⟩ := exists_fixed_cover_normal_transport P hP hi hk
+  obtain ⟨a,ha,move⟩ := work g
+  refine ⟨s,U,v,cov,?_⟩
+  intro b i x hx
+  let Q : M → E N := P + (fun _ => b)
+  have hQ : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ Q := hP.add contMDiff_const
+  have hd (y : M) (w : TangentSpace 𝓘(ℝ,E n) y) : ‖mvfderiv 𝓘(ℝ,E n) Q y w - mvfderiv 𝓘(ℝ,E n) P y w‖ ≤ 0*‖w‖ := by
+    dsimp only [Q]
+    rw [mvfderiv_add (hP.mdifferentiableAt (by simp)) mdifferentiableAt_const,mvfderiv_const]
+    simp
+  obtain ⟨_,_,hc,_⟩ := move Q hQ 0 le_rfl (by positivity) hd
+  have h := (hc i x hx).2.2 0
+  rw [mul_zero,zero_div] at h
+  exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm h (norm_nonneg _)))
+
+#print axioms exists_fixed_cover_normal_transport
+#print axioms derivative_displacement_of_stage_bounds
+-- stdin ends
+'CriticalEmbedding.Installation.exists_fixed_cover_normal_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.derivative_displacement_of_stage_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

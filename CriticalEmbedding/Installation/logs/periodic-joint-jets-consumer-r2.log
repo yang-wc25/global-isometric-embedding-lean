@@ -1,0 +1,14 @@
+BEGIN 2026-12-05T00:00:27.071240+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/periodic-joint-jets-consumer.lean"]
+source_sha256 3931a9a2df518030fc3aa14de0c668824112409fd82042e32c93ddf7b21e3815
+source_blob f26bc0092236003c6ebc8b013d606535a2ae63a2
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/periodic-joint-jets-consumer.lean:25:2: error: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [actual]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'PeriodicJointJetsConsumer.nonzero_material_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicJointJetsConsumer.all_orders_all_angles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicJointJetsConsumer.actual_reading_any_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+END {"exit": 1, "source_unchanged": true, "seconds": 2.465}

@@ -1,0 +1,31 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.NativeIntrinsicShapeJets"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-04T23:52:43.006216+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeIntrinsicShapeJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeIntrinsicShapeJets.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeIntrinsicShapeJets.lean:81:8: error: Type mismatch: After simplification, term
+  hl x hx
+ has type
+  ∀ (v : D), b * ‖v‖ ≤ ‖(fderiv ℝ F (point x)) v‖
+but is expected to have type
+  ∀ (y : D), b * ‖y‖ ≤ ‖(fderiv ℝ (nativePosition F c s) x) y‖
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeIntrinsicShapeJets.lean:81:49: error: Type mismatch: After simplification, term
+  hm x hx v w
+ has type
+  ((M x) v) w ∈ firstJetNormal (fderiv ℝ F (point x))
+but is expected to have type
+  ((M x) v) w ∈ firstJetNormal (fderiv ℝ (nativePosition F c s) x)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeIntrinsicShapeJets.lean:82:8: error: Type mismatch: After simplification, term
+  (hn x hx).left
+ has type
+  e (point x) ∈ firstJetNormal (fderiv ℝ F (point x))
+but is expected to have type
+  e (point x) ∈ firstJetNormal (fderiv ℝ (nativePosition F c s) x)
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeIntrinsicShapeJets.lean:83:8: error: Type mismatch: After simplification, term
+  (hn x hx).right
+ has type
+  p (point x) ∈ firstJetNormal (fderiv ℝ F (point x))
+but is expected to have type
+  p (point x) ∈ firstJetNormal (fderiv ℝ (nativePosition F c s) x)
+
+LEAN_END {"module": "CriticalEmbedding.Installation.NativeIntrinsicShapeJets", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeIntrinsicShapeJets.lean", "source_blob": "40a2c1b25ff91af6517d05441cafdaeb9468eb21", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/NativeIntrinsicShapeJets.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeIntrinsicShapeJets.lean"], "exit": 1, "seconds": 8.04}

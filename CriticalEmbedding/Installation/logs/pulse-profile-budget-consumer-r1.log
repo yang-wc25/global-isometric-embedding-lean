@@ -1,0 +1,72 @@
+BEGIN 2026-12-05T00:01:40.574537+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-profile-budget-consumer.lean"]
+source_sha256 b0b6b8cd5c88a3f1b812f9f8341b4e06d847cfff39058a6af7675e2f6fccf3c7
+source_blob fe9a03f34ba756fc2dcc66047574b674c485432d
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-profile-budget-consumer.lean:30:21: error: This simp argument is unused:
+  EuclideanSpace.inner_single_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [p]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-profile-budget-consumer.lean:31:15: error: This simp argument is unused:
+  EuclideanSpace.inner_single_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [q]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-profile-budget-consumer.lean:64:2: error: Type mismatch
+  h hs
+    (fun x hx =>
+      of_eq_true
+        (Eq.trans
+          (congr
+            (congrArg LE.le
+              (Eq.trans
+                (congrArg norm
+                  (congrArg (Prod.mk p)
+                    (congrArg (Prod.mk fun i => 1) (congrFun' (congrArg Prod.mk (funext fun i => one_smul ℝ q)) 2))))
+                (congrArg (max ‖p‖)
+                  (Eq.trans
+                    (congr (congrArg max (Eq.trans (pi_norm_const 1) norm_one))
+                      (congr (congrArg max (pi_norm_const q)) (Real.norm_ofNat 2)))
+                    (sup_of_le_right
+                      (of_eq_true
+                        (Eq.trans le_max_iff._simp_1
+                          (Eq.trans (congrArg (Or (1 ≤ ‖q‖)) Nat.one_le_ofNat._simp_1) (or_true (1 ≤ ‖q‖))))))))))
+            (congrArg (max ‖p‖)
+              (Eq.trans
+                (congr (congrArg max (Eq.trans (pi_norm_const 1) norm_one))
+                  (congr (congrArg max (pi_norm_const q)) (Real.norm_ofNat 2)))
+                (sup_of_le_right
+                  (of_eq_true
+                    (Eq.trans le_max_iff._simp_1
+                      (Eq.trans (congrArg (Or (1 ≤ ‖q‖)) Nat.one_le_ofNat._simp_1) (or_true (1 ≤ ‖q‖)))))))))
+          (Std.le_refl._simp_1 (max ‖p‖ (max ‖q‖ 2)))))
+    t (mem_univ t) hraw j hj
+has type
+  ‖iteratedFDeriv ℝ j
+        (fun y =>
+          ((2 : ℝ) •
+              twicePrimitive (2 * Real.pi) (PulseWindowAcceleration.acceleration p (fun i => 1) fun i => q) (b + y),
+            tangentProfile (2 * Real.pi) (PulseWindowAcceleration.acceleration p (fun i => 1) fun i => q) 2 (b + y)))
+        t‖ ≤
+    H
+but is expected to have type
+  ‖iteratedFDeriv ℝ j
+        (fun s =>
+          ((2 : ℕ) •
+              twicePrimitive (2 * Real.pi) (PulseWindowAcceleration.acceleration p (fun x => 1) fun x => q) (b + s),
+            tangentProfile (2 * Real.pi) (PulseWindowAcceleration.acceleration p (fun x => 1) fun x => q) 2 (b + s)))
+        t‖ ≤
+    H
+'PulseProfileBudgetConsumer.genuine_nonzero_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PulseProfileBudgetConsumer.same_integrals_all_orders_offsets' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PulseProfileBudgetConsumer.zero_weight_does_not_read_unweighted_vector' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+END {"exit": 1, "source_unchanged": true, "seconds": 4.636}

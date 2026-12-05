@@ -1,0 +1,124 @@
+Simultaneous actual signed finite primitive squares in the same critical height graph
+Given the independently prescribed g, the actual height b, scale delta, reduced metric, and global component separation margins are fixed first. For a later input immersion choose one smooth normal two-column cover, then the metric floor. For any finite family of actual pairwise disjoint closed amplitude supports, its physical data and desired C1 price determine a common positive amplitude ceiling r0, even when the family is empty. Given eta choose one common frequency threshold. All later frequencies, signed amplitudes and upper price rho <= r0 may vary independently.
+On the support germ of a single active scaled amplitude, all other actual corrections vanish on a neighborhood. Outside all scaled supports the updated map has the original germ. A local mixed signed error bound thus gives rho*eta*norm(v)*norm(w) on the actual original-g critical residual, with no sum in the error factor. The summed physical square debit itself retains every index. The one fixed critical height controls both component margins; the actual map remains a smooth closed embedding and immersion and transports the original normal columns on their original patches.
+Fresh source chooses frequencies L+1 and L+2 and signed multipliers -r and r/2 on two disjoint patches, obtains the same original-g mixed estimate and component margins, and verifies the empty horizontal sum and mixed slow form. This parallel batch theorem requires genuinely disjoint topological supports. It constructs no general prescribed positive decomposition and no H2 producer.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1SignedGramWindow.lean
+9a093b4a55c781851a5162ec54f5f0b45d708a39
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1PrimitiveTransport.lean
+8b801fef2a0669fa7569f98ad9ad0fdfc82d3fd4
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1SimultaneousHeight.lean
+1c2a69e4c9d2a09d6ae23e16d4cdd11fe9c04e73
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1FixedCoverTransport.lean
+be7f6c6c490800be18a9f2d15671583b559b16c4
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Initialization/Initialization/Geometry/CoframeFreezing.lean src/Probes/NormalPolar/Smooth.lean src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob f1b958be48e7e66bd12c96620c8a38fa65f56d53	src/Initialization/Initialization/Geometry/CoframeFreezing.lean
+100644 blob 1a9d3ef19f1e9128cd6ad975f09c45e5c4e14de5	src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob 92d4949fa735267c96c5955de54804b6fff8ea81	src/Probes/NormalPolar/Smooth.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1SignedBatch.lean
+8c13261585c3a3a630688f2c20be6a64017a1c94
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/H1SignedBatch.olean CriticalEmbedding/Installation/H1SignedBatch.lean
+'CriticalEmbedding.Installation.horizontal_derivative_of_germ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_signed_batch_critical_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.H1SignedBatch
+
+noncomputable section
+open Bundle Manifold Set Filter Topology GlobalEmbedding.Paper
+open scoped ContDiff Topology InnerProductSpace
+open CriticalEmbedding CriticalEmbedding.Installation
+
+-- Increasing frequency on the second slot while changing its signed
+-- multiplier to half the first magnitude still gives one closed graph with
+-- the same original g and both component margins. The price never sums the
+-- two amplitudes.
+example {n : ℕ} {M : Type*} [TopologicalSpace M] [T2Space M] [CompactSpace M]
+    [ChartedSpace (E n) M] [IsManifold 𝓘(ℝ,E n) ∞ M] (hn : 7 ≤ n) (g : Reference.Draft.Metric n M) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let d := fun x y : M => (riemannianEDist 𝓘(ℝ,E n) x y).toReal
+    ∃ (b : M → E (2*n+1)) (δ : ℝ) (g' : Reference.Draft.Metric n M) (cb db : ℝ),
+    ∀ (P : M → E (2*n-1)), ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) ∞ P →
+      (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E (2*n-1)) P x)) →
+      letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g'.toRiemannianMetric⟩
+      ∃ (s : Finset M) (U : s → Set M) (e : s → Fin 2 → M → E (2*n-1)),
+        (univ : Set M) ⊆ ⋃ i, U i ∧
+        ∀ (slot : Fin 2 → s) (a φ : Fin 2 → M → ℝ), (∀ j, tsupport (a j) ⊆ U (slot j)) →
+          (∀ j, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (a j)) →
+          (∀ j, ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ (φ j)) →
+          (Pairwise fun i j => Disjoint (tsupport (a i)) (tsupport (a j))) →
+          ∃ r > (0:ℝ), ∀ η > (0:ℝ), ∃ L ≥ (1:ℝ),
+            let f := fun j : Fin 2 => L + (j.val:ℝ) + 1
+            let l := fun j : Fin 2 => if j = 0 then -r else r/2
+            let Q := horizontalH1Batch P f (fun j x => l j * a j x) φ (e ∘ slot)
+            let F := initialCriticalGraph hn δ Q b
+            IsClosedEmbedding F ∧ Reference.Draft.heightMargins F d cb db ∧
+              ∀ x (v w : TangentSpace 𝓘(ℝ,E n) x),
+                |originalResidual g F x v w - (g'.inner x v w - inducedMetric (I := 𝓘(ℝ,E n)) P x v w -
+                  signedBatchSquareForm l a φ x v w)| ≤ r*η*‖v‖*‖w‖ := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro d
+  obtain ⟨b,δ,g',cb,db,_,_,_,_,work⟩ := exists_signed_batch_critical_graph hn g
+  refine ⟨b,δ,g',cb,db,?_⟩
+  intro P hP hi
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g'.toRiemannianMetric⟩
+  obtain ⟨s,U,e,a₀,hpos,_,cov,batch⟩ := work P hP hi
+  refine ⟨s,U,e,cov,?_⟩
+  intro slot a φ hs ha hφ hdis
+  obtain ⟨r,hr,_,freq⟩ := batch 2 slot a φ hs (fun j x _ => ha j x) (fun j x _ => hφ j x) hdis
+    (a₀/12) (by positivity) (by linarith)
+  refine ⟨r,hr,?_⟩
+  intro η hη
+  obtain ⟨L,hL,get⟩ := freq η hη
+  refine ⟨L,hL,?_⟩
+  intro f l Q F
+  have hf (j : Fin 2) : L ≤ f j := by
+    change L ≤ L + (j.val:ℝ) + 1
+    have hnat : 0 ≤ (j.val:ℝ) := Nat.cast_nonneg _
+    linarith
+  have hl (j : Fin 2) : |l j| ≤ r := by
+    change |if j = 0 then -r else r/2| ≤ r
+    split_ifs
+    · rw [abs_neg,abs_of_pos hr]
+    · rw [abs_of_pos (half_pos hr)]
+      linarith
+  obtain ⟨_,emb,_,marg,_,_,_,_,res⟩ := get f hf r hr.le le_rfl l hl
+  exact ⟨emb,marg,res⟩
+
+-- A batch with no slots has identically zero mixed slow form and updates
+-- no point of the input immersion.
+example {n m : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    (P : M → E m) (f l : Fin 0 → ℝ) (a φ : Fin 0 → M → ℝ) (e : Fin 0 → Fin 2 → M → E m)
+    (x : M) (v w : TangentSpace 𝓘(ℝ,E n) x) :
+    horizontalH1Batch P f (fun j y => l j*a j y) φ e x = P x ∧ signedBatchSquareForm l a φ x v w = 0 := by
+  simp [horizontalH1Batch,signedBatchSquareForm]
+
+#print axioms exists_signed_batch_critical_graph
+-- stdin ends
+'CriticalEmbedding.Installation.exists_signed_batch_critical_graph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

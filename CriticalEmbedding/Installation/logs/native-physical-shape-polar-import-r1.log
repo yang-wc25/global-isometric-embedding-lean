@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 24e3b97b9d2db13dcd2c81a4f93ea6bb2364f0d9d1351179908656c6b2fd2e5f /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePhysicalShapePolar.lean
+SHA256 43f60ff2f6a3d9c68801ef75b267cfe698bc14fd7ebbf37f0f087914fecfe5f0 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-shape-polar-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-shape-polar-consumer.lean']
+'CriticalEmbedding.Installation.NativePhysicalShapePolar.purchase_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativePhysicalShapePolar.shapeError_polar_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

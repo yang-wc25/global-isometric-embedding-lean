@@ -1,0 +1,8 @@
+BEGIN 2026-12-05T00:02:50.887831+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/periodic-native-jets-consumer.lean"]
+source_sha256 fd10c6bf0a88b29fdc5d775a0856e3ef863132c8d5b98862e3ba6c557f98532e
+source_blob ed778c76d653343096469b4315995c5958363744
+'PeriodicNativeJetsConsumer.actual_nonlinear_native_readings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicNativeJetsConsumer.unbounded_base_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicNativeJetsConsumer.actual_first_native_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+END {"exit": 0, "source_unchanged": true, "seconds": 3.53}

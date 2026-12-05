@@ -1,0 +1,15 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 327dd945f954fe10b9cc7d5146a76002663d8af5e58ee0ec9e61894aee5a9a7a /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapeJetAssembly.lean
+SHA256 068f4bc8dd779639bdd2fb6d96a8b1c41244ac37bd7299d1f309d0a90e88a91d /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-jet-assembly-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-jet-assembly-consumer.lean']
+'CriticalEmbedding.Installation.NativeShapeJetAssembly.truncate_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeShapeJetAssembly.purchase_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeShapeJetAssembly.combine_shape_costs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

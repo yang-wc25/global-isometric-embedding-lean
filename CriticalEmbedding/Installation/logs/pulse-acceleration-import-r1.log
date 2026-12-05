@@ -1,0 +1,22 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 07a9e57261f0bdc653b5d2eb484b7e182d5e36ebacf647fb249a43e879b9e99a /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseAcceleration.lean
+SHA256 be702595d48eeae1ecd9c5c8993d62ea75d3b460acf881ede68f0d365a6b7bbb /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-acceleration-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-acceleration-consumer.lean']
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-acceleration-consumer.lean:16:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  second (weighted (2 * Real.pi) (Real.cos ∘ Prod.snd) fun x => ?m.93 + id x) (0, 0) (0, 1) (0, 1)
+in the target expression
+  second (weighted (2 * Real.pi) (fun p => Real.cos p.2) fun x => 1 + x) (0, 0) (0, 1) (0, 1) = 1
+
+⊢ second (weighted (2 * Real.pi) (fun p => Real.cos p.2) fun x => 1 + x) (0, 0) (0, 1) (0, 1) = 1
+'CriticalEmbedding.Installation.PulseAcceleration.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CriticalEmbedding.Installation.PulseAcceleration.weighted_contDiff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseAcceleration.vertical_acceleration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PulseAcceleration.normalPosition_second' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 1

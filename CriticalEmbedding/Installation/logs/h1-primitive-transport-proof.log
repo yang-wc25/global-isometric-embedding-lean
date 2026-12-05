@@ -1,0 +1,116 @@
+One genuine small H1 update on the original normal cover
+Compactness bounds |amplitude| and the norm of the physical phase derivative in the independently supplied metric. The normalized primitive at sufficiently large frequency has derivative cost at most D = |A|*C+1. Given a desired positive physical derivative price p, choose the signed amplitude window lambda0 = min(1,p/D) before the position tolerance eta. The frequency threshold then enforces eta for every signed multiplier in that same window; the derivative scales by exactly that multiplier. No previously assumed square decomposition is used.
+The original normal pairs used by the primitive were selected for its specific input immersion. With p <= a0/6 (a0 is the compact first-jet floor for that metric and immersion), every actual update in the chosen window remains immersive and transports every original pair on its original patch with displacement at most 7*p/a0. Only the actual compactly supported primitive is being constructed; one small controlled square does not exhaust a general prescribed deficit and does not produce the missing horizontal immersion or H2.
+The independent Lean source takes the two opposite, nonzero endpoint multipliers at precisely the same frequency. It checks that the global map really changes wherever the original amplitude is nonzero, that the specified C1 derivative price and position tolerance hold for both signs, and that each transported column is still normal to the same updated map.
+cwd /workspace/scratch/a3cfae24eb6f/repo
+LEAN_NUM_THREADS=1
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean
+Shared compile lock /workspace/scratch/a3cfae24eb6f/source/lean-compile.lock
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean --version
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/mathlib rev-parse HEAD
+56a005855ea17e0b0958f73ec801ae140b0a1679
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean rev-parse HEAD
+3f5c2a6bc0c9e1e7ebfb8160b1695c19ff6d4a7b
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1FixedCoverTransport.lean
+be7f6c6c490800be18a9f2d15671583b559b16c4
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1LocalNormalPair.lean
+1dfa1eff78afa6820411b14bcf0bf99a98deade6
+exit 0
+$ git hash-object CriticalEmbedding/Reference/PrimitiveMetricIdentity.lean
+38ab39f6c58e7a02de7342bac4ec3dc55bff11a5
+exit 0
+$ git hash-object CriticalEmbedding/Reference/MetricReserve.lean
+81ee08351a824f6ddd8560ce6438ad4c61de2ab9
+exit 0
+$ git -C /workspace/scratch/17c4b3643eda/vendor/global-embedding-lean ls-tree HEAD src/Initialization/Initialization/Geometry/CoframeFreezing.lean src/Probes/NormalPolar/Smooth.lean src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob f1b958be48e7e66bd12c96620c8a38fa65f56d53	src/Initialization/Initialization/Geometry/CoframeFreezing.lean
+100644 blob 1a9d3ef19f1e9128cd6ad975f09c45e5c4e14de5	src/Probes/NormalPolar/ConstructionNormalEquiv.lean
+100644 blob 92d4949fa735267c96c5955de54804b6fff8ea81	src/Probes/NormalPolar/Smooth.lean
+exit 0
+$ git hash-object CriticalEmbedding/Installation/H1PrimitiveTransport.lean
+8b801fef2a0669fa7569f98ad9ad0fdfc82d3fd4
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true -o /workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/H1PrimitiveTransport.olean CriticalEmbedding/Installation/H1PrimitiveTransport.lean
+'CriticalEmbedding.Installation.primitiveCorrection_scaled_amplitude' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.scaled_primitive_position_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_scaled_primitive_c1_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.exists_h1_primitive_on_fixed_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0
+$ /workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean -j1 -DwarningAsError=true --stdin
+-- stdin begins
+import CriticalEmbedding.Installation.H1PrimitiveTransport
+
+noncomputable section
+open Bundle Manifold Set Filter Topology GlobalEmbedding.Paper
+open scoped ContDiff Topology InnerProductSpace
+open CriticalEmbedding CriticalEmbedding.Installation
+
+-- For arbitrary original g and P, use the same frequency for both extreme
+-- signed amplitudes. The actual nonzero correction at a point of nonvanishing
+-- amplitude is witnessed by its exact distance, in addition to full tangent
+-- injectivity and normality of transported fields on all old patches.
+example {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+    [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M] (g : Reference.Draft.Metric n M)
+    (P : M → E N) (hP : ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,E N) ∞ P)
+    (hi : ∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) P x)) (hk : 2 ≤ N-n) :
+    letI : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+    ∃ (s : Finset M) (U : s → Set M) (e : s → Fin 2 → M → E N) (b : ℝ),
+      0 < b ∧ (univ : Set M) ⊆ ⋃ i, U i ∧
+      ∀ (i : s) (a φ : M → ℝ), tsupport a ⊆ U i →
+        ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ a → ContMDiff 𝓘(ℝ,E n) 𝓘(ℝ,ℝ) ∞ φ →
+        ∃ l₀ > (0:ℝ), ∀ η > (0:ℝ), ∃ f > (0:ℝ), ∀ l : ℝ, (l = l₀ ∨ l = -l₀) →
+          let Q := P + Reference.primitiveCorrection f (fun y => l*a y) φ (e i 0) (e i 1)
+          (∀ x, Function.Injective (mfderiv 𝓘(ℝ,E n) 𝓘(ℝ,E N) Q x)) ∧
+          (∀ x, ‖Q x - P x‖ < η) ∧
+          (∀ x w, ‖mvfderiv 𝓘(ℝ,E n) Q x w - mvfderiv 𝓘(ℝ,E n) P x w‖ ≤ (b/12)*‖w‖) ∧
+          (∀ j x, x ∈ U j → moveNormalColumn (n := n) P Q (e j 0) x ∈ normalSpace (I := 𝓘(ℝ,E n)) Q x) ∧
+          ∀ x, a x ≠ 0 → Q x ≠ P x := by
+  let : RiemannianBundle (TangentSpace 𝓘(ℝ,E n) : M → Type _) := ⟨g.toRiemannianMetric⟩
+  obtain ⟨s,U,e,_,cov,_,old,work⟩ := exists_h1_primitive_on_fixed_cover P hP hi hk
+  obtain ⟨b,hb,chooseScale⟩ := work g
+  refine ⟨s,U,e,b,hb,cov,?_⟩
+  intro i a φ hs ha hφ
+  obtain ⟨l₀,hl₀,_,chooseFreq⟩ := chooseScale i a φ hs (fun x _ => ha x) (fun x _ => hφ x) (b/12) (by positivity) (by linarith)
+  refine ⟨l₀,hl₀,?_⟩
+  intro η hη
+  obtain ⟨L,hL,consume⟩ := chooseFreq η hη
+  have hf : 0 < L := by linarith
+  refine ⟨L,hf,?_⟩
+  intro l hsign Q
+  have hl : |l| = l₀ := by rcases hsign with h | h <;> simp [h,abs_of_pos hl₀]
+  obtain ⟨_,hQ,hpos,hd,_,cols⟩ := consume L le_rfl l hl.le
+  refine ⟨hQ,hpos,hd,fun j x hx => (cols j x hx).1 0,?_⟩
+  intro x hx
+  have hxU : x ∈ U i := hs (subset_tsupport a hx)
+  have heq := scaled_primitive_position_exact P a φ (e i) l L hf x (old i x hxU).2
+  change ‖Q x - P x‖ = _ at heq
+  have hcost : 0 < |l*a x| / L := by
+    rw [abs_mul,hl]
+    exact div_pos (mul_pos hl₀ (abs_pos.mpr hx)) hf
+  intro he
+  rw [he,sub_self,norm_zero] at heq
+  exact (ne_of_gt hcost) heq.symm
+
+#print axioms exists_h1_primitive_on_fixed_cover
+#print axioms scaled_primitive_position_exact
+-- stdin ends
+'CriticalEmbedding.Installation.exists_h1_primitive_on_fixed_cover' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.scaled_primitive_position_exact' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 0

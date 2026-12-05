@@ -1,0 +1,361 @@
+2026-12-05 00:06:21.259583+00:00 waiting
+2026-12-05 00:06:23.462239+00:00 acquired
+True normal and tangent on an immersed line with one active window at all positive widths and arbitrary angular translations. Exact signed fast-sine derivative at the centre.
+PulseWidthChain cf7172886656187ab62fb8bb1d5a892fb9c60b0314a0a79484f8f8f601faa819
+PulseWindowPhysicalBudget f81c3f4786e68ac54da63e55a64307dcb8626209d86130e79c45f02eb15b5b28
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseWindowPhysicalBudget
+set_option autoImplicit false
+noncomputable section
+open GlobalEmbedding.Paper
+open scoped ContDiff
+namespace CriticalEmbedding.Installation.PhysicalWindowAudit
+open PulseWindowPhysicalBudget PulseWindowAcceleration PulsePrimitive PulseCompanion
+local notation "Y" => EuclideanSpace ℝ (Fin 3)
+private def e (i : Fin 3) : Y := PiLp.single 2 i (1:ℝ)
+private def j : ℝ →L[ℝ] Y := (ContinuousLinearMap.id ℝ ℝ).smulRight (e 0)
+private def ℓ : ℝ →L[ℝ] ℝ := ContinuousLinearMap.id ℝ ℝ
+private def L : Y := dualTangentLift j ℓ
+private def phase (b t : ℝ) := b+t
+private theorem phase_D (b t : ℝ) : HasFDerivAt (phase b) ℓ t :=
+  (ℓ.hasFDerivAt (x := t)).const_add b
+private theorem lift_eq (b : ℝ) : TangentPrimitive.coefficient j (fderiv ℝ (phase b)) =
+    fun _ => L := by
+  funext t
+  simp only [TangentPrimitive.coefficient,j.fderiv,(phase_D b t).fderiv,L]
+
+/-- A straight immersed line with two different normal vectors, one active real
+angular window, and nonzero old dual covector. The same constant works for all
+phase shifts, physical points and positive widths. -/
+theorem actual_uniform_normal_and_tangent :
+    ∃ C > (0:ℝ), ∀ b t r : ℝ, 0<r →
+      let K := acceleration (e 1) (fun _ : Fin 1 => 1) (fun _ => e 2)
+      let Z := fun y => r • ((2:ℝ) • twicePrimitive (2*Real.pi) K (phase b y/r),
+        tangentProfile (2*Real.pi) K 2 (phase b y/r) • TangentPrimitive.coefficient j (fderiv ℝ (phase b)) y)
+      ‖Z t‖ ≤ r*C ∧ ‖fderiv ℝ Z t‖ ≤ C := by
+  let v : Material Y 1 := ((e 1,fun _ => 1,fun _ => e 2,2),L)
+  obtain ⟨C,hC,h⟩ := exists_two_position_physical_C1 Y 1 ‖v‖
+  refine ⟨C,hC,?_⟩
+  intro b t r hr K Z
+  have h' := h ℝ j (fun _ => e 1) (fun _ _ => 1) (fun _ _ => e 2) (fun _ => 2) (phase b) t
+  dsimp only at h'
+  rw [lift_eq] at h'
+  simp only [one_smul] at h'
+  have hraw : ‖v‖ ≤ ‖v‖ := le_rfl
+  obtain ⟨hz,hd⟩ := h' hraw (differentiableAt_const v) (phase_D b t).differentiableAt r hr
+  dsimp only [Z]
+  rw [lift_eq]
+  refine ⟨hz,?_⟩
+  simpa only [fderiv_const,norm_zero,mul_zero,(phase_D b t).fderiv,ℓ,ContinuousLinearMap.norm_id,
+    max_eq_right (by norm_num : (0:ℝ)≤1),mul_one] using hd
+
+/-- A true fast phase has no extra physical width after differentiation.
+This also tests the signed-radius version independently of the positive budget. -/
+theorem unit_slope_at_zero (r : ℝ) (hr : r ≠ 0) :
+    fderiv ℝ (PulseWidthChain.reading (fun q : ℝ × ℝ => Real.sin q.2) (fun _ : ℝ => 1) id r) 0 1 = 1 := by
+  have hs : HasFDerivAt (fun q : ℝ × ℝ => Real.sin q.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) (1,0) := by
+    have h := (Real.hasDerivAt_sin ((1,0) : ℝ × ℝ).2).comp_hasFDerivAt (1,0)
+      ((ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt (x := (1,0)))
+    simpa [Function.comp_def] using h
+  have h := PulseWidthChain.reading_fderiv (fun q : ℝ × ℝ => Real.sin q.2) (fun _ : ℝ => 1) id r hr
+    0 1 (by simpa using hs.differentiableAt) (differentiableAt_const _) differentiableAt_id
+  simpa only [id_eq,zero_div,hs.fderiv,ContinuousLinearMap.snd_apply,fderiv_id,ContinuousLinearMap.id_apply] using h
+
+#print axioms actual_uniform_normal_and_tangent
+#print axioms unit_slope_at_zero
+end CriticalEmbedding.Installation.PhysicalWindowAudit
+
+<stdin>:43:2: error: Type mismatch: After simplification, term
+  hd
+ has type
+  ‖fderiv ℝ
+        (fun y =>
+          r •
+            (2 • twicePrimitive (2 * Real.pi) (acceleration (e 1) (fun i => 1) fun i => e 2) (phase b y / r),
+              tangentProfile (2 * Real.pi) (acceleration (e 1) (fun i => 1) fun i => e 2) 2 (phase b y / r) • L))
+        t‖ ≤
+    C * max (r * ‖fderiv ℝ (fun y => ((e 1, fun i => 1, fun i => e 2, 2), L)) t‖) 1
+but is expected to have type
+  ‖fderiv ℝ
+        (fun y =>
+          r •
+            (2 • twicePrimitive (2 * Real.pi) K (phase b y / r), tangentProfile (2 * Real.pi) K 2 (phase b y / r) • L))
+        t‖ ≤
+    C
+<stdin>:55:12: error: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+<stdin>:56:39: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.snd_apply`
+<stdin>:56:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq ℝ ((fderiv ℝ (PulseWidthChain.reading (fun q => Real.sin q.2) (fun x => 1) id r) 0) 1)
+    ((ContinuousLinearMap.snd ℝ ℝ ℝ) (r • (fderiv ℝ (fun x => 1) 0) 1, 1))
+but is expected to have type
+  @Eq ℝ ((fderiv ℝ (PulseWidthChain.reading (fun q => Real.sin q.2) (fun x => 1) id r) 0) 1) 1
+'CriticalEmbedding.Installation.PhysicalWindowAudit.actual_uniform_normal_and_tangent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PhysicalWindowAudit.unit_slope_at_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+EXIT 1 2026-12-05 00:06:27.730965+00:00
+2026-12-05 00:06:48.282177+00:00 waiting
+2026-12-05 00:06:53.511613+00:00 acquired
+True normal and tangent on an immersed line with one active window at all positive widths and arbitrary angular translations. Exact signed fast-sine derivative at the centre.
+PulseWidthChain cf7172886656187ab62fb8bb1d5a892fb9c60b0314a0a79484f8f8f601faa819
+PulseWindowPhysicalBudget f81c3f4786e68ac54da63e55a64307dcb8626209d86130e79c45f02eb15b5b28
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseWindowPhysicalBudget
+set_option autoImplicit false
+noncomputable section
+open GlobalEmbedding.Paper
+open scoped ContDiff
+namespace CriticalEmbedding.Installation.PhysicalWindowAudit
+open PulseWindowPhysicalBudget PulseWindowAcceleration PulsePrimitive PulseCompanion
+local notation "Y" => EuclideanSpace ℝ (Fin 3)
+private def e (i : Fin 3) : Y := PiLp.single 2 i (1:ℝ)
+private def j : ℝ →L[ℝ] Y := (ContinuousLinearMap.id ℝ ℝ).smulRight (e 0)
+private def ℓ : ℝ →L[ℝ] ℝ := ContinuousLinearMap.id ℝ ℝ
+private def L : Y := dualTangentLift j ℓ
+private def phase (b t : ℝ) := b+t
+private theorem phase_D (b t : ℝ) : HasFDerivAt (phase b) ℓ t :=
+  (ℓ.hasFDerivAt (x := t)).const_add b
+private theorem lift_eq (b : ℝ) : TangentPrimitive.coefficient j (fderiv ℝ (phase b)) =
+    fun _ => L := by
+  funext t
+  simp only [TangentPrimitive.coefficient,j.fderiv,(phase_D b t).fderiv,L]
+
+/-- A straight immersed line with two different normal vectors, one active real
+angular window, and nonzero old dual covector. The same constant works for all
+phase shifts, physical points and positive widths. -/
+theorem actual_uniform_normal_and_tangent :
+    ∃ C > (0:ℝ), ∀ b t r : ℝ, 0<r →
+      let K := acceleration (e 1) (fun _ : Fin 1 => 1) (fun _ => e 2)
+      let Z := fun y => r • ((2:ℝ) • twicePrimitive (2*Real.pi) K (phase b y/r),
+        tangentProfile (2*Real.pi) K 2 (phase b y/r) • TangentPrimitive.coefficient j (fderiv ℝ (phase b)) y)
+      ‖Z t‖ ≤ r*C ∧ ‖fderiv ℝ Z t‖ ≤ C := by
+  let v : Material Y 1 := ((e 1,fun _ => 1,fun _ => e 2,2),L)
+  obtain ⟨C,hC,h⟩ := exists_two_position_physical_C1 Y 1 ‖v‖
+  refine ⟨C,hC,?_⟩
+  intro b t r hr K Z
+  have h' := h ℝ j (fun _ => e 1) (fun _ _ => 1) (fun _ _ => e 2) (fun _ => 2) (phase b) t
+  dsimp only at h'
+  rw [lift_eq] at h'
+  simp only [one_smul] at h'
+  have hraw : ‖v‖ ≤ ‖v‖ := le_rfl
+  obtain ⟨hz,hd⟩ := h' hraw (differentiableAt_const v) (phase_D b t).differentiableAt r hr
+  dsimp only [Z]
+  rw [lift_eq]
+  refine ⟨hz,?_⟩
+  have hzero := (hasFDerivAt_const v t).fderiv
+  simpa only [hzero,norm_zero,mul_zero,(phase_D b t).fderiv,ℓ,ContinuousLinearMap.norm_id,
+    max_eq_right (by norm_num : (0:ℝ)≤1),mul_one] using hd
+
+/-- A true fast phase has no extra physical width after differentiation.
+This also tests the signed-radius version independently of the positive budget. -/
+theorem unit_slope_at_zero (r : ℝ) (hr : r ≠ 0) :
+    fderiv ℝ (PulseWidthChain.reading (fun q : ℝ × ℝ => Real.sin q.2) (fun _ : ℝ => 1) id r) 0 1 = 1 := by
+  have hs : HasFDerivAt (fun q : ℝ × ℝ => Real.sin q.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) (1,0) := by
+    have h := (Real.hasDerivAt_sin ((1,0) : ℝ × ℝ).2).comp_hasFDerivAt (1,0)
+      ((ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt (x := (1,0)))
+    simpa [Function.comp_def] using h
+  have h := PulseWidthChain.reading_fderiv (fun q : ℝ × ℝ => Real.sin q.2) (fun _ : ℝ => 1) id r hr
+    0 1 (by simp) (differentiableAt_const _) differentiableAt_id
+  simp only [id_eq,zero_div,hs.fderiv,fderiv_id,ContinuousLinearMap.id_apply] at h
+  exact h
+
+#print axioms actual_uniform_normal_and_tangent
+#print axioms unit_slope_at_zero
+end CriticalEmbedding.Installation.PhysicalWindowAudit
+
+<stdin>:43:17: error: typeclass instance problem is stuck
+  Module ?m.271 (Material Y 1)
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Module` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+'CriticalEmbedding.Installation.PhysicalWindowAudit.actual_uniform_normal_and_tangent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PhysicalWindowAudit.unit_slope_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 1 2026-12-05 00:06:57.010767+00:00
+2026-12-05 00:07:19.948550+00:00 waiting
+2026-12-05 00:07:19.948594+00:00 acquired
+True normal and tangent on an immersed line with one active window at all positive widths and arbitrary angular translations. Exact signed fast-sine derivative at the centre.
+PulseWidthChain cf7172886656187ab62fb8bb1d5a892fb9c60b0314a0a79484f8f8f601faa819
+PulseWindowPhysicalBudget f81c3f4786e68ac54da63e55a64307dcb8626209d86130e79c45f02eb15b5b28
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseWindowPhysicalBudget
+set_option autoImplicit false
+noncomputable section
+open GlobalEmbedding.Paper
+open scoped ContDiff
+namespace CriticalEmbedding.Installation.PhysicalWindowAudit
+open PulseWindowPhysicalBudget PulseWindowAcceleration PulsePrimitive PulseCompanion
+local notation "Y" => EuclideanSpace ℝ (Fin 3)
+private def e (i : Fin 3) : Y := PiLp.single 2 i (1:ℝ)
+private def j : ℝ →L[ℝ] Y := (ContinuousLinearMap.id ℝ ℝ).smulRight (e 0)
+private def ℓ : ℝ →L[ℝ] ℝ := ContinuousLinearMap.id ℝ ℝ
+private def L : Y := dualTangentLift j ℓ
+private def phase (b t : ℝ) := b+t
+private theorem phase_D (b t : ℝ) : HasFDerivAt (phase b) ℓ t :=
+  (ℓ.hasFDerivAt (x := t)).const_add b
+private theorem lift_eq (b : ℝ) : TangentPrimitive.coefficient j (fderiv ℝ (phase b)) =
+    fun _ => L := by
+  funext t
+  simp only [TangentPrimitive.coefficient,j.fderiv,(phase_D b t).fderiv,L]
+
+/-- A straight immersed line with two different normal vectors, one active real
+angular window, and nonzero old dual covector. The same constant works for all
+phase shifts, physical points and positive widths. -/
+theorem actual_uniform_normal_and_tangent :
+    ∃ C > (0:ℝ), ∀ b t r : ℝ, 0<r →
+      let K := acceleration (e 1) (fun _ : Fin 1 => 1) (fun _ => e 2)
+      let Z := fun y => r • ((2:ℝ) • twicePrimitive (2*Real.pi) K (phase b y/r),
+        tangentProfile (2*Real.pi) K 2 (phase b y/r) • TangentPrimitive.coefficient j (fderiv ℝ (phase b)) y)
+      ‖Z t‖ ≤ r*C ∧ ‖fderiv ℝ Z t‖ ≤ C := by
+  let v : Material Y 1 := ((e 1,fun _ => 1,fun _ => e 2,2),L)
+  obtain ⟨C,hC,h⟩ := exists_two_position_physical_C1 Y 1 ‖v‖
+  refine ⟨C,hC,?_⟩
+  intro b t r hr K Z
+  have h' := h ℝ j (fun _ => e 1) (fun _ _ => 1) (fun _ _ => e 2) (fun _ => 2) (phase b) t
+  dsimp only at h'
+  rw [lift_eq] at h'
+  simp only [one_smul] at h'
+  have hraw : ‖v‖ ≤ ‖v‖ := le_rfl
+  obtain ⟨hz,hd⟩ := h' hraw (differentiableAt_const v) (phase_D b t).differentiableAt r hr
+  dsimp only [Z]
+  rw [lift_eq]
+  refine ⟨hz,?_⟩
+  have hzero := (hasFDerivAt_const (𝕜 := ℝ) v t).fderiv
+  simpa only [hzero,norm_zero,mul_zero,(phase_D b t).fderiv,ℓ,ContinuousLinearMap.norm_id,
+    max_eq_right (by norm_num : (0:ℝ)≤1),mul_one] using hd
+
+/-- A true fast phase has no extra physical width after differentiation.
+This also tests the signed-radius version independently of the positive budget. -/
+theorem unit_slope_at_zero (r : ℝ) (hr : r ≠ 0) :
+    fderiv ℝ (PulseWidthChain.reading (fun q : ℝ × ℝ => Real.sin q.2) (fun _ : ℝ => 1) id r) 0 1 = 1 := by
+  have hs : HasFDerivAt (fun q : ℝ × ℝ => Real.sin q.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) (1,0) := by
+    have h := (Real.hasDerivAt_sin ((1,0) : ℝ × ℝ).2).comp_hasFDerivAt (1,0)
+      ((ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt (x := (1,0)))
+    simpa [Function.comp_def] using h
+  have h := PulseWidthChain.reading_fderiv (fun q : ℝ × ℝ => Real.sin q.2) (fun _ : ℝ => 1) id r hr
+    0 1 (by simp) (differentiableAt_const _) differentiableAt_id
+  simp only [id_eq,zero_div,hs.fderiv,fderiv_id,ContinuousLinearMap.id_apply] at h
+  exact h
+
+#print axioms actual_uniform_normal_and_tangent
+#print axioms unit_slope_at_zero
+end CriticalEmbedding.Installation.PhysicalWindowAudit
+
+<stdin>:44:2: error: Type mismatch: After simplification, term
+  hd
+ has type
+  ‖fderiv ℝ
+        (fun y =>
+          r •
+            (2 • twicePrimitive (2 * Real.pi) (acceleration (e 1) (fun i => 1) fun i => e 2) (phase b y / r),
+              tangentProfile (2 * Real.pi) (acceleration (e 1) (fun i => 1) fun i => e 2) 2 (phase b y / r) • L))
+        t‖ ≤
+    C * max (r * ‖fderiv ℝ (fun y => ((e 1, fun i => 1, fun i => e 2, 2), L)) t‖) 1
+but is expected to have type
+  ‖fderiv ℝ
+        (fun y =>
+          r •
+            (2 • twicePrimitive (2 * Real.pi) K (phase b y / r), tangentProfile (2 * Real.pi) K 2 (phase b y / r) • L))
+        t‖ ≤
+    C
+'CriticalEmbedding.Installation.PhysicalWindowAudit.actual_uniform_normal_and_tangent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PhysicalWindowAudit.unit_slope_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 1 2026-12-05 00:07:24.361087+00:00
+2026-12-05 00:08:24.543974+00:00 waiting
+2026-12-05 00:08:29.478640+00:00 acquired
+True normal and tangent on an immersed line with one active window at all positive widths and arbitrary angular translations. Exact signed fast-sine derivative at the centre.
+PulseWidthChain cf7172886656187ab62fb8bb1d5a892fb9c60b0314a0a79484f8f8f601faa819
+PulseWindowPhysicalBudget f81c3f4786e68ac54da63e55a64307dcb8626209d86130e79c45f02eb15b5b28
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseWindowPhysicalBudget
+set_option autoImplicit false
+noncomputable section
+open GlobalEmbedding.Paper
+open scoped ContDiff
+namespace CriticalEmbedding.Installation.PhysicalWindowAudit
+open PulseWindowPhysicalBudget PulseWindowAcceleration PulsePrimitive PulseCompanion
+local notation "Y" => EuclideanSpace ℝ (Fin 3)
+private def e (i : Fin 3) : Y := PiLp.single 2 i (1:ℝ)
+private def j : ℝ →L[ℝ] Y := (ContinuousLinearMap.id ℝ ℝ).smulRight (e 0)
+private def ℓ : ℝ →L[ℝ] ℝ := ContinuousLinearMap.id ℝ ℝ
+private def L : Y := dualTangentLift j ℓ
+private def phase (b t : ℝ) := b+t
+private theorem phase_D (b t : ℝ) : HasFDerivAt (phase b) ℓ t :=
+  (ℓ.hasFDerivAt (x := t)).const_add b
+private theorem lift_eq (b : ℝ) : TangentPrimitive.coefficient j (fderiv ℝ (phase b)) =
+    fun _ => L := by
+  funext t
+  simp only [TangentPrimitive.coefficient,j.fderiv,(phase_D b t).fderiv,L]
+
+/-- A straight immersed line with two different normal vectors, one active real
+angular window, and nonzero old dual covector. The same constant works for all
+phase shifts, physical points and positive widths. -/
+theorem actual_uniform_normal_and_tangent :
+    ∃ C > (0:ℝ), ∀ b t r : ℝ, 0<r →
+      let K := acceleration (e 1) (fun _ : Fin 1 => 1) (fun _ => e 2)
+      let Z := fun y => r • ((2:ℝ) • twicePrimitive (2*Real.pi) K (phase b y/r),
+        tangentProfile (2*Real.pi) K 2 (phase b y/r) • TangentPrimitive.coefficient j (fderiv ℝ (phase b)) y)
+      ‖Z t‖ ≤ r*C ∧ ‖fderiv ℝ Z t‖ ≤ C := by
+  let v : Material Y 1 := ((e 1,fun _ => 1,fun _ => e 2,2),L)
+  obtain ⟨C,hC,h⟩ := exists_two_position_physical_C1 Y 1 ‖v‖
+  refine ⟨C,hC,?_⟩
+  intro b t r hr K Z
+  have h' := h ℝ j (fun _ => e 1) (fun _ _ => 1) (fun _ _ => e 2) (fun _ => 2) (phase b) t
+  dsimp only at h'
+  rw [lift_eq] at h'
+  simp only [one_smul] at h'
+  have hraw : ‖v‖ ≤ ‖v‖ := le_rfl
+  obtain ⟨hz,hd⟩ := h' hraw (differentiableAt_const v) (phase_D b t).differentiableAt r hr
+  dsimp only [Z]
+  rw [lift_eq]
+  refine ⟨hz,?_⟩
+  have hzero := (hasFDerivAt_const (𝕜 := ℝ) v t).fderiv
+  change _ ≤ C * max (r*‖fderiv ℝ (fun _ : ℝ => v) t‖) ‖fderiv ℝ (phase b) t‖ at hd
+  simpa only [hzero,norm_zero,mul_zero,(phase_D b t).fderiv,ℓ,ContinuousLinearMap.norm_id,
+    max_eq_right (by norm_num : (0:ℝ)≤1),mul_one] using hd
+
+/-- A true fast phase has no extra physical width after differentiation.
+This also tests the signed-radius version independently of the positive budget. -/
+theorem unit_slope_at_zero (r : ℝ) (hr : r ≠ 0) :
+    fderiv ℝ (PulseWidthChain.reading (fun q : ℝ × ℝ => Real.sin q.2) (fun _ : ℝ => 1) id r) 0 1 = 1 := by
+  have hs : HasFDerivAt (fun q : ℝ × ℝ => Real.sin q.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) (1,0) := by
+    have h := (Real.hasDerivAt_sin ((1,0) : ℝ × ℝ).2).comp_hasFDerivAt (1,0)
+      ((ContinuousLinearMap.snd ℝ ℝ ℝ).hasFDerivAt (x := (1,0)))
+    simpa [Function.comp_def] using h
+  have h := PulseWidthChain.reading_fderiv (fun q : ℝ × ℝ => Real.sin q.2) (fun _ : ℝ => 1) id r hr
+    0 1 (by simp) (differentiableAt_const _) differentiableAt_id
+  simp only [id_eq,zero_div,hs.fderiv,fderiv_id,ContinuousLinearMap.id_apply] at h
+  exact h
+
+#print axioms actual_uniform_normal_and_tangent
+#print axioms unit_slope_at_zero
+end CriticalEmbedding.Installation.PhysicalWindowAudit
+
+'CriticalEmbedding.Installation.PhysicalWindowAudit.actual_uniform_normal_and_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.PhysicalWindowAudit.unit_slope_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0 2026-12-05 00:08:33.524993+00:00

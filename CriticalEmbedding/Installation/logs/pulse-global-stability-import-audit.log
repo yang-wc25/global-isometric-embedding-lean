@@ -1,0 +1,58 @@
+2026-12-05 00:06:03.080683+00:00 waiting
+2026-12-05 00:06:03.080731+00:00 acquired
+Real sine physical pulse of width one-third at a strictly negative amplitude, same original metric, manifold and height reserve.
+PulseGlobalRegularity 4dcc72bd09658494002b5330e2528643605b8b9a40dbc594c068a13c8846dd9f
+PulseGlobalStability 8017018058cb5db82d311e672e41cd4e264cce5ae49851efab38afe09e4582a8
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '--root=/workspace/scratch/a3cfae24eb6f/repo', '--stdin']
+import CriticalEmbedding.Installation.PulseGlobalStability
+noncomputable section
+open Bundle Set Manifold Topology
+open scoped ContDiff Topology
+namespace CriticalEmbedding.Installation.GlobalPulseAudit
+open PulseGlobalRegularity PulseGlobalStability PulseChartConsistency Reference
+variable {n N : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (E n) M]
+  [IsManifold 𝓘(ℝ,E n) ∞ M] [CompactSpace M] [T2Space M]
+local notation "I" => 𝓘(ℝ,E n)
+local notation "IY" => 𝓘(ℝ,E N)
+local notation "IR" => 𝓘(ℝ,ℝ)
+private def width : {r : ℝ // 0<r} := ⟨1/3,by norm_num⟩
+
+/-- At a literal non-unit physical width, the same negative-amplitude graph is
+globally smooth, a closed embedding, and has its exact pulse formula in every
+maximal chart. The original graph, metric and margins are all shared. -/
+theorem negative_real_sine_stage (g : Draft.Metric n M) (F : M → E N) (z : E N)
+    (ψ : M → ℝ) (hF : ContMDiff I IY ∞ F) (hψ : ContMDiff I IR ∞ ψ)
+    (hi : ∀ x, Function.Injective (mfderiv I IY F x)) :
+    letI : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+    let d := fun x y : M => (riemannianEDist I x y).toReal
+    let K := fun qt : M × ℝ => Real.sin qt.2 • z
+    ∀ cb db : ℝ, Draft.heightMargins F d cb db → ∃ μ < (0:ℝ),
+      let G := globalMap (n := n) F (2*Real.pi) K (fun _ => 3) ψ width μ
+      ContMDiff I IY ∞ G ∧ Draft.heightMargins G d (cb/2) (db/2) ∧ IsClosedEmbedding G ∧
+      (∀ x, Function.Injective (mfderiv I IY G x)) ∧
+      ∀ x (e : OpenPartialHomeomorph M (E n)), e ∈ IsManifold.maximalAtlas I ∞ M → x ∈ e.source →
+        G x = chartMap F (2*Real.pi) K (fun _ => 3) ψ width μ e (e x) := by
+  let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩
+  intro d K cb db hb
+  have hK : ContMDiff (𝓘(ℝ,E n).prod IR) IY ∞ K := (Real.contDiff_sin.contMDiff.comp contMDiff_snd).smul contMDiff_const
+  obtain ⟨δ,hδ,b,hbpos,hg⟩ := exists_fixed_width_immersive_embedding g F (2*Real.pi) (by positivity) K
+    (fun _ => 3) ψ width hF hK contMDiff_const hψ hi cb db hb
+  let μ := -(δ/2)
+  have hμ : μ<0 := neg_neg_of_pos (half_pos hδ)
+  have hsmall : |μ|<δ := by
+    rw [abs_of_neg hμ]
+    dsimp [μ]
+    linarith
+  obtain ⟨hsm,he,hm,hiG,_⟩ := hg μ hsmall
+  refine ⟨μ,hμ,hsm,hm,he,hiG,?_⟩
+  intro x e he hx
+  exact globalMap_in_chart F (2*Real.pi) K (fun _ => 3) ψ width μ x e he hx
+    ((hF x).mdifferentiableAt (by simp)) ((hψ x).mdifferentiableAt (by simp)) (hi x)
+
+#print axioms negative_real_sine_stage
+end CriticalEmbedding.Installation.GlobalPulseAudit
+
+'CriticalEmbedding.Installation.GlobalPulseAudit.negative_real_sine_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT 0 2026-12-05 00:06:07.023250+00:00

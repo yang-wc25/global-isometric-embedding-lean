@@ -1,0 +1,6 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 24e3b97b9d2db13dcd2c81a4f93ea6bb2364f0d9d1351179908656c6b2fd2e5f /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePhysicalShapePolar.lean
+SHA256 f8befc9a2cfed0846c4a66b6121119c2fc79571a2652c6246fb21acfab60a0ac /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-nonlinear-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-nonlinear-consumer.lean']
+exit 0

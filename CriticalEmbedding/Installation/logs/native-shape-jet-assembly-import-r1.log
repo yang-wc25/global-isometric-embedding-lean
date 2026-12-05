@@ -1,0 +1,26 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 327dd945f954fe10b9cc7d5146a76002663d8af5e58ee0ec9e61894aee5a9a7a /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativeShapeJetAssembly.lean
+SHA256 1de91abee4601ea1f795a7f2ab9013095b624b7a9a67a1368c6b44194a095c6c /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-jet-assembly-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-jet-assembly-consumer.lean']
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-jet-assembly-consumer.lean:19:96: error(lean.unknownIdentifier): Unknown identifier `Reference.primitiveCircle`
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-shape-jet-assembly-consumer.lean:19:54: error: unsolved goals
+J : ℕ
+e p : V
+he : ‖e‖ ≤ 1
+a : D → ℝ := fun x => 1
+θ : D → ℝ := fun x => 0
+E : D → V := fun x => e
+P : D → V := fun x => p
+x : D
+⊢ CriticalEmbedding.Reference.primitiveCircle 0 e p = e
+'CriticalEmbedding.Installation.NativeShapeJetAssembly.truncate_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeShapeJetAssembly.purchase_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CriticalEmbedding.Installation.NativeShapeJetAssembly.combine_shape_costs' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 1

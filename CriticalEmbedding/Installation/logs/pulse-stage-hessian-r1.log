@@ -1,0 +1,42 @@
+
+=== SERIAL INVOCATION ["CriticalEmbedding.Installation.PulseStageHessian"] ===
+LEAN_PATH=/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/vendor/global-embedding-lean/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/17c4b3643eda/repo/.lake/packages/proofwidgets/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/Qq/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/aesop/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/batteries/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/globalEmbedding/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/importGraph/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/mathlib/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/plausible/.lake/build/lib/lean:/workspace/scratch/27f9528f6c29/snapshot/.lake/packages/proofwidgets/.lake/build/lib/lean
+
+LEAN_BEGIN 2026-12-05T00:03:00.786811+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseStageHessian.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStageHessian.lean"]
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStageHessian.lean:88:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  second ((fun x => P x + μ • PulseStage.normalPosition T K a θ x) + ?m.404 • PulseMetric.tangentPosition P T K a θ) x v
+    w
+in the target expression
+  second (P + μ • PulseStage.normalPosition T K a θ + μ ^ 2 • PulseMetric.tangentPosition P T K a θ) x v w =
+    second P x v w +
+        μ • ((a x * (fderiv ℝ θ x) v * (fderiv ℝ θ x) w) • K (x, θ x) + slowHessian (weighted T K a) θ x v w) +
+      μ ^ 2 • companionHessian P (PulseStage.companion T K a) θ x v w
+
+n N : ℕ
+P : E → V
+T : ℝ
+hT : T ≠ 0
+K : E × ℝ → V
+hK : ContDiff ℝ ∞ K
+a θ : E → ℝ
+ha : ContDiff ℝ ∞ a
+μ : ℝ
+x v w : E
+hP : ContDiffAt ℝ 3 P x
+hθ : ContDiffAt ℝ 3 θ x
+hi : Function.Injective ⇑(fderiv ℝ P x)
+hp : Function.Periodic (fun r => K (x, r)) T
+hm : (periodMean T fun r => K (x, r)) = 0
+hθ' : ContDiffAt ℝ 2 θ x
+hP' : ContDiffAt ℝ 2 P x
+hg : ContDiffAt ℝ 2 (fun x => (id x, θ x)) x
+hu : ContDiffAt ℝ 2 (PulseStage.normalPosition T K a θ) x
+hh : ContDiffAt ℝ 2 (PulseStage.companion T K a) (x, θ x)
+hc : ContDiffAt ℝ 2 (coefficient P (fderiv ℝ θ)) x
+hw : ContDiffAt ℝ 2 (PulseMetric.tangentPosition P T K a θ) x
+⊢ second (P + μ • PulseStage.normalPosition T K a θ + μ ^ 2 • PulseMetric.tangentPosition P T K a θ) x v w =
+    second P x v w +
+        μ • ((a x * (fderiv ℝ θ x) v * (fderiv ℝ θ x) w) • K (x, θ x) + slowHessian (weighted T K a) θ x v w) +
+      μ ^ 2 • companionHessian P (PulseStage.companion T K a) θ x v w
+
+LEAN_END {"module": "CriticalEmbedding.Installation.PulseStageHessian", "source": "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStageHessian.lean", "source_blob": "b6c9ae8c555c8cb3be2e5aa3e001b67497c299b1", "source_unchanged_during_compile": true, "command": ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "-o", "/workspace/scratch/a3cfae24eb6f/repo/.lake/build/lib/lean/CriticalEmbedding/Installation/PulseStageHessian.olean", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/PulseStageHessian.lean"], "exit": 1, "seconds": 5.578}

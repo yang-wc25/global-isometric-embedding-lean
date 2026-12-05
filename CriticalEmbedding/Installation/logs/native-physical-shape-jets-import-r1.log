@@ -1,0 +1,85 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+
+SHA256 4d426b9998ed2e53e449320ce432a1f75e248131e5706e62c7f765f0e4786ec9 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/NativePhysicalShapeJets.lean
+SHA256 78259a576b9c6540e70808cd89363ff89af940ebeb1ad5e413b2d17570255977 /workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-shape-jets-consumer.lean
+['/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean', '-j1', '-DwarningAsError=true', '/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-shape-jets-consumer.lean']
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-shape-jets-consumer.lean:58:48: error: unsolved goals
+J : ℕ
+φ : D →L[ℝ] ℝ
+hφ : ‖φ‖ ≤ 1
+O : Set D := Metric.ball 0 1
+block : Set D := Metric.closedBall 0 1
+K : ℝ
+hK : K > 0
+δ : ℝ
+hd : δ > 0
+h :
+  ∀ (L : ℝ),
+    0 < L →
+      ∀ (c : D) (s r : { t // 0 < t }),
+        ↑s ≤ 1 →
+          ↑s ≤ ↑r →
+            L * ↑s ≤ δ →
+              ∀ (O : Set D),
+                IsOpen O →
+                  ∀ (F : D → V) (a : D → ℝ) (e p : D → V) (M : D → D →L[ℝ] D →L[ℝ] V) (eOld : ℝ),
+                    have point := fun y => c + ↑s • y;
+                    (∀ y ∈ O, point y ∈ block) →
+                      ContDiffOn ℝ ∞ F Set.univ →
+                        ContDiffOn ℝ ∞ a Set.univ →
+                          ContDiffOn ℝ ∞ e Set.univ →
+                            ContDiffOn ℝ ∞ p Set.univ →
+                              (∀ y ∈ O, ∀ (v : D), 1 * ‖v‖ ≤ ‖(fderiv ℝ F (point y)) v‖) →
+                                (∀ j ≤ J + 2, ∀ y ∈ O, ↑r ^ j * ‖iteratedFDeriv ℝ (j + 1) F (point y)‖ ≤ 1) →
+                                  WeightedJetBound (J + 2) r (point '' O) a 1 →
+                                    WeightedJetBound (J + 2) r (point '' O) e 1 →
+                                      WeightedJetBound (J + 2) r (point '' O) p 1 →
+                                        (∀ j ≤ J + 1, ∀ y ∈ O, ↑r ^ j * ‖iteratedFDeriv ℝ (j + 1) (⇑φ) (point y)‖ ≤ 1) →
+                                          JetBudget J nativeScale O O M 1 →
+                                            JetBudget J nativeScale O O (oldRowError F c s L M) eOld →
+                                              have θ := nativePhase (⇑φ) c s;
+                                              have Z := circlePosition (a ∘ point) θ (e ∘ point) (p ∘ point) 1;
+                                              have purchase := radialPurchase (a ∘ point) θ (e ∘ point) (p ∘ point);
+                                              JetBudget J nativeScale O O (shapeError F Z c s L (M + purchase))
+                                                (K * (eOld + ↑s / ↑r + L * ↑s))
+L : ℝ
+hL : 0 < L
+hδ : L / 2 ≤ δ
+A : D →ₗᵢ[ℝ] V
+e p : V
+he : ‖e‖ ≤ 1
+hp : ‖p‖ ≤ 1
+s : { r // 0 < r } := ⟨1 / 2, ⋯⟩
+θ : D → ℝ := nativePhase (⇑φ) 0 s
+Z : D → V := circlePosition (fun x => 1) θ (fun x => e) (fun x => p) 1
+B : D → D →L[ℝ] D →L[ℝ] V := radialPurchase (fun x => 1) θ (fun x => e) fun x => p
+point : D → D := fun y => 0 + ↑s • y
+hwin : ∀ x ∈ O, point x ∈ block
+F : D → V := ⇑A.toContinuousLinearMap
+fl : fderiv ℝ F = fun x => A.toContinuousLinearMap
+jf : ∀ (j : ℕ) (y : D), 1 ^ j * ‖iteratedFDeriv ℝ (j + 1) F y‖ ≤ 1
+fφ : fderiv ℝ ⇑φ = fun x => φ
+jφ : ∀ (j : ℕ) (y : D), 1 ^ j * ‖iteratedFDeriv ℝ (j + 1) (⇑φ) y‖ ≤ 1
+H : Type := D →L[ℝ] D →L[ℝ] V
+b0 : JetBudget J nativeScale O O 0 0
+y : D
+⊢ L⁻¹ • 0 - 0 = 0
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-shape-jets-consumer.lean:64:31: error: Type mismatch
+  b0
+has type
+  JetBudget J nativeScale O O 0 0
+but is expected to have type
+  JetBudget J nativeScale O O (oldRowError F 0 s L (oldRowError F 0 s L 0)) 0
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/native-physical-shape-jets-consumer.lean:65:2: error: failed to synthesize
+  AddZeroClass (D → D →L[ℝ] D →L[ℝ] V)
+(deterministic) timeout at `typeclass`, maximum number of heartbeats (20000) has been reached
+
+Note: Use `set_option synthInstance.maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'CriticalEmbedding.Installation.NativePhysicalShapeJets.exists_physical_shape_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+exit 1

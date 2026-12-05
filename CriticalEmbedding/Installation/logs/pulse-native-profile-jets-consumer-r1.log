@@ -1,0 +1,23 @@
+BEGIN 2026-12-05T00:05:04.474391+00:00 ["/workspace/scratch/17c4b3643eda/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "--root=/workspace/scratch/a3cfae24eb6f/repo", "/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-native-profile-jets-consumer.lean"]
+source_sha256 b09cb4023ec0bc731e8003a4517c0b54ce835be988d829a426ffdafffa6f47d7
+source_blob 537fb11167f2a57f049967451569af811d41f05a
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/workspace/scratch/a3cfae24eb6f/repo/CriticalEmbedding/Installation/logs/pulse-native-profile-jets-consumer.lean:21:38: error: unsolved goals
+c : ℝ
+s : { r // 0 < r }
+⊢ c - c * ↑s * (↑s)⁻¹ = 0
+'PulseNativeProfileJetsConsumer.physical_window_nonempty' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PulseNativeProfileJetsConsumer.actual_pair_all_widths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PulseNativeProfileJetsConsumer.literal_pair_keeps_same_acceleration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+END {"exit": 1, "source_unchanged": true, "seconds": 3.195}
