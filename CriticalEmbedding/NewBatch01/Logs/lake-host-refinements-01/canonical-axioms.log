@@ -1,0 +1,207 @@
+@homogeneousCoefficientNorm_eq_zero_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (Q : QuadraticForm ℝ (ℝ × E)), homogeneousCoefficientNorm Q = 0 ↔ Q = 0
+'CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@homogeneousCoefficientNorm_smul : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (a : ℝ) (Q : QuadraticForm ℝ (ℝ × E)),
+  homogeneousCoefficientNorm (a • Q) = ‖a‖ * homogeneousCoefficientNorm Q
+'CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@original_quadratic_germ_of_unit_directional_jets : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] {Z : Type u_2} [inst_3 : NormedAddCommGroup Z]
+  [inst_4 : NormedSpace ℝ Z] (σ : Z → E) (x : Z),
+  (∀ (Q : QuadraticForm ℝ (ℝ × E)),
+      homogeneousCoefficientNorm Q = 1 → ∃ n v, ((iteratedFDeriv ℝ n (fun y => Q (1, σ y)) x) fun x => v) ≠ 0) →
+    ∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ¬(fun y => Q (1, σ y)) =ᶠ[nhds x] 0
+'CriticalEmbedding.NewBatch01.original_quadratic_germ_of_unit_directional_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_physical_mixed_stress_host_jet_and_sublevel : ∀ {V : Type u_1} {S : Type u_2} {W : Type u_3} {P : Type u_4}
+  [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : FiniteDimensional ℝ V]
+  [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S] [inst_5 : FiniteDimensional ℝ S]
+  [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W] [inst_8 : NormedAddCommGroup P]
+  [inst_9 : NormedSpace ℝ P] [inst_10 : FiniteDimensional ℝ P] {r : ℕ},
+  4 ≤ r →
+    ∀ (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W),
+      Function.Surjective ⇑C →
+        Module.finrank ℝ S = Module.finrank ℝ W + Module.finrank ℝ V →
+          ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V),
+            Module.finrank ℝ ↥(↑(Phase1.mixedStressPencil j C (e (1, 0)))).ker = r →
+              Function.Surjective
+                  ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock ((mixedStressRieszPencil j C) (e (1, 0))) ∘SL
+                      mixedStressRieszPencil j C) →
+                ∃ d U,
+                  IsOpen U ∧
+                    0 ∈ U ∧
+                      Module.finrank ℝ (Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) + 5 =
+                          Module.finrank ℝ V ∧
+                        0 ∈ closure {p | Module.finrank ℝ ↥(↑(Phase1.mixedStressPencil j C (e (1, p)))).ker = 2} ∧
+                          ∀ x ∈ U,
+                            Module.finrank ℝ ↥(↑(Phase1.mixedStressPencil j C (e (1, x)))).ker = 2 →
+                              ∃ H z δ s N c,
+                                0 < δ ∧
+                                  z ∈ H.source ∧
+                                    ↑(↑H z) = x ∧
+                                      IsCompact (Metric.closedBall z δ) ∧
+                                        Metric.closedBall z δ ⊆ H.source ∧
+                                          (∀ w ∈ Metric.closedBall z δ, ↑(↑H w) ∈ U) ∧
+                                            AnalyticOnNhd ℝ (fun w => ↑(↑H w)) H.source ∧
+                                              0 < c ∧
+                                                (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                                    ⋯ = 1 →
+                                                      ∀
+                                                        (w :
+                                                          Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                                                            (Fin d → ℝ)),
+                                                        ⋯) ∧
+                                                  ∀
+                                                    (μ :
+                                                      MeasureTheory.Measure
+                                                        (Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                                                          (Fin d → ℝ))),
+                                                    μ.IsAddHaarMeasure → ∃ C₀, ⋯
+'CriticalEmbedding.NewBatch01.exists_physical_mixed_stress_host_jet_and_sublevel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_immersed_ordinary_hosts : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {r : ℕ},
+  4 ≤ r →
+    ∀ (S : E → Matrix (Fin r) (Fin r) ℝ) (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      S 0 = 0 →
+        AnalyticAt ℝ S 0 →
+          HasFDerivAt S T 0 →
+            Function.Surjective ⇑T →
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    Module.finrank ℝ
+                            (Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                              (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ)) +
+                          4 =
+                        Module.finrank ℝ E ∧
+                      0 ∈ closure {y | (S y).rank = r - 2} ∧
+                        ∀ x ∈ U,
+                          (S x).rank = r - 2 →
+                            ∃ e Ψ,
+                              ∃ z ∈ e.source,
+                                ↑(↑e z) = x ∧
+                                  (∀ u ∈ e.source,
+                                      AnalyticAt ℝ (fun w => ↑(↑e w)) u ∧
+                                        AnalyticAt ℝ Ψ ↑(↑e u) ∧
+                                          (Ψ ∘ fun w => ↑(↑e w)) =ᶠ[nhds u] id ∧
+                                            fderiv ℝ Ψ ↑(↑e u) ∘SL fderiv ℝ (fun w => ↑(↑e w)) u =
+                                                ContinuousLinearMap.id ℝ
+                                                  (Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                                                    (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ)) ∧
+                                              Function.Injective ⇑(fderiv ℝ (fun w => ↑(↑e w)) u)) ∧
+                                    ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                                      Q ≠ 0 → ∀ u ∈ e.source, ↑(↑e u) ∈ U → ¬(fun w => Q (1, ↑(↑e w))) =ᶠ[nhds u] 0
+'CriticalEmbedding.NewBatch01.exists_immersed_ordinary_hosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_immersed_ordinary_host_estimates : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {r : ℕ},
+  4 ≤ r →
+    ∀ (S : E → Matrix (Fin r) (Fin r) ℝ) (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      S 0 = 0 →
+        AnalyticAt ℝ S 0 →
+          HasFDerivAt S T 0 →
+            Function.Surjective ⇑T →
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    Module.finrank ℝ
+                            (Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                              (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ)) +
+                          4 =
+                        Module.finrank ℝ E ∧
+                      0 ∈ closure {y | (S y).rank = r - 2} ∧
+                        ∀ x ∈ U,
+                          (S x).rank = r - 2 →
+                            ∃ e Ψ z δ s N c,
+                              0 < δ ∧
+                                z ∈ e.source ∧
+                                  ↑(↑e z) = x ∧
+                                    IsCompact (Metric.closedBall z δ) ∧
+                                      Metric.closedBall z δ ⊆ e.source ∧
+                                        (∀ w ∈ Metric.closedBall z δ, ↑(↑e w) ∈ U) ∧
+                                          (∀ u ∈ e.source,
+                                              AnalyticAt ℝ (fun w => ↑(↑e w)) u ∧
+                                                AnalyticAt ℝ Ψ ↑(↑e u) ∧
+                                                  (Ψ ∘ fun w => ↑(↑e w)) =ᶠ[nhds u] id ∧
+                                                    fderiv ℝ Ψ ↑(↑e u) ∘SL fderiv ℝ (fun w => ↑(↑e w)) u =
+                                                        ContinuousLinearMap.id ℝ
+                                                          (Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                                                            (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ)) ∧
+                                                      Function.Injective ⇑(fderiv ℝ (fun w => ↑(↑e w)) u)) ∧
+                                            0 < c ∧
+                                              (∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                                                  homogeneousCoefficientNorm Q = 1 →
+                                                    ∀ w ∈ Metric.closedBall z δ,
+                                                      ∃ j ∈ s,
+                                                        j.1 ≤ N ∧
+                                                          c <
+                                                            |(iteratedFDeriv ℝ j.1 (fun u => Q (1, ↑⋯)) w) fun x =>
+                                                                j.2|) ∧
+                                                ∀
+                                                  (μ :
+                                                    MeasureTheory.Measure
+                                                      (Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                                                        (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ))),
+                                                  μ.IsAddHaarMeasure →
+                                                    ∃ C ε A,
+                                                      0 < C ∧
+                                                        0 < ε ∧
+                                                          0 < A ∧
+                                                            ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                                                              homogeneousCoefficientNorm Q = 1 →
+                                                                ∀ (t : ℝ),
+                                                                  0 < t → t < ε → μ ⋯ ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch01.exists_immersed_ordinary_host_estimates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_persistent_quadratic_ray_menu : ∀ {P : Type u_1} {Z : Type u_2} [inst : NormedAddCommGroup P]
+  [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup Z] [inst_3 : NormedSpace ℝ Z] [Nontrivial Z] {m : ℕ}
+  (σ : P × Z → Fin m → ℝ) (p₀ : P) {K : Set Z} {O : Set (P × Z)},
+  IsCompact K →
+    IsOpen O →
+      {p₀} ×ˢ K ⊆ O →
+        ContDiffOn ℝ (↑⊤) σ O →
+          (∀ x ∈ K, AnalyticAt ℝ (fun y => σ (p₀, y)) x) →
+            (∀ (Q : QuadraticForm ℝ (Fin m → ℝ)), Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (σ (p₀, y))) =ᶠ[nhds x] 0) →
+              ∃ V s N c,
+                IsOpen V ∧
+                  p₀ ∈ V ∧
+                    V ×ˢ K ⊆ O ∧
+                      0 < c ∧
+                        (∀ j ∈ s, j.1 ≤ N) ∧
+                          ∀ p ∈ V,
+                            ∀ (Q : QuadraticForm ℝ (Fin m → ℝ)),
+                              ‖quadraticCoefficientFunctional Q‖ = 1 →
+                                ∀ x ∈ K, ∃ j ∈ s, c < |iteratedDeriv j.1 (fun t => Q (σ (p, x + t • ↑j.2))) 0|
+'CriticalEmbedding.NewBatch01.exists_persistent_quadratic_ray_menu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_persistent_affine_host_ray_menu : ∀ {P : Type u_1} {Z : Type u_2} [inst : NormedAddCommGroup P]
+  [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup Z] [inst_3 : NormedSpace ℝ Z] [Nontrivial Z] {E : Type u_3}
+  [inst_5 : NormedAddCommGroup E] [inst_6 : NormedSpace ℝ E] [inst_7 : FiniteDimensional ℝ E] (σ : P × Z → E) (p₀ : P)
+  {K : Set Z} {O : Set (P × Z)},
+  IsCompact K →
+    IsOpen O →
+      {p₀} ×ˢ K ⊆ O →
+        ContDiffOn ℝ (↑⊤) σ O →
+          (∀ x ∈ K, AnalyticAt ℝ (fun y => σ (p₀, y)) x) →
+            (∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (1, σ (p₀, y))) =ᶠ[nhds x] 0) →
+              ∃ V s N c,
+                IsOpen V ∧
+                  p₀ ∈ V ∧
+                    V ×ˢ K ⊆ O ∧
+                      0 < c ∧
+                        (∀ j ∈ s, j.1 ≤ N) ∧
+                          ∀ p ∈ V,
+                            ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                              homogeneousCoefficientNorm Q = 1 →
+                                ∀ x ∈ K, ∃ j ∈ s, c < |iteratedDeriv j.1 (fun t => Q (1, σ (p, x + t • ↑j.2))) 0|
+'CriticalEmbedding.NewBatch01.exists_persistent_affine_host_ray_menu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -30,7 +30,8 @@ def main() -> int:
     parser.add_argument('--label', required=True)
     parser.add_argument('--namespace', default='CriticalEmbedding.NewBatch01.Continuation',
                         choices=['CriticalEmbedding.NewBatch01.Continuation',
-                                 'CriticalEmbedding.NewBatch01.ActualHosts'])
+                                 'CriticalEmbedding.NewBatch01.ActualHosts',
+                                 'CriticalEmbedding.NewBatch01.HostRefinements'])
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[3]
     packet = root / 'CriticalEmbedding/NewBatch01'
@@ -66,8 +67,10 @@ def main() -> int:
                                              env=env, text=True).strip(),
         'source_before': frozen, 'entries': [],
     }
+    gate_label = {'Continuation': 'continuation', 'ActualHosts': 'actual-hosts',
+                  'HostRefinements': 'host-refinements'}[args.namespace.rsplit('.', 1)[1]]
     jobs = [
-        ('continuation' if args.namespace.endswith('.Continuation') else 'actual-hosts',
+        (gate_label,
          [args.lake, 'build', args.namespace + '.All', args.namespace + '.Checks']),
         ('default', [args.lake, 'build']),
         ('canonical-axioms', [args.lake, 'env', 'lean', '-j1', '-DwarningAsError=true',

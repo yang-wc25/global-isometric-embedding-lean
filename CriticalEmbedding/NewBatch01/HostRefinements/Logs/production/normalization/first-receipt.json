@@ -1,0 +1,36 @@
+[
+  {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/HostRefinements/QuadraticNormalization.lean",
+    "sha256": "ef62095fcf1926ddd0dd770e8fa4b3a3011cd9db4445d8b6a851b88efc411fb3",
+    "git_blob": "e200c136ec0f7cb6410ce63351e8cdfb1f60aeea",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/normalization-oleans/CriticalEmbedding/NewBatch01/HostRefinements/QuadraticNormalization.olean",
+      "CriticalEmbedding/NewBatch01/HostRefinements/QuadraticNormalization.lean"
+    ],
+    "start_utc": "2026-12-05T18:31:46.820004+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "first-QuadraticNormalization.log",
+    "source_unchanged": true
+  },
+  {
+    "source": "/workspace/scratch/bba1b095a077/reuse_notes/AuditNormalization.lean",
+    "sha256": "8f854997b02ee2bd29398a68d864e5ee0a7e7c54f69197b01391b1cdd2113bb4",
+    "git_blob": "974e5372aae00fbdbaa4ec9684416856263b4784",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "AuditNormalization.lean"
+    ],
+    "start_utc": "2026-12-05T18:31:49.601902+00:00",
+    "exit": 0,
+    "log_sha256": "bdae70bd8b29f10c75748f0a13aeb6e4b31305c3b1687ab20742024a03b58fa2",
+    "log": "first-AuditNormalization.log",
+    "source_unchanged": true
+  }
+]

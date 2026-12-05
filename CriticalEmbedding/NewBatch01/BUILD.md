@@ -43,3 +43,11 @@ with all 137 changed files fully read back and matched. The following
 seven-source, twelve-declaration consumer packet has separate executed
 evidence in [ActualHosts/BUILD.md](ActualHosts/BUILD.md). Its independent
 checks do not change the historical first or second packet counts.
+
+The ActualHosts packet was published as
+`76851e705cadfebd76bd49e13e9984aedb412afc`, with complete 64-file readback.
+Its explicit 2931-job build, default 2608-job build and fresh twelve-name
+strict canonical queries all exited 0, with all 66 recorded inputs unchanged.
+The eight-declaration successor has separate evidence in
+[HostRefinements/BUILD.md](HostRefinements/BUILD.md). Later radial and immersed
+pencil work is excluded from that successor's aggregate imports and gates.

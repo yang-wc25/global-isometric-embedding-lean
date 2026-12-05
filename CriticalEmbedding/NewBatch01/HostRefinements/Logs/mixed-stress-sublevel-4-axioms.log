@@ -1,0 +1,82 @@
+sha256 c90b3883b248f87d82bdca6ba4458231e69b9825180d89f884a5018ea141b296 command ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "VerifyMixedStressSublevel.lean"] cwd /workspace/scratch/bba1b095a077/proof_notes
+start_utc 2026-12-05T18:41:17.281316+00:00
+@CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm_eq_zero_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] (Q : QuadraticForm ℝ (ℝ × E)),
+  CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm Q = 0 ↔ Q = 0
+'CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm_smul : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] (a : ℝ) (Q : QuadraticForm ℝ (ℝ × E)),
+  CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm (a • Q) =
+    ‖a‖ * CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm Q
+'CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch01.original_quadratic_germ_of_unit_directional_jets : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] {Z : Type u_2}
+  [inst_3 : NormedAddCommGroup Z] [inst_4 : NormedSpace ℝ Z] (σ : Z → E) (x : Z),
+  (∀ (Q : QuadraticForm ℝ (ℝ × E)),
+      CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm Q = 1 →
+        ∃ n v, ((iteratedFDeriv ℝ n (fun y => Q (1, σ y)) x) fun x => v) ≠ 0) →
+    ∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ¬(fun y => Q (1, σ y)) =ᶠ[nhds x] 0
+'CriticalEmbedding.NewBatch01.original_quadratic_germ_of_unit_directional_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@CriticalEmbedding.NewBatch01.exists_physical_mixed_stress_host_jet_and_sublevel : ∀ {V : Type u_1} {S : Type u_2}
+  {W : Type u_3} {P : Type u_4} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] [inst_3 : NormedAddCommGroup S] [inst_4 : InnerProductSpace ℝ S]
+  [inst_5 : FiniteDimensional ℝ S] [inst_6 : NormedAddCommGroup W] [inst_7 : InnerProductSpace ℝ W]
+  [inst_8 : NormedAddCommGroup P] [inst_9 : NormedSpace ℝ P] [inst_10 : FiniteDimensional ℝ P] {r : ℕ},
+  4 ≤ r →
+    ∀ (j : S ≃ₗ[ℝ] GlobalEmbedding.Paper.SymmetricSquare V) (C : S →L[ℝ] W),
+      Function.Surjective ⇑C →
+        Module.finrank ℝ S = Module.finrank ℝ W + Module.finrank ℝ V →
+          ∀ (e : (ℝ × P) ≃L[ℝ] StrongDual ℝ V),
+            Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, 0)))).ker = r →
+              Function.Surjective
+                  ⇑(GlobalEmbedding.Upgrade.rankQNormalBlock
+                        ((CriticalEmbedding.NewBatch01.mixedStressRieszPencil j C) (e (1, 0))) ∘SL
+                      CriticalEmbedding.NewBatch01.mixedStressRieszPencil j C) →
+                ∃ d U,
+                  IsOpen U ∧
+                    0 ∈ U ∧
+                      Module.finrank ℝ
+                              (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2 2 × (Fin d → ℝ)) +
+                            5 =
+                          Module.finrank ℝ V ∧
+                        0 ∈
+                            closure
+                              {p |
+                                Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, p)))).ker =
+                                  2} ∧
+                          ∀ x ∈ U,
+                            Module.finrank ℝ ↥(↑(CriticalEmbedding.Phase1.mixedStressPencil j C (e (1, x)))).ker = 2 →
+                              ∃ H z δ s N c,
+                                0 < δ ∧
+                                  z ∈ H.source ∧
+                                    ↑(↑H z) = x ∧
+                                      IsCompact (Metric.closedBall z δ) ∧
+                                        Metric.closedBall z δ ⊆ H.source ∧
+                                          (∀ w ∈ Metric.closedBall z δ, ↑(↑H w) ∈ U) ∧
+                                            AnalyticOnNhd ℝ (fun w => ↑(↑H w)) H.source ∧
+                                              0 < c ∧
+                                                (∀ (Q : QuadraticForm ℝ (StrongDual ℝ V)),
+                                                    ⋯ = 1 →
+                                                      ∀
+                                                        (w :
+                                                          CriticalEmbedding.Coefficients.Continuation.RectPivotData
+                                                              (r - 2) 2 2 ×
+                                                            (Fin d → ℝ)),
+                                                        ⋯) ∧
+                                                  ∀
+                                                    (μ :
+                                                      MeasureTheory.Measure
+                                                        (CriticalEmbedding.Coefficients.Continuation.RectPivotData
+                                                            (r - 2) 2 2 ×
+                                                          (Fin d → ℝ))),
+                                                    μ.IsAddHaarMeasure → ∃ C₀, ⋯
+'CriticalEmbedding.NewBatch01.exists_physical_mixed_stress_host_jet_and_sublevel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+end_utc 2026-12-05T18:41:19.606088+00:00 elapsed_seconds 2.328 exit 0

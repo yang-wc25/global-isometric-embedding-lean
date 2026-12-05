@@ -1,0 +1,6 @@
+import CriticalEmbedding.NewBatch01.HostRefinements.ImmersedOrdinaryHosts
+open CriticalEmbedding.NewBatch01
+#check @exists_immersed_ordinary_hosts
+#print axioms exists_immersed_ordinary_hosts
+#check @exists_immersed_ordinary_host_estimates
+#print axioms exists_immersed_ordinary_host_estimates

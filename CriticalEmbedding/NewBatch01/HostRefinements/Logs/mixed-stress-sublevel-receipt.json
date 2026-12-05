@@ -1,0 +1,46 @@
+{
+  "axioms": {
+    "CriticalEmbedding.NewBatch01.exists_physical_mixed_stress_host_jet_and_sublevel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm_eq_zero_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm_smul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CriticalEmbedding.NewBatch01.original_quadratic_germ_of_unit_directional_jets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "files_sha256": {
+    "CriticalEmbedding/NewBatch01/HostRefinements/Logs/MixedStressSublevelQueries.lean": "c90b3883b248f87d82bdca6ba4458231e69b9825180d89f884a5018ea141b296",
+    "CriticalEmbedding/NewBatch01/HostRefinements/Logs/mixed-stress-sublevel-4-axioms.log": "ba6fd5711cb3808907fe94b7193008474927a642572c537890906bef92607245",
+    "CriticalEmbedding/NewBatch01/HostRefinements/Logs/mixed-stress-sublevel-strict.log": "98f2d60b2f692421ad3f824bd24a054e41c9fbe214074fba738001db178d7180"
+  },
+  "output_objects": [
+    {
+      "file": "CriticalEmbedding/NewBatch01/HostRefinements/QuadraticNormalization.olean",
+      "sha256": "540f5258d1d6a3493b7ed2090264d2eb7b592b0ea74ba7e8dd206f23123c9142"
+    },
+    {
+      "file": "CriticalEmbedding/NewBatch01/HostRefinements/MixedStressSublevel.olean",
+      "sha256": "aa954c6404be0f99962500ca5b5299a5be0b0c3ced6289b8c617f57ed17bd7e4"
+    }
+  ],
+  "queries_exit": 0,
+  "source_sha256": {
+    "CriticalEmbedding/NewBatch01/HostRefinements/MixedStressSublevel.lean": "b2addfbd6d2a1aeb5fd10ab77ee03b99d411f087061ed35f7b38044a09f7b907",
+    "CriticalEmbedding/NewBatch01/HostRefinements/QuadraticNormalization.lean": "ef62095fcf1926ddd0dd770e8fa4b3a3011cd9db4445d8b6a851b88efc411fb3"
+  },
+  "strict_exit": 0,
+  "toolchain": "leanprover/lean4:v4.35.0"
+}

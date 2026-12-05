@@ -1,0 +1,27 @@
+{
+  "gates": [
+    {
+      "gate": "host-refinements",
+      "exact_names": 8,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "raw_sha256": "caec511f9a4732e19b7ec814b485188e5987a03d5e8b2caa4ed317eae8e03f79"
+    },
+    {
+      "gate": "canonical-axioms",
+      "exact_names": 8,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "raw_sha256": "0c838a8b408fc97c8d58c5f633e9508e280266aeaa5200e86048032ba55301ad"
+    }
+  ],
+  "source_inputs": 68,
+  "source_unchanged": true,
+  "main_theorem_proved": false
+}

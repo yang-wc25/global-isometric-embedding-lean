@@ -1,0 +1,45 @@
+@exists_persistent_quadratic_ray_menu : ∀ {P : Type u_1} {Z : Type u_2} [inst : NormedAddCommGroup P]
+  [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup Z] [inst_3 : NormedSpace ℝ Z] [Nontrivial Z] {m : ℕ}
+  (σ : P × Z → Fin m → ℝ) (p₀ : P) {K : Set Z} {O : Set (P × Z)},
+  IsCompact K →
+    IsOpen O →
+      {p₀} ×ˢ K ⊆ O →
+        ContDiffOn ℝ (↑⊤) σ O →
+          (∀ x ∈ K, AnalyticAt ℝ (fun y => σ (p₀, y)) x) →
+            (∀ (Q : QuadraticForm ℝ (Fin m → ℝ)), Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (σ (p₀, y))) =ᶠ[nhds x] 0) →
+              ∃ V s N c,
+                IsOpen V ∧
+                  p₀ ∈ V ∧
+                    V ×ˢ K ⊆ O ∧
+                      0 < c ∧
+                        (∀ j ∈ s, j.1 ≤ N) ∧
+                          ∀ p ∈ V,
+                            ∀ (Q : QuadraticForm ℝ (Fin m → ℝ)),
+                              ‖quadraticCoefficientFunctional Q‖ = 1 →
+                                ∀ x ∈ K, ∃ j ∈ s, c < |iteratedDeriv j.1 (fun t => Q (σ (p, x + t • ↑j.2))) 0|
+'CriticalEmbedding.NewBatch01.exists_persistent_quadratic_ray_menu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@exists_persistent_affine_host_ray_menu : ∀ {P : Type u_1} {Z : Type u_2} [inst : NormedAddCommGroup P]
+  [inst_1 : NormedSpace ℝ P] [inst_2 : NormedAddCommGroup Z] [inst_3 : NormedSpace ℝ Z] [Nontrivial Z] {E : Type u_3}
+  [inst_5 : NormedAddCommGroup E] [inst_6 : NormedSpace ℝ E] [inst_7 : FiniteDimensional ℝ E] (σ : P × Z → E) (p₀ : P)
+  {K : Set Z} {O : Set (P × Z)},
+  IsCompact K →
+    IsOpen O →
+      {p₀} ×ˢ K ⊆ O →
+        ContDiffOn ℝ (↑⊤) σ O →
+          (∀ x ∈ K, AnalyticAt ℝ (fun y => σ (p₀, y)) x) →
+            (∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ∀ x ∈ K, ¬(fun y => Q (1, σ (p₀, y))) =ᶠ[nhds x] 0) →
+              ∃ V s N c,
+                IsOpen V ∧
+                  p₀ ∈ V ∧
+                    V ×ˢ K ⊆ O ∧
+                      0 < c ∧
+                        (∀ j ∈ s, j.1 ≤ N) ∧
+                          ∀ p ∈ V,
+                            ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                              homogeneousCoefficientNorm Q = 1 →
+                                ∀ x ∈ K, ∃ j ∈ s, c < |iteratedDeriv j.1 (fun t => Q (1, σ (p, x + t • ↑j.2))) 0|
+'CriticalEmbedding.NewBatch01.exists_persistent_affine_host_ray_menu' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

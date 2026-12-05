@@ -1,0 +1,64 @@
+{
+  "scope": "HostRefinements",
+  "production_files": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/HostRefinements/QuadraticNormalization.lean",
+      "bytes": 3015,
+      "sha256": "ef62095fcf1926ddd0dd770e8fa4b3a3011cd9db4445d8b6a851b88efc411fb3",
+      "git_blob": "e200c136ec0f7cb6410ce63351e8cdfb1f60aeea",
+      "declarations": [
+        "homogeneousCoefficientNorm_eq_zero_iff",
+        "homogeneousCoefficientNorm_smul",
+        "original_quadratic_germ_of_unit_directional_jets"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/HostRefinements/MixedStressSublevel.lean",
+      "bytes": 5217,
+      "sha256": "b2addfbd6d2a1aeb5fd10ab77ee03b99d411f087061ed35f7b38044a09f7b907",
+      "git_blob": "b3862d38f5c66d93a3ab4efc6dfebca8feb594ce",
+      "declarations": [
+        "exists_physical_mixed_stress_host_jet_and_sublevel"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/HostRefinements/ImmersedOrdinaryHosts.lean",
+      "bytes": 7527,
+      "sha256": "8e73af4a18fa7ef7949ad557458498ab0c715c1b3829127e5ee6db075154faa3",
+      "git_blob": "e66c79ce40cb5822681b3b8a3e21ad06506748e9",
+      "declarations": [
+        "exists_immersed_ordinary_hosts",
+        "exists_immersed_ordinary_host_estimates"
+      ]
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/HostRefinements/QuadraticPersistence.lean",
+      "bytes": 7591,
+      "sha256": "121e52a8f3bd376405eaaedfe7285136d4dd96df710be4e4dce92b1450266d10",
+      "git_blob": "2293f247b5518a990e760f10d9e536e9989d2e0b",
+      "declarations": [
+        "exists_persistent_quadratic_ray_menu",
+        "exists_persistent_affine_host_ray_menu"
+      ]
+    }
+  ],
+  "entrypoints": [
+    {
+      "path": "CriticalEmbedding/NewBatch01/HostRefinements/All.lean",
+      "bytes": 383,
+      "sha256": "bbffb1a8a8238428b2bfd2b7307c5eeac450608857f9aebd2d2537f2cd3c1260",
+      "git_blob": "0edfc65fb8d0469514a8ea829651804de9145e71",
+      "declarations": []
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch01/HostRefinements/Checks.lean",
+      "bytes": 943,
+      "sha256": "6d9332e97d4c69b13b0c5db84424c82fdbbc44e76ec34ecf3c0f798b9bfdc037",
+      "git_blob": "60f1f8f00797b0075fa3d6708df3fe0441d654bb",
+      "declarations": []
+    }
+  ],
+  "source_count": 4,
+  "declaration_count": 8,
+  "main_theorem_proved": false
+}

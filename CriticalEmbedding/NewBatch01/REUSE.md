@@ -53,3 +53,22 @@ specializations; witness normalization, finite derivative boxes, local
 measure estimates and compact uniform sublevel assembly remain B07 proofs.
 All nineteen imported project sources and twenty-three artifacts were
 independently checked against published blobs and actual producer receipts.
+
+## Same-witness refinements
+
+AH8a uses the existing genuine quadratic coefficient map and its injectivity,
+plus Mathlib's eventual-equality congruence for iterated derivatives. AH8b
+invokes the actual mixed-stress host producer once and specializes the already
+published AH5 sublevel theorem on its same chart and compact ball. AH9 uses
+the existing concrete pivot chart, analytic submersion chart and its actual
+ambient readout; no immersion is inferred merely from an analytic open partial
+homeomorphism.
+
+AH10 directly reuses B07's ParametricWitness finite unit-ray producer at the
+reference material and the pinned Mathlib generalized tube lemma. Its adapter
+uses the genuine quadratic coefficient sphere and a second tube for the actual
+smoothness domain, including the degenerate empty-coefficient case. It does
+not reprove a generic compact witness or persistence theorem, and does not
+assume nonzero germs at perturbed material parameters. All later positive
+Gram multiplier and intrinsic Hausdorff comparison consumers remain separate
+from this frozen four-source packet.

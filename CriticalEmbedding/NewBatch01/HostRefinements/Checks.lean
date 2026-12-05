@@ -1,0 +1,22 @@
+import CriticalEmbedding.NewBatch01.HostRefinements.All
+
+namespace CriticalEmbedding.NewBatch01
+
+#check @homogeneousCoefficientNorm_eq_zero_iff
+#print axioms homogeneousCoefficientNorm_eq_zero_iff
+#check @homogeneousCoefficientNorm_smul
+#print axioms homogeneousCoefficientNorm_smul
+#check @original_quadratic_germ_of_unit_directional_jets
+#print axioms original_quadratic_germ_of_unit_directional_jets
+#check @exists_physical_mixed_stress_host_jet_and_sublevel
+#print axioms exists_physical_mixed_stress_host_jet_and_sublevel
+#check @exists_immersed_ordinary_hosts
+#print axioms exists_immersed_ordinary_hosts
+#check @exists_immersed_ordinary_host_estimates
+#print axioms exists_immersed_ordinary_host_estimates
+#check @exists_persistent_quadratic_ray_menu
+#print axioms exists_persistent_quadratic_ray_menu
+#check @exists_persistent_affine_host_ray_menu
+#print axioms exists_persistent_affine_host_ray_menu
+
+end CriticalEmbedding.NewBatch01

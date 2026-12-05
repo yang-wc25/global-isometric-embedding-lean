@@ -1,0 +1,3 @@
+sha256 b2addfbd6d2a1aeb5fd10ab77ee03b99d411f087061ed35f7b38044a09f7b907 command ["/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean", "-j1", "-DwarningAsError=true", "-o", "/workspace/scratch/bba1b095a077/proof_notes/next-olean/CriticalEmbedding/NewBatch01/HostRefinements/MixedStressSublevel.olean", "CriticalEmbedding/NewBatch01/HostRefinements/MixedStressSublevel.lean"] cwd /workspace/scratch/bba1b095a077/repo
+start_utc 2026-12-05T18:41:12.330381+00:00
+end_utc 2026-12-05T18:41:17.276139+00:00 elapsed_seconds 4.946 exit 0

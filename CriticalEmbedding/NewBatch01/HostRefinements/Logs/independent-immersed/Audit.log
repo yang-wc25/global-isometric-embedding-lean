@@ -1,0 +1,98 @@
+@exists_immersed_ordinary_hosts : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] {r : ℕ},
+  4 ≤ r →
+    ∀ (S : E → Matrix (Fin r) (Fin r) ℝ) (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      S 0 = 0 →
+        AnalyticAt ℝ S 0 →
+          HasFDerivAt S T 0 →
+            Function.Surjective ⇑T →
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    Module.finrank ℝ
+                            (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                              (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ)) +
+                          4 =
+                        Module.finrank ℝ E ∧
+                      0 ∈ closure {y | (S y).rank = r - 2} ∧
+                        ∀ x ∈ U,
+                          (S x).rank = r - 2 →
+                            ∃ e Ψ,
+                              ∃ z ∈ e.source,
+                                ↑(↑e z) = x ∧
+                                  (∀ u ∈ e.source,
+                                      AnalyticAt ℝ (fun w => ↑(↑e w)) u ∧
+                                        AnalyticAt ℝ Ψ ↑(↑e u) ∧
+                                          (Ψ ∘ fun w => ↑(↑e w)) =ᶠ[nhds u] id ∧
+                                            fderiv ℝ Ψ ↑(↑e u) ∘SL fderiv ℝ (fun w => ↑(↑e w)) u =
+                                                ContinuousLinearMap.id ℝ
+                                                  (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2
+                                                      2 ×
+                                                    (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ)) ∧
+                                              Function.Injective ⇑(fderiv ℝ (fun w => ↑(↑e w)) u)) ∧
+                                    ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                                      Q ≠ 0 → ∀ u ∈ e.source, ↑(↑e u) ∈ U → ¬(fun w => Q (1, ↑(↑e w))) =ᶠ[nhds u] 0
+'CriticalEmbedding.NewBatch01.exists_immersed_ordinary_hosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exists_immersed_ordinary_host_estimates : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] {r : ℕ},
+  4 ≤ r →
+    ∀ (S : E → Matrix (Fin r) (Fin r) ℝ) (T : E →L[ℝ] Matrix (Fin r) (Fin r) ℝ),
+      S 0 = 0 →
+        AnalyticAt ℝ S 0 →
+          HasFDerivAt S T 0 →
+            Function.Surjective ⇑T →
+              ∃ U,
+                IsOpen U ∧
+                  0 ∈ U ∧
+                    Module.finrank ℝ
+                            (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2) 2 2 ×
+                              (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ)) +
+                          4 =
+                        Module.finrank ℝ E ∧
+                      0 ∈ closure {y | (S y).rank = r - 2} ∧
+                        ∀ x ∈ U,
+                          (S x).rank = r - 2 →
+                            ∃ e Ψ z δ s N c,
+                              0 < δ ∧
+                                z ∈ e.source ∧
+                                  ↑(↑e z) = x ∧
+                                    IsCompact (Metric.closedBall z δ) ∧
+                                      Metric.closedBall z δ ⊆ e.source ∧
+                                        (∀ w ∈ Metric.closedBall z δ, ↑(↑e w) ∈ U) ∧
+                                          (∀ u ∈ e.source,
+                                              AnalyticAt ℝ (fun w => ↑(↑e w)) u ∧
+                                                AnalyticAt ℝ Ψ ↑(↑e u) ∧
+                                                  (Ψ ∘ fun w => ↑(↑e w)) =ᶠ[nhds u] id ∧
+                                                    fderiv ℝ Ψ ↑(↑e u) ∘SL fderiv ℝ (fun w => ↑(↑e w)) u =
+                                                        ContinuousLinearMap.id ℝ
+                                                          (CriticalEmbedding.Coefficients.Continuation.RectPivotData
+                                                              (r - 2) 2 2 ×
+                                                            (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ)) ∧
+                                                      Function.Injective ⇑(fderiv ℝ (fun w => ↑(↑e w)) u)) ∧
+                                            0 < c ∧
+                                              (∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                                                  homogeneousCoefficientNorm Q = 1 →
+                                                    ∀ w ∈ Metric.closedBall z δ,
+                                                      ∃ j ∈ s,
+                                                        j.1 ≤ N ∧
+                                                          c <
+                                                            |(iteratedFDeriv ℝ j.1 (fun u => Q (1, ↑⋯)) w) fun x =>
+                                                                j.2|) ∧
+                                                ∀
+                                                  (μ :
+                                                    MeasureTheory.Measure
+                                                      (CriticalEmbedding.Coefficients.Continuation.RectPivotData (r - 2)
+                                                          2 2 ×
+                                                        (Fin (Module.finrank ℝ ↥(↑T).ker) → ℝ))),
+                                                  μ.IsAddHaarMeasure →
+                                                    ∃ C ε A,
+                                                      0 < C ∧
+                                                        0 < ε ∧
+                                                          0 < A ∧
+                                                            ∀ (Q : QuadraticForm ℝ (ℝ × E)),
+                                                              homogeneousCoefficientNorm Q = 1 →
+                                                                ∀ (t : ℝ),
+                                                                  0 < t → t < ε → μ ⋯ ≤ ENNReal.ofReal (C * t ^ (↑A)⁻¹)
+'CriticalEmbedding.NewBatch01.exists_immersed_ordinary_host_estimates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

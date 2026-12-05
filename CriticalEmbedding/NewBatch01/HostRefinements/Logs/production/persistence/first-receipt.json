@@ -1,0 +1,36 @@
+[
+  {
+    "source": "/workspace/scratch/bba1b095a077/repo/CriticalEmbedding/NewBatch01/HostRefinements/QuadraticPersistence.lean",
+    "sha256": "121e52a8f3bd376405eaaedfe7285136d4dd96df710be4e4dce92b1450266d10",
+    "git_blob": "2293f247b5518a990e760f10d9e536e9989d2e0b",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "-o",
+      "/workspace/scratch/bba1b095a077/reuse_notes/persistence-oleans/CriticalEmbedding/NewBatch01/HostRefinements/QuadraticPersistence.olean",
+      "CriticalEmbedding/NewBatch01/HostRefinements/QuadraticPersistence.lean"
+    ],
+    "start_utc": "2026-12-05T18:44:43.886730+00:00",
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "log": "first-QuadraticPersistence.log",
+    "source_unchanged": true
+  },
+  {
+    "source": "/workspace/scratch/bba1b095a077/reuse_notes/AuditPersistence.lean",
+    "sha256": "9e23028539d9ba81afd16aebabd1e109ef257dbcdbb89742a70e3ce0e27f09fa",
+    "git_blob": "6575d2456f2eeaea954f797fe1ed632e77882a85",
+    "command": [
+      "/workspace/scratch/f5a7ae6d542e/toolchain/lean-4.35.0-linux/bin/lean",
+      "-j1",
+      "-DwarningAsError=true",
+      "AuditPersistence.lean"
+    ],
+    "start_utc": "2026-12-05T18:44:52.767032+00:00",
+    "exit": 0,
+    "log_sha256": "294592731f8affe7afb1e1dcd57e252965daf9cd04d745321731dc10e02549fe",
+    "log": "first-AuditPersistence.log",
+    "source_unchanged": true
+  }
+]

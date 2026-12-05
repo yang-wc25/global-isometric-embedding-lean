@@ -1,0 +1,20 @@
+@homogeneousCoefficientNorm_eq_zero_iff : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (Q : QuadraticForm ℝ (ℝ × E)), homogeneousCoefficientNorm Q = 0 ↔ Q = 0
+'CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm_eq_zero_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@homogeneousCoefficientNorm_smul : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  [inst_2 : FiniteDimensional ℝ E] (a : ℝ) (Q : QuadraticForm ℝ (ℝ × E)),
+  homogeneousCoefficientNorm (a • Q) = ‖a‖ * homogeneousCoefficientNorm Q
+'CriticalEmbedding.NewBatch01.homogeneousCoefficientNorm_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@original_quadratic_germ_of_unit_directional_jets : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : FiniteDimensional ℝ E] {Z : Type u_2} [inst_3 : NormedAddCommGroup Z]
+  [inst_4 : NormedSpace ℝ Z] (σ : Z → E) (x : Z),
+  (∀ (Q : QuadraticForm ℝ (ℝ × E)),
+      homogeneousCoefficientNorm Q = 1 → ∃ n v, ((iteratedFDeriv ℝ n (fun y => Q (1, σ y)) x) fun x => v) ≠ 0) →
+    ∀ (Q : QuadraticForm ℝ (ℝ × E)), Q ≠ 0 → ¬(fun y => Q (1, σ y)) =ᶠ[nhds x] 0
+'CriticalEmbedding.NewBatch01.original_quadratic_germ_of_unit_directional_jets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

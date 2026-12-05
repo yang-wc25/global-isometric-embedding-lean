@@ -1,0 +1,564 @@
+{
+  "commit": "44cbd33f690da29e857d2129bd506921b178a64b",
+  "previous": "0a9f473ff233d8252602e940b5ceeca2d47ff7d8",
+  "entries": [
+    {
+      "path": "CriticalEmbedding/NewBatch06/CLAIM.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87233af461546016b3b8ee75a37421366cea4314",
+      "size": 5934,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/87233af461546016b3b8ee75a37421366cea4314"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/DAG.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bffe81336a8c57ff73cd59b01d9f92faa3f9a951",
+      "size": 9775,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/bffe81336a8c57ff73cd59b01d9f92faa3f9a951"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/NEXT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fe9f59ed50083dfbe489a7ec6c49ff17c26476b",
+      "size": 23507,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/6fe9f59ed50083dfbe489a7ec6c49ff17c26476b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PHYSICAL_ELECTION_VERIFICATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bcc220e4a0f65080ebe29b04cefe4ec54d5f612e",
+      "size": 4215,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/bcc220e4a0f65080ebe29b04cefe4ec54d5f612e"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PHYSICAL_REALIZATION_AUDIT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "100908c12a27cf65940a3e2c51673e0cc5fe27be",
+      "size": 6548,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/100908c12a27cf65940a3e2c51673e0cc5fe27be"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PHYSICAL_REALIZATION_VERIFICATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "420da2b9cf6734b5f5a312ba0bdd0262aeec84a8",
+      "size": 4264,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/420da2b9cf6734b5f5a312ba0bdd0262aeec84a8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PUBLICATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a687c3ce27f16dc948555762dcedc5b91ca8ce3f",
+      "size": 6308,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/a687c3ce27f16dc948555762dcedc5b91ca8ce3f"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalCompatibilityContinuation.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "966a60703ebd15ba00ad0100cf80634527f2efab",
+      "size": 3648,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/966a60703ebd15ba00ad0100cf80634527f2efab"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalHessian.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "209498aa3826c46993e495c4d575186a9648619b",
+      "size": 2486,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/209498aa3826c46993e495c4d575186a9648619b"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalRealizationChecks.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9ebac621ec4f322fb761ffdad2af6e752a0e655",
+      "size": 1125,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d9ebac621ec4f322fb761ffdad2af6e752a0e655"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalRightElection.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "325bbe0870d86aa3e8459965857100ef3ad851e3",
+      "size": 4719,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/325bbe0870d86aa3e8459965857100ef3ad851e3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalRightIndependence.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9201ec869a961ece9da0d1229a49d59feafc6cc4",
+      "size": 2245,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/9201ec869a961ece9da0d1229a49d59feafc6cc4"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalSpectralRealization.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "27a92bb5fb0425d21b72ba51e4698dbc29e7aa36",
+      "size": 4261,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/27a92bb5fb0425d21b72ba51e4698dbc29e7aa36"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df4afc1d091bc4a068e9e6c426c2509b96adb044",
+      "size": 9973,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/df4afc1d091bc4a068e9e6c426c2509b96adb044"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/fourth-publication-readback.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5246ad4b511308eae5e24dc83af96125048884fa",
+      "size": 23051,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/5246ad4b511308eae5e24dc83af96125048884fa"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/physical-continuation-lake.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "865ab0dfb353eab726d7e945d16dfda8fffb87b8",
+      "size": 7255,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/865ab0dfb353eab726d7e945d16dfda8fffb87b8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/physical-continuation-strict.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91ac4efb01bf7d9e878f4ef5ab618a9a078bcfa8",
+      "size": 346,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/91ac4efb01bf7d9e878f4ef5ab618a9a078bcfa8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "26fe28514d1105724b4504c0044385202a9012a2",
+      "size": 1796,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/26fe28514d1105724b4504c0044385202a9012a2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T180936.492912Z-physical-hessian/physical-hessian-lake.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18fb6a59bd14c72461a977dc91591059f0b79bd5",
+      "size": 19752,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/18fb6a59bd14c72461a977dc91591059f0b79bd5"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T180936.492912Z-physical-hessian/physical-hessian-strict.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad75bcb84069048cbe19e8b144c0bde0949961da",
+      "size": 310,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/ad75bcb84069048cbe19e8b144c0bde0949961da"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T180936.492912Z-physical-hessian/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec01eab033dc0876aa094ae5032e844888a6ba0a",
+      "size": 1434,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/ec01eab033dc0876aa094ae5032e844888a6ba0a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/lake-default.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbced8361a7d10c459c8db6c1b01f93e2bb41188",
+      "size": 2098,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/bbced8361a7d10c459c8db6c1b01f93e2bb41188"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/lake-explicit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f6a013e24f6a5070f720c087576023601c97142",
+      "size": 39764,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/1f6a013e24f6a5070f720c087576023601c97142"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c18c6d2bb06600e7b612f667593ee8cb94ecd80a",
+      "size": 4856,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/c18c6d2bb06600e7b612f667593ee8cb94ecd80a"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/strict-axioms.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f65053c52d49af8c2e535fe8757f2732109c1f1",
+      "size": 8660,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/9f65053c52d49af8c2e535fe8757f2732109c1f1"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/versions.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6eaa9d1b9040b173b26a210c46dc58d09a2eb5c8",
+      "size": 349,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/6eaa9d1b9040b173b26a210c46dc58d09a2eb5c8"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/lake-default.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d76b84b3ab9701a49feaab70f60b0aa96eb9f9e3",
+      "size": 2178,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/d76b84b3ab9701a49feaab70f60b0aa96eb9f9e3"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/lake-explicit.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "998189a1af1193a17282efe226991329db052d46",
+      "size": 27394,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/998189a1af1193a17282efe226991329db052d46"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/result.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e996706b9bef9f29c12837fb5b852fef20d7f5f2",
+      "size": 6403,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/e996706b9bef9f29c12837fb5b852fef20d7f5f2"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/strict-axioms.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83406125d12470c2a2322c66348116725349e16d",
+      "size": 10681,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/83406125d12470c2a2322c66348116725349e16d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/versions.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d8f3cedb04998a574a14255867319148cca7288",
+      "size": 378,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/5d8f3cedb04998a574a14255867319148cca7288"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T174826.360122Z-PhysicalRightIndependence.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a993c7c4ecc04013cdd774fe53b256cd7e139b7d",
+      "size": 1492,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/a993c7c4ecc04013cdd774fe53b256cd7e139b7d"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T181845.744965Z-PhysicalSpectralRealization.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e569cc834ab36eeeddc5656a1b0172239f36504c",
+      "size": 2229,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/e569cc834ab36eeeddc5656a1b0172239f36504c"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T182023.962343Z-PhysicalRightElection.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d6bff3dd0e68dd4f02ba654a1735f1d7dba8291",
+      "size": 1480,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/2d6bff3dd0e68dd4f02ba654a1735f1d7dba8291"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T182356.895920Z-PhysicalSpectralRealization.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97144f64eab2c4b344bfb742d7c04460370d0284",
+      "size": 1498,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/97144f64eab2c4b344bfb742d7c04460370d0284"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/fifth-publication-first-cas-attempt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96131d4132f64c1526afd0a220ecec8b42bb65fe",
+      "size": 972,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/96131d4132f64c1526afd0a220ecec8b42bb65fe"
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/verify_physical_realization.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a0b88302ab184d5873728c79057f0c864cc672d",
+      "size": 6375,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/0a0b88302ab184d5873728c79057f0c864cc672d"
+    }
+  ],
+  "records": [
+    {
+      "path": "CriticalEmbedding/NewBatch06/CLAIM.md",
+      "sha": "87233af461546016b3b8ee75a37421366cea4314",
+      "sha256": "07a0e07b888c7f00e02cf8c1679743e199b24862dec5c36e231019b77b0f3b33",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/CLAIM.md",
+      "bytes": 5934
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/DAG.md",
+      "sha": "bffe81336a8c57ff73cd59b01d9f92faa3f9a951",
+      "sha256": "110e04fa3d7faeb424dc3ba970663a7661a39650508c70e4c4e15924989a414c",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/DAG.md",
+      "bytes": 9775
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/NEXT.md",
+      "sha": "6fe9f59ed50083dfbe489a7ec6c49ff17c26476b",
+      "sha256": "d5fdd912f78ea2ea1324ca30d52012d4a8ee0432ee46c6928db424bc8b6db573",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/NEXT.md",
+      "bytes": 23507
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PHYSICAL_ELECTION_VERIFICATION.md",
+      "sha": "bcc220e4a0f65080ebe29b04cefe4ec54d5f612e",
+      "sha256": "4db91f11ea2d0eba026604d61ff199431beabf43a56f45c3d25cc427185b6f4a",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PHYSICAL_ELECTION_VERIFICATION.md",
+      "bytes": 4215
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PHYSICAL_REALIZATION_AUDIT.md",
+      "sha": "100908c12a27cf65940a3e2c51673e0cc5fe27be",
+      "sha256": "ecf85953108cb75223b9d190fbb067ab84f25adbd3217de270a7e72cea0022c1",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PHYSICAL_REALIZATION_AUDIT.md",
+      "bytes": 6548
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PHYSICAL_REALIZATION_VERIFICATION.md",
+      "sha": "420da2b9cf6734b5f5a312ba0bdd0262aeec84a8",
+      "sha256": "df10e40fd2e1f0907ab3f82a8781a7a55ec2b079ae1c3ce48ffb712f2d4a930b",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PHYSICAL_REALIZATION_VERIFICATION.md",
+      "bytes": 4264
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PUBLICATION.md",
+      "sha": "a687c3ce27f16dc948555762dcedc5b91ca8ce3f",
+      "sha256": "c32a9515070553671e0df5eb5a41440ea8f3fa27d602d78fefd31b524d0968b4",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PUBLICATION.md",
+      "bytes": 6308
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalCompatibilityContinuation.lean",
+      "sha": "966a60703ebd15ba00ad0100cf80634527f2efab",
+      "sha256": "b014f5d67cd47d82f0ee02ec3b6fa3c258638f4d6081438a2e48123c06aa21b0",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PhysicalCompatibilityContinuation.lean",
+      "bytes": 3648
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalHessian.lean",
+      "sha": "209498aa3826c46993e495c4d575186a9648619b",
+      "sha256": "50f821352a71917116330826a21f88f63646528e8b85273539b08fdbff95ac6d",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PhysicalHessian.lean",
+      "bytes": 2486
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalRealizationChecks.lean",
+      "sha": "d9ebac621ec4f322fb761ffdad2af6e752a0e655",
+      "sha256": "6275b473bb50a74912084422416d760554534a8dfb96145be8f5525ad8d1e52f",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PhysicalRealizationChecks.lean",
+      "bytes": 1125
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalRightElection.lean",
+      "sha": "325bbe0870d86aa3e8459965857100ef3ad851e3",
+      "sha256": "8a32b569554fa45b46814c67fcc33e6a251a8800f93ff08028285b7cd28de14e",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PhysicalRightElection.lean",
+      "bytes": 4719
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalRightIndependence.lean",
+      "sha": "9201ec869a961ece9da0d1229a49d59feafc6cc4",
+      "sha256": "d0c2578344fa5830a5a3404d54172d1b7b6ea5877781924a3ad722b90d30413f",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PhysicalRightIndependence.lean",
+      "bytes": 2245
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/PhysicalSpectralRealization.lean",
+      "sha": "27a92bb5fb0425d21b72ba51e4698dbc29e7aa36",
+      "sha256": "30aa63195c8571865c63ac0692baf6e73719241d9d493d620b8e7a7bc1195754",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/PhysicalSpectralRealization.lean",
+      "bytes": 4261
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/README.md",
+      "sha": "df4afc1d091bc4a068e9e6c426c2509b96adb044",
+      "sha256": "4d285e344477d3bc7afb74274327a95469fdd722d43931e9853fde5fb2fad940",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/README.md",
+      "bytes": 9973
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/fourth-publication-readback.json",
+      "sha": "5246ad4b511308eae5e24dc83af96125048884fa",
+      "sha256": "417e5b496de64ca942a07f329b6b3388210558d0131892bf4bf561b081c6ee32",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/fourth-publication-readback.json",
+      "bytes": 23051
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/physical-continuation-lake.log",
+      "sha": "865ab0dfb353eab726d7e945d16dfda8fffb87b8",
+      "sha256": "3c316b4df8b33e57dfe0ce6205eefadc2f394f2d43e441827af0f882f2846fad",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/physical-continuation-lake.log",
+      "bytes": 7255
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/physical-continuation-strict.log",
+      "sha": "91ac4efb01bf7d9e878f4ef5ab618a9a078bcfa8",
+      "sha256": "ed7067119c087a27b62ed2403c3207a1ab094f6a07e144b6898895105a463b58",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/physical-continuation-strict.log",
+      "bytes": 346
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/result.json",
+      "sha": "26fe28514d1105724b4504c0044385202a9012a2",
+      "sha256": "d07e5b0f7ec3cc7d74f25537fa33e4eeb7c2be9773943505bb88d26f9bfdb860",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T180646.744872Z-physical-compatibility-continuation/result.json",
+      "bytes": 1796
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T180936.492912Z-physical-hessian/physical-hessian-lake.log",
+      "sha": "18fb6a59bd14c72461a977dc91591059f0b79bd5",
+      "sha256": "3590a65271336baf06ac97d16645c5a22643644cbf666e8dbfe70859d78b4f84",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T180936.492912Z-physical-hessian/physical-hessian-lake.log",
+      "bytes": 19752
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T180936.492912Z-physical-hessian/physical-hessian-strict.log",
+      "sha": "ad75bcb84069048cbe19e8b144c0bde0949961da",
+      "sha256": "95c6ad36060b232da7175533cfb8cb9534fb25c86b05d180501726b0e8f9a797",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T180936.492912Z-physical-hessian/physical-hessian-strict.log",
+      "bytes": 310
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T180936.492912Z-physical-hessian/result.json",
+      "sha": "ec01eab033dc0876aa094ae5032e844888a6ba0a",
+      "sha256": "d65d9fdf6686d619ad66cc0716c904e588bfde7c499c2b060e7e9b5a1c45b940",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T180936.492912Z-physical-hessian/result.json",
+      "bytes": 1434
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/lake-default.log",
+      "sha": "bbced8361a7d10c459c8db6c1b01f93e2bb41188",
+      "sha256": "1c13e512c7ae2cb0246e3331e3f4c491679f1d1a08261d5636b1db1758cd029b",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/lake-default.log",
+      "bytes": 2098
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/lake-explicit.log",
+      "sha": "1f6a013e24f6a5070f720c087576023601c97142",
+      "sha256": "33888e013de7de4565bac231f9b5e8465a7b86aa04ac37e0b03a3ebbfecda760",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/lake-explicit.log",
+      "bytes": 39764
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/result.json",
+      "sha": "c18c6d2bb06600e7b612f667593ee8cb94ecd80a",
+      "sha256": "13a518cc38303f70e8c5527a558a4d910296163289db7697c3fae61904846588",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/result.json",
+      "bytes": 4856
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/strict-axioms.log",
+      "sha": "9f65053c52d49af8c2e535fe8757f2732109c1f1",
+      "sha256": "bd3c1931ddea049cb11bda4c4a98b2b1392834a2ee61f4e3ed3c468a28700aad",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/strict-axioms.log",
+      "bytes": 8660
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/versions.log",
+      "sha": "6eaa9d1b9040b173b26a210c46dc58d09a2eb5c8",
+      "sha256": "2da06d389ca652be0a331e1b373e63bc64bbab17b05f97c6dd835fe07a971876",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T182923.532949Z-physical-realization-prepublication/versions.log",
+      "bytes": 349
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/lake-default.log",
+      "sha": "d76b84b3ab9701a49feaab70f60b0aa96eb9f9e3",
+      "sha256": "93e427a74baaa11be496550e6cf4c1581145c10fefcaabcc74c91d870ed2b585",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/lake-default.log",
+      "bytes": 2178
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/lake-explicit.log",
+      "sha": "998189a1af1193a17282efe226991329db052d46",
+      "sha256": "41c7db5107c81f708177577235bc05a4ec7e5344bc21899612a57938ced1b8e3",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/lake-explicit.log",
+      "bytes": 27394
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/result.json",
+      "sha": "e996706b9bef9f29c12837fb5b852fef20d7f5f2",
+      "sha256": "915827579596a88f803895ec4fd9a6104234d31f837b75d2dd8fbbb3e668ac7a",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/result.json",
+      "bytes": 6403
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/strict-axioms.log",
+      "sha": "83406125d12470c2a2322c66348116725349e16d",
+      "sha256": "45774c5c3938c3a9144efed0cb7bd50041415d628cda49d4a6b8602e63ba04fa",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/strict-axioms.log",
+      "bytes": 10681
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/versions.log",
+      "sha": "5d8f3cedb04998a574a14255867319148cca7288",
+      "sha256": "f96cdd86e697dfb1e4b4275c1c3d3c55c57b44811dc9893a67c542f7fe45d1b9",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/20261205T183341.710349Z-postpublication-390285f/versions.log",
+      "bytes": 378
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T174826.360122Z-PhysicalRightIndependence.log",
+      "sha": "a993c7c4ecc04013cdd774fe53b256cd7e139b7d",
+      "sha256": "1783777f309fa8f165200b34b3d818ac820ea47c0e6c3205ca6fbc2b9a156c5e",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/attempts/20261205T174826.360122Z-PhysicalRightIndependence.log",
+      "bytes": 1492
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T181845.744965Z-PhysicalSpectralRealization.log",
+      "sha": "e569cc834ab36eeeddc5656a1b0172239f36504c",
+      "sha256": "2d2801f2965ce157d1d3cc652a074cbd45ed7b401efd267790e95f2888a4abec",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/attempts/20261205T181845.744965Z-PhysicalSpectralRealization.log",
+      "bytes": 2229
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T182023.962343Z-PhysicalRightElection.log",
+      "sha": "2d6bff3dd0e68dd4f02ba654a1735f1d7dba8291",
+      "sha256": "4d6e55af0296372ebdca59207f5f2a5cffdeb0328f0f39b7b1fa3f7d85d9fc34",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/attempts/20261205T182023.962343Z-PhysicalRightElection.log",
+      "bytes": 1480
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/attempts/20261205T182356.895920Z-PhysicalSpectralRealization.log",
+      "sha": "97144f64eab2c4b344bfb742d7c04460370d0284",
+      "sha256": "aa100191cf2d14120e11af492be76e11973fe4dbcdc158350efcff6cd20ca8c0",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/attempts/20261205T182356.895920Z-PhysicalSpectralRealization.log",
+      "bytes": 1498
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/logs/fifth-publication-first-cas-attempt.json",
+      "sha": "96131d4132f64c1526afd0a220ecec8b42bb65fe",
+      "sha256": "51c73fe3666d13b4d18a4c3f5861308c5317dc373bd08a319e11253d0e590b9c",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/logs/fifth-publication-first-cas-attempt.json",
+      "bytes": 972
+    },
+    {
+      "path": "CriticalEmbedding/NewBatch06/verify_physical_realization.py",
+      "sha": "0a0b88302ab184d5873728c79057f0c864cc672d",
+      "sha256": "2d94c9b05c99da0e0abe2bf1739f3a22505ba2333dd6495f8b254c2fd51f255d",
+      "copied_from": "/workspace/scratch/331958c84fb6/repo/CriticalEmbedding/NewBatch06/verify_physical_realization.py",
+      "bytes": 6375
+    }
+  ],
+  "all_equal": true
+}

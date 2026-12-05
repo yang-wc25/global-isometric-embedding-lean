@@ -1,0 +1,204 @@
+{
+  "commit": "cbe58c89cdbd7a95fc9e9820a1951bf76a8c25e6",
+  "previous": "44cbd33f690da29e857d2129bd506921b178a64b",
+  "entries": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "951c6bb50be1e9bddcf3c7bbfd63db479380058f",
+      "size": 14036,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/951c6bb50be1e9bddcf3c7bbfd63db479380058f"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a31222f19d115a0a678c3f09005a8efd32338d2",
+      "size": 14532,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/4a31222f19d115a0a678c3f09005a8efd32338d2"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/EXTERIOR_INTEGRATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "344184c84935224c7ca805536e9a4fdc085248d9",
+      "size": 6491,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/344184c84935224c7ca805536e9a4fdc085248d9"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HILBERT_POST_PUBLICATION_AUDIT.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20804d1ec4ebca5e0209cae514e6da854db83364",
+      "size": 2792,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/20804d1ec4ebca5e0209cae514e6da854db83364"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HILBERT_POST_PUBLICATION_VERIFICATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "676afa6f8b9854807786bf12f19bf0051fb59caa",
+      "size": 6418,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/676afa6f8b9854807786bf12f19bf0051fb59caa"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HILBERT_VERIFICATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbce3f606b94e9bc629c8f98e265fc02c1963897",
+      "size": 10268,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/cbce3f606b94e9bc629c8f98e265fc02c1963897"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/HilbertTensor-lake-hilbert_post15.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dfeb7ff3bf4115186b9e2e2876fb9bed36c518b",
+      "size": 2842,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/2dfeb7ff3bf4115186b9e2e2876fb9bed36c518b"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/HilbertTensor-lake-hilbert_post15.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5085a8ea9b9a73bcc126de5b1e0d62d7a3eecf1a",
+      "size": 6823,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/5085a8ea9b9a73bcc126de5b1e0d62d7a3eecf1a"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/hilbert-postpublication-cache-reset.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bbc0d046d99b8bb663e029852a74544688afb52",
+      "size": 19201,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/5bbc0d046d99b8bb663e029852a74544688afb52"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PARITY_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74b03c8bbc5a9ae700ead9ceecb4dd6ad7645f21",
+      "size": 6875,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/74b03c8bbc5a9ae700ead9ceecb4dd6ad7645f21"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PARITY_PROJECTION_PLAN.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce89f08b04cf288ff889afd6293cedc10d701f90",
+      "size": 3758,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/ce89f08b04cf288ff889afd6293cedc10d701f90"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_HILBERT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9677355bb00948a906e3c4261471803ec25bdde4",
+      "size": 14244,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/9677355bb00948a906e3c4261471803ec25bdde4"
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37d549a5ea566d2ac062739f0aa8a16bc8182814",
+      "size": 12559,
+      "url": "https://api.github.com/repos/yang-wc25/global-isometric-embedding-lean/git/blobs/37d549a5ea566d2ac062739f0aa8a16bc8182814"
+    }
+  ],
+  "records": [
+    {
+      "path": "CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "sha": "951c6bb50be1e9bddcf3c7bbfd63db479380058f",
+      "sha256": "863b25b3f13c1d68b29d91a514722e080056292b64e3545472b65f8e22e06b42",
+      "copied_from": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/CompactParametrix/CLAIM_UPDATES.md",
+      "bytes": 14036
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/DAG.json",
+      "sha": "4a31222f19d115a0a678c3f09005a8efd32338d2",
+      "sha256": "02d5543b117705951f9804e8ad7cb8b24a1d72e37896262c2d7bfbc6bcaf5f0b",
+      "copied_from": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/CompactParametrix/DAG.json",
+      "bytes": 14532
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/EXTERIOR_INTEGRATION.md",
+      "sha": "344184c84935224c7ca805536e9a4fdc085248d9",
+      "sha256": "d82888d77d83fe5e209ae632ed45c765a728fbbf783afcfdf7058d4ead2474e9",
+      "copied_from": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/CompactParametrix/EXTERIOR_INTEGRATION.md",
+      "bytes": 6491
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HILBERT_POST_PUBLICATION_AUDIT.md",
+      "sha": "20804d1ec4ebca5e0209cae514e6da854db83364",
+      "sha256": "61790c27a49bd325b3f928607f67b31c5acda56ef4140420f1a51494875c425c",
+      "copied_from": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/CompactParametrix/HILBERT_POST_PUBLICATION_AUDIT.md",
+      "bytes": 2792
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HILBERT_POST_PUBLICATION_VERIFICATION.json",
+      "sha": "676afa6f8b9854807786bf12f19bf0051fb59caa",
+      "sha256": "038d42038c887f78bc6e4309fb7d8bcde31f188b1539bd8d0cf80965a5412f2c",
+      "copied_from": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/CompactParametrix/HILBERT_POST_PUBLICATION_VERIFICATION.json",
+      "bytes": 6418
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/HILBERT_VERIFICATION.json",
+      "sha": "cbce3f606b94e9bc629c8f98e265fc02c1963897",
+      "sha256": "e0ae80f2754aad6c9df071c3654ebb9154583689302c1868378e76282a4b6864",
+      "copied_from": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/CompactParametrix/HILBERT_VERIFICATION.json",
+      "bytes": 10268
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/HilbertTensor-lake-hilbert_post15.json",
+      "sha": "2dfeb7ff3bf4115186b9e2e2876fb9bed36c518b",
+      "sha256": "486dc088628e5a3f50607695e65688f016c2a8898911fb3232782f275641201f",
+      "copied_from": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/CompactParametrix/Logs/HilbertTensor-lake-hilbert_post15.json",
+      "bytes": 2842
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/HilbertTensor-lake-hilbert_post15.log",
+      "sha": "5085a8ea9b9a73bcc126de5b1e0d62d7a3eecf1a",
+      "sha256": "0369e2f6b76ef90ceb401f8ebf8f0d6aa39f2668351479050888af6be2560eaa",
+      "copied_from": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/CompactParametrix/Logs/HilbertTensor-lake-hilbert_post15.log",
+      "bytes": 6823
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/Logs/hilbert-postpublication-cache-reset.json",
+      "sha": "5bbc0d046d99b8bb663e029852a74544688afb52",
+      "sha256": "8d086ce638e72270d0bc9efb7d8eff82541171ac44551745684f6ae6c5c1f7ef",
+      "copied_from": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/CompactParametrix/Logs/hilbert-postpublication-cache-reset.json",
+      "bytes": 19201
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PARITY_PLAN.md",
+      "sha": "74b03c8bbc5a9ae700ead9ceecb4dd6ad7645f21",
+      "sha256": "e53a304e42a30edb1618fdeb9451763f74a045273d9ceb7f2b4f10c5393ad25f",
+      "copied_from": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/CompactParametrix/PARITY_PLAN.md",
+      "bytes": 6875
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/PARITY_PROJECTION_PLAN.md",
+      "sha": "ce89f08b04cf288ff889afd6293cedc10d701f90",
+      "sha256": "61c26dbc3144876ce241c6dedb8fcf0f51f367d4cce57b54535cf9338a6a271f",
+      "copied_from": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/CompactParametrix/PARITY_PROJECTION_PLAN.md",
+      "bytes": 3758
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/READBACK_HILBERT.json",
+      "sha": "9677355bb00948a906e3c4261471803ec25bdde4",
+      "sha256": "116b3401eb73be92e4ba063eb94343355985a98b31b91729b33892a82670de41",
+      "copied_from": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/CompactParametrix/READBACK_HILBERT.json",
+      "bytes": 14244
+    },
+    {
+      "path": "CriticalEmbedding/CompactParametrix/README.md",
+      "sha": "37d549a5ea566d2ac062739f0aa8a16bc8182814",
+      "sha256": "a06b8e7ce69cca993b026c3122ae9e8e8f1cc4e3b91b0a4bf1675e609e16016a",
+      "copied_from": "/workspace/scratch/b3e2c98215a8/repo/CriticalEmbedding/CompactParametrix/README.md",
+      "bytes": 12559
+    }
+  ],
+  "all_equal": true
+}

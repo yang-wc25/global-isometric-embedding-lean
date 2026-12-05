@@ -47,3 +47,21 @@ Its publication receipt is `Logs/publication-2a5ffede.json` and Issue comment
 production files and twelve declarations. Its successors in `HostRefinements/`
 were separately registered at comment 7443107788 and are excluded from that
 twelve-declaration scope.
+
+The third packet was published as `76851e705cadfebd76bd49e13e9984aedb412afc`,
+parent/expected SHA `7bc329d760d57ccbd41e2f7ea2b3a3688fbacb55`, with
+`force=false`. Its 64 changed files matched their complete immutable content
+and Git blobs, and the compare/full-tree allowlist agreed. The receipt is
+`Logs/publication-76851e70.json`; Issue comment 7443374138 records the outcome.
+
+The next frozen scope is `HostRefinements/`, exactly four production sources
+and eight theorems. AH10 was separately registered at comment 7443245293.
+The exact inventory, scope and actual verification evidence are in its
+Exports.json, DAG.md, Audit.md and BUILD.md. Later Gram-unit consumers
+(`RadialHosts/`, comment 7443387216) and same-chart original-pencil immersion
+adapters (`ImmersedPencils/`, comments 7443426286 and 7443460152) are excluded
+from this packet. These scopes retain the existing three direct agents.
+The latest complementary-claim review covers all 279 comments through
+7443426286, and published main changes through
+`44cbd33f690da29e857d2129bd506921b178a64b` have been synchronized by exact Git
+blob identity without altering another owner's remote path or a shared control.
